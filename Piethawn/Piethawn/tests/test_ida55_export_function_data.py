@@ -4,6 +4,8 @@ import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 
 from ida_proc_data_export import ida55_export_function_data as export_function_data
@@ -117,6 +119,35 @@ class FunctionDataExportTests(unittest.TestCase):
             path.write_text("", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, "is empty"):
                 export_function_data.verify_file(path, "dump")
+
+    def test_dump_complete_needs_the_final_function_count_line(self) -> None:
+        """Powered by Claude."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "orion.idb.ida55-functions.txt"
+            self.assertFalse(export_function_data.dump_complete(path))
+            path.write_text("function[0].name=start\nfunction[0].chunk_count=1\n", encoding="utf-8")
+            self.assertFalse(export_function_data.dump_complete(path))
+            path.write_text("function[0].name=start\nfunction_count=1", encoding="utf-8")
+            self.assertFalse(export_function_data.dump_complete(path))          # last line not finished
+            path.write_text("function[0].name=start\nfunction_count=1\n", encoding="utf-8")
+            self.assertTrue(export_function_data.dump_complete(path))
+
+    def test_run_command_kills_ida_that_hangs_after_a_complete_dump(self) -> None:
+        """IDA 5.5 can hang on exit: once the dump is complete, the run succeeds without waiting. Powered by Claude."""
+        import time
+        hang = [sys.executable, "-c", "import time; time.sleep(60)"]
+        with redirect_stdout(StringIO()):
+            start = time.monotonic()
+            result = export_function_data.run_command(hang, Path.cwd(), False, 120, done=lambda: True, poll_seconds=0.2)
+        self.assertEqual(result, 0)
+        self.assertLess(time.monotonic() - start, 30)
+
+    def test_run_command_still_times_out_without_a_complete_dump_counterexample(self) -> None:
+        """Powered by Claude."""
+        hang = [sys.executable, "-c", "import time; time.sleep(60)"]
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            with self.assertRaises(export_function_data.subprocess.TimeoutExpired):
+                export_function_data.run_command(hang, Path.cwd(), False, 1, done=lambda: False, poll_seconds=0.2)
 
 
 if __name__ == "__main__":

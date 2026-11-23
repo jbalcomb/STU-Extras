@@ -18,10 +18,11 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import List, Optional, Sequence
+from typing import Callable, List, Optional, Sequence
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -49,11 +50,11 @@ class FunctionDataExportJob:
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Export MAGIC/WIZARDS function data as JSON, running IDA on work copies.")
-    parser.add_argument("--idb-dir", default=DEFAULT_IDB_DIR, help=f"Directory containing MAGIC/WIZARDS IDBs (read only). Default: {DEFAULT_IDB_DIR}")
+    parser = argparse.ArgumentParser(description="Export IDA 5.5 function data as JSON (MoM, MoO1, MoO2 IDBs), running IDA on work copies.")
+    parser.add_argument("--idb-dir", default=DEFAULT_IDB_DIR, help=f"Directory containing the IDBs (read only). Default: {DEFAULT_IDB_DIR}")
     parser.add_argument("--ida-exe", default=DEFAULT_IDA_EXE, help=f"IDA executable passed to idaw.py. Default: {DEFAULT_IDA_EXE}")
     parser.add_argument("--script", type=Path, default=Path("ida55_dump_functions.idc"), help="IDC function dump script.")
-    parser.add_argument("--game", choices=DEFAULT_GAMES, action="append", help="Game to export. May be specified twice.")
+    parser.add_argument("--game", action="append", help="IDB name without .idb, as in --idb-dir (e.g. orion, starmap, ORION2). Repeatable. Default: MAGIC and WIZARDS.")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help=f"Where the .json goes. Default: {DEFAULT_OUT_DIR}")
     parser.add_argument("--work-root", type=Path, default=DEFAULT_WORK_ROOT, help=f"Parent of the per-run work folders. Default: {DEFAULT_WORK_ROOT}")
     parser.add_argument("--keep-work", action="store_true", help="Keep the work folder (IDB copy and raw .txt dump) after a successful export.")
@@ -161,21 +162,49 @@ def terminate_process_tree(process: subprocess.Popen) -> None:
         process.kill()
 
 
-def run_command(command: Sequence[str], cwd: Path, dry_run: bool, timeout_seconds: int) -> int:
+def dump_complete(dump_path: Path) -> bool:
+    """True when the IDC has finished the dump: its last line is function_count=N (written just before fclose).
+    Powered by Claude."""
+    try:
+        with dump_path.open("rb") as handle:
+            handle.seek(max(0, dump_path.stat().st_size - 200))
+            tail = handle.read().decode("utf-8", errors="replace")
+    except OSError:
+        return False
+    lines = tail.rstrip("\n").splitlines()
+    return tail.endswith("\n") and bool(lines) and lines[-1].startswith("function_count=")
+
+
+def run_command(command: Sequence[str], cwd: Path, dry_run: bool, timeout_seconds: int,
+                done: Optional[Callable[[], bool]] = None, poll_seconds: float = 5.0) -> int:
+    """Run the idaw.py command. IDA 5.5 can hang on exit after the script has finished: when done() reports the
+    output complete, IDA is killed and the run counts as a success. Powered by Claude."""
     print("+", " ".join(command))
     if dry_run:
         return 0
     process = subprocess.Popen(command, cwd=cwd)
+    deadline = time.monotonic() + timeout_seconds if timeout_seconds > 0 else None
     try:
-        return process.wait(timeout=timeout_seconds if timeout_seconds > 0 else None)
-    except subprocess.TimeoutExpired:
-        print(
-            f"ERROR: IDA did not exit within {timeout_seconds} seconds. Killing the process tree.\n"
-            "       Only the work copy can be damaged; the real IDB was not opened.",
-            file=sys.stderr,
-        )
-        terminate_process_tree(process)
-        raise
+        while True:
+            try:
+                return process.wait(timeout=poll_seconds)
+            except subprocess.TimeoutExpired:
+                pass
+            if done is not None and done():
+                time.sleep(poll_seconds)          # let IDA exit by itself if it is about to
+                if process.poll() is not None:
+                    return process.returncode
+                print("NOTE: the dump is complete but IDA did not exit; killing it (only the work copy is affected).")
+                terminate_process_tree(process)
+                return 0
+            if deadline is not None and time.monotonic() > deadline:
+                print(
+                    f"ERROR: IDA did not exit within {timeout_seconds} seconds. Killing the process tree.\n"
+                    "       Only the work copy can be damaged; the real IDB was not opened.",
+                    file=sys.stderr,
+                )
+                terminate_process_tree(process)
+                raise subprocess.TimeoutExpired(command, timeout_seconds)
     except KeyboardInterrupt:
         terminate_process_tree(process)
         raise
@@ -242,7 +271,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             ida_exe=normalize_path(args.ida_exe, repo_root),
             work_dir=work_dir,
         )
-        result = run_command(command, repo_root, args.dry_run, args.timeout_seconds)
+        result = run_command(command, repo_root, args.dry_run, args.timeout_seconds, done=lambda p=dump_path: dump_complete(p))
         if result != 0:
             raise RuntimeError(
                 f"IDA function data export failed for {job.game} with exit code {result}. "

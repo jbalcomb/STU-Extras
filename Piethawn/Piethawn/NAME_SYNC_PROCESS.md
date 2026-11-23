@@ -22,6 +22,7 @@ are taken after it. It is also a prerequisite for the color sync, described in
 | A. WZD → MGC | WZD names → MGC duplicates of the same code | `run_ida55_dump_and_split.py`, then `run_rename_sync.py` | exists |
 | B. ReMoM → WZD | ReMoM C names → WIZARDS.idb (then MGC through A) | `run_remom_name_sync.py` | exists |
 | C. ReMoM → mom131-source-map | ReMoM C names → BinAlgo's recovered source (bridge branch) | `run_mom131_name_sync.py` | exists |
+| D. 1.31 → other releases | named 1.31 IDBs → fresh IDBs of the other releases: patched in place (1.40n–1.60.00) by address, earlier builds (1.00–1.30) by code | `run_release_name_sync.py` | groups 1 and 2 exist; ITEMMAKE and the demo not yet |
 
 ### A. WZD → MGC (exists)
 
@@ -170,12 +171,13 @@ changed since to skip `/* */` block comments, where pasted ids and prose misled 
 ```powershell
 c:/python314/python.exe -B .\run_remom_name_sync.py
 #    --report-only: stop after the report.  --use-existing-export: skip the WIZARDS export.
-#    --no-verify / --no-mgc: skip the re-check / the WZD -> MGC follow-up.
+#    --no-verify / --no-mgc / --no-refresh: skip the re-check / the WZD -> MGC follow-up / the final re-dump.
 ```
 
 Steps: export WIZARDS function data (work copy) → ReMoM snapshot → compare → **halt on problems** → write
 `ida_proc_name_sync/wzd_sync_names_from_remom.idc` (GUI) and `.batch.idc` → apply with `idaw.py --work-dir --write-back`
-on WIZARDS.idb → re-export and re-compare, 0 renames required → `run_rename_sync.py` (WZD → MGC).
+on WIZARDS.idb → re-export and re-compare, 0 renames required → `run_rename_sync.py` (WZD → MGC) →
+`run_ida55_dump_and_split.py` (re-dump both IDBs into `in/` and re-split `out/MAGIC`, `out/WIZARDS`).
 
 **Halts (exit code 3)** — any of these not reconciled stops the run before IDA is started:
 
@@ -303,10 +305,97 @@ file:line; add a `mentions` entry for each.
 The `.MAP` check is skipped when the `.MAP` is not from this source (a public C function of the source is missing from
 it): build/build.py dates its output 1995-03-03, so file times cannot tell.
 
+### D. 1.31 → other releases (group 1 exists)
+
+**Inputs:** the fresh databases `J:\STU_DASM\<release>\{MAGIC,WIZARDS}.idb`, all built by IDA55-Py
+`ida55py/create_idb.py --profile borland16` (one disassembly profile for every release; check one with
+`ida55py/disassembly_settings.py`), and the named 1.31 databases' export `in/{MAGIC,WIZARDS}.idb.ida55-functions.json`
+(the ReMoM-synced names: run Part B first).
+
+**Group 1, by segment and offset.** 1.40n, 1.50.00, 1.51.00, 1.52.03 and 1.60.00 were patched in place: same EXE
+size and MZ header as 1.31 (checked; otherwise the release is group 2; only the relocation count may differ: 1.50.00-1.52.03
+WIZARDS.EXE have 4 fewer). That does not make IDA's addresses the same: IDA lays WIZARDS.EXE's overlays end to end,
+so an overlay that grows or shrinks moves every later overlay in IDA's address space, although the code did not move
+inside them (the game loads overlays by number). 1.52.03 and 1.60.00 WIZARDS do this (1.60.00: `ovr115` +0x70, so
+`ovr116`-`ovr147` move +0x70 and `ovr148`-`ovr164` +0x60). So the unnamed release database is exported first and its
+segments must match 1.31's by count and name (otherwise HALT); a 1.31 function keeps its offset in its segment when
+the segment kept its size; in a segment that changed size it is matched to a function IDA found there, by order and
+bytes (similarity >= 0.5); a function that matches nothing is `unplaced` (1.60.00 `ovr115` item making and `ovr147`
+`Move_Path_Find`, 1.52.03 `ovr147`: rewritten overlays) and gets no name. The check after the run compares names at
+the mapped addresses, so a wrong shift is not caught there: the segment check is what guards it.
+
+**Changed code is judged from the EXE files** (`release_name_sync/exe_layout.py`), not from IDA's bytes. IDA
+relocates with its own paragraphs, so a dropped MZ relocation shows up as changed bytes. It also rewrites every overlay
+stub entry (`CD 3F off 00` in the file) as `EA off <IDA paragraph>`, so every stub of a moved overlay looks patched.
+The comparison is over 1.31's ranges for the function: the load image at header + (address - 0x10000), overlay code at
+end of load image + 0x10 (`FBOV`) + the stub header's `fileoff`, plus the relocations there (MZ table; each overlay's
+fixup words after its code). A function is `code` changed or `relocations` changed (same file bytes).
+
+For each placed function the generated IDC
+clears the range, creates the function (and tails) or fixes its end, copies the name (not IDA's `sub_XXXX`), and
+gives a changed function the repeatable comment `<release>: code differs from 1.31` (or `relocations differ`).
+For 1.31 itself, the check is still IDA's checksum against the named database's export. It runs on a copy (`idaw.py --work-dir`), saves a packed copy under a new
+name and is killed once its marker exists; the copy is exported and checked (every function there, every name right);
+then the fresh IDB is kept as `<EXE>.fresh.idb` and the named copy becomes `<EXE>.idb`, with `<EXE>.release-names.txt`,
+`<EXE>.changed-vs-131.tsv` and `<EXE>.address-map-vs-131.tsv` (1.31 start -> release start, and how) beside it.
+`run_release_maps.py` gathers them into `out/release-maps/` (one table per EXE across releases, one map per release).
+
+```powershell
+c:/python314/python.exe -B .\run_release_name_sync.py --release IDA55_MOM131 IDA55_MOM140n IDA55_MOM15000 IDA55_MOM15100 IDA55_MOM15203 IDA55_MOM16000
+#   IDA55_MOM131 runs first: its result's export (out/release-name-sync/IDA55_MOM131/) is the official 1.31 code the
+#   others are compared with (the named WIZARDS.idb was built from a 4-byte gameplay patch of 1.31).
+#   --exe MAGIC / WIZARDS, --no-swap (leave the target alone), --redo (again from <EXE>.fresh.idb).
+```
+
+Known: `LUDIV@` (Borland's 5-byte long-division entry; `N_LUDIV@` falls into it) is removed by IDA's analysis each
+time the database opens; it is allowed missing (`--allow-missing`) and its name stays as a label. IDA re-splits
+`_AIL_register_driver` around a 9-byte gap (a "wrong end", reported, not fatal).
+
+Inside a segment the patches replace code in place, but from 1.51.00 on some rewritten functions no longer start
+an instruction at 1.31's boundary: such a function is `patched_missing` (code differs and no function fits 1.31's
+range; review by hand) and one IDA's analysis folds into its neighbour is `absorbed`; both keep the name as a label
+where IDA allows it, neither is fatal. A missing function whose code is unchanged still stops the run.
+`<EXE>.changed-vs-131.tsv` classifies every changed function: `patched` (similarity >= 0.5), `replaced` (NOP fill,
+or a far call/jump to new code then NOP fill), `rewritten` (other code in the slot), `range-differs` (IDA cut the
+function differently; not compared).
+
+**Group 2, by code.** 1.00, 1.01, 1.10, 1.20 and 1.30 are earlier builds: another EXE size and header, code moved,
+and other overlays (1.00 WIZARDS has 111, 1.31 has 115). The same script takes them: a release whose EXE fails the
+layout check is matched by code (`release_name_sync/code_match.py`) instead of halting. Each function's code is read
+from both EXE files and disassembled with capstone (16-bit). A loose signature masks every operand (immediates,
+displacements, branch / call targets, far pointers, relocated words) and is used to match. A strict one masks only
+what moves with the code (relocated words, near call / jump targets, far pointers, `[disp16]` addresses) and gives
+the status: `same`, `operands-differ` (same instructions, another constant or address) or `changed` (with a
+similarity). Matching, in order:
+1. `unique`: loose signatures of 8 bytes or more that occur once on each side, anywhere;
+2. between the unique pairs that keep their order: `in-gap` (unique inside the gap), then `similar` (aligned in order,
+   similarity >= 0.6);
+3. `found-in-gap`: a 1.31 function IDA did not create in the release (unreferenced code) is looked for in the
+   release's bytes between where its matched neighbours went, first at the expected distance, and is created there;
+4. `call-target`: a matched pair with as many calls on each side; a callee not yet matched goes where the release's
+   call at the same position goes (through overlay stubs);
+5. `stub-target`: overlay stub entries follow the function they load.
+Steps 3 and 4 repeat until nothing new is found. Each match also gets `calls_agree` (calls that go to functions
+matched to each other); `matches_with_no_call_agreeing` in `<EXE>.release-names.txt` counts the ones worth checking.
+1.31 functions with no match are `unplaced` there (`not-found` in the maps): new after that release, or rewritten
+(1.31 `ovr158`, AI stack orders, is 26,107 bytes against 17,108 in 1.00). The IDC, verify and swap are group 1's; a
+changed function gets the comment `<release>: code differs from 1.31` or `same instructions as 1.31, other operands`.
+
+```powershell
+c:/python314/python.exe -B .\run_release_name_sync.py --release IDA55_MOM100 IDA55_MOM101 IDA55_MOM110 IDA55_MOM120 IDA55_MOM130
+#   needs out/release-name-sync/IDA55_MOM131/ (run IDA55_MOM131 first). The unnamed export in
+#   out/release-name-sync/<release>/<EXE>/fresh-export/ is reused when present (--redo exports again).
+```
+
+**Not yet:** ITEMMAKE.EXE (three versions: 1.00; 1.01–1.31; 1.40n–1.60.00; its fresh IDBs exist) and the demo (one
+combined program).
+
 ## Order
 
-1. Part B: `run_remom_name_sync.py` (it ends by running Part A, `run_rename_sync.py`, so MGC follows).
-2. Part A alone, when only WZD/MGC changed: `run_ida55_dump_and_split.py` → `run_rename_sync.py`.
-3. `run_ida55_dump_and_split.py` again, so `in/*.asm` and the split `out/` see the new names.
-4. Part C: `run_mom131_name_sync.py`, after the IDA exports in `in/` are current.
+1. Part B: `run_remom_name_sync.py`. It runs Part A (`run_rename_sync.py`, so MGC follows), then
+   `run_ida55_dump_and_split.py`, so `in/*.asm` and the split `out/` see the new names.
+2. Part A alone, when only WZD/MGC changed: `run_ida55_dump_and_split.py` → `run_rename_sync.py` →
+   `run_ida55_dump_and_split.py` again.
+3. Part C: `run_mom131_name_sync.py`, after the IDA exports in `in/` are current.
+4. Part D: `run_release_name_sync.py --redo --release ...`, after Part B, so the releases get the new names.
 5. Then run the color sync ([COLOR_SYNC_PROCESS.md](COLOR_SYNC_PROCESS.md)) and/or take the name snapshots ([NAME_SNAPSHOT_PIPELINE.md](NAME_SNAPSHOT_PIPELINE.md)).

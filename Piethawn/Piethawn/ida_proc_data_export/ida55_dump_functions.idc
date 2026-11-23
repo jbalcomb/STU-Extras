@@ -31,6 +31,8 @@ static dump_segment_summary(handle)
     fprintf(handle, "segment[%d].name=%s\n", idx, SegName(seg));
     fprintf(handle, "segment[%d].start=%a\n", idx, seg);
     fprintf(handle, "segment[%d].end=%a\n", idx, SegEnd(seg));
+    fprintf(handle, "segment[%d].start_linear=%X\n", idx, seg);
+    fprintf(handle, "segment[%d].end_linear=%X\n", idx, SegEnd(seg));
     fprintf(handle, "segment[%d].align=%d\n", idx, GetSegmentAttr(seg, SEGATTR_ALIGN));
     fprintf(handle, "segment[%d].comb=%d\n", idx, GetSegmentAttr(seg, SEGATTR_COMB));
     seg = NextSeg(seg);
@@ -62,6 +64,8 @@ static dump_function_chunks(handle, funcea, func_idx)
 
     fprintf(handle, "function[%d].chunk[%d].start=%a\n", func_idx, chunk_idx, chunk_start);
     fprintf(handle, "function[%d].chunk[%d].end=%a\n", func_idx, chunk_idx, chunk_end);
+    fprintf(handle, "function[%d].chunk[%d].start_linear=%X\n", func_idx, chunk_idx, chunk_start);
+    fprintf(handle, "function[%d].chunk[%d].end_linear=%X\n", func_idx, chunk_idx, chunk_end);
     fprintf(handle, "function[%d].chunk[%d].size=%d\n", func_idx, chunk_idx, chunk_end - chunk_start);
     dump_chunk_bytes(handle, form("function[%d].chunk[%d]", func_idx, chunk_idx), chunk_start, chunk_end);
 
@@ -94,6 +98,8 @@ static dump_functions(handle)
     fprintf(handle, "function[%d].entry_ea=%a\n", idx, ea);
     fprintf(handle, "function[%d].start_ea=%a\n", idx, start_ea);
     fprintf(handle, "function[%d].end_ea=%a\n", idx, end_ea);
+    fprintf(handle, "function[%d].start_linear=%X\n", idx, start_ea);
+    fprintf(handle, "function[%d].end_linear=%X\n", idx, end_ea);
     fprintf(handle, "function[%d].size=%d\n", idx, end_ea - start_ea);
     fprintf(handle, "function[%d].flags=%d\n", idx, flags);
     fprintf(handle, "function[%d].frame=%d\n", idx, GetFunctionAttr(ea, FUNCATTR_FRAME));
@@ -132,6 +138,7 @@ static main()
   write_line(handle, "idb_path", GetIdbPath());
   write_line(handle, "input_file", GetInputFile());
   write_line(handle, "input_file_path", GetInputFilePath());
+  write_line(handle, "input_md5", GetInputMD5());
   write_hex(handle, "min_ea", MinEA());
   write_hex(handle, "max_ea", MaxEA());
   write_hex(handle, "begin_ea", BeginEA());
