@@ -7,6 +7,9 @@ Usage:
 --work-dir DIR    (recommended) Copy the .idb into DIR (new or empty) and run IDA on the copy. The real IDB is
                   never opened, so a hang, kill or crash can only damage the copy; delete DIR to clean up.
                   Scripts that write next to GetIdbPath() write into DIR. No backup is made.
+                  The IDB may be open in IDA meanwhile (the packed .idb only changes on save): a running IDA or
+                  unpacked parts beside it are a warning, not a refusal, and the copy is the IDB as last saved. A
+                  copy taken while IDA was saving is retried; the copy must start with the IDA header.
 --write-back      With --work-dir, for scripts that change the database: when IDA exits with code 0, the copy is
                   healthy, and the real IDB has not changed since it was copied, back up the real IDB (to
                   --backup-dir) and replace it with the copy. Otherwise the real IDB is left alone and the work
@@ -26,6 +29,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
@@ -37,6 +41,9 @@ BACKUP_DIR_ENV = "IDA55_BACKUP_DIR"
 RESTORE_SCRIPT = Path(__file__).resolve().parent / "restore_ida_backup.py"
 IDA_PROCESS_NAMES = ("idaw.exe", "idag.exe", "idal.exe", "idaq.exe", "ida64.exe", "ida.exe")
 UNPACKED_PART_SUFFIXES = (".id0", ".id1", ".nam", ".til")
+IDB_MAGIC = b"IDA"                  # packed IDBs start with IDA1 (IDA 5.5) or IDA2
+COPY_ATTEMPTS = 3
+COPY_RETRY_SECONDS = 2.0
 
 
 class IdawError(RuntimeError):
@@ -225,13 +232,18 @@ def find_unpacked_parts(idb_path: Path) -> List[Path]:
     return [candidate for candidate in (base.with_suffix(suffix) for suffix in UNPACKED_PART_SUFFIXES) if candidate.exists()]
 
 
-def preflight_checks(idb_path: Path, allow_running_ida: bool, allow_unpacked_parts: bool) -> None:
-    """Refuse to launch IDA when a concurrent session or a half-unpacked database is detected. Powered by Claude."""
+def preflight_checks(idb_path: Path, allow_running_ida: bool, allow_unpacked_parts: bool, copy_only: bool = False) -> None:
+    """Refuse to launch IDA when a concurrent session or a half-unpacked database is detected. With copy_only (a
+    read-only work copy: IDA never opens the real IDB), both only warn: the copy is the IDB as last saved.
+    Powered by Claude."""
     if allow_running_ida:
         print("PREFLIGHT: running-IDA check SKIPPED (--allow-running-ida).")
     else:
         running = find_running_ida_processes()
-        if running:
+        if running and copy_only:
+            print("PREFLIGHT: WARNING: an IDA process is running. The work copy is the IDB as last saved; unsaved "
+                  "changes in that session are not in it.")
+        elif running:
             listing = "\n".join(f"    {row}" for row in running)
             raise IdawError(
                 "Refusing to launch: another IDA process is already running.\n"
@@ -240,13 +252,17 @@ def preflight_checks(idb_path: Path, allow_running_ida: bool, allow_unpacked_par
                 "  Close every IDA window, confirm with: tasklist | findstr /I ida\n"
                 "  Then re-run. Use --allow-running-ida only if you know what you are doing."
             )
-        print("PREFLIGHT: no other IDA process is running.")
+        else:
+            print("PREFLIGHT: no other IDA process is running.")
 
     if allow_unpacked_parts:
         print("PREFLIGHT: unpacked-parts check SKIPPED (--allow-unpacked-parts).")
     else:
         parts = find_unpacked_parts(idb_path)
-        if parts:
+        if parts and copy_only:
+            print("PREFLIGHT: WARNING: unpacked database parts sit beside the IDB (open in IDA, or a session that died).\n"
+                  "  The work copy is the packed .idb as last saved; anything newer is only in those parts.")
+        elif parts:
             listing = "\n".join(f"    {denormalize_for_display(part)}" for part in parts)
             raise IdawError(
                 "Refusing to launch: unpacked database parts already sit beside the IDB.\n"
@@ -255,7 +271,8 @@ def preflight_checks(idb_path: Path, allow_running_ida: bool, allow_unpacked_par
                 "  Resolve that first; launching now risks losing whichever copy is newer.\n"
                 "  Use --allow-unpacked-parts only if you know what you are doing."
             )
-        print("PREFLIGHT: no unpacked database parts beside the IDB.")
+        else:
+            print("PREFLIGHT: no unpacked database parts beside the IDB.")
 
 
 def print_recovery_guidance(idb_path: Path, backup_path: Path, reason: str) -> None:
@@ -326,11 +343,23 @@ def prepare_work_copy(idb_path: Path, work_dir: Path, dry_run: bool = False) -> 
     if dry_run:
         return work_idb
     work_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(idb_path, work_idb)
-    if work_idb.stat().st_size != idb_path.stat().st_size:
-        raise IdawError(
-            f"Work copy size mismatch: {denormalize_for_display(idb_path)} -> {denormalize_for_display(work_idb)}"
-        )
+    # IDA may have the real IDB open and save it at any moment: a copy counts only if the source did not change
+    # while it was copied.
+    for attempt in range(1, COPY_ATTEMPTS + 1):
+        before = file_fingerprint(idb_path)
+        shutil.copy2(idb_path, work_idb)
+        if file_fingerprint(idb_path) == before and work_idb.stat().st_size == before[0]:
+            break
+        if attempt == COPY_ATTEMPTS:
+            raise IdawError(
+                f"The IDB kept changing while it was copied ({COPY_ATTEMPTS} tries; IDA saving?): "
+                f"{denormalize_for_display(idb_path)}"
+            )
+        print(f"Work copy: the IDB changed while it was copied; retrying ({attempt}/{COPY_ATTEMPTS}).")
+        time.sleep(COPY_RETRY_SECONDS)
+    with work_idb.open("rb") as handle:
+        if not handle.read(len(IDB_MAGIC)).startswith(IDB_MAGIC):
+            raise IdawError(f"Work copy is not an IDA database (no '{IDB_MAGIC.decode()}' header): {denormalize_for_display(work_idb)}")
     return work_idb
 
 
@@ -394,8 +423,11 @@ def run_on_work_copy(args: argparse.Namespace, ida_exe: Path, idb_path: Path, id
     a healthy copy replaces the real IDB afterwards. Powered by Claude."""
     work_dir = normalize_path(args.work_dir)
     print(f"IDB:    {denormalize_for_display(idb_path)}  ({'replaced only by --write-back' if args.write_back else 'read only'}; IDA runs on the work copy)")
-    preflight_checks(idb_path, args.allow_running_ida, args.allow_unpacked_parts)
+    preflight_checks(idb_path, args.allow_running_ida, args.allow_unpacked_parts, copy_only=not args.write_back)
     original_fingerprint = file_fingerprint(idb_path) if idb_path.exists() else None
+    if idb_path.exists():
+        saved = datetime.fromtimestamp(idb_path.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S")
+        print(f"IDB last saved: {saved}  (the work copy has what was saved by then)")
     work_idb = prepare_work_copy(idb_path, work_dir, args.dry_run)
     print(f"Work:   {denormalize_for_display(work_idb)}")
     backup_path = backup_path_for_idb(idb_path, timestamp(), resolve_backup_dir(args.backup_dir, idb_path))
