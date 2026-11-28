@@ -1,0 +1,511 @@
+# Function Mesh Plan (proposal)
+
+Status: **draft for review, 2026-11-16.** Nothing here is implemented. Items marked *exists* are already on disk.
+
+Goal: account for **every function** in every target binary, in each of the four projects, with the
+confidence of each mapping stated. Every tool dumps what it knows (IDA, Ghidra, linker maps, debug symbols,
+source parsers). The dumps are normalized to one key per binary function and one key per source function, and
+then joined into a mesh. A binary function that only one source has seen is a weak point. A function that no
+source has seen at all is a hole.
+
+This extends [NAME_SNAPSHOT_PIPELINE.md](NAME_SNAPSHOT_PIPELINE.md) (MoM names only) to all four projects and
+from names to coverage.
+
+## Status (2026-11-20)
+
+**MoO2 identity verified.** moo2's `tools/check.sh` stages were run at `J:\claudeprojects\masteroforion2\moo2` (from a
+scratch copy of `check.sh` without its `work/flat` hash gate: the package's `wlocals.py` output disagrees with its
+own `tools/flat.sha256` on `locals.tsv` and `types/`, which the build does not read). Result: `FULL EXE: IDENTICAL
+(sha256 4e11be14217b4aaf), 76 declared modules linked`. Set up for it:
+- `C:\watcom` → the 10.0a ISO `WATCOM` folder (machine-wide; Jim approved).
+- `J:\claudeprojects\masterofmagic\toolchain\dosbox-x\x` → `C:\STU_WD\dosbox-x-nightly`.
+- `moo2\work\dosc\c\watcom\{binb,bin,h}` from the 10.0a ISO, for the DOS-hosted engine compiles (`tools/doscc.py`).
+
+So OR2's recovered-module links are now MATCH: **1,053** of its 4,702 game functions (registry `identity_verified`).
+
+**P6 applied to copies** (`function_mesh/p6_apply.py`, Jim: "you run it"). The real IDBs were not opened. Results
+are in `out/function-mesh/p6/apply/<BIN>-<stamp>/3-rename-named/<idb>`, each checked against a fresh dump
+(`verify.md`):
+
+| IDB | Planned | In the result | Left over |
+|---|---|---|---|
+| starmap | 1,013 | 1,013 | 0 |
+| orion | 547 | 547 | 0 |
+| ORION2 | 2,155 | 2,151 | 4 (see below) |
+
+ORION2's leftovers need a person:
+- `NPC_To_Human_Diplomacy_`: IDA's function starts at `26991`, the symbol at `26990`.
+- `Combat_Screen_` and `Phase3_Building_`: the name is already on a non-function label.
+- `Clear_Beam_SFX_Handles_` at `A6A0E`: `MakeFunction` refused.
+
+Shared Watcom static names (`Update_Fields_` ×10, `Add_Fields_` ×10, ...) keep IDA's disambiguated names; new ones
+get the module (`Update_Fields___COLGCBT`).
+
+To use a result, close IDA on that database and replace the `.idb` with the result file; the original stays as the
+backup. The mesh still reads the old dumps (`in/moo1/*.json`, `in/moo2/*.json`) until new dumps are taken from the
+swapped-in IDBs.
+
+Also on 2026-11-20:
+- **MoM EXE paths.** mom131-bridge's `work/game/` folder is gone, so `registry.json` WZD / MGC now use
+  `mom131-source-map/play/{WIZARDS,MAGIC}.EXE` (same sha256).
+- **mom131 / ReMoM P2 lists re-taken.** mom131-bridge had been rebuilt with renamed definitions since the last
+  snapshot.
+
+## Status (2026-11-17)
+
+| Binary | Game functions | MATCH | LINKED | AGREED | CONFLICT | HOLE | Mesh output |
+|---|---|---|---|---|---|---|---|
+| WZD | 2,009 | 2,009 | – | – | 0 | 0 | `out/function-mesh/mesh/` |
+| MGC | 725 | 725 | – | – | 0 | 0 | `out/function-mesh/mesh/` |
+| STM | 1,018 | 1,016 | – | 2 | 0 | 0 | `out/function-mesh/mesh-moo1/` |
+| ORI | 549 | 542 | – | 6 | 1 | 0 | `out/function-mesh/mesh-moo1/` |
+| OR2 | 4,702 | – | 1,053 | – | 62 | 3,587 | `out/function-mesh/mesh-moo2/` |
+
+OR2 with Ghidra (`J:\claudeprojects\masteroforion2\moo2\re\current\functions.tsv`, 5,335 functions):
+- **Who starts each game function:** all three (IDA, Ghidra, debug symbols) 4,256; Ghidra + symbols only 445
+  (missing from `ORION2.idb`); IDA + symbols only 1.
+- **The 62 conflicts** now have both Ghidra and the symbols starting a function inside an IDA function.
+
+- **MoO2 levels.** MoO2's HOLEs are routines moo2-source has not recovered yet (it is about 27% done): its to-do
+  list. Its links are LINKED, not MATCH, until moo2's full-EXE identity check (`tools/check.sh`) is run here; that
+  check needs a `C:\watcom` junction and SUBSTed drives.
+- **MoO1 builds.** The MoO1 MAPs are kept in `in/moo1/` with `rebuild.manifest.json`, because `link_orion.py` and
+  `link_starmap.py` each clear `moo1_130/work/bcc/L/`. Both rebuilds are byte-identical. The ORION link reports
+  `_palette_entry_seg defined in module orion.c is duplicated in module graphics.c`, and links regardless.
+- **MoO2 build layout.** `J:\claudeprojects\masteroforion2\{moo2, game\official_131, toolchain\watcom106 and
+  watcom100a (junctions to the ISOs)}`. Its `work/flat` names, modules, types and image match `tools/flat.sha256`.
+  Copies of the debug names and modules are in `in/moo2/`.
+- **P6 plans** (`out/function-mesh/p6/`), not applied:
+
+  | Binary | create (incl. split) | rename-auto | rename-named |
+  |---|---|---|---|
+  | STM | 27 | 157 | 829 |
+  | ORI | 162 | 120 | 265 |
+  | OR2 | 445 | 1,059 | 664 |
+
+## Scope
+
+| Project | Repo | Target binaries | Toolchain | Ties to the binary |
+|---|---|---|---|---|
+| ReMoM | `C:\STU\devel\ReMoM` | WIZARDS.EXE, MAGIC.EXE (MoM 1.31) | modern C | `// WZD o076p01` markers (no byte match) |
+| MoM 1.31 recreation | `C:\STU\devel\mom131-bridge` (pinned; `mom131-source-map` is the upstream) | WIZARDS.EXE, MAGIC.EXE | Borland C++ 3.1, TLINK | `.MAP` publics, MODULES.TSV, byte match |
+| MoO1 1.30 recreation | `C:\STU\devel\moo1_130` | ORION.EXE, STARMAP.EXE | Borland | `src/MATCHED.TSV`, `re/seg_ends_*.tsv`, byte match |
+| MoO2 1.31 recreation (DOS) | `C:\STU\devel\moo2_131\moo2-source`: a source-only package of Chris's repo at commit dc08ffb (README_PACKAGE.txt); no `work/`, no `re/`, no git | ORION2.EXE (LE, DOS/4GW) | Watcom 10.0a / 10.6, WLINK | 8,598 debug-symbol names, 15,271 line entries, byte match |
+
+IDA databases (all IDA 5.5): `C:\STU_DASM\IDA55_MOM131\{WIZARDS,MAGIC}.idb`,
+`C:\STU_DASM\IDA55_MOO1130\{orion,starmap}.idb` (2026-02-16), `C:\STU_DASM\IDA55_MOO2131\ORION2.idb` (2026-11-06).
+
+ORION95 (Windows MoO2) is out of scope.
+
+## Evidence already on disk
+
+| Binary | IDA | Ghidra | Linker map / symbols | Other |
+|---|---|---|---|---|
+| WIZARDS, MAGIC | `in/*.idb.ida55-functions.json` *exists*; drake178 IDBs `C:\STU_DASM\drake178\` | `mom131-bridge/re/current_{WIZARDS,MAGIC}/functions.tsv` *exists* | `mom131-source-map/work/{W,L}/*.MAP` *exists* | `in/name-snapshots/{remom,mom131}/` *exists*; `borland_ovrinfo_dump.py`, `exe_header_dump.py` *exist* |
+| ORION, STARMAP | `C:\STU_DASM\IDA55_MOO1130\{orion,starmap}.idb` (no dump yet) | `moo1_130/re/current_{ORION,STARMAP}/functions.tsv` *exists* (792 / 1,294 rows) | `moo1_130/work/bcc/L/STARMAP.MAP` *exists*; `ORION.MAP` not built yet (`tools/link_orion.py` writes it to `work/bcc/L/`) | `re/orion_mom_match.tsv` (MoO1↔MoM by bytes, `tools/mom_xmatch.py`); `re/*_fn_census.tsv` |
+| ORION2 | `C:\STU_DASM\IDA55_MOO2131\ORION2.idb`, `ORION2.asm` | **not in the package**: `tools/ghidra_run.sh export` writes `re/current/functions.tsv` from `work/ghidra_proj`, neither shipped | `ReMoM\doc\@MoO2\MasterOfOrion2-DebugSymbols.md` | WLINK map **not in the package**: `tools/standin_build.sh` writes `work/standin/standin.map` |
+
+## The core idea: two kinds of node, typed edges
+
+**Binary function node.** Key: `<BIN>@<image offset>`. The image offset is the function's start as a file
+offset in the EXE: the load module for resident code, the overlay record for FBOV overlays, object + offset
+for LE. It is tool-independent, so IDA, Ghidra, a MAP and the debug symbols all convert to it:
+
+| Tool | Address form | Conversion (documented where) |
+|---|---|---|
+| IDA 5.5 (MoM) | `seg:off`, overlays `ovrNNN` | resident `seg - 0x1000`; overlay via the `stubNNN` → `ovrNNN` pairing (NAME_SNAPSHOT_PIPELINE.md) |
+| Ghidra (moo1 / bridge) | `0x1000 + paragraph : off` on the flattened EXE (`tools/vroomm.py`) | flat layout → overlay record (from vroomm) |
+| TLINK `.MAP` | `ssss:oooo`, overlay stub `S` | `S + 0x1000` → stub → ovr |
+| Watcom debug symbols / WLINK map | `obj:offset` (32-bit) | LE object table (`le_info.py` in moo2-source) |
+
+Each conversion gets a round-trip test: tool address → image offset → tool address, over every function in
+the dump.
+
+**Source function node.** Key: `<project>:<file>:<name>` (plus line), with the definition's kind:
+`c-def`, `asm-proc`, `macro-made`, `stand-in`.
+
+**Edges**, each with a class and a source file:
+
+| Class | Joins | Example |
+|---|---|---|
+| `tool-agree` | binary ↔ binary, same EXE, different tool | IDA and Ghidra both start a function at offset X |
+| `link` | source ↔ binary | MAP public `_Foo` at `2185:012F` → offset |
+| `match` | source ↔ binary | module compiles to the same bytes (`MATCHED.TSV`, mom131 `map-ok`) |
+| `marker` | source ↔ binary | ReMoM `// WZD o076p01` → current IDA snapshot → offset |
+| `debug-sym` | source ↔ binary | MoO2 symbol `Fill_` in `graphics.c` at `01:...` |
+| `same-code` | binary ↔ binary, different EXE | MGC↔WZD (body hash, *exists*); MoO1↔MoM (`orion_mom_match.tsv`) |
+| `same-name` | source ↔ source | ReMoM ↔ mom131 (`mom131-remom.name-map.tsv`, *exists*); MoM/MoO1 ↔ MoO2 symbols (vocabulary only) |
+
+## Confidence per binary function
+
+Count **independent** evidence classes, not rows. Two IDA databases agreeing is one class. IDA plus Ghidra
+plus a linker map is three.
+
+| Level | Rule |
+|---|---|
+| `MATCH` | a byte-matched source definition covers it, and at least one disassembler agrees on the start |
+| `LINKED` | a linker map or debug symbol places a source definition there; no byte match yet |
+| `AGREED` | two or more disassemblers agree on the start and a source marker or name maps to it |
+| `SINGLE` | only one source has seen it (a tool-only function, or a marker with no tool support) |
+| `CONFLICT` | sources disagree: different start, different name with no rename record, or two sources claim one offset |
+| `HOLE` | a start found by one tool and mapped by none of the four projects |
+
+The words line up with moo1's CONVENTIONS.txt §3 (`MATCH` there means the same thing).
+
+Expected classified non-game functions (seen in the MoM work already): Borland RTL `seg000`, `_AIL_`, `_OVRTEXT_`,
+`stubNNN` overlay thunks. These get a `class` column and are counted separately so they do not inflate `HOLE`.
+
+## Source-side extraction: several parsers, voting
+
+The current extractors are regexes: `remom_name_sync/remom_index.py:38` (`DEFINITION`) and the
+`IDENT_PAREN` / `split_c` path in `mom131_name_sync/mom131_functions.py:64`. A regex cannot recognize every C
+function definition: nested parentheses, K&R parameter lists, macros, `#ifdef`-split headers, and
+function-pointer return types all defeat one. Rather than replacing it, run four extractors and treat
+disagreement as a finding:
+
+| Extractor | Available | Strength | Weakness |
+|---|---|---|---|
+| existing regex | *exists* | tuned to the house style, fast | the cases listed above |
+| Universal Ctags 6.2.0 (`ctags --output-format=json --kinds-C=f --fields=+neS`) | installed (`C:\mingw64\bin\ctags.exe`, on PATH) | real C parser; JSON with start and end line. Tested 2026-11-16: handles K&R definitions, function-pointer returns, `far`/`near`/`__cdecl`, braces split by `#ifdef`, and ignores comments and prototypes | misses macro-made functions unless each macro is given with `-D 'NAME(args)=body'` |
+| tree-sitter-c (`pip install tree-sitter tree-sitter-c`) | to install in `.venv` | concrete syntax tree, tolerates broken or unpreprocessed code | no preprocessing |
+| libclang (clang 20.1.4 installed; `pip install libclang`) | to install | the compiler front end: macros and `#ifdef` resolved | needs include paths and defines per project; Borland/Watcom keywords (`far`, `huge`, `_interrupt`, `__cdecl`) need `-D` shims |
+
+Per project, libclang gets its configuration from: ReMoM's CMake `compile_commands.json`; mom131 and moo1's
+`.CNF`/`.BAT` include paths plus a Borland shim header; moo2's `BUILD_OPTIONS.txt` plus a Watcom shim.
+
+For ASM modules (`AIL.ASM` etc.) use ctags' Asm parser plus the existing `ASM_PROC` regex.
+
+Output: `in/name-snapshots/<project>/<project>_c_functions.<extractor>.tsv`, then one voted
+`<project>_c_functions.tsv` with an `extractors` column (`rctl` = regex, ctags, tree-sitter, libclang). Rows where
+the extractors disagree go to `out/function-mesh/<project>.extractor-disagreements.md`. Each one is either a
+parser bug, to fix, or unusual code, to note.
+
+For the three byte-matched projects the linker map is the ground truth for public symbols, so the parsers
+there serve to find `static` functions (MoO2 may have some; mom131 has none) and to attach file and line.
+
+## Phases
+
+### P0. Registry and keys
+- `function_mesh/registry.json`: each binary with path, size, sha256 (MoO2: the 4e11be14... in its STATUS.txt),
+  format (MZ+FBOV, LE) and the projects that target it.
+- `function_mesh/addr.py`: the conversions in the table above, plus round-trip tests.
+- Decide the MoO1 IDA question (see open questions).
+
+**P0 done (2026-11-16).** Files:
+- `function_mesh/registry.json`: binary codes `WZD`, `MGC`, `ORI` (MoO1 ORION), `STM` (MoO1 STARMAP), `OR2` (MoO2 ORION2).
+- `function_mesh/exe_layout.py`: the MZ+VROOMM and LE file layouts.
+- `function_mesh/addr.py`: the mesh key `<BIN>@<file offset>` and the converters `IdaMz`, `TlinkMap`,
+  `GhidraFlat`, `LeLinear` and `WatcomDebug`.
+- `function_mesh/p0_check.py`: writes `out/function-mesh/p0-address-check.{json,md}`.
+- `tests/test_function_mesh_addr.py`: 14 tests.
+
+Results, with every address each tool wrote put through the round trip:
+
+| Binary | sha256 | IDA chunks | Ghidra starts | MAP publics (overlay) | Debug symbols | Round-trip failures |
+|---|---|---|---|---|---|---|
+| WZD | ok | 3,809 | 2,364 | 3,952 (1,414) | n/a | 0 |
+| MGC | ok | 1,208 | 1,031 | 1,759 (159) | n/a | 0 |
+| ORI | ok | no dump | 792 | no MAP yet | n/a | 0 |
+| STM | ok | no dump | 1,294 | 2,290 (394) | n/a | 0 |
+| OR2 | ok | no dump | no export | n/a | 5,637 code/function | 0 |
+
+- **The layouts agree with the flat maps.** All four VROOMM EXEs parse to the same overlay set (stub, overlay offset,
+  size) as their Ghidra flat maps.
+- **Every overlay public in the TLINK maps lands on a function start**: 1,414 in WZD, 159 in MGC, 394 in STM.
+- **IDA's bytes agree with the EXE.** Except for stub thunks, every IDA function scores at least 0.5 byte agreement
+  against the EXE; most score at least 0.9, and the rest differ only in relocated segment words. The `stubNNN` overlay
+  thunks (WZD 1,414, MGC 159) are scored apart, because IDA's loader rewrites each `INT 3Fh` thunk as `JMP FAR`.
+- **First look at where IDA and Ghidra agree on starts:**
+  - WZD: 2,361 starts in both, 1,447 IDA-only, 3 Ghidra-only.
+  - MGC: 1,031 in both, 176 IDA-only, 0 Ghidra-only.
+  - IDA-only is mostly the stub thunks, which Ghidra does not make functions of. P4 will classify these.
+- **The Ghidra flat EXEs match the originals.** Of the Ghidra starts, 4 score under 0.5 byte agreement over 16 bytes
+  (WZD 2, STM 2). P1 will look at these.
+
+Found on the way:
+- `.venv` pointed at a uv-managed Python 3.14.3 that had been removed. It was created under an older checkout path
+  (`OneDrive - ID Networks, Inc\devel\Piethawn`). Rebuilt 2026-11-16 on `C:\Python314` with uv; dependencies are in
+  `requirements.txt`.
+- Unpacked IDA files in `C:\STU_DASM\IDA55_MOM131\` (2026-11-15 07:20) were left by an open IDA session, since closed.
+
+**P1.1 IDA dumps done (2026-11-16).** Jim ran all five with `input_md5` added to the IDC:
+- `in/{MAGIC,WIZARDS}.idb.ida55-functions.json`
+- `in/moo1/{orion,starmap}.idb.ida55-functions.json`
+- `in/moo2/ORION2.idb.ida55-functions.json`
+
+New converters were needed:
+- **`IdaMzNamed`:** the MoO1 IDBs show segment names (`seg002:000A`) and were loaded at paragraph 0. Names resolve
+  through Borland's segment table in the EXE: `segNNN` / `stubNNN` / `ovrNNN` are table indexes, and renamed segments
+  take the free entries between their neighbours. IDA's own count takes over late in the list (ORION `seg047`), so a
+  numbered segment keeps its entry only when the entry is in address order.
+- **`IdaLe`:** on ORION2, `cseg01:00010000` is the linear address.
+
+Every chunk of all five dumps round-trips (WZD 3,809, MGC 1,208, ORI 718, STM 1,679, OR2 5,307).
+
+Which EXE each IDB came from. IDA's `input_md5` was compared with the EXE, and the IDA bytes with the EXE outside
+relocation slots:
+
+| IDB | Built from | MD5 matches the official EXE | Bytes differing outside relocations |
+|---|---|---|---|
+| MAGIC | `C:\moo\MAGICDV\MAGIC.EXE` | yes | 0 of 231,044 |
+| WIZARDS | `C:\moo\MAGICDV\WIZARDS.EXE` | no | **4** of 848,908: `Spell_Resistance_Modifier` +15 (FF→F1), `Player_Spell_Research_Bonus` +83/+C0/+FD (0F→0E); a gameplay patch |
+| orion | `C:\moore\orion.exe` | yes | 0 of 127,525 |
+| starmap | `C:\moore\starmap.exe` | no | **1** of 445,115: `Copyprotection_Check` +27F (00→0D); a copy-protection crack |
+| ORION2 | `J:\STU\DBWD\MoO2v131\ORION2.LE` | n/a | the official EXE's LE image unbound: identical except LE header +0x80/+0x81 (`data_pages`, moved with the stub) |
+
+Every function is where the official EXEs have it, so decision 8 stands. A rename IDC applies to these IDBs as they are.
+
+### P1. Binary-side snapshots (one TSV per binary per tool, each with a manifest)
+1. **IDA**: reuse `ida55_dump_functions.idc` for MoM (*exists*). Run it on copies of `orion.idb`, `starmap.idb`
+   and `ORION2.idb`. ORION2 is 32-bit LE, so check that the IDC's address handling holds there first.
+   Add `GetInputMD5()` and `GetInputFilePath()` to the dump's header lines. The manifest then records which EXE
+   each IDB came from, without a separate run.
+   **You run IDA; I verify the output** (IDA hangs on exit from my shell).
+2. **Ghidra**: copy in `mom131-bridge/re/current_*/functions.tsv` and `moo1_130/re/current_*/functions.tsv`
+   with their commit hashes. For MoO2, regenerate: `le_flat.py` (official ORION2.EXE → `work/flat/`), then
+   `ghidra_run.sh import` and `export`. The Ghidra 12.1.4 + JDK kit is at `C:\claudeprojects\tools\rea`, where the
+   script looks for it. Run it in a scratch copy of the package so `moo2-source` stays untouched.
+3. **drake178**: milestone 1 of NAME_SNAPSHOT_PIPELINE.md.
+4. **Linker maps**: TLINK `.MAP` (mom131-bridge, *exists*); moo1 `STARMAP.MAP` (*exists*) and `ORION.MAP` (run
+   `link_orion.py`); moo2 `standin.map` (run `standin_build.sh`, which needs Watcom 10.6, at
+   `C:\claudeprojects\Watcom CPP 10.6.7z`, unpacked).
+5. **MoO2 debug symbols**: `moo2_symbols.py` (milestone 5) flattens the listing to
+   `module kind name address params return_type`, with line-table ranges.
+6. **Raw-EXE census (a tool-free check)**: walk MZ relocations and FBOV overlay stub tables
+   (`borland_ovrinfo_dump.py`, `exe_header_dump.py` *exist*) for far-call targets and overlay entry points. LE
+   fixups for ORION2. These are function starts that no disassembler heuristic chose.
+
+### P2. Source-side snapshots
+Run the four extractors per project (above). Keep ReMoM's marker extraction (`remom_index.py`) as its own
+column, since markers are the only ReMoM tie to the binary.
+
+**P2 done (2026-11-16).** Files:
+- `function_mesh/c_extract.py`: the regex voters `rx_brace` (mom131's) and `rx_line` (ReMoM's), plus ctags, tree-sitter,
+  `shim()` and `if0_lines()`.
+- `function_mesh/clang_extract.py`: the libclang voter, with per-project configuration, stand-in headers and drive maps.
+- `function_mesh/p2_extract.py`: the vote. It writes `in/name-snapshots/<project>/<project>_c_functions.tsv` plus a
+  manifest, and `out/function-mesh/<project>.extractor-disagreements.md`.
+- `tests/test_function_mesh_c_extract.py`: 12 tests.
+
+Run: `.venv\Scripts\python.exe -I function_mesh\p2_extract.py --libclang` (about 2.5 minutes).
+
+| Project | Files | Definitions | All parsers agree | Majority | Single |
+|---|---|---|---|---|---|
+| remom (MoM/MoX/STU/src, no tests) | 346 | 2,432 | 2,394 | 38 | 0 |
+| mom131 (mom131-bridge/src) | 165 | 2,250 | 2,240 | 0 | 10 (asm) |
+| moo1 (moo1_130/src) | 95 | 1,189 | 1,146 | 35 | 8 (asm) |
+| moo2 (moo2-source/src) | 107 | 1,101 | 1,030 | 66 | 5 |
+
+Each parser's weak spots, as the vote found them:
+- **rx_brace** misses 33 MoO1 K&R definitions (`int f(e) register int e; {`) and the 6 empty functions in ReMoM
+  `WZD_o146.c`. It also takes 5 Watcom `__based(__segname(...))` data declarations for functions; these are the 5
+  `single` rows in moo2, and they are not functions.
+- **rx_line** misses one-line definitions, signatures with a trailing comment, and signatures with a comment inside.
+  This is the parser `remom_index.py` binds markers with, so `WZD s014p12` / `s014p13` (`UU_VGA_DrawRect`,
+  `UU_VGA_WndDrawRect`, `void /* far */ ...`) are listed there as `comment` (no code), although ReMoM has both.
+- **ctags** drops some assembly `NAME PROC USES ...` lines (18 PROCs in mom131 / moo1; an interaction with the file's
+  earlier lines, not one line), and skips `#if 0` by design.
+- **tree-sitter** needs `shim()`, which blanks Borland inline `asm`, the DOS keywords, `__based(...)` and the
+  `extern "C"` guard. With it there are no misses. Parse errors are left in 25 ReMoM files (macros, `__has_include`)
+  and 5 in each of the others, without losing a definition.
+- **libclang** evaluates `#if` for one build: ReMoM Debug (`STU_DEBUG`) on a Windows host, Borland C++ 3.1 headers
+  for mom131 / moo1, and stand-ins for the 17 Watcom headers of moo2. Its 9 ReMoM misses are POSIX-only branches.
+  Two settings are needed: MoO2's `l:\simtex\...` and `\WLIBS\...` includes are mapped to `src/` (the build SUBSTs E:
+  F: L:), and `-resource-dir` points at LLVM 20, because the pip libclang has no `stdint.h`.
+
+Checked against the existing snapshots:
+- All 2,962 functions in `mom131_functions.tsv` are in the voted list, at the same file and line.
+- ReMoM's `remom_index.tsv` (Nov 13) differs on lines and on 3 renamed functions, because ReMoM has 161 changed files
+  since then.
+
+### P3. Normalize
+One loader per snapshot type → `function_mesh/nodes.py` records. Every TSV keeps the existing columns
+(`exe id segment proc ...`) so `mom_patch_diff/address_table.py` still reads them.
+
+### P4. Edges
+One small joiner per edge class, each with tests that include counterexamples: an off-by-one start, a stub
+thunk mistaken for a function, a ReMoM marker with the wrong `s`/`o` letter.
+
+### P5. Mesh, confidence, coverage
+`run_function_mesh.py` → `out/function-mesh/`:
+- `nodes.tsv`, `edges.tsv`, and `mesh.sqlite` for ad-hoc queries.
+- `coverage.md`: per binary, counts by level (MATCH … HOLE), by class (game / RTL / AIL / overlay), and per
+  project (how much of each binary each project covers).
+- `holes.tsv`, `conflicts.tsv`, `singles.tsv`: the work lists.
+
+**P3–P5 done for MoM (2026-11-16).** Files:
+- `function_mesh/mesh.py`: nodes, edges, levels and classes.
+- `run_function_mesh.py`: writes `out/function-mesh/mesh/{nodes,edges,holes,conflicts}.tsv`, `mesh.sqlite`,
+  `coverage.md` and `remom_functions.current.tsv` (a fresh ReMoM id scan, written beside the mesh, not into `in/`).
+- `tests/test_function_mesh_mesh.py`: 9 tests.
+
+Run: `.venv\Scripts\python.exe -I run_function_mesh.py` (about 15 s).
+
+| | WZD | MGC |
+|---|---|---|
+| Function starts (all tools) | 3,859 | 1,241 |
+| Game functions | 2,011 | 725 |
+| … MATCH (mom131 source compiles to these bytes; IDA, Ghidra and MAP all start a function there) | 2,009 | 725 |
+| … CONFLICT | 2 | 0 |
+| … HOLE | 0 | 0 |
+| ReMoM: id (`marker`) / same name only / id without code / nothing | 1,730 / 54 / 157 / 70 | 143 / 444 / 9 / 129 |
+
+The rest is library code with its own class: Borland RTL `seg000`, `_AIL_`, the overlay manager and the overlay thunks.
+
+Learned on the way:
+- **Truncated names.** TLINK writes 32 significant characters (`-i32`): `_City_Screen_Add_Fields_Productio` is
+  `City_Screen_Add_Fields_Production_Window`. Exact name matching missed 99 WZD functions.
+- **Overlay-manager code outside `_OVRTEXT_`.** Borland's overlay manager also keeps code in OVRINFO-class segments
+  (`_VDISKSEG_`, `_EMSSEG_`, `_EXTSEG_`, `_STUB_`). `__BootHandler` (IDA `337E:003F` = MAP `2369:018F`) is overlay-manager
+  code, not a hole.
+- **MAGIC's ReMoM coverage comes by name.** ReMoM tags MAGIC's code shared with WIZARDS with `// WZD` ids only, so
+  most of MAGIC's ReMoM coverage is the weaker `name` edge (444).
+- **Unplaced definitions are assembler internals.** The 47 mom131 definitions with no map public are all internal
+  PROCs of `src/ail/AIL.ASM`.
+- **The 2 WZD conflicts are Ghidra-only starts inside an IDA function.** `Diplo_Restore_Message_Text` sits inside
+  `Get_Diplomacy_Statement` (WZD@068685), and `Battlefield_Stub` inside `CMB_RiverGen` (WZD@0DA9DB). One tool has the
+  function boundary wrong.
+- **ReMoM gaps.** The 70 WZD game functions with no ReMoM edge are mostly `UU_` (unused) DOS / disk helpers. 461 voted
+  ReMoM definitions carry no id (platform, logging, helpers, or an id not written yet).
+
+**MoO1 STARMAP mesh (2026-11-16).** `run_function_mesh.py --binaries STM ORI --out out/function-mesh/mesh-moo1`.
+The moo1 rebuild of STARMAP.EXE is byte-identical, so link edges are `match`.
+
+| | STM |
+|---|---|
+| Game functions | 1,018 |
+| … MATCH | 1,016 |
+| … AGREED | 2 (`DOS_Disk_Free`, `Mouse_Available`: in the MAP and the source, missed by IDA *and* Ghidra) |
+| … HOLE / CONFLICT | 0 / 0 |
+| Game functions starting in IDA + Ghidra + MAP / Ghidra + MAP only / IDA + MAP only / MAP only | 986 / 25 / 5 / 2 |
+
+Two class rules were added, and they also settled the 2 WZD conflicts:
+- **Class from the MAP when IDA's segment name says nothing.** The MoO1 IDBs leave the overlay manager in a plain
+  `segNNN`; the MAP calls it `_OVRTEXT_`. Without this, 59 STARMAP holes appeared.
+- **`fragment`.** A start inside an IDA function with no map public there is a disassembler fragment, not a
+  function: Ghidra's switch-case targets (`caseD_0`) and jump-table blocks (`FUN_1ea2_16b7`). STM has 38; WZD's
+  `Diplo_Restore_Message_Text` and `Battlefield_Stub` are the same. With a map public there, it stays a CONFLICT.
+
+ORION is still IDA + Ghidra only (581 game starts, all HOLE) until `ORION.MAP` exists. `tools/link_orion.py` builds it in
+DOSBox-X into `moo1_130/work/bcc/L/`, which is moo1's own build, run by Jim.
+
+**P6 plans (2026-11-16).** `function_mesh/p6_plan.py` writes `out/function-mesh/p6/<BIN>.plan.tsv` and IDCs
+(`.create`, `.rename-auto`, `.rename-named`, each with a `.batch.idc`); `tests/test_function_mesh_p6.py` has 3 tests.
+- **Create IDC.** It computes each address in IDA from the segment name (`MK_FP(AskSelector(SegByName("seg013")),
+  0x0002)`) and checks the official EXE's first 4 non-relocated bytes before `MakeFunction`. A wrong address is
+  refused, never created.
+- **Rename IDCs.** These reuse `ida_proc_name_sync/generate_magic_name_sync.render_idc`: by old name, with
+  collision and mismatch checks.
+- **Rename authority** (`registry.json`): MoO1 = the moo1 source name on a match edge. WZD / MGC have none, because
+  their renames stay with the existing ReMoM → WZD → MGC name sync; they get creates only, and there are none (IDA has
+  every game function).
+- **STM:** 27 creates, 157 renames of IDA auto names, 829 renames of names a person gave (mostly 1oom-style
+  `ui_starmap_set_pos` → moo1's `Map_Center`). The named renames need Jim's review before any run.
+
+### P6. Feed back (all through existing consumers, all reviewed by a person)
+- Rename IDCs for all five IDBs (WIZARDS, MAGIC, orion, starmap, ORION2). Use the NAME_SYNC_PROCESS.md Part A/B
+  pattern: plan JSON → reviewed → batch IDC → applied to a work copy via `idaw.py --work-dir --write-back`. Name
+  sources by IDB:
+  - MoM: ReMoM, mom131-bridge.
+  - MoO1: `moo1_130/re/orion_names_all.tsv` and `_hand.tsv`, the MATCH modules' publics.
+  - MoO2: debug symbols, which are the original names and so the strongest source of any of the five.
+  A rename touches only a function whose start reaches `AGREED` or better. Each run writes its own `reconcile.json`
+  of names held back on purpose, as Part B/C already do.
+- ReMoM TODO (`mom131_name_sync/remom_todo.py`) gains the `HOLE` and `CONFLICT` rows.
+- Name *suggestions* for moo1/moo2, written to a file in Piethawn, never into those repos (see constraints).
+
+### P7. Repeatability
+Every snapshot carries a manifest (source path, commit or tree sha256, input sha256s, timestamp), as
+`in/name-snapshots/*/*.manifest.json` do today. `run_function_mesh.py --check` fails when a manifest is stale.
+
+## Constraints
+
+- **Read-only toward the four projects.** The mesh writes only inside Piethawn.
+- **MoO2 independence.** `moo2-source/PROVENANCE.txt` and STATUS.txt rule out other MoO2 projects' source until
+  the rebuild is done. MoM/MoO1 names are not MoO2 projects, but anything the mesh suggests for MoO2 must carry
+  its origin and wait for the owner's call.
+- **MoO1 answer keys** (1oom, community notes) are used only after the project's own reading
+  (`moo1_130/CONVENTIONS.txt` §3). The mesh marks such edges with their source and never treats them as a claim.
+- `moo2-source` has no git history, so its manifests record a tree hash instead of a commit.
+- IDA runs are yours. Ghidra headless runs follow each repo's own scripts (`tools/ghidra_import.sh`, `ghidra_run.sh`).
+
+## Decisions (2026-11-16)
+
+1. MoO1 and MoO2 have IDA 5.5 databases (`IDA55_MOO1130`, `IDA55_MOO2131`). All five IDBs get dumped, and all
+   five get names fixed in P6.
+2. MoO2's Ghidra output and WLINK map are not in the `moo2-source` package. They are regenerated (P1.2, P1.4).
+3. Linker maps: mom131-bridge `work/{W,L}/*.MAP`; moo1 `work/bcc/L/*.MAP`; moo2 `work/standin/standin.map`.
+4. The pinned MoM recreation is `mom131-bridge`, which is what the existing snapshots read.
+5. Order: P0 → P2 (parsers) → P1 for MoM → P3–P5 for MoM → MoO1 → MoO2.
+
+6. Target EXEs (checked 2026-11-16):
+
+   | Binary | Path | sha256 | IDB built from it? |
+   |---|---|---|---|
+   | ORION2.EXE 1.31 | `C:\STU_DASM\_MoO2v131\ORION2.EXE` | `4e11be14217b4aaf...` = moo2-source STATUS.txt target | **yes** (Jim; decision 8) |
+   | ORION.EXE 1.3 | `C:\STU_DASM\_MoO1v130\ORION.EXE` | `5f7dcc46a1d9a50e...` | **yes**: `orion.idb` holds this EXE's MD5 |
+   | STARMAP.EXE 1.3 | `C:\STU_DASM\_MoO1v130\STARMAP.EXE` | `449d33a6812a7313...` | **yes, by bytes**: MD5 not stored, but 128/183 32-byte samples of the EXE are in `starmap.idb`, against 28/158 for ORION.EXE (shared library code) |
+
+   How the check worked: the IDBs are uncompressed IDA 5.x (`IDA1`). The second section holds one u32 per loaded
+   byte, with the byte's value in the low 8 bits. Samples taken from the EXE are searched for there. Relocated
+   bytes and data that is never loaded always miss, so only the contrast with a wrong-EXE control means anything.
+   Even the MD5-confirmed `orion.idb` scores 141/158, not 158.
+7. moo1_130 reports both ORION.EXE and STARMAP.EXE as relinked byte-identical (STATUS.txt; docs/LINK_TEST_ORION.txt).
+   Every MoO1 function can therefore reach `MATCH` once the `.MAP` is in hand, which makes MoO1 the cleanest
+   end-to-end test of the mesh.
+
+8. ORION2.idb was built from the official 1.31 ORION2.EXE (Jim, 2026-11-16). Policy: assume every IDB matches its
+   target EXE until something proves otherwise. No separate verification step. If a P1 dump's function bytes
+   disagree with the EXE, that surfaces as `CONFLICT` rows, and only then is it looked into.
+
+## Open questions
+
+1. **MoO2 rebuild layout.** The Watcom ISOs are extracted at `J:\claudeprojects\`, and both match moo2-source's
+   toolchain hash lists exactly, with no extra files (checked 2026-11-16):
+   - `Watcom CPP 10.6 ISO\`: 1,531 files.
+   - `Watcom CPP 10.0a ISO\WATCOM_C10A\WATCOM\`: 867 files.
+
+   libclang now uses their `H` folders (game: 10.6; `src/WLIBS`: 10.0a), with no stand-ins. The build scripts expect
+   these paths relative to the repository folder:
+   - `../toolchain/watcom106` and `../toolchain/watcom100a`
+   - `../game/official_131/ORION2.EXE`
+   - `../../tools/rea` (Ghidra)
+
+   The P1 outputs (`le_flat.py`, `ghidra_run.sh`, `standin_build.sh`) use only 10.6. `C:\watcom` and the
+   `SUBST`ed drives are needed only to compile engine modules.
+
+## Note (2026-11-26): inventory cross-check
+
+- STM target `C:/STU_DASM/_MoO1v130/STARMAP.EXE` (sha256 449d33a6…, md5 fb27ca61…) is official 1.3
+  (`C:/STU_DASM/MOOV13/STARMAP.EXE`, sha256 96f14fac…, MOOV13.ZIP) with one byte changed: file 0x71BE6
+  `75 0D` -> `75 00` (jnz made a no-op) inside `Copy_Protection_Quiz` (STM@071967). moo1_130 rebuilds the
+  patched file. Function starts are unaffected. starmap.idb's input (md5 6D109B03…) is a third variant.
+- ORI target equals official 1.3 (`C:/STU_DASM/MOOV13/ORION.EXE`).
+- WZD/MGC paths moved to `J:/STU_WD/MoM131CP_v131/` (same sha256 as before).
+- The cracked STARMAP is deliberate (user, 2026-11-26): the rebuilds target the cracked EXEs so AI agents can run
+  them without the copy-protection quiz. A one-byte crack does not affect the function match. Recorded in the
+  registry's STM "note".
+
+## MoM releases joined (2026-11-26)
+
+- Registry: 20 more binaries, WZD/MGC x 1.00, 1.01, 1.10, 1.20, 1.30, 1.40n, 1.50.00, 1.51.00, 1.52.03, 1.60.00
+  (codes WZD100 ... MGC16000). EXEs in `J:/STU_WD/MoM131CP_v<VER>/`; IDBs and dumps in `J:/STU_DASM/IDA55_MOM<VER>/`
+  (release name sync); `release_of` WZD/MGC; `release_map` / `base_map` in `out/release-maps/` (run_release_maps.py).
+  sha256 values equal the other session's inventory. The J: 1.31 IDBs are not added: same EXE as WZD/MGC.
+- `mesh.build_release`: nodes are the release IDB's IDA functions (linear address -> file through the release's
+  overlay table). Each function's chunks are byte-checked against the EXE file less relocations: all 20 agree.
+  Each release-map row carries the 1.31 node's source edges with kind same / near / changed. New levels: CARRIED
+  (same) and ADAPTED (near, changed). HOLE = new in that release (no 1.31 function).
+- `exe_layout`: a stub with a patched entry (MGC 1.50.00-1.52.03 ovr051 entry 43) still counts as the overlay;
+  before, its relocations were missed.
+- `run_function_mesh.py` builds a release's 1.31 binary first. MoM run: `--binaries WZD MGC WZD100 ... MGC16000`
+  into out/function-mesh/mesh.
+
+## MoM names re-synced; MoO2 name tables (2026-11-27)
+
+- After the name-sync session's Part 0 / ReMoM renames: P2 re-taken for mom131 (965f91b3) and ReMoM; the MoM mesh
+  rebuilt with all releases. Still WZD 2009 / MGC 725 MATCH, no holes, no conflicts; P0 ok for all 25 binaries.
+- Name rule 2 (Jim): MoO2 debug-symbol names for ORION2 and for MoM / MoO1 functions matched to SimTex shared code.
+  `function_mesh/moo2_names.py` writes in/moo2-names/<EXE>.moo2-names{,.review}.tsv + README.md. Shared code =
+  MoO2 WLIBS modules. Evidence per game in the README. MoM <-> MoO2 can't be byte-matched (Borland 16-bit vs Watcom
+  32-bit); MATCH there = mesh MATCH + same C name or ReMoM's own "MoO2 Module:" comment + calls check + one-to-one.

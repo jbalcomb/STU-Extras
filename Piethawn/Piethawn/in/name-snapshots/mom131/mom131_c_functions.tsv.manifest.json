@@ -1,0 +1,30 @@
+{
+  "project": "mom131",
+  "root": "C:\\STU\\devel\\mom131-bridge",
+  "commit": "965f91b3e6f6faaf17aa8c9617504f84180b35a8",
+  "tree_sha256": "dac39766d5570057a9631d26f500cf24c263dd49036e3de9c443d44fa57326b4",
+  "taken": "2026-11-27T13:03:50-05:00",
+  "folders": [
+    "src"
+  ],
+  "exclude": [],
+  "files": 165,
+  "parsers": {
+    "ctags": "Universal Ctags 6.2.0, Copyright (C) 2015-2025 Universal Ctags Team",
+    "tree_sitter": "tree-sitter 0.26.1, tree-sitter-c 0.24.2",
+    "libclang": "libclang 18.1.1"
+  },
+  "found": {
+    "rx_brace": 2250,
+    "rx_line": 1945,
+    "ctags": 2240,
+    "tree_sitter": 1945,
+    "libclang": 1945
+  },
+  "definitions": 2250,
+  "all_agree": 2240,
+  "in_if0": 0,
+  "tree_sitter_error_files": 5,
+  "libclang_stand_in_headers": [],
+  "libclang_fatal_files": {}
+}

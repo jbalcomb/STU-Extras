@@ -1,0 +1,35 @@
+{
+  "project": "remom",
+  "root": "C:\\STU\\devel\\ReMoM",
+  "commit": "53e8de6002bc50fffdae3b0e2bfda52dc7a235c8-dirty",
+  "tree_sha256": "b5f0d052914011008e7fc4803194607742df3087faf427fd5d186a7b54bbaea1",
+  "taken": "2026-11-27T13:04:54-05:00",
+  "folders": [
+    "MoM/src",
+    "MoX/src",
+    "STU/src",
+    "src"
+  ],
+  "exclude": [
+    "tests"
+  ],
+  "files": 351,
+  "parsers": {
+    "ctags": "Universal Ctags 6.2.0, Copyright (C) 2015-2025 Universal Ctags Team",
+    "tree_sitter": "tree-sitter 0.26.1, tree-sitter-c 0.24.2",
+    "libclang": "libclang 18.1.1"
+  },
+  "found": {
+    "rx_brace": 2467,
+    "rx_line": 2450,
+    "ctags": 2471,
+    "tree_sitter": 2473,
+    "libclang": 2462
+  },
+  "definitions": 2473,
+  "all_agree": 2424,
+  "in_if0": 2,
+  "tree_sitter_error_files": 24,
+  "libclang_stand_in_headers": [],
+  "libclang_fatal_files": {}
+}

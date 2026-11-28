@@ -1,0 +1,2251 @@
+file	name	kind	line	end	verdict	voters	missing	flags	rx_brace	rx_line	ctags	tree_sitter	libclang
+src/ail/AIL.ASM	read_CMOS	asm-proc	258		agreed	2			258	-	258	-	-
+src/ail/AIL.ASM	write_CMOS	asm-proc	274		agreed	2			274	-	274	-	-
+src/ail/AIL.ASM	RTC_set_freq	asm-proc	291		agreed	2			291	-	291	-	-
+src/ail/AIL.ASM	RTC_enable	asm-proc	313		agreed	2			313	-	313	-	-
+src/ail/AIL.ASM	RTC_disable	asm-proc	325		agreed	2			325	-	325	-	-
+src/ail/AIL.ASM	RTC_install	asm-proc	336		agreed	2			336	-	336	-	-
+src/ail/AIL.ASM	RTC_uninstall	asm-proc	370		agreed	2			370	-	370	-	-
+src/ail/AIL.ASM	find_proc	asm-proc	403		agreed	2			403	-	403	-	-
+src/ail/AIL.ASM	call_driver	asm-proc	436		agreed	2			436	-	436	-	-
+src/ail/AIL.ASM	API_timer	asm-proc	457		agreed	2			457	-	457	-	-
+src/ail/AIL.ASM	init_DDA_arrays	asm-proc	558		agreed	2			558	-	558	-	-
+src/ail/AIL.ASM	bios_caller	asm-proc	588		agreed	2			588	-	588	-	-
+src/ail/AIL.ASM	hook_timer_process	asm-proc	599		agreed	2			599	-	599	-	-
+src/ail/AIL.ASM	unhook_timer_process	asm-proc	641		agreed	2			641	-	641	-	-
+src/ail/AIL.ASM	set_PIT_divisor	asm-proc	672		agreed	2			672	-	672	-	-
+src/ail/AIL.ASM	set_PIT_period	asm-proc	693		agreed	2			693	-	693	-	-
+src/ail/AIL.ASM	ul_divide	asm-proc	714		agreed	2			714	-	714	-	-
+src/ail/AIL.ASM	program_timers	asm-proc	757		agreed	2			757	-	757	-	-
+src/ail/AIL.ASM	AIL_startup	asm-proc	824		agreed	2			824	-	824	-	-
+src/ail/AIL.ASM	AIL_shutdown	asm-proc	858		agreed	2			858	-	858	-	-
+src/ail/AIL.ASM	AIL_register_timer	asm-proc	890		agreed	2			890	-	890	-	-
+src/ail/AIL.ASM	AIL_release_timer_handle	asm-proc	949		agreed	2			949	-	949	-	-
+src/ail/AIL.ASM	AIL_release_all_timers	asm-proc	979		agreed	2			979	-	979	-	-
+src/ail/AIL.ASM	AIL_start_timer	asm-proc	995		agreed	2			995	-	995	-	-
+src/ail/AIL.ASM	AIL_start_all_timers	asm-proc	1012		agreed	2			1012	-	1012	-	-
+src/ail/AIL.ASM	AIL_stop_timer	asm-proc	1028		agreed	2			1028	-	1028	-	-
+src/ail/AIL.ASM	AIL_stop_all_timers	asm-proc	1045		agreed	2			1045	-	1045	-	-
+src/ail/AIL.ASM	AIL_set_timer_period	asm-proc	1061		agreed	2			1061	-	1061	-	-
+src/ail/AIL.ASM	AIL_set_timer_frequency	asm-proc	1094		agreed	2			1094	-	1094	-	-
+src/ail/AIL.ASM	AIL_set_timer_divisor	asm-proc	1108		agreed	2			1108	-	1108	-	-
+src/ail/AIL.ASM	AIL_interrupt_divisor	asm-proc	1133		agreed	2			1133	-	1133	-	-
+src/ail/AIL.ASM	AIL_register_driver	asm-proc	1151		agreed	2			1151	-	1151	-	-
+src/ail/AIL.ASM	AIL_release_driver_handle	asm-proc	1234		agreed	2			1234	-	1234	-	-
+src/ail/AIL.ASM	AIL_describe_driver	asm-proc	1262		agreed	2			1262	-	1262	-	-
+src/ail/AIL.ASM	AIL_detect_device	asm-proc	1274		agreed	2			1274	-	1274	-	-
+src/ail/AIL.ASM	AIL_init_driver	asm-proc	1282		agreed	2			1282	-	1282	-	-
+src/ail/AIL.ASM	AIL_shutdown_driver	asm-proc	1343		agreed	2			1343	-	1343	-	-
+src/ail/AIL.ASM	AIL_index_VOC_block	asm-proc	1372		agreed	2			1372	-	1372	-	-
+src/ail/AIL.ASM	AIL_register_sound_buffer	asm-proc	1380		agreed	2			1380	-	1380	-	-
+src/ail/AIL.ASM	AIL_format_sound_buffer	asm-proc	1388		agreed	2			1388	-	1388	-	-
+src/ail/AIL.ASM	AIL_sound_buffer_status	asm-proc	1396		agreed	2			1396	-	1396	-	-
+src/ail/AIL.ASM	AIL_play_VOC_file	asm-proc	1404		agreed	2			1404	-	1404	-	-
+src/ail/AIL.ASM	AIL_format_VOC_file	asm-proc	1412		agreed	2			1412	-	1412	-	-
+src/ail/AIL.ASM	AIL_VOC_playback_status	asm-proc	1420		agreed	2			1420	-	1420	-	-
+src/ail/AIL.ASM	AIL_start_digital_playback	asm-proc	1428		agreed	2			1428	-	1428	-	-
+src/ail/AIL.ASM	AIL_stop_digital_playback	asm-proc	1436		agreed	2			1436	-	1436	-	-
+src/ail/AIL.ASM	AIL_pause_digital_playback	asm-proc	1444		agreed	2			1444	-	1444	-	-
+src/ail/AIL.ASM	AIL_resume_digital_playback	asm-proc	1452		agreed	2			1452	-	1452	-	-
+src/ail/AIL.ASM	AIL_set_digital_playback_volume	asm-proc	1460		agreed	2			1460	-	1460	-	-
+src/ail/AIL.ASM	AIL_digital_playback_volume	asm-proc	1468		agreed	2			1468	-	1468	-	-
+src/ail/AIL.ASM	AIL_set_digital_playback_panpot	asm-proc	1476		agreed	2			1476	-	1476	-	-
+src/ail/AIL.ASM	AIL_digital_playback_panpot	asm-proc	1484		agreed	2			1484	-	1484	-	-
+src/ail/AIL.ASM	AIL_state_table_size	asm-proc	1492		agreed	2			1492	-	1492	-	-
+src/ail/AIL.ASM	AIL_register_sequence	asm-proc	1500		agreed	2			1500	-	1500	-	-
+src/ail/AIL.ASM	AIL_release_sequence_handle	asm-proc	1508		agreed	2			1508	-	1508	-	-
+src/ail/AIL.ASM	AIL_default_timbre_cache_size	asm-proc	1516		agreed	2			1516	-	1516	-	-
+src/ail/AIL.ASM	AIL_define_timbre_cache	asm-proc	1524		agreed	2			1524	-	1524	-	-
+src/ail/AIL.ASM	AIL_timbre_request	asm-proc	1532		agreed	2			1532	-	1532	-	-
+src/ail/AIL.ASM	AIL_install_timbre	asm-proc	1540		agreed	2			1540	-	1540	-	-
+src/ail/AIL.ASM	AIL_protect_timbre	asm-proc	1548		agreed	2			1548	-	1548	-	-
+src/ail/AIL.ASM	AIL_unprotect_timbre	asm-proc	1556		agreed	2			1556	-	1556	-	-
+src/ail/AIL.ASM	AIL_timbre_status	asm-proc	1564		agreed	2			1564	-	1564	-	-
+src/ail/AIL.ASM	AIL_start_sequence	asm-proc	1572		agreed	2			1572	-	1572	-	-
+src/ail/AIL.ASM	AIL_stop_sequence	asm-proc	1580		agreed	2			1580	-	1580	-	-
+src/ail/AIL.ASM	AIL_resume_sequence	asm-proc	1588		agreed	2			1588	-	1588	-	-
+src/ail/AIL.ASM	AIL_sequence_status	asm-proc	1596		agreed	2			1596	-	1596	-	-
+src/ail/AIL.ASM	AIL_relative_volume	asm-proc	1604		agreed	2			1604	-	1604	-	-
+src/ail/AIL.ASM	AIL_relative_tempo	asm-proc	1612		agreed	2			1612	-	1612	-	-
+src/ail/AIL.ASM	AIL_set_relative_volume	asm-proc	1620		agreed	2			1620	-	1620	-	-
+src/ail/AIL.ASM	AIL_set_relative_tempo	asm-proc	1628		agreed	2			1628	-	1628	-	-
+src/ail/AIL.ASM	AIL_beat_count	asm-proc	1636		agreed	2			1636	-	1636	-	-
+src/ail/AIL.ASM	AIL_measure_count	asm-proc	1644		agreed	2			1644	-	1644	-	-
+src/ail/AIL.ASM	AIL_branch_index	asm-proc	1652		agreed	2			1652	-	1652	-	-
+src/ail/AIL.ASM	AIL_controller_value	asm-proc	1660		agreed	2			1660	-	1660	-	-
+src/ail/AIL.ASM	AIL_set_controller_value	asm-proc	1668		agreed	2			1668	-	1668	-	-
+src/ail/AIL.ASM	AIL_channel_notes	asm-proc	1676		agreed	2			1676	-	1676	-	-
+src/ail/AIL.ASM	AIL_send_channel_voice_message	asm-proc	1684		agreed	2			1684	-	1684	-	-
+src/ail/AIL.ASM	AIL_send_sysex_message	asm-proc	1692		agreed	2			1692	-	1692	-	-
+src/ail/AIL.ASM	AIL_write_display	asm-proc	1700		agreed	2			1700	-	1700	-	-
+src/ail/AIL.ASM	AIL_install_callback	asm-proc	1708		agreed	2			1708	-	1708	-	-
+src/ail/AIL.ASM	AIL_cancel_callback	asm-proc	1716		agreed	2			1716	-	1716	-	-
+src/ail/AIL.ASM	AIL_lock_channel	asm-proc	1724		agreed	2			1724	-	1724	-	-
+src/ail/AIL.ASM	AIL_map_sequence_channel	asm-proc	1732		agreed	2			1732	-	1732	-	-
+src/ail/AIL.ASM	AIL_release_channel	asm-proc	1740		agreed	2			1740	-	1740	-	-
+src/ail/AIL.ASM	AIL_true_sequence_channel	asm-proc	1748		agreed	2			1748	-	1748	-	-
+src/ail/AIL.ASM	AIL_unhook	asm-proc	1863		agreed	2			1863	-	1863	-	-
+src/ail/AIL.ASM	AIL_hook	asm-proc	1897		agreed	2			1897	-	1897	-	-
+src/ail/AIL.ASM	sub_ptr	asm-proc	1928		agreed	2			1928	-	1928	-	-
+src/ail/AIL.ASM	block_type	asm-proc	1956		agreed	2			1956	-	1956	-	-
+src/ail/AIL.ASM	marker_num	asm-proc	1967		agreed	2			1967	-	1967	-	-
+src/ail/AIL.ASM	get_sample_rate	asm-proc	1980		agreed	2			1980	-	1980	-	-
+src/ail/AIL.ASM	DP_preformat	asm-proc	1994		agreed	2			1994	-	1994	-	-
+src/ail/AIL.ASM	CB_set_vect	asm-proc	2049		agreed	2			2049	-	2049	-	-
+src/ail/AIL.ASM	CB_play_VOC	asm-proc	2063		agreed	2			2063	-	2063	-	-
+src/ail/AIL.ASM	CB_play_buffer	asm-proc	2083		agreed	2			2083	-	2083	-	-
+src/ail/AIL.ASM	next_block	asm-proc	2109		agreed	2			2109	-	2109	-	-
+src/ail/AIL.ASM	next_buffer	asm-proc	2128		agreed	2			2128	-	2128	-	-
+src/ail/AIL.ASM	process_block	asm-proc	2145		agreed	2			2145	-	2145	-	-
+src/ail/AIL.ASM	process_buffer	asm-proc	2217		agreed	2			2217	-	2217	-	-
+src/ail/AIL.ASM	DMA_transfer	asm-proc	2239		agreed	2			2239	-	2239	-	-
+src/ail/AIL.ASM	xfer_chunk	asm-proc	2257		agreed	2			2257	-	2257	-	-
+src/ail/AIL.ASM	DP_describe_driver	asm-proc	2311		agreed	2			2311	-	2311	-	-
+src/ail/AIL.ASM	DP_detect_device	asm-proc	2356		agreed	2			2356	-	2356	-	-
+src/ail/AIL.ASM	DP_init_driver	asm-proc	2365		agreed	2			2365	-	2365	-	-
+src/ail/AIL.ASM	DP_shutdown_driver	asm-proc	2386		agreed	2			2386	-	2386	-	-
+src/ail/AIL.ASM	DP_index_VOC_blk	asm-proc	2403		agreed	2			2403	-	2403	-	-
+src/ail/AIL.ASM	DP_register_sb	asm-proc	2471		agreed	2			2471	-	2471	-	-
+src/ail/AIL.ASM	DP_get_sb_status	asm-proc	2501		agreed	2			2501	-	2501	-	-
+src/ail/AIL.ASM	DP_play_VOC_file	asm-proc	2512		agreed	2			2512	-	2512	-	-
+src/ail/AIL.ASM	DP_format_VOC_file	asm-proc	2549		agreed	2			2549	-	2549	-	-
+src/ail/AIL.ASM	DP_format_sb	asm-proc	2621		agreed	2			2621	-	2621	-	-
+src/ail/AIL.ASM	DP_start_d_pb	asm-proc	2638		agreed	2			2638	-	2638	-	-
+src/ail/AIL.ASM	DP_stop_d_pb	asm-proc	2667		agreed	2			2667	-	2667	-	-
+src/ail/AIL.ASM	DP_get_VOC_status	asm-proc	2686		agreed	2			2686	-	2686	-	-
+src/magic/CREDITS.C	Draw_Credits	c-def	69	124	agreed	5			69	69	69	69	69
+src/magic/CREDITS.C	Init_Credits	c-def	127	133	agreed	5			127	127	127	127	127
+src/magic/GAMESTRT.C	Init_Computer_Players	c-def	114	132	agreed	5			114	114	114	114	114
+src/magic/GAMESTRT.C	Init_Runtime	c-def	137	157	agreed	5			137	137	137	137	137
+src/magic/GAMESTRT.C	Init_Diplomatic_Relations	c-def	163	224	agreed	5			163	163	163	163	163
+src/magic/GAMESTRT.C	Initialize_Items	c-def	227	235	agreed	5			227	227	227	227	227
+src/magic/GAMESTRT.C	Init_Summoning_Circle_And_Spell_Of_Mastery	c-def	239	252	agreed	5			239	239	239	239	239
+src/magic/GAMESTRT.C	Init_Magic_Personalities_Objectives	c-def	261	416	agreed	5			261	261	261	261	261
+src/magic/GAMESTRT.C	Init_CP_Strategy	c-def	420	436	agreed	5			420	420	420	420	420
+src/magic/GAMESTRT.C	Init_Players	c-def	442	503	agreed	5			442	442	442	442	442
+src/magic/GAMESTRT.C	Init_Computer_Players_Wizard_Profile	c-def	511	774	agreed	5			511	511	511	511	511
+src/magic/GAMESTRT.C	Init_Computer_Players_Spell_Library	c-def	783	1076	agreed	5			783	783	783	783	783
+src/magic/GAMESTRT.C	Initialize_Events	c-def	1079	1100	agreed	5			1079	1079	1079	1079	1079
+src/magic/GAMESTRT.C	Init_Heroes	c-def	1108	1291	agreed	5			1108	1108	1108	1108	1108
+src/magic/GAMESTRT.C	Initialize_Messages	c-def	1294	1306	agreed	5			1294	1294	1294	1294	1294
+src/magic/GAMESTRT.C	Hero_Slot_Types_MGC	c-def	1311	1330	agreed	5			1311	1311	1311	1311	1311
+src/magic/GAMESTRT.C	Consolidate_Spell_Book_Realms	c-def	1335	1409	agreed	5			1335	1335	1335	1335	1335
+src/magic/GAMESTRT.C	Player_Base_Casting_Skill	c-def	1413	1430	agreed	5			1413	1413	1413	1413	1413
+src/magic/GAMESTRT.C	Get_Weighted_Choice	c-def	1434	1461	agreed	5			1434	1434	1434	1434	1434
+src/magic/INTRO.C	Draw_Logos	c-def	35	142	agreed	5			35	35	35	35	35
+src/magic/INTRO.C	Intro_Fade_Out_2	c-def	145	155	agreed	5			145	145	145	145	145
+src/magic/INTRO.C	Intro_Fade_Out_10	c-def	158	168	agreed	5			158	158	158	158	158
+src/magic/INTRO.C	Intro_Fade_Out_20	c-def	171	181	agreed	5			171	171	171	171	171
+src/magic/INTRO.C	Intro_Fade_In_2	c-def	184	194	agreed	5			184	184	184	184	184
+src/magic/INTRO.C	Intro_Fade_In_50	c-def	197	207	agreed	5			197	197	197	197	197
+src/magic/MAGIC.C	main	c-def	815	1030	agreed	5			815	815	815	815	815
+src/magic/MAGIC.C	Play_Standard_Click	c-def	1033	1035	agreed	5			1033	1033	1033	1033	1033
+src/magic/MAGIC.C	Main_Menu_Screen_Control	c-def	1039	1085	agreed	5			1039	1039	1039	1039	1039
+src/magic/MAGIC.C	Load_MGC_Resources	c-def	1088	1104	agreed	5			1088	1088	1088	1088	1088
+src/magic/MAGIC.C	Main_Menu_Screen	c-def	1108	1273	agreed	5			1108	1108	1108	1108	1108
+src/magic/MAGIC.C	Main_Menu_Screen_Draw	c-def	1276	1331	agreed	5			1276	1276	1276	1276	1276
+src/magic/MAGIC.C	Load_TERRSTAT	c-def	1334	1337	agreed	5			1334	1334	1334	1334	1334
+src/magic/MAGIC.C	Load_SPELLDAT	c-def	1340	1343	agreed	5			1340	1340	1340	1340	1340
+src/magic/MAGIC.C	UU_HLP_Load_MainMenu	c-def	1346	1350	agreed	5			1346	1346	1346	1346	1346
+src/magic/NEWGAME.C	Newgame_Control	c-def	217	289	agreed	5			217	217	217	217	217
+src/magic/NEWGAME.C	GAME_WizardsLaunch__WIP	c-def	293	303	agreed	5			293	293	293	293	293
+src/magic/NEWGAME.C	Screen_Load_Game	c-def	308	413	agreed	5			308	308	308	308	308
+src/magic/NEWGAME.C	LoadGame_Redraw	c-def	417	467	agreed	5			417	417	417	417	417
+src/magic/NEWGAME.C	Newgame_Screen_0	c-def	472	579	agreed	5			472	472	472	472	472
+src/magic/NEWGAME.C	Newgame_Screen_0_Draw	c-def	583	654	agreed	5			583	583	583	583	583
+src/magic/NEWGAME.C	Randomize_Book_Heights	c-def	658	673	agreed	5			658	658	658	658	658
+src/magic/NEWGAME.C	Newgame_Screen_1	c-def	677	744	agreed	5			677	677	677	677	677
+src/magic/NEWGAME.C	Newgame_Screen_1_2_Draw	c-def	748	836	agreed	5			748	748	748	748	748
+src/magic/NEWGAME.C	Newgame_Screen_2	c-def	839	891	agreed	5			839	839	839	839	839
+src/magic/NEWGAME.C	Newgame_Screen_3	c-def	894	919	agreed	5			894	894	894	894	894
+src/magic/NEWGAME.C	Newgame_Screen_3_Draw	c-def	922	943	agreed	5			922	922	922	922	922
+src/magic/NEWGAME.C	Newgame_Screen_7	c-def	946	1013	agreed	5			946	946	946	946	946
+src/magic/NEWGAME.C	Newgame_Screen_7_Draw	c-def	1017	1057	agreed	5			1017	1017	1017	1017	1017
+src/magic/NEWGAME.C	Newgame_Screen_6	c-def	1061	1164	agreed	5			1061	1061	1061	1061	1061
+src/magic/NEWGAME.C	Newgame_Screen_6_Draw	c-def	1168	1248	agreed	5			1168	1168	1168	1168	1168
+src/magic/NEWGAME.C	Draw_Special_Abilities_String	c-def	1252	1295	agreed	5			1252	1252	1252	1252	1252
+src/magic/NEWGAME.C	Draw_Default_Bookshelf	c-def	1298	1343	agreed	5			1298	1298	1298	1298	1298
+src/magic/NEWGAME.C	Newgame_Screen_4	c-def	1350	1546	agreed	5			1350	1350	1350	1350	1350
+src/magic/NEWGAME.C	Newgame_Screen_4_Draw	c-def	1555	1829	agreed	5			1555	1555	1555	1555	1555
+src/magic/NEWGAME.C	Newgame_Screen_5	c-def	1837	2050	agreed	5			1837	1837	1837	1837	1837
+src/magic/NEWGAME.C	Newgame_Screen_5_Spell_Fields	c-def	2054	2122	agreed	5			2054	2054	2054	2054	2054
+src/magic/NEWGAME.C	Newgame_Screen_5_Draw	c-def	2126	2189	agreed	5			2126	2126	2126	2126	2126
+src/magic/NEWGAME.C	Newgame_Screen_5_Draw_Spells	c-def	2194	2393	agreed	5			2194	2194	2194	2194	2194
+src/magic/NEWGAME.C	Human_Player_Wizard_Profile	c-def	2398	2470	agreed	5			2398	2398	2398	2398	2398
+src/magic/NEWGAME.C	Fade_Out	c-def	2473	2483	agreed	5			2473	2473	2473	2473	2473
+src/magic/NEWGAME.C	Fade_In	c-def	2486	2496	agreed	5			2486	2486	2486	2486	2486
+src/magic/NEWGAME.C	Help_Load_LoadGame	c-def	2499	2503	agreed	5			2499	2499	2499	2499	2499
+src/magic/NEWGAME.C	Set_Newgame_Screen_0_Help_List	c-def	2506	2510	agreed	5			2506	2506	2506	2506	2506
+src/magic/NEWGAME.C	Set_Newgame_Screen_7_Help_List	c-def	2513	2517	agreed	5			2513	2513	2513	2513	2513
+src/magic/NEWGAME.C	Set_Newgame_Screen_2_Help_List	c-def	2520	2524	agreed	5			2520	2520	2520	2520	2520
+src/magic/NEWGAME.C	Set_Newgame_Screen_1_Help_List	c-def	2527	2533	agreed	5			2527	2527	2527	2527	2527
+src/magic/NEWGAME.C	Set_Newgame_Screen_4_Help_List	c-def	2536	2540	agreed	5			2536	2536	2536	2536	2536
+src/magic/NEWGAME.C	Set_Newgame_Screen_6_Help_List	c-def	2543	2547	agreed	5			2543	2543	2543	2543	2543
+src/magic/NEWGAME.C	Add_Comma_Or_And_MGC	c-def	2550	2558	agreed	5			2550	2550	2550	2550	2550
+src/magic/NEWGAME.C	s01p12_empty_function	c-def	2561	2563	agreed	5			2561	2561	2561	2561	2561
+src/magic/NEWGAME.C	s01p11_empty_function	c-def	2566	2568	agreed	5			2566	2566	2566	2566	2566
+src/magic/NEWGAME.C	PageFlip_FX	c-def	2571	2574	agreed	5			2571	2571	2571	2571	2571
+src/magic/REGIONS.C	Build_Connectivity_Graph	c-def	16	168	agreed	5			16	16	16	16	16
+src/magic/WORLDGEN.C	Init_New_Game	c-def	131	209	agreed	5			131	131	131	131	131
+src/magic/WORLDGEN.C	Set_Upper_Lair_Guardian_Count	c-def	235	243	agreed	5			235	235	235	235	235
+src/magic/WORLDGEN.C	Extend_Islands	c-def	250	337	agreed	5			250	250	250	250	250
+src/magic/WORLDGEN.C	Generate_Towers	c-def	343	380	agreed	5			343	343	343	343	343
+src/magic/WORLDGEN.C	Generate_Home_Cities	c-def	390	691	agreed	5			390	390	390	390	390
+src/magic/WORLDGEN.C	Init_Landmasses	c-def	694	704	agreed	5			694	694	694	694	694
+src/magic/WORLDGEN.C	Rebalance_Node_Types	c-def	709	785	agreed	5			709	709	709	709	709
+src/magic/WORLDGEN.C	Generate_Climate_Terrain_Types	c-def	791	876	agreed	5			791	791	791	791	791
+src/magic/WORLDGEN.C	Translate_Heightmap_To_Base_Terrain_Types	c-def	880	920	agreed	5			880	880	880	880	880
+src/magic/WORLDGEN.C	Generate_Landmasses	c-def	926	1032	agreed	5			926	926	926	926	926
+src/magic/WORLDGEN.C	Generate_Nodes	c-def	1037	1124	agreed	5			1037	1037	1037	1037	1037
+src/magic/WORLDGEN.C	Make_Aura	c-def	1128	1174	agreed	5			1128	1128	1128	1128	1128
+src/magic/WORLDGEN.C	Aura_Overlap	c-def	1177	1200	agreed	5			1177	1177	1177	1177	1177
+src/magic/WORLDGEN.C	Set_Node_Type	c-def	1205	1239	agreed	5			1205	1205	1205	1205	1205
+src/magic/WORLDGEN.C	Build_Landmass	c-def	1243	1314	agreed	5			1243	1243	1243	1243	1243
+src/magic/WORLDGEN.C	Generate_Lairs	c-def	1320	1380	agreed	5			1320	1320	1320	1320	1320
+src/magic/WORLDGEN.C	Create_Lair	c-def	1389	1625	agreed	5			1389	1389	1389	1389	1389
+src/magic/WORLDGEN.C	Pick_Creature_Of_Realm	c-def	1629	1642	agreed	5			1629	1629	1629	1629	1629
+src/magic/WORLDGEN.C	Desert_Autotile	c-def	1650	1707	agreed	5			1650	1650	1650	1650	1650
+src/magic/WORLDGEN.C	Simtex_Autotiling	c-def	1715	1910	agreed	5			1715	1715	1715	1715	1715
+src/magic/WORLDGEN.C	Shuffle_Terrains	c-def	1916	2008	agreed	5			1916	1916	1916	1916	1916
+src/magic/WORLDGEN.C	Generate_River	c-def	2015	2137	agreed	5			2015	2015	2015	2015	2015
+src/magic/WORLDGEN.C	River_Autotile	c-def	2144	2651	agreed	5			2144	2144	2144	2144	2144
+src/magic/WORLDGEN.C	Generate_Neutral_Cities	c-def	2669	2985	agreed	5			2669	2669	2669	2669	2669
+src/magic/WORLDGEN.C	Random_City_Name_By_Race_NewGame	c-def	2990	3014	agreed	5			2990	2990	2990	2990	2990
+src/magic/WORLDGEN.C	Generate_Roads	c-def	3020	3082	agreed	5			3020	3020	3020	3020	3020
+src/magic/WORLDGEN.C	Build_Connectivity_Graphs	c-def	3086	3091	agreed	5			3086	3086	3086	3086	3086
+src/magic/WORLDGEN.C	Generate_Terrain_Specials	c-def	3098	3182	agreed	5			3098	3098	3098	3098	3098
+src/magic/WORLDGEN.C	Desert_Terrain_Special	c-def	3185	3214	agreed	5			3185	3185	3185	3185	3185
+src/magic/WORLDGEN.C	Hills_Terrain_Special	c-def	3218	3269	agreed	5			3218	3218	3218	3218	3218
+src/magic/WORLDGEN.C	Mountain_Terrain_Special	c-def	3273	3326	agreed	5			3273	3273	3273	3273	3273
+src/magic/WORLDGEN.C	Init_Square_Explored	c-def	3331	3369	agreed	5			3331	3331	3331	3331	3331
+src/magic/WORLDGEN.C	Set_Square_Explored_Bits	c-def	3372	3376	agreed	5			3372	3372	3372	3372	3372
+src/magic/WORLDGEN.C	Movement_Mode_Cost_Maps	c-def	3380	3414	agreed	5			3380	3380	3380	3380	3380
+src/magic/WORLDGEN.C	Square_Is_Bad_River_Mouth	c-def	3417	3425	agreed	5			3417	3417	3417	3417	3417
+src/magic/WORLDGEN.C	Draw_Building_The_Worlds	c-def	3429	3443	agreed	5			3429	3429	3429	3429	3429
+src/magic/WORLDGEN.C	Create_Unit_NewGame	c-def	3450	3496	agreed	5			3450	3450	3450	3450	3450
+src/magic/WORLDGEN.C	Animate_Oceans	c-def	3500	3516	agreed	5			3500	3500	3500	3500	3500
+src/magic/WORLDGEN.C	Square_Is_Ocean_NewGame	c-def	3520	3536	agreed	5			3520	3520	3520	3520	3520
+src/magic/WORLDGEN.C	Square_Is_Node_NewGame	c-def	3539	3548	agreed	5			3539	3539	3539	3539	3539
+src/magic/WORLDGEN.C	Square_Has_Tower_NewGame	c-def	3551	3560	agreed	5			3551	3551	3551	3551	3551
+src/magic/WORLDGEN.C	Square_Is_Forest_NewGame	c-def	3563	3571	agreed	5			3563	3563	3563	3563	3563
+src/magic/WORLDGEN.C	Square_Is_River_NewGame	c-def	3575	3590	agreed	5			3575	3575	3575	3575	3575
+src/magic/WORLDGEN.C	Square_Is_River_Mouth_NewGame	c-def	3595	3607	agreed	5			3595	3595	3595	3595	3595
+src/magic/WORLDGEN.C	Square_Is_Shore_NewGame	c-def	3610	3624	agreed	5			3610	3610	3610	3610	3610
+src/magic/WORLDGEN.C	Square_Is_Mountain_NewGame	c-def	3627	3635	agreed	5			3627	3627	3627	3627	3627
+src/magic/WORLDGEN.C	Square_Is_Hills_NewGame	c-def	3638	3646	agreed	5			3638	3638	3638	3638	3638
+src/magic/WORLDGEN.C	Square_Is_Swamp_NewGame	c-def	3649	3657	agreed	5			3649	3649	3649	3649	3649
+src/magic/WORLDGEN.C	Square_Is_Desert_NewGame	c-def	3660	3668	agreed	5			3660	3660	3660	3660	3660
+src/magic/WORLDGEN.C	Square_Is_Grassland_NewGame	c-def	3671	3679	agreed	5			3671	3671	3671	3671	3671
+src/magic/WORLDGEN.C	Square_Food2_NewGame	c-def	3685	3764	agreed	5			3685	3685	3685	3685	3685
+src/magic/WORLDGEN.C	City_Maximum_Size_NewGame	c-def	3767	3780	agreed	5			3767	3767	3767	3767	3767
+src/magic/WORLDGEN.C	Get_Useable_City_Area_NewGame	c-def	3784	3817	agreed	5			3784	3784	3784	3784	3784
+src/magic/WORLDGEN.C	o51p54_empty_function	c-def	3820	3822	agreed	5			3820	3820	3820	3820	3820
+src/wizards/ADVISORS.C	Advisor_Screen	c-def	106	194	agreed	5			106	106	106	106	106
+src/wizards/ADVISORS.C	TaxCollector_Window	c-def	197	260	agreed	5			197	197	197	197	197
+src/wizards/ADVISORS.C	Powergraph_Screen	c-def	263	299	agreed	5			263	263	263	263	263
+src/wizards/ADVISORS.C	Powergraph_Screen_Draw	c-def	305	417	agreed	5			305	305	305	305	305
+src/wizards/ADVISORS.C	Powergraph_Draw_Wizard_History	c-def	422	457	agreed	5			422	422	422	422	422
+src/wizards/ADVISORS.C	Status_Screen	c-def	460	504	agreed	5			460	460	460	460	460
+src/wizards/ADVISORS.C	Status_Screen_Draw	c-def	509	574	agreed	5			509	509	509	509	509
+src/wizards/ADVISORS.C	Cartographer_Screen	c-def	578	639	agreed	5			578	578	578	578	578
+src/wizards/ADVISORS.C	Cartographer_Screen_Draw	c-def	643	694	agreed	5			643	643	643	643	643
+src/wizards/ADVISORS.C	Cartograph_Screen_Draw_Map	c-def	700	809	agreed	5			700	700	700	700	700
+src/wizards/ADVISORS.C	Grand_Vizier_Window	c-def	813	820	agreed	5			813	813	813	813	813
+src/wizards/AIDIPLO.C	NPC_Diplo_s74420	c-def	45	169	agreed	5			45	45	45	45	45
+src/wizards/AIDIPLO.C	DIPL_HumanWarOrPeace	c-def	178	231	agreed	5			178	178	178	178	178
+src/wizards/AIDIPLO.C	Modifier_Diplomacy_Adjustments	c-def	236	282	agreed	5			236	236	236	236	236
+src/wizards/AIDIPLO.C	s88p04_empty_function	c-def	285	288	agreed	5			285	285	285	285	285
+src/wizards/AIDIPLO.C	Army_Strength_Random_Difference__NIU	c-def	292	321	agreed	5			292	292	292	292	292
+src/wizards/AIDIPLO.C	Population_Random_Difference__NIU	c-def	324	349	agreed	5			324	324	324	324	324
+src/wizards/AINEUTRL.C	NPC_Excess_Garrison	c-def	64	103	agreed	5			64	64	64	64	64
+src/wizards/AINEUTRL.C	Make_Monsters	c-def	110	185	agreed	5			110	110	110	110	110
+src/wizards/AINEUTRL.C	Make_Raiders	c-def	192	282	agreed	5			192	192	192	192	192
+src/wizards/AINEUTRL.C	NPC_Destinations	c-def	288	379	agreed	5			288	288	288	288	288
+src/wizards/AINEUTRL.C	Allocate_AI_Data	c-def	382	402	agreed	5			382	382	382	382	382
+src/wizards/AINEUTRL.C	AI_Evaluate_Magic_Power_Strategy	c-def	409	468	agreed	5			409	409	409	409	409
+src/wizards/AINEUTRL.C	AI_Evaluate_Hostility	c-def	479	526	agreed	5			479	479	479	479	479
+src/wizards/AINEUTRL.C	Build_NPC_Stacks	c-def	531	574	agreed	5			531	531	531	531	531
+src/wizards/AIORDERS.C	AI_Stack_Release	c-def	96	115	agreed	5			96	96	96	96	96
+src/wizards/AIORDERS.C	AI_Stack_Order_Purify	c-def	118	132	agreed	5			118	118	118	118	118
+src/wizards/AIORDERS.C	AI_Stack_Order_Wait	c-def	135	155	agreed	5			135	135	135	135	135
+src/wizards/AIORDERS.C	AI_Stack_Order_Meld_Or_Patrol	c-def	158	177	agreed	5			158	158	158	158	158
+src/wizards/AIORDERS.C	AI_Stack_Order_Patrol_All	c-def	180	193	agreed	5			180	180	180	180	180
+src/wizards/AIORDERS.C	AI_Stack_Order_Plane_Shift	c-def	196	215	agreed	5			196	196	196	196	196
+src/wizards/AIORDERS.C	AI_Stack_Order_Settlers_Go	c-def	220	256	agreed	5			220	220	220	220	220
+src/wizards/AIORDERS.C	AI_Stack_Order_Send_N	c-def	259	284	agreed	5			259	259	259	259	259
+src/wizards/AIORDERS.C	AI_Stack_Order_Send_Water_Capable	c-def	288	311	agreed	5			288	288	288	288	288
+src/wizards/AIORDERS.C	AI_Stack_Order_Settler_Escort	c-def	314	345	agreed	5			314	314	314	314	314
+src/wizards/AIORDERS.C	AI_Stack_Order_Send_Combat_N	c-def	348	372	agreed	5			348	348	348	348	348
+src/wizards/AIORDERS.C	AI_Stack_Set_Destination	c-def	376	410	agreed	5			376	376	376	376	376
+src/wizards/AIORDERS.C	AI_Stack_Order_Engineers_Go	c-def	413	434	agreed	5			413	413	413	413	413
+src/wizards/AIORDERS.C	AI_Stack_Order_Disembark	c-def	437	456	agreed	5			437	437	437	437	437
+src/wizards/AIORDERS.C	AI_Stack_Order_Fill_To_9	c-def	460	487	agreed	5			460	460	460	460	460
+src/wizards/AIORDERS.C	AI_Stack_Order_Meld_Plus_Escort	c-def	490	529	agreed	5			490	490	490	490	490
+src/wizards/AIORDERS.C	AI_Stack_Order_Build_Road	c-def	532	555	agreed	5			532	532	532	532	532
+src/wizards/AIORDERS.C	AI_Stack_Order_Send_NonSettlers_N	c-def	558	580	agreed	5			558	558	558	558	558
+src/wizards/AIORDERS.C	AI_Stack_Set_Boats_Goto	c-def	583	602	agreed	5			583	583	583	583	583
+src/wizards/AIORDERS.C	sub_F60F4	c-def	605	631	agreed	5			605	605	605	605	605
+src/wizards/AIORDERS.C	Next_Nearest_Ferry_Square	c-def	635	676	agreed	5			635	635	635	635	635
+src/wizards/AIORDERS.C	sub_F6316	c-def	680	723	agreed	5			680	680	680	680	680
+src/wizards/AIORDERS.C	Adjacent_Land_Square	c-def	726	749	agreed	5			726	726	726	726	726
+src/wizards/AIORDERS.C	AI_Find_Unclaimed_Landmass_Tile	c-def	754	813	agreed	5			754	754	754	754	754
+src/wizards/AIORDERS.C	AI_Tile_Enemy_Strength	c-def	817	833	agreed	5			817	817	817	817	817
+src/wizards/AIORDERS.C	AI_Enemy_Stack_On_Landmass	c-def	836	844	agreed	5			836	836	836	836	836
+src/wizards/AIORDERS.C	AI_Find_City_For_Node_Spirit	c-def	849	869	agreed	5			849	849	849	849	849
+src/wizards/AIORDERS.C	AI_Landmass_Has_Free_Node	c-def	873	911	agreed	5			873	873	873	873	873
+src/wizards/AIORDERS.C	AI_Find_Landing_Tile	c-def	916	956	agreed	5			916	916	916	916	916
+src/wizards/AIORDERS.C	AI_Stack_Unit_Count	c-def	959	975	agreed	5			959	959	959	959	959
+src/wizards/AIORDERS.C	AI_Units_Near_Tile	c-def	978	992	agreed	5			978	978	978	978	978
+src/wizards/AIORDERS.C	Adjacent_Free_Square	c-def	996	1047	agreed	5			996	996	996	996	996
+src/wizards/AIORDERS.C	Make_Monster_List	c-def	1051	1071	agreed	5			1051	1051	1051	1051	1051
+src/wizards/AIORDERS.C	AI_Stack_Can_Mobilize	c-def	1076	1111	agreed	5			1076	1076	1076	1076	1076
+src/wizards/AIORDERS.C	AI_Evaluate_Continents	c-def	1126	1368	agreed	5			1126	1126	1126	1126	1126
+src/wizards/AIORDERS.C	AI_Evaluation_Map	c-def	1374	1439	agreed	5			1374	1374	1374	1374	1374
+src/wizards/AIORDERS.C	AI_Choose_War_Landmass	c-def	1451	1604	agreed	5			1451	1451	1451	1451	1451
+src/wizards/AIORDERS.C	Player_Clear_All_Unit_Orders	c-def	1608	1617	agreed	5			1608	1608	1608	1608	1608
+src/wizards/AIPROD.C	Player_All_Colony_Autobuild	c-def	37	60	agreed	5			37	37	37	37	37
+src/wizards/AIPROD.C	Player_Colony_Autobuild_CP	c-def	73	220	agreed	5			73	73	73	73	73
+src/wizards/AIPROD.C	Player_Colony_Autobuild_NP	c-def	224	271	agreed	5			224	224	224	224	224
+src/wizards/AIPROD.C	AI_Player_City_Buy_Production	c-def	275	288	agreed	5			275	275	275	275	275
+src/wizards/AIPROD.C	Player_Colony_Autobuild_HP	c-def	297	422	agreed	5			297	297	297	297	297
+src/wizards/AISPELL.C	AI_Spell_Research_Select	c-def	143	263	agreed	5			143	143	143	143	143
+src/wizards/AISPELL.C	AI_Spell_Select	c-def	269	323	agreed	5			269	269	269	269	269
+src/wizards/AISPELL.C	AI_Select_Spell_Group	c-def	339	611	agreed	5			339	339	339	339	339
+src/wizards/AISPELL.C	AI_Compute_Spells_Info	c-def	616	644	agreed	5			616	616	616	616	616
+src/wizards/AISPELL.C	AI_Select_Spell_Group_Summon	c-def	656	932	agreed	5			656	656	656	656	656
+src/wizards/AISPELL.C	AI_Select_Spell_Group_Unit_Enchantment	c-def	939	1152	agreed	5			939	939	939	939	939
+src/wizards/AISPELL.C	AI_Select_Spell_Group_Suppression	c-def	1158	1203	agreed	5			1158	1158	1158	1158	1158
+src/wizards/AISPELL.C	AI_Select_Spell_Group_Global	c-def	1209	1326	agreed	5			1209	1209	1209	1209	1209
+src/wizards/AISPELL.C	AI_Select_Spell_Group_Attack	c-def	1334	1455	agreed	5			1334	1334	1334	1334	1334
+src/wizards/AISPELL.C	AI_Select_Spell_Group_City_Enchantment	c-def	1461	1585	agreed	5			1461	1461	1461	1461	1461
+src/wizards/AISPELL.C	SPL_IsLifeSupressed	c-def	1588	1596	agreed	5			1588	1588	1588	1588	1588
+src/wizards/AISPELL.C	SPL_IsChsSuppressed	c-def	1599	1610	agreed	5			1599	1599	1599	1599	1599
+src/wizards/AISPELL.C	SPL_IsDthSuppressed	c-def	1613	1624	agreed	5			1613	1613	1613	1613	1613
+src/wizards/AISPELL.C	CRP_SPL_IsNatSuppressed	c-def	1628	1636	agreed	5			1628	1628	1628	1628	1628
+src/wizards/AISPELL.C	AI_Select_Spell_Group_Disenchant	c-def	1639	1649	agreed	5			1639	1639	1639	1639	1639
+src/wizards/AISPELL.C	AI_Select_Spell_Group_Disjunction	c-def	1652	1662	agreed	5			1652	1652	1652	1652	1652
+src/wizards/AISPELL.C	AITP_Wall_Of_Stone	c-def	1665	1684	agreed	5			1665	1665	1665	1665	1665
+src/wizards/AISPELL.C	AITP_Transmute	c-def	1690	1738	agreed	5			1690	1690	1690	1690	1690
+src/wizards/AISPELL.C	AITP_Change_Terrain	c-def	1742	1789	agreed	5			1742	1742	1742	1742	1742
+src/wizards/AISPELL.C	AITP_Move_Fortress	c-def	1794	1818	agreed	5			1794	1794	1794	1794	1794
+src/wizards/AISPELL.C	AITP_Flying_Fortress	c-def	1823	1842	agreed	5			1823	1823	1823	1823	1823
+src/wizards/AISPELL.C	AITP_Earth_Gate	c-def	1845	1863	agreed	5			1845	1845	1845	1845	1845
+src/wizards/AISPELL.C	AITP_Gaias_Blessing	c-def	1866	1884	agreed	5			1866	1866	1866	1866	1866
+src/wizards/AISPELL.C	AITP_Wall_Of_Fire	c-def	1887	1905	agreed	5			1887	1887	1887	1887	1887
+src/wizards/AISPELL.C	AITP_Wall_Of_Darkness	c-def	1908	1926	agreed	5			1908	1908	1908	1908	1908
+src/wizards/AISPELL.C	AITP_Heavenly_Light	c-def	1929	1947	agreed	5			1929	1929	1929	1929	1929
+src/wizards/AISPELL.C	AITP_Altar_Of_Battle	c-def	1950	1968	agreed	5			1950	1950	1950	1950	1950
+src/wizards/AISPELL.C	AITP_Stream_Of_Life	c-def	1971	1989	agreed	5			1971	1971	1971	1971	1971
+src/wizards/AISPELL.C	AITP_Inspirations	c-def	1992	2010	agreed	5			1992	1992	1992	1992	1992
+src/wizards/AISPELL.C	AITP_Prosperity	c-def	2013	2031	agreed	5			2013	2013	2013	2013	2013
+src/wizards/AISPELL.C	AITP_Astral_Gate	c-def	2034	2052	agreed	5			2034	2034	2034	2034	2034
+src/wizards/AISPELL.C	AITP_Dark_Rituals	c-def	2056	2076	agreed	5			2056	2056	2056	2056	2056
+src/wizards/AISPELL.C	AITP_Cloud_Of_Shadow	c-def	2080	2099	agreed	5			2080	2080	2080	2080	2080
+src/wizards/AISPELL.C	AITP_Spell_Ward	c-def	2104	2171	agreed	5			2104	2104	2104	2104	2104
+src/wizards/AISPELL.C	AITP_Consecration	c-def	2175	2201	agreed	5			2175	2175	2175	2175	2175
+src/wizards/AISPELL.C	DBG_Disp_PSTR_Known_Spells	c-def	2204	2223	agreed	5			2204	2204	2204	2204	2204
+src/wizards/AISPELL.C	Cast_Spell_Target_Error	c-def	2226	2233	agreed	5			2226	2226	2226	2226	2226
+src/wizards/AISPELL.C	AI_Sanity_Check_Overland_Enchantments	c-def	2240	2279	agreed	5			2240	2240	2240	2240	2240
+src/wizards/AISPELL.C	AITP_City_Enchantment	c-def	2289	2391	agreed	5			2289	2289	2289	2289	2289
+src/wizards/AISPELL.C	AI_Has_Targetable_City	c-def	2394	2402	agreed	5			2394	2394	2394	2394	2394
+src/wizards/AISPELL.C	AITP_Unit_Enchantment	c-def	2409	2488	agreed	5			2409	2409	2409	2409	2409
+src/wizards/AISPELL.C	Select_Unit_For_Enchantment	c-def	2498	2562	agreed	5			2498	2498	2498	2498	2498
+src/wizards/AISPELL.C	AITP_Node	c-def	2569	2594	agreed	5			2569	2569	2569	2569	2569
+src/wizards/AISPELL.C	AITP_Disjunction	c-def	2601	2795	agreed	5			2601	2601	2601	2601	2601
+src/wizards/AISPELL.C	Get_Map_Square_Target_For_Spell	c-def	2801	2826	agreed	5			2801	2801	2801	2801	2801
+src/wizards/AISPELL.C	AITP_Attack_Stack	c-def	2833	2892	agreed	5			2833	2833	2833	2833	2833
+src/wizards/AISPELL.C	AITP_Floating_Island	c-def	2898	2974	agreed	5			2898	2898	2898	2898	2898
+src/wizards/AISPELL.C	AITP_Enchant_Road	c-def	2981	3024	agreed	5			2981	2981	2981	2981	2981
+src/wizards/AISPELL.C	AITP_Disenchant	c-def	3031	3097	agreed	5			3031	3031	3031	3031	3031
+src/wizards/AISPELL.C	AITP_Attack_Terrain	c-def	3104	3159	agreed	5			3104	3104	3104	3104	3104
+src/wizards/AISPELL.C	AITP_Corruption	c-def	3164	3218	agreed	5			3164	3164	3164	3164	3164
+src/wizards/AISPELL.C	AITP_Plane_Shift	c-def	3223	3260	agreed	5			3223	3223	3223	3223	3223
+src/wizards/AISPELL.C	AITP_Natures_Cures	c-def	3264	3288	agreed	5			3264	3264	3264	3264	3264
+src/wizards/AISPELL.C	AITP_Attack_Wizard	c-def	3295	3309	agreed	5			3295	3295	3295	3295	3295
+src/wizards/AISPELL.C	AITP_Spell_Ward_Wrapper	c-def	3312	3315	agreed	5			3312	3312	3312	3312	3312
+src/wizards/AISPELL.C	AI_Has_More_Myrror_Cities	c-def	3320	3346	agreed	5			3320	3320	3320	3320	3320
+src/wizards/AISPELL.C	Square_Is_Legal_For_Floating_Island	c-def	3351	3375	agreed	5			3351	3351	3351	3351	3351
+src/wizards/AISPELL.C	AITP_Summoning_Circle	c-def	3381	3462	agreed	5			3381	3381	3381	3381	3381
+src/wizards/AISPELL.C	Player_Summon_City_Is_Fortress_City	c-def	3466	3487	agreed	5			3466	3466	3466	3466	3466
+src/wizards/AISTUB.C	s146p1_empty_function	c-def	7	9	agreed	5			7	7	7	7	7
+src/wizards/AISTUB.C	s146p2_empty_function	c-def	12	14	agreed	5			12	12	12	12	12
+src/wizards/AISTUB.C	s146p3_empty_function	c-def	17	19	agreed	5			17	17	17	17	17
+src/wizards/AISTUB.C	s146p4_empty_function	c-def	22	24	agreed	5			22	22	22	22	22
+src/wizards/AISTUB.C	s146p5_empty_function	c-def	27	29	agreed	5			27	27	27	27	27
+src/wizards/AISTUB.C	s146p6_empty_function	c-def	32	34	agreed	5			32	32	32	32	32
+src/wizards/AITURN.C	AI_Accept_Mercenaries	c-def	110	117	agreed	5			110	110	110	110	110
+src/wizards/AITURN.C	AI_Next_Turn	c-def	121	203	agreed	5			121	121	121	121	121
+src/wizards/AITURN.C	AI_Landmass_Values_And_Strengths	c-def	207	276	agreed	5			207	207	207	207	207
+src/wizards/AITURN.C	AI_Update_Magic_Power	c-def	285	372	agreed	5			285	285	285	285	285
+src/wizards/AITURN.C	Player_Knows_Spell	c-def	375	382	agreed	5			375	375	375	375	375
+src/wizards/AITURN.C	Player_Known_Spell_Count	c-def	385	397	agreed	5			385	385	385	385	385
+src/wizards/AITURN.C	AI_Player_Calculate_Target_Values	c-def	410	642	agreed	5			410	410	410	410	410
+src/wizards/AITURN.C	Player_Hostile_Opponents	c-def	645	655	agreed	5			645	645	645	645	645
+src/wizards/AITURN.C	AI_Pick_Min_Landmass_Unused	c-def	658	681	agreed	5			658	658	658	658	658
+src/wizards/AITURN.C	Map_Square_Unit_Count	c-def	684	694	agreed	5			684	684	684	684	684
+src/wizards/AITURN.C	AI_Update_Gold_And_Mana_Reserves	c-def	702	778	agreed	5			702	702	702	702	702
+src/wizards/AITURN.C	AI_Update_Gold_Income_And_Food_Income	c-def	783	816	agreed	5			783	783	783	783	783
+src/wizards/AITURN.C	NPC_Farmers	c-def	820	843	agreed	5			820	820	820	820	820
+src/wizards/AITURN.C	AI_Kill_Excess_Settlers_And_Engineers	c-def	847	878	agreed	5			847	847	847	847	847
+src/wizards/AITURN.C	AI_Hopeless_Stasis	c-def	881	889	agreed	5			881	881	881	881	881
+src/wizards/AITURN.C	CONTXXX_Map	c-def	895	925	agreed	5			895	895	895	895	895
+src/wizards/AITURN.C	Build_Land_Linked_List	c-def	928	972	agreed	5			928	928	928	928	928
+src/wizards/AITURN.C	Build_Dock_Linked_List	c-def	975	1027	agreed	5			975	975	975	975	975
+src/wizards/AIUNITS.C	AI_Set_Unit_Orders	c-def	157	201	agreed	5			157	157	157	157	157
+src/wizards/AIUNITS.C	AI_Stacks_Stage_Expedition_Forces	c-def	206	228	agreed	5			206	206	206	206	206
+src/wizards/AIUNITS.C	AI_Stacks_Garrison_Sites	c-def	238	397	agreed	5			238	238	238	238	238
+src/wizards/AIUNITS.C	AI_Stacks_Wartime_Ocean_Movement_And_Cleanup	c-def	405	476	agreed	5			405	405	405	405	405
+src/wizards/AIUNITS.C	AI_Stacks_Ocean_Landmass_Orders	c-def	487	710	agreed	5			487	487	487	487	487
+src/wizards/AIUNITS.C	AI_Stacks_Roamers_Target_Or_Deploy	c-def	717	804	agreed	5			717	717	717	717	717
+src/wizards/AIUNITS.C	AI_Stacks_Relocate_Roamers	c-def	810	834	agreed	5			810	810	810	810	810
+src/wizards/AIUNITS.C	AI_Stacks_Order_To_War_Landmass	c-def	839	867	agreed	5			839	839	839	839	839
+src/wizards/AIUNITS.C	AI_Stacks_Setup_Ferry	c-def	877	983	agreed	5			877	877	877	877	877
+src/wizards/AIUNITS.C	AI_Build_Target_List	c-def	996	1121	agreed	5			996	996	996	996	996
+src/wizards/AIUNITS.C	AI_Add_Target	c-def	1124	1133	agreed	5			1124	1124	1124	1124	1124
+src/wizards/AIUNITS.C	AI_Stacks_Assign_Target	c-def	1139	1194	agreed	5			1139	1139	1139	1139	1139
+src/wizards/AIUNITS.C	AI_Stacks_Init_Build_Target_Order	c-def	1203	1288	agreed	5			1203	1203	1203	1203	1203
+src/wizards/AIUNITS.C	AI_Stacks_Target_Nearest_Hostile_Stack	c-def	1292	1327	agreed	5			1292	1292	1292	1292	1292
+src/wizards/AIUNITS.C	AI_Find_Opportunity_City_Target	c-def	1332	1382	agreed	5			1332	1332	1332	1332	1332
+src/wizards/AIUNITS.C	AI_Disband_To_Balance_Budget	c-def	1390	1474	agreed	5			1390	1390	1390	1390	1390
+src/wizards/AIUNITS.C	AI_Shift_Off_Home_Plane	c-def	1479	1520	agreed	5			1479	1479	1479	1479	1479
+src/wizards/AIUNITS.C	AI_Move_Out_Boats	c-def	1524	1562	agreed	5			1524	1524	1524	1524	1524
+src/wizards/AIUNITS.C	AI_Stacks_Move_Out_NonMilitary_Garrisoned	c-def	1566	1607	agreed	5			1566	1566	1566	1566	1566
+src/wizards/AIUNITS.C	AI_Survey_Expedition_Forces	c-def	1611	1631	agreed	5			1611	1611	1611	1611	1611
+src/wizards/AIUNITS.C	AI_Survey_Expedition_Stack	c-def	1638	1754	agreed	5			1638	1638	1638	1638	1638
+src/wizards/AIUNITS.C	AI_Stacks_Do_Meld	c-def	1758	1821	agreed	5			1758	1758	1758	1758	1758
+src/wizards/AIUNITS.C	AI_Stacks_Do_Settle	c-def	1833	1928	agreed	5			1833	1833	1833	1833	1833
+src/wizards/AIUNITS.C	AI_Stacks_Do_Purify	c-def	1933	1984	agreed	5			1933	1933	1933	1933	1933
+src/wizards/AIUNITS.C	AI_Stacks_Do_RoadBuild	c-def	1991	2059	agreed	5			1991	1991	1991	1991	1991
+src/wizards/AIUNITS.C	AI_Stacks_Order_Attack_Target_Or_Goto_Destination	c-def	2064	2080	agreed	5			2064	2064	2064	2064	2064
+src/wizards/AIUNITS.C	AI_Order_Settle	c-def	2083	2089	agreed	5			2083	2083	2083	2083	2083
+src/wizards/AIUNITS.C	AI_Stacks_Order_RoadBuild	c-def	2093	2103	agreed	5			2093	2093	2093	2093	2093
+src/wizards/AIUNITS.C	AI_Stacks_Order_Ferry	c-def	2107	2114	agreed	5			2107	2107	2107	2107	2107
+src/wizards/AIUNITS.C	AI_Stacks_Order_Meld	c-def	2117	2123	agreed	5			2117	2117	2117	2117	2117
+src/wizards/AIUNITS.C	AI_Stacks_Order_Purify	c-def	2127	2134	agreed	5			2127	2127	2127	2127	2127
+src/wizards/AIUNITS.C	Map_Square_Area_Has_Opponent	c-def	2137	2154	agreed	5			2137	2137	2137	2137	2137
+src/wizards/AIUNITS.C	AI_Enemy_Unit_In_Range	c-def	2158	2176	agreed	5			2158	2158	2158	2158	2158
+src/wizards/AIUNITS.C	AI_Find_Tower_To_Settle_Elsewhere	c-def	2180	2236	agreed	5			2180	2180	2180	2180	2180
+src/wizards/AIUNITS.C	AI_Stacks_Reorder_Settle_Elsewhere	c-def	2244	2324	agreed	5			2244	2244	2244	2244	2244
+src/wizards/AIUNITS.C	AI_Stacks_Ferry_Add_Location	c-def	2327	2340	agreed	5			2327	2327	2327	2327	2327
+src/wizards/AIUNITS.C	AI_Tower_Target_Worthwhile	c-def	2345	2377	agreed	5			2345	2345	2345	2345	2345
+src/wizards/AIUNITS.C	AI_Reevaluate_Continent	c-def	2389	2542	agreed	5			2389	2389	2389	2389	2389
+src/wizards/ANIMEMS.ASM	Draw_File_Animation_Frame_ASM	asm-proc	29		agreed	2			29	-	29	-	-
+src/wizards/ANIMEMS.ASM	Anim_EMS_Map	asm-proc	255		agreed	2			255	-	255	-	-
+src/wizards/ANIMEMS.ASM	Remap_Draw_File_Animation_Frame_ASM	asm-proc	278		agreed	2			278	-	278	-	-
+src/wizards/ARMYLIST.C	ArmyList_Screen	c-def	124	332	agreed	5			124	124	124	124	124
+src/wizards/ARMYLIST.C	ArmyList_Screen_Draw	c-def	339	496	agreed	5			339	339	339	339	339
+src/wizards/ARMYLIST.C	ArmyList_Add_List_Fields	c-def	500	543	agreed	5			500	500	500	500	500
+src/wizards/ARMYLIST.C	ArmyList_UnitFigure_Coordinates	c-def	547	572	agreed	5			547	547	547	547	547
+src/wizards/ARMYLIST.C	ArmyList_Draw_Reduced_Map	c-def	576	586	agreed	5			576	576	576	576	576
+src/wizards/ARMYLIST.C	Get_List_Armies_Index	c-def	591	618	agreed	5			591	591	591	591	591
+src/wizards/ARMYLIST.C	Build_Army_List	c-def	623	650	agreed	5			623	623	623	623	623
+src/wizards/ARMYLIST.C	Build_Army_List_Counts	c-def	654	674	agreed	5			654	654	654	654	654
+src/wizards/ARMYLIST.C	ArmyList_Set_List_Item_Count	c-def	679	686	agreed	5			679	679	679	679	679
+src/wizards/ARMYLIST.C	ArmyList_Screen_Load	c-def	690	722	agreed	5			690	690	690	690	690
+src/wizards/ARMYLIST.C	ArmyList_Print_Hyphenated	c-def	726	749	agreed	5			726	726	726	726	726
+src/wizards/ARMYLIST.C	ArmyList_Hero_Portrait_Coords	c-def	752	758	agreed	5			752	752	752	752	752
+src/wizards/ASSETS.C	Load_WZD_Resources	c-def	281	315	agreed	5			281	281	281	281	281
+src/wizards/ASSETS.C	Units_Upkeeps	c-def	320	330	agreed	5			320	320	320	320	320
+src/wizards/ASSETS.C	Terrain_Init	c-def	335	384	agreed	5			335	335	335	335	335
+src/wizards/ASSETS.C	o52p4_empty_function	c-def	388	390	agreed	5			388	388	388	388	388
+src/wizards/ASSETS.C	Main_Screen_Load_Pictures	c-def	394	449	agreed	5			394	394	394	394	394
+src/wizards/ASSETS.C	City_Screen_Load_Pictures	c-def	453	491	agreed	5			453	453	453	453	453
+src/wizards/ASSETS.C	Load_Removed_0aef	c-def	494	496	agreed	5			494	494	494	494	494
+src/wizards/ASSETS.C	Load_Removed_0af4	c-def	499	501	agreed	5			499	499	499	499	499
+src/wizards/ASSETS.C	Load_Removed_0af9	c-def	504	506	agreed	5			504	504	504	504	504
+src/wizards/ASSETS.C	Load_Removed_0afe	c-def	509	511	agreed	5			509	509	509	509	509
+src/wizards/ASSETS.C	Load_Removed_0b03	c-def	514	516	agreed	5			514	514	514	514	514
+src/wizards/ASSETS.C	Load_Removed_0b08	c-def	519	521	agreed	5			519	519	519	519	519
+src/wizards/ASSETS.C	Load_Button_Sounds	c-def	524	528	agreed	5			524	524	524	524	524
+src/wizards/ASSETS.C	o52p14_empty_function	c-def	531	533	agreed	5			531	531	531	531	531
+src/wizards/ASSETS.C	Load_TERRSTAT	c-def	536	538	agreed	5			536	536	536	536	536
+src/wizards/ASSETS.C	Load_SPELLDAT	c-def	541	544	agreed	5			541	541	541	541	541
+src/wizards/ASSETS.C	Load_BUILDDAT	c-def	547	550	agreed	5			547	547	547	547	547
+src/wizards/ASSETS.C	Load_Removed_0b99	c-def	553	555	agreed	5			553	553	553	553	553
+src/wizards/ASSETS.C	Load_Combat_Background_Bottom	c-def	558	561	agreed	5			558	558	558	558	558
+src/wizards/ASSETS.C	Graphics_Cache_Reset	c-def	564	567	agreed	5			564	564	564	564	564
+src/wizards/ASSETS.C	World_Rest_Reset	c-def	570	573	agreed	5			570	570	570	570	570
+src/wizards/ASSETS.C	Load_Unit_StatFigs	c-def	576	584	agreed	5			576	576	576	576	576
+src/wizards/ASSETS.C	Reload_Combat_Graphics_Cache	c-def	588	641	agreed	5			588	588	588	588	588
+src/wizards/ASSETS.C	Load_Removed_1046	c-def	644	646	agreed	5			644	644	644	644	644
+src/wizards/ASSETS.C	Reload_Cityscape_Graphics_Cache	c-def	651	725	agreed	5			651	651	651	651	651
+src/wizards/ASSETS.C	o52p26_empty_function	c-def	728	730	agreed	5			728	728	728	728	728
+src/wizards/ASSETS.C	GFX_Swap_AppendUView	c-def	735	772	agreed	5			735	735	735	735	735
+src/wizards/ASSETS.C	Reload_Item_Pictures	c-def	776	801	agreed	5			776	776	776	776	776
+src/wizards/ASSETS.C	Spellbook_Load_Small_Pictures	c-def	805	815	agreed	5			805	805	805	805	805
+src/wizards/ASSETS.C	Cache_Graphics_Overland	c-def	820	828	agreed	5			820	820	820	820	820
+src/wizards/ASSETS.C	Cache_Graphics_Things	c-def	831	837	agreed	5			831	831	831	831	831
+src/wizards/ASSETS.C	Cache_Graphics_Unit_List_Window	c-def	840	845	agreed	5			840	840	840	840	840
+src/wizards/ASSETS.C	Cache_Graphics_Diplomacy	c-def	848	852	agreed	5			848	848	848	848	848
+src/wizards/ASSETS.C	Cache_Graphics_Combat	c-def	855	860	agreed	5			855	855	855	855	855
+src/wizards/ASSETSTB.C	Load_Removed_1bf0	c-def	8	10	agreed	5			8	8	8	8	8
+src/wizards/ASSETSTB.C	Load_Removed_1bf5	c-def	13	15	agreed	5			13	13	13	13	13
+src/wizards/ATTACK.C	Combat	c-def	66	256	agreed	5			66	66	66	66	66
+src/wizards/ATTACK.C	Lair_Make_Guardians	c-def	260	285	agreed	5			260	260	260	260	260
+src/wizards/ATTACK.C	Lair_Combat_Do	c-def	288	297	agreed	5			288	288	288	288	288
+src/wizards/ATTACK.C	NIU_Enemy_Stack_Combat	c-def	301	319	agreed	5			301	301	301	301	301
+src/wizards/ATTACK.C	Update_Defender_Hostility	c-def	323	331	agreed	5			323	323	323	323	323
+src/wizards/ATTACK.C	NIU_Combat_Redraw_Main_Screen	c-def	334	358	agreed	5			334	334	334	334	334
+src/wizards/AUTOSAVE.C	Do_Autosave	c-def	18	34	agreed	5			18	18	18	18	18
+src/wizards/BFGEN.C	Battlefield_Generate	c-def	92	217	agreed	5			92	92	92	92	92
+src/wizards/BFGEN.C	Battlefield_Generate_Map	c-def	225	494	agreed	5			225	225	225	225	225
+src/wizards/BFGEN.C	Battlefield_Scatter_Decor_A	c-def	500	598	agreed	5			500	500	500	500	500
+src/wizards/BFGEN.C	Battlefield_Scatter_Decor_B	c-def	604	662	agreed	5			604	604	604	604	604
+src/wizards/BFGEN.C	Battlefield_Lay_Roads	c-def	667	887	agreed	5			667	667	667	667	667
+src/wizards/BFGEN.C	Battlefield_Lay_River	c-def	891	957	agreed	5			891	891	891	891	891
+src/wizards/BFGEN.C	Battlefield_Fill_Variant_Gaps	c-def	961	978	agreed	5			961	961	961	961	961
+src/wizards/BFGEN.C	Battlefield_Clear_Rough	c-def	982	1009	agreed	5			982	982	982	982	982
+src/wizards/BFGEN.C	Battlefield_Pick_Tiles	c-def	1014	1211	agreed	5			1014	1014	1014	1014	1014
+src/wizards/BFGEN.C	Battlefield_Build_Move_Costs	c-def	1217	1304	agreed	5			1217	1217	1217	1217	1217
+src/wizards/BFGEN.C	Battlefield_Random_Patches	c-def	1307	1345	agreed	5			1307	1307	1307	1307	1307
+src/wizards/BFGEN.C	Combat_Grid_To_Screen	c-def	1348	1359	agreed	5			1348	1348	1348	1348	1348
+src/wizards/BFGEN.C	Earth_To_Mud_Square	c-def	1364	1378	agreed	5			1364	1364	1364	1364	1364
+src/wizards/BFGEN.C	Combat_Screen_To_Grid_X	c-def	1381	1387	agreed	5			1381	1381	1381	1381	1381
+src/wizards/BFGEN.C	Combat_Screen_To_Grid_Y	c-def	1390	1396	agreed	5			1390	1390	1390	1390	1390
+src/wizards/BFGEN.C	Combat_Screen_To_Grid_X_Sub	c-def	1399	1406	agreed	5			1399	1399	1399	1399	1399
+src/wizards/BFGEN.C	Combat_Screen_To_Grid_Y_Sub	c-def	1409	1416	agreed	5			1409	1409	1409	1409	1409
+src/wizards/BFGEN.C	Combat_Tmp_Restore	c-def	1420	1436	agreed	5			1420	1420	1420	1420	1420
+src/wizards/BFGEN.C	Combat_Tmp_Save	c-def	1440	1456	agreed	5			1440	1440	1440	1440	1440
+src/wizards/BFIELD.C	Load_Combat_Terrain_Tiles	c-def	69	93	agreed	5			69	69	69	69	69
+src/wizards/BFIELD.C	Battlefield_Draw_Terrain	c-def	99	168	agreed	5			99	99	99	99	99
+src/wizards/BFIELD.C	Load_Wall_Rise_Anim	c-def	173	196	agreed	5			173	173	173	173	173
+src/wizards/BFIELD.C	Battlefield_Build	c-def	200	211	agreed	5			200	200	200	200	200
+src/wizards/BFIELD.C	Combat_Missile_List_Build	c-def	216	272	agreed	5			216	216	216	216	216
+src/wizards/BFIELD.C	Load_Unit_Figure_Frames	c-def	278	307	agreed	5			278	278	278	278	278
+src/wizards/CASTANIM.C	Summon_Animation_Load	c-def	155	194	agreed	5			155	155	155	155	155
+src/wizards/CASTANIM.C	Summon_Animation_Draw	c-def	199	229	agreed	5			199	199	199	199	199
+src/wizards/CASTANIM.C	Summon_Animation	c-def	233	278	agreed	5			233	233	233	233	233
+src/wizards/CASTANIM.C	Load_City_Enchantment_Anim	c-def	282	312	agreed	5			282	282	282	282	282
+src/wizards/CASTANIM.C	Draw_City_Enchantment_Anim	c-def	316	344	agreed	5			316	316	316	316	316
+src/wizards/CASTANIM.C	City_Enchantment_Anim_1__WIP	c-def	348	444	agreed	5			348	348	348	348	348
+src/wizards/CASTANIM.C	City_Enchantment_Anim_2__WIP	c-def	447	496	agreed	5			447	447	447	447	447
+src/wizards/CASTANIM.C	OVL_LoadGlobalAnim	c-def	500	533	agreed	5			500	500	500	500	500
+src/wizards/CASTANIM.C	OVL_DrawGlobalAnim	c-def	537	597	agreed	5			537	537	537	537	537
+src/wizards/CASTANIM.C	WIZ_GlobalSpellAnim	c-def	601	662	agreed	5			601	601	601	601	601
+src/wizards/CASTANIM.C	Target_Wizard_Screen_Load	c-def	666	705	agreed	5			666	666	666	666	666
+src/wizards/CASTANIM.C	Target_Wizard_Screen_Draw	c-def	709	784	agreed	5			709	709	709	709	709
+src/wizards/CASTANIM.C	Target_Wizard_Screen	c-def	789	942	agreed	5			789	789	789	789	789
+src/wizards/CASTUI.C	Select_Hero_To_Ressurect	c-def	131	164	agreed	5			131	131	131	131	131
+src/wizards/CASTUI.C	Spellbook_Mana_Adder_Load	c-def	167	177	agreed	5			167	167	167	167	167
+src/wizards/CASTUI.C	Spellbook_Mana_Adder_Draw	c-def	181	221	agreed	5			181	181	181	181	181
+src/wizards/CASTUI.C	Spellbook_Mana_Adder_Screen	c-def	228	271	agreed	5			228	228	228	228	228
+src/wizards/CASTUI.C	Combat_Spellbook_Mana_Adder_Load	c-def	275	291	agreed	5			275	275	275	275	275
+src/wizards/CASTUI.C	Combat_Spellbook_Mana_Adder_Draw	c-def	295	337	agreed	5			295	295	295	295	295
+src/wizards/CASTUI.C	Combat_Spellbook_Mana_Adder_Screen	c-def	344	404	agreed	5			344	344	344	344	344
+src/wizards/CASTUI.C	Load_Global_Enchantment_Screen	c-def	409	464	agreed	5			409	409	409	409	409
+src/wizards/CASTUI.C	Draw_Global_Enchantment_Screen	c-def	469	524	agreed	5			469	469	469	469	469
+src/wizards/CASTUI.C	Global_Enchantment_Screen	c-def	530	637	agreed	5			530	530	530	530	530
+src/wizards/CASTUI.C	Global_Enchantment_Bind__WIP	c-def	643	711	agreed	5			643	643	643	643	643
+src/wizards/CASTUI.C	Global_Enchantment_Disjunct__WIP	c-def	716	767	agreed	5			716	716	716	716	716
+src/wizards/CITY.C	Enemy_City_Screen	c-def	169	302	agreed	5			169	169	169	169	169
+src/wizards/CITY.C	Enemy_City_Screen_Draw	c-def	307	371	agreed	5			307	307	307	307	307
+src/wizards/CITY.C	Enemy_City_Screen_Load	c-def	375	389	agreed	5			375	375	375	375	375
+src/wizards/CITY.C	Cityscape_Draw_Scanned_Building_Name	c-def	394	454	agreed	5			394	394	394	394	394
+src/wizards/CITY.C	Init_Outpost	c-def	460	515	agreed	5			460	460	460	460	460
+src/wizards/CITY.C	Change_City_Ownership	c-def	522	559	agreed	5			522	522	522	522	522
+src/wizards/CITY.C	Apply_Damage_To_City	c-def	566	594	agreed	5			566	566	566	566	566
+src/wizards/CITY.C	Destroy_City	c-def	598	617	agreed	5			598	598	598	598	598
+src/wizards/CITY.C	Print_City_Enchantment_List	c-def	621	664	agreed	5			621	621	621	621	621
+src/wizards/CITY.C	Turn_Off_City_Enchantment	c-def	667	673	agreed	5			667	667	667	667	667
+src/wizards/CITY.C	City_Nth_Building	c-def	676	694	agreed	5			676	676	676	676	676
+src/wizards/CITY.C	City_Remove_Building	c-def	698	712	agreed	5			698	698	698	698	698
+src/wizards/CITY.C	City_Sell_Building	c-def	715	722	agreed	5			715	715	715	715	715
+src/wizards/CITY.C	City_Building_Has_Requirement	c-def	726	751	agreed	5			726	726	726	726	726
+src/wizards/CITY.C	City_Building_Not_Needed_For_Product	c-def	754	766	agreed	5			754	754	754	754	754
+src/wizards/CITY.C	City_Check_Production	c-def	770	799	agreed	5			770	770	770	770	770
+src/wizards/CITY.C	City_Cancel_Production	c-def	803	814	agreed	5			803	803	803	803	803
+src/wizards/CITY.C	City_Sell_Building_Value	c-def	817	827	agreed	5			817	817	817	817	817
+src/wizards/CITY.C	Player_Gold_Covers_Production_Cost__NIU	c-def	830	843	agreed	5			830	830	830	830	830
+src/wizards/CITY.C	Player_City_Buy_Production	c-def	846	853	agreed	5			846	846	846	846	846
+src/wizards/CITY.C	City_Cost_To_Buy_Product	c-def	856	868	agreed	5			856	856	856	856	856
+src/wizards/CITY.C	City_Screen_Add_Fields_Resource_Window	c-def	872	946	agreed	5			872	872	872	872	872
+src/wizards/CITY.C	City_Screen_Draw_Resource_Icons	c-def	949	1004	agreed	5			949	949	949	949	949
+src/wizards/CITY.C	Draw_Resource_Icons	c-def	1008	1064	agreed	5			1008	1008	1008	1008	1008
+src/wizards/CITY.C	City_Screen_Draw_Production_Coins	c-def	1068	1111	agreed	5			1068	1068	1068	1068	1068
+src/wizards/CITY.C	Build_City_Enchantment_List	c-def	1115	1143	agreed	5			1115	1115	1115	1115	1115
+src/wizards/CITY.C	Do_Build_City_Enchantment_List	c-def	1146	1153	agreed	5			1146	1146	1146	1146	1146
+src/wizards/CITY.C	City_Screen_Draw_City_Enchantments	c-def	1157	1189	agreed	5			1157	1157	1157	1157	1157
+src/wizards/CITY.C	City_Add_Fields_City_Enchantments	c-def	1193	1215	agreed	5			1193	1193	1193	1193	1193
+src/wizards/CITY.C	City_Screen_Draw_Population_Row	c-def	1220	1263	agreed	5			1220	1220	1220	1220	1220
+src/wizards/CITY.C	City_Screen_Add_Fields_Population_Row	c-def	1267	1311	agreed	5			1267	1267	1267	1267	1267
+src/wizards/CITY.C	City_Screen_Garrison_Window_Picture_Coords	c-def	1314	1320	agreed	5			1314	1314	1314	1314	1314
+src/wizards/CITY.C	All_City_Removed_Buildings	c-def	1324	1340	agreed	5			1324	1324	1324	1324	1324
+src/wizards/CITY.C	Player_Add_Gold	c-def	1343	1354	agreed	5			1343	1343	1343	1343	1343
+src/wizards/CITY.C	Player_Add_Mana	c-def	1357	1368	agreed	5			1357	1357	1357	1357	1357
+src/wizards/CITY.C	City_Enchantment_HelpIdx	c-def	1371	1429	agreed	5			1371	1371	1371	1371	1371
+src/wizards/CITY.C	Possessive	c-def	1432	1438	agreed	5			1432	1432	1432	1432	1432
+src/wizards/CITY.C	Resource_Breakdown	c-def	1443	1564	agreed	5			1443	1443	1443	1443	1443
+src/wizards/CITY.C	Resource_Breakdown_Draw	c-def	1568	1809	agreed	5			1568	1568	1568	1568	1568
+src/wizards/CITY.C	Draw_Stat_Icons_10_And_1	c-def	1813	1837	agreed	5			1813	1813	1813	1813	1813
+src/wizards/CITYCALC.C	Make_Road	c-def	99	111	agreed	5			99	99	99	99	99
+src/wizards/CITYCALC.C	Make_Road_Enchanted	c-def	114	125	agreed	5			114	114	114	114	114
+src/wizards/CITYCALC.C	o142p03_empty_function	c-def	128	130	agreed	5			128	128	128	128	128
+src/wizards/CITYCALC.C	NOOP_Current_Player_All_City_Areas	c-def	133	167	agreed	5			133	133	133	133	133
+src/wizards/CITYCALC.C	City_House_Count	c-def	170	173	agreed	5			170	170	170	170	170
+src/wizards/CITYCALC.C	City_Food_Terrain	c-def	176	193	agreed	5			176	176	176	176	176
+src/wizards/CITYCALC.C	City_Food_WildGame	c-def	196	219	agreed	5			196	196	196	196	196
+src/wizards/CITYCALC.C	Get_Useable_City_Area	c-def	223	260	agreed	5			223	223	223	223	223
+src/wizards/CITYCALC.C	City_Food_Production	c-def	266	295	agreed	5			266	266	266	266	266
+src/wizards/CITYCALC.C	City_Maximum_Size	c-def	298	312	agreed	5			298	298	298	298	298
+src/wizards/CITYCALC.C	City_Production_Production	c-def	317	368	agreed	5			317	317	317	317	317
+src/wizards/CITYCALC.C	City_Gold_Production	c-def	376	431	agreed	5			376	376	376	376	376
+src/wizards/CITYCALC.C	City_Research_Production	c-def	434	455	agreed	5			434	434	434	434	434
+src/wizards/CITYCALC.C	City_Mana_Production	c-def	462	545	agreed	5			462	462	462	462	462
+src/wizards/CITYCALC.C	City_Growth_Rate	c-def	556	612	agreed	5			556	556	556	556	556
+src/wizards/CITYCALC.C	City_Current_Product_Cost	c-def	616	667	agreed	5			616	616	616	616	616
+src/wizards/CITYCALC.C	Fortress_Find_Unit_Tile	c-def	673	736	agreed	5			673	673	673	673	673
+src/wizards/CITYCALC.C	Generate_Mercenaries	c-def	746	841	agreed	5			746	746	746	746	746
+src/wizards/CITYCALC.C	Record_Unknown_40H_Squares	c-def	845	864	agreed	5			845	845	845	845	845
+src/wizards/CITYCALC.C	City_Minimum_Farmers	c-def	868	907	agreed	5			868	868	868	868	868
+src/wizards/CITYCALC.C	All_Outpost_Population_Growth	c-def	914	962	agreed	5			914	914	914	914	914
+src/wizards/CITYCALC.C	Record_History	c-def	968	1029	agreed	5			968	968	968	968	968
+src/wizards/CITYCALC.C	Astrologer_Power	c-def	1032	1040	agreed	5			1032	1032	1032	1032	1032
+src/wizards/CITYCALC.C	Astrologer_Strength	c-def	1043	1053	agreed	5			1043	1043	1043	1043	1043
+src/wizards/CITYCALC.C	Astrologer_Research	c-def	1056	1068	agreed	5			1056	1056	1056	1056	1056
+src/wizards/CITYCALC.C	Empire_Population_Points	c-def	1071	1081	agreed	5			1071	1071	1071	1071	1071
+src/wizards/CITYCALC.C	City_Rebel_Count	c-def	1089	1168	agreed	5			1089	1089	1089	1089	1089
+src/wizards/CITYCALC.C	Compute_Base_Values_For_Map_Square	c-def	1179	1309	agreed	5			1179	1179	1179	1179	1179
+src/wizards/CITYCALC.C	Reset_City_Area_Bitfields	c-def	1315	1355	agreed	5			1315	1315	1315	1315	1315
+src/wizards/CITYCALC.C	City_Area_Square_Is_Shared	c-def	1358	1366	agreed	5			1358	1358	1358	1358	1358
+src/wizards/CITYCALC.C	City_Remove_Road	c-def	1371	1381	agreed	5			1371	1371	1371	1371	1371
+src/wizards/CITYCALC.C	City_Food_Breakdown	c-def	1389	1449	agreed	5			1389	1389	1389	1389	1389
+src/wizards/CITYCALC.C	City_Gold_Breakdown	c-def	1456	1537	agreed	5			1456	1456	1456	1456	1456
+src/wizards/CITYCALC.C	City_Production_Breakdown	c-def	1545	1610	agreed	5			1545	1545	1545	1545	1545
+src/wizards/CITYCALC.C	City_Research_Breakdown	c-def	1614	1636	agreed	5			1614	1614	1614	1614	1614
+src/wizards/CITYCALC.C	City_Power_Breakdown	c-def	1645	1758	agreed	5			1645	1645	1645	1645	1645
+src/wizards/CITYLIST.C	CityList_Screen	c-def	83	247	agreed	5			83	83	83	83	83
+src/wizards/CITYLIST.C	CityList_Draw_Reduced_Map	c-def	251	261	agreed	5			251	251	251	251	251
+src/wizards/CITYLIST.C	CityList_Screen_Load	c-def	265	277	agreed	5			265	265	265	265	265
+src/wizards/CITYLIST.C	CityList_Screen_Draw	c-def	283	416	agreed	5			283	283	283	283	283
+src/wizards/CITYLIST.C	Build_City_List	c-def	421	434	agreed	5			421	421	421	421	421
+src/wizards/CITYLIST.C	Update_Cities_List	c-def	437	444	agreed	5			437	437	437	437	437
+src/wizards/CITYLIST.C	CityList_Add_List_Fields	c-def	447	465	agreed	5			447	447	447	447	447
+src/wizards/CITYLIST.C	CityList_Set_List_Item_Count	c-def	468	475	agreed	5			468	468	468	468	468
+src/wizards/CITYPROD.C	Production_Screen	c-def	129	280	agreed	5			129	129	129	129	129
+src/wizards/CITYPROD.C	Production_Screen_Load	c-def	284	292	agreed	5			284	284	284	284	284
+src/wizards/CITYPROD.C	Production_Screen_Allocate_First_Block	c-def	295	304	agreed	5			295	295	295	295	295
+src/wizards/CITYPROD.C	Production_Screen_Add_Fields	c-def	308	355	agreed	5			308	308	308	308	308
+src/wizards/CITYPROD.C	Production_Screen_Draw	c-def	358	362	agreed	5			358	358	358	358	358
+src/wizards/CITYPROD.C	Production_Screen_Draw_	c-def	366	469	agreed	5			366	366	366	366	366
+src/wizards/CITYPROD.C	Building_Allows_List	c-def	475	523	agreed	5			475	475	475	475	475
+src/wizards/CITYPROD.C	Calculate_Product_Array	c-def	533	622	agreed	5			533	533	533	533	533
+src/wizards/CITYPROD.C	City_Check_Terrain_Requisite	c-def	627	675	agreed	5			627	627	627	627	627
+src/wizards/CITYPROD.C	City_Production_Cost	c-def	679	693	agreed	5			679	679	679	679	679
+src/wizards/CITYPROD.C	City_N_Turns_To_Produce	c-def	697	713	agreed	5			697	697	697	697	697
+src/wizards/CITYPROD.C	City_Race_Can_Unlock_Building	c-def	718	751	agreed	5			718	718	718	718	718
+src/wizards/CITYSCAP.C	Cityscape_Build_Anim_Reset	c-def	137	140	agreed	5			137	137	137	137	137
+src/wizards/CITYSCAP.C	Cityscape_Window__WIP	c-def	145	207	agreed	5			145	145	145	145	145
+src/wizards/CITYSCAP.C	Cityscape_Roads_1__WIP	c-def	214	620	agreed	5			214	214	214	214	214
+src/wizards/CITYSCAP.C	Cityscape_Roads_2__WIP	c-def	626	771	agreed	5			626	626	626	626	626
+src/wizards/CITYSCAP.C	Cityscape_Roads_3__WIP	c-def	775	800	agreed	5			775	775	775	775	775
+src/wizards/CITYSCAP.C	Cityscape_Roads_4__WIP	c-def	804	829	agreed	5			804	804	804	804	804
+src/wizards/CITYSCAP.C	Cityscape_Roads_5__WIP	c-def	832	880	agreed	5			832	832	832	832	832
+src/wizards/CITYSCAP.C	Cityscape_Draw_Buildings	c-def	887	1039	agreed	5			887	887	887	887	887
+src/wizards/CITYSCAP.C	Cityscape_Make_Buildings_Array	c-def	1048	1399	agreed	5			1048	1048	1048	1048	1048
+src/wizards/CITYSCAP.C	Cityscape_Draw_Foreground	c-def	1403	1433	agreed	5			1403	1403	1403	1403	1403
+src/wizards/CITYSCAP.C	Cityscape_Draw_Background	c-def	1439	1520	agreed	5			1439	1439	1439	1439	1439
+src/wizards/CITYSCAP.C	Cityscape_Add_Bldg_To_Fields_Array	c-def	1524	1547	agreed	5			1524	1524	1524	1524	1524
+src/wizards/CITYSCAP.C	Outpost_Cityscape	c-def	1552	1571	agreed	5			1552	1552	1552	1552	1552
+src/wizards/CITYSCAP.C	Outpost_Cityscape_Draw	c-def	1577	1639	agreed	5			1577	1577	1577	1577	1577
+src/wizards/CITYSCR.C	City_Screen	c-def	239	633	agreed	5			239	239	239	239	239
+src/wizards/CITYSCR.C	City_Screen_Draw	c-def	639	707	agreed	5			639	639	639	639	639
+src/wizards/CITYSCR.C	City_Screen_Draw2__WIP	c-def	713	840	agreed	5			713	713	713	713	713
+src/wizards/CITYSCR.C	City_Screen_Add_Fields__WIP	c-def	844	872	agreed	5			844	844	844	844	844
+src/wizards/CITYSCR.C	Cityscape_Add_Fields	c-def	875	892	agreed	5			875	875	875	875	875
+src/wizards/CITYSCR.C	City_Screen_Add_Fields_Production_Window	c-def	895	903	agreed	5			895	895	895	895	895
+src/wizards/CITYSCR.C	City_Screen_Draw_Buttons	c-def	906	923	agreed	5			906	906	906	906	906
+src/wizards/CITYSCR.C	City_Built_Building_Message	c-def	929	985	agreed	5			929	929	929	929	929
+src/wizards/CITYSCR.C	Change_Home_City_Name_Popup	c-def	989	1032	agreed	5			989	989	989	989	989
+src/wizards/CITYSCR.C	Draw_NameStartingCity_Background	c-def	1035	1047	agreed	5			1035	1035	1035	1035	1035
+src/wizards/CITYSCR.C	City_Screen_Required_Buildings_List	c-def	1050	1060	agreed	5			1050	1050	1050	1050	1050
+src/wizards/CITYSCR.C	City_Screen_Draw_Garrison_Window	c-def	1063	1080	agreed	5			1063	1063	1063	1063	1063
+src/wizards/CITYSCR.C	City_Screen_Load	c-def	1083	1097	agreed	5			1083	1083	1083	1083	1083
+src/wizards/CITYSCR.C	City_Screen_Allocate_First_Block	c-def	1100	1109	agreed	5			1100	1100	1100	1100	1100
+src/wizards/CITYSCR.C	Draw_Building_Picture_To_Bitmap	c-def	1115	1200	agreed	5			1115	1115	1115	1115	1115
+src/wizards/CITYSCR.C	City_Can_Buy_Product	c-def	1204	1215	agreed	5			1204	1204	1204	1204	1204
+src/wizards/CITYSCR.C	City_Screen_Draw_Map	c-def	1219	1257	agreed	5			1219	1219	1219	1219	1219
+src/wizards/COMBAI.C	AI_Combat_Choose_Spell	c-def	43	70	agreed	5			43	43	43	43	43
+src/wizards/COMBAI.C	AI_Combat_Spell_Score	c-def	79	886	agreed	5			79	79	79	79	79
+src/wizards/COMBAI.C	Unit_Combat_Value	c-def	890	909	agreed	5			890	890	890	890	890
+src/wizards/COMBAI.C	AI_Combat_Assess_Threats	c-def	915	939	agreed	5			915	915	915	915	915
+src/wizards/COMBAI.C	AI_Side_Attack_Profile	c-def	945	1007	agreed	5			945	945	945	945	945
+src/wizards/COMBAI.C	Combat_Castable_Spell_List	c-def	1014	1073	agreed	5			1014	1014	1014	1014	1014
+src/wizards/COMBAT.C	Combat_Screen	c-def	191	688	agreed	5			191	191	191	191	191
+src/wizards/COMBATUI.C	Check_For_Winner	c-def	68	110	agreed	5			68	68	68	68	68
+src/wizards/COMBATUI.C	Combat_Figure_Banner_Color	c-def	113	122	agreed	5			113	113	113	113	113
+src/wizards/COMBATUI.C	Combat_Figure_Active_Red_Outline	c-def	125	129	agreed	5			125	125	125	125	125
+src/wizards/COMBATUI.C	Combat_Figure_Effect	c-def	132	157	agreed	5			132	132	132	132	132
+src/wizards/COMBATUI.C	Set_Combat_Enchantment_Outline	c-def	161	241	agreed	5			161	161	161	161	161
+src/wizards/COMBATUI.C	Draw_Combat_Enchantment_Outline	c-def	245	251	agreed	5			245	245	245	245	245
+src/wizards/COMBATUI.C	Update_Sees_Illusions	c-def	254	270	agreed	5			254	254	254	254	254
+src/wizards/COMBATUI.C	Battle_Unit_Set_Invisibility_Effect	c-def	274	312	agreed	5			274	274	274	274	274
+src/wizards/COMBATUI.C	Battle_Unit_Curse_Effects	c-def	315	339	agreed	5			315	315	315	315	315
+src/wizards/COMBATUI.C	Battle_Unit_Set_Animation_Flags	c-def	343	359	agreed	5			343	343	343	343	343
+src/wizards/COMBATUI.C	Battle_Unit_Melee_Attack_Icon	c-def	362	390	agreed	5			362	362	362	362	362
+src/wizards/COMBATUI.C	Battle_Unit_Ranged_Attack_Icon	c-def	394	436	agreed	5			394	394	394	394	394
+src/wizards/COMBATUI.C	Draw_Combat_Unit_Display	c-def	440	541	agreed	5			440	440	440	440	440
+src/wizards/COMBAUTO.C	Strategic_Combat_Allocate	c-def	53	65	agreed	5			53	53	53	53	53
+src/wizards/COMBAUTO.C	Strategic_Combat	c-def	83	482	agreed	5			83	83	83	83	83
+src/wizards/COMBAUTO.C	Battle_Unit_Heal	c-def	490	534	agreed	5			490	490	490	490	490
+src/wizards/COMBAUTO.C	Get_Effective_Hits	c-def	538	561	agreed	5			538	538	538	538	538
+src/wizards/COMBAUTO.C	Get_Effective_Ranged_Strength	c-def	566	610	agreed	5			566	566	566	566	566
+src/wizards/COMBAUTO.C	Get_Effective_Melee_Strength	c-def	616	693	agreed	5			616	616	616	616	616
+src/wizards/COMBCAST.C	AITP_Combat_Spell	c-def	87	400	agreed	5			87	87	87	87	87
+src/wizards/COMBCAST.C	AITP_DarknessLight	c-def	404	420	agreed	5			404	404	404	404	404
+src/wizards/COMBCAST.C	AITP_Healing	c-def	424	452	agreed	5			424	424	424	424	424
+src/wizards/COMBCAST.C	AITP_WarpWood	c-def	456	487	agreed	5			456	456	456	456	456
+src/wizards/COMBCAST.C	AITP_WarpCreature	c-def	491	531	agreed	5			491	491	491	491	491
+src/wizards/COMBCAST.C	AITP_Disintegrate	c-def	535	569	agreed	5			535	535	535	535	535
+src/wizards/COMBCAST.C	AITP_DispelMagic	c-def	577	679	agreed	5			577	577	577	577	577
+src/wizards/COMBCAST.C	Combat_Cast_Apply_Spell_Effect	c-def	698	1055	agreed	5			698	698	698	698	698
+src/wizards/COMBCAST.C	AITP_HolyWord	c-def	1060	1072	agreed	5			1060	1060	1060	1060	1060
+src/wizards/COMBDISP.C	Combat_Cast_Disenchant	c-def	92	219	agreed	5			92	92	92	92	92
+src/wizards/COMBDISP.C	Combat_Cast_Dispel	c-def	230	474	agreed	5			230	230	230	230	230
+src/wizards/COMBDISP.C	Apply_Cracks_Call	c-def	478	503	agreed	5			478	478	478	478	478
+src/wizards/COMBDISP.C	Combat_Battlefield_Instant	c-def	510	596	agreed	5			510	510	510	510	510
+src/wizards/COMBDISP.C	Apply_Flame_Strike	c-def	601	616	agreed	5			601	601	601	601	601
+src/wizards/COMBDISP.C	Apply_Holy_Word	c-def	621	651	agreed	5			621	621	621	621	621
+src/wizards/COMBDISP.C	Apply_Death_Spell	c-def	656	682	agreed	5			656	656	656	656	656
+src/wizards/COMBDISP.C	Combat_Spell_Animation	c-def	687	768	agreed	5			687	687	687	687	687
+src/wizards/COMBDISP.C	Cast_Raise_Dead	c-def	775	855	agreed	5			775	775	775	775	775
+src/wizards/COMBDISP.C	Cast_Animate_Dead	c-def	863	925	agreed	5			863	863	863	863	863
+src/wizards/COMBDRAW.C	Combat_Screen_Draw	c-def	124	281	agreed	5			124	124	124	124	124
+src/wizards/COMBDRAW.C	Draw_Active_Unit_Window	c-def	286	352	agreed	5			286	286	286	286	286
+src/wizards/COMBDRAW.C	Tactical_Combat_Draw_Buttons	c-def	356	395	agreed	5			356	356	356	356	356
+src/wizards/COMBDRAW.C	Draw_Spell_Information_Window	c-def	399	436	agreed	5			399	399	399	399	399
+src/wizards/COMBDRAW.C	Draw_Active_Unit_Stats_And_Icons	c-def	440	475	agreed	5			440	440	440	440	440
+src/wizards/COMBDRAW.C	Combat_Grid_Entities	c-def	478	520	agreed	5			478	478	478	478	478
+src/wizards/COMBDRAW.C	Draw_Active_Unit_Damage_Bar	c-def	524	547	agreed	5			524	524	524	524	524
+src/wizards/COMBEND.C	End_Of_Combat	c-def	93	479	agreed	5			93	93	93	93	93
+src/wizards/COMBEND.C	Find_Undead_Creator_Type	c-def	484	514	agreed	5			484	484	484	484	484
+src/wizards/COMBEND.C	Combat_Results_Scroll_Draw	c-def	517	525	agreed	5			517	517	517	517	517
+src/wizards/COMBEND.C	Combat_Results_Scroll	c-def	531	609	agreed	5			531	531	531	531	531
+src/wizards/COMBEND.C	Combat_Results_Scroll_Text	c-def	614	749	agreed	5			614	614	614	614	614
+src/wizards/COMBEND.C	City_Gold	c-def	753	772	agreed	5			753	753	753	753	753
+src/wizards/COMBEND.C	Rampage_Combat_City	c-def	777	856	agreed	5			777	777	777	777	777
+src/wizards/COMBINFO.C	Combat_Information_Window	c-def	151	223	agreed	5			151	151	151	151	151
+src/wizards/COMBINFO.C	Combat_Information_Window_Draw	c-def	227	304	agreed	5			227	227	227	227	227
+src/wizards/COMBINFO.C	Combat_Info_Effects	c-def	308	357	agreed	5			308	308	308	308	308
+src/wizards/COMBINFO.C	Combat_Info_Effects_Base	c-def	361	446	agreed	5			361	361	361	361	361
+src/wizards/COMBINFO.C	Combat_Info_Effects_Count	c-def	449	511	agreed	5			449	449	449	449	449
+src/wizards/COMBINFO.C	Combat_Node_Type	c-def	514	529	agreed	5			514	514	514	514	514
+src/wizards/COMBINFO.C	Battle_Unit_Compose_Bitmap	c-def	534	623	agreed	5			534	534	534	534	534
+src/wizards/COMBINFO.C	Next_Battle_Unit	c-def	628	658	agreed	5			628	628	628	628	628
+src/wizards/COMBINFO.C	Next_Battle_Unit_Nearest_Available	c-def	662	737	agreed	5			662	662	662	662	662
+src/wizards/COMBINFO.C	Combat_Cast_Spell_Error	c-def	740	751	agreed	5			740	740	740	740	740
+src/wizards/COMBINFO.C	Move_Confused	c-def	754	777	agreed	5			754	754	754	754	754
+src/wizards/COMBINFO.C	Combat_Screen_Load_Resources	c-def	782	833	agreed	5			782	782	782	782	782
+src/wizards/COMBINFO.C	Allocate_Combat_Near_Buffers	c-def	837	850	agreed	5			837	837	837	837	837
+src/wizards/COMBINFO.C	Combat_Cast_Spell_With_Caster	c-def	854	887	agreed	5			854	854	854	854	854
+src/wizards/COMBMOVE.C	NIU_Battle_Unit_Load_Figure_Pictures	c-def	89	92	agreed	5			89	89	89	89	89
+src/wizards/COMBMOVE.C	Begin_Combat_Turn	c-def	99	193	agreed	5			99	99	99	99	99
+src/wizards/COMBMOVE.C	Set_Movement_Cost_Map	c-def	197	233	agreed	5			197	197	197	197	197
+src/wizards/COMBMOVE.C	Move_Battle_Unit	c-def	239	342	agreed	5			239	239	239	239	239
+src/wizards/COMBMOVE.C	Switch_Active_Battle_Unit	c-def	345	349	agreed	5			345	345	345	345	345
+src/wizards/COMBMOVE.C	Battle_Unit_Action	c-def	354	403	agreed	5			354	354	354	354	354
+src/wizards/COMBMOVE.C	Assign_Combat_Grids	c-def	407	470	agreed	5			407	407	407	407	407
+src/wizards/COMBMOVE.C	Target_Is_Visible	c-def	476	504	agreed	5			476	476	476	476	476
+src/wizards/COMBMOVE.C	Add_City_Damage_From_Battle_Units_Within	c-def	508	518	agreed	5			508	508	508	508	508
+src/wizards/COMBMOVE.C	Battle_Unit_Instant_Movement_Mode	c-def	521	528	agreed	5			521	521	521	521	521
+src/wizards/COMBPATH.C	Combat_Find_Path	c-def	29	179	agreed	5			29	29	29	29	29
+src/wizards/COMBPATH.C	Combat_Calc_Reach	c-def	184	291	agreed	5			184	184	184	184	184
+src/wizards/COMBRES.C	Combat_Roll_Damage_Dealt	c-def	71	84	agreed	5			71	71	71	71	71
+src/wizards/COMBRES.C	Combat_Roll_Damage_Blocked	c-def	87	98	agreed	5			87	87	87	87	87
+src/wizards/COMBRES.C	Combat_Resistance_Check	c-def	102	113	agreed	5			102	102	102	102	102
+src/wizards/COMBRES.C	Combat_Effective_Resistance	c-def	119	146	agreed	5			119	119	119	119	119
+src/wizards/COMBRES.C	Battle_Unit_Attack_Immunities	c-def	153	179	agreed	5			153	153	153	153	153
+src/wizards/COMBRES.C	Battle_Unit_Attack_Target	c-def	193	319	agreed	5			193	193	193	193	193
+src/wizards/COMBRES.C	Battle_Unit_Process_Attack	c-def	334	550	agreed	5			334	334	334	334	334
+src/wizards/COMBRES.C	Battle_Unit_Defense_Special	c-def	559	601	agreed	5			559	559	559	559	559
+src/wizards/COMBRES.C	Battle_Unit_Attack_Magic_Realm	c-def	606	682	agreed	5			606	606	606	606	606
+src/wizards/COMBRES.C	Calc_Battlefield_Bonuses	c-def	691	751	agreed	5			691	691	691	691	691
+src/wizards/COMBRES.C	Battle_Unit_Attack	c-def	762	900	agreed	5			762	762	762	762	762
+src/wizards/COMBRES.C	Range_To_Battle_Unit	c-def	903	914	agreed	5			903	903	903	903	903
+src/wizards/COMBRES.C	Target_Unit_Value	c-def	925	1012	agreed	5			925	925	925	925	925
+src/wizards/COMBRES.C	Battle_Unit_Has_Ranged_Attack	c-def	1015	1023	agreed	5			1015	1015	1015	1015	1015
+src/wizards/COMBRES.C	Apply_Fear_Attack	c-def	1028	1044	agreed	5			1028	1028	1028	1028	1028
+src/wizards/COMBSPL.C	Combat_Compose_Spellbook_Background	c-def	87	94	agreed	5			87	87	87	87	87
+src/wizards/COMBSPL.C	Combat_Spellbook_Screen_Draw	c-def	97	101	agreed	5			97	97	97	97	97
+src/wizards/COMBSPL.C	Combat_Cast_Spell	c-def	111	406	agreed	5			111	111	111	111	111
+src/wizards/COMBSPL.C	Combat_Spellbook_Screen	c-def	412	562	agreed	5			412	412	412	412	412
+src/wizards/COMBSPL.C	Do_Legal_Spell_Check	c-def	572	725	agreed	5			572	572	572	572	572
+src/wizards/COMBSPL.C	Spell_Resistance_Modifier	c-def	728	774	agreed	5			728	728	728	728	728
+src/wizards/COMBSPL.C	Combat_Casting_Cost_Multiplier	c-def	778	814	agreed	5			778	778	778	778	778
+src/wizards/COMBSPL.C	AITP_EarthToMud	c-def	819	874	agreed	5			819	819	819	819	819
+src/wizards/COMBSPL.C	AITP_Disrupt	c-def	878	907	agreed	5			878	878	878	878	878
+src/wizards/COMBSPL.C	AITP_CracksCall	c-def	911	964	agreed	5			911	911	911	911	911
+src/wizards/COMBSPL.C	AITP_Word_Of_Recall	c-def	969	995	agreed	5			969	969	969	969	969
+src/wizards/COMBSPL.C	AITP_RecallHero	c-def	1000	1031	agreed	5			1000	1000	1000	1000	1000
+src/wizards/COMBSPRT.C	Battlefield_Setup	c-def	166	170	agreed	5			166	166	166	166	166
+src/wizards/COMBSPRT.C	Combat_Draw_Battlefield	c-def	178	362	agreed	5			178	178	178	178	178
+src/wizards/COMBSPRT.C	Combat_Draw_Sprite_List	c-def	367	422	agreed	5			367	367	367	367	367
+src/wizards/COMBSPRT.C	Hit_Anim_Reset_Jitter	c-def	425	431	agreed	5			425	425	425	425	425
+src/wizards/COMBSPRT.C	Combat_Queue_Terrain_Objects_A	c-def	434	441	agreed	5			434	434	434	434	434
+src/wizards/COMBSPRT.C	Combat_Queue_Terrain_Objects_B	c-def	446	453	agreed	5			446	446	446	446	446
+src/wizards/COMBSPRT.C	Combat_Queue_Features_And_Walls	c-def	457	531	agreed	5			457	457	457	457	457
+src/wizards/COMBSPRT.C	Combat_Queue_City_Walls	c-def	535	606	agreed	5			535	535	535	535	535
+src/wizards/COMBSPRT.C	Combat_Queue_Wall_Of_Darkness	c-def	610	676	agreed	5			610	610	610	610	610
+src/wizards/COMBSPRT.C	Combat_Queue_Wall_Of_Fire	c-def	679	745	agreed	5			679	679	679	679	679
+src/wizards/COMBSPRT.C	Combat_Queue_Vortices	c-def	748	768	agreed	5			748	748	748	748	748
+src/wizards/COMBSPRT.C	Combat_Queue_Unit_Figure	c-def	774	968	agreed	5			774	774	774	774	774
+src/wizards/COMBSPRT.C	Combat_Queue_Unit_Status_Icon	c-def	971	985	agreed	5			971	971	971	971	971
+src/wizards/COMBSPRT.C	Sprite_List_Clear	c-def	988	995	agreed	5			988	988	988	988	988
+src/wizards/COMBSPRT.C	Figure_Render_Frame	c-def	999	1019	agreed	5			999	999	999	999	999
+src/wizards/COMBSPRT.C	Combat_Queue_Missiles	c-def	1022	1043	agreed	5			1022	1022	1022	1022	1022
+src/wizards/COMBSPRT.C	Figure_Formation_Offset	c-def	1046	1178	agreed	5			1046	1046	1046	1046	1046
+src/wizards/COMBSPRT.C	Sprite_List_Add	c-def	1183	1211	agreed	5			1183	1183	1183	1183	1183
+src/wizards/COMBSPRT.C	Sprite_List_Insert_Sorted	c-def	1215	1235	agreed	5			1215	1215	1215	1215	1215
+src/wizards/COMBSPRT.C	Figure_EMS_Map_Slot	c-def	1239	1255	agreed	5			1239	1239	1239	1239	1239
+src/wizards/COMBSPRT.C	Tiles_EMS_Map	c-def	1258	1265	agreed	5			1258	1258	1258	1258	1258
+src/wizards/COMBSPRT.C	Combat_Draw_Uncalled_Nop	c-def	1268	1270	agreed	5			1268	1268	1268	1268	1268
+src/wizards/COMBSPRT.C	Combat_Render_Unit_Figures	c-def	1274	1351	agreed	5			1274	1274	1274	1274	1274
+src/wizards/COMBSPRT.C	Combat_End_Nop	c-def	1354	1356	agreed	5			1354	1354	1354	1354	1354
+src/wizards/COMBTACT.C	AI_Set_All_Action_Modes	c-def	91	167	agreed	5			91	91	91	91	91
+src/wizards/COMBTACT.C	AI_Execute_Unit_Action	c-def	180	329	agreed	5			180	180	180	180	180
+src/wizards/COMBTACT.C	Sort_Battle_Units	c-def	332	353	agreed	5			332	332	332	332	332
+src/wizards/COMBTACT.C	AI_Stage_Point_For_Unit	c-def	360	387	agreed	5			360	360	360	360	360
+src/wizards/COMBTACT.C	Auto_Do_Combat_Turn	c-def	398	493	agreed	5			398	398	398	398	398
+src/wizards/COMBTACT.C	AI_Set_Unit_Action_Mode	c-def	502	561	agreed	5			502	502	502	502	502
+src/wizards/COMBTACT.C	Choose_Target_And_Action	c-def	574	722	agreed	5			574	574	574	574	574
+src/wizards/COMBTACT.C	Do_Auto_Unit_Turn	c-def	729	767	agreed	5			729	729	729	729	729
+src/wizards/COMBTACT.C	Auto_Move_Unit	c-def	777	979	agreed	5			777	777	777	777	777
+src/wizards/COMBTARG.C	Combat_Screen_Assign_Mouse_Images	c-def	127	207	agreed	5			127	127	127	127	127
+src/wizards/COMBTARG.C	Combat_Spell_Target_Screen_Draw	c-def	210	225	agreed	5			210	210	210	210	210
+src/wizards/COMBTARG.C	Combat_Spell_Target_Screen	c-def	236	528	agreed	5			236	236	236	236	236
+src/wizards/COMBTARG.C	Ranged_Animation	c-def	534	662	agreed	5			534	534	534	534	534
+src/wizards/COMBTARG.C	Melee_Animation	c-def	666	710	agreed	5			666	666	666	666	666
+src/wizards/COMBTARG.C	Compute_Battle_Unit_Damage_From_Spell	c-def	724	819	agreed	5			724	724	724	724	724
+src/wizards/COMBTARG.C	Battle_Unit_Commit_Damage	c-def	826	871	agreed	5			826	826	826	826	826
+src/wizards/COMBTARG.C	Check_Attack_Ranged	c-def	877	896	agreed	5			877	877	877	877	877
+src/wizards/COMBTARG.C	Deploy_Battle_Units	c-def	905	1024	agreed	5			905	905	905	905	905
+src/wizards/COMBTARG.C	Summon_Demon	c-def	1030	1054	agreed	5			1030	1030	1030	1030	1030
+src/wizards/COMBTARG.C	Check_Attack_Melee_City_Wall	c-def	1060	1071	agreed	5			1060	1060	1060	1060	1060
+src/wizards/COMBTARG.C	Apply_Mana_Leak	c-def	1075	1119	agreed	5			1075	1075	1075	1075	1075
+src/wizards/COMBTARG.C	Combat_Spell_Counter_Message_Box_Draw	c-def	1122	1150	agreed	5			1122	1122	1122	1122	1122
+src/wizards/COMBTARG.C	Combat_Cast_Spell_Message	c-def	1155	1202	agreed	5			1155	1155	1155	1155	1155
+src/wizards/COMBTARG.C	Battle_Unit_Pict_Open	c-def	1205	1220	agreed	5			1205	1205	1205	1205	1205
+src/wizards/COMBTARG.C	Eliminated_Opponent	c-def	1225	1253	agreed	5			1225	1225	1225	1225	1225
+src/wizards/COMBTURN.C	Update_Combat_Enchantments_Icon_And_Help	c-def	121	154	agreed	5			121	121	121	121	121
+src/wizards/COMBTURN.C	Battle_Unit_Has_Spell_Ability	c-def	159	180	agreed	5			159	159	159	159	159
+src/wizards/COMBTURN.C	NIU_Who_Has_More_Leadership	c-def	183	189	agreed	5			183	183	183	183	183
+src/wizards/COMBTURN.C	Auto_Cast_Spell_And_Do_Combat_Turn	c-def	194	207	agreed	5			194	194	194	194	194
+src/wizards/COMBTURN.C	Combat_Next_Turn	c-def	212	238	agreed	5			212	212	212	212	212
+src/wizards/COMBTURN.C	Retreat_From_Combat	c-def	247	463	agreed	5			247	247	247	247	247
+src/wizards/COMBTURN.C	Player_City_At_Square	c-def	466	479	agreed	5			466	466	466	466	466
+src/wizards/COMBTURN.C	Process_Retreating_Units	c-def	485	587	agreed	5			485	485	485	485	485
+src/wizards/COMBTURN.C	Unit_Try_To_Move	c-def	590	602	agreed	5			590	590	590	590	590
+src/wizards/COMBTURN.C	Assign_Mouse_Images	c-def	605	702	agreed	5			605	605	605	605	605
+src/wizards/COMBTURN.C	Ranged_Mouse_Image	c-def	706	734	agreed	5			706	706	706	706	706
+src/wizards/COMBTURN.C	Add_Combat_Enchantment_Fields	c-def	737	760	agreed	5			737	737	737	737	737
+src/wizards/COMBTURN.C	Battle_Unit_Movement_Mode	c-def	763	777	agreed	5			763	763	763	763	763
+src/wizards/COMBTURN.C	Prepare_Battle_Unit_Summons	c-def	781	796	agreed	5			781	781	781	781	781
+src/wizards/COMBTURN.C	Prepare_Battle_Unit	c-def	801	818	agreed	5			801	801	801	801	801
+src/wizards/COMBTURN.C	Prepare_All_Battle_Units	c-def	822	928	agreed	5			822	822	822	822	822
+src/wizards/COMBTURN.C	Battle_Unit_Is_Airborne	c-def	931	946	agreed	5			931	931	931	931	931
+src/wizards/COMBTURN.C	Battle_Unit_Has_Flight	c-def	950	977	agreed	5			950	950	950	950	950
+src/wizards/COMBTURN.C	Check_Attack_Melee	c-def	980	1001	agreed	5			980	980	980	980	980
+src/wizards/COMBTURN.C	Get_Battle_Unit_Move_Sound_Buffer	c-def	1004	1015	agreed	5			1004	1004	1004	1004	1004
+src/wizards/COMBTURN.C	Turn_Off_Auto_Combat	c-def	1018	1023	agreed	5			1018	1018	1018	1018	1018
+src/wizards/COMBTURN.C	Build_Flee_Loss_Message	c-def	1026	1078	agreed	5			1026	1026	1026	1026	1026
+src/wizards/COMBUTIL.C	Total_Ranged_Attack_Strength	c-def	114	125	agreed	5			114	114	114	114	114
+src/wizards/COMBUTIL.C	Update_Move_Map_City_Area_Restrictions	c-def	132	198	agreed	5			132	132	132	132	132
+src/wizards/COMBUTIL.C	Update_Move_Map_City_Perimeter_Restrictions	c-def	201	228	agreed	5			201	201	201	201	201
+src/wizards/COMBUTIL.C	Combat_Structure	c-def	234	258	agreed	5			234	234	234	234	234
+src/wizards/COMBUTIL.C	Undeployable_Battle_Units_On_Water	c-def	262	286	agreed	5			262	262	262	262	262
+src/wizards/COMBUTIL.C	AI_Player_Mode	c-def	290	334	agreed	5			290	290	290	290	290
+src/wizards/COMBUTIL.C	Reload_Battle_Unit_Move_Sound	c-def	337	349	agreed	5			337	337	337	337	337
+src/wizards/COMBUTIL.C	Reload_Melee_Sound	c-def	352	362	agreed	5			352	352	352	352	352
+src/wizards/COMBUTIL.C	Combat_Load_Spell_Sound_Effect	c-def	367	379	agreed	5			367	367	367	367	367
+src/wizards/COMBUTIL.C	Check_Wall_Of_Fire_Attack	c-def	384	395	agreed	5			384	384	384	384	384
+src/wizards/COMBUTIL.C	Set_Gibs	c-def	400	424	agreed	5			400	400	400	400	400
+src/wizards/COMBUTIL.C	Clear_Gibs	c-def	427	431	agreed	5			427	427	427	427	427
+src/wizards/COMBUTIL.C	Battle_Unit_Is_Within_City	c-def	434	441	agreed	5			434	434	434	434	434
+src/wizards/COMBUTIL.C	Combat_Grid_Cell_Has_City_Wall	c-def	444	453	agreed	5			444	444	444	444	444
+src/wizards/COMBUTIL.C	Battle_Unit_Is_Summoned_Creature	c-def	456	474	agreed	5			456	456	456	456	456
+src/wizards/COMBUTIL.C	Battle_Unit_Moves2	c-def	480	531	agreed	5			480	480	480	480	480
+src/wizards/COMBUTIL.C	Combat_City_Capture	c-def	539	630	agreed	5			539	539	539	539	539
+src/wizards/COMBUTIL.C	AI_Retreat_Check	c-def	633	659	agreed	5			633	633	633	633	633
+src/wizards/COMBUTIL.C	Raze_Check	c-def	666	728	agreed	5			666	666	666	666	666
+src/wizards/COMBUTIL.C	Raze_City_Prompt	c-def	732	785	agreed	5			732	732	732	732	732
+src/wizards/COMBUTIL.C	Raze_City_Prompt_Draw	c-def	788	807	agreed	5			788	788	788	788	788
+src/wizards/DIPLOACT.C	Diplomacy_Greeting	c-def	86	108	agreed	5			86	86	86	86	86
+src/wizards/DIPLOACT.C	Diplomacy_Growth	c-def	116	213	agreed	5			116	116	116	116	116
+src/wizards/DIPLOACT.C	Npc_Proposal__WIP	c-def	216	249	agreed	5			216	216	216	216	216
+src/wizards/DIPLOACT.C	Diplomacy_Test	c-def	254	319	agreed	5			254	254	254	254	254
+src/wizards/DIPLOACT.C	Find_Worst_Modifier	c-def	323	339	agreed	5			323	323	323	323	323
+src/wizards/DIPLOACT.C	Limit_Treaty_Modifiers	c-def	342	359	agreed	5			342	342	342	342	342
+src/wizards/DIPLOACT.C	Diplomacy_Player_Gets_Spell	c-def	363	369	agreed	5			363	363	363	363	363
+src/wizards/DIPLOACT.C	G_DIPL_PickSides	c-def	373	390	agreed	5			373	373	373	373	373
+src/wizards/DIPLOACT.C	Start_Treaty	c-def	394	404	agreed	5			394	394	394	394	394
+src/wizards/DIPLOACT.C	Declare_Peace	c-def	411	434	agreed	5			411	411	411	411	411
+src/wizards/DIPLOACT.C	Adjust_Diplomat_Modifiers	c-def	437	442	agreed	5			437	437	437	437	437
+src/wizards/DIPLOACT.C	Change_Relations	c-def	446	582	agreed	5			446	446	446	446	446
+src/wizards/DIPLOACT.C	Declare_War	c-def	586	617	agreed	5			586	586	586	586	586
+src/wizards/DIPLOACT.C	Break_Treaties	c-def	623	678	agreed	5			623	623	623	623	623
+src/wizards/DIPLOACT.C	Get_Exchange_Spell_List	c-def	682	698	agreed	5			682	682	682	682	682
+src/wizards/DIPLOACT.C	Diplomacy_Offer_Tribute	c-def	702	823	agreed	5			702	702	702	702	702
+src/wizards/DIPLOACT.C	Diplomacy_Exchange_Spell__WIP	c-def	828	932	agreed	5			828	828	828	828	828
+src/wizards/DIPLOACT.C	Cancel_Players_City_Enchantments	c-def	936	960	agreed	5			936	936	936	936	936
+src/wizards/DIPLOMSG.C	Npc_Diplomacy_Screen	c-def	115	232	agreed	5			115	115	115	115	115
+src/wizards/DIPLOMSG.C	NPC_To_NPC_Treaty_Negotiations	c-def	241	308	agreed	5			241	241	241	241	241
+src/wizards/DIPLOMSG.C	DIPL_sub_72DB6__STUB	c-def	314	425	agreed	5			314	314	314	314	314
+src/wizards/DIPLOMSG.C	Diplo_Offer_Redraw	c-def	428	445	agreed	5			428	428	428	428	428
+src/wizards/DIPLOMSG.C	Get_Diplomacy_Statement	c-def	451	603	agreed	5			451	451	451	451	451
+src/wizards/DIPLOSCR.C	Diplomacy_Screen__WIP	c-def	159	238	agreed	5			159	159	159	159	159
+src/wizards/DIPLOSCR.C	Diplomacy_Screen_Draw__WIP	c-def	242	262	agreed	5			242	242	242	242	242
+src/wizards/DIPLOSCR.C	Diplomacy_Add_Incentive_To_Message	c-def	267	282	agreed	5			267	267	267	267	267
+src/wizards/DIPLOSCR.C	_sub_6ED5D_Draw	c-def	285	304	agreed	5			285	285	285	285	285
+src/wizards/DIPLOSCR.C	Get_Main_Diplomacy_Choices	c-def	309	365	agreed	5			309	309	309	309	309
+src/wizards/DIPLOSCR.C	Diplomacy_Propose_Treaty__WIP	c-def	373	496	agreed	5			373	373	373	373	373
+src/wizards/DIPLOSCR.C	Diplomacy_Choose_Other_Wizard	c-def	500	528	agreed	5			500	500	500	500	500
+src/wizards/DIPLOSCR.C	Diplomacy_Display_Response	c-def	533	590	agreed	5			533	533	533	533	533
+src/wizards/DIPLOSCR.C	Diplomacy_Ask_For_Sweetener	c-def	596	658	agreed	5			596	596	596	596	596
+src/wizards/DIPLOSCR.C	Diplomacy_Display_Response_Draw	c-def	661	673	agreed	5			661	661	661	661	661
+src/wizards/DIPLOSCR.C	Diplomacy_Break_Treaty	c-def	684	781	agreed	5			684	684	684	684	684
+src/wizards/DIPLOSCR.C	Start_Diplomacy_Music	c-def	785	803	agreed	5			785	785	785	785	785
+src/wizards/DIPLOSCR.C	Diplomacy_Screen_Draw_Portrait_Mouth_Animation	c-def	808	891	agreed	5			808	808	808	808	808
+src/wizards/DIPLOSCR.C	Diplomacy_Screen_Load__WIP	c-def	897	932	agreed	5			897	897	897	897	897
+src/wizards/DIPLOSCR.C	DIPL_LoadTalkGFX	c-def	936	962	agreed	5			936	936	936	936	936
+src/wizards/DIPLOSCR.C	Diplomacy_Screen_Draw_Gargoyle_Eyes	c-def	965	972	agreed	5			965	965	965	965	965
+src/wizards/DIPLOSCR.C	Diplomacy_Screen_Fade_In	c-def	975	994	agreed	5			975	975	975	975	975
+src/wizards/DIPLOSCR.C	Diplo_Uncalled_Nop	c-def	997	999	agreed	5			997	997	997	997	997
+src/wizards/DIPLOSCR.C	Invader_Army_Strength_Comparison	c-def	1005	1029	agreed	5			1005	1005	1005	1005	1005
+src/wizards/DIPLOTRN.C	Determine_First_Contacts	c-def	41	52	agreed	5			41	41	41	41	41
+src/wizards/DIPLOTRN.C	NPC_To_Human_Diplomacy	c-def	63	121	agreed	5			63	63	63	63	63
+src/wizards/DIPLOTRN.C	G_DIPL_NeedForWar	c-def	132	224	agreed	5			132	132	132	132	132
+src/wizards/DIPLOTRN.C	G_DIPL_SuperiorityWar	c-def	230	253	agreed	5			230	230	230	230	230
+src/wizards/DIPLOTRN.C	NPC_Required_Alliances	c-def	259	279	agreed	5			259	259	259	259	259
+src/wizards/DIPLOTRN.C	Resolve_Delayed_Diplomacy_Orders	c-def	283	296	agreed	5			283	283	283	283	283
+src/wizards/DIPLOTRN.C	DIPL_GetOffMyLawn	c-def	306	362	agreed	5			306	306	306	306	306
+src/wizards/DIPLOTRN.C	Decrease_Peace_Duration	c-def	366	380	agreed	5			366	366	366	366	366
+src/wizards/DIPLOTRN.C	End_Of_Turn_Diplomacy_Adjustments	c-def	384	401	agreed	5			384	384	384	384	384
+src/wizards/DOSEXIT.ASM	Reset_Video	asm-proc	15		agreed	2			15	-	15	-	-
+src/wizards/DOSEXIT.ASM	Quit_With_Message	asm-proc	25		agreed	2			25	-	25	-	-
+src/wizards/DOSEXIT.ASM	Text_Add_CRLF_Print2	asm-proc	52		agreed	2			52	-	52	-	-
+src/wizards/DOSEXIT.ASM	DOS_Free_KB	asm-proc	77		agreed	2			77	-	77	-	-
+src/wizards/DOSEXIT.ASM	DBG_Open_ERROR_LOG__STUB	asm-proc	93		agreed	2			93	-	93	-	-
+src/wizards/DOSEXIT.ASM	DBG_Close_ERROR_LOG__STUB	asm-proc	99		agreed	2			99	-	99	-	-
+src/wizards/DOSFILE.C	gfopen	c-def	17	37	agreed	5			17	17	17	17	17
+src/wizards/DOSFILE.C	gfread	c-def	40	56	agreed	5			40	40	40	40	40
+src/wizards/DOSFILE.C	gfwrite	c-def	59	75	agreed	5			59	59	59	59	59
+src/wizards/DOSFILE.C	gfseek	c-def	78	86	agreed	5			78	78	78	78	78
+src/wizards/DOSFILE.C	gfclose	c-def	89	94	agreed	5			89	89	89	89	89
+src/wizards/DOSFIND.ASM	DIR	asm-proc	19		agreed	2			19	-	19	-	-
+src/wizards/DOSFIND.ASM	DOS_Disk_Free	asm-proc	79		agreed	2			79	-	79	-	-
+src/wizards/DOSIO.ASM	DOS_Open_Read	asm-proc	13		agreed	2			13	-	13	-	-
+src/wizards/DOSIO.ASM	DOS_Close	asm-proc	26		agreed	2			26	-	26	-	-
+src/wizards/DOSIO.ASM	lbx_seek	asm-proc	36		agreed	2			36	-	36	-	-
+src/wizards/DOSIO.ASM	DOS_File_Length	asm-proc	52		agreed	2			52	-	52	-	-
+src/wizards/DOSIO.ASM	lbx_read_sgmt	asm-proc	69		agreed	2			69	-	69	-	-
+src/wizards/DOSIO.ASM	DOS_Read_Near	asm-proc	87		agreed	2			87	-	87	-	-
+src/wizards/DOSIO.ASM	String_Copy_Far	asm-proc	105		agreed	2			105	-	105	-	-
+src/wizards/DOSUTIL.ASM	DOS_Crit_Error_Ignore	asm-proc	18		agreed	2			18	-	18	-	-
+src/wizards/DOSUTIL.ASM	DOS_Drive_Ready	asm-proc	32		agreed	2			32	-	32	-	-
+src/wizards/DOSUTIL.ASM	DOS_Get_Drive	asm-proc	72		agreed	2			72	-	72	-	-
+src/wizards/DOSUTIL.ASM	DOS_Delete_File	asm-proc	82		agreed	2			82	-	82	-	-
+src/wizards/DOSUTIL.ASM	LOF	asm-proc	94		agreed	2			94	-	94	-	-
+src/wizards/DOSUTIL.ASM	DOS_Find_First	asm-proc	140		agreed	2			140	-	140	-	-
+src/wizards/DOSUTIL.ASM	DOS_Drive_Exists	asm-proc	175		agreed	2			175	-	175	-	-
+src/wizards/DOSUTIL.ASM	DOS_Current_Path	asm-proc	207		single	1	ctags		207	-		-	-
+src/wizards/DRAW.ASM	Fill	asm-proc	58		agreed	2			58	-	58	-	-
+src/wizards/DRAW.ASM	Dot	asm-proc	176		agreed	2			176	-	176	-	-
+src/wizards/DRAW.ASM	Line	asm-proc	207		agreed	2			207	-	207	-	-
+src/wizards/DRAW.ASM	Multi_Colored_Line	asm-proc	327		agreed	2			327	-	327	-	-
+src/wizards/DRAW.ASM	Gradient_Pingpong_Run	asm-proc	457		agreed	2			457	-	457	-	-
+src/wizards/DRAW.ASM	Gradient_Fill_Remap	asm-proc	494		agreed	2			494	-	494	-	-
+src/wizards/DRAW.ASM	Dither_Scramble_Seed	asm-proc	607		agreed	2			607	-	607	-	-
+src/wizards/DRAW.ASM	Tint_Fill	asm-proc	648		agreed	2			648	-	648	-	-
+src/wizards/DRAW.ASM	Gradient_Fill_Shade	asm-proc	869		agreed	2			869	-	869	-	-
+src/wizards/DRAW.ASM	Gradient_Fill_Remap2	asm-proc	1114		agreed	2			1114	-	1114	-	-
+src/wizards/DRAW.ASM	Gradient_Fill_Noise	asm-proc	1214		agreed	2			1214	-	1214	-	-
+src/wizards/ECONOMY.C	Do_City_Calculations	c-def	67	87	agreed	5			67	67	67	67	67
+src/wizards/ECONOMY.C	Players_Update_Magic_Power	c-def	93	154	agreed	5			93	93	93	93	93
+src/wizards/ECONOMY.C	Unit_Gold_Upkeep	c-def	159	188	agreed	5			159	159	159	159	159
+src/wizards/ECONOMY.C	Player_Armies_Gold_Upkeep	c-def	191	209	agreed	5			191	191	191	191	191
+src/wizards/ECONOMY.C	Player_Armies_Food_Upkeep	c-def	212	225	agreed	5			212	212	212	212	212
+src/wizards/ECONOMY.C	Players_Normal_Units	c-def	230	243	agreed	5			230	230	230	230	230
+src/wizards/ECONOMY.C	Player_Resource_Income_Total	c-def	250	298	agreed	5			250	250	250	250	250
+src/wizards/ECONOMY.C	Player_Armies_And_Enchantments_Mana_Upkeep	c-def	302	321	agreed	5			302	302	302	302	302
+src/wizards/ECONOMY.C	Unit_Mana_Upkeep	c-def	325	355	agreed	5			325	325	325	325	325
+src/wizards/ECONOMY.C	Player_City_Enchantments_Upkeep	c-def	358	372	agreed	5			358	358	358	358	358
+src/wizards/ECONOMY.C	Player_Overland_Enchantments_Upkeep	c-def	375	389	agreed	5			375	375	375	375	375
+src/wizards/ECONOMY.C	Units_Same_Tile	c-def	392	399	agreed	5			392	392	392	392	392
+src/wizards/ECONOMY.C	Kill_Unit	c-def	404	451	agreed	5			404	404	404	404	404
+src/wizards/ECONOMY.C	Sort_Bytes_Desc	c-def	454	476	agreed	5			454	454	454	454	454
+src/wizards/ECONOMY.C	Army_At_Square_1	c-def	479	493	agreed	5			479	479	479	479	479
+src/wizards/ECONOMY.C	Wizard_Religion_Total	c-def	497	514	agreed	5			497	497	497	497	497
+src/wizards/ECONOMY.C	Player_Magic_Power_Distribution	c-def	519	563	agreed	5			519	519	519	519	519
+src/wizards/ECONOMY.C	Player_Magic_Power_Income_Total	c-def	568	596	agreed	5			568	568	568	568	568
+src/wizards/ECONOMY.C	Player_Spell_Research_Bonus	c-def	600	657	agreed	5			600	600	600	600	600
+src/wizards/ECONOMY.C	Player_Fame	c-def	660	683	agreed	5			660	660	660	660	660
+src/wizards/ECONOMY.C	Hero_Slot_Open	c-def	686	699	agreed	5			686	686	686	686	686
+src/wizards/ECONOMY.C	City_Gold_Mainanence	c-def	702	715	agreed	5			702	702	702	702	702
+src/wizards/ECONOMY.C	Calc_Unit_Level	c-def	719	764	agreed	5			719	719	719	719	719
+src/wizards/ECONOMY.C	Unit_Base_Level	c-def	767	799	agreed	5			767	767	767	767	767
+src/wizards/ECONOMY.C	Evict_Unit_With_Message	c-def	803	818	agreed	5			803	803	803	803	803
+src/wizards/ECONOMY.C	Evict_Weakest_Unit	c-def	821	854	agreed	5			821	821	821	821	821
+src/wizards/EMS.ASM	EMM_DetectDevice	asm-proc	28		agreed	2			28	-	28	-	-
+src/wizards/EMS.ASM	EMM_GetHandleCount	asm-proc	67		agreed	2			67	-	67	-	-
+src/wizards/EMS.ASM	EMM_GetFreePageCnt	asm-proc	81		agreed	2			81	-	81	-	-
+src/wizards/EMS.ASM	EMM_GetPageCount	asm-proc	95		agreed	2			95	-	95	-	-
+src/wizards/EMS.ASM	EMM_MakeNamedHandle	asm-proc	111		agreed	2			111	-	111	-	-
+src/wizards/EMS.ASM	EMM_GetHandleName	asm-proc	134		agreed	2			134	-	134	-	-
+src/wizards/EMS.ASM	EMM_ReleaseHandle__SUTB	asm-proc	156		agreed	2			156	-	156	-	-
+src/wizards/EMS.ASM	EMM_MapnRead	asm-proc	171		agreed	2			171	-	171	-	-
+src/wizards/EMS.ASM	EMM_MapnWrite	asm-proc	223		agreed	2			223	-	223	-	-
+src/wizards/EMS.ASM	EMM_GetPageFrame	asm-proc	274		agreed	2			274	-	274	-	-
+src/wizards/EMS.ASM	EMM_MapFourPages	asm-proc	284		agreed	2			284	-	284	-	-
+src/wizards/EMS.ASM	EMM_MapMulti4	asm-proc	313		agreed	2			313	-	313	-	-
+src/wizards/EMSLBX.C	EMM_Startup	c-def	53	97	agreed	5			53	53	53	53	53
+src/wizards/EMSLBX.C	EMS_Cache_LBX_File_Optional	c-def	100	103	agreed	5			100	100	100	100	100
+src/wizards/EMSLBX.C	EMS_Cache_LBX_File_Required	c-def	106	109	agreed	5			106	106	106	106	106
+src/wizards/EMSLBX.C	EMS_Cache_LBX_File	c-def	114	181	agreed	5			114	114	114	114	114
+src/wizards/EMSLBX.C	EMS_Cache_LBX_Named	c-def	184	187	agreed	5			184	184	184	184	184
+src/wizards/EMSLBX.C	EMS_Cache_LBX_Named_Reserved	c-def	190	193	agreed	5			190	190	190	190	190
+src/wizards/EMSLBX.C	EMS_Cache_LBX_Entry	c-def	197	253	agreed	5			197	197	197	197	197
+src/wizards/EMSLBX.C	EMS_Cache_LBX_Range	c-def	256	259	agreed	5			256	256	256	256	256
+src/wizards/EMSLBX.C	EMS_Cache_LBX_Range_Reserved	c-def	262	265	agreed	5			262	262	262	262	262
+src/wizards/EMSLBX.C	EMS_Cache_LBX_Range_Core	c-def	270	332	agreed	5			270	270	270	270	270
+src/wizards/EMSLBX.C	EMS_LBX_Load_Entry	c-def	340	418	agreed	5			340	340	340	340	340
+src/wizards/EMSLBX.C	EMS_LBX_Load_Entry_Data	c-def	423	470	agreed	5			423	423	423	423	423
+src/wizards/EMSLBX.C	EMS_LBX_Load_Records	c-def	475	550	agreed	5			475	475	475	475	475
+src/wizards/EMSLBX.C	EMS_LBX_Load_Records_Near	c-def	554	594	agreed	5			554	554	554	554	554
+src/wizards/EMSLBX.C	EMS_LBX_Find_Handle	c-def	597	609	agreed	5			597	597	597	597	597
+src/wizards/EMSLBX.C	EMM_ReleaseAll__STUB	c-def	612	620	agreed	5			612	612	612	612	612
+src/wizards/EMSLBX.C	EMS_Free_Reserved	c-def	623	630	agreed	5			623	623	623	623	623
+src/wizards/EMSLBX.C	EMS_LBX_Uncache	c-def	634	657	agreed	5			634	634	634	634	634
+src/wizards/EMSLBX.C	EMS_Is_Available	c-def	660	663	agreed	5			660	660	660	660	660
+src/wizards/EMSLBX.C	EMM_GetHandle	c-def	669	725	agreed	5			669	669	669	669	669
+src/wizards/EMSLBX.C	EMS_Backup_Save	c-def	728	731	agreed	5			728	728	728	728	728
+src/wizards/EMSLBX.C	EMS_Backup_Restore	c-def	734	737	agreed	5			734	734	734	734	734
+src/wizards/EMSLBX.C	EMS_Backup_Save_Buf	c-def	740	747	agreed	5			740	740	740	740	740
+src/wizards/EMSLBX.C	EMS_Backup_Restore_Buf	c-def	750	757	agreed	5			750	750	750	750	750
+src/wizards/EMSLBX.C	EMMDATAH_Map	c-def	760	763	agreed	5			760	760	760	760	760
+src/wizards/EMSLBX.C	EMM_EMMDATAH_AllocFirst	c-def	767	786	agreed	5			767	767	767	767	767
+src/wizards/EMSLBX.C	EMM_EMMDATAH_AllocNext	c-def	789	808	agreed	5			789	789	789	789	789
+src/wizards/EMSLBX.C	UU_EMM_Data_Mark	c-def	811	814	agreed	5			811	811	811	811	811
+src/wizards/EMSLBX.C	UU_EMM_Data_Undo	c-def	817	820	agreed	5			817	817	817	817	817
+src/wizards/EMSLBX.C	EMS_LBX_Reload_Into_Handle	c-def	824	876	agreed	5			824	824	824	824	824
+src/wizards/EMSLBX.C	EMM_Set_Minimum	c-def	879	882	agreed	5			879	879	879	879	879
+src/wizards/EMSLBX.C	EMM_GetLowString	c-def	885	893	agreed	5			885	885	885	885	885
+src/wizards/ENDGAME.C	Wizard_Fortress_Captured	c-def	119	201	agreed	5			119	119	119	119	119
+src/wizards/ENDGAME.C	Screen_Conquest	c-def	207	320	agreed	5			207	207	207	207	207
+src/wizards/ENDGAME.C	Conquest_Redraw	c-def	325	356	agreed	5			325	325	325	325	325
+src/wizards/ENDGAME.C	Conquest_Anim_Approach	c-def	359	377	agreed	5			359	359	359	359	359
+src/wizards/ENDGAME.C	Conquest_Anim_Load_Stage2	c-def	383	421	agreed	5			383	383	383	383	383
+src/wizards/ENDGAME.C	Conquest_Anim_Lightning	c-def	425	467	agreed	5			425	425	425	425	425
+src/wizards/ENDGAME.C	Conquest_Anim_Shatter	c-def	470	478	agreed	5			470	470	470	470	470
+src/wizards/ENDGAME.C	Conquest_Anim_Neutral_Frame	c-def	481	487	agreed	5			481	481	481	481	481
+src/wizards/ENDGAME.C	All_Rivals_Defeated	c-def	491	515	agreed	5			491	491	491	491	491
+src/wizards/ENDGAME.C	Screen_Win	c-def	520	613	agreed	5			520	520	520	520	520
+src/wizards/ENDGAME.C	Win_Redraw	c-def	617	645	agreed	5			617	617	617	617	617
+src/wizards/ENDGAME.C	Screen_Lose	c-def	649	709	agreed	5			649	649	649	649	649
+src/wizards/ENDGAME.C	Lose_Redraw	c-def	713	730	agreed	5			713	713	713	713	713
+src/wizards/ENDGAME.C	Wizard_Banish	c-def	739	780	agreed	5			739	739	739	739	739
+src/wizards/ENDGAME.C	Screen_Banish_Vortex	c-def	784	821	agreed	5			784	784	784	784	784
+src/wizards/ENDGAME.C	Banish_Vortex_Redraw	c-def	824	840	agreed	5			824	824	824	824	824
+src/wizards/ERROR.C	Exit_With_Size	c-def	38	66	agreed	5			38	38	38	38	38
+src/wizards/ERROR.C	Exit_With_Message	c-def	70	79	agreed	5			70	70	70	70	70
+src/wizards/ERROR.C	Error_Exit_Code	c-def	82	94	agreed	5			82	82	82	82	82
+src/wizards/ERROR.C	Exec_Program	c-def	98	122	agreed	5			98	98	98	98	98
+src/wizards/ERROR.C	Mem_Track_Min_Free	c-def	125	132	agreed	5			125	125	125	125	125
+src/wizards/ERROR.C	Error_Exit_Message	c-def	138	179	agreed	5			138	138	138	138	138
+src/wizards/ERROR.C	Error_Text_Print	c-def	183	222	agreed	5			183	183	183	183	183
+src/wizards/EVENTGEN.C	Determine_Event	c-def	82	367	agreed	5			82	82	82	82	82
+src/wizards/EVENTGEN.C	Event_Twiddle	c-def	378	750	agreed	5			378	378	378	378	378
+src/wizards/EVENTGEN.C	Any_Overland_Enchantments	c-def	753	768	agreed	5			753	753	753	753	753
+src/wizards/EVENTS.C	Show_Event_Message	c-def	57	100	agreed	5			57	57	57	57	57
+src/wizards/EVENTS.C	Get_Event_Message	c-def	119	226	agreed	5			119	119	119	119	119
+src/wizards/EVENTS.C	Get_Event_Victim	c-def	230	271	agreed	5			230	230	230	230	230
+src/wizards/EVENTS.C	Pick_Random_City	c-def	275	295	agreed	5			275	275	275	275	275
+src/wizards/FARMEM.ASM	Far_Block_Alloc	asm-proc	18		agreed	2			18	-	18	-	-
+src/wizards/FARMEM.ASM	Far_Block_Alloc_Raw	asm-proc	44		agreed	2			44	-	44	-	-
+src/wizards/FARMEM.ASM	Far_Block_Free_Header	asm-proc	57		agreed	2			57	-	57	-	-
+src/wizards/FARMEM.ASM	Check_Allocation	asm-proc	71		agreed	2			71	-	71	-	-
+src/wizards/FARMEM.ASM	Far_Peek_Byte	asm-proc	90		agreed	2			90	-	90	-	-
+src/wizards/FARMEM.ASM	Far_Peek_Word	asm-proc	101		agreed	2			101	-	101	-	-
+src/wizards/FARMEM.ASM	Far_Peek_DWord	asm-proc	111		agreed	2			111	-	111	-	-
+src/wizards/FARMEM.ASM	Far_Poke_Byte	asm-proc	125		agreed	2			125	-	125	-	-
+src/wizards/FARMEM.ASM	Far_Poke_Word	asm-proc	136		agreed	2			136	-	136	-	-
+src/wizards/FARMEM.ASM	Far_Ptr_Store	asm-proc	148		agreed	2			148	-	148	-	-
+src/wizards/FINSCORE.C	End_Of_Game_Score	c-def	47	145	agreed	5			47	47	47	47	47
+src/wizards/FINSCORE.C	End_Of_Game_Score_Draw	c-def	149	331	agreed	5			149	149	149	149	149
+src/wizards/FONT.ASM	Set_Font_Style	asm-proc	43		single	1	ctags		43	-		-	-
+src/wizards/FONT.ASM	Print_Character	asm-proc	169		single	1	ctags		169	-		-	-
+src/wizards/FONT.ASM	Print_Character_No_Alias	asm-proc	209		single	1	ctags		209	-		-	-
+src/wizards/FONT.ASM	Print_Character_To_Bitmap	asm-proc	250		single	1	ctags		250	-		-	-
+src/wizards/FONT.ASM	Print_Character_ASM	asm-proc	322		single	1	ctags		322	-		-	-
+src/wizards/FONT.ASM	Print_Character_No_Alias_ASM	asm-proc	394		single	1	ctags		394	-		-	-
+src/wizards/FONT.ASM	Get_String_Width	asm-proc	474		single	1	ctags		474	-		-	-
+src/wizards/FONT.ASM	Print_Clipped_Character	asm-proc	518		single	1	ctags		518	-		-	-
+src/wizards/FONT.ASM	Print_Clipped_Letter	asm-proc	555		single	1	ctags		555	-		-	-
+src/wizards/GAMEDATA.C	Alloc_Game_Data	c-def	62	128	agreed	5			62	62	62	62	62
+src/wizards/GAMEINIT.C	Init_Overland	c-def	41	86	agreed	5			41	41	41	41	41
+src/wizards/GAMEINIT.C	PreInit_Overland	c-def	91	113	agreed	5			91	91	91	91	91
+src/wizards/GAMEMENU.C	Load_Screen	c-def	111	253	agreed	5			111	111	111	111	111
+src/wizards/GAMEMENU.C	Load_Screen_Draw	c-def	257	305	agreed	5			257	257	257	257	257
+src/wizards/GAMEMENU.C	Set_Load_Screen_Help_List	c-def	308	313	agreed	5			308	308	308	308	308
+src/wizards/GAMEMENU.C	Loaded_Game_Update	c-def	320	352	agreed	5			320	320	320	320	320
+src/wizards/GFX.ASM	PageFlip_Dissolve	asm-proc	73		agreed	2			73	-	73	-	-
+src/wizards/GFX.ASM	VGA_Present_Dissolve_Slow	asm-proc	228		agreed	2			228	-	228	-	-
+src/wizards/GFX.ASM	PageFlip_Wipe_Right	asm-proc	405		agreed	2			405	-	405	-	-
+src/wizards/GFX.ASM	VGA_Interlace_Shift	asm-proc	475		agreed	2			475	-	475	-	-
+src/wizards/GFX.ASM	VGA_Interlace_Fill_Edges	asm-proc	541		agreed	2			541	-	541	-	-
+src/wizards/GFX.ASM	VGA_Interlace_Shift_Band	asm-proc	612		agreed	2			612	-	612	-	-
+src/wizards/GFX.ASM	VGA_Interlace_Fill_Band_Edges	asm-proc	686		agreed	2			686	-	686	-	-
+src/wizards/GFX.ASM	VGA_Present_Wipe_Centre	asm-proc	768		agreed	2			768	-	768	-	-
+src/wizards/GFX.ASM	VGA_Reveal_Line	asm-proc	860		agreed	2			860	-	860	-	-
+src/wizards/GFX.ASM	Toggle_Pages_No_Draw_Fields_Pre	asm-proc	1029		agreed	2			1029	-	1029	-	-
+src/wizards/GFX.ASM	Toggle_Pages_No_Draw_Fields	asm-proc	1041		agreed	2			1041	-	1041	-	-
+src/wizards/GFX.ASM	VGA_Push_Left_Step	asm-proc	1065		agreed	2			1065	-	1065	-	-
+src/wizards/GFX.ASM	VGA_Push_Right_Step	asm-proc	1138		agreed	2			1138	-	1138	-	-
+src/wizards/GFX.ASM	VGA_ShiftCopyFromF3	asm-proc	1215		agreed	2			1215	-	1215	-	-
+src/wizards/GRAPHICS.C	Init_Drivers	c-def	59	76	agreed	5			59	59	59	59	59
+src/wizards/GRAPHICS.C	UU_Legacy_Startup	c-def	79	93	agreed	5			79	79	79	79	79
+src/wizards/GRAPHICS.C	Load_Font_File	c-def	97	116	agreed	5			97	97	97	97	97
+src/wizards/GRAPHICS.C	Set_Window	c-def	120	146	agreed	5			120	120	120	120	120
+src/wizards/GRAPHICS.C	Reset_Window	c-def	150	156	agreed	5			150	150	150	150	150
+src/wizards/GRAPHICS.C	Clipped_Fill	c-def	158	177	agreed	5			158	158	158	158	158
+src/wizards/GRAPHICS.C	Clipped_Dot	c-def	180	191	agreed	5			180	180	180	180	180
+src/wizards/GRAPHICS.C	Clipped_Line	c-def	194	197	agreed	5			194	194	194	194	194
+src/wizards/GRAPHICS.C	Clipped_Multi_Colored_Line	c-def	201	204	agreed	5			201	201	201	201	201
+src/wizards/GRAPHICS.C	Clipped_Line_Base	c-def	211	322	agreed	5			211	211	211	211	211
+src/wizards/GRAPHICS.C	UU_Interlaced_Fill	c-def	325	331	agreed	5			325	325	325	325	325
+src/wizards/GRAPHICS.C	Draw_Rect_Outline	c-def	334	345	agreed	5			334	334	334	334	334
+src/wizards/GRAPHICS.C	Draw_Box_Clipped	c-def	348	359	agreed	5			348	348	348	348	348
+src/wizards/GRAPHICS.C	UU_VGA_DrawDblRect	c-def	362	376	agreed	5			362	362	362	362	362
+src/wizards/GRAPHICS.C	Gradient_Fill	c-def	382	409	agreed	5			382	382	382	382	382
+src/wizards/GRAPHICS.C	DOS_PrintString__STUB	c-def	412	418	agreed	5			412	412	412	412	412
+src/wizards/HALLFAME.C	Hall_Of_Fame_Screen	c-def	58	112	agreed	5			58	58	58	58	58
+src/wizards/HALLFAME.C	Hall_Of_Fame_Screen_Draw	c-def	117	187	agreed	5			117	117	117	117	117
+src/wizards/HEAP.C	Near_Allocate_Mark	c-def	40	43	agreed	5			40	40	40	40	40
+src/wizards/HEAP.C	Near_Allocate_Undo	c-def	46	49	agreed	5			46	46	46	46	46
+src/wizards/HEAP.C	Near_Allocate_Reset	c-def	53	57	agreed	5			53	53	53	53	53
+src/wizards/HEAP.C	Near_Allocate_First	c-def	60	67	agreed	5			60	60	60	60	60
+src/wizards/HEAP.C	Near_Allocate_Next	c-def	70	79	agreed	5			70	70	70	70	70
+src/wizards/HEAP.C	Near_Allocation_Error	c-def	83	90	agreed	5			83	83	83	83	83
+src/wizards/HEAP.C	Allocate_Space	c-def	95	109	agreed	5			95	95	95	95	95
+src/wizards/HEAP.C	Allocate_Space_No_Header	c-def	114	124	agreed	5			114	114	114	114	114
+src/wizards/HEAP.C	Heap_Alloc_Raw	c-def	127	137	agreed	5			127	127	127	127	127
+src/wizards/HEAP.C	Mark_Block	c-def	141	147	agreed	5			141	141	141	141	141
+src/wizards/HEAP.C	Release_Block	c-def	151	157	agreed	5			151	151	151	151	151
+src/wizards/HEAP.C	Allocate_First_Block	c-def	163	182	agreed	5			163	163	163	163	163
+src/wizards/HEAP.C	Reset_First_Block	c-def	185	193	agreed	5			185	185	185	185	185
+src/wizards/HEAP.C	Allocate_Next_Block	c-def	198	214	agreed	5			198	198	198	198	198
+src/wizards/HEAP.C	Get_Free_Blocks	c-def	217	223	agreed	5			217	217	217	217	217
+src/wizards/HEAP.C	Seg_To_Far_Ptr	c-def	226	234	agreed	5			226	226	226	226	226
+src/wizards/HEAP.C	Heap_Make_Far_Ptr	c-def	237	247	agreed	5			237	237	237	237	237
+src/wizards/HEAP.C	Heap_Free_Raw	c-def	250	254	agreed	5			250	250	250	250	250
+src/wizards/HEAP.C	Allocation_Error	c-def	259	302	agreed	5			259	259	259	259	259
+src/wizards/HELP.C	Set_Main_Screen_Help_List	c-def	10	14	agreed	5			10	10	10	10	10
+src/wizards/HELP.C	Set_ArmyList_Screen_Help	c-def	17	21	agreed	5			17	17	17	17	17
+src/wizards/HELP.C	Set_Items_Screen_Help_List	c-def	24	28	agreed	5			24	24	24	24	24
+src/wizards/HELP.C	Set_CityList_Screen_Help	c-def	31	35	agreed	5			31	31	31	31	31
+src/wizards/HELP.C	Set_Magic_Screen_Help_List	c-def	38	42	agreed	5			38	38	38	38	38
+src/wizards/HELP.C	Set_City_Screen_Help_List	c-def	45	49	agreed	5			45	45	45	45	45
+src/wizards/HELP.C	Set_Mirror_Screen_Help_List	c-def	52	56	agreed	5			52	52	52	52	52
+src/wizards/HELP.C	Set_Cartographer_Screen_Help_List	c-def	59	63	agreed	5			59	59	59	59	59
+src/wizards/HELP.C	Set_Powergraph_Screen_Help_List	c-def	66	70	agreed	5			66	66	66	66	66
+src/wizards/HELP.C	Set_Status_Screen_Help_List	c-def	73	77	agreed	5			73	73	73	73	73
+src/wizards/HELP.C	Set_Alchemy_Screen_Help_List	c-def	80	84	agreed	5			80	80	80	80	80
+src/wizards/HELP.C	Set_Production_Screen_Help	c-def	87	91	agreed	5			87	87	87	87	87
+src/wizards/HELP.C	Set_Unit_View_Help	c-def	95	102	agreed	5			95	95	95	95	95
+src/wizards/HELP.C	Set_Enemy_City_Screen_Help_List	c-def	105	109	agreed	5			105	105	105	105	105
+src/wizards/HELP.C	Set_Level_Screen_Help_List	c-def	112	116	agreed	5			112	112	112	112	112
+src/wizards/HELP.C	GUI_SetFullHelp	c-def	119	122	agreed	5			119	119	119	119	119
+src/wizards/HELP.C	Set_Outpost_Screen_Help_List	c-def	125	129	agreed	5			125	125	125	125	125
+src/wizards/HELP.C	Set_Spell_Cast_Screen_Help_List	c-def	132	136	agreed	5			132	132	132	132	132
+src/wizards/HELP.C	Set_Road_Build_Screen_Help_List	c-def	139	143	agreed	5			139	139	139	139	139
+src/wizards/HELP.C	Set_Surveyor_Screen_Help_List	c-def	146	150	agreed	5			146	146	146	146	146
+src/wizards/HELP.C	Set_Combat_Help_List	c-def	153	157	agreed	5			153	153	153	153	153
+src/wizards/HELP.C	Set_TaxCollector_Window_Help_List	c-def	160	164	agreed	5			160	160	160	160	160
+src/wizards/HELP.C	Set_Advisor_Screen_Help_List	c-def	167	171	agreed	5			167	167	167	167	167
+src/wizards/HELP.C	Set_Score_Screen_Help_List	c-def	174	178	agreed	5			174	174	174	174	174
+src/wizards/HELPSCR.C	Draw_Help_Entry	c-def	51	206	agreed	5			51	51	51	51	51
+src/wizards/HELPSCR.C	Draw_Help_Entry_Draw	c-def	209	211	agreed	5			209	209	209	209	209
+src/wizards/HELPSCR.C	EMM_Map4Pages_VGAFILEH1234	c-def	215	219	agreed	5			215	215	215	215	215
+src/wizards/HEROITEM.C	Player_Process_Item_Pool	c-def	29	44	agreed	5			29	29	29	29	29
+src/wizards/HEROITEM.C	Remove_Item	c-def	49	52	agreed	5			49	49	49	49	49
+src/wizards/HEROITEM.C	AI_Process_Item_Pool	c-def	58	105	agreed	5			58	58	58	58	58
+src/wizards/HEROITEM.C	AI_Equip_Hero_Best_Items	c-def	112	233	agreed	5			112	112	112	112	112
+src/wizards/HEROITEM.C	AI_Equip_Hero_Empty_Slots	c-def	237	344	agreed	5			237	237	237	237	237
+src/wizards/HEROLVL.C	Hero_LevelUp_Popup	c-def	54	142	agreed	5			54	54	54	54	54
+src/wizards/HEROLVL.C	Hero_LevelUp_Popup_Draw	c-def	146	222	agreed	5			146	146	146	146	146
+src/wizards/HEROLVL.C	Hero_Build_Specials_List	c-def	230	417	agreed	5			230	230	230	230	230
+src/wizards/HIRE.C	Merchant_Popup_Load	c-def	101	112	agreed	5			101	101	101	101	101
+src/wizards/HIRE.C	Merchant_Popup_Draw	c-def	115	139	agreed	5			115	115	115	115	115
+src/wizards/HIRE.C	Merchant_Popup	c-def	142	188	agreed	5			142	142	142	142	142
+src/wizards/HIRE.C	Hire_Hero_Load	c-def	191	206	agreed	5			191	191	191	191	191
+src/wizards/HIRE.C	Hire_Hero_Popup_Draw	c-def	209	246	agreed	5			209	209	209	209	209
+src/wizards/HIRE.C	Hire_Hero_Popup	c-def	253	376	agreed	5			253	253	253	253	253
+src/wizards/HIRE.C	Hire_Merc_Popup_Draw	c-def	379	403	agreed	5			379	379	379	379	379
+src/wizards/HIRE.C	Hire_Merc_Popup	c-def	408	486	agreed	5			408	408	408	408	408
+src/wizards/HIRE.C	AI_Accept_Hero	c-def	491	509	agreed	5			491	491	491	491	491
+src/wizards/INPUT.ASM	Set_Mouse_List	asm-proc	86		agreed	2			86	-	86	-	-
+src/wizards/INPUT.ASM	Check_Mouse_Shape	asm-proc	120		agreed	2			120	-	120	-	-
+src/wizards/INPUT.ASM	Get_Pointer_Image_Number	asm-proc	159		agreed	2			159	-	159	-	-
+src/wizards/INPUT.ASM	Get_Pointer_Offset	asm-proc	169		agreed	2			169	-	169	-	-
+src/wizards/INPUT.ASM	Mouse_Button	asm-proc	181		agreed	2			181	-	181	-	-
+src/wizards/INPUT.ASM	Mouse_Wait	asm-proc	205		agreed	2			205	-	205	-	-
+src/wizards/INPUT.ASM	Init_Mouse_Driver	asm-proc	232		agreed	2			232	-	232	-	-
+src/wizards/INPUT.ASM	Set_Mouse_Usable	asm-proc	278		agreed	2			278	-	278	-	-
+src/wizards/INPUT.ASM	Reset_System_Mouse	asm-proc	289		agreed	2			289	-	289	-	-
+src/wizards/INPUT.ASM	Mouse_Movement_Handler	asm-proc	321		agreed	2			321	-	321	-	-
+src/wizards/INPUT.ASM	Mouse_Button_Handler	asm-proc	352		agreed	2			352	-	352	-	-
+src/wizards/INPUT.ASM	User_Mouse_Handler	asm-proc	384		agreed	2			384	-	384	-	-
+src/wizards/INPUT.ASM	Save_Mouse_State	asm-proc	492		agreed	2			492	-	492	-	-
+src/wizards/INPUT.ASM	Restore_Mouse_State	asm-proc	507		agreed	2			507	-	507	-	-
+src/wizards/INPUT.ASM	UU_MOUSE_Usable	asm-proc	520		agreed	2			520	-	520	-	-
+src/wizards/INPUT.ASM	Keyboard_Status	asm-proc	537		agreed	2			537	-	537	-	-
+src/wizards/INPUT.ASM	Read_Key	asm-proc	561		agreed	2			561	-	561	-	-
+src/wizards/INPUT.ASM	Pointer_X	asm-proc	949		agreed	2			949	-	949	-	-
+src/wizards/INPUT.ASM	Pointer_Y	asm-proc	959		agreed	2			959	-	959	-	-
+src/wizards/INPUT.ASM	Set_Pointer_Position	asm-proc	970		agreed	2			970	-	970	-	-
+src/wizards/INPUT.ASM	Set_Mouse_Position	asm-proc	988		agreed	2			988	-	988	-	-
+src/wizards/INPUT.ASM	Mouse_Buffer_X	asm-proc	1000		agreed	2			1000	-	1000	-	-
+src/wizards/INPUT.ASM	Mouse_Buffer_Y	asm-proc	1010		agreed	2			1010	-	1010	-	-
+src/wizards/INPUT.ASM	Mouse_Buffer_Button	asm-proc	1020		agreed	2			1020	-	1020	-	-
+src/wizards/INPUT.ASM	Mouse_Buffer	asm-proc	1030		agreed	2			1030	-	1030	-	-
+src/wizards/INPUT.ASM	Mouse_Buffer2	asm-proc	1042		agreed	2			1042	-	1042	-	-
+src/wizards/INPUT.ASM	Set_Buffer_2	asm-proc	1054		agreed	2			1054	-	1054	-	-
+src/wizards/INPUT.ASM	Set_Mouse_Buffer	asm-proc	1066		agreed	2			1066	-	1066	-	-
+src/wizards/INPUT.ASM	Check_Mouse_Buffer	asm-proc	1082		agreed	2			1082	-	1082	-	-
+src/wizards/INPUT.ASM	Save_Mouse_On_Page	asm-proc	1108		agreed	2			1108	-	1108	-	-
+src/wizards/INPUT.ASM	Save_Mouse_Off_Page	asm-proc	1193		agreed	2			1193	-	1193	-	-
+src/wizards/INPUT.ASM	Save_Mouse_On_Page_	asm-proc	1281		agreed	2			1281	-	1281	-	-
+src/wizards/INPUT.ASM	Copy_Mouse_Off_To_Mouse_Back	asm-proc	1357		agreed	2			1357	-	1357	-	-
+src/wizards/INPUT.ASM	Restore_Mouse_On_Page	asm-proc	1377		agreed	2			1377	-	1377	-	-
+src/wizards/INPUT.ASM	Restore_Mouse_Off_Page	asm-proc	1436		agreed	2			1436	-	1436	-	-
+src/wizards/INPUT.ASM	UU_VGA_RestoreToFrame3	asm-proc	1495		agreed	2			1495	-	1495	-	-
+src/wizards/INPUT.ASM	Draw_Mouse_On_Page	asm-proc	1547		agreed	2			1547	-	1547	-	-
+src/wizards/INPUT.ASM	Draw_Mouse_Off_Page	asm-proc	1561		agreed	2			1561	-	1561	-	-
+src/wizards/INPUT.ASM	Draw_Mouse_On_Page_	asm-proc	1576		agreed	2			1576	-	1576	-	-
+src/wizards/INPUT.ASM	Draw_Mouse_Off_Page_	asm-proc	1677		agreed	2			1677	-	1677	-	-
+src/wizards/INPUT.ASM	Input_Record_Clear	asm-proc	1778		agreed	2			1778	-	1778	-	-
+src/wizards/INPUT.ASM	Input_Record_Off	asm-proc	1794		agreed	2			1794	-	1794	-	-
+src/wizards/INPUT.ASM	Input_Record_Pause	asm-proc	1799		agreed	2			1799	-	1799	-	-
+src/wizards/INPUT.ASM	Input_Record_Close	asm-proc	1805		agreed	2			1805	-	1805	-	-
+src/wizards/INPUT.ASM	Input_Record_Seek_End	asm-proc	1821		agreed	2			1821	-	1821	-	-
+src/wizards/INPUT.ASM	Input_Record_Paused	asm-proc	1853		agreed	2			1853	-	1853	-	-
+src/wizards/INPUT.ASM	Input_Record_Event	asm-proc	1859		agreed	2			1859	-	1859	-	-
+src/wizards/INPUT.ASM	Input_Record_Play_Next	asm-proc	1888		agreed	2			1888	-	1888	-	-
+src/wizards/ITEMFORG.C	Item_Make_Screen_Load	c-def	105	140	agreed	5			105	105	105	105	105
+src/wizards/ITEMFORG.C	Item_Make_Screen_Draw	c-def	145	246	agreed	5			145	145	145	145	145
+src/wizards/ITEMFORG.C	Get_Item_Type_Name	c-def	249	290	agreed	5			249	249	249	249	249
+src/wizards/ITEMFORG.C	Get_Item_Name	c-def	298	384	agreed	5			298	298	298	298	298
+src/wizards/ITEMFORG.C	Get_Item_Cost	c-def	388	414	agreed	5			388	388	388	388	388
+src/wizards/ITEMFORG.C	Item_Make_Screen_Build_Spell_List	c-def	417	439	agreed	5			417	417	417	417	417
+src/wizards/ITEMFORG.C	Item_Make_Screen_Add_Fields	c-def	442	489	agreed	5			442	442	442	442	442
+src/wizards/ITEMFORG.C	Item_Make_Screen	c-def	495	679	agreed	5			495	495	495	495	495
+src/wizards/ITEMFORG.C	Create_Item_Record	c-def	683	751	agreed	5			683	683	683	683	683
+src/wizards/ITEMFORG.C	Itam_Make_Screen_Build_Weapon_Powers_List	c-def	756	803	agreed	5			756	756	756	756	756
+src/wizards/ITEMFORG.C	Draw_Item_Make_Spellbook_Popup	c-def	807	872	agreed	5			807	807	807	807	807
+src/wizards/ITEMFORG.C	Item_Make_Spellbook_Popup	c-def	875	961	agreed	5			875	875	875	875	875
+src/wizards/ITEMFORG.C	Add_Item	c-def	966	979	agreed	5			966	966	966	966	966
+src/wizards/ITEMFORG.C	Activate_Item	c-def	982	996	agreed	5			982	982	982	982	982
+src/wizards/ITEMFORG.C	Create_Random_Item	c-def	1003	1070	agreed	5			1003	1003	1003	1003	1003
+src/wizards/ITEMFORG.C	Make_Item	c-def	1075	1105	agreed	5			1075	1075	1075	1075	1075
+src/wizards/ITEMPOP.C	Item_View_Popup	c-def	57	89	agreed	5			57	57	57	57	57
+src/wizards/ITEMPOP.C	Item_View_Popup_Draw	c-def	92	103	agreed	5			92	92	92	92	92
+src/wizards/ITEMPOP.C	Item_View_Prepare	c-def	107	149	agreed	5			107	107	107	107	107
+src/wizards/ITEMPOP.C	Item_Pool_View	c-def	152	180	agreed	5			152	152	152	152	152
+src/wizards/ITEMPOP.C	Item_Pool_View_Draw	c-def	183	190	agreed	5			183	183	183	183	183
+src/wizards/ITEMPOP.C	Draw_Item_Icon_With_Enchantment_Outline	c-def	194	276	agreed	5			194	194	194	194	194
+src/wizards/ITEMPOP.C	Cycle_Item_Enchantment_Animation	c-def	280	290	agreed	5			280	280	280	280	280
+src/wizards/ITEMSCR.C	Item_Screen	c-def	105	269	agreed	5			105	105	105	105	105
+src/wizards/ITEMSCR.C	Item_Screen_Draw_Do	c-def	272	275	agreed	5			272	272	272	272	272
+src/wizards/ITEMSCR.C	Item_Screen_Draw	c-def	281	367	agreed	5			281	281	281	281	281
+src/wizards/ITEMSCR.C	Item_Screen_Load	c-def	370	391	agreed	5			370	370	370	370	370
+src/wizards/ITEMSCR.C	Check_Same_Location	c-def	395	425	agreed	5			395	395	395	395	395
+src/wizards/ITEMSCR.C	Draw_Item_With_Name	c-def	428	434	agreed	5			428	428	428	428	428
+src/wizards/ITEMSCR.C	Destroy_Item	c-def	439	474	agreed	5			439	439	439	439	439
+src/wizards/ITEMSCR.C	Move_Item	c-def	483	573	agreed	5			483	483	483	483	483
+src/wizards/ITEMSCR.C	Item_Screen_Add_Fields	c-def	577	614	agreed	5			577	577	577	577	577
+src/wizards/ITEMSCR.C	Process_Item_Pool	c-def	619	635	agreed	5			619	619	619	619	619
+src/wizards/ITEMSCR.C	Item_Window_Picture_Coords	c-def	638	644	agreed	5			638	638	638	638	638
+src/wizards/ITEMSCR.C	Check_Wont_Drown	c-def	651	719	agreed	5			651	651	651	651	651
+src/wizards/LAIR.C	Square_Has_Lair	c-def	124	134	agreed	5			124	124	124	124	124
+src/wizards/LAIR.C	Lair_Clear	c-def	137	152	agreed	5			137	137	137	137	137
+src/wizards/LAIR.C	UU_Player_Maybe_Lair_Combat	c-def	155	165	agreed	5			155	155	155	155	155
+src/wizards/LAIR.C	Lair_Combat__WIP	c-def	171	272	agreed	5			171	171	171	171	171
+src/wizards/LAIR.C	Do_Lair_Confirm	c-def	277	320	agreed	5			277	277	277	277	277
+src/wizards/LAIR.C	Lair_Treasure_Popup	c-def	326	438	agreed	5			326	326	326	326	326
+src/wizards/LAIR.C	Lair_Loot_Gold_And_Mana	c-def	441	445	agreed	5			441	441	441	441	441
+src/wizards/LAIR.C	Add_Comma_Or_And	c-def	448	456	agreed	5			448	448	448	448	448
+src/wizards/LAIR.C	An	c-def	459	470	agreed	5			459	459	459	459	459
+src/wizards/LAIR.C	Lair_Generate_Treasure	c-def	479	567	agreed	5			479	479	479	479	479
+src/wizards/LAIR.C	Lair_Confirm	c-def	571	637	agreed	5			571	571	571	571	571
+src/wizards/LAIR.C	Lair_Confirm_Draw	c-def	641	680	agreed	5			641	641	641	641	641
+src/wizards/LAIR.C	EZ_SpecialTreasure	c-def	688	779	agreed	5			688	688	688	688	688
+src/wizards/LAIR.C	Lair_Magic_Realm	c-def	784	812	agreed	5			784	784	784	784	784
+src/wizards/LBX.C	LBX_Load	c-def	41	44	agreed	5			41	41	41	41	41
+src/wizards/LBX.C	LBX_Reload	c-def	47	50	agreed	5			47	47	47	47	47
+src/wizards/LBX.C	LBX_Reload_Next	c-def	53	56	agreed	5			53	53	53	53	53
+src/wizards/LBX.C	LBX_Load_Data	c-def	60	63	agreed	5			60	60	60	60	60
+src/wizards/LBX.C	LBX_Reload_Data	c-def	66	69	agreed	5			66	66	66	66	66
+src/wizards/LBX.C	LBX_Reload_Next_Data	c-def	71	75	agreed	5			71	71	71	71	71
+src/wizards/LBX.C	LBX_Load_Alt_Header	c-def	78	81	agreed	5			78	78	78	78	78
+src/wizards/LBX.C	LBX_Reload_Alt_Header	c-def	84	87	agreed	5			84	84	84	84	84
+src/wizards/LBX.C	LBX_Reload_Next_Alt_Header	c-def	90	93	agreed	5			90	90	90	90	90
+src/wizards/LBX.C	LBX_Load_Entry	c-def	97	202	agreed	5			97	97	97	97	97
+src/wizards/LBX.C	LBX_Load_Library_Data	c-def	206	320	agreed	5			206	206	206	206	206
+src/wizards/LBX.C	LBX_Load_Data_Static	c-def	324	398	agreed	5			324	324	324	324	324
+src/wizards/LBX.C	LBX_Get_Entry_Data	c-def	402	458	agreed	5			402	402	402	402	402
+src/wizards/LBX.C	Set_Alternate_Path	c-def	462	465	agreed	5			462	462	462	462	462
+src/wizards/LBX.C	Error_Handler	c-def	471	538	agreed	5			471	471	471	471	471
+src/wizards/LBX.C	File_Name_Base	c-def	541	551	agreed	5			541	541	541	541	541
+src/wizards/LBX.C	RAM_Set_Minimum	c-def	554	557	agreed	5			554	554	554	554	554
+src/wizards/LINEPATH.C	Step_Toward	c-def	13	45	agreed	5			13	13	13	13	13
+src/wizards/LINEPATH.C	Range	c-def	49	66	agreed	5			49	49	49	49	49
+src/wizards/LINEPATH.C	Delta_XY_With_Wrap	c-def	70	93	agreed	5			70	70	70	70	70
+src/wizards/LINEPATH.C	Path	c-def	98	198	agreed	5			98	98	98	98	98
+src/wizards/LINEPATH.C	Path_Wrap	c-def	201	313	agreed	5			201	201	201	201	201
+src/wizards/MAGICSCR.C	Magic_Screen	c-def	151	364	agreed	5			151	151	151	151	151
+src/wizards/MAGICSCR.C	Magic_Screen_Draw	c-def	369	725	agreed	5			369	369	369	369	369
+src/wizards/MAGICSCR.C	Magic_Screen_Add_Fields	c-def	730	771	agreed	5			730	730	730	730	730
+src/wizards/MAGICSCR.C	Build_Overland_Enchantment_List	c-def	775	798	agreed	5			775	775	775	775	775
+src/wizards/MAGICSCR.C	Magic_Screen_Load	c-def	801	839	agreed	5			801	801	801	801	801
+src/wizards/MAGICSCR.C	Alchemy_Popup	c-def	842	911	agreed	5			842	842	842	842	842
+src/wizards/MAGICSCR.C	Alchemy_Popup_Draw	c-def	915	980	agreed	5			915	915	915	915	915
+src/wizards/MAGICSCR.C	Alchemy_Popup_Add_Fields	c-def	984	998	agreed	5			984	984	984	984	984
+src/wizards/MAINPANL.C	Minimap_Alloc_Pic	c-def	70	73	agreed	5			70	70	70	70	70
+src/wizards/MAINPANL.C	Allocate_Reduced_Map	c-def	76	79	agreed	5			76	76	76	76	76
+src/wizards/MAINPANL.C	MainScr_Create_Reduced_Map_Picture	c-def	82	94	agreed	5			82	82	82	82	82
+src/wizards/MAINPANL.C	Main_Screen_Draw_Summary_Window	c-def	98	238	agreed	5			98	98	98	98	98
+src/wizards/MAINPANL.C	Main_Screen_Draw_Next_Turn_Button	c-def	242	254	agreed	5			242	242	242	242	242
+src/wizards/MAINPANL.C	Main_Screen_Disable_Income_Warning	c-def	257	260	agreed	5			257	257	257	257	257
+src/wizards/MAINPANL.C	Main_Screen_Enable_Income_Warning	c-def	263	266	agreed	5			263	263	263	263	263
+src/wizards/MAINPANL.C	Main_Screen_Draw_Unit_Action_Locked_Buttons	c-def	270	285	agreed	5			270	270	270	270	270
+src/wizards/MAINPANL.C	Unit_Window_Picture_Coords	c-def	288	294	agreed	5			288	288	288	288	288
+src/wizards/MAINPANL.C	Set_Active_Stack_Movement_Path	c-def	299	359	agreed	5			299	299	299	299	299
+src/wizards/MAINPANL.C	Draw_Active_Stack_Movement_Path	c-def	362	374	agreed	5			362	362	362	362	362
+src/wizards/MAINSCR.C	Main_Screen_Draw_Unit_Window	c-def	39	61	agreed	5			39	39	39	39	39
+src/wizards/MAINSCR.C	Set_Mouse_List_Default	c-def	64	67	agreed	5			64	64	64	64	64
+src/wizards/MAINSCR.C	o58p03_empty_function	c-def	70	72	agreed	5			70	70	70	70	70
+src/wizards/MAINSCR.C	Clear_Move_Stack_Hook_Called	c-def	75	78	agreed	5			75	75	75	75	75
+src/wizards/MAINSCR.C	Increment_Background_Music	c-def	81	92	agreed	5			81	81	81	81	81
+src/wizards/MAINSCR.C	Get_Background_Music	c-def	97	127	agreed	5			97	97	97	97	97
+src/wizards/MAINSCR.C	Play_Background_Music	c-def	130	143	agreed	5			130	130	130	130	130
+src/wizards/MAINSCR.C	Select_Stack_At_Unit	c-def	148	157	agreed	5			148	148	148	148	148
+src/wizards/MAINSCR.C	Select_Stack_At_Summon	c-def	160	170	agreed	5			160	160	160	160	160
+src/wizards/MAPDRAW.C	Draw_Maps	c-def	62	144	agreed	5			62	62	62	62	62
+src/wizards/MAPDRAW.C	Clamp_Map_Window_Position	c-def	148	160	agreed	5			148	148	148	148	148
+src/wizards/MAPDRAW.C	Map_Uncalled_Nop_0227	c-def	163	168	agreed	5			163	163	163	163	163
+src/wizards/MAPDRAW.C	Set_Draw_Active_Stack_Always	c-def	171	174	agreed	5			171	171	171	171	171
+src/wizards/MAPDRAW.C	Set_Draw_Active_Stack_Never	c-def	177	180	agreed	5			177	177	177	177	177
+src/wizards/MAPDRAW.C	Reset_Draw_Active_Stack	c-def	183	188	agreed	5			183	183	183	183	183
+src/wizards/MAPDRAW.C	Draw_Active_Unit_Stack	c-def	194	232	agreed	5			194	194	194	194	194
+src/wizards/MAPDRAW.C	Reduced_Map_Set_Dims	c-def	235	239	agreed	5			235	235	235	235	235
+src/wizards/MAPDRAW.C	Draw_World_Window	c-def	242	265	agreed	5			242	242	242	242	242
+src/wizards/MAPDRAW.C	Set_Entities_On_Map_Window	c-def	270	336	agreed	5			270	270	270	270	270
+src/wizards/MAPDRAW.C	Add_Nodes_To_Entities_On_Map_Window	c-def	339	369	agreed	5			339	339	339	339	339
+src/wizards/MAPDRAW.C	Draw_Map_Squares_Around_Screen_Point	c-def	373	406	agreed	5			373	373	373	373	373
+src/wizards/MAPDRAW.C	Set_Unit_Draw_Priority	c-def	410	427	agreed	5			410	410	410	410	410
+src/wizards/MAPDRAW.C	Reset_Stack_Draw_Priority	c-def	430	439	agreed	5			430	430	430	430	430
+src/wizards/MAPDRAW.C	IsPassableTower	c-def	442	455	agreed	5			442	442	442	442	442
+src/wizards/MAPLAYER.C	Reset_Map_Draw	c-def	124	128	agreed	5			124	124	124	124	124
+src/wizards/MAPLAYER.C	Save_Map_Draw_State	c-def	131	137	agreed	5			131	131	131	131	131
+src/wizards/MAPLAYER.C	Restore_Map_Draw_State	c-def	140	145	agreed	5			140	140	140	140	140
+src/wizards/MAPLAYER.C	Draw_Map_Window	c-def	149	174	agreed	5			149	149	149	149	149
+src/wizards/MAPLAYER.C	Draw_Map_Terrain	c-def	179	237	agreed	5			179	179	179	179	179
+src/wizards/MAPLAYER.C	Cycle_Map_Animations	c-def	240	248	agreed	5			240	240	240	240	240
+src/wizards/MAPLAYER.C	Draw_Map_Unexplored_Area	c-def	252	280	agreed	5			252	252	252	252	252
+src/wizards/MAPLAYER.C	Draw_Map_Cities	c-def	285	345	agreed	5			285	285	285	285	285
+src/wizards/MAPLAYER.C	Draw_Map_Towers	c-def	349	382	agreed	5			349	349	349	349	349
+src/wizards/MAPLAYER.C	Draw_Map_Lairs	c-def	385	410	agreed	5			385	385	385	385	385
+src/wizards/MAPLAYER.C	Draw_Map_Nodes	c-def	416	497	agreed	5			416	416	416	416	416
+src/wizards/MAPLAYER.C	Draw_Map_Biota	c-def	501	541	agreed	5			501	501	501	501	501
+src/wizards/MAPLAYER.C	Draw_Map_Minerals	c-def	544	582	agreed	5			544	544	544	544	544
+src/wizards/MAPLAYER.C	Draw_Map_Roads	c-def	587	665	agreed	5			587	587	587	587	587
+src/wizards/MAPLAYER.C	Draw_Map_Units	c-def	669	703	agreed	5			669	669	669	669	669
+src/wizards/MAPLAYER.C	Create_Reduced_Map_Picture	c-def	708	779	agreed	5			708	708	708	708	708
+src/wizards/MAPLAYER.C	Cartograph_Screen_Draw_Map_Terrain	c-def	785	1120	agreed	5			785	785	785	785	785
+src/wizards/MAPLAYER.C	Square_Is_Sailable__NIU	c-def	1125	1141	agreed	5			1125	1125	1125	1125	1125
+src/wizards/MAPSTUB.C	o108p1_empty_function	c-def	8	10	agreed	5			8	8	8	8	8
+src/wizards/MAPSTUB.C	o108p2_empty_function	c-def	13	15	agreed	5			13	13	13	13	13
+src/wizards/MAPSTUB.C	o108p3_empty_function	c-def	18	20	agreed	5			18	18	18	18	18
+src/wizards/MAPUNITS.C	Player_Fortress_City	c-def	54	70	agreed	5			54	54	54	54	54
+src/wizards/MAPUNITS.C	Player_Summon_City	c-def	73	88	agreed	5			73	73	73	73	73
+src/wizards/MAPUNITS.C	Army_At_City	c-def	92	106	agreed	5			92	92	92	92	92
+src/wizards/MAPUNITS.C	Player_Army_At_Square	c-def	109	123	agreed	5			109	109	109	109	109
+src/wizards/MAPUNITS.C	Enemy_Army_At_Square	c-def	126	140	agreed	5			126	126	126	126	126
+src/wizards/MAPUNITS.C	Army_At_Square_2	c-def	143	157	agreed	5			143	143	143	143	143
+src/wizards/MAPUNITS.C	Army_At_Square_3	c-def	160	173	agreed	5			160	160	160	160	160
+src/wizards/MAPUNITS.C	UU_Army_At_Square_4	c-def	176	190	agreed	5			176	176	176	176	176
+src/wizards/MAPUNITS.C	Unit_Action_Special_Settle	c-def	194	214	agreed	5			194	194	194	194	194
+src/wizards/MAPUNITS.C	o59p10_empty_function	c-def	217	219	agreed	5			217	217	217	217	217
+src/wizards/MAPUNITS.C	Map_Units_Uncalled_Nop_05bd	c-def	222	224	agreed	5			222	222	222	222	222
+src/wizards/MAPUNITS.C	Get_Map_Square_Magic_Node	c-def	227	238	agreed	5			227	227	227	227	227
+src/wizards/MAPUNITS.C	Units_In_Tower	c-def	243	285	agreed	5			243	243	243	243	243
+src/wizards/MAPUNITS.C	All_Units_In_Towers	c-def	288	306	agreed	5			288	288	288	288	288
+src/wizards/MAPUNITS.C	Dismiss_Unit	c-def	309	312	agreed	5			309	309	309	309	309
+src/wizards/MAPUNITS.C	Cheat_Reveal	c-def	316	336	agreed	5			316	316	316	316	316
+src/wizards/MAPUNITS.C	Map_Units_Uncalled_Nop_093a	c-def	339	341	agreed	5			339	339	339	339	339
+src/wizards/MAPUNITS.C	Set_Square_Explored_Flags_Range	c-def	345	378	agreed	5			345	345	345	345	345
+src/wizards/MAPUNITS.C	Do_Plane_Button__WIP	c-def	384	457	agreed	5			384	384	384	384	384
+src/wizards/MAPUNITS.C	Check_Stack_Plane_Shift	c-def	464	516	agreed	5			464	464	464	464	464
+src/wizards/MAPVIEW.C	Center_Map	c-def	49	78	agreed	5			49	49	49	49	49
+src/wizards/MAPVIEW.C	City_Center_Map	c-def	81	106	agreed	5			81	81	81	81	81
+src/wizards/MAPVIEW.C	Reduced_Map_Coords	c-def	109	122	agreed	5			109	109	109	109	109
+src/wizards/MAPVIEW.C	Redraw_Map_Unexplored_Area	c-def	126	154	agreed	5			126	126	126	126	126
+src/wizards/MAPVIEW.C	Draw_Map_Cities_In_Map_Window	c-def	158	211	agreed	5			158	158	158	158	158
+src/wizards/MAPVIEW.C	Set_Square_Explored_Flags	c-def	216	287	agreed	5			216	216	216	216	216
+src/wizards/MAPVIEW.C	Set_Square_Explored_Flags_Bottom_Right_Corner	c-def	293	342	agreed	5			293	293	293	293	293
+src/wizards/MAPVIEW.C	Set_Square_Explored_Flags_Fix	c-def	347	449	agreed	5			347	347	347	347	347
+src/wizards/MAPVIEW.C	List_Screen_Draw_Reduced_Map	c-def	453	467	agreed	5			453	453	453	453	453
+src/wizards/MAPVIS.C	Clear_Square_Scouted_Flags	c-def	45	59	agreed	5			45	45	45	45	45
+src/wizards/MAPVIS.C	Check_Square_Scouted	c-def	62	78	agreed	5			62	62	62	62	62
+src/wizards/MAPVIS.C	Set_Square_Scouted	c-def	81	90	agreed	5			81	81	81	81	81
+src/wizards/MAPVIS.C	Clear_Square_Scouted	c-def	93	102	agreed	5			93	93	93	93	93
+src/wizards/MAPVIS.C	Update_Scouted_And_Contacted	c-def	110	171	agreed	5			110	110	110	110	110
+src/wizards/MAPVIS.C	Set_Square_Scouted_Flags	c-def	175	201	agreed	5			175	175	175	175	175
+src/wizards/MAPVIS.C	Contact_Other_Player	c-def	206	221	agreed	5			206	206	206	206	206
+src/wizards/MAPVIS.C	Check_Square_Explored	c-def	224	230	agreed	5			224	224	224	224	224
+src/wizards/MASTERY.C	Spell_Of_Mastery_Lose_Load	c-def	100	115	agreed	5			100	100	100	100	100
+src/wizards/MASTERY.C	Spell_Of_Mastery_Lose_Draw	c-def	119	183	agreed	5			119	119	119	119	119
+src/wizards/MASTERY.C	Spell_Of_Mastery_Lose	c-def	186	218	agreed	5			186	186	186	186	186
+src/wizards/MASTERY.C	Cast_Spell_Of_Mastery_Draw	c-def	222	238	agreed	5			222	222	222	222	222
+src/wizards/MASTERY.C	Cast_Spell_Of_Mastery	c-def	242	295	agreed	5			242	242	242	242	242
+src/wizards/MASTERY.C	Spell_Of_Mastery_Load	c-def	298	308	agreed	5			298	298	298	298	298
+src/wizards/MASTERY.C	Spell_Of_Mastery_Draw	c-def	312	333	agreed	5			312	312	312	312	312
+src/wizards/MASTERY.C	Spell_Of_Mastery	c-def	338	409	agreed	5			338	338	338	338	338
+src/wizards/MASTERY.C	Undead_Animation_Load	c-def	413	428	agreed	5			413	413	413	413	413
+src/wizards/MASTERY.C	Undead_Animation_Draw	c-def	431	458	agreed	5			431	431	431	431	431
+src/wizards/MASTERY.C	Undead_Animation	c-def	461	486	agreed	5			461	461	461	461	461
+src/wizards/MODEY.ASM	VGA_Set_ModeY	asm-proc	20		agreed	2			20	-	20	-	-
+src/wizards/MOVE.C	Delete_Dead_Units	c-def	64	85	agreed	5			64	64	64	64	64
+src/wizards/MOVE.C	Player_Units_Max_Range	c-def	89	101	agreed	5			89	89	89	89	89
+src/wizards/MOVE.C	o060p03_empty_function	c-def	104	106	agreed	5			104	104	104	104	104
+src/wizards/MOVE.C	Next_Turn_Proc	c-def	113	184	agreed	5			113	113	113	113	113
+src/wizards/MOVE.C	All_AI_Refresh_Units_Movement	c-def	189	209	agreed	5			189	189	189	189	189
+src/wizards/MOVE.C	Update_Units_MvsSts	c-def	213	231	agreed	5			213	213	213	213	213
+src/wizards/MOVE.C	All_AI_Players_Contacted	c-def	236	254	agreed	5			236	236	236	236	236
+src/wizards/MOVECHK.C	Eval_Move_Path__WIP	c-def	48	217	agreed	5			48	48	48	48	48
+src/wizards/MOVECHK.C	Foreign_City_At_Unused	c-def	220	231	agreed	5			220	220	220	220	220
+src/wizards/MOVECHK.C	Square_Has_City	c-def	234	244	agreed	5			234	234	234	234	234
+src/wizards/MOVECHK.C	Army_Moves2	c-def	249	273	agreed	5			249	249	249	249	249
+src/wizards/MOVECHK.C	Stack_Blocked_By_Spell_Ward	c-def	277	295	agreed	5			277	277	277	277	277
+src/wizards/MOVECHK.C	City_Spell_Ward_Check	c-def	301	361	agreed	5			301	301	301	301	301
+src/wizards/MOVECHK.C	Ward_Blocked_Message	c-def	364	384	agreed	5			364	364	364	364	364
+src/wizards/MOVECHK.C	Print_Moves_String	c-def	388	413	agreed	5			388	388	388	388	388
+src/wizards/MOVESTK.C	Move_Units	c-def	90	299	agreed	5			90	90	90	90	90
+src/wizards/MOVESTK.C	Move_Units_Draw	c-def	307	521	agreed	5			307	307	307	307	307
+src/wizards/MOVESTK.C	Contact_Players_In_Scouting_Range	c-def	526	564	agreed	5			526	526	526	526	526
+src/wizards/MOVESTK.C	Update_MovePathMap	c-def	573	677	agreed	5			573	573	573	573	573
+src/wizards/MOVESTK.C	Army_Boatriders	c-def	682	700	agreed	5			682	682	682	682	682
+src/wizards/MOVESTK.C	Fix_Patrol_On_Boats	c-def	705	744	agreed	5			705	705	705	705	705
+src/wizards/NEXTTURN.C	Next_Turn_Calc	c-def	67	152	agreed	5			67	67	67	67	67
+src/wizards/NEXTTURN.C	All_Colony_Calculations	c-def	155	167	agreed	5			155	155	155	155	155
+src/wizards/NEXTTURN.C	Player_Cities_Recalc	c-def	170	184	agreed	5			170	170	170	170	170
+src/wizards/NOTIFY.C	Confirmation_Box	c-def	155	207	agreed	5			155	155	155	155	155
+src/wizards/NOTIFY.C	Confirmation_Box_Draw	c-def	210	229	agreed	5			210	210	210	210	210
+src/wizards/NOTIFY.C	Warn1	c-def	232	236	agreed	5			232	232	232	232	232
+src/wizards/NOTIFY.C	Warn0	c-def	239	243	agreed	5			239	239	239	239	239
+src/wizards/NOTIFY.C	Warn	c-def	246	275	agreed	5			246	246	246	246	246
+src/wizards/NOTIFY.C	Warn_Draw	c-def	278	305	agreed	5			278	278	278	278	278
+src/wizards/NOTIFY.C	Selection_Box	c-def	309	413	agreed	5			309	309	309	309	309
+src/wizards/NOTIFY.C	Selection_Box_Draw	c-def	417	535	agreed	5			417	417	417	417	417
+src/wizards/NOTIFY.C	Selection_Box_Coords	c-def	540	568	agreed	5			540	540	540	540	540
+src/wizards/NOTIFY.C	Notify_Load	c-def	574	604	agreed	5			574	574	574	574	574
+src/wizards/NOTIFY.C	Notify1	c-def	609	689	agreed	5			609	609	609	609	609
+src/wizards/NOTIFY.C	Notify1_Draw	c-def	693	755	agreed	5			693	693	693	693	693
+src/wizards/NOTIFY.C	Notify2	c-def	761	843	agreed	5			761	761	761	761	761
+src/wizards/NOTIFY.C	Notify2_Draw	c-def	846	888	agreed	5			846	846	846	846	846
+src/wizards/NOTIFY.C	Draw_Expanding_Box	c-def	891	895	agreed	5			891	891	891	891	891
+src/wizards/NOTIFY.C	Draw_Expanding_Box_Picture	c-def	900	994	agreed	5			900	900	900	900	900
+src/wizards/NOTIFY.C	Redraw_Expanding_Box_Lines	c-def	997	1004	agreed	5			997	997	997	997	997
+src/wizards/NOTIFY.C	Draw_Expanding_Box_Lines	c-def	1011	1134	agreed	5			1011	1011	1011	1011	1011
+src/wizards/NOTIFY.C	Expanding_Picture_Position	c-def	1141	1185	agreed	5			1141	1141	1141	1141	1141
+src/wizards/NOTIFY.C	ITEM_ResetViewGrow	c-def	1188	1191	agreed	5			1188	1188	1188	1188	1188
+src/wizards/NOTIFY.C	Save_ScreenSeg	c-def	1194	1201	agreed	5			1194	1194	1194	1194	1194
+src/wizards/NOTIFY.C	Restore_ScreenSeg	c-def	1204	1211	agreed	5			1204	1204	1204	1204	1204
+src/wizards/ORDERS.C	AI_Execute_Orders	c-def	58	102	agreed	5			58	58	58	58	58
+src/wizards/ORDERS.C	AI_Unit_Army_Do_Meld	c-def	106	126	agreed	5			106	106	106	106	106
+src/wizards/ORDERS.C	AI_Unit_Army_Do_Settle	c-def	130	150	agreed	5			130	130	130	130	130
+src/wizards/ORDERS.C	Active_Army_Do_Settle	c-def	153	160	agreed	5			153	153	153	153	153
+src/wizards/ORDERS.C	Army_Do_Settle	c-def	164	195	agreed	5			164	164	164	164	164
+src/wizards/ORDERS.C	AI_Unit_Army_Do_Move	c-def	199	226	agreed	5			199	199	199	199	199
+src/wizards/ORDERS.C	Tile_Find_Free_Near_Unused	c-def	230	274	agreed	5			230	230	230	230	230
+src/wizards/ORDERS.C	Tile_Free_Slots	c-def	278	310	agreed	5			278	278	278	278	278
+src/wizards/ORDERS.C	Evict_Unit	c-def	317	375	agreed	5			317	317	317	317	317
+src/wizards/ORDERS.C	Unit_Space_At_Square	c-def	381	435	agreed	5			381	381	381	381	381
+src/wizards/ORDERS.C	AI_Unit_Army_Do_Ferry	c-def	440	461	agreed	5			440	440	440	440	440
+src/wizards/ORDERS.C	AI_Unit_Army_Do_Road	c-def	468	509	agreed	5			468	468	468	468	468
+src/wizards/ORDERS.C	Map_Square_Troops_Can_Plane_Shift	c-def	518	600	agreed	5			518	518	518	518	518
+src/wizards/OUTPOST.C	Create_Outpost	c-def	97	155	agreed	5			97	97	97	97	97
+src/wizards/OUTPOST.C	Outpost_Screen	c-def	161	294	agreed	5			161	161	161	161	161
+src/wizards/OUTPOST.C	Outpost_Screen_Draw	c-def	298	355	agreed	5			298	298	298	298	298
+src/wizards/OUTPOST.C	Outpost_Screen_Load	c-def	358	368	agreed	5			358	358	358	358	358
+src/wizards/OUTPOST.C	Outpost_Garrison_Picture_Coords	c-def	371	382	agreed	5			371	371	371	371	371
+src/wizards/OUTPOST.C	Change_City_Name_Popup	c-def	385	432	agreed	5			385	385	385	385	385
+src/wizards/OUTPOST.C	Change_City_Name_Popup_Draw	c-def	435	445	agreed	5			435	435	435	435	435
+src/wizards/OUTPOST.C	Map_Square_Survey	c-def	449	476	agreed	5			449	449	449	449	449
+src/wizards/OUTPOST.C	Cast_Awareness	c-def	479	489	agreed	5			479	479	479	479	479
+src/wizards/OVERCAST.C	Get_Spell_For_City_Enchantment	c-def	119	133	agreed	5			119	119	119	119	119
+src/wizards/OVERCAST.C	Calculate_Dispel_Difficulty	c-def	137	163	agreed	5			137	137	137	137	137
+src/wizards/OVERCAST.C	Cast_Disenchant	c-def	173	308	agreed	5			173	173	173	173	173
+src/wizards/OVERCAST.C	Square_Has_Disenchant_Target	c-def	311	340	agreed	5			311	311	311	311	311
+src/wizards/OVERCAST.C	Cast_Spell_Overland	c-def	348	981	agreed	5			348	348	348	348	348
+src/wizards/OVERCAST.C	Overland_Enchantment_Spell_Index	c-def	986	1065	agreed	5			986	986	986	986	986
+src/wizards/OVERLAND.C	Main_Screen	c-def	169	798	agreed	5			169	169	169	169	169
+src/wizards/OVERLAND.C	Main_Screen_Add_Fields	c-def	802	836	agreed	5			802	802	802	802	802
+src/wizards/OVERLAND.C	Add_Unit_Action_Fields	c-def	840	869	agreed	5			840	840	840	840	840
+src/wizards/OVERLAND.C	Main_Screen_Draw_Unit_Action_Buttons	c-def	873	922	agreed	5			873	873	873	873	873
+src/wizards/OVERLAND.C	Add_Game_Button_Fields	c-def	925	934	agreed	5			925	925	925	925	925
+src/wizards/OVERLAND.C	Main_Screen_Draw_Game_Buttons	c-def	937	953	agreed	5			937	937	937	937	937
+src/wizards/OVERLAND.C	Add_Unit_Window_Fields	c-def	956	968	agreed	5			956	956	956	956	956
+src/wizards/OVERLAND.C	Main_Screen_Draw	c-def	971	976	agreed	5			971	971	971	971	971
+src/wizards/OVERLAND.C	Main_Screen_Reset	c-def	980	996	agreed	5			980	980	980	980	980
+src/wizards/OVERLAND.C	Move_Stack_DirKey	c-def	1001	1059	agreed	5			1001	1001	1001	1001	1001
+src/wizards/OVERSPEL.C	Cast_Summon_Hero	c-def	114	172	agreed	5			114	114	114	114	114
+src/wizards/OVERSPEL.C	Cast_Incarnation	c-def	175	225	agreed	5			175	175	175	175	175
+src/wizards/OVERSPEL.C	Apply_Chaos_Rift	c-def	229	287	agreed	5			229	229	229	229	229
+src/wizards/OVERSPEL.C	Apply_Meteor_Storm	c-def	292	348	agreed	5			292	292	292	292	292
+src/wizards/OVERSPEL.C	Apply_Stream_Of_Life	c-def	352	364	agreed	5			352	352	352	352	352
+src/wizards/OVERSPEL.C	Hire_Hero	c-def	369	401	agreed	5			369	369	369	369	369
+src/wizards/OVERSPEL.C	Cast_Resurrection	c-def	405	472	agreed	5			405	405	405	405	405
+src/wizards/OVERSPEL.C	Cast_Plane_Shift_Check	c-def	476	508	agreed	5			476	476	476	476	476
+src/wizards/OVERSPEL.C	Cast_Plane_Shift_Draw	c-def	511	535	agreed	5			511	511	511	511	511
+src/wizards/OVERSPEL.C	Cast_Plane_Shift	c-def	540	714	agreed	5			540	540	540	540	540
+src/wizards/OVERSPEL.C	Apply_Great_Wasting	c-def	718	760	agreed	5			718	718	718	718	718
+src/wizards/OVERSPEL.C	Apply_Gaias_Blessing	c-def	764	795	agreed	5			764	764	764	764	764
+src/wizards/OVERSPEL.C	Apply_Armageddon	c-def	799	846	agreed	5			799	799	799	799	799
+src/wizards/OVERSPEL.C	Cast_Floating_Island	c-def	849	903	agreed	5			849	849	849	849	849
+src/wizards/OVERSPEL.C	Apply_Nightshade_Dispel	c-def	910	931	agreed	5			910	910	910	910	910
+src/wizards/OVERSPEL.C	Cast_Lycantrophy	c-def	935	986	agreed	5			935	935	935	935	935
+src/wizards/OVERSPEL.C	Cast_Wall_Of_Stone	c-def	989	1035	agreed	5			989	989	989	989	989
+src/wizards/OVERSPEL.C	Cast_Spell_Of_Return	c-def	1039	1071	agreed	5			1039	1039	1039	1039	1039
+src/wizards/OVERSPL2.C	Apply_Cruel_Unminding	c-def	87	112	agreed	5			87	87	87	87	87
+src/wizards/OVERSPL2.C	Cast_Attack_Spell_On_Enemy_Stack	c-def	115	140	agreed	5			115	115	115	115	115
+src/wizards/OVERSPL2.C	Cast_Attack_Spell_On_Enemy_Unit	c-def	144	187	agreed	5			144	144	144	144	144
+src/wizards/OVERSPL2.C	Apply_Black_Wind	c-def	190	241	agreed	5			190	190	190	190	190
+src/wizards/OVERSPL2.C	Cast_Call_The_Void	c-def	244	276	agreed	5			244	244	244	244	244
+src/wizards/OVERSPL2.C	Apply_Call_The_Void	c-def	282	332	agreed	5			282	282	282	282	282
+src/wizards/OVERSPL2.C	Apply_Automatic_Spell_Counters	c-def	337	385	agreed	5			337	337	337	337	337
+src/wizards/OVERSPL2.C	Apply_Chaos_Channels	c-def	388	414	agreed	5			388	388	388	388	388
+src/wizards/OVERSPL2.C	Cast_Chaos_Channels	c-def	417	456	agreed	5			417	417	417	417	417
+src/wizards/OVERSPL2.C	Cast_Warp_Node	c-def	459	511	agreed	5			459	459	459	459	459
+src/wizards/OVERSPL2.C	Cast_Stasis	c-def	516	589	agreed	5			516	516	516	516	516
+src/wizards/OVERSPL2.C	Cast_Natures_Cures	c-def	594	631	agreed	5			594	594	594	594	594
+src/wizards/OVERSPL2.C	Cast_Move_Fortress	c-def	635	692	agreed	5			635	635	635	635	635
+src/wizards/OVERSPL2.C	Cast_Earthquake	c-def	696	743	agreed	5			696	696	696	696	696
+src/wizards/OVERSPL2.C	Apply_Earthquake	c-def	748	799	agreed	5			748	748	748	748	748
+src/wizards/OVERSPL2.C	Call_Forth_The_Force_Of_Nature	c-def	805	899	agreed	5			805	805	805	805	805
+src/wizards/OVERSPL3.C	Hero_Slot_Types	c-def	111	130	agreed	5			111	111	111	111	111
+src/wizards/OVERSPL3.C	Cast_Death_Wish	c-def	136	186	agreed	5			136	136	136	136	136
+src/wizards/OVERSPL3.C	Cast_Great_Unsummoning	c-def	192	244	agreed	5			192	192	192	192	192
+src/wizards/OVERSPL3.C	Cast_Black_Wind	c-def	249	288	agreed	5			249	249	249	249	249
+src/wizards/OVERSPL3.C	Apply_Drain_Power	c-def	292	304	agreed	5			292	292	292	292	292
+src/wizards/OVERSPL3.C	Cast_Earth_Lore	c-def	307	361	agreed	5			307	307	307	307	307
+src/wizards/OVERSPL3.C	Cast_Spell_Binding	c-def	367	393	agreed	5			367	367	367	367	367
+src/wizards/OVERSPL3.C	Cast_Change_Terrain	c-def	398	512	agreed	5			398	398	398	398	398
+src/wizards/OVERSPL3.C	Cast_Raise_Volcano	c-def	520	623	agreed	5			520	520	520	520	520
+src/wizards/OVERSPL3.C	Cast_Transmute	c-def	627	701	agreed	5			627	627	627	627	627
+src/wizards/OVERSPL3.C	Cast_Corruption	c-def	705	815	agreed	5			705	705	705	705	705
+src/wizards/OVERSPL3.C	Cast_Word_Of_Recall	c-def	819	848	agreed	5			819	819	819	819	819
+src/wizards/OVERSPL3.C	Cast_Enchant_Road	c-def	852	920	agreed	5			852	852	852	852	852
+src/wizards/OVERSPL3.C	Cast_Spell_Ward	c-def	926	1017	agreed	5			926	926	926	926	926
+src/wizards/OVERSPL3.C	Cast_Holy_Arms	c-def	1020	1028	agreed	5			1020	1020	1020	1020	1020
+src/wizards/OVERSPL3.C	Apply_Consecration	c-def	1034	1062	agreed	5			1034	1034	1034	1034	1034
+src/wizards/OVERSPL3.C	Apply_Subversion	c-def	1067	1083	agreed	5			1067	1067	1067	1067	1067
+src/wizards/OVERSPL3.C	Cast_Natures_Awareness	c-def	1086	1094	agreed	5			1086	1086	1086	1086	1086
+src/wizards/PALETTE.C	Load_Palette	c-def	47	110	agreed	5			47	47	47	47	47
+src/wizards/PALETTE.C	Update_Remap_Gray_Palette	c-def	113	116	agreed	5			113	113	113	113	113
+src/wizards/PALETTE.C	Calculate_Remap_Colors	c-def	120	131	agreed	5			120	120	120	120	120
+src/wizards/PALETTE.C	Update_Remap_Color_Range	c-def	134	150	agreed	5			134	134	134	134	134
+src/wizards/PALETTE.C	Set_Palette_Changes	c-def	154	160	agreed	5			154	154	154	154	154
+src/wizards/PALETTE.C	Clear_Palette_Changes	c-def	163	169	agreed	5			163	163	163	163	163
+src/wizards/PALETTE.C	Palette_Clear_Range	c-def	173	194	agreed	5			173	173	173	173	173
+src/wizards/PALETTE.C	Palette_Save	c-def	197	200	agreed	5			197	197	197	197	197
+src/wizards/PALETTE.C	Palette_Restore	c-def	203	207	agreed	5			203	203	203	203	203
+src/wizards/PALETTE.C	Palette_Set_Range	c-def	210	218	agreed	5			210	210	210	210	210
+src/wizards/PALETTE.C	Reset_Cycle_Palette_Color	c-def	222	225	agreed	5			222	222	222	222	222
+src/wizards/PALETTE.C	Cycle_Palette_Color	c-def	231	307	agreed	5			231	231	231	231	231
+src/wizards/PALETTE.C	Update_Cycle	c-def	313	344	agreed	5			313	313	313	313	313
+src/wizards/PALETTE.C	Palette_Gradient_Range	c-def	348	369	agreed	5			348	348	348	348	348
+src/wizards/PALUPLD.ASM	Apply_Palette	asm-proc	49		agreed	2			49	-	49	-	-
+src/wizards/PALUPLD.ASM	Cycle_Palette	asm-proc	107		agreed	2			107	-	107	-	-
+src/wizards/PALUPLD.ASM	Tint_Palette	asm-proc	232		agreed	2			232	-	232	-	-
+src/wizards/PALUPLD.ASM	Rotate_Palette_Colors	asm-proc	382		agreed	2			382	-	382	-	-
+src/wizards/PALUPLD.ASM	Wave_Palette_Colors__NIU	asm-proc	484		agreed	2			484	-	484	-	-
+src/wizards/PALUPLD.ASM	Create_Remap_Palette	asm-proc	566		agreed	2			566	-	566	-	-
+src/wizards/PALUPLD.ASM	FLIC_Load_Palette	asm-proc	799		agreed	2			799	-	799	-	-
+src/wizards/PARAGRPH.C	Print_Paragraph	c-def	46	74	agreed	5			46	46	46	46	46
+src/wizards/PARAGRPH.C	Print_Paragraph_Aligned__NIU	c-def	78	99	agreed	5			78	78	78	78	78
+src/wizards/PARAGRPH.C	Add_Paragraph_Link_Fields__NIU	c-def	107	209	agreed	5			107	107	107	107	107
+src/wizards/PARAGRPH.C	Mark_Paragraph	c-def	215	325	agreed	5			215	215	215	215	215
+src/wizards/PARAGRPH.C	Get_Paragraph_Max_Height	c-def	329	341	agreed	5			329	329	329	329	329
+src/wizards/PARAGRPH.C	Get_Paragraph_Max_Width	c-def	345	388	agreed	5			345	345	345	345	345
+src/wizards/PARAGRPH.C	Reset_Paragraph_Exclusions	c-def	392	395	agreed	5			392	392	392	392	392
+src/wizards/PARAGRPH.C	Set_Paragraph_Exclusion_Area	c-def	399	408	agreed	5			399	399	399	399	399
+src/wizards/PARAGRPH.C	Paragraph_Exclude_Pic	c-def	411	425	agreed	5			411	411	411	411	411
+src/wizards/PARAGRPH.C	Remove_Paragraph_Marks	c-def	428	435	agreed	5			428	428	428	428	428
+src/wizards/PARAGRPH.C	Get_Font_Height	c-def	439	445	agreed	5			439	439	439	439	439
+src/wizards/PARAGRPH.C	Font_Max_Width	c-def	448	462	agreed	5			448	448	448	448	448
+src/wizards/PARAGRPH.C	Print_Paragraph_To_Bitmap	c-def	467	495	agreed	5			467	467	467	467	467
+src/wizards/PARAGRPH.C	Paragraph_Layout_Alloc	c-def	498	511	agreed	5			498	498	498	498	498
+src/wizards/PATHFIND.C	o148p01_empty_function	c-def	45	48	agreed	5			45	45	45	45	45
+src/wizards/PATHFIND.C	Move_Path_Straight_Line__NIU	c-def	52	66	agreed	5			52	52	52	52	52
+src/wizards/PATHFIND.C	Make_Move_Path	c-def	75	179	agreed	5			75	75	75	75	75
+src/wizards/PATHFIND.C	Move_Path_Search_Box	c-def	184	226	agreed	5			184	184	184	184	184
+src/wizards/PATHFIND.C	Move_Path_Build__NIU	c-def	230	261	agreed	5			230	230	230	230	230
+src/wizards/PATHFIND.C	Init_MovePathMap	c-def	267	331	agreed	5			267	267	267	267	267
+src/wizards/PATHFIND.C	Invalidate_AI_Move_Path	c-def	334	338	agreed	5			334	334	334	334	334
+src/wizards/PATHFIND.C	Cache_AI_Move_Path	c-def	343	386	agreed	5			343	343	343	343	343
+src/wizards/PATHRLX.ASM	Move_Path_Find	asm-proc	87		agreed	2			87	-	87	-	-
+src/wizards/PATHWIN.C	Find_Shortest_Path	c-def	34	304	agreed	5			34	34	34	34	34
+src/wizards/PATHWIN.C	Path_Find_Windowed	c-def	311	392	agreed	5			311	311	311	311	311
+src/wizards/PATHWIN.C	Path_Win_Leg	c-def	397	464	agreed	5			397	397	397	397	397
+src/wizards/PATHWIN.C	Path_Win_Blocks	c-def	474	698	agreed	5			474	474	474	474	474
+src/wizards/PATHWIN.C	Path_Win_Block_Edges	c-def	702	745	agreed	5			702	702	702	702	702
+src/wizards/PIC.C	Copy_Bitmap_To_Bitmap	c-def	38	44	agreed	5			38	38	38	38	38
+src/wizards/PIC.C	Create_Picture	c-def	48	68	agreed	5			48	48	48	48	48
+src/wizards/PIC.C	Shear_Bitmap_Y	c-def	73	133	agreed	5			73	73	73	73	73
+src/wizards/PIC.C	Shear_Array_Bitmap_Y	c-def	137	181	agreed	5			137	137	137	137	137
+src/wizards/PIC.C	Shear_Array_Bitmap_X	c-def	189	238	agreed	5			189	189	189	189	189
+src/wizards/PIC.C	Create_Blank_Picture	c-def	241	261	agreed	5			241	241	241	241	241
+src/wizards/PIC.C	Pic_Add_Rect	c-def	264	312	agreed	5			264	264	264	264	264
+src/wizards/PIC.C	Pic_Replace_Color_Rect	c-def	315	370	agreed	5			315	315	315	315	315
+src/wizards/PIC.C	Replace_Color_All	c-def	373	407	agreed	5			373	373	373	373	373
+src/wizards/PIC.C	Load_Palette_From_Animation	c-def	410	417	agreed	5			410	410	410	410	410
+src/wizards/PIC.C	FLIC_Draw	c-def	421	476	agreed	5			421	421	421	421	421
+src/wizards/PIC.C	Clipped_Draw	c-def	479	566	agreed	5			479	479	479	479	479
+src/wizards/PIC.C	Draw_Picture_To_Bitmap	c-def	571	665	agreed	5			571	571	571	571	571
+src/wizards/PIC.C	Set_Animation_Frame	c-def	669	682	agreed	5			669	669	669	669	669
+src/wizards/PIC.C	Reset_Animation_Frame	c-def	686	689	agreed	5			686	686	686	686	686
+src/wizards/PIC.C	FLIC_Get_CurrentFrame	c-def	692	695	agreed	5			692	692	692	692	692
+src/wizards/PIC.C	FLIC_Get_FrameCount	c-def	698	701	agreed	5			698	698	698	698	698
+src/wizards/PIC.C	FLIC_Get_Width	c-def	704	707	agreed	5			704	704	704	704	704
+src/wizards/PIC.C	FLIC_Get_Height	c-def	710	713	agreed	5			710	710	710	710	710
+src/wizards/PIC.C	Draw_Bitmap_Rotated	c-def	716	731	agreed	5			716	716	716	716	716
+src/wizards/PIC.C	Draw_Bitmap_Animation_Block	c-def	739	1162	agreed	5			739	739	739	739	739
+src/wizards/PIC.C	UU_VGA_WndDrawTransform	c-def	1165	1201	agreed	5			1165	1165	1165	1165	1165
+src/wizards/PIC.C	Get_Rotated_Pixels	c-def	1205	1232	agreed	5			1205	1205	1205	1205	1205
+src/wizards/PIC.C	Draw_Picture	c-def	1235	1238	agreed	5			1235	1235	1235	1235	1235
+src/wizards/PIC.C	Draw_Picture_Windowed	c-def	1241	1291	agreed	5			1241	1241	1241	1241	1241
+src/wizards/PIC.C	Clipped_Copy_Bitmap	c-def	1295	1349	agreed	5			1295	1295	1295	1295	1295
+src/wizards/PIC.C	Clipped_Copy_Mask	c-def	1353	1407	agreed	5			1353	1353	1353	1353	1353
+src/wizards/PIC.C	Transparent_Color_Range	c-def	1410	1447	agreed	5			1410	1410	1410	1410	1410
+src/wizards/PIC.C	Pic_Keep_Rect	c-def	1453	1485	agreed	5			1453	1453	1453	1453	1453
+src/wizards/PIC.C	Clear_Bitmap_Region	c-def	1489	1534	agreed	5			1489	1489	1489	1489	1489
+src/wizards/PIC.C	Pic_Recolor_By_Brightness_All	c-def	1537	1540	agreed	5			1537	1537	1537	1537	1537
+src/wizards/PIC.C	Pic_Recolor_By_Brightness_Range	c-def	1543	1550	agreed	5			1543	1543	1543	1543	1543
+src/wizards/PIC.C	Pic_Recolor_By_Brightness	c-def	1554	1593	agreed	5			1554	1554	1554	1554	1554
+src/wizards/PIC.C	Scale_Bitmap	c-def	1598	1625	agreed	5			1598	1598	1598	1598	1598
+src/wizards/PIC.C	Open_File_Animation	c-def	1629	1637	agreed	5			1629	1629	1629	1629	1629
+src/wizards/PIC.C	Draw_File_Animation	c-def	1641	1668	agreed	5			1641	1641	1641	1641	1641
+src/wizards/PIC.C	Load_File_Animation_Frame	c-def	1674	1715	agreed	5			1674	1674	1674	1674	1674
+src/wizards/PIC.C	Get_File_Animation_Frame	c-def	1719	1722	agreed	5			1719	1719	1719	1719	1719
+src/wizards/PIC.C	Set_File_Animation_Frame	c-def	1725	1728	agreed	5			1725	1725	1725	1725	1725
+src/wizards/PIC.C	Get_Full_Store_Flag	c-def	1732	1747	agreed	5			1732	1732	1732	1732	1732
+src/wizards/PIC.C	FLIC_Set_LoopFrame_1	c-def	1750	1753	agreed	5			1750	1750	1750	1750	1750
+src/wizards/PIC.C	Outline_Bitmap_Pixels	c-def	1758	1859	agreed	5			1758	1758	1758	1758	1758
+src/wizards/PIC.C	Outline_Bitmap_Pixels_No_Glass	c-def	1863	1968	agreed	5			1863	1863	1863	1863	1863
+src/wizards/PIC.C	Bitmap_Aura_Pixels	c-def	1972	2010	agreed	5			1972	1972	1972	1972	1972
+src/wizards/PIC.C	Pic_Draw_Rect_Outline	c-def	2015	2044	agreed	5			2015	2015	2015	2015	2015
+src/wizards/PIC.C	Get_Bitmap_Actual_Size	c-def	2048	2085	agreed	5			2048	2048	2048	2048	2048
+src/wizards/PICCLIP.ASM	Clipped_Draw_Frame	asm-proc	32		agreed	2			32	-	32	-	-
+src/wizards/PICCLIP.ASM	Clipped_Remap_Draw_Frame__NOP	asm-proc	326		agreed	2			326	-	326	-	-
+src/wizards/PICDEC.ASM	Create_Multi_Frame_Blank_Bitmap	asm-proc	35		agreed	2			35	-	35	-	-
+src/wizards/PICDEC.ASM	Add_Picture_To_Bitmap	asm-proc	72		agreed	2			72	-	72	-	-
+src/wizards/PICDEC.ASM	Pic_Decode_Frame_EMS	asm-proc	158		agreed	2			158	-	158	-	-
+src/wizards/PICDEC.ASM	Pic_EMS_Next_Pages	asm-proc	304		agreed	2			304	-	304	-	-
+src/wizards/PICDEC.ASM	Draw_Picture_ASM	asm-proc	329		agreed	2			329	-	329	-	-
+src/wizards/PICDEC.ASM	Remap_Draw_Picture_ASM	asm-proc	413		agreed	2			413	-	413	-	-
+src/wizards/PICDEC.ASM	Mask_Bitmap_Pixels	asm-proc	517		agreed	2			517	-	517	-	-
+src/wizards/PICDEC.ASM	Flip_Bitmap	asm-proc	550		agreed	2			550	-	550	-	-
+src/wizards/PICDEC.ASM	Replace_Color	asm-proc	583		agreed	2			583	-	583	-	-
+src/wizards/PICDEC.ASM	UU_LBX_IMG_GetIntensity	asm-proc	610		agreed	2			610	-	610	-	-
+src/wizards/PICDEC.ASM	Mask_Bitmap_Pixels_Inverse	asm-proc	667		agreed	2			667	-	667	-	-
+src/wizards/PICDEC.ASM	Clear_Memory_Far	asm-proc	699		agreed	2			699	-	699	-	-
+src/wizards/PICDEC.ASM	Reduce_Bitmap	asm-proc	715		agreed	2			715	-	715	-	-
+src/wizards/PICDEC.ASM	Enlarge_Bitmap	asm-proc	776		agreed	2			776	-	776	-	-
+src/wizards/PICDEC.ASM	Vanish_Bitmap	asm-proc	866		agreed	2			866	-	866	-	-
+src/wizards/PICDEC.ASM	Gray_Scale_Bitmap	asm-proc	915		agreed	2			915	-	915	-	-
+src/wizards/PICDEC.ASM	Inverse_Gray_Scale_Bitmap	asm-proc	978		agreed	2			978	-	978	-	-
+src/wizards/PICDEC.ASM	DUPE_Inverse_Gray_Scale_Bitmap	asm-proc	1043		agreed	2			1043	-	1043	-	-
+src/wizards/PICDEC.ASM	Vanish_Bitmap_Dither_Seed	asm-proc	1112		agreed	2			1112	-	1112	-	-
+src/wizards/PICEMS.ASM	Pic_Draw_Clipped_EMS	asm-proc	32		agreed	2			32	-	32	-	-
+src/wizards/PICEMS.ASM	Pic_Clipped_EMS_Map	asm-proc	407		agreed	2			407	-	407	-	-
+src/wizards/PICEMS.ASM	Pic_Draw_Clipped_EMS_Remap	asm-proc	432		agreed	2			432	-	432	-	-
+src/wizards/PICRLE.ASM	FLIC_Draw_Frame	asm-proc	25		agreed	2			25	-	25	-	-
+src/wizards/PICRLE.ASM	FLIC_Remap_Draw_Frame	asm-proc	165		agreed	2			165	-	165	-	-
+src/wizards/PICRLE.ASM	Pic_Draw_EMS_Frame	asm-proc	419		agreed	2			419	-	419	-	-
+src/wizards/PICRLE.ASM	Pic_EMS_Map_Next	asm-proc	641		agreed	2			641	-	641	-	-
+src/wizards/PICRLE.ASM	Pic_Draw_EMS_Frame_Remap	asm-proc	662		agreed	2			662	-	662	-	-
+src/wizards/RESEARCH.C	BigBook_PageTurn	c-def	107	215	agreed	5			107	107	107	107	107
+src/wizards/RESEARCH.C	BigBook_Draw	c-def	218	247	agreed	5			218	218	218	218	218
+src/wizards/RESEARCH.C	Learn_Spell_Animation_Draw	c-def	250	258	agreed	5			250	250	250	250	250
+src/wizards/RESEARCH.C	Fill_Black_Draw	c-def	261	264	agreed	5			261	261	261	261	261
+src/wizards/RESEARCH.C	Learn_Spell_Animation_Load	c-def	268	284	agreed	5			268	268	268	268	268
+src/wizards/RESEARCH.C	Learn_Spell_Animation	c-def	288	488	agreed	5			288	288	288	288	288
+src/wizards/RESEARCH.C	Learn_Spell_Animation_Decode_Draw	c-def	491	535	agreed	5			491	491	491	491	491
+src/wizards/RESEARCH.C	BigBook_Load_Spell_Descriptions	c-def	538	579	agreed	5			538	538	538	538	538
+src/wizards/RESEARCH.C	Apprentice_Screen	c-def	582	671	agreed	5			582	582	582	582	582
+src/wizards/RESEARCH.C	BigBook_Compose	c-def	676	814	agreed	5			676	676	676	676	676
+src/wizards/RESEARCH.C	Spell_Research_Select	c-def	817	902	agreed	5			817	817	817	817	817
+src/wizards/RESEARCH.C	Check_Research_Spell_Is_Known	c-def	905	931	agreed	5			905	905	905	905	905
+src/wizards/RESUME.C	GAME_NextHumanStack	c-def	13	23	agreed	5			13	13	13	13	13
+src/wizards/ROADSCR.C	Road_Build_Screen	c-def	94	212	agreed	5			94	94	94	94	94
+src/wizards/ROADSCR.C	Road_Build_Screen_Add_Fields	c-def	216	231	agreed	5			216	216	216	216	216
+src/wizards/ROADSCR.C	Road_Build_Screen_Draw	c-def	234	246	agreed	5			234	234	234	234	234
+src/wizards/ROADSCR.C	Draw_Road_Building_Window	c-def	249	286	agreed	5			249	249	249	249	249
+src/wizards/ROADSCR.C	Draw_Road_Build_Path_Line	c-def	291	352	agreed	5			291	291	291	291	291
+src/wizards/ROADSCR.C	Road_Build_Path	c-def	359	409	agreed	5			359	359	359	359	359
+src/wizards/ROADSCR.C	Road_Build_Moves2_Max	c-def	412	427	agreed	5			412	412	412	412	412
+src/wizards/ROADSCR.C	Active_Stack_Roadbuilders	c-def	430	446	agreed	5			430	430	430	430	430
+src/wizards/ROADSCR.C	Set_Army_Road_Building	c-def	453	482	agreed	5			453	453	453	453	453
+src/wizards/SAVELOAD.C	Save_SAVE_GAM	c-def	44	98	agreed	5			44	44	44	44	44
+src/wizards/SAVELOAD.C	Load_SAVE_GAM	c-def	103	157	agreed	5			103	103	103	103	103
+src/wizards/SCRDUMP.C	F11_Key	c-def	33	38	agreed	5			33	33	33	33	33
+src/wizards/SCRDUMP.C	Screen_Flic_Capture	c-def	43	133	agreed	5			43	43	43	43	43
+src/wizards/SCRDUMP.C	VGA_GetDACBlock	c-def	136	151	agreed	5			136	136	136	136	136
+src/wizards/SCRDUMP.C	VGA_ReadScreenLine	c-def	154	207	agreed	5			154	154	154	154	154
+src/wizards/SCRDUMP.C	Release_Version	c-def	211	214	agreed	5			211	211	211	211	211
+src/wizards/SCRDUMP.C	Check_Release_Version	c-def	218	221	agreed	5			218	218	218	218	218
+src/wizards/SCRDUMP.C	Screen_Picture_Capture	c-def	224	238	agreed	5			224	224	224	224	224
+src/wizards/SCRDUMP.C	Capture_Screen_Block	c-def	241	295	agreed	5			241	241	241	241	241
+src/wizards/SETTINGS.C	Settings_Screen	c-def	75	177	agreed	5			75	75	75	75	75
+src/wizards/SETTINGS.C	Settings_Screen_Draw	c-def	181	264	agreed	5			181	181	181	181	181
+src/wizards/SETTINGS.C	Load_MAGIC_SET	c-def	268	301	agreed	5			268	268	268	268	268
+src/wizards/SETTINGS.C	Set_Default_Game_Settings	c-def	305	341	agreed	5			305	305	305	305	305
+src/wizards/SETTINGS.C	Set_Settings_Screen_Help_List	c-def	345	349	agreed	5			345	345	345	345	345
+src/wizards/SOUND.C	load_global_timbre	c-def	99	114	agreed	5			99	99	99	99	99
+src/wizards/SOUND.C	Audio_Init__WIP	c-def	122	348	agreed	5			122	122	122	122	122
+src/wizards/SOUND.C	Play_Sound	c-def	354	439	agreed	5			354	354	354	354	354
+src/wizards/SOUND.C	Set_Music_Volume__STUB	c-def	442	456	agreed	5			442	442	442	442	442
+src/wizards/SOUND.C	Get_Music_Volume__STUB	c-def	458	469	agreed	5			458	458	458	458	458
+src/wizards/SOUND.C	Stop_All_Sounds__STUB	c-def	472	485	agreed	5			472	472	472	472	472
+src/wizards/SOUND.C	Midi_Sequence_Status	c-def	488	496	agreed	5			488	488	488	488	488
+src/wizards/SOUND.C	Stop_Music__STUB	c-def	499	518	agreed	5			499	499	499	499	499
+src/wizards/SOUND.C	Audio_Uninit__STUB	c-def	521	528	agreed	5			521	521	521	521	521
+src/wizards/SOUND.C	Sound_Set_Mode	c-def	531	558	agreed	5			531	531	531	531	531
+src/wizards/SOUND.C	Sound_Parse_Blaster	c-def	562	606	agreed	5			562	562	562	562	562
+src/wizards/SOUND.C	Audio_Error__STUB	c-def	611	684	agreed	5			611	611	611	611	611
+src/wizards/SPELLBK.C	Build_Spell_List	c-def	120	164	agreed	5			120	120	120	120	120
+src/wizards/SPELLBK.C	Combat_Spellbook_Add_Spells_From_Magic_Realm	c-def	168	184	agreed	5			168	168	168	168	168
+src/wizards/SPELLBK.C	Spellbook_Group_Counts	c-def	187	240	agreed	5			187	187	187	187	187
+src/wizards/SPELLBK.C	Build_Spellbook	c-def	246	319	agreed	5			246	246	246	246	246
+src/wizards/SPELLBK.C	UU_IDK_turn_to_cast__STUB	c-def	323	344	agreed	5			323	323	323	323	323
+src/wizards/SPELLBK.C	Combat_Spellbook_Build	c-def	352	476	agreed	5			352	352	352	352	352
+src/wizards/SPELLBK.C	SmlBook_Compose	c-def	481	580	agreed	5			481	481	481	481	481
+src/wizards/SPELLBK.C	Combat_Spellbook_Compose	c-def	585	690	agreed	5			585	585	585	585	585
+src/wizards/SPELLBK.C	SmlBook_Draw	c-def	694	735	agreed	5			694	694	694	694	694
+src/wizards/SPELLBK.C	Combat_Spellbook_Draw	c-def	738	769	agreed	5			738	738	738	738	738
+src/wizards/SPELLBK.C	SmlBook_PageTurn	c-def	773	930	agreed	5			773	773	773	773	773
+src/wizards/SPELLBK.C	Spellbook_Add_Page	c-def	935	983	agreed	5			935	935	935	935	935
+src/wizards/SPELLBK.C	Spellbook_Add_Group_Pages	c-def	988	1033	agreed	5			988	988	988	988	988
+src/wizards/SPELLCST.C	Spell_Screen_Load	c-def	99	110	agreed	5			99	99	99	99	99
+src/wizards/SPELLCST.C	Spellbook_Screen_Draw	c-def	113	117	agreed	5			113	113	113	113	113
+src/wizards/SPELLCST.C	Spellbook_Screen	c-def	123	314	agreed	5			123	123	123	123	123
+src/wizards/SPELLCST.C	Cast_Spell_Overland_Do	c-def	322	403	agreed	5			322	322	322	322	322
+src/wizards/SPELLCST.C	Questionable_Spell_Cast	c-def	408	470	agreed	5			408	408	408	408	408
+src/wizards/SPELLCST.C	Full_Draw_Main_Screen	c-def	473	479	agreed	5			473	473	473	473	473
+src/wizards/SPELLCST.C	Dissolve_Main_Screen	c-def	482	488	agreed	5			482	482	482	482	482
+src/wizards/SPELLCST.C	Fizzle_Notification	c-def	493	548	agreed	5			493	493	493	493	493
+src/wizards/SPELLCST.C	Load_City_Enchantment_Music	c-def	552	566	agreed	5			552	552	552	552	552
+src/wizards/SPELLCST.C	Spell_Animation_Load_Graphics	c-def	572	725	agreed	5			572	572	572	572	572
+src/wizards/SPELLCST.C	Spell_Animation_Load_Sound_Effect__WIP	c-def	729	738	agreed	5			729	729	729	729	729
+src/wizards/SPELLCST.C	Spell_Animation_Screen__WIP	c-def	742	781	agreed	5			742	742	742	742	742
+src/wizards/SPELLFX.C	Apply_Warp_Creature	c-def	113	144	agreed	5			113	113	113	113	113
+src/wizards/SPELLFX.C	Apply_Wrack	c-def	151	217	agreed	5			151	151	151	151	151
+src/wizards/SPELLFX.C	Apply_Call_Lightning	c-def	223	260	agreed	5			223	223	223	223	223
+src/wizards/SPELLFX.C	Apply_Life_Drain	c-def	265	289	agreed	5			265	265	265	265	265
+src/wizards/SPELLFX.C	Wall_Rise	c-def	295	338	agreed	5			295	295	295	295	295
+src/wizards/SPELLFX.C	Combat_Spell_Counter_Message	c-def	343	427	agreed	5			343	343	343	343	343
+src/wizards/SPELLFX.C	Combat_Spell_Dispel_Attempt	c-def	431	443	agreed	5			431	431	431	431	431
+src/wizards/SPELLFX.C	Animate_Cracks_Call	c-def	446	465	agreed	5			446	446	446	446	446
+src/wizards/SPELLFX.C	Combat_Spell_Animation_Bolt	c-def	470	554	agreed	5			470	470	470	470	470
+src/wizards/SPELLFX.C	Combat_Spell_Animation_Default	c-def	558	586	agreed	5			558	558	558	558	558
+src/wizards/SPELLFX.C	Battle_Unit_Teleport	c-def	590	654	agreed	5			590	590	590	590	590
+src/wizards/SPELLFX.C	Battle_Unit_Tunnel	c-def	657	725	agreed	5			657	657	657	657	657
+src/wizards/SPELLFX.C	Battle_Unit_Summon_Animation	c-def	729	794	agreed	5			729	729	729	729	729
+src/wizards/SPELLFX.C	Animate_Lightning_Bolt	c-def	798	835	agreed	5			798	798	798	798	798
+src/wizards/SPELLFX.C	Magic_Vortex_Create	c-def	838	847	agreed	5			838	838	838	838	838
+src/wizards/SPELLFX.C	Vortex_Move_Screen_Assign_Mouse_Images	c-def	851	886	agreed	5			851	851	851	851	851
+src/wizards/SPELLFX.C	Vortex_Move_Screen	c-def	889	925	agreed	5			889	889	889	889	889
+src/wizards/SPELLFX.C	Vortex_Combat_Round	c-def	929	967	agreed	5			929	929	929	929	929
+src/wizards/SPELLFX.C	Vortex_Move_And_Attack	c-def	972	1021	agreed	5			972	972	972	972	972
+src/wizards/SPELLFX.C	Cast_Call_Chaos	c-def	1027	1131	agreed	5			1027	1027	1027	1027	1027
+src/wizards/SPELLFX.C	Apply_Call_Chaos	c-def	1137	1187	agreed	5			1137	1137	1137	1137	1137
+src/wizards/SPELLTGT.C	Spell_Casting_Screen	c-def	125	446	agreed	5			125	125	125	125	125
+src/wizards/SPELLTGT.C	Spell_Casting_Screen_Add_Fields	c-def	450	464	agreed	5			450	450	450	450	450
+src/wizards/SPELLTGT.C	Spell_Casting_Screen_Draw	c-def	468	483	agreed	5			468	468	468	468	468
+src/wizards/SPELLTGT.C	World_To_Screen	c-def	487	517	agreed	5			487	487	487	487	487
+src/wizards/SPELLTGT.C	Spell_Casting_Screen_Allocate	c-def	521	526	agreed	5			521	521	521	521	521
+src/wizards/SPELLTGT.C	Build_Select_Target_String	c-def	529	563	agreed	5			529	529	529	529	529
+src/wizards/SPELLTGT.C	SpellTarget_Clamp_Square	c-def	566	578	agreed	5			566	566	566	566	566
+src/wizards/SPELLTGT.C	Reset_Spell_Casting_Map_Draw	c-def	581	586	agreed	5			581	581	581	581	581
+src/wizards/SPELLTGT.C	Set_Spell_Casting_Map_Draw_WX_1	c-def	589	594	agreed	5			589	589	589	589	589
+src/wizards/SPELLTGT.C	Set_Spell_Casting_Map_Draw_WX_2	c-def	597	602	agreed	5			597	597	597	597	597
+src/wizards/SPELLTGT.C	Set_Spell_Casting_Map_Draw_WX_3	c-def	605	610	agreed	5			605	605	605	605	605
+src/wizards/SPELLTGT.C	Set_Spell_Casting_Map_Draw_WX_4	c-def	613	618	agreed	5			613	613	613	613	613
+src/wizards/SPELLTGT.C	Map_Square_Is_Targetable	c-def	622	650	agreed	5			622	622	622	622	622
+src/wizards/SPELLTGT.C	Spell_Casting_Screen_Assign_Mouse_Images	c-def	654	758	agreed	5			654	654	654	654	654
+src/wizards/SPELLTGT.C	Spell_Casting_Screen_Draw_Panel	c-def	761	793	agreed	5			761	761	761	761	761
+src/wizards/STACKCMD.C	Update_Stack_Active	c-def	84	138	agreed	5			84	84	84	84	84
+src/wizards/STACKCMD.C	Move_Stack	c-def	144	191	agreed	5			144	144	144	144	144
+src/wizards/STACKCMD.C	Stack_Move_To	c-def	196	254	agreed	5			196	196	196	196	196
+src/wizards/STACKCMD.C	WIZ_NextIdleStack	c-def	259	319	agreed	5			259	259	259	259	259
+src/wizards/STACKCMD.C	Next_Unit_Nearest_Available	c-def	325	416	agreed	5			325	325	325	325	325
+src/wizards/STACKCMD.C	Set_Unit_Action_Special	c-def	420	431	agreed	5			420	420	420	420	420
+src/wizards/STACKCMD.C	Active_Unit_Stack	c-def	434	447	agreed	5			434	434	434	434	434
+src/wizards/STACKCMD.C	Build_Moveable_Stack	c-def	454	539	agreed	5			454	454	454	454	454
+src/wizards/STACKCMD.C	Build_RoadBuilder_Stack	c-def	547	655	agreed	5			547	547	547	547	547
+src/wizards/STACKCMD.C	Unit_Action_Special_Build	c-def	659	680	agreed	5			659	659	659	659	659
+src/wizards/STACKCMD.C	Unit_Action_Special_Purify	c-def	684	709	agreed	5			684	684	684	684	684
+src/wizards/STACKCMD.C	Unit_Action_Special_Meld	c-def	713	759	agreed	5			713	713	713	713	713
+src/wizards/STACKCMD.C	Active_Army_Do_Meld	c-def	762	769	agreed	5			762	762	762	762	762
+src/wizards/STACKCMD.C	Army_Do_Meld	c-def	774	827	agreed	5			774	774	774	774	774
+src/wizards/STACKCMD.C	Next_Turn_Process_Purify	c-def	832	887	agreed	5			832	832	832	832	832
+src/wizards/STACKCMD.C	Any_Units_Not_Busy	c-def	890	904	agreed	5			890	890	890	890	890
+src/wizards/STACKPOP.C	Unit_List_Window	c-def	66	151	agreed	5			66	66	66	66	66
+src/wizards/STACKPOP.C	Unit_List_Window_Draw	c-def	156	287	agreed	5			156	156	156	156	156
+src/wizards/STACKPOP.C	Unit_List_Window_Add_Fields	c-def	291	311	agreed	5			291	291	291	291	291
+src/wizards/STACKSEL.C	o62p01_empty_function	c-def	49	52	agreed	5			49	49	49	49	49
+src/wizards/STACKSEL.C	Select_Unit_Stack	c-def	57	95	agreed	5			57	57	57	57	57
+src/wizards/STACKSEL.C	Sort_Unit_Stack	c-def	99	129	agreed	5			99	99	99	99	99
+src/wizards/STACKSEL.C	Build_Unit_Stack	c-def	134	159	agreed	5			134	134	134	134	134
+src/wizards/STACKSEL.C	Bring_Square_Into_View	c-def	164	207	agreed	5			164	164	164	164	164
+src/wizards/STACKSEL.C	Scroll_Map_If_Square_On_Edge	c-def	211	241	agreed	5			211	211	211	211	211
+src/wizards/STACKSEL.C	Stack_Select_Hook_Always_0	c-def	244	249	agreed	5			244	244	244	244	244
+src/wizards/STACKSEL.C	Stack_Action	c-def	258	358	agreed	5			258	258	258	258	258
+src/wizards/STACKSEL.C	EarthGateTeleport__WIP	c-def	365	420	agreed	5			365	365	365	365	365
+src/wizards/STACKSEL.C	Main_Unit_Statistics_Window	c-def	423	428	agreed	5			423	423	423	423	423
+src/wizards/SURVEYOR.C	Surveyor_Screen	c-def	115	192	agreed	5			115	115	115	115	115
+src/wizards/SURVEYOR.C	Surveyor_Screen_Add_Fields	c-def	195	205	agreed	5			195	195	195	195	195
+src/wizards/SURVEYOR.C	Surveyor_Screen_Draw	c-def	209	223	agreed	5			209	209	209	209	209
+src/wizards/SURVEYOR.C	Surveyor_Window_Display	c-def	229	359	agreed	5			229	229	229	229	229
+src/wizards/SURVEYOR.C	Surveyor_IDK_Print_Terrain_And_Effect	c-def	365	518	agreed	5			365	365	365	365	365
+src/wizards/SURVEYOR.C	Surveyor_Lairs	c-def	523	571	agreed	5			523	523	523	523	523
+src/wizards/SURVEYOR.C	Surveyor_Nodes	c-def	576	628	agreed	5			576	576	576	576	576
+src/wizards/SURVEYOR.C	Surveyor_Cities	c-def	631	641	agreed	5			631	631	631	631	631
+src/wizards/SURVEYOR.C	Surveyor_IDK_Set_Font_Stuff__1	c-def	644	656	agreed	5			644	644	644	644	644
+src/wizards/SURVEYOR.C	Surveyor_IDK_Set_Font_Stuff__2	c-def	659	665	agreed	5			659	659	659	659	659
+src/wizards/SURVEYOR.C	Surveyor_IDK_RiverMouth	c-def	670	687	agreed	5			670	670	670	670	670
+src/wizards/TERRAIN.C	Square_Clear_Corruption	c-def	65	68	agreed	5			65	65	65	65	65
+src/wizards/TERRAIN.C	Square_Is_Node	c-def	71	81	agreed	5			71	71	71	71	71
+src/wizards/TERRAIN.C	Square_Food_x2	c-def	87	169	agreed	5			87	87	87	87	87
+src/wizards/TERRAIN.C	Square_Production_Bonus	c-def	175	202	agreed	5			175	175	175	175	175
+src/wizards/TERRAIN.C	Square_Gold_Bonus	c-def	205	233	agreed	5			205	205	205	205	205
+src/wizards/TERRAIN.C	City_Road_Trade_Bonus	c-def	237	263	agreed	5			237	237	237	237	237
+src/wizards/TERRAIN.C	Square_Is_River	c-def	266	292	agreed	5			266	266	266	266	266
+src/wizards/TERRAIN.C	Square_Gold_Income	c-def	296	316	agreed	5			296	296	296	296	296
+src/wizards/TERRAIN.C	Square_Silver_Gold_Income	c-def	319	335	agreed	5			319	319	319	319	319
+src/wizards/TERRAIN.C	Square_Gold_Ore_Gold_Income	c-def	338	354	agreed	5			338	338	338	338	338
+src/wizards/TERRAIN.C	Square_Gems_Gold_Income	c-def	357	373	agreed	5			357	357	357	357	357
+src/wizards/TERRAIN.C	Square_Magic_Power	c-def	377	399	agreed	5			377	377	377	377	377
+src/wizards/TERRAIN.C	Square_Mithril_Power	c-def	402	416	agreed	5			402	402	402	402	402
+src/wizards/TERRAIN.C	Square_Adamantium_Power	c-def	419	433	agreed	5			419	419	419	419	419
+src/wizards/TERRAIN.C	Square_Quork_Power	c-def	436	450	agreed	5			436	436	436	436	436
+src/wizards/TERRAIN.C	Square_Crysx_Power	c-def	453	467	agreed	5			453	453	453	453	453
+src/wizards/TERRAIN.C	Square_Has_Mithril	c-def	470	478	agreed	5			470	470	470	470	470
+src/wizards/TERRAIN.C	Square_Has_Adamantium	c-def	481	489	agreed	5			481	481	481	481	481
+src/wizards/TERRAIN.C	Square_Unit_Cost_Reduction	c-def	493	517	agreed	5			493	493	493	493	493
+src/wizards/TERRAIN.C	City_Best_Weapon	c-def	521	545	agreed	5			521	521	521	521	521
+src/wizards/TERRAIN.C	Turns_To_Build_Road	c-def	549	617	agreed	5			549	549	549	549	549
+src/wizards/TERRAIN.C	UU_TILE_GetUnsdMPCost	c-def	620	683	agreed	5			620	620	620	620	620
+src/wizards/TERRAIN.C	Square_Is_Shoreline	c-def	686	710	agreed	5			686	686	686	686	686
+src/wizards/TERRAIN.C	Square_Is_Forest	c-def	713	723	agreed	5			713	713	713	713	713
+src/wizards/TERRAIN.C	Square_Is_Sailable	c-def	726	748	agreed	5			726	726	726	726	726
+src/wizards/TERRAIN.C	Square_Is_Ocean	c-def	751	759	agreed	5			751	751	751	751	751
+src/wizards/TERRAIN.C	Square_Is_Embarkable	c-def	763	787	agreed	5			763	763	763	763	763
+src/wizards/TERRAIN.C	Building_Terrain_Type_Prerequisite	c-def	791	851	agreed	5			791	791	791	791	791
+src/wizards/TERRAIN.C	Square_Is_Hills	c-def	854	864	agreed	5			854	854	854	854	854
+src/wizards/TERRAIN.C	Square_Is_Mountain	c-def	867	877	agreed	5			867	867	867	867	867
+src/wizards/TERRAIN.C	Square_Is_Desert	c-def	880	890	agreed	5			880	880	880	880	880
+src/wizards/TERRAIN.C	Square_Is_Tundra	c-def	893	905	agreed	5			893	893	893	893	893
+src/wizards/TERRAIN.C	Square_Is_Swamp	c-def	908	916	agreed	5			908	908	908	908	908
+src/wizards/TERRAIN.C	Square_Is_Grasslands	c-def	919	927	agreed	5			919	919	919	919	919
+src/wizards/TERRAIN.C	Square_Is_Volcano	c-def	931	939	agreed	5			931	931	931	931	931
+src/wizards/TERRAIN.C	Square_Has_Corruption	c-def	942	948	agreed	5			942	942	942	942	942
+src/wizards/TERRAIN.C	UU_Square_Has_MSF_UNKNOWN_40H	c-def	951	957	agreed	5			951	951	951	951	951
+src/wizards/TERRAIN.C	All_City_Nightshade_Count	c-def	963	1000	agreed	5			963	963	963	963	963
+src/wizards/TERRAIN.C	Square_Is_Land	c-def	1003	1019	agreed	5			1003	1003	1003	1003	1003
+src/wizards/TERRAIN.C	Square_Is_OceanLike	c-def	1022	1054	agreed	5			1022	1022	1022	1022	1022
+src/wizards/TERRAIN.C	UU_Square_Provides_Some_Amount	c-def	1058	1135	agreed	5			1058	1058	1058	1058	1058
+src/wizards/TERRCHG.C	Set_Terrain_Type_Volcano_With_Owner	c-def	59	67	agreed	5			59	59	59	59	59
+src/wizards/TERRCHG.C	Volcano_Counts	c-def	70	90	agreed	5			70	70	70	70	70
+src/wizards/TERRCHG.C	Set_Terrain_Type_Grasslands	c-def	93	98	agreed	5			93	93	93	93	93
+src/wizards/TERRCHG.C	Set_Terrain_Type_Forest	c-def	101	106	agreed	5			101	101	101	101	101
+src/wizards/TERRCHG.C	Set_Terrain_Type_Desert	c-def	109	114	agreed	5			109	109	109	109	109
+src/wizards/TERRCHG.C	Set_Terrain_Type_Mountain	c-def	117	122	agreed	5			117	117	117	117	117
+src/wizards/TERRCHG.C	Set_Terrain_Type_Hills	c-def	125	130	agreed	5			125	125	125	125	125
+src/wizards/TERRCHG.C	Adjust_Map_Flow	c-def	133	146	agreed	5			133	133	133	133	133
+src/wizards/TERRCHG.C	Adjacent_Flow	c-def	151	255	agreed	5			151	151	151	151	151
+src/wizards/TERRCHG.C	Get_Rough_Type	c-def	259	334	agreed	5			259	259	259	259	259
+src/wizards/TERRCHG.C	Generate_Ore	c-def	339	385	agreed	5			339	339	339	339	339
+src/wizards/TERRCHG.C	Random_City_Name_By_Race	c-def	389	413	agreed	5			389	389	389	389	389
+src/wizards/TERRCHG.C	Depletion_Event	c-def	418	451	agreed	5			418	418	418	418	418
+src/wizards/TERRCHG.C	New_Mineral_Event	c-def	455	492	agreed	5			455	455	455	455	455
+src/wizards/TERRCHG.C	Replace_Minerals	c-def	495	498	agreed	5			495	495	495	495	495
+src/wizards/TERRCHG.C	Clear_Terrain_Specials	c-def	501	504	agreed	5			501	501	501	501	501
+src/wizards/TERRCHG.C	Reset_City_Road_Connection_Bitfields	c-def	508	572	agreed	5			508	508	508	508	508
+src/wizards/TERRCHG.C	Reset_Landmass_Road_Connection_Bitfields	c-def	575	647	agreed	5			575	575	575	575	575
+src/wizards/TERRCHG.C	OVL_GetRoadPath	c-def	652	695	agreed	5			652	652	652	652	652
+src/wizards/TEXT.C	Set_Font_Style_Shadow_Down	c-def	49	53	agreed	5			49	49	49	49	49
+src/wizards/TEXT.C	Set_Font_Style_Shadow_Up	c-def	57	61	agreed	5			57	57	57	57	57
+src/wizards/TEXT.C	Set_Font_Style_Shadow_Heavy	c-def	65	69	agreed	5			65	65	65	65	65
+src/wizards/TEXT.C	Set_Font_Style_Outline	c-def	73	77	agreed	5			73	73	73	73	73
+src/wizards/TEXT.C	Set_Font_Style_Outline_Heavy	c-def	81	85	agreed	5			81	81	81	81	81
+src/wizards/TEXT.C	Set_Outline_Color	c-def	89	92	agreed	5			89	89	89	89	89
+src/wizards/TEXT.C	Set_Font_LF	c-def	96	99	agreed	5			96	96	96	96	96
+src/wizards/TEXT.C	Set_Font_Spacing_Width	c-def	103	106	agreed	5			103	103	103	103	103
+src/wizards/TEXT.C	Set_Font_Spacing	c-def	109	112	agreed	5			109	109	109	109	109
+src/wizards/TEXT.C	Font_Set_Shade_Table	c-def	115	121	agreed	5			115	115	115	115	115
+src/wizards/TEXT.C	Set_Font_Colors_15	c-def	124	133	agreed	5			124	124	124	124	124
+src/wizards/TEXT.C	Set_Alias_Color	c-def	137	149	agreed	5			137	137	137	137	137
+src/wizards/TEXT.C	Save_Alias_Colors	c-def	153	163	agreed	5			153	153	153	153	153
+src/wizards/TEXT.C	Restore_Alias_Colors	c-def	167	177	agreed	5			167	167	167	167	167
+src/wizards/TEXT.C	Print_Far	c-def	183	187	agreed	5			183	183	183	183	183
+src/wizards/TEXT.C	Print_Centered_Far	c-def	190	194	agreed	5			190	190	190	190	190
+src/wizards/TEXT.C	Print_Right_Far	c-def	197	201	agreed	5			197	197	197	197	197
+src/wizards/TEXT.C	Clipped_Print_Far	c-def	204	208	agreed	5			204	204	204	204	204
+src/wizards/TEXT.C	Clipped_Print_Centered_Far	c-def	211	215	agreed	5			211	211	211	211	211
+src/wizards/TEXT.C	Clipped_Print_Right_Far	c-def	218	222	agreed	5			218	218	218	218	218
+src/wizards/TEXT.C	Print_Integer	c-def	226	234	agreed	5			226	226	226	226	226
+src/wizards/TEXT.C	Print_Long	c-def	237	245	agreed	5			237	237	237	237	237
+src/wizards/TEXT.C	Print_Right	c-def	249	257	agreed	5			249	249	249	249	249
+src/wizards/TEXT.C	Print_Centered	c-def	261	269	agreed	5			261	261	261	261	261
+src/wizards/TEXT.C	Print_Integer_Right	c-def	273	281	agreed	5			273	273	273	273	273
+src/wizards/TEXT.C	Print_Integer_Centered	c-def	285	293	agreed	5			285	285	285	285	285
+src/wizards/TEXT.C	Print_Long_Right	c-def	296	304	agreed	5			296	296	296	296	296
+src/wizards/TEXT.C	Clipped_Print_Integer	c-def	307	315	agreed	5			307	307	307	307	307
+src/wizards/TEXT.C	Clipped_Print_Long	c-def	318	326	agreed	5			318	318	318	318	318
+src/wizards/TEXT.C	Clipped_Print_Right	c-def	329	337	agreed	5			329	329	329	329	329
+src/wizards/TEXT.C	Clipped_Print_Centered	c-def	340	348	agreed	5			340	340	340	340	340
+src/wizards/TEXT.C	Clipped_Print_Integer_Right	c-def	351	359	agreed	5			351	351	351	351	351
+src/wizards/TEXT.C	Clipped_Print_Long_Right	c-def	362	370	agreed	5			362	362	362	362	362
+src/wizards/TEXT.C	Print_Full	c-def	374	379	agreed	5			374	374	374	374	374
+src/wizards/TEXT.C	Print	c-def	384	387	agreed	5			384	384	384	384	384
+src/wizards/TEXT.C	Print_Display	c-def	392	429	agreed	5			392	392	392	392	392
+src/wizards/TEXT.C	Print_String	c-def	434	514	agreed	5			434	434	434	434	434
+src/wizards/TEXT.C	No_Print_Alias	c-def	519	522	agreed	5			519	519	519	519	519
+src/wizards/TEXT.C	Set_Normal_Colors_On	c-def	526	529	agreed	5			526	526	526	526	526
+src/wizards/TEXT.C	Set_Highlight_Colors_On	c-def	533	536	agreed	5			533	533	533	533	533
+src/wizards/TEXT.C	Set_Special_Colors_On	c-def	540	543	agreed	5			540	540	540	540	540
+src/wizards/TEXT.C	Set_Color_Set	c-def	546	555	agreed	5			546	546	546	546	546
+src/wizards/TEXT.C	ST_PSTRM	c-def	559	579	agreed	5			559	559	559	559	559
+src/wizards/TEXT.C	DBG_Disp_PSTR	c-def	582	587	agreed	5			582	582	582	582	582
+src/wizards/TEXT.C	PSTRS	c-def	591	597	agreed	5			591	591	591	591	591
+src/wizards/TEXT.C	ST_PSTR	c-def	600	608	agreed	5			600	600	600	600	600
+src/wizards/TEXT.C	PSTRL	c-def	611	619	agreed	5			611	611	611	611	611
+src/wizards/TEXT.C	PSTRU	c-def	623	633	agreed	5			623	623	623	623	623
+src/wizards/TEXT.C	Disp_PSTR	c-def	638	668	agreed	5			638	638	638	638	638
+src/wizards/TEXT.C	Clipped_Print	c-def	671	706	agreed	5			671	671	671	671	671
+src/wizards/TEXT.C	Clipped_Print_String	c-def	710	761	agreed	5			710	710	710	710	710
+src/wizards/TEXT.C	Clipped_Print_Character	c-def	764	816	agreed	5			764	764	764	764	764
+src/wizards/TEXT.C	Get_Current_Font_Style	c-def	820	826	agreed	5			820	820	820	820	820
+src/wizards/TEXT.C	Get_Current_Normal_Color	c-def	829	835	agreed	5			829	829	829	829	829
+src/wizards/TEXT.C	Get_Current_Highlight_Color	c-def	838	844	agreed	5			838	838	838	838	838
+src/wizards/TEXT.C	Get_Current_Special_Color	c-def	847	853	agreed	5			847	847	847	847	847
+src/wizards/TEXT.C	String_Copy_Far_To_Near	c-def	856	859	agreed	5			856	856	856	856	856
+src/wizards/TEXT.C	Get_Font_Vertical_Spacing	c-def	863	869	agreed	5			863	863	863	863	863
+src/wizards/TEXT.C	Trim	c-def	875	891	agreed	5			875	875	875	875	875
+src/wizards/TEXT.C	Print_To_Bitmap	c-def	895	898	agreed	5			895	895	895	895	895
+src/wizards/TEXT.C	Print_Display_To_Bitmap	c-def	902	937	agreed	5			902	902	902	902	902
+src/wizards/TEXT.C	Print_String_To_Bitmap	c-def	941	1017	agreed	5			941	941	941	941	941
+src/wizards/TEXT.C	Print_Right_To_Bitmap	c-def	1021	1029	agreed	5			1021	1021	1021	1021	1021
+src/wizards/TEXT.C	Print_Centered_To_Bitmap	c-def	1033	1041	agreed	5			1033	1033	1033	1033	1033
+src/wizards/TEXT.C	Print_Full_To_Bitmap	c-def	1045	1050	agreed	5			1045	1045	1045	1045	1045
+src/wizards/TEXT.C	Print_To_Bitmap_Far	c-def	1053	1057	agreed	5			1053	1053	1053	1053	1053
+src/wizards/TEXT.C	Print_Far_Text_Right_To_Pic	c-def	1060	1064	agreed	5			1060	1060	1060	1060	1060
+src/wizards/TEXT.C	Print_Far_Text_Centered_To_Pic	c-def	1067	1071	agreed	5			1067	1067	1067	1067	1067
+src/wizards/TEXT.C	Print_Far_Text_Justified_To_Pic	c-def	1074	1078	agreed	5			1074	1074	1074	1074	1074
+src/wizards/TIMER.ASM	Mark_Time	asm-proc	18		agreed	2			18	-	18	-	-
+src/wizards/TIMER.ASM	Timer_Elapsed	asm-proc	30		agreed	2			30	-	30	-	-
+src/wizards/TIMER.ASM	Release_Time	asm-proc	44		agreed	2			44	-	44	-	-
+src/wizards/TIMER.ASM	Wait_Ticks_Or_Input	asm-proc	71		agreed	2			71	-	71	-	-
+src/wizards/TIMER.ASM	Wait_Vertical_Retrace	asm-proc	111		agreed	2			111	-	111	-	-
+src/wizards/TRANSIT.C	VGA_PartCopyFromF3	c-def	23	30	agreed	5			23	23	23	23	23
+src/wizards/TRANSIT.C	Transition_Blinds	c-def	34	43	agreed	5			34	34	34	34	34
+src/wizards/TRANSIT.C	Transition_Blocks	c-def	46	57	agreed	5			46	46	46	46	46
+src/wizards/TRANSIT.C	Transition_Block_Step	c-def	60	75	agreed	5			60	60	60	60	60
+src/wizards/TRANSIT.C	Transition_Interlace_Push	c-def	78	88	agreed	5			78	78	78	78	78
+src/wizards/TRANSIT.C	Transition_Interlace_Band_Push	c-def	91	116	agreed	5			91	91	91	91	91
+src/wizards/TRANSIT.C	Transition_Push_Left	c-def	119	127	agreed	5			119	119	119	119	119
+src/wizards/TRANSIT.C	Transition_Push_Right	c-def	130	138	agreed	5			130	130	130	130	130
+src/wizards/TREASURE.C	Player_Research_Spells	c-def	49	113	agreed	5			49	49	49	49	49
+src/wizards/TREASURE.C	Build_Research_List	c-def	118	150	agreed	5			118	118	118	118	118
+src/wizards/TREASURE.C	WIZ_RollSpellReward	c-def	157	215	agreed	5			157	157	157	157	157
+src/wizards/TREASURE.C	Calc_Spell_Value	c-def	220	242	agreed	5			220	220	220	220	220
+src/wizards/TREASURE.C	Get_Differential_Spell_List	c-def	247	292	agreed	5			247	247	247	247	247
+src/wizards/TREASURE.C	Change_Relations_For_Bad_City_Spell	c-def	295	326	agreed	5			295	295	295	295	295
+src/wizards/TREASURE.C	Change_Relations_For_Enchantments	c-def	330	382	agreed	5			330	330	330	330	330
+src/wizards/TREASURE.C	Sort_Research_List	c-def	386	424	agreed	5			386	386	386	386	386
+src/wizards/TREASURE.C	WIZ_AddSpellRank__WIP	c-def	431	502	agreed	5			431	431	431	431	431
+src/wizards/TREASURE.C	Wizard_Grant_Artificer_Spells	c-def	506	510	agreed	5			506	506	506	506	506
+src/wizards/TREASURE.C	Conquest_Spells	c-def	517	582	agreed	5			517	517	517	517	517
+src/wizards/TRIG.ASM	Get_Angle	asm-proc	49		agreed	2			49	-	49	-	-
+src/wizards/TRIG.ASM	Get_Base_Angle	asm-proc	86		agreed	2			86	-	86	-	-
+src/wizards/TRIG.ASM	Cos	asm-proc	173		agreed	2			173	-	173	-	-
+src/wizards/TRIG.ASM	Sin	asm-proc	236		agreed	2			236	-	236	-	-
+src/wizards/TRIG.ASM	Texture_Map_Block	asm-proc	317		agreed	2			317	-	317	-	-
+src/wizards/TRIG.ASM	Remap_Texture_Map_Block	asm-proc	460		agreed	2			460	-	460	-	-
+src/wizards/TURNRPT.C	Chancellor_Screen_Draw	c-def	72	79	agreed	5			72	72	72	72	72
+src/wizards/TURNRPT.C	Chancellor_Screen_Load	c-def	82	88	agreed	5			82	82	82	82	82
+src/wizards/TURNRPT.C	Chancellor_Screen__WIP	c-def	93	290	agreed	5			93	93	93	93	93
+src/wizards/TURNRPT.C	Chancellor_Screen_Scroll_Draw__WIP	c-def	294	505	agreed	5			294	294	294	294	294
+src/wizards/TURNUPD.C	All_City_Calculations	c-def	132	138	agreed	5			132	132	132	132	132
+src/wizards/TURNUPD.C	Initialize_Reports	c-def	141	153	agreed	5			141	141	141	141	141
+src/wizards/TURNUPD.C	City_Apply_Production	c-def	160	230	agreed	5			160	160	160	160	160
+src/wizards/TURNUPD.C	Update_Players_Gold_Reserve	c-def	234	272	agreed	5			234	234	234	234	234
+src/wizards/TURNUPD.C	Players_Apply_Magic_Power	c-def	276	298	agreed	5			276	276	276	276	276
+src/wizards/TURNUPD.C	Players_Apply_Upkeeps__WIP	c-def	301	331	agreed	5			301	301	301	301	301
+src/wizards/TURNUPD.C	WIZ_MatchFoodUpkeep__WIP	c-def	337	369	agreed	5			337	337	337	337	337
+src/wizards/TURNUPD.C	WIZ_MatchGoldUpkeep	c-def	373	409	agreed	5			373	373	373	373	373
+src/wizards/TURNUPD.C	WIZ_MatchManaUpkeep__WIP	c-def	413	447	agreed	5			413	413	413	413	413
+src/wizards/TURNUPD.C	WIZ_DisbandSummons	c-def	452	488	agreed	5			452	452	452	452	452
+src/wizards/TURNUPD.C	Remove_City_Enchantments_For_Upkeep	c-def	492	519	agreed	5			492	492	492	492	492
+src/wizards/TURNUPD.C	Remove_Overland_Enchantments_For_Upkeep	c-def	523	545	agreed	5			523	523	523	523	523
+src/wizards/TURNUPD.C	Remove_Unit_Enchantments_For_Upkeep	c-def	551	581	agreed	5			551	551	551	551	551
+src/wizards/TURNUPD.C	Human_Gold_Upkeep_Shortfall__NIU	c-def	584	599	agreed	5			584	584	584	584	584
+src/wizards/TURNUPD.C	Human_Mana_Upkeep_Shortfall__NIU	c-def	603	615	agreed	5			603	603	603	603	603
+src/wizards/TURNUPD.C	Apply_City_Changes	c-def	623	704	agreed	5			623	623	623	623	623
+src/wizards/TURNUPD.C	Player_Hero_Casting_Skill	c-def	707	726	agreed	5			707	707	707	707	707
+src/wizards/TURNUPD.C	All_Players_Apply_Spell_Casting	c-def	733	782	agreed	5			733	733	733	733	733
+src/wizards/TURNUPD.C	Determine_Offer	c-def	790	895	agreed	5			790	790	790	790	790
+src/wizards/TURNUPD.C	Players_Check_Spell_Research	c-def	900	926	agreed	5			900	900	900	900	900
+src/wizards/TURNUPD.C	Player_Gets_Spell	c-def	933	983	agreed	5			933	933	933	933	933
+src/wizards/TURNUPD.C	Heal_Unit	c-def	989	1009	agreed	5			989	989	989	989	989
+src/wizards/TURNUPD.C	Heal_All_Units	c-def	1018	1067	agreed	5			1018	1018	1018	1018	1018
+src/wizards/TURNUPD.C	Diplomacy_Growth_For_Enchantments	c-def	1072	1128	agreed	5			1072	1072	1072	1072	1072
+src/wizards/TURNUPD.C	Do_All_Units_XP_Check	c-def	1135	1205	agreed	5			1135	1135	1135	1135	1135
+src/wizards/TURNUPD.C	Cool_Off_Volcanoes	c-def	1208	1223	agreed	5			1208	1208	1208	1208	1208
+src/wizards/TURNUPD.C	AI_Kill_Lame_Units	c-def	1228	1282	agreed	5			1228	1228	1228	1228	1228
+src/wizards/TURNUPD.C	AI_Calculate_Average_Unit_Cost	c-def	1285	1310	agreed	5			1285	1285	1285	1285	1285
+src/wizards/UI.C	Interpret_Mouse_Input	c-def	118	612	agreed	5			118	118	118	118	118
+src/wizards/UI.C	Input_Record_Stop_Playback	c-def	616	623	agreed	5			616	616	616	616	616
+src/wizards/UI.C	Input_Record_Stop	c-def	626	633	agreed	5			626	626	626	626	626
+src/wizards/UI.C	Input_Record_Start	c-def	636	640	agreed	5			636	636	636	636	636
+src/wizards/UI.C	Input_Record_Init	c-def	643	649	agreed	5			643	643	643	643	643
+src/wizards/UI.C	Input_Record_Load	c-def	652	664	agreed	5			652	652	652	652	652
+src/wizards/UI.C	Input_Record_Save	c-def	667	677	agreed	5			667	667	667	667	667
+src/wizards/UI.C	Enable_Cancel	c-def	681	684	agreed	5			681	681	681	681	681
+src/wizards/UI.C	Disable_Cancel	c-def	687	690	agreed	5			687	687	687	687	687
+src/wizards/UI.C	Disable_Mouse_Wait	c-def	694	697	agreed	5			694	694	694	694	694
+src/wizards/UI.C	Enable_Mouse_Wait	c-def	701	704	agreed	5			701	701	701	701	701
+src/wizards/UI.C	Set_Help_List	c-def	708	713	agreed	5			708	708	708	708	708
+src/wizards/UI.C	Deactivate_Help_List	c-def	717	722	agreed	5			717	717	717	717	717
+src/wizards/UI.C	Check_Help_List	c-def	726	749	agreed	5			726	726	726	726	726
+src/wizards/UI.C	UU_Get_Field_Width	c-def	752	762	agreed	5			752	752	752	752	752
+src/wizards/UI.C	UU_Get_Field_Height	c-def	765	775	agreed	5			765	765	765	765	765
+src/wizards/UI.C	UU_Get_Last_Click_X	c-def	778	781	agreed	5			778	778	778	778	778
+src/wizards/UI.C	UU_Get_Last_Click_Y	c-def	784	787	agreed	5			784	784	784	784	784
+src/wizards/UI.C	UU_Get_Last_Click_Buttons	c-def	790	793	agreed	5			790	790	790	790	790
+src/wizards/UI.C	Auto_Input	c-def	796	799	agreed	5			796	796	796	796	796
+src/wizards/UI.C	Interpret_Keyboard_Only_Input	c-def	804	995	agreed	5			804	804	804	804	804
+src/wizards/UI.C	Interpret_Keyboard_Input	c-def	999	1142	agreed	5			999	999	999	999	999
+src/wizards/UI.C	Get_Next_Field_In_Direction	c-def	1149	1414	agreed	5			1149	1149	1149	1149	1149
+src/wizards/UI.C	Center_Emulated_Pointer_On_Field	c-def	1417	1438	agreed	5			1417	1417	1417	1417	1417
+src/wizards/UI.C	Scan_Field	c-def	1442	1470	agreed	5			1442	1442	1442	1442	1442
+src/wizards/UI.C	Scan_Input	c-def	1475	1501	agreed	5			1475	1475	1475	1475	1475
+src/wizards/UI.C	Read_Character	c-def	1505	1510	agreed	5			1505	1505	1505	1505	1505
+src/wizards/UI.C	Reset_Wait_For_Input	c-def	1514	1525	agreed	5			1514	1514	1514	1514	1514
+src/wizards/UI.C	Wait_For_Input	c-def	1529	1601	agreed	5			1529	1529	1529	1529	1529
+src/wizards/UI.C	Process_Direction_Key	c-def	1605	1701	agreed	5			1605	1605	1605	1605	1605
+src/wizards/UI.C	Input_Box_Popup	c-def	1707	1872	agreed	5			1707	1707	1707	1707	1707
+src/wizards/UI.C	Setup_Input_Box_Popup	c-def	1878	2048	agreed	5			1878	1878	1878	1878	1878
+src/wizards/UI.C	Draw_Input_Box_Popup	c-def	2053	2127	agreed	5			2053	2053	2053	2053	2053
+src/wizards/UI.C	Add_Input_Field	c-def	2132	2155	agreed	5			2132	2132	2132	2132	2132
+src/wizards/UI.C	Add_Continuous_String_Input_Field	c-def	2161	2181	agreed	5			2161	2161	2161	2161	2161
+src/wizards/UI.C	Decrement_Field_Height__NIU	c-def	2184	2187	agreed	5			2184	2184	2184	2184	2184
+src/wizards/UI.C	Add_String_List_Field	c-def	2192	2218	agreed	5			2192	2192	2192	2192	2192
+src/wizards/UI.C	Add_Multi_Hot_Key_Field	c-def	2222	2244	agreed	5			2222	2222	2222	2222	2222
+src/wizards/UI.C	Add_Picture_Field	c-def	2247	2261	agreed	5			2247	2247	2247	2247	2247
+src/wizards/UI.C	Add_Clipped_Picture_Field__NIU	c-def	2264	2299	agreed	5			2264	2264	2264	2264	2264
+src/wizards/UI.C	Set_Button_Down_Offsets	c-def	2303	2307	agreed	5			2303	2303	2303	2303	2303
+src/wizards/UI.C	Add_Button_Info	c-def	2311	2326	agreed	5			2311	2311	2311	2311	2311
+src/wizards/UI.C	Add_Button_Field	c-def	2330	2336	agreed	5			2330	2330	2330	2330	2330
+src/wizards/UI.C	Add_Toggle_Button_Field__NIU	c-def	2339	2346	agreed	5			2339	2339	2339	2339	2339
+src/wizards/UI.C	Add_Locked_Button_Field__NIU	c-def	2349	2356	agreed	5			2349	2349	2349	2349	2349
+src/wizards/UI.C	Add_Multi_Button_Field__NIU	c-def	2360	2368	agreed	5			2360	2360	2360	2360	2360
+src/wizards/UI.C	Add_Hidden_Field	c-def	2372	2385	agreed	5			2372	2372	2372	2372	2372
+src/wizards/UI.C	Add_Clipped_Hidden_Field__NIU	c-def	2388	2417	agreed	5			2388	2388	2388	2388	2388
+src/wizards/UI.C	Add_Hot_Key	c-def	2420	2433	agreed	5			2420	2420	2420	2420	2420
+src/wizards/UI.C	Add_Click_Link_Field__NIU	c-def	2437	2453	agreed	5			2437	2437	2437	2437	2437
+src/wizards/UI.C	Add_Grid_Field	c-def	2457	2474	agreed	5			2457	2457	2457	2457	2457
+src/wizards/UI.C	Add_Scroll_Field	c-def	2478	2482	agreed	5			2478	2478	2478	2478	2478
+src/wizards/UI.C	Add_Scroll_Field_Far	c-def	2486	2514	agreed	5			2486	2486	2486	2486	2486
+src/wizards/UI.C	Find_Bar_Position	c-def	2519	2563	agreed	5			2519	2519	2519	2519	2519
+src/wizards/UI.C	Increment_Scroll_Bar	c-def	2566	2603	agreed	5			2566	2566	2566	2566	2566
+src/wizards/UI.C	Decrement_Scroll_Bar	c-def	2606	2643	agreed	5			2606	2606	2606	2606	2606
+src/wizards/UI.C	Clear_Fields	c-def	2647	2654	agreed	5			2647	2647	2647	2647	2647
+src/wizards/UI.C	Set_Unselectable_Text_Color__NIU	c-def	2657	2663	agreed	5			2657	2657	2657	2657	2657
+src/wizards/UI.C	Get_Scrolling_List_Field__NIU	c-def	2668	2983	agreed	5			2668	2668	2668	2668	2668
+src/wizards/UI.C	Get_List_Field	c-def	2988	3082	agreed	5			2988	2988	2988	2988	2988
+src/wizards/UI.C	Disable_List_Field_Mouse_Scan	c-def	3085	3088	agreed	5			3085	3085	3085	3085	3085
+src/wizards/UI.C	Move_Dialog_Highlight	c-def	3093	3222	agreed	5			3093	3093	3093	3093	3093
+src/wizards/UI.C	Clear_Fields_Above	c-def	3226	3230	agreed	5			3226	3226	3226	3226	3226
+src/wizards/UI.C	Get_Field_Counter	c-def	3234	3237	agreed	5			3234	3234	3234	3234	3234
+src/wizards/UI.C	Init_Mouse_Keyboard	c-def	3241	3279	agreed	5			3241	3241	3241	3241	3241
+src/wizards/UI.C	Get_Input	c-def	3283	3301	agreed	5			3283	3283	3283	3283	3283
+src/wizards/UI.C	Set_Input_Delay	c-def	3305	3310	agreed	5			3305	3305	3305	3305	3305
+src/wizards/UI.C	Get_Input_Delay	c-def	3313	3316	agreed	5			3313	3313	3313	3313	3313
+src/wizards/UI.C	Disable_String_List_Field	c-def	3319	3323	agreed	5			3319	3319	3319	3319	3319
+src/wizards/UI.C	Enable_String_List_Field	c-def	3326	3330	agreed	5			3326	3326	3326	3326	3326
+src/wizards/UI.C	Draw_Fields	c-def	3334	3582	agreed	5			3334	3334	3334	3334	3334
+src/wizards/UI.C	Draw_Field	c-def	3588	3754	agreed	5			3588	3588	3588	3588	3588
+src/wizards/UI.C	Push_Field_Down	c-def	3758	3809	agreed	5			3758	3758	3758	3758	3758
+src/wizards/UI.C	UI_Set_List_Title_Help	c-def	3812	3815	agreed	5			3812	3812	3812	3812	3812
+src/wizards/UI.C	UI_Clear_List_Title_Help	c-def	3818	3821	agreed	5			3818	3818	3818	3818	3818
+src/wizards/UI.C	Assign_Auto_Function	c-def	3826	3834	agreed	5			3826	3826	3826	3826	3826
+src/wizards/UI.C	Save_Auto_Function	c-def	3838	3841	agreed	5			3838	3838	3838	3838	3838
+src/wizards/UI.C	Restore_Auto_Function	c-def	3845	3849	agreed	5			3845	3845	3845	3845	3845
+src/wizards/UI.C	Deactivate_Auto_Function	c-def	3853	3856	agreed	5			3853	3853	3853	3853	3853
+src/wizards/UI.C	UU_Activate_Auto_Function	c-def	3859	3862	agreed	5			3859	3859	3859	3859	3859
+src/wizards/UI.C	Invoke_Auto_Function	c-def	3866	3870	agreed	5			3866	3866	3866	3866	3866
+src/wizards/UI.C	Quick_Call_Auto_Function	c-def	3874	3887	agreed	5			3874	3874	3874	3874	3874
+src/wizards/UI.C	Call_Auto_Function	c-def	3891	3904	agreed	5			3891	3891	3891	3891	3891
+src/wizards/UI.C	UU_GUI_ExtClear	c-def	3907	3911	agreed	5			3907	3907	3907	3907	3907
+src/wizards/UI.C	Toggle_Pages	c-def	3915	3931	agreed	5			3915	3915	3915	3915	3915
+src/wizards/UNITABIL.C	USW_Build_Effect_List	c-def	260	749	agreed	5			260	260	260	260	260
+src/wizards/UNITABIL.C	Prod_Build_Specials_List	c-def	756	894	agreed	5			756	756	756	756	756
+src/wizards/UNITABIL.C	ITEM_GetPowerNames	c-def	936	1014	agreed	5			936	936	936	936	936
+src/wizards/UNITDRAW.C	Main_Screen_Draw_Status_Window	c-def	128	142	agreed	5			128	128	128	128	128
+src/wizards/UNITDRAW.C	Main_Screen_Draw_Do_Draw	c-def	147	172	agreed	5			147	147	147	147	147
+src/wizards/UNITDRAW.C	Draw_Unit_Enchantment_Outline	c-def	176	254	agreed	5			176	176	176	176	176
+src/wizards/UNITDRAW.C	Cycle_Unit_Enchantment_Animation	c-def	257	267	agreed	5			257	257	257	257	257
+src/wizards/UNITDRAW.C	Draw_Unit_Picture	c-def	271	293	agreed	5			271	271	271	271	271
+src/wizards/UNITDRAW.C	Draw_Unit_StatFig	c-def	298	372	agreed	5			298	298	298	298	298
+src/wizards/UNITDRAW.C	Unit_Window_Draw_Unit_Attributes	c-def	376	443	agreed	5			376	376	376	376	376
+src/wizards/UNITDRAW.C	Main_Screen_Draw_Movement_Bar	c-def	447	473	agreed	5			447	447	447	447	447
+src/wizards/UNITDRAW.C	Draw_Movement_Mode_Icons	c-def	479	539	agreed	5			479	479	479	479	479
+src/wizards/UNITDRAW.C	Stack_Has_PlanarTravel	c-def	543	578	agreed	5			543	543	543	543	543
+src/wizards/UNITDRAW.C	Active_Stack_On_Astral_Gate	c-def	583	597	agreed	5			583	583	583	583	583
+src/wizards/UNITDRAW.C	Stack_Moves_Active	c-def	602	632	agreed	5			602	602	602	602	602
+src/wizards/UNITDRAW.C	Stack_Moves	c-def	636	673	agreed	5			636	636	636	636	636
+src/wizards/UNITDRAW.C	Square_Has_City_Dupe	c-def	676	686	agreed	5			676	676	676	676	676
+src/wizards/UNITDRAW.C	Check_Planar_Seal	c-def	689	699	agreed	5			689	689	689	689	689
+src/wizards/UNITFIG.C	Prod_Load_Battle_Unit	c-def	59	74	agreed	5			59	59	59	59	59
+src/wizards/UNITFIG.C	Unit_View_Allocate	c-def	78	83	agreed	5			78	78	78	78	78
+src/wizards/UNITFIG.C	Load_Unit_Figure	c-def	87	106	agreed	5			87	87	87	87	87
+src/wizards/UNITFIG.C	Get_Unit_Enchantment_Names	c-def	109	132	agreed	5			109	109	109	109	109
+src/wizards/UNITFIG.C	Draw_Unit_Figure	c-def	138	181	agreed	5			138	138	138	138	138
+src/wizards/UNITFIG.C	Unit_Figure_Position	c-def	184	321	agreed	5			184	184	184	184	184
+src/wizards/UNITFIG.C	UV_Remove_Unit_Enchantment	c-def	329	413	agreed	5			329	329	329	329	329
+src/wizards/UNITFIG.C	Unit_Remove_Enchantment	c-def	416	419	agreed	5			416	416	416	416	416
+src/wizards/UNITFIG.C	IDK_Drown_Units	c-def	424	485	agreed	5			424	424	424	424	424
+src/wizards/UNITFIG.C	UNIT_GetDependants__WIP	c-def	491	535	agreed	5			491	491	491	491	491
+src/wizards/UNITMOVE.C	Active_Stack_Movement_Modes	c-def	34	59	agreed	5			34	34	34	34	34
+src/wizards/UNITMOVE.C	Army_Movement_Modes	c-def	70	172	agreed	5			70	70	70	70	70
+src/wizards/UNITMOVE.C	Unit_Has_AirTravel	c-def	175	187	agreed	5			175	175	175	175	175
+src/wizards/UNITMOVE.C	Unit_Has_WindWalking	c-def	190	200	agreed	5			190	190	190	190	190
+src/wizards/UNITMOVE.C	Unit_Has_WaterTravel	c-def	204	218	agreed	5			204	204	204	204	204
+src/wizards/UNITMOVE.C	Unit_Has_Sailing	c-def	221	231	agreed	5			221	221	221	221	221
+src/wizards/UNITMOVE.C	Unit_Has_Swimming	c-def	234	246	agreed	5			234	234	234	234	234
+src/wizards/UNITMOVE.C	Unit_Has_WindWalkingItem	c-def	249	252	agreed	5			249	249	249	249	249
+src/wizards/UNITMOVE.C	Unit_Has_WaterTravel_Item	c-def	255	265	agreed	5			255	255	255	255	255
+src/wizards/UNITMOVE.C	Unit_Has_AirTravel_Item	c-def	268	278	agreed	5			268	268	268	268	268
+src/wizards/UNITMOVE.C	Unit_Has_Invisibility	c-def	281	293	agreed	5			281	281	281	281	281
+src/wizards/UNITMOVE.C	Unit_Has_Endurance	c-def	296	301	agreed	5			296	296	296	296	296
+src/wizards/UNITMOVE.C	Unit_Has_PlanarTravel_Item	c-def	304	314	agreed	5			304	304	304	304	304
+src/wizards/UNITMOVE.C	Unit_Has_NonCorporeal	c-def	318	332	agreed	5			318	318	318	318	318
+src/wizards/UNITSTAT.C	Battle_Unit_Item_Stats	c-def	41	105	agreed	5			41	41	41	41	41
+src/wizards/UNITSTAT.C	Item_Powers_To_Unit_Enchantments	c-def	110	156	agreed	5			110	110	110	110	110
+src/wizards/UNITSTAT.C	Item_Powers_To_Attack_Attributes	c-def	159	183	agreed	5			159	159	159	159	159
+src/wizards/UNITSTAT.C	Unit_Hit_Points	c-def	190	233	agreed	5			190	190	190	190	190
+src/wizards/UNITSTAT.C	Battle_Unit_Hit_Points	c-def	238	293	agreed	5			238	238	238	238	238
+src/wizards/UNITSTAT.C	Load_Battle_Unit	c-def	300	370	agreed	5			300	300	300	300	300
+src/wizards/UNITSTAT.C	Battle_Unit_Regular_Stats	c-def	376	473	agreed	5			376	376	376	376	376
+src/wizards/UNITSTAT.C	Apply_Enchantment_And_Mutation_Effects	c-def	479	597	agreed	5			479	479	479	479	479
+src/wizards/UNITSTAT.C	Battle_Unit_Level_Stats	c-def	600	705	agreed	5			600	600	600	600	600
+src/wizards/UNITSTAT.C	Battle_Unit_Hero_Skill_Stats	c-def	710	745	agreed	5			710	710	710	710	710
+src/wizards/UNITSTAT.C	Battle_Unit_Special_Stats	c-def	755	974	agreed	5			755	755	755	755	755
+src/wizards/UNITSTAT.C	NIU_Unit_Has_Spell_Enchantment	c-def	978	990	agreed	5			978	978	978	978	978
+src/wizards/UNITVIEW.C	Combat_Unit_Statistics_Window	c-def	143	156	agreed	5			143	143	143	143	143
+src/wizards/UNITVIEW.C	Overland_Unit_Statistics_Window	c-def	159	175	agreed	5			159	159	159	159	159
+src/wizards/UNITVIEW.C	Unit_Statistics_Popup	c-def	182	382	agreed	5			182	182	182	182	182
+src/wizards/UNITVIEW.C	Unit_Statistics_Popup_Do_Draw	c-def	385	403	agreed	5			385	385	385	385	385
+src/wizards/UNITVIEW.C	Thing_View_Draw__WIP	c-def	410	694	agreed	5			410	410	410	410	410
+src/wizards/UNITVIEW.C	UV_Draw_Upkeep_Icons	c-def	699	728	agreed	5			699	699	699	699	699
+src/wizards/UNITVIEW.C	UV_Draw_Stat_Icons	c-def	732	795	agreed	5			732	732	732	732	732
+src/wizards/UNITVIEW.C	UV_Draw_Hits_Icons	c-def	799	882	agreed	5			799	799	799	799	799
+src/wizards/UNITVIEW.C	Moves_Type_Icon	c-def	888	912	agreed	5			888	888	888	888	888
+src/wizards/UNITVIEW.C	USW_DrawListPage	c-def	917	964	agreed	5			917	917	917	917	917
+src/wizards/UNITVIEW.C	UV_Add_Specials_Fields	c-def	968	1004	agreed	5			968	968	968	968	968
+src/wizards/UNITVIEW.C	UV_Set_Specials_Help_Fields	c-def	1008	1034	agreed	5			1008	1008	1008	1008	1008
+src/wizards/UNITVIEW.C	UV_Add_UpDn_Buttons	c-def	1037	1045	agreed	5			1037	1037	1037	1037	1037
+src/wizards/UNITVIEW.C	UV_Clear_Specials_Fields	c-def	1048	1063	agreed	5			1048	1048	1048	1048	1048
+src/wizards/UNITVIEW.C	UV_Handle_Arrow_Buttons	c-def	1068	1100	agreed	5			1068	1068	1068	1068	1068
+src/wizards/UNITVIEW.C	Melee_Type_Icon	c-def	1103	1126	agreed	5			1103	1103	1103	1103	1103
+src/wizards/UNITVIEW.C	Ranged_Type_Icon	c-def	1130	1162	agreed	5			1130	1130	1130	1130	1130
+src/wizards/UNITVIEW.C	UV_Setup_HireScr	c-def	1165	1181	agreed	5			1165	1165	1165	1165	1165
+src/wizards/UNITVIEW.C	UV_Setup_ProdScr	c-def	1184	1191	agreed	5			1184	1184	1184	1184	1184
+src/wizards/UTIL.C	Beep	c-def	25	30	agreed	5			25	25	25	25	25
+src/wizards/UTIL.C	Wait_Key_BIOS	c-def	33	37	agreed	5			33	33	33	33	33
+src/wizards/UTIL.C	Wait_30_Ticks	c-def	40	44	agreed	5			40	40	40	40	40
+src/wizards/UTIL.C	Clear_Screens	c-def	47	53	agreed	5			47	47	47	47	47
+src/wizards/UTIL.C	Set_Random_Seed	c-def	58	62	agreed	5			58	58	58	58	58
+src/wizards/UTIL.C	Get_Random_Seed	c-def	66	77	agreed	5			66	66	66	66	66
+src/wizards/UTIL.C	Randomize	c-def	81	96	agreed	5			81	81	81	81	81
+src/wizards/UTIL.C	Random	c-def	101	155	agreed	5			101	101	101	101	101
+src/wizards/UTIL.C	String_To_Upper	c-def	158	165	agreed	5			158	158	158	158	158
+src/wizards/UTIL.C	String_To_Lower	c-def	168	175	agreed	5			168	168	168	168	168
+src/wizards/UTIL.C	Copy_Memory_Near	c-def	181	197	agreed	5			181	181	181	181	181
+src/wizards/UTIL.C	Bytes_Min_Near	c-def	200	224	agreed	5			200	200	200	200	200
+src/wizards/UTIL.C	Mem_Zero	c-def	227	243	agreed	5			227	227	227	227	227
+src/wizards/UTIL.C	Mem_Fill	c-def	246	262	agreed	5			246	246	246	246	246
+src/wizards/UTIL.C	Clear_Structure	c-def	265	311	agreed	5			265	265	265	265	265
+src/wizards/UTIL.C	Delete_Structure	c-def	315	347	agreed	5			315	315	315	315	315
+src/wizards/UTIL.C	Copy_Memory_Less_Than	c-def	350	386	agreed	5			350	350	350	350	350
+src/wizards/UTIL.C	Clear_Memory	c-def	389	412	agreed	5			389	389	389	389	389
+src/wizards/UTIL.C	Set_Memory	c-def	416	439	agreed	5			416	416	416	416	416
+src/wizards/UTIL.C	Swap_Short	c-def	442	449	agreed	5			442	442	442	442	442
+src/wizards/UTIL.C	Mem_Swap	c-def	452	474	agreed	5			452	452	452	452	452
+src/wizards/UTIL.C	Mem_Copy_Far	c-def	477	525	agreed	5			477	477	477	477	477
+src/wizards/UTIL.C	Test_Bit_Field	c-def	529	534	agreed	5			529	529	529	529	529
+src/wizards/UTIL.C	Set_Bit_Field	c-def	537	543	agreed	5			537	537	537	537	537
+src/wizards/UTIL.C	Clear_Bit_Field	c-def	546	552	agreed	5			546	546	546	546	546
+src/wizards/UTIL.C	Test_Bit_Field_Near	c-def	555	579	agreed	5			555	555	555	555	555
+src/wizards/UTIL.C	Set_Bit_Field_Near	c-def	582	602	agreed	5			582	582	582	582	582
+src/wizards/UTIL.C	UU_MEM_ClearBit_Near	c-def	605	625	agreed	5			605	605	605	605	605
+src/wizards/UTIL.C	UU_DBG_SetSelectSetting	c-def	628	634	agreed	5			628	628	628	628	628
+src/wizards/UTIL.C	UU_DBG_SelectDialog	c-def	639	690	agreed	5			639	639	639	639	639
+src/wizards/UTIL.C	Draw_Expanding_Bitmap	c-def	694	733	agreed	5			694	694	694	694	694
+src/wizards/UTIL.C	Copy_Screen_To_Bitmap	c-def	736	777	agreed	5			736	736	736	736	736
+src/wizards/VGAPAGE.ASM	Set_Page_On	asm-proc	24		agreed	2			24	-	24	-	-
+src/wizards/VGAPAGE.ASM	Set_Page_Off	asm-proc	38		agreed	2			38	-	38	-	-
+src/wizards/VGAPAGE.ASM	Check_Default_Video_Page	asm-proc	52		agreed	2			52	-	52	-	-
+src/wizards/VGAPAGE.ASM	Page_Flip	asm-proc	67		agreed	2			67	-	67	-	-
+src/wizards/VGAPAGE.ASM	Copy_On_To_Off_Page	asm-proc	91		agreed	2			91	-	91	-	-
+src/wizards/VGAPAGE.ASM	Copy_On_To_Off_YM	asm-proc	109		agreed	2			109	-	109	-	-
+src/wizards/VGAPAGE.ASM	Copy_On_To_Off_NM	asm-proc	183		agreed	2			183	-	183	-	-
+src/wizards/VGAPAGE.ASM	Copy_Off_To_Back	asm-proc	221		agreed	2			221	-	221	-	-
+src/wizards/VGAPAGE.ASM	Copy_Back_To_Off	asm-proc	256		agreed	2			256	-	256	-	-
+src/wizards/VGAPAGE.ASM	Copy_Off_To_Page4	asm-proc	290		agreed	2			290	-	290	-	-
+src/wizards/VGAPAGE.ASM	Copy_Page4_To_Off	asm-proc	324		agreed	2			324	-	324	-	-
+src/wizards/VGAPAGE.ASM	VGA_Load_Planar_Image	asm-proc	360		agreed	2			360	-	360	-	-
+src/wizards/WIZARDS.C	main	c-def	844	1061	agreed	5			844	844	844	844	844
+src/wizards/WIZARDS.C	Screen_Control	c-def	1067	1130	agreed	5			1067	1067	1067	1067	1067
+src/wizards/WIZARDS.C	PageFlip_FX	c-def	1134	1160	agreed	5			1134	1134	1134	1134	1134
+src/wizards/WIZARDS.C	Fade_Out	c-def	1163	1173	agreed	5			1163	1163	1163	1163	1163
+src/wizards/WIZARDS.C	Fade_In	c-def	1176	1186	agreed	5			1176	1176	1176	1176	1176
+src/wizards/WIZARDS.C	Game_Start_Init	c-def	1192	1227	agreed	5			1192	1192	1192	1192	1192
+src/wizards/WIZARDS.C	Get_Weighted_Choice	c-def	1231	1258	agreed	5			1231	1231	1231	1231	1231
+src/wizards/WIZARDS.C	Get_Weighted_Choice_Long	c-def	1261	1288	agreed	5			1261	1261	1261	1261	1261
+src/wizards/WIZARDS.C	Get_Weighted_Best_Choice	c-def	1292	1310	agreed	5			1292	1292	1292	1292	1292
+src/wizards/WIZARDS.C	Get_Weighted_Choice_Best_Long	c-def	1313	1331	agreed	5			1313	1313	1313	1313	1313
+src/wizards/WIZARDS.C	s01p11_empty_function	c-def	1334	1336	agreed	5			1334	1334	1334	1334	1334
+src/wizards/WIZARDS.C	s01p12_empty_function	c-def	1339	1341	agreed	5			1339	1339	1339	1339	1339
+src/wizards/WIZARDS.C	Play_Left_Click	c-def	1344	1348	agreed	5			1344	1344	1344	1344	1344
+src/wizards/WIZARDS.C	Play_Standard_Click	c-def	1351	1355	agreed	5			1351	1351	1351	1351	1351
+src/wizards/WIZARDS.C	Play_Left_Click__DUPE	c-def	1358	1362	agreed	5			1358	1358	1358	1358	1358
+src/wizards/WIZARDS.C	s01p16_empty_function	c-def	1365	1367	agreed	5			1365	1365	1365	1365	1365
+src/wizards/WIZINFO.C	Mirror_Screen	c-def	53	101	agreed	5			53	53	53	53	53
+src/wizards/WIZINFO.C	Mirror_Screen_Draw	c-def	104	289	agreed	5			104	104	104	104	104
+src/wizards/WIZINFO.C	Mirror_Screen_Load	c-def	293	319	agreed	5			293	293	293	293	293
+src/wizards/WIZSTATS.C	Create_Unit	c-def	58	135	agreed	5			58	58	58	58	58
+src/wizards/WIZSTATS.C	Player_Base_Casting_Skill	c-def	139	156	agreed	5			139	139	139	139	139
+src/wizards/WIZSTATS.C	Casting_Cost	c-def	161	184	agreed	5			161	161	161	161	161
+src/wizards/WIZSTATS.C	Casting_Cost_Reduction	c-def	188	216	agreed	5			188	188	188	188	188
+src/wizards/WIZSTATS.C	Player_Hero_Count	c-def	219	229	agreed	5			219	219	219	219	219
+src/wizards/WIZSTATS.C	Player_Dead_Hero_Count	c-def	232	242	agreed	5			232	232	232	232	232
+src/wizards/WIZSTATS.C	Pick_Random_Hero	c-def	249	291	agreed	5			249	249	249	249	249
+src/wizards/WIZSTATS.C	Unit_Moves2	c-def	297	347	agreed	5			297	297	297	297	297
+src/wizards/WIZSTATS.C	Unit_Is_Normal	c-def	351	359	agreed	5			351	351	351	351	351
+src/wizards/WIZSTATS.C	Cheat_Power	c-def	363	384	agreed	5			363	363	363	363	363
+src/wizards/WIZSTATS.C	Effective_Unit_Type_Strength	c-def	390	404	agreed	5			390	390	390	390	390
+src/wizards/WIZSTATS.C	Effective_Unit_Strength	c-def	409	429	agreed	5			409	409	409	409	409
+src/wizards/WIZSTATS.C	Patch_Units_Upkeep_And_Sound	c-def	433	659	agreed	5			433	433	433	433	433
+src/wizards/WIZSTATS.C	City_Delete_Building_Complete_Messages	c-def	665	679	agreed	5			665	665	665	665	665

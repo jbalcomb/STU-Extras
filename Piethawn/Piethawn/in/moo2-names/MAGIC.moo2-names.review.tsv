@@ -1,0 +1,34 @@
+ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_symbol	remom_id	calls_agree	flags	key
+14072	LOF	LOF	F:\WLIBS\dos\dos.c	same name as WLIBS routine LOF_; mesh MATCH; calls agree 0/2	review: check failed	same	LOF_		0/2		MGC@006872
+1418C	DIR	DIR	F:\WLIBS\dos\dos.c	same name as WLIBS routine DIR_; mesh MATCH; calls agree 0/2	review: check failed	same	DIR_		0/2		MGC@00698C
+14365	Exit_With_Message	Exit_With_Message	F:\WLIBS\dos\exit.c	same name as WLIBS routine Exit_With_Message_; mesh MATCH; calls agree 0/2	review: check failed	same	Exit_With_Message_		0/2		MGC@006B65
+14391	Exit_With_Value	Exit_With_Value	F:\WLIBS\dos\exit.c	same name as WLIBS routine Exit_With_Value_; mesh MATCH; calls agree 0/2	review: check failed	same	Exit_With_Value_		0/2		MGC@006B91
+14471	Check_Free	Check_Free	F:\WLIBS\allocate\allocate.c	same name as WLIBS routine Check_Free_; mesh MATCH; calls agree 0/1	review: check failed	same	Check_Free_		0/1		MGC@006C71
+1490A	Allocate_Space_No_Header	Allocate_Space_No_Header	F:\WLIBS\allocate\allocate.c	same name as WLIBS routine Allocate_Space_No_Header_; mesh MATCH; calls agree 0/1	review: check failed	same	Allocate_Space_No_Header_		0/1		MGC@00710A
+149FA	Allocate_First_Block	Allocate_First_Block	F:\WLIBS\allocate\allocate.c	same name as WLIBS routine Allocate_First_Block_; mesh MATCH; calls agree 0/1	review: check failed	same	Allocate_First_Block_		0/1		MGC@0071FA
+14AF8	Allocate_Next_Block	Allocate_Next_Block	F:\WLIBS\allocate\allocate.c	same name as WLIBS routine Allocate_Next_Block_; mesh MATCH; calls agree 0/1	review: check failed	same	Allocate_Next_Block_		0/1		MGC@0072F8
+14C6F	Allocation_Error	Allocation_Error	F:\WLIBS\allocate\allocate.c	same name as WLIBS routine Allocation_Error_; mesh MATCH; calls agree 0/2	review: check failed	same	Allocation_Error_		0/2		MGC@00746F
+17D6D	Init_Drivers	Init_Drivers	F:\WLIBS\init\init.c	same name as WLIBS routine Init_Drivers_; mesh MATCH; calls agree 2/5	review: check failed	same	Init_Drivers_		2/5		MGC@00A56D
+19DD1	ST_PSTRM	PSTRM	E:\WLIBS\fonts\fonts.c	call graph: 2 anchored neighbours shared (Jaccard 0.50), mutual best	review: call graph	rename	PSTRM_		2/4		MGC@00C5D1
+1A4E6	Get_Current_Normal_Color	Get_Current_Font_Color	E:\WLIBS\fonts\fonts.c	call graph: 4 anchored neighbours shared (Jaccard 0.80), mutual best	review: call graph	rename	Get_Current_Font_Color_		0/0		MGC@00CCE6
+1CC84	Random	Random	F:\WLIBS\special\random.c	same name as WLIBS routine Random_; mesh MATCH; calls agree 0/1	review: check failed	same	Random_		0/1		MGC@00F484
+1D5DE	UU_VGA_GetPointInDir	Interpolate_Line	F:\WLIBS\special\special.c	call graph: 3 anchored neighbours shared (Jaccard 1.00), mutual best	review: call graph	rename	Interpolate_Line_		3/3		MGC@00FDDE
+1F8FD	Draw_Picture_To_Bitmap	Draw_Picture_To_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Draw_Picture_To_Bitmap_; mesh MATCH; calls agree 0/2	review: check failed	same	Draw_Picture_To_Bitmap_		0/2		MGC@0120FD
+1FB3E	Draw_Bitmap_Rotated	Draw_Bitmap_Rotated	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Draw_Bitmap_Rotated_; mesh MATCH; calls agree 0/2	review: check failed	same	Draw_Bitmap_Rotated_		0/2		MGC@01233E
+21977	Draw_File_Animation	Draw_File_Animation	F:\WLIBS\animate\file_ani.c	same name as WLIBS routine Draw_File_Animation_; mesh MATCH; calls agree 0/1	review: check failed	same	Draw_File_Animation_		0/1		MGC@014177
+242AD	Keyboard_Status	Keyboard_Status	F:\WLIBS\keybdjoy\key.c	same name as WLIBS routine Keyboard_Status_; mesh MATCH; calls agree 0/2	review: check failed	same	Keyboard_Status_	MGC s033p16	0/2		MGC@016AAD
+27C6D	Read_Character	Read_Character	F:\WLIBS\fields\fields.c	same name as WLIBS routine Read_Character_; mesh MATCH; calls agree 0/2	review: check failed	same	Read_Character_		0/2		MGC@01A46D
+28141	Input_Box_Popup	Input_String	F:\WLIBS\fields\fields.c	call graph: 9 anchored neighbours shared (Jaccard 0.82), mutual best	review: call graph	rename	Input_String_		8/10		MGC@01A941
+28583	Setup_Input_Box_Popup	Get_Input_String	F:\WLIBS\fields\fields.c	call graph: 8 anchored neighbours shared (Jaccard 0.67), mutual best	review: call graph	rename	Get_Input_String_		8/10		MGC@01AD83
+28963	Draw_Input_Box_Popup	Display_Input_Field	F:\WLIBS\fields\fields.c	call graph: 9 anchored neighbours shared (Jaccard 0.90), mutual best	review: call graph	rename	Display_Input_Field_		9/10		MGC@01B163
+28F19	Add_Continuous_String_Input_Field	Add_Continuous_String_Input_Field	F:\WLIBS\fields\fields.c	same name as WLIBS routine Add_Continuous_String_Input_Field_; mesh MATCH; calls agree 1/3	review: check failed	same	Add_Continuous_String_Input_Field_		1/3		MGC@01B719
+2B8B1	Init_Mouse_Keyboard	Init_Mouse_Keyboard	F:\WLIBS\fields\fields.c	same name as WLIBS routine Init_Mouse_Keyboard_; mesh MATCH; calls agree 2/5	review: check failed	same	Init_Mouse_Keyboard_		2/5		MGC@01E0B1
+2E303	Toggle_Pages	Toggle_Pages	F:\WLIBS\video\video.c	same name as WLIBS routine Toggle_Pages_; mesh MATCH; calls agree 1/6	review: check failed	same	Toggle_Pages_		1/6		MGC@020B03
+2FD15	Audio_Init__WIP	Load_System_Font	F:\WLIBS\fonts\sysfont.c	call graph: 2 anchored neighbours shared (Jaccard 0.67), mutual best	review: call graph	rename	Load_System_Font_		1/2		MGC@022515
+30A9F	Audio_Error__STUB	LBX_readRecord	F:\WLIBS\sound\lbx.c	call graph: 2 anchored neighbours shared (Jaccard 1.00), mutual best	review: call graph	rename	LBX_readRecord_		1/1		MGC@02329F
+4CAF3	Draw_Building_The_Worlds	Draw_Advancing_Fill_Message	D:\MOX\OTHERS\MISC.C	ReMoM MGC o51p36 comment (MoM/src/MAPGEN.c:6282) names MoO2 MISC Draw_Advancing_Fill_Message_	review: analogue	rename	Draw_Advancing_Fill_Message_	MGC o051p36	0/3		MGC@03FA23
+4E751	UU_GUI_SetListSelBounds	Print_String_Fields	F:\WLIBS\fields\fields.c	call graph: 2 anchored neighbours shared (Jaccard 0.50), mutual best	review: call graph	rename	Print_String_Fields_		2/2		MGC@041931
+52792	Init_Magic_Personalities_Objectives	Init_NPC_Personalities_Objectives_Themes	D:\MOX\OTHERS\KEN.C	ReMoM MGC o56p06 comment (MoM/src/INITGAME.c:412) names MoO2 KEN Init_NPC_Personalities_Objectives_Themes_	review: analogue	rename	Init_NPC_Personalities_Objectives_Themes_	MGC o056p06	1/1		MGC@045D32
+52C4D	Init_CP_Strategy	Init_Diplomatic_Relations	D:\MOX\DIPLOMAC.C	ReMoM MGC o56p07 comment (MoM/src/INITGAME.c:775) names MoO2 DIPLOMAC Init_Diplomatic_Relations_	review: analogue	rename	Init_Diplomatic_Relations_	MGC o056p07	0/0	name-in-use	MGC@0461ED
+5474D	Init_Heroes	Init_Leaders	L:\MOX\INITGAME.C	ReMoM MGC o56p12 comment (MoM/src/INITGAME.c:1890) names MoO2 INITGAME Init_Leaders_	review: analogue	rename	Init_Leaders_	MGC o056p12	1/1		MGC@047CED
+56240	Draw_Credits	Draw_Credits	D:\MOX\OTHERS\MAINMENU.C	ReMoM MGC o60p01 comment (MoM/src/CREDITS.c:239) names MoO2 MAINMENU Draw_Credits_	review: analogue	same	Draw_Credits_	MGC o060p01	1/4		MGC@0499B0

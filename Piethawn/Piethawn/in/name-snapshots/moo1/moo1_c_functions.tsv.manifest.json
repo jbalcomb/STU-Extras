@@ -1,0 +1,30 @@
+{
+  "project": "moo1",
+  "root": "C:\\STU\\devel\\moo1_130",
+  "commit": "b40b68bb913d1282775900d59ca0ad0b1957e6aa-dirty",
+  "tree_sha256": "e146085f4f0c37c2809982adca8386bccb21e2abcba692ea60c672a88b11b9c8",
+  "taken": "2026-11-16T15:19:49-05:00",
+  "folders": [
+    "src"
+  ],
+  "exclude": [],
+  "files": 95,
+  "parsers": {
+    "ctags": "Universal Ctags 6.2.0, Copyright (C) 2015-2025 Universal Ctags Team",
+    "tree_sitter": "tree-sitter 0.26.1, tree-sitter-c 0.24.2",
+    "libclang": "libclang 18.1.1"
+  },
+  "found": {
+    "rx_brace": 1156,
+    "rx_line": 873,
+    "ctags": 1181,
+    "tree_sitter": 908,
+    "libclang": 908
+  },
+  "definitions": 1189,
+  "all_agree": 1146,
+  "in_if0": 0,
+  "tree_sitter_error_files": 5,
+  "libclang_stand_in_headers": [],
+  "libclang_fatal_files": {}
+}

@@ -1,0 +1,500 @@
+{
+  "_about": "The five target binaries of the function mesh and where each source of evidence about them lives. Hand-maintained; checked by function_mesh/p0_check.py. FUNCTION_MESH_PLAN.md P0.",
+  "binaries": {
+    "WZD": {
+      "game": "Master of Magic",
+      "version": "1.31",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v131/WIZARDS.EXE",
+      "sha256": "83e273105b49ebb758b041c965298e45d491513e448e84ede2c6152232ad4e3d",
+      "format": "mz-fbov",
+      "idb": "C:/STU_DASM/IDA55_MOM131/WIZARDS.idb",
+      "ida_dump": "in/WIZARDS.idb.ida55-functions.json",
+      "ghidra_functions": "C:/STU/devel/mom131-bridge/re/current_WIZARDS/functions.tsv",
+      "ghidra_flat_map": "C:/STU/devel/mom131-bridge/work/flat/WIZARDS_FLAT_map.json",
+      "linker_map": "C:/STU/devel/mom131-bridge/work/W/WIZARDS.MAP",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "link_project": "mom131",
+      "rebuild_exe": "C:/STU/devel/mom131-bridge/work/W/WIZARDS.EXE",
+      "marker_project": "remom",
+      "rename_authority": null,
+      "rebuild_sha256": "83e273105b49ebb758b041c965298e45d491513e448e84ede2c6152232ad4e3d"
+    },
+    "MGC": {
+      "game": "Master of Magic",
+      "version": "1.31",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v131/MAGIC.EXE",
+      "sha256": "e9b96da031097fee92d8f00213f7406d5d22003c63e486b7f6394eaa078c3ebb",
+      "format": "mz-fbov",
+      "idb": "C:/STU_DASM/IDA55_MOM131/MAGIC.idb",
+      "ida_dump": "in/MAGIC.idb.ida55-functions.json",
+      "ghidra_functions": "C:/STU/devel/mom131-bridge/re/current_MAGIC/functions.tsv",
+      "ghidra_flat_map": "C:/STU/devel/mom131-bridge/work/flat/MAGIC_FLAT_map.json",
+      "linker_map": "C:/STU/devel/mom131-bridge/work/L/MAGIC.MAP",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "link_project": "mom131",
+      "rebuild_exe": "C:/STU/devel/mom131-bridge/work/L/MAGIC.EXE",
+      "marker_project": "remom",
+      "rename_authority": null,
+      "rebuild_sha256": "e9b96da031097fee92d8f00213f7406d5d22003c63e486b7f6394eaa078c3ebb"
+    },
+    "ORI": {
+      "game": "Master of Orion",
+      "version": "1.3",
+      "exe": "ORION.EXE",
+      "path": "C:/STU_DASM/_MoO1v130/ORION.EXE",
+      "sha256": "5f7dcc46a1d9a50efbbd4eb6780768b2789872cd3254cff1b8f0bea551064e18",
+      "format": "mz-fbov",
+      "idb": "C:/STU_DASM/IDA55_MOO1130/orion.idb",
+      "ida_dump": "in/moo1/orion.idb.ida55-functions.json",
+      "ghidra_functions": "C:/STU/devel/moo1_130/re/current_ORION/functions.tsv",
+      "ghidra_flat_map": "C:/STU/devel/moo1_130/work/flat/ORION_FLAT_map.json",
+      "linker_map": "in/moo1/ORION.MAP",
+      "projects": [
+        "moo1"
+      ],
+      "link_project": "moo1",
+      "rebuild_exe": "C:/STU/devel/moo1_130/work/bcc/L/ORION.EXE",
+      "rename_authority": "moo1",
+      "rebuild_sha256": "5f7dcc46a1d9a50efbbd4eb6780768b2789872cd3254cff1b8f0bea551064e18"
+    },
+    "STM": {
+      "game": "Master of Orion",
+      "version": "1.3",
+      "exe": "STARMAP.EXE",
+      "path": "C:/STU_DASM/_MoO1v130/STARMAP.EXE",
+      "sha256": "449d33a6812a731382d6b85bed144a2763eedb641cc856b576115b886cb7dbb2",
+      "format": "mz-fbov",
+      "idb": "C:/STU_DASM/IDA55_MOO1130/starmap.idb",
+      "ida_dump": "in/moo1/starmap.idb.ida55-functions.json",
+      "ghidra_functions": "C:/STU/devel/moo1_130/re/current_STARMAP/functions.tsv",
+      "ghidra_flat_map": "C:/STU/devel/moo1_130/work/flat/STARMAP_FLAT_map.json",
+      "linker_map": "in/moo1/STARMAP.MAP",
+      "projects": [
+        "moo1"
+      ],
+      "link_project": "moo1",
+      "rebuild_exe": "C:/STU/devel/moo1_130/work/bcc/L/STARMAP.EXE",
+      "rename_authority": "moo1",
+      "rebuild_sha256": "449d33a6812a731382d6b85bed144a2763eedb641cc856b576115b886cb7dbb2",
+      "note": "Deliberately the cracked 1.3 STARMAP so AI agents can run it without the copy-protection quiz (user decision 2026-11-26). Differs from official 1.3 (C:/STU_DASM/MOOV13/STARMAP.EXE, MOOV13.ZIP, sha256 96f14facad04a576567f236c36e563e5199fb7bd7b69e6a9dc7f6c000601d7b8) in one byte: file 0x71BE6 75 0D -> 75 00 (jnz made a no-op) in Copy_Protection_Quiz (STM@071967). moo1_130 rebuilds this file."
+    },
+    "OR2": {
+      "game": "Master of Orion II",
+      "version": "1.31",
+      "exe": "ORION2.EXE",
+      "path": "C:/STU_DASM/_MoO2v131/ORION2.EXE",
+      "sha256": "4e11be14217b4aafa1839f333bf5eba037f98b0c44e9e4752c96c464c260419f",
+      "format": "le",
+      "idb": "C:/STU_DASM/IDA55_MOO2131/ORION2.idb",
+      "ida_dump": "in/moo2/ORION2.idb.ida55-functions.json",
+      "ghidra_functions": "J:/claudeprojects/masteroforion2/moo2/re/current/functions.tsv",
+      "ghidra_flat_map": null,
+      "linker_map": null,
+      "debug_symbols": "C:/STU/devel/ReMoM/doc/@MoO2/MasterOfOrion2-DebugSymbols.md",
+      "projects": [
+        "moo2"
+      ],
+      "link_project": "moo2",
+      "rebuild_exe": null,
+      "rename_authority": "debug_symbols",
+      "debug_names": "in/moo2/ORION2.debug-names.tsv",
+      "debug_names_note": "work/flat/names.tsv from moo2-source tools/names_export.py on the official EXE; sha256 matches tools/flat.sha256",
+      "recovered_modules": "in/moo2/RECOVERED.txt",
+      "symbols_complete": true,
+      "flat_image": "J:/claudeprojects/masteroforion2/moo2/work/flat/ORION2_FLAT.bin",
+      "identity_check": {
+        "date": "2026-11-20",
+        "where": "J:/claudeprojects/masteroforion2/moo2",
+        "how": "tools/check.sh stages without its work/flat hash gate (the package's wlocals.py output disagrees with its own tools/flat.sha256 on locals.tsv and types/; the build reads the EXE's debug info directly)",
+        "result": "FULL EXE: IDENTICAL (sha256 4e11be14217b4aaf), 76 declared modules linked (src/RECOVERED.txt + src/LIBRARY.txt)"
+      },
+      "identity_verified": true
+    },
+    "WZD100": {
+      "game": "Master of Magic",
+      "version": "1.00",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v100/WIZARDS.EXE",
+      "sha256": "0d8bb9a682776ae8dfb81240c90eda79e63207d6606114e48d6eb60a42e89769",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM100/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM100/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM100.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD101": {
+      "game": "Master of Magic",
+      "version": "1.01",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v101/WIZARDS.EXE",
+      "sha256": "c27fe5029bae35c606489e7a43ee87333a0201ba387e0ed49062d807deb12c0c",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM101/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM101/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM101.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD110": {
+      "game": "Master of Magic",
+      "version": "1.10",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v110/WIZARDS.EXE",
+      "sha256": "0e9567bd1f4a8db840d679ddd34e8af2fe7976fbcf1aa913f97a9a7d23b10cda",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM110/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM110/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM110.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD120": {
+      "game": "Master of Magic",
+      "version": "1.20",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v120/WIZARDS.EXE",
+      "sha256": "11d11c52fb2cc9d1a45725e8548290ad9b182cc141648d4b314b6951cb90d18e",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM120/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM120/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM120.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD130": {
+      "game": "Master of Magic",
+      "version": "1.30",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v130/WIZARDS.EXE",
+      "sha256": "f8957461dc470bd91117fcac38c939ac9f4df5f4b6448cfadeaa1df63cd3d0c0",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM130/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM130/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM130.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD140n": {
+      "game": "Master of Magic",
+      "version": "1.40n",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v140n/WIZARDS.EXE",
+      "sha256": "ff92d9c8fcac0d22cb5be0a1916feb82967bc3e38b6974771ef7244d2732c791",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM140n/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM140n/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM140n.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD15000": {
+      "game": "Master of Magic",
+      "version": "1.50.00",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v15000/WIZARDS.EXE",
+      "sha256": "fa515392004a864ef0922c1254d763d91cfb92cab83e5753f9cf042b12a1b753",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM15000/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM15000/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM15000.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD15100": {
+      "game": "Master of Magic",
+      "version": "1.51.00",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v15100/WIZARDS.EXE",
+      "sha256": "b8915a109fd5741f09178f195d8400a5ef54c526282ba363f1a31c82aecff25a",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM15100/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM15100/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM15100.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD15203": {
+      "game": "Master of Magic",
+      "version": "1.52.03",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v15203/WIZARDS.EXE",
+      "sha256": "71606abca00b2f50fafd91ab3f73f2cd3379246a322c6d1e528d314648d3b918",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM15203/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM15203/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM15203.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "WZD16000": {
+      "game": "Master of Magic",
+      "version": "1.60.00",
+      "exe": "WIZARDS.EXE",
+      "path": "J:/STU_WD/MoM131CP_v16000/WIZARDS.EXE",
+      "sha256": "0da58b0987e5fff7ae6e8959a7e35986f3b62939ec938245940fc8ba0c81bccb",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM16000/WIZARDS.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM16000/WIZARDS.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "WZD",
+      "release_map": "out/release-maps/WIZARDS.IDA55_MOM16000.map.tsv",
+      "base_map": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC100": {
+      "game": "Master of Magic",
+      "version": "1.00",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v100/MAGIC.EXE",
+      "sha256": "120cdcfef3126a1f6b2c6dccb0ef0a82d7a2a4ee346cb7ba2d5b077687ee61c1",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM100/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM100/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM100.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC101": {
+      "game": "Master of Magic",
+      "version": "1.01",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v101/MAGIC.EXE",
+      "sha256": "4ff058d49a73577f4dd814b8af9bd34c0829e4700749af66d1c428f58ef18ad8",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM101/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM101/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM101.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC110": {
+      "game": "Master of Magic",
+      "version": "1.10",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v110/MAGIC.EXE",
+      "sha256": "7152f0a82930cafff02f2d4bc3e1848d6aa8bca1f714b7388939a33953deaac1",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM110/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM110/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM110.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC120": {
+      "game": "Master of Magic",
+      "version": "1.20",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v120/MAGIC.EXE",
+      "sha256": "2db1c614f4cdb7ca1bbe831c7ffa2ab266fa173bc6010c49d8cc0092828abc36",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM120/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM120/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM120.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC130": {
+      "game": "Master of Magic",
+      "version": "1.30",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v130/MAGIC.EXE",
+      "sha256": "ba295ca1ec8f1375690051f3b1c38c291356234b2a73d4b9fde9f0c948f5c740",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM130/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM130/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM130.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC140n": {
+      "game": "Master of Magic",
+      "version": "1.40n",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v140n/MAGIC.EXE",
+      "sha256": "b7db907d5ec3084887f3df606d0069a3e2d0f73fa937285258ba7239ad142958",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM140n/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM140n/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM140n.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC15000": {
+      "game": "Master of Magic",
+      "version": "1.50.00",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v15000/MAGIC.EXE",
+      "sha256": "be4e5f90435d7744347ed23123548b4c68fa4d43bd1ef4d044af044ab0bf2174",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM15000/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM15000/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM15000.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC15100": {
+      "game": "Master of Magic",
+      "version": "1.51.00",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v15100/MAGIC.EXE",
+      "sha256": "5b1ad2348844f20c524d7e0c2c03e2ce600084446139f52c2e8d6ff9fad5baee",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM15100/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM15100/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM15100.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC15203": {
+      "game": "Master of Magic",
+      "version": "1.52.03",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v15203/MAGIC.EXE",
+      "sha256": "1f01dbdd80c2fdc41847d3d9ed968d9a79e04b86aaa3c0f8226538105d58dac2",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM15203/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM15203/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM15203.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    },
+    "MGC16000": {
+      "game": "Master of Magic",
+      "version": "1.60.00",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM131CP_v16000/MAGIC.EXE",
+      "sha256": "c3d9b0aafe063d0b79fb6247eb5d3ee85d6d14b3c3c20a88901fd6bc566ca555",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOM16000/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOM16000/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": "MGC",
+      "release_map": "out/release-maps/MAGIC.IDA55_MOM16000.map.tsv",
+      "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
+      "rename_authority": "release_name_sync"
+    }
+  },
+  "projects": {
+    "remom": {
+      "root": "C:/STU/devel/ReMoM",
+      "kind": "modern C, no byte match"
+    },
+    "mom131": {
+      "root": "C:/STU/devel/mom131-bridge",
+      "kind": "byte-matched recreation, Borland C++ 3.1"
+    },
+    "moo1": {
+      "root": "C:/STU/devel/moo1_130",
+      "kind": "byte-matched recreation, Borland"
+    },
+    "moo2": {
+      "root": "C:/STU/devel/moo2_131/moo2-source",
+      "kind": "byte-matched recreation, Watcom 10.0a/10.6; source-only package, no git"
+    }
+  }
+}

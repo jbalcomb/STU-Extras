@@ -1,0 +1,7 @@
+# Piethawn Python dependencies (FUNCTION_MESH_PLAN.md P2 source parsers). Everything else is the standard library.
+#   uv venv --python C:\Python314\python.exe .venv
+#   uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+# Not pip: Universal Ctags 6.2.0 (C:/mingw64/bin/ctags.exe, on PATH), the fourth P2 parser.
+tree-sitter==0.26.1
+tree-sitter-c==0.24.2
+libclang==18.1.1

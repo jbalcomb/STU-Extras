@@ -1,0 +1,22 @@
+{
+  "source": "C:/STU/devel/moo1_130",
+  "commit": "b40b68bb913d1282775900d59ca0ad0b1957e6aa-dirty",
+  "taken": "2026-11-17T15:31:40-05:00",
+  "built_by": "tools/link_orion.py and tools/link_starmap.py (each clears work/bcc/L, so the MAPs are kept here)",
+  "programs": {
+    "ORION": {
+      "map": "in/moo1/ORION.MAP",
+      "map_sha256": "aba83961ca75cfcdcd232fc9faf827b279952eb4fd28a2e7cefcbf8d0c6d7b35",
+      "rebuilt_exe_sha256": "5f7dcc46a1d9a50efbbd4eb6780768b2789872cd3254cff1b8f0bea551064e18",
+      "link_errors": [
+        "_palette_entry_seg defined in module orion.c is duplicated in module graphics.c"
+      ]
+    },
+    "STARMAP": {
+      "map": "in/moo1/STARMAP.MAP",
+      "map_sha256": "6957ff80f9091d6f20a89ff7a009e5ccf3e44e7c7f8e837deb422fea6d5d9502",
+      "rebuilt_exe_sha256": "449d33a6812a731382d6b85bed144a2763eedb641cc856b576115b886cb7dbb2",
+      "link_errors": []
+    }
+  }
+}
