@@ -275,11 +275,35 @@ def write_markdown(path: Path, counts: Counter, records: List[Dict], plan: List[
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def protect_library(records: List[Dict]) -> None:
+    """A record on a library function Part 0 named (in/library-names/WIZARDS.library-names.tsv) is not renamed:
+    class "library". Library functions keep the compiler's names, whatever ReMoM calls them. A record on a function
+    with a MoO2 debug-symbol name (in/moo2-names/WIZARDS.moo2-names.tsv, MATCH rows) is not renamed either: class
+    "moo2"; ReMoM is to adopt that name. Powered by Claude."""
+    from library_names.protect import moo2_protected, protected
+    lib = protected("WIZARDS")
+    moo2 = moo2_protected("WIZARDS")                # name rule 2: MoO2 debug-symbol names outrank ReMoM
+    if not lib and not moo2:
+        return
+    for r in records:
+        if r.get("start_ea") and r["class"] in ("rename", "collision", "duplicate-target", "same"):
+            try:                                            # IDA's paragraph:offset or 0:linear form
+                seg, off = str(r["start_ea"]).split(":")
+                ea = int(seg, 16) * 16 + int(off, 16)
+            except ValueError:
+                continue                                    # a segment-name address: not a library one
+            if ea in lib:
+                r["class"] = "library"
+            elif ea in moo2 and r["class"] != "same":
+                r["class"] = "moo2"                         # ReMoM adopts the MoO2 name instead (remom_id column)
+
+
 def compare(index_path: Path, functions_path: Path, reconcile_path: Optional[Path], out_dir: Path) -> Dict:
     """Run the comparison, write the report, plan and (if needed) reconcile template; return a summary. Powered by Claude."""
     reconcile = load_reconcile(reconcile_path)
     ida = ida_procedures(json.loads(functions_path.read_text(encoding="utf-8")), reconcile["segment_aliases"])
     records = classify(read_index(index_path), ida, reconcile)
+    protect_library(records)
     plan = order_renames(records, ida)
     problems = [r for r in records if r["class"] in PROBLEM_HELP]
     extra = only_in_ida(records, ida)

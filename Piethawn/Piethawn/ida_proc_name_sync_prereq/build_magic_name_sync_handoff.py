@@ -20,6 +20,12 @@ DEFAULT_OUTPUT = Path("ida_proc_name_sync/magic_sync_names_from_wzd.json")
 
 
 def collect_minimal_renames(comparison: Dict[str, Any]) -> List[Dict[str, str]]:
+    """MGC (left) -> WZD (right) renames. A MAGIC library function Part 0 named (in/library-names/
+    MAGIC.library-names.tsv) keeps its name, and no MAGIC function is given a library name. A MAGIC function that
+    already has its MoO2 debug-symbol name (in/moo2-names/MAGIC.moo2-names.tsv) keeps it. Powered by Claude."""
+    from library_names.protect import moo2_protected_names, protected_names
+    library = protected_names("MAGIC")
+    moo2 = moo2_protected_names("MAGIC")            # a MAGIC function that has its MoO2 name keeps it
     rows: List[Tuple[Tuple[str, int, str, str], Dict[str, str]]] = []
     seen: Dict[str, str] = {}
     for pair in comparison.get("procedure_pairs", []):
@@ -28,6 +34,8 @@ def collect_minimal_renames(comparison: Dict[str, Any]) -> List[Dict[str, str]]:
         old_name = left.get("name")
         new_name = right.get("name")
         if not old_name or not new_name or old_name == new_name:
+            continue
+        if old_name in library or new_name in library or old_name in moo2:
             continue
         if old_name in seen:
             if seen[old_name] != new_name:

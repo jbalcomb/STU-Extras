@@ -56,9 +56,13 @@ class RenameOrderTests(unittest.TestCase):
     def test_handoff_orders_a_swap(self) -> None:
         def pair(ordinal, left, right):
             return {"procedure_ordinal": ordinal, "left": {"name": left, "segment": "seg036"}, "right": {"name": right}}
-        handoff = build_handoff({"procedure_pairs": [
-            pair(1, "Disable_Cancel", "Enable_Cancel"), pair(2, "Enable_Cancel", "Disable_Cancel"),
-        ]})
+        from unittest import mock
+        # the live library / MoO2 tables protect these very names; the ordering is what is under test
+        with mock.patch("library_names.protect.protected_names", return_value=set()), \
+                mock.patch("library_names.protect.moo2_protected_names", return_value=set()):
+            handoff = build_handoff({"procedure_pairs": [
+                pair(1, "Disable_Cancel", "Enable_Cancel"), pair(2, "Enable_Cancel", "Disable_Cancel"),
+            ]})
         self.assertEqual(pairs(handoff["renames"])[0], ("Disable_Cancel", "Disable_Cancel__rnsync_tmp"))
         self.assertEqual(len(handoff["renames"]), 3)
 

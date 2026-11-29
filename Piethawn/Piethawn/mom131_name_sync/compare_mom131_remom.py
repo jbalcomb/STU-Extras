@@ -367,18 +367,41 @@ def source_scope(source: Path, borland_include: Optional[Path] = DEFAULT_BORLAND
     return SourceScope(words, own, shared, by_file, reserved)
 
 
+def moo2_overrides(reconcile: Dict) -> List[str]:
+    """Name rule 2: a mom131 procedure tied to MoO2's code (in/moo2-names/{WIZARDS,MAGIC}.moo2-names.tsv, MATCH rows
+    with a ReMoM id) takes the MoO2 debug-symbol name, not ReMoM's: added as reconcile entries {"action": "name"}
+    unless reconcile.json already has an entry for the id. Returns the ids added. Powered by Claude."""
+    import csv
+    tables = Path(__file__).resolve().parent.parent / "in" / "moo2-names"
+    added = []
+    for exe in ("WIZARDS", "MAGIC"):
+        p = tables / f"{exe}.moo2-names.tsv"
+        if not p.is_file():
+            continue
+        with p.open(encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="	"):
+                rid = row.get("remom_id", "")
+                if row.get("confidence") != "MATCH" or not rid or rid in reconcile["entries"]:
+                    continue
+                reconcile["entries"][rid] = {"action": "name", "name": row["moo2_name"],
+                                             "why": f"MoO2 debug symbol {row.get('moo2_symbol', '')} (name rule 2)"}
+                added.append(rid)
+    return added
+
+
 def compare(mom131_functions: Path, remom_index: Path, reconcile_path: Optional[Path], out_dir: Path, source: Path,
             borland_include: Optional[Path] = DEFAULT_BORLAND_INCLUDE) -> Dict:
     """Run the comparison and write the report, the plan and the problem template. Powered by Claude."""
     scope = source_scope(source, borland_include)
     reconcile = load_reconcile(reconcile_path)
+    moo2 = set(moo2_overrides(reconcile))
     if not mom131_functions.is_file():
         raise FileNotFoundError(f"{mom131_functions} does not exist; run mom131_name_sync/mom131_functions.py first.")
     mom131_rows = [dict(r, module=r["file"]) for r in read_rows(mom131_functions) if r["id"]]
     records = classify(mom131_rows, read_index(remom_index), reconcile, scope)
     steps = plan(records, scope)
     problems = problems_of(records)
-    stale = stale_reconcile_entries(records, reconcile)
+    stale = [x for x in stale_reconcile_entries(records, reconcile) if x not in moo2]
     counts = Counter(r["class"] for r in records)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "mom131-vs-remom.report.json").write_text(json.dumps({"counts": counts, "records": records, "stale_reconcile": stale}, indent=2) + "\n", encoding="utf-8")
