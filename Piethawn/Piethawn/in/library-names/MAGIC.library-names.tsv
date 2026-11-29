@@ -1,0 +1,147 @@
+ida_start	file_offset	name	aliases	symbol	rule	library	module	idle	kind	ida_name	action
+10000	2800	STARTX		STARTX	asm	C0M.OBJ	c0.ASM		function	STARTX	same
+102C8	2AC8	abs		_abs	cdecl	CM.LIB	ABS		function	abs	same
+102D6	2AD6	atexit		_atexit	cdecl	CM.LIB	ATEXIT		function	atexit	same
+10303	2B03	__DOScmd		__DOSCMD	pascal	CM.LIB	DOSCMD		function	__DOScmd	same
+103AC	2BAC	__DOSenv		__DOSENV	pascal	CM.LIB	DOSENV		function	__DOSenv	same
+104A9	2CA9	_dos_getfileattr		__dos_getfileattr	cdecl	CM.LIB	DOSFATTR		function	_dos_getfileattr	same
+104C6	2CC6	_dos_setfileattr		__dos_setfileattr	cdecl	CM.LIB	DOSFATTR		function	_dos_setfileattr	same
+104E1	2CE1	_dos_findfirst		__dos_findfirst	cdecl	CM.LIB	DOSFIND		function	_dos_findfirst	same
+10514	2D14	_dos_findnext		__dos_findnext	cdecl	CM.LIB	DOSFIND		function	_dos_findnext	same
+10541	2D41	_dos_getdrive		__dos_getdrive	cdecl	CM.LIB	DOSGDRIV		function	_dos_getdrive	same
+10554	2D54	_dos_setdrive		__dos_setdrive	cdecl	CM.LIB	DOSGDRIV		function	_dos_setdrive	same
+105C3	2DC3	exit		_exit	cdecl	CM.LIB	EXIT		function	exit	same
+105D2	2DD2	_exit		__exit	cdecl	CM.LIB	EXIT		function	_exit	same
+105E4	2DE4	_cexit		__cexit	cdecl	CM.LIB	EXIT		function	_cexit	same
+105F2	2DF2	_c_exit		__c_exit	cdecl	CM.LIB	EXIT		function	_c_exit	same
+105FE	2DFE	LXMUL@	F_LXMUL@	LXMUL@	asm	CM.LIB	F_LXMUL		function	LXMUL@	same
+10615	2E15	SCOPY@	F_SCOPY@	SCOPY@	asm	CM.LIB	F_SCOPY		function	SCOPY@	same
+10631	2E31	N_LDIV@		N_LDIV@	asm	CM.LIB	H_LDIV		function	N_LDIV@	same
+10634	2E34	LDIV@	F_LDIV@	LDIV@	asm	CM.LIB	H_LDIV		function	LDIV@	same
+10638	2E38	N_LUDIV@		N_LUDIV@	asm	CM.LIB	H_LDIV		function	N_LUDIV@	same
+1063B	2E3B	LUDIV@	F_LUDIV@	LUDIV@	asm	CM.LIB	H_LDIV		function	LUDIV@	same
+10640	2E40	N_LMOD@		N_LMOD@	asm	CM.LIB	H_LDIV		function	N_LMOD@	same
+10643	2E43	LMOD@	F_LMOD@	LMOD@	asm	CM.LIB	H_LDIV		function	LMOD@	same
+10648	2E48	N_LUMOD@		N_LUMOD@	asm	CM.LIB	H_LDIV		function	N_LUMOD@	same
+1064B	2E4B	LUMOD@	F_LUMOD@	LUMOD@	asm	CM.LIB	H_LDIV		function	LUMOD@	same
+106DF	2EDF	N_LXLSH@		N_LXLSH@	asm	CM.LIB	H_LLSH		function	N_LXLSH@	same
+106E2	2EE2	LXLSH@	F_LXLSH@	LXLSH@	asm	CM.LIB	H_LLSH		function	LXLSH@	same
+10700	2F00	N_LXURSH@		N_LXURSH@	asm	CM.LIB	H_LURSH		function	N_LXURSH@	same
+10703	2F03	LXURSH@	F_LXURSH@	LXURSH@	asm	CM.LIB	H_LURSH		function	LXURSH@	same
+10721	2F21	N_PADD@		N_PADD@	asm	CM.LIB	H_PADD		function	N_PADD@	same
+10724	2F24	PADD@	F_PADD@	PADD@	asm	CM.LIB	H_PADD		function	PADD@	same
+10750	2F50	N_PSUB@		N_PSUB@	asm	CM.LIB	H_PADD		function	N_PSUB@	same
+10753	2F53	PSUB@	F_PSUB@	PSUB@	asm	CM.LIB	H_PADD		function	PSUB@	same
+10781	2F81	__IOerror		__IOERROR	pascal	CM.LIB	IOERROR		function	__IOerror	same
+107BA	2FBA	__DOSerror		__DOSERROR	pascal	CM.LIB	IOERROR		function	__DOSerror	same
+107CC	2FCC	isalnum		_isalnum	cdecl	CM.LIB	IS		function	isalnum	same
+107DE	2FDE	isascii		_isascii	cdecl	CM.LIB	IS		function	isascii	same
+107F1	2FF1	isalpha		_isalpha	cdecl	CM.LIB	IS		function	isalpha	same
+10803	3003	iscntrl		_iscntrl	cdecl	CM.LIB	IS		function	iscntrl	same
+10815	3015	isdigit		_isdigit	cdecl	CM.LIB	IS		function	isdigit	same
+10827	3027	isgraph		_isgraph	cdecl	CM.LIB	IS		function	isgraph	same
+10840	3040	islower		_islower	cdecl	CM.LIB	IS		function	islower	same
+10852	3052	isprint		_isprint	cdecl	CM.LIB	IS		function	isprint	same
+1086B	306B	ispunct		_ispunct	cdecl	CM.LIB	IS		function	ispunct	same
+1087D	307D	isspace		_isspace	cdecl	CM.LIB	IS		function	isspace	same
+1088F	308F	isupper		_isupper	cdecl	CM.LIB	IS		function	isupper	same
+108A1	30A1	isxdigit		_isxdigit	cdecl	CM.LIB	IS		function	isxdigit	same
+108B3	30B3	getc		_getc	cdecl	CM.LIB	IS		function	getc	same
+108D4	30D4	getchar		_getchar	cdecl	CM.LIB	IS		function	getchar	same
+108F3	30F3	putc		_putc	cdecl	CM.LIB	IS		function	putc	same
+1091B	311B	putchar		_putchar	cdecl	CM.LIB	IS		function	putchar	same
+10945	3145	feof		_feof	cdecl	CM.LIB	IS		function	feof	same
+10955	3155	ferror		_ferror	cdecl	CM.LIB	IS		function	ferror	same
+10965	3165	isatty		_isatty	cdecl	CM.LIB	ISATTY		function	isatty	same
+10976	3176	__longtoa		__LONGTOA	pascal	CM.LIB	LONGTOA		function	__longtoa	same
+109F3	31F3	__utoa		__UTOA	pascal	CM.LIB	LONGTOA		function	__utoa	same
+10A10	3210	lseek		_lseek	cdecl	CM.LIB	LSEEK		function	lseek	same
+10A39	3239	__mkname		__MKNAME	pascal	CM.LIB	MKNAME		function	__mkname	same
+10A78	3278	__tmpnam		__TMPNAM	pascal	CM.LIB	MKNAME		function	__tmpnam	same
+10ABB	32BB	N_LXMUL@		N_LXMUL@	asm	CM.LIB	N_LXMUL		function	N_LXMUL@	same
+10AD2	32D2	N_PCMP@		N_PCMP@	asm	CM.LIB	N_PCMP		function	N_PCMP@	same
+10AF3	32F3	_read		__read	cdecl	CM.LIB	READA		function	_read	same
+10D7E	357E	__searchpath		__SEARCHPATH	pascal	CM.LIB	SEARCHP		function	__searchpath	same
+10D92	3592	_searchenv		__searchenv	cdecl	CM.LIB	SEARCHP		function	_searchenv	same
+10DC5	35C5	_searchstr		__searchstr	cdecl	CM.LIB	SEARCHP		function	_searchstr	same
+10DF8	35F8	_setupio		__setupio	cdecl	CM.LIB	SETUPIO		function	_setupio	same
+10E9D	369D	toupper		_toupper	cdecl	CM.LIB	TOUPPER		function	toupper	same
+10EC9	36C9	unlink		_unlink	cdecl	CM.LIB	UNLINK		function	unlink	same
+10EDF	36DF	_stpcpy		__stpcpy	cdecl	CM.LIB	_STPCPY		function	_stpcpy	same
+10F08	3708	__brk		___brk	cdecl	CM.LIB	BRK		function	__brk	same
+10F2A	372A	__sbrk		___sbrk	cdecl	CM.LIB	BRK		function	__sbrk	same
+10F5B	375B	brk		_brk	cdecl	CM.LIB	BRK		function	brk	same
+10F67	3767	sbrk		_sbrk	cdecl	CM.LIB	BRK		function	sbrk	same
+10F77	3777	coreleft		_coreleft	cdecl	CM.LIB	CORELEFT		function	coreleft	same
+110EE	38EE	_exec		__exec	cdecl	CM.LIB	EXEC		function	_exec	same
+1131D	3B1D	execl		_execl	cdecl	CM.LIB	EXECL		function	execl	same
+11337	3B37	___first		___first	asm	CM.LIB	FARHEAP		label		label
+11339	3B39	___last		___last	asm	CM.LIB	FARHEAP		label		label
+1133B	3B3B	___rover		___rover	asm	CM.LIB	FARHEAP		label		label
+11477	3C77	farfree		_farfree	cdecl	CM.LIB	FARHEAP		function	farfree	same
+11581	3D81	farmalloc		_farmalloc	cdecl	CM.LIB	FARHEAP		function	farmalloc	same
+116DE	3EDE	farrealloc		_farrealloc	cdecl	CM.LIB	FARHEAP		function	farrealloc	same
+117CE	3FCE	_brk		__brk	cdecl	CM.LIB	FBRK		function	_brk	same
+1180D	400D	_sbrk		__sbrk	cdecl	CM.LIB	FBRK		function	_sbrk	same
+11898	4098	ioctl		_ioctl	cdecl	CM.LIB	IOCTL		function	ioctl	same
+118BF	40BF	_LoadProg		__LoadProg	cdecl	CM.LIB	LOADPROG		function	_LoadProg	same
+11956	4156	free		_free	cdecl	CM.LIB	NEARHEAP		function	free	same
+11A25	4225	malloc		_malloc	cdecl	CM.LIB	NEARHEAP		function	malloc	same
+11B7E	437E	realloc		_realloc	cdecl	CM.LIB	NEARHEAP		function	realloc	same
+11CEA	44EA	setblock		_setblock	cdecl	CM.LIB	SETBLOCK		function	setblock	same
+11D63	4563	_chmod		__chmod	cdecl	CM.LIB	CHMODA		function	_chmod	same
+11D7E	457E	close		_close	cdecl	CM.LIB	CLOSE		function	close	same
+11DA6	45A6	_close		__close	cdecl	CM.LIB	CLOSEA		function	_close	same
+11DC4	45C4	fcloseall		_fcloseall	cdecl	CM.LIB	CLOSEALL		function	fcloseall	same
+11E16	4616	eof		_eof	cdecl	CM.LIB	EOF		function	eof	same
+11E8D	468D	fclose		_fclose	cdecl	CM.LIB	FCLOSE		function	fclose	same
+11F0E	470E	fflush		_fflush	cdecl	CM.LIB	FFLUSH		function	fflush	same
+11F8F	478F	flushall		_flushall	cdecl	CM.LIB	FLUSHALL		function	flushall	same
+12083	4883	__openfp		__OPENFP	pascal	CM.LIB	FOPEN		function	__openfp	same
+1211F	491F	__getfp		__GETFP	pascal	CM.LIB	FOPEN		function	__getfp	same
+1214A	494A	fopen		_fopen	cdecl	CM.LIB	FOPEN		function	fopen	same
+12240	4A40	fread		_fread	cdecl	CM.LIB	FREAD		function	fread	same
+122E8	4AE8	fseek		_fseek	cdecl	CM.LIB	FSEEK		function	fseek	same
+12350	4B50	ftell		_ftell	cdecl	CM.LIB	FSEEK		function	ftell	same
+12417	4C17	fwrite		_fwrite	cdecl	CM.LIB	FWRITE		function	fwrite	same
+124E5	4CE5	_fgetc		__fgetc	cdecl	CM.LIB	GETC		function	_fgetc	same
+124F7	4CF7	_Nfgetc		__Nfgetc	cdecl	CM.LIB	GETC		function	_Nfgetc	same
+124FA	4CFA	fgetc		_fgetc	cdecl	CM.LIB	GETC		function	fgetc	same
+125A9	4DA9	fgetchar		_fgetchar	cdecl	CM.LIB	GETC		function	fgetchar	same
+125B3	4DB3	getenv		_getenv	cdecl	CM.LIB	GETENV		function	getenv	same
+12612	4E12	itoa		_itoa	cdecl	CM.LIB	LTOA1		function	itoa	same
+1263A	4E3A	ultoa		_ultoa	cdecl	CM.LIB	LTOA1		function	ultoa	same
+12654	4E54	ltoa		_ltoa	cdecl	CM.LIB	LTOA1		function	ltoa	same
+12679	4E79	memcpy		_memcpy	cdecl	CM.LIB	MEMCPY		function	memcpy	same
+126C3	4EC3	open		_open	cdecl	CM.LIB	OPEN		function	open	same
+1281B	501B	_open		__open	cdecl	CM.LIB	OPENA		function	_open	same
+12868	5068	_fputc		__fputc	cdecl	CM.LIB	PUTC		function	_fputc	same
+12881	5081	fputc		_fputc	cdecl	CM.LIB	PUTC		function	fputc	same
+129B7	51B7	fputchar		_fputchar	cdecl	CM.LIB	PUTC		function	fputchar	same
+129C9	51C9	__fputn		__FPUTN	pascal	CM.LIB	PUTC		function	__fputn	same
+12B71	5371	__read		___read	cdecl	CM.LIB	READ		function	__read	same
+12C3F	543F	setvbuf		_setvbuf	cdecl	CM.LIB	SETVBUF		function	setvbuf	same
+12DAD	55AD	_fnsplit		__fnsplit	cdecl	CM.LIB	SPLITPTH		function	_fnsplit	same
+12F25	5725	_splitpath		__splitpath	cdecl	CM.LIB	SPLITPTH		function	_splitpath	same
+12F40	5740	strcat		_strcat	cdecl	CM.LIB	STRCAT		function	strcat	same
+12F79	5779	strcpy		_strcpy	cdecl	CM.LIB	STRCPY		function	strcpy	same
+12F9B	579B	stricmp		_stricmp	cdecl	CM.LIB	STRICMP		function	stricmp	same
+12FDB	57DB	strlen		_strlen	cdecl	CM.LIB	STRLEN		function	strlen	same
+12FF5	57F5	strncpy		_strncpy	cdecl	CM.LIB	STRNCPY		function	strncpy	same
+13021	5821	strupr		_strupr	cdecl	CM.LIB	STRUPR		function	strupr	same
+13041	5841	__write		___write	cdecl	CM.LIB	WRITE		function	__write	same
+1314F	594F	_write		__write	cdecl	CM.LIB	WRITEA		function	_write	same
+13189	5989	_xfclose		__xfclose	cdecl	CM.LIB	XFCLOSE		function	_xfclose	same
+131B1	59B1	_xfflush		__xfflush	cdecl	CM.LIB	XFFLUSH		function	_xfflush	same
+131EB	59EB	__OverlayHalt		__OverlayHalt	symbol	OVERLAY.LIB	OVRHALT		function	__OverlayHalt	same
+13208	5A08	__FAR_RETURN		__FAR_RETURN	symbol	OVERLAY.LIB	OVRHP		function	__FAR_RETURN	same
+30B77	23377	__OVRGROUP		__OVRGROUP	asm	OVERLAY.LIB	OVRMAN		label		label
+30B79	23379	__DGROUP		__DGROUP	asm	OVERLAY.LIB	OVRMAN		label		label
+30B82	23382	__OVRINIT		__OVRINIT	symbol	OVERLAY.LIB	OVRMAN		function	__OVRINIT	same
+30D05	23505	__OVREXIT		__OVREXIT	symbol	OVERLAY.LIB	OVRMAN		function	__OVREXIT	same
+30E0D	2360D	__InitModules		__InitModules	symbol	OVERLAY.LIB	OVRMAN		function	__InitModules	same
+31038	23838	__ReadOvrDisk		__ReadOvrDisk	symbol	OVERLAY.LIB	OVRMAN		function	__ReadOvrDisk	same
+31337	23B37	__ISOVERLAYMOD		__ISOVERLAYMOD	symbol	OVERLAY.LIB	OVRMAN		function	__ISOVERLAYMOD	same
+3136D	23B6D	__CHECKSTACK		__CHECKSTACK	symbol	OVERLAY.LIB	OVRMAN		function	__CHECKSTACK	same
+31405	23C05	__CHECKOVERLAY		__CHECKOVERLAY	symbol	OVERLAY.LIB	OVRMAN		function	__CHECKOVERLAY	same
+3145D	23C5D	__OvrPrepare		__OvrPrepare	symbol	OVERLAY.LIB	OVRUSER		function	__OvrPrepare	same
