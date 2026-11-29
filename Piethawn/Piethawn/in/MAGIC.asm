@@ -23,9 +23,9 @@ include "MAGIC.inc"
 segment seg000 byte public 'CODE' use16
 assume cs:seg000
 assume es:nothing, ss:STACK, ds:nothing, fs:nothing, gs:nothing
-; Attributes: library function
-public start
-proc start far
+; Attributes: library function noreturn
+public STARTX
+proc STARTX far
 mov     dx, seg dseg
 mov     [cs:DGROUP@], dx
 mov     ah, 30h
@@ -174,8 +174,8 @@ call    _main
 push    ax
 nop
 push    cs
-call    near ptr _exit
-endp start
+call    near ptr exit
+endp STARTX
 ; Attributes: library function
 proc __cleanup far
 mov     es, [cs:DGROUP@]
@@ -368,7 +368,7 @@ mov     ax, 3
 push    ax
 nop
 push    cs
-call    near ptr __exit
+call    near ptr _exit
 endp _abort
 DGROUP@ dw 0
 __MMODEL dw 8002h
@@ -386,7 +386,7 @@ pop     bp
 retf
 endp abs
 ; Attributes: library function bp-based frame
-proc UU_atexit far
+proc atexit far
 func= dword ptr  6
 push    bp
 mov     bp, sp
@@ -407,7 +407,7 @@ xor     ax, ax
 loc_10301:
 pop     bp
 retf
-endp UU_atexit
+endp atexit
 ; Attributes: library function bp-based frame
 proc __DOScmd near
 cmdS= word ptr -2
@@ -453,7 +453,7 @@ inc     [bp+cmdS]
 push    [bp+cmdS]
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     cx
 mov     di, ax
 or      ax, ax
@@ -557,7 +557,7 @@ add     ax, 0Fh
 push    ax
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     cx
 mov     [bp+bufP], ax
 or      ax, ax
@@ -635,7 +635,7 @@ pop     bp
 retn    6
 endp __DOSenv
 ; Attributes: library function bp-based frame
-proc RP__dos_getfileattr far
+proc _dos_getfileattr far
 filename= word ptr  6
 attrib= word ptr  8
 push    bp
@@ -655,9 +655,9 @@ call    __DOSerror
 allDone:
 pop     bp
 retf
-endp RP__dos_getfileattr
+endp _dos_getfileattr
 ; Attributes: library function bp-based frame
-proc RP__dos_setfileattr far
+proc _dos_setfileattr far
 filename= word ptr  6
 attrib= word ptr  8
 push    bp
@@ -676,7 +676,7 @@ call    __DOSerror
 allDone:
 pop     bp
 retf
-endp RP__dos_setfileattr
+endp _dos_setfileattr
 ; Attributes: library function bp-based frame
 proc _dos_findfirst far
 pathname= word ptr  6
@@ -717,7 +717,7 @@ pop     bp
 retf
 endp _dos_findfirst
 ; Attributes: library function bp-based frame
-proc RP__dos_findnext far
+proc _dos_findnext far
 fileinfo= word ptr  6
 push    bp
 mov     bp, sp
@@ -750,7 +750,7 @@ call    __DOSerror
 allDone:
 pop     bp
 retf
-endp RP__dos_findnext
+endp _dos_findnext
 ; Attributes: library function bp-based frame
 proc _dos_getdrive far
 drive= word ptr  6
@@ -768,7 +768,7 @@ pop     bp
 retf
 endp _dos_getdrive
 ; Attributes: library function bp-based frame
-proc RP__dos_setdrive far
+proc _dos_setdrive far
 drive= word ptr  6
 ndrives= word ptr  8
 push    bp
@@ -784,7 +784,7 @@ mov     [si], ax
 pop     si
 pop     bp
 retf
-endp RP__dos_setdrive
+endp _dos_setdrive
 ; Attributes: library function
 proc _dummy far
 retf
@@ -839,34 +839,34 @@ pop     bp
 retn    6
 endp ___exit
 ; Attributes: library function noreturn bp-based frame
-proc _exit far
+proc exit far
 errcode= word ptr  6
 push    bp
 mov     bp, sp
 xor     ax, ax
 push    ax
+push    ax
+push    [bp+errcode]
+call    ___exit
+pop     bp
+retf
+endp exit
+; Attributes: library function noreturn bp-based frame
+proc _exit far
+errcode= word ptr  6
+push    bp
+mov     bp, sp
+mov     ax, 1
+push    ax
+xor     ax, ax
 push    ax
 push    [bp+errcode]
 call    ___exit
 pop     bp
 retf
 endp _exit
-; Attributes: library function noreturn bp-based frame
-proc __exit far
-errcode= word ptr  6
-push    bp
-mov     bp, sp
-mov     ax, 1
-push    ax
-xor     ax, ax
-push    ax
-push    [bp+errcode]
-call    ___exit
-pop     bp
-retf
-endp __exit
 ; Attributes: library function
-proc __cexit far
+proc _cexit far
 xor     ax, ax
 push    ax
 mov     ax, 1
@@ -875,9 +875,9 @@ xor     ax, ax
 push    ax
 call    ___exit
 retf
-endp __cexit
+endp _cexit
 ; Attributes: library function
-proc RP__c_exit far
+proc _c_exit far
 mov     ax, 1
 push    ax
 push    ax
@@ -885,7 +885,7 @@ xor     ax, ax
 push    ax
 call    ___exit
 retf
-endp RP__c_exit
+endp _c_exit
 ; Attributes: library function
 proc LXMUL@ far
 push    si
@@ -945,8 +945,11 @@ pop     cx
 push    cs
 push    cx
 endp N_LUDIV@
+; Attributes: library function
+proc LUDIV@ far
 mov     cx, 1
 jmp     short near ptr _DIV_common
+endp LUDIV@
 ; Attributes: library function
 proc N_LMOD@ near
 pop     cx
@@ -964,7 +967,10 @@ pop     cx
 push    cs
 push    cx
 endp N_LUMOD@
+; Attributes: library function
+proc LUMOD@ near
 mov     cx, 3
+endp LUMOD@ ; sp-analysis failed
 ; Attributes: library function bp-based frame
 proc _DIV_common far
 dividend= dword ptr  0Ah
@@ -1104,6 +1110,8 @@ pop     es
 push    cs
 push    es
 endp N_PADD@
+; Attributes: library function
+proc PADD@ far
 or      cx, cx
 jge     short add1
 not     bx
@@ -1126,12 +1134,15 @@ add     dx, ax
 mov     al, ch
 and     ax, 0Fh
 retf
+endp PADD@
 ; Attributes: library function
 proc N_PSUB@ near
 pop     es
 push    cs
 push    es
 endp N_PSUB@
+; Attributes: library function
+proc PSUB@ far
 or      cx, cx
 jge     short sub1
 not     bx
@@ -1155,6 +1166,7 @@ add     dx, ax
 mov     al, ch
 and     ax, 0Fh
 retf
+endp PSUB@
 ; Attributes: library function bp-based frame
 proc __IOerror near
 dosErr= word ptr  4
@@ -1215,7 +1227,7 @@ pop     bp
 retf
 endp isalnum
 ; Attributes: library function bp-based frame
-proc RP_isascii far
+proc isascii far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1228,9 +1240,9 @@ xor     ax, ax
 loc_107EF:
 pop     bp
 retf
-endp RP_isascii
+endp isascii
 ; Attributes: library function bp-based frame
-proc RP_isalpha far
+proc isalpha far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1242,9 +1254,9 @@ and     ax, _IS_UPP or _IS_LOW
 pop     si
 pop     bp
 retf
-endp RP_isalpha
+endp isalpha
 ; Attributes: library function bp-based frame
-proc RP_iscntrl far
+proc iscntrl far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1256,9 +1268,9 @@ and     ax, _IS_CTL
 pop     si
 pop     bp
 retf
-endp RP_iscntrl
+endp iscntrl
 ; Attributes: library function bp-based frame
-proc RP_isdigit far
+proc isdigit far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1270,9 +1282,9 @@ and     ax, _IS_DIG
 pop     si
 pop     bp
 retf
-endp RP_isdigit
+endp isdigit
 ; Attributes: library function bp-based frame
-proc RP_isgraph far
+proc isgraph far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1288,9 +1300,9 @@ xor     ax, ax
 loc_1083E:
 pop     bp
 retf
-endp RP_isgraph
+endp isgraph
 ; Attributes: library function bp-based frame
-proc RP_islower far
+proc islower far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1302,9 +1314,9 @@ and     ax, _IS_LOW
 pop     si
 pop     bp
 retf
-endp RP_islower
+endp islower
 ; Attributes: library function bp-based frame
-proc RP_isprint far
+proc isprint far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1320,9 +1332,9 @@ xor     ax, ax
 loc_10869:
 pop     bp
 retf
-endp RP_isprint
+endp isprint
 ; Attributes: library function bp-based frame
-proc RP_ispunct far
+proc ispunct far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1334,9 +1346,9 @@ and     ax, _IS_PUN
 pop     si
 pop     bp
 retf
-endp RP_ispunct
+endp ispunct
 ; Attributes: library function bp-based frame
-proc RP_isspace far
+proc isspace far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1348,9 +1360,9 @@ and     ax, _IS_SP
 pop     si
 pop     bp
 retf
-endp RP_isspace
+endp isspace
 ; Attributes: library function bp-based frame
-proc RP_isupper far
+proc isupper far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1362,9 +1374,9 @@ and     ax, _IS_UPP
 pop     si
 pop     bp
 retf
-endp RP_isupper
+endp isupper
 ; Attributes: library function bp-based frame
-proc RP_isxdigit far
+proc isxdigit far
 chr= word ptr  6
 push    bp
 mov     bp, sp
@@ -1376,9 +1388,9 @@ and     ax, _IS_DIG or _IS_HEX
 pop     si
 pop     bp
 retf
-endp RP_isxdigit
+endp isxdigit
 ; Attributes: library function bp-based frame
-proc RP_getc far
+proc getc far
 stream= word ptr  6
 push    bp
 mov     bp, sp
@@ -1401,9 +1413,9 @@ loc_108D1:
 pop     si
 pop     bp
 retf
-endp RP_getc
+endp getc
 ; Attributes: library function
-proc RP_getchar far
+proc getchar far
 dec     [__streams.level]
 jl      short loc_108E8
 mov     bx, [__streams.curp]
@@ -1420,9 +1432,9 @@ call    near ptr _fgetc
 pop     cx
 locret_108F2:
 retf
-endp RP_getchar
+endp getchar
 ; Attributes: library function bp-based frame
-proc RP_putc far
+proc putc far
 chr= byte ptr  6
 fp= word ptr  8
 push    bp
@@ -1450,9 +1462,9 @@ loc_10918:
 pop     si
 pop     bp
 retf
-endp RP_putc
+endp putc
 ; Attributes: library function bp-based frame
-proc RP_putchar far
+proc putchar far
 chr= byte ptr  6
 push    bp
 mov     bp, sp
@@ -1477,9 +1489,9 @@ pop     cx
 loc_10943:
 pop     bp
 retf
-endp RP_putchar
+endp putchar
 ; Attributes: library function bp-based frame
-proc UU_feof far
+proc feof far
 fp= word ptr  6
 push    bp
 mov     bp, sp
@@ -1490,9 +1502,9 @@ and     ax, _F_EOF
 pop     si
 pop     bp
 retf
-endp UU_feof
+endp feof
 ; Attributes: library function bp-based frame
-proc UU_ferror far
+proc ferror far
 fp= word ptr  6
 push    bp
 mov     bp, sp
@@ -1503,7 +1515,7 @@ and     ax, _F_ERR
 pop     si
 pop     bp
 retf
-endp UU_ferror
+endp ferror
 ; Attributes: library function bp-based frame
 proc isatty far
 handle= word ptr  6
@@ -1647,7 +1659,7 @@ pop     bp
 retf
 endp lseek
 ; Attributes: library function bp-based frame
-proc CRP___mkname near
+proc __mkname near
 num= word ptr  4
 prefix= word ptr  6
 s= word ptr  8
@@ -1689,9 +1701,9 @@ mov     ax, si
 pop     si
 pop     bp
 retn    6
-endp CRP___mkname
+endp __mkname
 ; Attributes: library function bp-based frame
-proc RP___tmpnam near
+proc __tmpnam near
 attr= word ptr -2
 numP= word ptr  4
 s= word ptr  6
@@ -1716,14 +1728,14 @@ increment:
 add     [di], ax
 mov     ax, [di]
 push    ax
-call    CRP___mkname
+call    __mkname
 mov     si, ax
 lea     ax, [bp+attr]
 push    ax
 push    si
 nop
 push    cs
-call    near ptr RP__dos_getfileattr
+call    near ptr _dos_getfileattr
 pop     cx
 pop     cx
 or      ax, ax
@@ -1734,7 +1746,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retn    4
-endp RP___tmpnam
+endp __tmpnam
 ; Attributes: library function
 proc N_LXMUL@ near
 push    si
@@ -2160,7 +2172,7 @@ pop     bp
 retn    4
 endp __searchpath
 ; Attributes: library function bp-based frame
-proc RP__searchenv far
+proc _searchenv far
 found= word ptr -2
 file= word ptr  6
 varname= word ptr  8
@@ -2193,9 +2205,9 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp RP__searchenv
+endp _searchenv
 ; Attributes: library function bp-based frame
-proc RP__searchstr far
+proc _searchstr far
 found= word ptr -2
 file= word ptr  6
 ipath= word ptr  8
@@ -2228,7 +2240,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp RP__searchstr
+endp _searchstr
 ; Attributes: library function
 proc _setupio near
 mov     dx, 5
@@ -2279,7 +2291,7 @@ mov     ax, offset __streams
 push    ax
 nop
 push    cs
-call    near ptr _setvbuf
+call    near ptr setvbuf
 add     sp, 8
 mov     al, [__streams.fd+10h]
 cbw
@@ -2308,7 +2320,7 @@ mov     ax, (offset __streams.level+10h)
 push    ax
 nop
 push    cs
-call    near ptr _setvbuf
+call    near ptr setvbuf
 add     sp, 8
 retn
 endp _setupio
@@ -2340,7 +2352,7 @@ pop     bp
 retf
 endp toupper
 ; Attributes: library function bp-based frame
-proc CRP_unlink far
+proc unlink far
 filename= word ptr  6
 push    bp
 mov     bp, sp
@@ -2356,7 +2368,7 @@ call    __IOerror
 allDone:
 pop     bp
 retf
-endp CRP_unlink
+endp unlink
 ; Attributes: library function bp-based frame
 proc _stpcpy far
 destin= word ptr  6
@@ -2433,7 +2445,7 @@ pop     bp
 retn
 endp __sbrk
 ; Attributes: library function bp-based frame
-proc RP_brk far
+proc brk far
 addr= word ptr  6
 push    bp
 mov     bp, sp
@@ -2442,9 +2454,9 @@ call    __brk
 pop     cx
 pop     bp
 retf
-endp RP_brk
+endp brk
 ; Attributes: library function bp-based frame
-proc RP_sbrk far
+proc sbrk far
 incr= word ptr  6
 push    bp
 mov     bp, sp
@@ -2457,7 +2469,7 @@ pop     cx
 pop     cx
 pop     bp
 retf
-endp RP_sbrk
+endp sbrk
 ; Attributes: library function
 proc coreleft far
 mov     ax, sp
@@ -2523,7 +2535,7 @@ LoaderVector dd offset _Loader - offset LoaderDatas
 OldEnvSave dw 0
 UseOldEnv db 1
 ; Attributes: library function bp-based frame
-proc __exec near
+proc _exec near
 OldEnv= word ptr -0Ch
 EnvAddr= dword ptr -0Ah
 EnvSize= word ptr -6
@@ -2769,7 +2781,7 @@ push    ds
 mov     ds, [cs:DGROUP@]
 nop
 push    cs
-call    near ptr __cexit
+call    near ptr _cexit
 pop     ds
 pop     dx
 cmp     [cs:UseOldEnv], 0
@@ -2790,7 +2802,7 @@ call    __IOerror
 mov     sp, bp
 pop     bp
 retn
-endp __exec
+endp _exec
 ; Attributes: library function bp-based frame
 proc execl far
 pathP= word ptr  6
@@ -2803,7 +2815,7 @@ push    ax
 lea     ax, [bp+argP]
 push    ax
 push    [bp+pathP]
-mov     ax, offset __exec
+mov     ax, offset _exec
 push    ax
 call    _LoadProg
 add     sp, 0Ah
@@ -2942,7 +2954,7 @@ mov     ds:MALLOC_header.next_free, ds
 retn
 endp fInsertFreeBlock
 ; Attributes: library function bp-based frame
-proc _farfree far
+proc farfree far
 block= dword ptr  6
 push    bp
 mov     bp, sp
@@ -2964,7 +2976,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _farfree
+endp farfree
 ; Attributes: library function
 proc fCreateHeap near
 push    ax
@@ -3075,7 +3087,7 @@ mov     ax, 4
 retn
 endp fAllocPartBlock
 ; Attributes: library function bp-based frame
-proc _farmalloc far
+proc farmalloc far
 nbytes= dword ptr  6
 push    bp
 mov     bp, sp
@@ -3135,7 +3147,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _farmalloc
+endp farmalloc
 ; Attributes: library function
 proc RP_fExpandBlock near
 push    bx
@@ -3144,7 +3156,7 @@ push    si
 mov     si, [cs:save_lo]
 push    si
 push    cs
-call    near ptr _farmalloc
+call    near ptr farmalloc
 add     sp, 4
 or      dx, dx
 jnz     short MallocOK
@@ -3200,7 +3212,7 @@ FreeOldBlock:
 mov     ds, [cs:data_seg]
 assume ds:dseg
 push    cs
-call    near ptr _farfree
+call    near ptr farfree
 add     sp, 4
 pop     dx
 mov     ax, 4
@@ -3234,7 +3246,7 @@ mov     [es:MALLOC_header.prev_real2], di
 UnlinkIt:
 mov     si, bx
 push    cs
-call    near ptr _farfree
+call    near ptr farfree
 add     sp, 4
 mov     dx, si
 mov     ax, 4
@@ -3254,7 +3266,7 @@ mov     ax, 4
 retn
 endp RP_fShrinkBlock
 ; Attributes: library function bp-based frame
-proc RP_farrealloc far
+proc farrealloc far
 Old_Block= dword ptr  6
 New_Size= dword ptr  0Ah
 push    bp
@@ -3299,14 +3311,14 @@ MallocIt:
 push    dx
 push    ax
 push    cs
-call    near ptr _farmalloc
+call    near ptr farmalloc
 add     sp, 4
 jmp     short AllDone
 FreeIt:
 push    bx
 push    ax
 push    cs
-call    near ptr _farfree
+call    near ptr farfree
 add     sp, 4
 RetNull:
 xor     ax, ax
@@ -3317,7 +3329,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp RP_farrealloc
+endp farrealloc
 ; Attributes: library function bp-based frame
 proc normalize near
 cp= dword ptr  4
@@ -3549,7 +3561,7 @@ mov     [errno], ENOMEM
 push    [bp+cmdP]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 jmp     short loc_118E4
 loc_11927:
@@ -3563,12 +3575,12 @@ mov     [bp+rc], ax
 push    [bp+envSave]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 push    [bp+cmdP]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 mov     ax, [bp+rc]
 loc_11950:
@@ -3579,7 +3591,7 @@ pop     bp
 retn
 endp _LoadProg
 ; Attributes: library function
-proc _free far
+proc free far
 block= word ptr  8
 push    si
 push    di
@@ -3597,7 +3609,7 @@ AllDone:
 pop     di
 pop     si
 retf
-endp _free
+endp free
 ; Attributes: library function
 proc nFreeLastBlock near
 cmp     [__first], bx
@@ -3694,7 +3706,7 @@ mov     [bx+MALLOC_header.next_free], bx
 retn
 endp nInsertFreeBlock
 ; Attributes: library function
-proc _malloc far
+proc malloc far
 Amt_Bytes= word ptr  8
 push    si
 push    di
@@ -3746,7 +3758,7 @@ AllDone:
 pop     di
 pop     si
 retf
-endp _malloc
+endp malloc
 ; Attributes: library function
 proc nCreateHeap near
 push    ax
@@ -3839,7 +3851,7 @@ push    ax
 push    cx
 push    ax
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     bx
 mov     bx, ax
 or      ax, ax
@@ -3858,7 +3870,7 @@ shr     cx, 1
 rep movsw
 mov     [bp+old_block], ax
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     bx
 mov     bx, [bp+old_block]
 AllDone:
@@ -3903,7 +3915,7 @@ add     bx, 4
 retn
 endp RP_nShrinkBlock
 ; Attributes: library function bp-based frame
-proc RP_realloc far
+proc realloc far
 addr= word ptr  0Ah
 Amt_Bytes= word ptr  0Ch
 push    si
@@ -3942,12 +3954,12 @@ jmp     short AllDone
 MallocIt:
 push    ax
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 jmp     short Cleanup
 FreeIt:
 push    bx
 push    cs
-call    near ptr _free
+call    near ptr free
 xor     ax, ax
 Cleanup:
 pop     bx
@@ -3956,7 +3968,7 @@ pop     bp
 pop     di
 pop     si
 retf
-endp RP_realloc
+endp realloc
 SavedDS dw 0
 ; Attributes: library function
 proc __setargv near
@@ -4138,7 +4150,7 @@ mov     cx, [_envLng]
 push    cx
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     cx
 mov     di, ax
 or      ax, ax
@@ -4157,7 +4169,7 @@ push    es
 push    [_envSize]
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     bx
 mov     bx, ax
 pop     es
@@ -4399,7 +4411,7 @@ jz      short noBuffer
 push    [di+FILE.buffer]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 noBuffer:
 cmp     [di+FILE.fd], 0
@@ -4423,11 +4435,11 @@ xor     ax, ax
 push    ax
 push    ax
 push    [di+FILE.istemp]
-call    CRP___mkname
+call    __mkname
 push    ax
 nop
 push    cs
-call    near ptr CRP_unlink
+call    near ptr unlink
 pop     cx
 mov     [di+FILE.istemp], 0
 allDone:
@@ -4704,7 +4716,7 @@ push    ax
 push    si
 nop
 push    cs
-call    near ptr _setvbuf
+call    near ptr setvbuf
 add     sp, 8
 or      ax, ax
 jz      short loc_12111
@@ -5046,7 +5058,7 @@ pop     bp
 retf
 endp fseek
 ; Attributes: library function bp-based frame
-proc RP_ftell far
+proc ftell far
 l= dword ptr -8
 a= dword ptr -4
 fp= word ptr  6
@@ -5148,7 +5160,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp RP_ftell
+endp ftell
 ; Attributes: library function bp-based frame
 proc fwrite far
 temp= dword ptr -4
@@ -5281,20 +5293,20 @@ mov     si, [bp+stream]
 inc     [si+FILE.level]
 push    si
 push    cs
-call    near ptr fgetc@
+call    near ptr fgetc
 pop     cx
 pop     si
 pop     bp
 retf
 endp _fgetc
 ; Attributes: library function
-proc UU___Nfgetc@ near
+proc _Nfgetc near
 pop     ax
 push    cs
 push    ax
-endp UU___Nfgetc@
+endp _Nfgetc
 ; Attributes: library function bp-based frame
-proc fgetc@ far
+proc fgetc far
 fp= word ptr  6
 push    bp
 mov     bp, sp
@@ -5380,16 +5392,16 @@ loc_125A6:
 pop     si
 pop     bp
 retf
-endp fgetc@
+endp fgetc
 ; Attributes: library function
-proc UU_fgetchar far
+proc fgetchar far
 mov     ax, offset __streams
 push    ax
 push    cs
-call    near ptr fgetc@
+call    near ptr fgetc
 pop     cx
 retf
-endp UU_fgetchar
+endp fgetchar
 ; Attributes: library function bp-based frame
 proc getenv far
 envP= word ptr -2
@@ -5479,7 +5491,7 @@ pop     bp
 retf
 endp itoa
 ; Attributes: library function bp-based frame
-proc CRP_ultoa far
+proc ultoa far
 value= dword ptr  6
 string= word ptr  0Ah
 radix= word ptr  0Ch
@@ -5496,7 +5508,7 @@ push    ax
 call    __longtoa
 pop     bp
 retf
-endp CRP_ultoa
+endp ultoa
 ; Attributes: library function bp-based frame
 proc ltoa far
 value= dword ptr  6
@@ -5977,7 +5989,7 @@ pop     bp
 retf
 endp fputc
 ; Attributes: library function bp-based frame
-proc RP_fputchar far
+proc fputchar far
 chr= byte ptr  6
 push    bp
 mov     bp, sp
@@ -5990,7 +6002,7 @@ pop     cx
 pop     cx
 pop     bp
 retf
-endp RP_fputchar
+endp fputchar
 ; Attributes: library function bp-based frame
 proc __fputn near
 len= word ptr -2
@@ -6330,7 +6342,7 @@ pop     bp
 retf
 endp __read
 ; Attributes: library function bp-based frame
-proc _setvbuf far
+proc setvbuf far
 stream= word ptr  6
 buf= word ptr  8
 type= word ptr  0Ah
@@ -6383,7 +6395,7 @@ jz      short loc_12CB1
 push    [si+FILE.buffer]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 loc_12CB1:
 and     [si+FILE.flags], not (_F_BUF or _F_LBUF)
@@ -6403,7 +6415,7 @@ jnz     short loc_12CFB
 push    di
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     cx
 mov     [bp+buf], ax
 or      ax, ax
@@ -6428,7 +6440,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _setvbuf
+endp setvbuf
 ; Attributes: library function bp-based frame
 proc CopyIt near
 maxlen= word ptr  4
@@ -6713,7 +6725,7 @@ dw offset loc_12E74
 dw offset loc_12ED5
 dw offset loc_12E9C
 ; Attributes: library function bp-based frame
-proc UU__splitpath far
+proc _splitpath far
 pathP= word ptr  6
 driveP= word ptr  8
 dirP= word ptr  0Ah
@@ -6731,7 +6743,7 @@ call    near ptr _fnsplit
 add     sp, 0Ah
 pop     bp
 retf
-endp UU__splitpath
+endp _splitpath
 ; Attributes: library function bp-based frame
 proc strcat far
 dest= word ptr  6
@@ -7179,7 +7191,7 @@ nop
 loc_13204:
 push    cs
 loc_13205:
-call    near ptr __exit
+call    near ptr _exit
 endp __OverlayHalt
 ; Attributes: library function
 proc __FAR_RETURN far
@@ -7654,12 +7666,12 @@ dw offset MIDI_DRV_09
 dw offset MIDI_DRV_10
 dw offset MIDI_DRV_11
 ; Attributes: bp-based frame
-proc SND_Empty_Fn far
+proc Play_Standard_Click_MGC far
 push    bp
 mov     bp, sp
 pop     bp
 retf
-endp SND_Empty_Fn
+endp Play_Standard_Click_MGC
 ; Attributes: bp-based frame
 proc Menu_Screen_Control far
 found_file= byte ptr -20h
@@ -8215,7 +8227,7 @@ call    Save_Mouse_On_Page
 pop     cx
 pop     cx
 push    [_newgame_button]
-call    UU_GUI_MouseEMUMoveTo
+call    Center_Emulated_Pointer_On_Field
 pop     cx
 push    [mainmenu_top]
 call    Reset_Animation_Frame
@@ -8382,7 +8394,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr_logo]
 @@LoopAnimatedLogo:
@@ -8394,7 +8406,7 @@ mov     ax, 41
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [screen_changed], e_ST_FALSE
 jnz     short loc_13D4C
@@ -8423,7 +8435,7 @@ mov     ax, _DI_MenuArea_Y_Top
 add     ax, 12
 push    ax
 push    _SI_MenuArea_X_Left
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_13D96
 loc_13D91:
@@ -8454,7 +8466,7 @@ mov     dx, _DI_MenuArea_Y_Top
 add     dx, ax
 push    dx
 push    _SI_MenuArea_X_Left
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 loc_13DDB:
 mov     ax, [bp+scanned_field]
@@ -8477,7 +8489,7 @@ mov     ax, _DI_MenuArea_Y_Top
 add     ax, 24
 push    ax
 push    _SI_MenuArea_X_Left
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [bp+scanned_field]
 cmp     ax, [_halloffame_button]
@@ -8499,7 +8511,7 @@ mov     ax, _DI_MenuArea_Y_Top
 add     ax, 36
 push    ax
 push    _SI_MenuArea_X_Left
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [bp+scanned_field]
 cmp     ax, [_quit_button]
@@ -8521,7 +8533,7 @@ mov     ax, _DI_MenuArea_Y_Top
 add     ax, 48
 push    ax
 push    _SI_MenuArea_X_Left
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [IDK_frame_count]
 inc     ax
@@ -10220,7 +10232,7 @@ add     ax, 16
 adc     dx, 0
 push    dx
 push    ax
-call    _farmalloc
+call    farmalloc
 pop     cx
 pop     cx
 mov     [word ptr dword_3C2D0+2], dx
@@ -10291,7 +10303,7 @@ add     ax, 16
 adc     dx, 0
 push    dx
 push    ax
-call    _farmalloc
+call    farmalloc
 pop     cx
 pop     cx
 mov     [word ptr dword_3C2D0+2], dx
@@ -10330,7 +10342,7 @@ add     ax, 16
 adc     dx, 0
 push    dx
 push    ax
-call    _farmalloc
+call    farmalloc
 pop     cx
 pop     cx
 mov     [word ptr dword_3C2D0+2], dx
@@ -10751,7 +10763,7 @@ mov     [word ptr dword_3C2D0+2], ax
 mov     [word ptr dword_3C2D0], 4
 push    [word ptr dword_3C2D0+2]
 push    [word ptr dword_3C2D0]
-call    _farfree
+call    farfree
 pop     cx
 pop     cx
 pop     bp
@@ -11153,7 +11165,7 @@ pop     bp
 retf
 endp lbx_read_ofst
 ; Attributes: bp-based frame
-proc _fstrcpy far
+proc String_Copy_Far far
 dst_ofst= word ptr  6
 dst_sgmt= word ptr  8
 src_ofst= word ptr  0Ah
@@ -11193,7 +11205,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _fstrcpy
+endp String_Copy_Far
 ends seg009
 ; Segment type: Pure code
 segment seg010 byte public 'CODE' use16
@@ -20598,7 +20610,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -20625,7 +20637,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, 9490h
 push    ax
@@ -20652,7 +20664,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, 9490h
 push    ax
@@ -20679,7 +20691,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, 9490h
 push    ax
@@ -20706,7 +20718,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, 9490h
 push    ax
@@ -20733,7 +20745,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, 9490h
 push    ax
@@ -21817,7 +21829,7 @@ pop     bp
 retf
 endp Set_Color_Set
 ; Attributes: bp-based frame
-proc ST_PSTRM far
+proc PSTRM far
 Conversion_String= byte ptr -16h
 Font_Index= word ptr -6
 Color_1= word ptr -4
@@ -21901,7 +21913,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp ST_PSTRM
+endp PSTRM
 ; Attributes: bp-based frame
 proc DBG_Disp_PSTR far
 Col= word ptr  6
@@ -21945,7 +21957,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, 9490h
 push    ax
@@ -22055,7 +22067,7 @@ lea     ax, [bp+String]
 push    ax
 push    [word ptr bp+Value_32bit+2]
 push    [word ptr bp+Value_32bit]
-call    CRP_ultoa
+call    ultoa
 add     sp, 8
 lea     ax, [bp+String]
 push    ax
@@ -22823,7 +22835,7 @@ push    ax
 mov     ax, [bp+LBX_Near_Off]
 add     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 pop     bp
 retf
@@ -23522,7 +23534,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [bp+IMG_Seg]
 mov     ax, 9490h
@@ -23552,7 +23564,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 loc_1AA83:
 add     sp, 8
 push    [bp+IMG_Seg]
@@ -23582,7 +23594,7 @@ push    ax
 loc_1AAA8:
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [bp+IMG_Seg]
 mov     ax, 9490h
@@ -23617,7 +23629,7 @@ loc_1AAD6:
 mov     ax, offset near_buffer
 push    ax
 loc_1AADA:
-call    _fstrcpy
+call    String_Copy_Far
 loc_1AADF:
 add     sp, 8
 loc_1AAE2:
@@ -30185,7 +30197,7 @@ assume cs:seg024
 ;org 2
 assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 ; Attributes: bp-based frame
-proc F11_Key__WIP far
+proc F11_Key far
 push    bp
 loc_1DB43:
 mov     bp, sp
@@ -30202,7 +30214,7 @@ call    Exit_With_Size
 @@Done:
 pop     bp
 retf
-endp F11_Key__WIP
+endp F11_Key
 ; Attributes: bp-based frame
 proc Screen_Flic_Capture far
 Conversion_String= byte ptr -186h
@@ -32099,7 +32111,7 @@ pop     bp
 retf
 endp FLIC_Draw_Frame
 ; Attributes: noreturn bp-based frame
-proc FLIC_Remap_Draw_Frame far
+proc Remap_Draw far
 Left= word ptr  6
 Top= word ptr  8
 Width= word ptr  0Ah
@@ -32371,7 +32383,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp FLIC_Remap_Draw_Frame
+endp Remap_Draw
 cseg_EmmLgclPg dw 0
 ; int cseg_EmmHndl
 cseg_EmmHndl dw 0
@@ -33988,7 +34000,7 @@ pop     bp
 retf
 endp Load_Palette_From_Animation
 ; Attributes: bp-based frame
-proc FLIC_Draw far
+proc Draw far
 PS_FLIC_Header= s_FLIC_HDR ptr -1Ah
 var_A= byte ptr -0Ah
 var_9= byte ptr -9
@@ -34090,7 +34102,7 @@ push    [bp+IMG_Huge_Off]
 push    [bp+PS_FLIC_Header.Width]
 push    di
 push    si
-call    FLIC_Remap_Draw_Frame
+call    Remap_Draw
 @@End_VgaDrawBitmap:
 add     sp, 0Ah
 jmp     short @@Done
@@ -34109,7 +34121,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp FLIC_Draw
+endp Draw
 ; Attributes: bp-based frame
 proc Clipped_Draw far
 FliHead= s_FLIC_HDR ptr -26h
@@ -34285,7 +34297,7 @@ push    [bp+Height]
 push    [bp+Width]
 push    di
 push    si
-call    Clipped_Draw_Frame
+call    Clipped_Draw_Animated_Sprite
 jmp     short loc_1F8D6
 loc_1F8BD:
 push    [bp+I_Seg]
@@ -39379,7 +39391,7 @@ align 4
 VGA_WndIMG_Height dw 0
 VGA_WndIMG_Width dw 0
 ; Attributes: bp-based frame
-proc Clipped_Draw_Frame far
+proc Clipped_Draw_Animated_Sprite far
 x_start= word ptr  6
 y_start= word ptr  8
 actual_width= word ptr  0Ah
@@ -39698,7 +39710,7 @@ add     si, cx
 cmp     dx, 1
 jns     short loc_22348
 jmp     loc_22292
-endp Clipped_Draw_Frame
+endp Clipped_Draw_Animated_Sprite
 ; Attributes: bp-based frame
 proc Clipped_Remap_Draw_Frame__NOP far
 Left= word ptr  6
@@ -43449,14 +43461,14 @@ mov     sp, bp
 pop     bp
 retf
 endp Init_Mouse_Driver
-proc RP_Mouse_SetUsable far
+proc Set_Mouse_Usable far
 push    ds
 mov     ax, seg dseg
 mov     ds, ax
 mov     [CRP_g_MOUSE_EmuEnabled], 1
 pop     ds
 retf
-endp RP_Mouse_SetUsable
+endp Set_Mouse_Usable
 proc Reset_System_Mouse far
 push    si
 push    di
@@ -45451,7 +45463,7 @@ jmp     @@Done
 @@Check_DBG_KP_F11:
 cmp     [bp+character], KP_F11
 jnz     short @@Check_DBG_KP_F12
-call    F11_Key__WIP
+call    F11_Key
 @@Check_DBG_KP_F12:
 cmp     [bp+character], KP_F12
 jnz     short @@Check_KP_ESC
@@ -47259,7 +47271,7 @@ pop     bp
 retf
 endp Check_Help_List
 ; Attributes: bp-based frame
-proc UU_GUI_GetControlWidth far
+proc UU_Get_Field_Width far
 Control_Width= word ptr -2
 Ctrl_Index= word ptr  6
 push    bp
@@ -47300,9 +47312,9 @@ loc_25FAC:
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_GetControlWidth
+endp UU_Get_Field_Width
 ; Attributes: bp-based frame
-proc UU_GUI_GetControlHeight far
+proc UU_Get_Field_Height far
 Control_Height= word ptr -2
 Ctrl_Index= word ptr  6
 push    bp
@@ -47344,34 +47356,34 @@ loc_25FFA:
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_GetControlHeight
+endp UU_Get_Field_Height
 ; Attributes: bp-based frame
-proc UU_GUI_GetLastClickX far
+proc UU_Get_Last_Click_X far
 push    bp
 mov     bp, sp
 mov     ax, [GUI_Processed_LastX]
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_GetLastClickX
+endp UU_Get_Last_Click_X
 ; Attributes: bp-based frame
-proc UU_GUI_GetLastClickY far
+proc UU_Get_Last_Click_Y far
 push    bp
 mov     bp, sp
 mov     ax, [GUI_Processed_LastY]
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_GetLastClickY
+endp UU_Get_Last_Click_Y
 ; Attributes: bp-based frame
-proc UU_GUI_GetLastClickBtns far
+proc UU_Get_Last_Click_Buttons far
 push    bp
 mov     bp, sp
 mov     ax, [GUI_Processed_Btns]
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_GetLastClickBtns
+endp UU_Get_Last_Click_Buttons
 ; Attributes: bp-based frame
 proc Auto_Input far
 push    bp
@@ -47382,7 +47394,7 @@ pop     bp
 retf
 endp Auto_Input
 ; Attributes: bp-based frame
-proc RP_GUI_KeyInputOnly far
+proc Interpret_Keyboard_Only_Input far
 Input_Key= byte ptr -0Bh
 Valid_Char= word ptr -0Ah
 Keyed_Control= word ptr -8
@@ -47437,7 +47449,7 @@ pop     cx
 mov     [bp+Input_Key], al
 cmp     [bp+Input_Key], KP_F11
 jnz     short loc_260AC
-call    F11_Key__WIP
+call    F11_Key
 loc_260AC:
 cmp     [bp+Input_Key], KP_F12
 jnz     short loc_260F5
@@ -48049,7 +48061,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp RP_GUI_KeyInputOnly
+endp Interpret_Keyboard_Only_Input
 ; Attributes: bp-based frame
 proc Interpret_Keyboard_Input far
 Local_String= byte ptr -28h
@@ -48459,7 +48471,7 @@ loc_26A74:
 push    ax
 nop
 push    cs
-call    near ptr Process_Direction_Key__STUB
+call    near ptr Process_Direction_Key
 pop     cx
 mov     [bp+Control_Index], ax
 jmp     short @@Done_DirKeys
@@ -48565,7 +48577,7 @@ dw offset loc_26A8F
 dw offset loc_26A99
 dw offset loc_26A9E
 ; Attributes: bp-based frame
-proc GUI_GetNextControl far
+proc Get_Next_Field_In_Direction far
 Hypotenuse_Square= dword ptr -14h
 Closest_Distance= dword ptr -10h
 X_Y_Distance_Ratio= dword ptr -0Ch
@@ -50107,9 +50119,9 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp GUI_GetNextControl
+endp Get_Next_Field_In_Direction
 ; Attributes: bp-based frame
-proc UU_GUI_MouseEMUMoveTo far
+proc Center_Emulated_Pointer_On_Field far
 Middle_Y= word ptr -2
 field_idx= word ptr  6
 _SI_field_idx = si
@@ -50223,7 +50235,7 @@ pop     _SI_field_idx
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_MouseEMUMoveTo
+endp Center_Emulated_Pointer_On_Field
 ; Attributes: bp-based frame
 proc Scan_Field far
 ymax= word ptr -0Ch
@@ -50566,7 +50578,7 @@ cmp     ax, 0FF92h
 jz      short loc_27D2E
 jmp     short loc_27D7D
 loc_27D27:
-call    F11_Key__WIP
+call    F11_Key
 jmp     short loc_27D85
 loc_27D2E:
 call    Save_Mouse_State
@@ -50614,7 +50626,7 @@ cmp     ax, 0FF92h
 jz      short loc_27DAF
 jmp     short loc_27DFE
 loc_27DA8:
-call    F11_Key__WIP
+call    F11_Key
 jmp     short loc_27E01
 loc_27DAF:
 call    Save_Mouse_State
@@ -50682,7 +50694,7 @@ pop     bp
 retf
 endp Wait_For_Input
 ; Attributes: bp-based frame
-proc Process_Direction_Key__STUB far
+proc Process_Direction_Key far
 Y_Direction= word ptr -0Ah
 X_Direction= word ptr -8
 Mouse_Cursor_At= word ptr -6
@@ -50744,7 +50756,7 @@ xor     si, si
 push    [bp+Y_Direction]
 nop
 push    cs
-call    near ptr GUI_MoveDlgHighlight__STUB
+call    near ptr Move_Dialog_Highlight
 pop     cx
 mov     si, ax
 loc_27ED0:
@@ -50852,7 +50864,7 @@ push    [bp+Mouse_Cursor_At]
 push    [bp+Y_Direction]
 push    [bp+X_Direction]
 push    cs
-call    near ptr GUI_GetNextControl
+call    near ptr Get_Next_Field_In_Direction
 add     sp, 0Ah
 mov     si, ax
 cmp     si, [bp+Mouse_Cursor_At]
@@ -50972,7 +50984,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Process_Direction_Key__STUB
+endp Process_Direction_Key
 off_28113 dw offset loc_27E82
 dw offset loc_27EAF
 dw offset loc_27EAF
@@ -52605,7 +52617,7 @@ pop     bp
 retf
 endp Add_Continuous_String_Input_Field
 ; Attributes: bp-based frame
-proc UU_GUI_Ctrl_DecHeight far
+proc Decrement_Field_Height__NIU far
 Ctrl_Index= word ptr  6
 push    bp
 mov     bp, sp
@@ -52627,7 +52639,7 @@ pop     ax
 mov     [es:bx+s_Field.y2], ax
 pop     bp
 retf
-endp UU_GUI_Ctrl_DecHeight
+endp Decrement_Field_Height__NIU
 ; Attributes: bp-based frame
 proc Add_String_List_Field far
 Left= word ptr  6
@@ -53101,7 +53113,7 @@ pop     bp
 retf
 endp Add_Picture_Field
 ; Attributes: bp-based frame
-proc UU_GUI_CreateWndImgLbl far
+proc Add_Clipped_Picture_Field__NIU far
 Bottom= word ptr -4
 Right= word ptr -2
 Left= word ptr  6
@@ -53291,7 +53303,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_CreateWndImgLbl
+endp Add_Clipped_Picture_Field__NIU
 ; Attributes: bp-based frame
 proc Set_Button_Down_Offsets far
 Left= word ptr  6
@@ -53504,7 +53516,7 @@ pop     bp
 retf
 endp Add_Button_Field
 ; Attributes: bp-based frame
-proc UU_GUI_CreateToggleBtn far
+proc Add_Toggle_Button_Field__NIU far
 Left= word ptr  6
 Top= word ptr  8
 Text@= word ptr  0Ah
@@ -53544,9 +53556,9 @@ dec     ax
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_CreateToggleBtn
+endp Add_Toggle_Button_Field__NIU
 ; Attributes: bp-based frame
-proc UU_GUI_CreateLockblBtn far
+proc Add_Locked_Button_Field__NIU far
 Left= word ptr  6
 Top= word ptr  8
 Text@= word ptr  0Ah
@@ -53586,9 +53598,9 @@ dec     ax
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_CreateLockblBtn
+endp Add_Locked_Button_Field__NIU
 ; Attributes: bp-based frame
-proc UU_GUI_CreateMStateBtn far
+proc Add_Multi_Button_Field__NIU far
 argLeft= word ptr  6
 argTop= word ptr  8
 argText= word ptr  0Ah
@@ -53638,7 +53650,7 @@ dec     ax
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_CreateMStateBtn
+endp Add_Multi_Button_Field__NIU
 ; Attributes: bp-based frame
 proc Add_Hidden_Field far
 x1= word ptr  6
@@ -53742,7 +53754,7 @@ pop     bp
 retf
 endp Add_Hidden_Field
 ; Attributes: bp-based frame
-proc UU_Add_Clipped_Hidden_Field far
+proc Add_Clipped_Hidden_Field__NIU far
 Left= word ptr  6
 Top= word ptr  8
 Right= word ptr  0Ah
@@ -53909,7 +53921,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp UU_Add_Clipped_Hidden_Field
+endp Add_Clipped_Hidden_Field__NIU
 ; Attributes: bp-based frame
 proc Add_Hot_Key far
 select_char= word ptr  6
@@ -55077,7 +55089,7 @@ pop     bp
 retf
 endp Set_Unselectable_Text_Color__NIU
 ; Attributes: bp-based frame
-proc UU_GUI_ScrollableTxtDlg far
+proc Get_Scrolling_List_Field__NIU far
 Local_Buffer= byte ptr -34h
 Scroll_Down= word ptr -2Eh
 Scroll_Up= word ptr -2Ch
@@ -55350,7 +55362,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -55365,7 +55377,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 mov     [bp+Stage_Finished], 0
@@ -55583,7 +55595,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -55598,7 +55610,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 jmp     loc_2ADC1
@@ -55788,7 +55800,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -55803,7 +55815,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 loc_2ADC1:
@@ -56017,7 +56029,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -56032,7 +56044,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 loc_2AFE6:
@@ -56191,7 +56203,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -56206,7 +56218,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 loc_2B182:
@@ -56256,7 +56268,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_ScrollableTxtDlg
+endp Get_Scrolling_List_Field__NIU
 ; Attributes: bp-based frame
 proc Get_List_Field far
 Local_Buffer= byte ptr -20h
@@ -56544,15 +56556,15 @@ pop     bp
 retf
 endp Get_List_Field
 ; Attributes: bp-based frame
-proc UU_GUI_NoMouseHighlight far
+proc Disable_List_Field_Mouse_Scan far
 push    bp
 mov     bp, sp
 mov     [GUI_MouseHighlight], 0
 pop     bp
 retf
-endp UU_GUI_NoMouseHighlight
+endp Disable_List_Field_Mouse_Scan
 ; Attributes: bp-based frame
-proc GUI_MoveDlgHighlight__STUB far
+proc Move_Dialog_Highlight far
 Loop_Var= word ptr -2
 Y_Direction= word ptr  6
 push    bp
@@ -57038,7 +57050,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp GUI_MoveDlgHighlight__STUB
+endp Move_Dialog_Highlight
 ; Attributes: bp-based frame
 proc Clear_Fields_Above far
 Ctrl_Count= word ptr  6
@@ -57083,7 +57095,7 @@ cmp     ax, 2
 jz      short @@NotInputTypeZeroOneTwo
 jmp     short @@NoMouseOrEmu
 @@DoMouseEmuByConfig:
-call    RP_Mouse_SetUsable
+call    Set_Mouse_Usable
 mov     [mouse_installed], 0
 mov     [g_MOUSE_Emu_X], 158
 mov     [g_MOUSE_Emu_Y], 100
@@ -57108,7 +57120,7 @@ mov     [mouse_installed], ax
 cmp     [mouse_installed], e_RE_FAILURE
 jnz     short @@SuccessMouseInit
 @@DoMouseEmuByFailure:
-call    RP_Mouse_SetUsable
+call    Set_Mouse_Usable
 mov     [g_MOUSE_Emu_X], 158
 mov     [g_MOUSE_Emu_Y], 100
 mov     ax, 100
@@ -57175,7 +57187,7 @@ call    near ptr Interpret_Mouse_Input
 jmp     short Return_field_index
 @@mouse_installed_FALSE:
 push    cs
-call    near ptr RP_GUI_KeyInputOnly
+call    near ptr Interpret_Keyboard_Only_Input
 Return_field_index:
 mov     si, ax
 call    Set_Page_Off
@@ -57209,7 +57221,7 @@ pop     bp
 retf
 endp Get_Input_Delay
 ; Attributes: bp-based frame
-proc UU_GUI_ClearSelectable far
+proc Disable_String_List_Field far
 Ctrl_Index= word ptr  6
 push    bp
 mov     bp, sp
@@ -57230,9 +57242,9 @@ mov     [es:bx+s_Field.Selectable], 0
 loc_2BA10:
 pop     bp
 retf
-endp UU_GUI_ClearSelectable
+endp Disable_String_List_Field
 ; Attributes: bp-based frame
-proc UU_GUI_SetSelectable far
+proc Enable_String_List_Field far
 Ctrl_Index= word ptr  6
 push    bp
 mov     bp, sp
@@ -57253,7 +57265,7 @@ mov     [es:bx+s_Field.Selectable], 1
 loc_2BA3F:
 pop     bp
 retf
-endp UU_GUI_SetSelectable
+endp Enable_String_List_Field
 ; Attributes: bp-based frame
 proc Draw_Fields far
 old_window_y2= word ptr -14h
@@ -57352,7 +57364,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -57478,7 +57490,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -57598,7 +57610,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2BDB0
 loc_2BD94:
@@ -57632,7 +57644,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, si
 mov     dx, 26h
@@ -57761,7 +57773,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -57881,7 +57893,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2C080
 loc_2C064:
@@ -57915,7 +57927,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, si
 mov     dx, 26h
@@ -58050,7 +58062,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, si
 mov     dx, 26h
@@ -58170,7 +58182,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2C35F
 loc_2C343:
@@ -58204,7 +58216,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, si
 mov     dx, 26h
@@ -59036,7 +59048,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 loc_2CC1B:
 mov     ax, offset continuous_string
@@ -59418,7 +59430,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -59538,7 +59550,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2D11B
 loc_2D0FF:
@@ -59574,7 +59586,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -59705,7 +59717,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -59825,7 +59837,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2D3F4
 loc_2D3D8:
@@ -59861,7 +59873,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -59994,7 +60006,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -60114,7 +60126,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2D6D0
 loc_2D6B4:
@@ -60150,7 +60162,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, si
 mov     dx, 26h
@@ -60315,7 +60327,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, di
 mov     dx, 26h
@@ -60435,7 +60447,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2D9F7
 loc_2D9DB:
@@ -60469,7 +60481,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, di
 mov     dx, 26h
@@ -61364,13 +61376,13 @@ pop     bp
 retf
 endp Deactivate_Auto_Function
 ; Attributes: bp-based frame
-proc UU_Activate_Auto_Function far
+proc Activate_Auto_Function far
 push    bp
 mov     bp, sp
 mov     [auto_active_flag], 1
 pop     bp
 retf
-endp UU_Activate_Auto_Function
+endp Activate_Auto_Function
 ; Attributes: bp-based frame
 proc Invoke_Auto_Function far
 push    bp
@@ -65170,7 +65182,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset SND_tbank_suffix
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset SND_tbank_suffix
 push    ax
@@ -67280,7 +67292,7 @@ add     dx, ax
 retn
 endp _Ovr_GetSize
 ; Attributes: library function
-proc UU__ISOVERLAYMOD far
+proc __ISOVERLAYMOD far
 push    ds
 push    es
 mov     ds, [cs:__OVRGROUP]
@@ -67306,9 +67318,9 @@ pop     es
 pop     ds
 assume ds:dseg
 retf
-endp UU__ISOVERLAYMOD
+endp __ISOVERLAYMOD
 ; Attributes: library function bp-based frame
-proc UU__CHECKSTACK far
+proc __CHECKSTACK far
 Unloaded_Ovr_Found= byte ptr -2
 push    bp
 mov     bp, sp
@@ -67380,9 +67392,9 @@ assume ds:dseg
 mov     sp, bp
 pop     bp
 retf
-endp UU__CHECKSTACK
+endp __CHECKSTACK
 ; Attributes: library function bp-based frame
-proc UU_CHECKOVERLAY far
+proc __CHECKOVERLAY far
 j_ip= word ptr  6
 j_cs= word ptr  8
 push    bp
@@ -67422,7 +67434,7 @@ pop     ds
 assume ds:dseg
 pop     bp
 retf
-endp UU_CHECKOVERLAY
+endp __CHECKOVERLAY
 ; Attributes: library function
 proc __OvrPrepare far
 push    ds
@@ -67452,7 +67464,7 @@ mov     ax, 10h
 mul     bx
 push    dx
 push    ax
-call    _farmalloc
+call    farmalloc
 pop     bx
 pop     bx
 pop     bx
@@ -72376,7 +72388,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -72432,7 +72444,7 @@ add     ax, 52
 push    ax
 mov     ax, 31
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     di
 inc     si
@@ -72474,7 +72486,7 @@ add     ax, 101
 push    ax
 mov     ax, 31
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     di
 inc     si
@@ -72505,7 +72517,7 @@ mov     ax, 163
 push    ax
 mov     ax, 31
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     di
 mov     bx, [rvr_magic_set]
@@ -72532,7 +72544,7 @@ mov     ax, 174
 push    ax
 mov     ax, 31
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     di
 xor     si, si
@@ -72569,7 +72581,7 @@ add     ax, 52
 push    ax
 mov     ax, 192
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     di
 inc     si
@@ -72610,7 +72622,7 @@ add     ax, 101
 push    ax
 mov     ax, 192
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     di
 inc     si
@@ -72628,7 +72640,7 @@ mov     ax, 74
 push    ax
 mov     ax, 192
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [bp+Focused_Control]
 cmp     ax, [settings_OK_button_field_idx]
@@ -72645,7 +72657,7 @@ push    ax
 mov     ax, 266
 loc_3D5E9:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset cnst_Settings_0
 push    ax
@@ -73292,13 +73304,13 @@ hotkey_idx_ESC= word ptr -8
 y1_QuitLoadSave= word ptr -6
 x1_QuitLoadSave= word ptr -4
 itr_save_game_count= word ptr -2
-_DI_leave_screen = di
+leave_screen = di
 _SI_itr_save_slot_fields = si
 push    bp
 mov     bp, sp
 sub     sp, 50h
 push    _SI_itr_save_slot_fields
-push    _DI_leave_screen
+push    leave_screen
 push    [_screen_seg]
 xor     ax, ax
 push    ax
@@ -73372,7 +73384,7 @@ call    LBX_Reload_Next
 add     sp, 6
 mov     [_selection_marker_seg], ax
 mov     [screen_changed], e_ST_FALSE
-xor     _DI_leave_screen, _DI_leave_screen
+xor     leave_screen, leave_screen
 mov     [bp+first_draw_done_flag], e_ST_FALSE
 cmp     [IDK_previous_screen], scr_Settings_Screen
 jz      short loc_3DCE6
@@ -73585,7 +73597,7 @@ call    Add_Hidden_Field
 add     sp, 0Ch
 mov     [_settings_button], ax
 mov     [selected_load_game_slot_idx], e_ST_UNDEFINED
-xor     _DI_leave_screen, _DI_leave_screen
+xor     leave_screen, leave_screen
 mov     ax, 1
 push    ax
 mov     ax, seg stub050
@@ -73638,8 +73650,8 @@ mov     ax, [bp+input_field_idx]
 cmp     ax, [bp+hotkey_idx_ESC]
 jnz     short loc_3DF04
 loc_3DEFC:
-mov     _DI_leave_screen, e_ST_TRUE
-call    SND_Empty_Fn
+mov     leave_screen, e_ST_TRUE
+call    Play_Standard_Click_MGC
 loc_3DF04:
 mov     ax, [bp+input_field_idx]
 cmp     ax, [_load_button]
@@ -73651,7 +73663,7 @@ push    [selected_load_game_slot_idx]
 push    cs
 call    near ptr GAME_WizardsLaunch__WIP
 pop     cx
-mov     _DI_leave_screen, 1
+mov     leave_screen, 1
 loc_3DF25:
 mov     ax, [bp+input_field_idx]
 cmp     ax, [_settings_button]
@@ -73659,9 +73671,9 @@ jnz     short loc_3DF41
 call    Deactivate_Help_List
 call    j_Settings_Screen
 mov     [g_GUI_MainScreenJump], 1
-mov     _DI_leave_screen, 1
+mov     leave_screen, 1
 loc_3DF41:
-or      _DI_leave_screen, _DI_leave_screen
+or      leave_screen, leave_screen
 jnz     short loc_3DF75
 nop
 push    cs
@@ -73682,13 +73694,13 @@ push    ax
 call    Release_Time
 pop     cx
 loc_3DF75:
-or      _DI_leave_screen, _DI_leave_screen
+or      leave_screen, leave_screen
 jnz     short @@OnLeave_LoadScreen
 jmp     loc_3DEA2
 @@OnLeave_LoadScreen:
 call    Deactivate_Auto_Function
 call    Deactivate_Help_List
-pop     _DI_leave_screen
+pop     leave_screen
 pop     _SI_itr_save_slot_fields
 mov     sp, bp
 pop     bp
@@ -73738,7 +73750,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -73776,7 +73788,7 @@ imul    dx
 add     ax, 47
 push    ax
 push    _DI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, _SI_itr_save_game_count
 shl     bx, 1
@@ -73807,7 +73819,7 @@ imul    dx
 add     ax, 46
 push    ax
 push    _DI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_3E0B9
 @@NaySelectedSave:
@@ -73866,7 +73878,7 @@ push    ax
 mov     ax, 43
 loc_3E114:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [auto_input_field_idx]
 cmp     ax, [_settings_button]
@@ -73883,7 +73895,7 @@ push    ax
 mov     ax, 172
 loc_3E13E:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [selected_load_game_slot_idx], 0
 jl      short loc_3E17A
@@ -73902,7 +73914,7 @@ push    ax
 mov     ax, 83
 loc_3E16F:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_3E18E
 loc_3E17A:
@@ -73911,7 +73923,7 @@ mov     ax, 171
 push    ax
 mov     ax, 83
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 loc_3E18E:
 push    [_ok_inactive_seg]
@@ -73919,14 +73931,14 @@ mov     ax, 171
 push    ax
 mov     ax, 231
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [_save_inactive_seg]
 mov     ax, 171
 push    ax
 mov     ax, 122
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+color_array]
 push    ax
@@ -74437,7 +74449,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -74516,7 +74528,7 @@ xor     ax, ax
 push    ax
 mov     ax, 165
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Auto_Input
 mov     [auto_input_field_idx], ax
@@ -74535,7 +74547,7 @@ mov     ax, 39
 push    ax
 mov     ax, 251
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors1]
 push    ax
@@ -74579,7 +74591,7 @@ mov     ax, 40
 push    ax
 mov     ax, 252
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors1]
 push    ax
@@ -74628,7 +74640,7 @@ mov     ax, 66
 push    ax
 mov     ax, 251
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors1]
 push    ax
@@ -74672,7 +74684,7 @@ mov     ax, 67
 push    ax
 mov     ax, 252
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors1]
 push    ax
@@ -74721,7 +74733,7 @@ mov     ax, 93
 push    ax
 mov     ax, 251
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors1]
 push    ax
@@ -74765,7 +74777,7 @@ mov     ax, 94
 push    ax
 mov     ax, 252
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors1]
 push    ax
@@ -74814,7 +74826,7 @@ mov     ax, 120
 push    ax
 mov     ax, 251
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors1]
 push    ax
@@ -74858,7 +74870,7 @@ mov     ax, 121
 push    ax
 mov     ax, 252
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors1]
 push    ax
@@ -75289,14 +75301,14 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_NewG_RgtOverlay@]
 mov     ax, 17
 push    ax
 mov     ax, 165
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 5
 push    ax
@@ -75513,7 +75525,7 @@ mov     ax, 10
 push    ax
 mov     ax, 24
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 loc_3F035:
 mov     ax, 15
@@ -75540,7 +75552,7 @@ add     ax, 27
 push    ax
 mov     ax, 169
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+Shadow_Colors]
 push    ax
@@ -75593,7 +75605,7 @@ add     ax, 28
 push    ax
 mov     ax, 170
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+Shadow_Colors]
 push    ax
@@ -75667,7 +75679,7 @@ add     ax, 27
 push    ax
 mov     ax, 245
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+Shadow_Colors]
 push    ax
@@ -75720,7 +75732,7 @@ add     ax, 28
 push    ax
 mov     ax, 246
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+Shadow_Colors]
 push    ax
@@ -76274,14 +76286,14 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_NewG_RgtOverlay@]
 mov     ax, 17
 push    ax
 mov     ax, 181
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 5
 push    ax
@@ -76307,7 +76319,7 @@ mov     ax, 10
 push    ax
 mov     ax, 24
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 15
 push    ax
@@ -76652,14 +76664,14 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_NewG_RgtOverlay@]
 xor     ax, ax
 push    ax
 mov     ax, 158
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 5
 push    ax
@@ -76685,7 +76697,7 @@ mov     ax, 10
 push    ax
 mov     ax, 24
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 0Fh
 push    ax
@@ -76744,7 +76756,7 @@ push    [m_spellbook_pict_segs+bx]
 mov     ax, 135
 push    ax
 push    di
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     di, 8
 inc     itr
@@ -76762,7 +76774,7 @@ push    [(m_spellbook_pict_segs+6)+bx]
 mov     ax, 135
 push    ax
 push    di
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     di, 8
 inc     itr
@@ -76780,7 +76792,7 @@ push    [(m_spellbook_pict_segs+0Ch)+bx]
 mov     ax, 135
 push    ax
 push    di
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     di, 8
 inc     itr
@@ -76798,7 +76810,7 @@ push    [(m_spellbook_pict_segs+12h)+bx]
 mov     ax, 135
 push    ax
 push    di
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     di, 8
 inc     itr
@@ -76816,7 +76828,7 @@ push    [(m_spellbook_pict_segs+18h)+bx]
 mov     ax, 135
 push    ax
 push    di
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     di, 8
 inc     itr
@@ -77398,21 +77410,21 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_NewG_RgtOverlay@]
 mov     ax, 18
 push    ax
 mov     ax, 164
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [m_shared_pict_segs]
 mov     ax, 34
 push    ax
 mov     ax, 208
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 5
 push    ax
@@ -77438,7 +77450,7 @@ mov     ax, 10
 push    ax
 mov     ax, 24
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 0Fh
 push    ax
@@ -77500,7 +77512,7 @@ push    [m_spellbook_pict_segs+bx]
 mov     ax, 135
 push    ax
 push    [bp+BookBinder_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+BookBinder_Left], 8
 inc     itr
@@ -77518,7 +77530,7 @@ push    [(m_spellbook_pict_segs+6)+bx]
 mov     ax, 135
 push    ax
 push    [bp+BookBinder_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+BookBinder_Left], 8
 inc     itr
@@ -77536,7 +77548,7 @@ push    [(m_spellbook_pict_segs+0Ch)+bx]
 mov     ax, 135
 push    ax
 push    [bp+BookBinder_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+BookBinder_Left], 8
 inc     itr
@@ -77554,7 +77566,7 @@ push    [(m_spellbook_pict_segs+12h)+bx]
 mov     ax, 135
 push    ax
 push    [bp+BookBinder_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+BookBinder_Left], 8
 inc     itr
@@ -77572,7 +77584,7 @@ push    [(m_spellbook_pict_segs+18h)+bx]
 mov     ax, 135
 push    ax
 push    [bp+BookBinder_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+BookBinder_Left], 8
 inc     itr
@@ -78027,7 +78039,7 @@ push    [m_spellbook_pict_segs+bx]
 mov     ax, 135
 push    ax
 push    IDK
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     IDK, 8
 inc     _SI_itr
@@ -78050,7 +78062,7 @@ push    [m_spellbook_pict_segs+bx]
 mov     ax, 135
 push    ax
 push    IDK
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     IDK, 8
 inc     _SI_itr
@@ -79042,7 +79054,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     al, [_players.wizard_id]
 cbw
@@ -79053,7 +79065,7 @@ mov     ax, 10
 push    ax
 mov     ax, 24
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -79361,7 +79373,7 @@ mov     cl, 3
 shl     ax, cl
 add     ax, 197
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, itr
 shl     bx, 1
@@ -79371,7 +79383,7 @@ push    [m_spellbook_pict_segs+bx]
 mov     ax, 135
 push    ax
 push    [bp+bookshelf_start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+bookshelf_start_x], 8
 inc     itr
@@ -79393,7 +79405,7 @@ mov     cl, 3
 shl     ax, cl
 add     ax, 197
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, itr
 shl     bx, 1
@@ -79403,7 +79415,7 @@ push    [(m_spellbook_pict_segs+12h)+bx]
 mov     ax, 135
 push    ax
 push    [bp+bookshelf_start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+bookshelf_start_x], 8
 inc     itr
@@ -79425,7 +79437,7 @@ mov     cl, 3
 shl     ax, cl
 add     ax, 197
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, itr
 shl     bx, 1
@@ -79435,7 +79447,7 @@ push    [(m_spellbook_pict_segs+18h)+bx]
 mov     ax, 135
 push    ax
 push    [bp+bookshelf_start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+bookshelf_start_x], 8
 inc     itr
@@ -79457,7 +79469,7 @@ mov     cl, 3
 shl     ax, cl
 add     ax, 197
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, itr
 shl     bx, 1
@@ -79467,7 +79479,7 @@ push    [(m_spellbook_pict_segs+0Ch)+bx]
 mov     ax, 135
 push    ax
 push    [bp+bookshelf_start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+bookshelf_start_x], 8
 inc     itr
@@ -79489,7 +79501,7 @@ mov     cl, 3
 shl     ax, cl
 add     ax, 197
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, itr
 shl     bx, 1
@@ -79499,7 +79511,7 @@ push    [(m_spellbook_pict_segs+6)+bx]
 mov     ax, 135
 push    ax
 push    [bp+bookshelf_start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+bookshelf_start_x], 8
 inc     itr
@@ -79523,7 +79535,7 @@ push    ax
 mov     ax, 252
 loc_413BF:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_413ED
 loc_413CA:
@@ -79532,7 +79544,7 @@ mov     ax, 182
 push    ax
 mov     ax, 252
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [bp+Mouse_Focus_Control]
 cmp     ax, [_ok_button]
@@ -79750,7 +79762,7 @@ mov     dx, 39
 imul    dx
 add     ax, 165
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     loc_4177A
 loc_415FF:
@@ -80001,7 +80013,7 @@ add     ax, 6
 push    ax
 mov     ax, 254
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     loc_4194C
 loc_41846:
@@ -81428,21 +81440,21 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_NewG_RgtOverlay@]
 mov     ax, 18
 push    ax
 mov     ax, 181
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [m_shared_pict_segs+6]
 mov     ax, 180
 push    ax
 mov     ax, 196
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -81513,7 +81525,7 @@ push    [m_spellbook_pict_segs+bx]
 mov     ax, 135
 push    ax
 push    x_start
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     x_start, 8
 inc     itr
@@ -81531,7 +81543,7 @@ push    [(m_spellbook_pict_segs+12h)+bx]
 mov     ax, 135
 push    ax
 push    x_start
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     x_start, 8
 inc     itr
@@ -81549,7 +81561,7 @@ push    [(m_spellbook_pict_segs+18h)+bx]
 mov     ax, 135
 push    ax
 push    x_start
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     x_start, 8
 inc     itr
@@ -81567,7 +81579,7 @@ push    [(m_spellbook_pict_segs+0Ch)+bx]
 mov     ax, 135
 push    ax
 push    x_start
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     x_start, 8
 inc     itr
@@ -81585,7 +81597,7 @@ push    [(m_spellbook_pict_segs+6)+bx]
 mov     ax, 135
 push    ax
 push    x_start
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     x_start, 8
 inc     itr
@@ -81609,7 +81621,7 @@ push    ax
 mov     ax, 252
 loc_426A5:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_426D3
 loc_426B0:
@@ -81618,7 +81630,7 @@ mov     ax, 182
 push    ax
 mov     ax, 252
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [auto_input_field_idx]
 cmp     ax, [_ok_button]
@@ -81858,7 +81870,7 @@ mov     ax, 10
 push    ax
 mov     ax, 24
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, [NEWG_SpellSel_Realm]
 shl     bx, 1
@@ -81997,7 +82009,7 @@ add     bx, ax
 push    [word ptr bx]
 mov     ax, 167
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+RP_Selection_Count], 0
 xor     itr, itr
@@ -82098,7 +82110,7 @@ mov     dx, 74
 imul    dx
 add     ax, 169
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 dec     [spellpicks_count]
 jmp     short loc_42B3C
@@ -82268,7 +82280,7 @@ add     bx, ax
 push    [word ptr bx]
 mov     ax, 167
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+RP_Selection_Count], 0
 xor     itr, itr
@@ -82369,7 +82381,7 @@ mov     dx, 74
 imul    dx
 add     ax, 169
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 dec     [spellpicks_count]
 jmp     short loc_42DC7
@@ -82539,7 +82551,7 @@ add     bx, ax
 push    [word ptr bx]
 mov     ax, 167
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+RP_Selection_Count], 0
 xor     itr, itr
@@ -82640,7 +82652,7 @@ mov     dx, 74
 imul    dx
 add     ax, 169
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 dec     [spellpicks_count]
 jmp     short loc_43052
@@ -83370,7 +83382,7 @@ mov     ax, 67
 push    ax
 mov     ax, 75
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 3
 push    ax
@@ -98090,7 +98102,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+buffer]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, [bp+city_name_idx]
 mov     dx, 14
@@ -98142,7 +98154,7 @@ add     dx, ax
 push    dx
 push    [word ptr bp+city_record+2]
 push    [word ptr bp+city_record]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 pop     cityname_buffer
 pop     itr_cities
@@ -101735,7 +101747,7 @@ add     ax, si
 add     ax, 0Ah
 push    ax
 push    [message_box_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset UU_COL_ConfirmShadows
 push    ax
@@ -101934,7 +101946,7 @@ push    ax
 call    Assign_Auto_Function
 add     sp, 6
 mov     [bp+Unused_Local], 0
-call    SND_Empty_Fn
+call    Play_Standard_Click_MGC
 loc_4D9E4:
 call    Wait_For_Input
 call    Restore_Alias_Colors
@@ -102077,7 +102089,7 @@ add     ax, si
 add     ax, 10
 push    ax
 push    [message_box_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     si
 pop     bp
@@ -103893,7 +103905,7 @@ push    ax
 mov     ax, [message_box_x]
 add     ax, -17h
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 loc_4ED08:
 call    Reset_Window
@@ -103932,7 +103944,7 @@ add     ax, di
 add     ax, si
 add     ax, 0Ch
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [IMG_GUI_Dialog_Pic@], 0
 jz      short loc_4EDA6
@@ -104454,7 +104466,7 @@ mov     ax, [message_box_x]
 add     ax, [UU_GUI_Familiar_IMGLeft+bx]
 dec     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Reset_Window
 xor     ax, ax
@@ -104486,7 +104498,7 @@ push    [message_box_y]
 mov     ax, si
 inc     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [IMG_GUI_Dialog_Pic@], 0
 jz      short loc_4F2FC
@@ -117246,7 +117258,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Apply_Palette
 call    Copy_Off_To_Back
@@ -117641,4 +117653,4 @@ pop     bp
 retf
 endp Draw_Hall_Of_Fame_Screen ; sp-analysis failed
 ends ovr061
-end start
+end STARTX

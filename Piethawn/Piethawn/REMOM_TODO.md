@@ -6,9 +6,9 @@ Each line: our name (IDA) — id(s) and IDA address(es) — mom131 name and sour
 Left out: ids with a `skip` entry in `mom131_name_sync/reconcile.json` (main).
 Hand-off instructions: `REMOM_TODO.part1.agent.md`, `REMOM_TODO.part2.agent.md`, `REMOM_TODO.part3.agent.md`.
 
-- Part 1. ReMoM has only the id comment, no code: 170 (WZD-only 77, shared 89, MGC-only 4)
-- Part 2. No ReMoM id at all: 127 (WZD-only 78, shared 49)
-- Part 3. AIL.ASM, no ReMoM id: 0 (the sync report counts these in no-remom; listed only when the .MAP is current)
+- Part 1. ReMoM has only the id comment, no code: 163 (WZD-only 72, shared 87, MGC-only 4)
+- Part 2. No ReMoM id at all: 117 (WZD-only 75, shared 42)
+- Part 3. AIL.ASM, no ReMoM id: 96 (the sync report counts these in no-remom; listed only when the .MAP is current)
 
 ## Part 1. ReMoM has only the id comment, no code
 
@@ -16,45 +16,45 @@ Write the function under its comment.
 
 ### src/magic/NEWGAME.C (3)
 
-- [ ] **Load_Screen** — `MGC o050p03` 3DA3:0176 — mom131 `Screen_Load_Game` `src/magic/NEWGAME.C:308` — ReMoM comment `MoM/src/NewGame.c:1624`
-- [ ] **Load_Screen_Draw** — `MGC o050p04` 3DA3:055C — mom131 `LoadGame_Redraw` `src/magic/NEWGAME.C:417` — ReMoM comment `MoM/src/NewGame.c:1627`
-- [ ] **Set_Load_Screen_Help_List_MGC** — `MGC o050p28` 3DA3:5988 — mom131 `Help_Load_LoadGame` `src/magic/NEWGAME.C:2499` — ReMoM comment `MoM/src/NewGame.c:6053`
+- [ ] **Load_Screen** — `MGC o050p03` 3DA3:0176 — mom131 `Screen_Load_Game` `src/magic/NEWGAME.C:308` — ReMoM comment `MoM/src/NewGame.c:1629`
+- [ ] **Load_Screen_Draw** — `MGC o050p04` 3DA3:055C — mom131 `LoadGame_Redraw` `src/magic/NEWGAME.C:417` — ReMoM comment `MoM/src/NewGame.c:1632`
+- [ ] **Set_Load_Screen_Help_List_MGC** — `MGC o050p28` 3DA3:5988 — mom131 `Help_Load_LoadGame` `src/magic/NEWGAME.C:2499` — ReMoM comment `MoM/src/NewGame.c:5665`
 
 ### src/magic/WORLDGEN.C (1)
 
-- [ ] **UU_UNIT_RandomRacial** — `MGC o051p18` 4358:3CC7 — mom131 `Pick_Creature_Of_Realm` `src/magic/WORLDGEN.C:1629` — ReMoM comment `MoM/src/MAPGEN.c:3684`
+- [ ] **UU_UNIT_RandomRacial** — `MGC o051p18` 4358:3CC7 — mom131 `Pick_Creature_Of_Realm` `src/magic/WORLDGEN.C:1629` — ReMoM comment `MoM/src/MAPGEN.c:3102`
 
 ### src/wizards/AIORDERS.C (25)
 
-- [ ] **sub_F48F0** — `WZD o162p01` F48F:0000 — mom131 `AI_Stack_Release` `src/wizards/AIORDERS.C:96` — ReMoM comment `MoM/src/AIMOVE.c:5876`
-- [ ] **sub_F49E3** — `WZD o162p02` F48F:00F3 — mom131 `AI_Stack_Order_Purify` `src/wizards/AIORDERS.C:118` — ReMoM comment `MoM/src/AIMOVE.c:5879`
-- [ ] **NIU_IDK_AI_Stack_SeekTransport** — `WZD o162p03` F48F:01AE — mom131 `AI_Stack_Order_Wait` `src/wizards/AIORDERS.C:135` — ReMoM comment `MoM/src/AIMOVE.c:5882`
-- [ ] **sub_F4B96** — `WZD o162p04` F48F:02A6 — mom131 `AI_Stack_Order_Meld_Or_Patrol` `src/wizards/AIORDERS.C:158` — ReMoM comment `MoM/src/AIMOVE.c:5885`
-- [ ] **sub_F4C89** — `WZD o162p05` F48F:0399 — mom131 `AI_Stack_Order_Patrol_All` `src/wizards/AIORDERS.C:180` — ReMoM comment `MoM/src/AIMOVE.c:5888`
-- [ ] **sub_F4D32** — `WZD o162p06` F48F:0442 — mom131 `AI_Stack_Order_Plane_Shift` `src/wizards/AIORDERS.C:196` — ReMoM comment `MoM/src/AIMOVE.c:5891`
-- [ ] **sub_F4E28** — `WZD o162p07` F48F:0538 — mom131 `AI_Stack_Order_Settlers_Go` `src/wizards/AIORDERS.C:220` — ReMoM comment `MoM/src/AIMOVE.c:5894`
-- [ ] **sub_F5025** — `WZD o162p08` F48F:0735 — mom131 `AI_Stack_Order_Send_N` `src/wizards/AIORDERS.C:259` — ReMoM comment `MoM/src/AIMOVE.c:5897`
-- [ ] **sub_F514D** — `WZD o162p09` F48F:085D — mom131 `AI_Stack_Order_Send_Water_Capable` `src/wizards/AIORDERS.C:288` — ReMoM comment `MoM/src/AIMOVE.c:5900`
-- [ ] **sub_F528F** — `WZD o162p10` F48F:099F — mom131 `AI_Stack_Order_Settler_Escort` `src/wizards/AIORDERS.C:314` — ReMoM comment `MoM/src/AIMOVE.c:5903`
-- [ ] **sub_F5432** — `WZD o162p11` F48F:0B42 — mom131 `AI_Stack_Order_Send_Combat_N` `src/wizards/AIORDERS.C:348` — ReMoM comment `MoM/src/AIMOVE.c:5906`
-- [ ] **sub_F57AF** — `WZD o162p13` F48F:0EBF — mom131 `AI_Stack_Order_Engineers_Go` `src/wizards/AIORDERS.C:413` — ReMoM comment `MoM/src/AIMOVE.c:5997`
-- [ ] **sub_F58D2** — `WZD o162p14` F48F:0FE2 — mom131 `AI_Stack_Order_Disembark` `src/wizards/AIORDERS.C:437` — ReMoM comment `MoM/src/AIMOVE.c:6000`
-- [ ] **sub_F59DA** — `WZD o162p15` F48F:10EA — mom131 `AI_Stack_Order_Fill_To_9` `src/wizards/AIORDERS.C:460` — ReMoM comment `MoM/src/AIMOVE.c:6003`
-- [ ] **sub_F5B56** — `WZD o162p16` F48F:1266 — mom131 `AI_Stack_Order_Meld_Plus_Escort` `src/wizards/AIORDERS.C:490` — ReMoM comment `MoM/src/AIMOVE.c:6006`
-- [ ] **sub_F5D73** — `WZD o162p17` F48F:1483 — mom131 `AI_Stack_Order_Build_Road` `src/wizards/AIORDERS.C:532` — ReMoM comment `MoM/src/AIMOVE.c:6009`
-- [ ] **sub_F5EBF** — `WZD o162p18` F48F:15CF — mom131 `AI_Stack_Order_Send_NonSettlers_N` `src/wizards/AIORDERS.C:558` — ReMoM comment `MoM/src/AIMOVE.c:6012`
-- [ ] **sub_F64C2** — `WZD o162p24` F48F:1BD2 — mom131 `AI_Find_Unclaimed_Landmass_Tile` `src/wizards/AIORDERS.C:754` — ReMoM comment `MoM/src/AIMOVE.c:6214`
-- [ ] **sub_F671D** — `WZD o162p25` F48F:1E2D — mom131 `AI_Tile_Enemy_Strength` `src/wizards/AIORDERS.C:817` — ReMoM comment `MoM/src/AIMOVE.c:6217`
-- [ ] **IDK_Check_Enemy_Stack_Landmass_sub_F689A** — `WZD o162p26` F48F:1FAA — mom131 `AI_Enemy_Stack_On_Landmass` `src/wizards/AIORDERS.C:836` — ReMoM comment `MoM/src/AIMOVE.c:6220`
-- [ ] **NIU_IDK_Landmass_Eval_sub_F68C9** — `WZD o162p27` F48F:1FD9 — mom131 `AI_Find_City_For_Node_Spirit` `src/wizards/AIORDERS.C:849` — ReMoM comment `MoM/src/AIMOVE.c:6223`
-- [ ] **NIU_IDK_Landmass_Eval_Nodes_sub_F69A6** — `WZD o162p28` F48F:20B6 — mom131 `AI_Landmass_Has_Free_Node` `src/wizards/AIORDERS.C:873` — ReMoM comment `MoM/src/AIMOVE.c:6226`
-- [ ] **sub_F6CAB** — `WZD o162p29` F48F:23BB — mom131 `AI_Find_Landing_Tile` `src/wizards/AIORDERS.C:916` — ReMoM comment `MoM/src/AIMOVE.c:6229`
-- [ ] **sub_F6E1A** — `WZD o162p30` F48F:252A — mom131 `AI_Stack_Unit_Count` `src/wizards/AIORDERS.C:959` — ReMoM comment `MoM/src/AIMOVE.c:6232`
-- [ ] **sub_F6EBF** — `WZD o162p31` F48F:25CF — mom131 `AI_Units_Near_Tile` `src/wizards/AIORDERS.C:978` — ReMoM comment `MoM/src/AIMOVE.c:6235`
+- [ ] **sub_F48F0** — `WZD o162p01` F48F:0000 — mom131 `AI_Stack_Release` `src/wizards/AIORDERS.C:96` — ReMoM comment `MoM/src/AIMOVE.c:5781`
+- [ ] **sub_F49E3** — `WZD o162p02` F48F:00F3 — mom131 `AI_Stack_Order_Purify` `src/wizards/AIORDERS.C:118` — ReMoM comment `MoM/src/AIMOVE.c:5784`
+- [ ] **NIU_IDK_AI_Stack_SeekTransport** — `WZD o162p03` F48F:01AE — mom131 `AI_Stack_Order_Wait` `src/wizards/AIORDERS.C:135` — ReMoM comment `MoM/src/AIMOVE.c:5787`
+- [ ] **sub_F4B96** — `WZD o162p04` F48F:02A6 — mom131 `AI_Stack_Order_Meld_Or_Patrol` `src/wizards/AIORDERS.C:158` — ReMoM comment `MoM/src/AIMOVE.c:5790`
+- [ ] **sub_F4C89** — `WZD o162p05` F48F:0399 — mom131 `AI_Stack_Order_Patrol_All` `src/wizards/AIORDERS.C:180` — ReMoM comment `MoM/src/AIMOVE.c:5793`
+- [ ] **sub_F4D32** — `WZD o162p06` F48F:0442 — mom131 `AI_Stack_Order_Plane_Shift` `src/wizards/AIORDERS.C:196` — ReMoM comment `MoM/src/AIMOVE.c:5796`
+- [ ] **sub_F4E28** — `WZD o162p07` F48F:0538 — mom131 `AI_Stack_Order_Settlers_Go` `src/wizards/AIORDERS.C:220` — ReMoM comment `MoM/src/AIMOVE.c:5799`
+- [ ] **sub_F5025** — `WZD o162p08` F48F:0735 — mom131 `AI_Stack_Order_Send_N` `src/wizards/AIORDERS.C:259` — ReMoM comment `MoM/src/AIMOVE.c:5802`
+- [ ] **sub_F514D** — `WZD o162p09` F48F:085D — mom131 `AI_Stack_Order_Send_Water_Capable` `src/wizards/AIORDERS.C:288` — ReMoM comment `MoM/src/AIMOVE.c:5805`
+- [ ] **sub_F528F** — `WZD o162p10` F48F:099F — mom131 `AI_Stack_Order_Settler_Escort` `src/wizards/AIORDERS.C:314` — ReMoM comment `MoM/src/AIMOVE.c:5808`
+- [ ] **sub_F5432** — `WZD o162p11` F48F:0B42 — mom131 `AI_Stack_Order_Send_Combat_N` `src/wizards/AIORDERS.C:348` — ReMoM comment `MoM/src/AIMOVE.c:5811`
+- [ ] **sub_F57AF** — `WZD o162p13` F48F:0EBF — mom131 `AI_Stack_Order_Engineers_Go` `src/wizards/AIORDERS.C:413` — ReMoM comment `MoM/src/AIMOVE.c:5902`
+- [ ] **sub_F58D2** — `WZD o162p14` F48F:0FE2 — mom131 `AI_Stack_Order_Disembark` `src/wizards/AIORDERS.C:437` — ReMoM comment `MoM/src/AIMOVE.c:5905`
+- [ ] **sub_F59DA** — `WZD o162p15` F48F:10EA — mom131 `AI_Stack_Order_Fill_To_9` `src/wizards/AIORDERS.C:460` — ReMoM comment `MoM/src/AIMOVE.c:5908`
+- [ ] **sub_F5B56** — `WZD o162p16` F48F:1266 — mom131 `AI_Stack_Order_Meld_Plus_Escort` `src/wizards/AIORDERS.C:490` — ReMoM comment `MoM/src/AIMOVE.c:5911`
+- [ ] **sub_F5D73** — `WZD o162p17` F48F:1483 — mom131 `AI_Stack_Order_Build_Road` `src/wizards/AIORDERS.C:532` — ReMoM comment `MoM/src/AIMOVE.c:5914`
+- [ ] **sub_F5EBF** — `WZD o162p18` F48F:15CF — mom131 `AI_Stack_Order_Send_NonSettlers_N` `src/wizards/AIORDERS.C:558` — ReMoM comment `MoM/src/AIMOVE.c:5917`
+- [ ] **sub_F64C2** — `WZD o162p24` F48F:1BD2 — mom131 `AI_Find_Unclaimed_Landmass_Tile` `src/wizards/AIORDERS.C:754` — ReMoM comment `MoM/src/AIMOVE.c:6119`
+- [ ] **sub_F671D** — `WZD o162p25` F48F:1E2D — mom131 `AI_Tile_Enemy_Strength` `src/wizards/AIORDERS.C:817` — ReMoM comment `MoM/src/AIMOVE.c:6122`
+- [ ] **IDK_Check_Enemy_Stack_Landmass_sub_F689A** — `WZD o162p26` F48F:1FAA — mom131 `AI_Enemy_Stack_On_Landmass` `src/wizards/AIORDERS.C:836` — ReMoM comment `MoM/src/AIMOVE.c:6125`
+- [ ] **NIU_IDK_Landmass_Eval_sub_F68C9** — `WZD o162p27` F48F:1FD9 — mom131 `AI_Find_City_For_Node_Spirit` `src/wizards/AIORDERS.C:849` — ReMoM comment `MoM/src/AIMOVE.c:6128`
+- [ ] **NIU_IDK_Landmass_Eval_Nodes_sub_F69A6** — `WZD o162p28` F48F:20B6 — mom131 `AI_Landmass_Has_Free_Node` `src/wizards/AIORDERS.C:873` — ReMoM comment `MoM/src/AIMOVE.c:6131`
+- [ ] **sub_F6CAB** — `WZD o162p29` F48F:23BB — mom131 `AI_Find_Landing_Tile` `src/wizards/AIORDERS.C:916` — ReMoM comment `MoM/src/AIMOVE.c:6134`
+- [ ] **sub_F6E1A** — `WZD o162p30` F48F:252A — mom131 `AI_Stack_Unit_Count` `src/wizards/AIORDERS.C:959` — ReMoM comment `MoM/src/AIMOVE.c:6137`
+- [ ] **sub_F6EBF** — `WZD o162p31` F48F:25CF — mom131 `AI_Units_Near_Tile` `src/wizards/AIORDERS.C:978` — ReMoM comment `MoM/src/AIMOVE.c:6140`
 
 ### src/wizards/AITURN.C (1)
 
-- [ ] **sub_D405F** — `WZD o145p09` D208:1FDF — mom131 `AI_Pick_Min_Landmass_Unused` `src/wizards/AITURN.C:658` — ReMoM comment `MoM/src/AIDUDES.c:1724`
+- [ ] **sub_D405F** — `WZD o145p09` D208:1FDF — mom131 `AI_Pick_Min_Landmass_Unused` `src/wizards/AITURN.C:658` — ReMoM comment `MoM/src/AIDUDES.c:1696`
 
 ### src/wizards/ANIMEMS.ASM (1)
 
@@ -62,19 +62,19 @@ Write the function under its comment.
 
 ### src/wizards/ARMYLIST.C (1)
 
-- [ ] **NX_IDK_ArmlyIst_PrintParagraph** — `WZD o066p11` 585E:14C9 — mom131 `ArmyList_Print_Hyphenated` `src/wizards/ARMYLIST.C:726` — ReMoM comment `MoM/src/ArmyList.c:1142`
+- [ ] **NX_IDK_ArmlyIst_PrintParagraph** — `WZD o066p11` 585E:14C9 — mom131 `ArmyList_Print_Hyphenated` `src/wizards/ARMYLIST.C:726` — ReMoM comment `MoM/src/ArmyList.c:1148`
 
 ### src/wizards/ASSETS.C (9)
 
-- [ ] **fxn_o52p07** — `WZD o052p07` 45FC:0AEF — mom131 `Load_Removed_0aef` `src/wizards/ASSETS.C:494` — ReMoM comment `MoM/src/LOADER.c:749`
-- [ ] **fxn_o52p08** — `WZD o052p08` 45FC:0AF4 — mom131 `Load_Removed_0af4` `src/wizards/ASSETS.C:499` — ReMoM comment `MoM/src/LOADER.c:752`
-- [ ] **fxn_o52p09** — `WZD o052p09` 45FC:0AF9 — mom131 `Load_Removed_0af9` `src/wizards/ASSETS.C:504` — ReMoM comment `MoM/src/LOADER.c:755`
-- [ ] **fxn_o52p10** — `WZD o052p10` 45FC:0AFE — mom131 `Load_Removed_0afe` `src/wizards/ASSETS.C:509` — ReMoM comment `MoM/src/LOADER.c:758`
-- [ ] **fxn_o52p11** — `WZD o052p11` 45FC:0B03 — mom131 `Load_Removed_0b03` `src/wizards/ASSETS.C:514` — ReMoM comment `MoM/src/LOADER.c:761`
-- [ ] **fxn_o52p12** — `WZD o052p12` 45FC:0B08 — mom131 `Load_Removed_0b08` `src/wizards/ASSETS.C:519` — ReMoM comment `MoM/src/LOADER.c:764`
-- [ ] **fxn_o52p18** — `WZD o052p18` 45FC:0B99 — mom131 `Load_Removed_0b99` `src/wizards/ASSETS.C:553` — ReMoM comment `MoM/src/LOADER.c:850`
-- [ ] **UU_WrldDatBuf_Reset** — `WZD o052p21` 45FC:0BC9 — mom131 `World_Rest_Reset` `src/wizards/ASSETS.C:570` — ReMoM comment `MoM/src/LOADER.c:882`
-- [ ] **fxn_o52p24** — `WZD o052p24` 45FC:1046 — mom131 `Load_Removed_1046` `src/wizards/ASSETS.C:644` — ReMoM comment `MoM/src/LOADER.c:1170`
+- [ ] **fxn_o52p07** — `WZD o052p07` 45FC:0AEF — mom131 `Load_Removed_0aef` `src/wizards/ASSETS.C:494` — ReMoM comment `MoM/src/LOADER.c:733`
+- [ ] **fxn_o52p08** — `WZD o052p08` 45FC:0AF4 — mom131 `Load_Removed_0af4` `src/wizards/ASSETS.C:499` — ReMoM comment `MoM/src/LOADER.c:736`
+- [ ] **fxn_o52p09** — `WZD o052p09` 45FC:0AF9 — mom131 `Load_Removed_0af9` `src/wizards/ASSETS.C:504` — ReMoM comment `MoM/src/LOADER.c:739`
+- [ ] **fxn_o52p10** — `WZD o052p10` 45FC:0AFE — mom131 `Load_Removed_0afe` `src/wizards/ASSETS.C:509` — ReMoM comment `MoM/src/LOADER.c:742`
+- [ ] **fxn_o52p11** — `WZD o052p11` 45FC:0B03 — mom131 `Load_Removed_0b03` `src/wizards/ASSETS.C:514` — ReMoM comment `MoM/src/LOADER.c:745`
+- [ ] **fxn_o52p12** — `WZD o052p12` 45FC:0B08 — mom131 `Load_Removed_0b08` `src/wizards/ASSETS.C:519` — ReMoM comment `MoM/src/LOADER.c:748`
+- [ ] **fxn_o52p18** — `WZD o052p18` 45FC:0B99 — mom131 `Load_Removed_0b99` `src/wizards/ASSETS.C:553` — ReMoM comment `MoM/src/LOADER.c:834`
+- [ ] **UU_WrldDatBuf_Reset** — `WZD o052p21` 45FC:0BC9 — mom131 `World_Rest_Reset` `src/wizards/ASSETS.C:570` — ReMoM comment `MoM/src/LOADER.c:862`
+- [ ] **fxn_o52p24** — `WZD o052p24` 45FC:1046 — mom131 `Load_Removed_1046` `src/wizards/ASSETS.C:644` — ReMoM comment `MoM/src/LOADER.c:1146`
 
 ### src/wizards/CITY.C (1)
 
@@ -86,7 +86,7 @@ Write the function under its comment.
 
 ### src/wizards/DIPLOMSG.C (1)
 
-- [ ] **DIPL_sub_72DB6_Draw** — `WZD o086p04` 7269:0BAF — mom131 `Diplo_Offer_Redraw` `src/wizards/DIPLOMSG.C:428` — ReMoM comment `MoM/src/DIPLOMAC.c:159`
+- [ ] **DIPL_sub_72DB6_Draw** — `WZD o086p04` 7269:0BAF — mom131 `Diplo_Offer_Redraw` `src/wizards/DIPLOMSG.C:428` — ReMoM comment `MoM/src/DIPLOMAC.c:160`
 
 ### src/wizards/DIPLOSCR.C (1)
 
@@ -103,18 +103,18 @@ Write the function under its comment.
 
 ### src/wizards/DOSIO.ASM (4)
 
-- [ ] **lbx_open** — `WZD s009p01` 1573:0006 · `MGC s009p01` 14E1:0002 — mom131 `DOS_Open_Read` `src/wizards/DOSIO.ASM:13` — ReMoM comment `MoX/src/MOX_T4.c:440`
-- [ ] **lbx_close** — `WZD s009p02` 1573:0026 · `MGC s009p02` 14E1:0022 — mom131 `DOS_Close` `src/wizards/DOSIO.ASM:26` — ReMoM comment `MoX/src/MOX_T4.c:442`
-- [ ] **lbx_lof** — `WZD s009p04` 1573:0063 · `MGC s009p04` 14E1:005F — mom131 `DOS_File_Length` `src/wizards/DOSIO.ASM:52` — ReMoM comment `MoX/src/MOX_T4.c:453`
-- [ ] **lbx_read_ofst** — `WZD s009p06` 1573:00B9 · `MGC s009p06` 14E1:00B5 — mom131 `DOS_Read_Near` `src/wizards/DOSIO.ASM:87` — ReMoM comment `MoX/src/MOX_T4.c:464`
+- [ ] **lbx_open** — `WZD s009p01` 1573:0006 · `MGC s009p01` 14E1:0002 — mom131 `DOS_Open_Read` `src/wizards/DOSIO.ASM:13` — ReMoM comment `MoX/src/MOX_T4.c:437`
+- [ ] **lbx_close** — `WZD s009p02` 1573:0026 · `MGC s009p02` 14E1:0022 — mom131 `DOS_Close` `src/wizards/DOSIO.ASM:26` — ReMoM comment `MoX/src/MOX_T4.c:439`
+- [ ] **lbx_lof** — `WZD s009p04` 1573:0063 · `MGC s009p04` 14E1:005F — mom131 `DOS_File_Length` `src/wizards/DOSIO.ASM:52` — ReMoM comment `MoX/src/MOX_T4.c:450`
+- [ ] **lbx_read_ofst** — `WZD s009p06` 1573:00B9 · `MGC s009p06` 14E1:00B5 — mom131 `DOS_Read_Near` `src/wizards/DOSIO.ASM:87` — ReMoM comment `MoX/src/MOX_T4.c:461`
 
 ### src/wizards/DRAW.ASM (5)
 
-- [ ] **UU_VGA_CreateColorWave** — `WZD s016p05` 18FC:0389 · `MGC s016p05` 186A:0385 — mom131 `Gradient_Pingpong_Run` `src/wizards/DRAW.ASM:457` — ReMoM comment `MoX/src/Graphics.c:1080`
-- [ ] **UU_VGA_DiagColumns** — `WZD s016p06` 18FC:03C0 · `MGC s016p06` 186A:03BC — mom131 `Gradient_Fill_Remap` `src/wizards/DRAW.ASM:494` — ReMoM comment `MoX/src/Graphics.c:1086`
-- [ ] **Gray_Scale_Fill** — `WZD s016p09` 18FC:0703 · `MGC s016p09` 186A:06FF — mom131 `Gradient_Fill_Shade` `src/wizards/DRAW.ASM:869` — ReMoM comment `MoX/src/Graphics.c:1188`
-- [ ] **UU_VGA_Columns** — `WZD s016p10` 18FC:0930 · `MGC s016p10` 186A:092C — mom131 `Gradient_Fill_Remap2` `src/wizards/DRAW.ASM:1114` — ReMoM comment `MoX/src/Graphics.c:1194`
-- [ ] **UU_VGA_ScrambleRect** — `WZD s016p11` 18FC:0A1A · `MGC s016p11` 186A:0A16 — mom131 `Gradient_Fill_Noise` `src/wizards/DRAW.ASM:1214` — ReMoM comment `MoX/src/Graphics.c:1199`
+- [ ] **UU_VGA_CreateColorWave** — `WZD s016p05` 18FC:0389 · `MGC s016p05` 186A:0385 — mom131 `Gradient_Pingpong_Run` `src/wizards/DRAW.ASM:457` — ReMoM comment `MoX/src/Graphics.c:1058`
+- [ ] **UU_VGA_DiagColumns** — `WZD s016p06` 18FC:03C0 · `MGC s016p06` 186A:03BC — mom131 `Gradient_Fill_Remap` `src/wizards/DRAW.ASM:494` — ReMoM comment `MoX/src/Graphics.c:1064`
+- [ ] **Gray_Scale_Fill** — `WZD s016p09` 18FC:0703 · `MGC s016p09` 186A:06FF — mom131 `Gradient_Fill_Shade` `src/wizards/DRAW.ASM:869` — ReMoM comment `MoX/src/Graphics.c:1166`
+- [ ] **UU_VGA_Columns** — `WZD s016p10` 18FC:0930 · `MGC s016p10` 186A:092C — mom131 `Gradient_Fill_Remap2` `src/wizards/DRAW.ASM:1114` — ReMoM comment `MoX/src/Graphics.c:1172`
+- [ ] **UU_VGA_ScrambleRect** — `WZD s016p11` 18FC:0A1A · `MGC s016p11` 186A:0A16 — mom131 `Gradient_Fill_Noise` `src/wizards/DRAW.ASM:1214` — ReMoM comment `MoX/src/Graphics.c:1177`
 
 ### src/wizards/ECONOMY.C (3)
 
@@ -147,27 +147,25 @@ Write the function under its comment.
 - [ ] **RP_EMM_VGARead_P5** — `WZD s013p24` 16D5:15E6 · `MGC s013p24` 1643:15E2 — mom131 `EMS_Backup_Restore_Buf` `src/wizards/EMSLBX.C:750` — ReMoM comment `MoX/src/EMS/EMS.h:243`
 - [ ] **UU_EMM_LBX_Load2Hnd** — `WZD s013p30` 16D5:178C · `MGC s013p30` 1643:1788 — mom131 `EMS_LBX_Reload_Into_Handle` `src/wizards/EMSLBX.C:824` — ReMoM comment `MoX/src/EMS/EMS.h:261`
 
-### src/wizards/ERROR.C (6)
+### src/wizards/ERROR.C (5)
 
-- [ ] **Exit_With_Size** — `WZD s005p01` 14B5:0002 · `MGC s005p01` 1422:000E — mom131 `Memory_Report_Exit` `src/wizards/ERROR.C:38` — ReMoM comment `MoX/src/EXIT.c:60`
-- [ ] **Exit_With_Value** — `WZD s005p03` 14B5:0165 · `MGC s005p03` 1422:0171 — mom131 `Error_Exit_Code` `src/wizards/ERROR.C:82` — ReMoM comment `MoX/src/EXIT.c:129`
-- [ ] **GAME_EXE_Swap** — `WZD s005p04` 14B5:01AA · `MGC s005p04` 1422:01B6 — mom131 `Exec_Program` `src/wizards/ERROR.C:98` — ReMoM comment `MoX/src/EXIT.c:133`
-- [ ] **Check_Free** — `WZD s005p05` 14B5:0245 · `MGC s005p05` 1422:0251 — mom131 `Mem_Track_Min_Free` `src/wizards/ERROR.C:125` — ReMoM comment `MoX/src/EXIT.c:164`
-- [ ] **UU_VGA_B800Dump** — `WZD s005p06` 14B5:025D · `MGC s005p06` 1422:0269 — mom131 `Error_Exit_Message` `src/wizards/ERROR.C:138` — ReMoM comment `MoX/src/EXIT.c:168`
-- [ ] **UU_VGA_TextModeString** — `WZD s005p07` 14B5:0359 · `MGC s005p07` 1422:0365 — mom131 `Error_Text_Print` `src/wizards/ERROR.C:183` — ReMoM comment `MoX/src/EXIT.c:172`
+- [ ] **Exit_With_Value** — `WZD s005p03` 14B5:0165 · `MGC s005p03` 1422:0171 — mom131 `Error_Exit_Code` `src/wizards/ERROR.C:82` — ReMoM comment `MoX/src/EXIT.c:137`
+- [ ] **GAME_EXE_Swap** — `WZD s005p04` 14B5:01AA · `MGC s005p04` 1422:01B6 — mom131 `Exec_Program` `src/wizards/ERROR.C:98` — ReMoM comment `MoX/src/EXIT.c:141`
+- [ ] **Check_Free** — `WZD s005p05` 14B5:0245 · `MGC s005p05` 1422:0251 — mom131 `Mem_Track_Min_Free` `src/wizards/ERROR.C:125` — ReMoM comment `MoX/src/EXIT.c:172`
+- [ ] **UU_VGA_B800Dump** — `WZD s005p06` 14B5:025D · `MGC s005p06` 1422:0269 — mom131 `Error_Exit_Message` `src/wizards/ERROR.C:138` — ReMoM comment `MoX/src/EXIT.c:176`
+- [ ] **UU_VGA_TextModeString** — `WZD s005p07` 14B5:0359 · `MGC s005p07` 1422:0365 — mom131 `Error_Text_Print` `src/wizards/ERROR.C:183` — ReMoM comment `MoX/src/EXIT.c:180`
 
-### src/wizards/GFX.ASM (10)
+### src/wizards/GFX.ASM (9)
 
-- [ ] **UU_VGA_SlowMosaicFlip** — `WZD s026p02` 1EDD:031B — mom131 `VGA_Present_Dissolve_Slow` `src/wizards/GFX.ASM:228` — ReMoM comment `MoX/src/Video.c:402`
-- [ ] **RP_VGA_CutRight** — `WZD s026p03` 1EDD:04C3 — mom131 `VGA_Present_Wipe_LR` `src/wizards/GFX.ASM:405` — ReMoM comment `MoX/src/Video.c:405`
-- [ ] **UU_VGA_InterleaveOut** — `WZD s026p04` 1EDD:0572 — mom131 `VGA_Interlace_Shift` `src/wizards/GFX.ASM:475` — ReMoM comment `MoX/src/Video.c:408`
-- [ ] **UU_VGA_InterleaveIn** — `WZD s026p05` 1EDD:0605 — mom131 `VGA_Interlace_Fill_Edges` `src/wizards/GFX.ASM:541` — ReMoM comment `MoX/src/Video.c:411`
-- [ ] **UU_VGA_CrossSlideOut** — `WZD s026p06` 1EDD:06B7 — mom131 `VGA_Interlace_Shift_Band` `src/wizards/GFX.ASM:612` — ReMoM comment `MoX/src/Video.c:414`
-- [ ] **UU_VGA_CrossSlideIn** — `WZD s026p07` 1EDD:076A — mom131 `VGA_Interlace_Fill_Band_Edges` `src/wizards/GFX.ASM:686` — ReMoM comment `MoX/src/Video.c:417`
-- [ ] **UU_VGA_SplitCutOut** — `WZD s026p08` 1EDD:0840 — mom131 `VGA_Present_Wipe_Centre` `src/wizards/GFX.ASM:768` — ReMoM comment `MoX/src/Video.c:420`
-- [ ] **UU_VGA_CopyLine** — `WZD s026p09` 1EDD:091A — mom131 `VGA_Reveal_Line` `src/wizards/GFX.ASM:860` — ReMoM comment `MoX/src/Video.c:423`
-- [ ] **UU_VGA_ColWipeLeft** — `WZD s026p12` 1EDD:0B0D — mom131 `VGA_Push_Left_Step` `src/wizards/GFX.ASM:1065` — ReMoM comment `MoX/src/Video.c:477`
-- [ ] **UU_VGA_ColWipeRight** — `WZD s026p13` 1EDD:0BBD — mom131 `VGA_Push_Right_Step` `src/wizards/GFX.ASM:1138` — ReMoM comment `MoX/src/Video.c:480`
+- [ ] **UU_VGA_SlowMosaicFlip** — `WZD s026p02` 1EDD:031B — mom131 `VGA_Present_Dissolve_Slow` `src/wizards/GFX.ASM:228` — ReMoM comment `MoX/src/Video.c:403`
+- [ ] **UU_VGA_InterleaveOut** — `WZD s026p04` 1EDD:0572 — mom131 `VGA_Interlace_Shift` `src/wizards/GFX.ASM:475` — ReMoM comment `MoX/src/Video.c:460`
+- [ ] **UU_VGA_InterleaveIn** — `WZD s026p05` 1EDD:0605 — mom131 `VGA_Interlace_Fill_Edges` `src/wizards/GFX.ASM:541` — ReMoM comment `MoX/src/Video.c:464`
+- [ ] **UU_VGA_CrossSlideOut** — `WZD s026p06` 1EDD:06B7 — mom131 `VGA_Interlace_Shift_Band` `src/wizards/GFX.ASM:612` — ReMoM comment `MoX/src/Video.c:468`
+- [ ] **UU_VGA_CrossSlideIn** — `WZD s026p07` 1EDD:076A — mom131 `VGA_Interlace_Fill_Band_Edges` `src/wizards/GFX.ASM:686` — ReMoM comment `MoX/src/Video.c:472`
+- [ ] **UU_VGA_SplitCutOut** — `WZD s026p08` 1EDD:0840 — mom131 `VGA_Present_Wipe_Centre` `src/wizards/GFX.ASM:768` — ReMoM comment `MoX/src/Video.c:476`
+- [ ] **UU_VGA_CopyLine** — `WZD s026p09` 1EDD:091A — mom131 `VGA_Reveal_Line` `src/wizards/GFX.ASM:860` — ReMoM comment `MoX/src/Video.c:480`
+- [ ] **UU_VGA_ColWipeLeft** — `WZD s026p12` 1EDD:0B0D — mom131 `VGA_Push_Left_Step` `src/wizards/GFX.ASM:1065` — ReMoM comment `MoX/src/Video.c:535`
+- [ ] **UU_VGA_ColWipeRight** — `WZD s026p13` 1EDD:0BBD — mom131 `VGA_Push_Right_Step` `src/wizards/GFX.ASM:1138` — ReMoM comment `MoX/src/Video.c:538`
 
 ### src/wizards/GRAPHICS.C (2)
 
@@ -176,9 +174,9 @@ Write the function under its comment.
 
 ### src/wizards/HEAP.C (3)
 
-- [ ] **SA_MK_FP0** — `WZD s008p16` 150A:0480 · `MGC s008p16` 1478:047C — mom131 `Seg_To_Far_Ptr` `src/wizards/HEAP.C:226` — ReMoM comment `MoX/src/Allocate.c:551`
-- [ ] **UU_combine_32** — `WZD s008p17` 150A:04A3 · `MGC s008p17` 1478:049F — mom131 `Heap_Make_Far_Ptr` `src/wizards/HEAP.C:237` — ReMoM comment `MoX/src/Allocate.c:552`
-- [ ] **UU_LBX_Alloc_Free** — `WZD s008p18` 150A:04D2 · `MGC s008p18` 1478:04CE — mom131 `Heap_Free_Raw` `src/wizards/HEAP.C:250` — ReMoM comment `MoX/src/Allocate.c:553`
+- [ ] **SA_MK_FP0** — `WZD s008p16` 150A:0480 · `MGC s008p16` 1478:047C — mom131 `Seg_To_Far_Ptr` `src/wizards/HEAP.C:226` — ReMoM comment `MoX/src/Allocate.c:552`
+- [ ] **UU_combine_32** — `WZD s008p17` 150A:04A3 · `MGC s008p17` 1478:049F — mom131 `Heap_Make_Far_Ptr` `src/wizards/HEAP.C:237` — ReMoM comment `MoX/src/Allocate.c:553`
+- [ ] **UU_LBX_Alloc_Free** — `WZD s008p18` 150A:04D2 · `MGC s008p18` 1478:04CE — mom131 `Heap_Free_Raw` `src/wizards/HEAP.C:250` — ReMoM comment `MoX/src/Allocate.c:554`
 
 ### src/wizards/LINEPATH.C (1)
 
@@ -186,17 +184,11 @@ Write the function under its comment.
 
 ### src/wizards/MAINPANL.C (1)
 
-- [ ] **Allocate_Reduced_Map__1** — `WZD o064p01` 56D3:0000 — mom131 `Minimap_Alloc_Pic` `src/wizards/MAINPANL.C:70` — ReMoM comment `MoM/src/MainScr.c:4777`
+- [ ] **Allocate_Reduced_Map__1** — `WZD o064p01` 56D3:0000 — mom131 `Minimap_Alloc_Pic` `src/wizards/MAINPANL.C:70` — ReMoM comment `MoM/src/MainScr.c:4925`
 
-### src/wizards/MAPDRAW.C (2)
+### src/wizards/MAPDRAW.C (1)
 
-- [ ] **UU_IDK_Set_Var2_To_Arg0** — `WZD o067p03` 59BD:0227 — mom131 `Map_Uncalled_Nop_0227` `src/wizards/MAPDRAW.C:163` — ReMoM comment `MoM/src/MainScr_Maps.c:535`
-- [ ] **OVL_DrawMapSection** — `WZD o067p12` 59BD:0AA7 — mom131 `Map_Redraw_Block` `src/wizards/MAPDRAW.C:373` — ReMoM comment `MoM/src/MainScr_Maps.c:923`
-
-### src/wizards/MAPLAYER.C (2)
-
-- [ ] **OVL_MapStateSave** — `WZD o150p02` D95B:0011 — mom131 `MapDraw_State_Save` `src/wizards/MAPLAYER.C:131` — ReMoM comment `MoM/src/MainScr_Maps.h:217`
-- [ ] **OVL_MapStateRestore** — `WZD o150p03` D95B:002E — mom131 `MapDraw_State_Restore` `src/wizards/MAPLAYER.C:140` — ReMoM comment `MoM/src/MainScr_Maps.h:219`
+- [ ] **UU_IDK_Set_Var2_To_Arg0** — `WZD o067p03` 59BD:0227 — mom131 `Map_Uncalled_Nop_0227` `src/wizards/MAPDRAW.C:163` — ReMoM comment `MoM/src/MainScr_Maps.c:541`
 
 ### src/wizards/MAPUNITS.C (2)
 
@@ -205,63 +197,59 @@ Write the function under its comment.
 
 ### src/wizards/MOVECHK.C (2)
 
-- [ ] **UU_Player_City_At_Square** — `WZD o097p02` 7DFD:05C7 — mom131 `Foreign_City_At_Unused` `src/wizards/MOVECHK.C:220` — ReMoM comment `MoM/src/MainScr.c:6935`
-- [ ] **OVL_SpellWardError** — `WZD o097p07` 7DFD:09FF — mom131 `Ward_Blocked_Message` `src/wizards/MOVECHK.C:364` — ReMoM comment `MoM/src/MainScr.c:7260`
-
-### src/wizards/MOVESTK.C (1)
-
-- [ ] **AI_ContactWizards** — `WZD o095p03` 7B88:109E — mom131 `Move_Scout_Contacts` `src/wizards/MOVESTK.C:526` — ReMoM comment `MoM/src/MainScr.c:6278`
+- [ ] **UU_Player_City_At_Square** — `WZD o097p02` 7DFD:05C7 — mom131 `Foreign_City_At_Unused` `src/wizards/MOVECHK.C:220` — ReMoM comment `MoM/src/MainScr.c:7277`
+- [ ] **OVL_SpellWardError** — `WZD o097p07` 7DFD:09FF — mom131 `Ward_Blocked_Message` `src/wizards/MOVECHK.C:364` — ReMoM comment `MoM/src/MainScr.c:7602`
 
 ### src/wizards/NEXTTURN.C (1)
 
-- [ ] **sub_9EF06** — `WZD o119p03` 9EC1:02F6 — mom131 `Player_Cities_Recalc` `src/wizards/NEXTTURN.C:170` — ReMoM comment `MoM/src/NEXTTURN.c:1063`
+- [ ] **sub_9EF06** — `WZD o119p03` 9EC1:02F6 — mom131 `Player_Cities_Recalc` `src/wizards/NEXTTURN.C:170` — ReMoM comment `MoM/src/NEXTTURN.c:1044`
 
 ### src/wizards/ORDERS.C (2)
 
-- [ ] **sub_8227A** — `WZD o100p07` 81DF:048A — mom131 `Tile_Find_Free_Near_Unused` `src/wizards/ORDERS.C:230` — ReMoM comment `MoM/src/SETTLE.c:467`
-- [ ] **sub_82377** — `WZD o100p08` 81DF:0587 — mom131 `Tile_Free_Slots` `src/wizards/ORDERS.C:278` — ReMoM comment `MoM/src/SETTLE.c:472`
+- [ ] **sub_8227A** — `WZD o100p07` 81DF:048A — mom131 `Tile_Find_Free_Near_Unused` `src/wizards/ORDERS.C:230` — ReMoM comment `MoM/src/SETTLE.c:464`
+- [ ] **sub_82377** — `WZD o100p08` 81DF:0587 — mom131 `Tile_Free_Slots` `src/wizards/ORDERS.C:278` — ReMoM comment `MoM/src/SETTLE.c:469`
 
 ### src/wizards/PALETTE.C (5)
 
-- [ ] **NX_VGA_ClearDAC** — `WZD s020p07` 1C79:0270 · `MGC s020p07` 1BE7:026C — mom131 `Palette_Clear_Range` `src/wizards/PALETTE.C:173` — ReMoM comment `MoX/src/Fonts.c:3126`
-- [ ] **NX_VGA_SaveDAC** — `WZD s020p08` 1C79:02A5 · `MGC s020p08` 1BE7:02A1 — mom131 `Palette_Save` `src/wizards/PALETTE.C:197` — ReMoM comment `MoX/src/Fonts.c:3127`
-- [ ] **NX_VGA_RestoreDAC** — `WZD s020p09` 1C79:02C4 · `MGC s020p09` 1BE7:02C0 — mom131 `Palette_Restore` `src/wizards/PALETTE.C:203` — ReMoM comment `MoX/src/Fonts.c:3128`
-- [ ] **NX_VGA_LoadDAC** — `WZD s020p10` 1C79:02F0 · `MGC s020p10` 1BE7:02EC — mom131 `Palette_Set_Range` `src/wizards/PALETTE.C:210` — ReMoM comment `MoX/src/Fonts.c:3129`
-- [ ] **NX_VGA_CreateHues** — `WZD s020p14` 1C79:05A3 · `MGC s020p14` 1BE7:059F — mom131 `Palette_Gradient_Range` `src/wizards/PALETTE.C:348` — ReMoM comment `MoX/src/Fonts.c:3375`
+- [ ] **NX_VGA_ClearDAC** — `WZD s020p07` 1C79:0270 · `MGC s020p07` 1BE7:026C — mom131 `Palette_Clear_Range` `src/wizards/PALETTE.C:173` — ReMoM comment `MoX/src/Fonts.c:3129`
+- [ ] **NX_VGA_SaveDAC** — `WZD s020p08` 1C79:02A5 · `MGC s020p08` 1BE7:02A1 — mom131 `Palette_Save` `src/wizards/PALETTE.C:197` — ReMoM comment `MoX/src/Fonts.c:3130`
+- [ ] **NX_VGA_RestoreDAC** — `WZD s020p09` 1C79:02C4 · `MGC s020p09` 1BE7:02C0 — mom131 `Palette_Restore` `src/wizards/PALETTE.C:203` — ReMoM comment `MoX/src/Fonts.c:3131`
+- [ ] **NX_VGA_LoadDAC** — `WZD s020p10` 1C79:02F0 · `MGC s020p10` 1BE7:02EC — mom131 `Palette_Set_Range` `src/wizards/PALETTE.C:210` — ReMoM comment `MoX/src/Fonts.c:3132`
+- [ ] **NX_VGA_CreateHues** — `WZD s020p14` 1C79:05A3 · `MGC s020p14` 1BE7:059F — mom131 `Palette_Gradient_Range` `src/wizards/PALETTE.C:348` — ReMoM comment `MoX/src/Fonts.c:3378`
 
 ### src/wizards/PARAGRPH.C (3)
 
-- [ ] **UU_Set_Paragraph_Exclusion_Picture** — `WZD s019p09` 1B9D:0AB3 · `MGC s019p09` 1B0A:0ABF — mom131 `Paragraph_Exclude_Pic` `src/wizards/PARAGRPH.C:411` — ReMoM comment `MoX/src/Fonts.c:2922`
-- [ ] **UU_VGA_WidestGlyph** — `WZD s019p12` 1B9D:0B6E · `MGC s019p12` 1B0A:0B7A — mom131 `Font_Max_Width` `src/wizards/PARAGRPH.C:448` — ReMoM comment `MoX/src/Fonts.c:2933`
-- [ ] **VGA_TextDraw_Init** — `WZD s019p14` 1B9D:0D59 · `MGC s019p14` 1B0A:0D65 — mom131 `Paragraph_Layout_Alloc` `src/wizards/PARAGRPH.C:498` — ReMoM comment `MoX/src/Fonts.c:2935`
+- [ ] **UU_Set_Paragraph_Exclusion_Picture** — `WZD s019p09` 1B9D:0AB3 · `MGC s019p09` 1B0A:0ABF — mom131 `Paragraph_Exclude_Pic` `src/wizards/PARAGRPH.C:411` — ReMoM comment `MoX/src/Fonts.c:2921`
+- [ ] **UU_VGA_WidestGlyph** — `WZD s019p12` 1B9D:0B6E · `MGC s019p12` 1B0A:0B7A — mom131 `Font_Max_Width` `src/wizards/PARAGRPH.C:448` — ReMoM comment `MoX/src/Fonts.c:2932`
+- [ ] **VGA_TextDraw_Init** — `WZD s019p14` 1B9D:0D59 · `MGC s019p14` 1B0A:0D65 — mom131 `Paragraph_Layout_Alloc` `src/wizards/PARAGRPH.C:498` — ReMoM comment `MoX/src/Fonts.c:2934`
 
 ### src/wizards/PATHWIN.C (4)
 
-- [ ] **UU_SPATH_Segmented** — `WZD o151p02` DB07:0726 · `MGC o054p02` 503F:0726 — mom131 `Path_Find_Windowed` `src/wizards/PATHWIN.C:311` — ReMoM comment `MoM/src/MAPGEN.c:8047`
-- [ ] **UU_SPATH_15by15** — `WZD o151p03` DB07:0A56 · `MGC o054p03` 503F:0A56 — mom131 `Path_Win_Leg` `src/wizards/PATHWIN.C:397` — ReMoM comment `MoM/src/MAPGEN.c:8050`
-- [ ] **UU_SPATH_Segments** — `WZD o151p04` DB07:0D04 · `MGC o054p04` 503F:0D04 — mom131 `Path_Win_Blocks` `src/wizards/PATHWIN.C:474` — ReMoM comment `MoM/src/MAPGEN.c:8053`
-- [ ] **UU_SPATH_GetBorderTiles** — `WZD o151p05` DB07:134F · `MGC o054p05` 503F:134F — mom131 `Path_Win_Block_Edges` `src/wizards/PATHWIN.C:702` — ReMoM comment `MoM/src/MAPGEN.c:8056`
+- [ ] **UU_SPATH_Segmented** — `WZD o151p02` DB07:0726 · `MGC o054p02` 503F:0726 — mom131 `Path_Find_Windowed` `src/wizards/PATHWIN.C:311` — ReMoM comment `MoM/src/MAPGEN.c:7465`
+- [ ] **UU_SPATH_15by15** — `WZD o151p03` DB07:0A56 · `MGC o054p03` 503F:0A56 — mom131 `Path_Win_Leg` `src/wizards/PATHWIN.C:397` — ReMoM comment `MoM/src/MAPGEN.c:7468`
+- [ ] **UU_SPATH_Segments** — `WZD o151p04` DB07:0D04 · `MGC o054p04` 503F:0D04 — mom131 `Path_Win_Blocks` `src/wizards/PATHWIN.C:474` — ReMoM comment `MoM/src/MAPGEN.c:7471`
+- [ ] **UU_SPATH_GetBorderTiles** — `WZD o151p05` DB07:134F · `MGC o054p05` 503F:134F — mom131 `Path_Win_Block_Edges` `src/wizards/PATHWIN.C:702` — ReMoM comment `MoM/src/MAPGEN.c:7474`
 
 ### src/wizards/PIC.C (7)
 
-- [ ] **UU_LBX_IMG_ColorShift** — `WZD s030p07` 2072:061B · `MGC s028p07` 1EE7:060D — mom131 `Pic_Add_Rect` `src/wizards/PIC.C:264` — ReMoM comment `MoX/src/FLIC_Draw.c:914`
-- [ ] **UU_LBX_IMG_CReplaceRect** — `WZD s030p08` 2072:06B9 · `MGC s028p08` 1EE7:06AB — mom131 `Pic_Replace_Color_Rect` `src/wizards/PIC.C:315` — ReMoM comment `MoX/src/FLIC_Draw.c:918`
-- [ ] **UU_LBX_IMG_CropRect** — `WZD s030p29` 2072:264E · `MGC s028p29` 1EE7:2640 — mom131 `Pic_Keep_Rect` `src/wizards/PIC.C:1453` — ReMoM comment `MoX/src/FLIC_Draw.c:2553`
-- [ ] **UU_LBX_IMG_FullGScale** — `WZD s030p31` 2072:285C · `MGC s028p31` 1EE7:284E — mom131 `Pic_Recolor_By_Brightness_All` `src/wizards/PIC.C:1537` — ReMoM comment `MoX/src/FLIC_Draw.c:2610`
-- [ ] **UU_LBX_IMG_ExtGScaleEC** — `WZD s030p32` 2072:287C · `MGC s028p32` 1EE7:286E — mom131 `Pic_Recolor_By_Brightness_Range` `src/wizards/PIC.C:1543` — ReMoM comment `MoX/src/FLIC_Draw.c:2613`
-- [ ] **UU_LBX_IMG_ExtGrayScale** — `WZD s030p33` 2072:28AF · `MGC s028p33` 1EE7:28A1 — mom131 `Pic_Recolor_By_Brightness` `src/wizards/PIC.C:1554` — ReMoM comment `MoX/src/FLIC_Draw.c:2616`
-- [ ] **UU_LBX_IMG_DrawRect** — `WZD s030p45` 2072:30F7 · `MGC s028p45` 1EE7:30E9 — mom131 `Pic_Draw_Rect_Outline` `src/wizards/PIC.C:2015` — ReMoM comment `MoX/src/FLIC_Draw.c:3223`
+- [ ] **UU_LBX_IMG_ColorShift** — `WZD s030p07` 2072:061B · `MGC s028p07` 1EE7:060D — mom131 `Pic_Add_Rect` `src/wizards/PIC.C:264` — ReMoM comment `MoX/src/FLIC_Draw.c:901`
+- [ ] **UU_LBX_IMG_CReplaceRect** — `WZD s030p08` 2072:06B9 · `MGC s028p08` 1EE7:06AB — mom131 `Pic_Replace_Color_Rect` `src/wizards/PIC.C:315` — ReMoM comment `MoX/src/FLIC_Draw.c:905`
+- [ ] **UU_LBX_IMG_CropRect** — `WZD s030p29` 2072:264E · `MGC s028p29` 1EE7:2640 — mom131 `Pic_Keep_Rect` `src/wizards/PIC.C:1453` — ReMoM comment `MoX/src/FLIC_Draw.c:2543`
+- [ ] **UU_LBX_IMG_FullGScale** — `WZD s030p31` 2072:285C · `MGC s028p31` 1EE7:284E — mom131 `Pic_Recolor_By_Brightness_All` `src/wizards/PIC.C:1537` — ReMoM comment `MoX/src/FLIC_Draw.c:2600`
+- [ ] **UU_LBX_IMG_ExtGScaleEC** — `WZD s030p32` 2072:287C · `MGC s028p32` 1EE7:286E — mom131 `Pic_Recolor_By_Brightness_Range` `src/wizards/PIC.C:1543` — ReMoM comment `MoX/src/FLIC_Draw.c:2603`
+- [ ] **UU_LBX_IMG_ExtGrayScale** — `WZD s030p33` 2072:28AF · `MGC s028p33` 1EE7:28A1 — mom131 `Pic_Recolor_By_Brightness` `src/wizards/PIC.C:1554` — ReMoM comment `MoX/src/FLIC_Draw.c:2606`
+- [ ] **UU_LBX_IMG_DrawRect** — `WZD s030p45` 2072:30F7 · `MGC s028p45` 1EE7:30E9 — mom131 `Pic_Draw_Rect_Outline` `src/wizards/PIC.C:2015` — ReMoM comment `MoX/src/FLIC_Draw.c:3211`
 
 ### src/wizards/PICDEC.ASM (2)
 
-- [ ] **Add_Picture_To_Bitmap_EMM** — `WZD s033p03` 2459:00F4 · `MGC s031p03` 22CD:00F6 — mom131 `Pic_Decode_Frame_EMS` `src/wizards/PICDEC.ASM:158` — ReMoM comment `MoX/src/FLIC_Draw.c:3973`
-- [ ] **EMM_MapNextIMGPages2** — `WZD s033p04` 2459:0228 · `MGC s031p04` 22CD:022A — mom131 `Pic_EMS_Next_Pages` `src/wizards/PICDEC.ASM:304` — ReMoM comment `MoX/src/FLIC_Draw.c:3976`
+- [ ] **Add_Picture_To_Bitmap_EMM** — `WZD s033p03` 2459:00F4 · `MGC s031p03` 22CD:00F6 — mom131 `Pic_Decode_Frame_EMS` `src/wizards/PICDEC.ASM:158` — ReMoM comment `MoX/src/FLIC_Draw.c:3961`
+- [ ] **EMM_MapNextIMGPages2** — `WZD s033p04` 2459:0228 · `MGC s031p04` 22CD:022A — mom131 `Pic_EMS_Next_Pages` `src/wizards/PICDEC.ASM:304` — ReMoM comment `MoX/src/FLIC_Draw.c:3964`
 
 ### src/wizards/PICEMS.ASM (3)
 
-- [ ] **EMS_Clipped_Draw** — `WZD s032p01` 23F7:0010 · `MGC s030p01` 226B:0012 — mom131 `Pic_Draw_Clipped_EMS` `src/wizards/PICEMS.ASM:32` — ReMoM comment `MoX/src/FLIC_Draw.c:3797`
-- [ ] **EMS_Clipped_Draw_Map4Pages** — `WZD s032p02` 23F7:0308 · `MGC s030p02` 226B:030A — mom131 `Pic_Clipped_EMS_Map` `src/wizards/PICEMS.ASM:407` — ReMoM comment `MoX/src/FLIC_Draw.c:3800`
-- [ ] **EMS_Clipped_Remap_Draw** — `WZD s032p03` 23F7:0334 · `MGC s030p03` 226B:0336 — mom131 `Pic_Draw_Clipped_EMS_Remap` `src/wizards/PICEMS.ASM:432` — ReMoM comment `MoX/src/FLIC_Draw.c:3803`
+- [ ] **EMS_Clipped_Draw** — `WZD s032p01` 23F7:0010 · `MGC s030p01` 226B:0012 — mom131 `Pic_Draw_Clipped_EMS` `src/wizards/PICEMS.ASM:32` — ReMoM comment `MoX/src/FLIC_Draw.c:3785`
+- [ ] **EMS_Clipped_Draw_Map4Pages** — `WZD s032p02` 23F7:0308 · `MGC s030p02` 226B:030A — mom131 `Pic_Clipped_EMS_Map` `src/wizards/PICEMS.ASM:407` — ReMoM comment `MoX/src/FLIC_Draw.c:3788`
+- [ ] **EMS_Clipped_Remap_Draw** — `WZD s032p03` 23F7:0334 · `MGC s030p03` 226B:0336 — mom131 `Pic_Draw_Clipped_EMS_Remap` `src/wizards/PICEMS.ASM:432` — ReMoM comment `MoX/src/FLIC_Draw.c:3791`
 
 ### src/wizards/SOUND.C (2)
 
@@ -270,42 +258,41 @@ Write the function under its comment.
 
 ### src/wizards/SPELLTGT.C (1)
 
-- [ ] **UU_IDK_Entirely_On_Map** — `WZD o070p07` 5C50:0BB3 — mom131 `SpellTarget_Clamp_Square` `src/wizards/SPELLTGT.C:566` — ReMoM comment `MoM/src/SCastScr.c:1103`
+- [ ] **UU_IDK_Entirely_On_Map** — `WZD o070p07` 5C50:0BB3 — mom131 `SpellTarget_Clamp_Square` `src/wizards/SPELLTGT.C:566` — ReMoM comment `MoM/src/SCastScr.c:844`
 
 ### src/wizards/STACKSEL.C (1)
 
-- [ ] **o62p07_Empty_pFxn** — `WZD o062p07` 54E2:0592 — mom131 `Stack_Select_Hook_Always_0` `src/wizards/STACKSEL.C:244` — ReMoM comment `MoM/src/MainScr.c:3329`
+- [ ] **o62p07_Empty_pFxn** — `WZD o062p07` 54E2:0592 — mom131 `Stack_Select_Hook_Always_0` `src/wizards/STACKSEL.C:244` — ReMoM comment `MoM/src/MainScr.c:3469`
 
 ### src/wizards/TEXT.C (4)
 
-- [ ] **Set_Font_Highlight_Colors** — `WZD s017p10` 19B4:0152 · `MGC s017p10` 1922:014E — mom131 `Font_Set_Shade_Table` `src/wizards/TEXT.C:115` — ReMoM comment `MoX/src/Fonts.c:347`
-- [ ] **UU_Print_Right_To_Bitmap_Far** — `WZD s017p67` 19B4:1852 · `MGC s017p67` 1922:184E — mom131 `Print_Far_Text_Right_To_Pic` `src/wizards/TEXT.C:1060` — ReMoM comment `MoX/src/Fonts.c:2124`
-- [ ] **UU_Print_Centered_To_Bitmap_Far** — `WZD s017p68` 19B4:1880 · `MGC s017p68` 1922:187C — mom131 `Print_Far_Text_Centered_To_Pic` `src/wizards/TEXT.C:1067` — ReMoM comment `MoX/src/Fonts.c:2126`
-- [ ] **UU_Print_Full_To_Bitmap_Far** — `WZD s017p69` 19B4:18AE · `MGC s017p69` 1922:18AA — mom131 `Print_Far_Text_Justified_To_Pic` `src/wizards/TEXT.C:1074` — ReMoM comment `MoX/src/Fonts.c:2128`
+- [ ] **Set_Font_Highlight_Colors** — `WZD s017p10` 19B4:0152 · `MGC s017p10` 1922:014E — mom131 `Font_Set_Shade_Table` `src/wizards/TEXT.C:115` — ReMoM comment `MoX/src/Fonts.c:346`
+- [ ] **UU_Print_Right_To_Bitmap_Far** — `WZD s017p67` 19B4:1852 · `MGC s017p67` 1922:184E — mom131 `Print_Far_Text_Right_To_Pic` `src/wizards/TEXT.C:1060` — ReMoM comment `MoX/src/Fonts.c:2123`
+- [ ] **UU_Print_Centered_To_Bitmap_Far** — `WZD s017p68` 19B4:1880 · `MGC s017p68` 1922:187C — mom131 `Print_Far_Text_Centered_To_Pic` `src/wizards/TEXT.C:1067` — ReMoM comment `MoX/src/Fonts.c:2125`
+- [ ] **UU_Print_Full_To_Bitmap_Far** — `WZD s017p69` 19B4:18AE · `MGC s017p69` 1922:18AA — mom131 `Print_Far_Text_Justified_To_Pic` `src/wizards/TEXT.C:1074` — ReMoM comment `MoX/src/Fonts.c:2127`
 
 ### src/wizards/TIMER.ASM (1)
 
-- [ ] **Time_Passed_** — `WZD s002p02` 1484:001C · `MGC s002p02` 13F2:0018 — mom131 `Timer_Elapsed` `src/wizards/TIMER.ASM:30` — ReMoM comment `MoX/src/Timer.c:44`
+- [ ] **Time_Passed_** — `WZD s002p02` 1484:001C · `MGC s002p02` 13F2:0018 — mom131 `Timer_Elapsed` `src/wizards/TIMER.ASM:30` — ReMoM comment `MoX/src/Timer.c:47`
 
 ### src/wizards/TRANSIT.C (7)
 
-- [ ] **UU_VGA_SliceFlip** — `WZD s027p02` 1FAD:005B — mom131 `Transition_Blinds` `src/wizards/TRANSIT.C:34` — ReMoM comment `MoX/src/Video.c:553`
-- [ ] **UU_VGA_SquaresFlip** — `WZD s027p03` 1FAD:00AE — mom131 `Transition_Blocks` `src/wizards/TRANSIT.C:46` — ReMoM comment `MoX/src/Video.c:556`
-- [ ] **UU_VGA_CopyRect** — `WZD s027p04` 1FAD:0106 — mom131 `Transition_Block_Step` `src/wizards/TRANSIT.C:60` — ReMoM comment `MoX/src/Video.c:559`
-- [ ] **UU_VGA_InterleavedFlip** — `WZD s027p05` 1FAD:0188 — mom131 `Transition_Interlace_Push` `src/wizards/TRANSIT.C:78` — ReMoM comment `MoX/src/Video.c:562`
-- [ ] **UU_VGA_CrossSlideFlip** — `WZD s027p06` 1FAD:01BD — mom131 `Transition_Interlace_Band_Push` `src/wizards/TRANSIT.C:91` — ReMoM comment `MoX/src/Video.c:565`
-- [ ] **UU_VGA_WipeLeft** — `WZD s027p07` 1FAD:0248 — mom131 `Transition_Push_Left` `src/wizards/TRANSIT.C:119` — ReMoM comment `MoX/src/Video.c:568`
-- [ ] **UU_VGA_WipeRight** — `WZD s027p08` 1FAD:0278 — mom131 `Transition_Push_Right` `src/wizards/TRANSIT.C:130` — ReMoM comment `MoX/src/Video.c:571`
+- [ ] **UU_VGA_SliceFlip** — `WZD s027p02` 1FAD:005B — mom131 `Transition_Blinds` `src/wizards/TRANSIT.C:34` — ReMoM comment `MoX/src/Video.c:611`
+- [ ] **UU_VGA_SquaresFlip** — `WZD s027p03` 1FAD:00AE — mom131 `Transition_Blocks` `src/wizards/TRANSIT.C:46` — ReMoM comment `MoX/src/Video.c:614`
+- [ ] **UU_VGA_CopyRect** — `WZD s027p04` 1FAD:0106 — mom131 `Transition_Block_Step` `src/wizards/TRANSIT.C:60` — ReMoM comment `MoX/src/Video.c:617`
+- [ ] **UU_VGA_InterleavedFlip** — `WZD s027p05` 1FAD:0188 — mom131 `Transition_Interlace_Push` `src/wizards/TRANSIT.C:78` — ReMoM comment `MoX/src/Video.c:620`
+- [ ] **UU_VGA_CrossSlideFlip** — `WZD s027p06` 1FAD:01BD — mom131 `Transition_Interlace_Band_Push` `src/wizards/TRANSIT.C:91` — ReMoM comment `MoX/src/Video.c:623`
+- [ ] **UU_VGA_WipeLeft** — `WZD s027p07` 1FAD:0248 — mom131 `Transition_Push_Left` `src/wizards/TRANSIT.C:119` — ReMoM comment `MoX/src/Video.c:626`
+- [ ] **UU_VGA_WipeRight** — `WZD s027p08` 1FAD:0278 — mom131 `Transition_Push_Right` `src/wizards/TRANSIT.C:130` — ReMoM comment `MoX/src/Video.c:629`
 
 ### src/wizards/TREASURE.C (1)
 
 - [ ] **sub_ACACC** — `WZD o128p10` ABA4:108C — mom131 `Wizard_Grant_Artificer_Spells` `src/wizards/TREASURE.C:506` — ReMoM comment `MoM/src/Spells128.c:1161`
 
-### src/wizards/UI.C (3)
+### src/wizards/UI.C (2)
 
-- [ ] **UU_GUI_NoMouseHighlight** — `WZD s036p61` 2666:66C3 · `MGC s034p61` 24DA:66C5 — mom131 `UI_List_Hit_Disable` `src/wizards/UI.C:3085` — ReMoM comment `MoX/src/Fields.c:538`
-- [ ] **UU_GUI_SetDlgTitleHelp** — `WZD s036p74` 2666:9443 · `MGC s034p74` 24DA:9445 — mom131 `UI_Set_List_Title_Help` `src/wizards/UI.C:3812` — ReMoM comment `MoX/src/Fields.c:564`
-- [ ] **UU_GUI_ClearTitleHelp** — `WZD s036p75` 2666:944E · `MGC s034p75` 24DA:9450 — mom131 `UI_Clear_List_Title_Help` `src/wizards/UI.C:3818` — ReMoM comment `MoX/src/Fields.c:566`
+- [ ] **UU_GUI_SetDlgTitleHelp** — `WZD s036p74` 2666:9443 · `MGC s034p74` 24DA:9445 — mom131 `UI_Set_List_Title_Help` `src/wizards/UI.C:3812` — ReMoM comment `MoX/src/Fields.c:571`
+- [ ] **UU_GUI_ClearTitleHelp** — `WZD s036p75` 2666:944E · `MGC s034p75` 24DA:9450 — mom131 `UI_Clear_List_Title_Help` `src/wizards/UI.C:3818` — ReMoM comment `MoX/src/Fields.c:573`
 
 ### src/wizards/UTIL.C (8)
 
@@ -320,7 +307,7 @@ Write the function under its comment.
 
 ### src/wizards/WIZARDS.C (1)
 
-- [ ] **Loaded_Game_Update__seg001** — `WZD s001p06` 13EC:05E7 — mom131 `Game_Start_Init` `src/wizards/WIZARDS.C:1192` — ReMoM comment `MoX/src/MOX_T4.c:302`
+- [ ] **Loaded_Game_Update__seg001** — `WZD s001p06` 13EC:05E7 — mom131 `Game_Start_Init` `src/wizards/WIZARDS.C:1192` — ReMoM comment `MoX/src/MOX_T4.c:298`
 
 ## Part 2. No ReMoM id at all
 
@@ -469,12 +456,6 @@ Add the function to ReMoM with its `// WZD ...` / `// MGC ...` id comment.
 - [ ] **UU_LBXE_LoadReplace2** — `WZD s010p08` 1584:00E5 · `MGC s010p08` 14F2:00E1 — mom131 `LBX_Reload_Alt_Header` `src/wizards/LBX.C:84`
 - [ ] **UU_LBXE_LoadAppend2** — `WZD s010p09` 1584:0103 · `MGC s010p09` 14F2:00FF — mom131 `LBX_Reload_Next_Alt_Header` `src/wizards/LBX.C:90`
 
-### src/wizards/MAPSTUB.C (3)
-
-- [ ] **o108p1_empty_function** — `WZD o108p01` 87A9:0000 — mom131 `Map_Uncalled_Nop_0bf0` `src/wizards/MAPSTUB.C:8`
-- [ ] **o108p2_empty_function** — `WZD o108p02` 87A9:0005 — mom131 `Load_Init_Map_Nop` `src/wizards/MAPSTUB.C:13`
-- [ ] **o108p3_empty_function** — `WZD o108p03` 87A9:000A — mom131 `Overland_Frame_Map_Nop` `src/wizards/MAPSTUB.C:18`
-
 ### src/wizards/MODEY.ASM (1)
 
 - [ ] **Set_Video_Mode** — `WZD s015p01` 18F8:0008 · `MGC s015p01` 1866:0004 — mom131 `VGA_Set_ModeY` `src/wizards/MODEY.ASM:20`
@@ -490,7 +471,7 @@ Add the function to ReMoM with its `// WZD ...` / `// MGC ...` id comment.
 - [ ] **UU_CLK_ExtWait** — `WZD s002p04` 1484:0062 · `MGC s002p04` 13F2:005E — mom131 `Wait_Ticks_Or_Input` `src/wizards/TIMER.ASM:71`
 - [ ] **Wait_For_Vsync_** — `WZD s002p05` 1484:00C3 · `MGC s002p05` 13F2:00BF — mom131 `Wait_Vertical_Retrace` `src/wizards/TIMER.ASM:111`
 
-### src/wizards/UI.C (13)
+### src/wizards/UI.C (6)
 
 - [ ] **UU_GUI_SetTimeOutP** — `WZD s036p02` 2666:0F90 · `MGC s034p02` 24DA:0F92 — mom131 `Input_Record_Stop_Playback` `src/wizards/UI.C:616`
 - [ ] **UU_GUI_SetTimeOutN** — `WZD s036p03` 2666:0FAC · `MGC s034p03` 24DA:0FAE — mom131 `Input_Record_Stop` `src/wizards/UI.C:626`
@@ -498,13 +479,6 @@ Add the function to ReMoM with its `// WZD ...` / `// MGC ...` id comment.
 - [ ] **UU_GUI_SetClickBuffer** — `WZD s036p05` 2666:0FD8 · `MGC s034p05` 24DA:0FDA — mom131 `Input_Record_Init` `src/wizards/UI.C:643`
 - [ ] **UU_GUI_LoadClickFile** — `WZD s036p06` 2666:1009 · `MGC s034p06` 24DA:100B — mom131 `Input_Record_Load` `src/wizards/UI.C:652`
 - [ ] **UU_GUI_SaveClickFile** — `WZD s036p07` 2666:105D · `MGC s034p07` 24DA:105F — mom131 `Input_Record_Save` `src/wizards/UI.C:667`
-- [ ] **UU_GUI_GetControlWidth** — `WZD s036p15` 2666:11C1 · `MGC s034p15` 24DA:11C3 — mom131 `UI_Control_Width` `src/wizards/UI.C:752`
-- [ ] **UU_GUI_GetControlHeight** — `WZD s036p16` 2666:120E · `MGC s034p16` 24DA:1210 — mom131 `UI_Control_Height` `src/wizards/UI.C:765`
-- [ ] **UU_GUI_GetLastClickX** — `WZD s036p17` 2666:125C · `MGC s034p17` 24DA:125E — mom131 `UI_Last_Click_X` `src/wizards/UI.C:778`
-- [ ] **UU_GUI_GetLastClickY** — `WZD s036p18` 2666:1266 · `MGC s034p18` 24DA:1268 — mom131 `UI_Last_Click_Y` `src/wizards/UI.C:784`
-- [ ] **UU_GUI_GetLastClickBtns** — `WZD s036p19` 2666:1270 · `MGC s034p19` 24DA:1272 — mom131 `UI_Last_Click_Buttons` `src/wizards/UI.C:790`
-- [ ] **RP_GUI_KeyInputOnly** — `WZD s036p21` 2666:1284 · `MGC s034p21` 24DA:1286 — mom131 `UI_Poll_Input_Keyboard` `src/wizards/UI.C:804`
-- [ ] **GUI_GetNextControl** — `WZD s036p23` 2666:1DC5 · `MGC s034p23` 24DA:1DC7 — mom131 `UI_Find_Control_In_Direction` `src/wizards/UI.C:1149`
 
 ### src/wizards/VGAPAGE.ASM (1)
 
@@ -513,3 +487,102 @@ Add the function to ReMoM with its `// WZD ...` / `// MGC ...` id comment.
 ## Part 3. AIL.ASM (sound library), no ReMoM id
 
 Ids: WIZARDS `_AIL_` = seg037 (`// WZD s37pNN`), MAGIC `_AIL_` = seg035 (`// MGC s35pNN`).
+
+### src/ail/AIL.ASM (96)
+
+- [ ] **_AIL_startup** — `WZD s037p12` 2FC1:06CD · `MGC s035p12` 2E35:06CF — mom131 `AIL_startup` `src/ail/AIL.ASM:824`
+- [ ] **_AIL_shutdown** — `WZD s037p13` 2FC1:0718 · `MGC s035p13` 2E35:071A — mom131 `AIL_shutdown` `src/ail/AIL.ASM:858`
+- [ ] **_AIL_register_timer** — `WZD s037p14` 2FC1:077D · `MGC s035p14` 2E35:077F — mom131 `AIL_register_timer` `src/ail/AIL.ASM:890`
+- [ ] **_AIL_release_tmr_hnd** — `WZD s037p15` 2FC1:0848 · `MGC s035p15` 2E35:084A — mom131 `AIL_release_timer_handle` `src/ail/AIL.ASM:949`
+- [ ] **_AIL_release_all_tmrs** — `WZD s037p16` 2FC1:0891 · `MGC s035p16` 2E35:0893 — mom131 `AIL_release_all_timers` `src/ail/AIL.ASM:979`
+- [ ] **_AIL_start_timer** — `WZD s037p17` 2FC1:08AF · `MGC s035p17` 2E35:08B1 — mom131 `AIL_start_timer` `src/ail/AIL.ASM:995`
+- [ ] **_AIL_start_all_timers** — `WZD s037p18` 2FC1:08D7 · `MGC s035p18` 2E35:08D9 — mom131 `AIL_start_all_timers` `src/ail/AIL.ASM:1012`
+- [ ] **_AIL_stop_timer** — `WZD s037p19` 2FC1:08F5 · `MGC s035p19` 2E35:08F7 — mom131 `AIL_stop_timer` `src/ail/AIL.ASM:1028`
+- [ ] **_AIL_stop_all_timers** — `WZD s037p20` 2FC1:091D · `MGC s035p20` 2E35:091F — mom131 `AIL_stop_all_timers` `src/ail/AIL.ASM:1045`
+- [ ] **_AIL_set_timer_prd** — `WZD s037p21` 2FC1:093B · `MGC s035p21` 2E35:093D — mom131 `AIL_set_timer_period` `src/ail/AIL.ASM:1061`
+- [ ] **_AIL_set_timer_freq** — `WZD s037p22` 2FC1:0990 · `MGC s035p22` 2E35:0992 — mom131 `AIL_set_timer_frequency` `src/ail/AIL.ASM:1094`
+- [ ] **_AIL_set_timer_divsr** — `WZD s037p23` 2FC1:09D1 · `MGC s035p23` 2E35:09D3 — mom131 `AIL_set_timer_divisor` `src/ail/AIL.ASM:1108`
+- [ ] **_AIL_int_divisor** — `WZD s037p24` 2FC1:0A0D · `MGC s035p24` 2E35:0A0F — mom131 `AIL_interrupt_divisor` `src/ail/AIL.ASM:1133`
+- [ ] **_AIL_register_driver** — `WZD s037p25` 2FC1:0A21 · `MGC s035p25` 2E35:0A23 — mom131 `AIL_register_driver` `src/ail/AIL.ASM:1151`
+- [ ] **_AIL_release_drv_hnd** — `WZD s037p26` 2FC1:0B04 · `MGC s035p26` 2E35:0B06 — mom131 `AIL_release_driver_handle` `src/ail/AIL.ASM:1234`
+- [ ] **_AIL_describe_driver** — `WZD s037p27` 2FC1:0B4B · `MGC s035p27` 2E35:0B4D — mom131 `AIL_describe_driver` `src/ail/AIL.ASM:1262`
+- [ ] **_AIL_detect_device** — `WZD s037p28` 2FC1:0B71 · `MGC s035p28` 2E35:0B73 — mom131 `AIL_detect_device` `src/ail/AIL.ASM:1274`
+- [ ] **_AIL_init_driver** — `WZD s037p29` 2FC1:0B77 · `MGC s035p29` 2E35:0B79 — mom131 `AIL_init_driver` `src/ail/AIL.ASM:1282`
+- [ ] **_AIL_shutdown_drvr** — `WZD s037p30` 2FC1:0C29 · `MGC s035p30` 2E35:0C2B — mom131 `AIL_shutdown_driver` `src/ail/AIL.ASM:1343`
+- [ ] **UU_AIL_index_VOC_blk** — `WZD s037p31` 2FC1:0C5C · `MGC s035p31` 2E35:0C5E — mom131 `AIL_index_VOC_block` `src/ail/AIL.ASM:1372`
+- [ ] **UU_AIL_reg_snd_buffer** — `WZD s037p32` 2FC1:0C62 · `MGC s035p32` 2E35:0C64 — mom131 `AIL_register_sound_buffer` `src/ail/AIL.ASM:1380`
+- [ ] **UU_AIL_format_snd_buff** — `WZD s037p33` 2FC1:0C68 · `MGC s035p33` 2E35:0C6A — mom131 `AIL_format_sound_buffer` `src/ail/AIL.ASM:1388`
+- [ ] **UU_AIL_snd_buff_status** — `WZD s037p34` 2FC1:0C6E · `MGC s035p34` 2E35:0C70 — mom131 `AIL_sound_buffer_status` `src/ail/AIL.ASM:1396`
+- [ ] **_AIL_play_VOC_file** — `WZD s037p35` 2FC1:0C74 · `MGC s035p35` 2E35:0C76 — mom131 `AIL_play_VOC_file` `src/ail/AIL.ASM:1404`
+- [ ] **_AIL_format_VOC_file** — `WZD s037p36` 2FC1:0C7A · `MGC s035p36` 2E35:0C7C — mom131 `AIL_format_VOC_file` `src/ail/AIL.ASM:1412`
+- [ ] **UU_AIL_VOC_play_status** — `WZD s037p37` 2FC1:0C80 · `MGC s035p37` 2E35:0C82 — mom131 `AIL_VOC_playback_status` `src/ail/AIL.ASM:1420`
+- [ ] **_AIL_start_digital_playback** — `WZD s037p38` 2FC1:0C86 · `MGC s035p38` 2E35:0C88 — mom131 `AIL_start_digital_playback` `src/ail/AIL.ASM:1428`
+- [ ] **_AIL_stop_digital_playback** — `WZD s037p39` 2FC1:0C8C · `MGC s035p39` 2E35:0C8E — mom131 `AIL_stop_digital_playback` `src/ail/AIL.ASM:1436`
+- [ ] **UU_AIL_pause_digi_play** — `WZD s037p40` 2FC1:0C92 · `MGC s035p40` 2E35:0C94 — mom131 `AIL_pause_digital_playback` `src/ail/AIL.ASM:1444`
+- [ ] **UU_AIL_resm_digi_play** — `WZD s037p41` 2FC1:0C98 · `MGC s035p41` 2E35:0C9A — mom131 `AIL_resume_digital_playback` `src/ail/AIL.ASM:1452`
+- [ ] **UU_AIL_set_digi_volume** — `WZD s037p42` 2FC1:0C9E · `MGC s035p42` 2E35:0CA0 — mom131 `AIL_set_digital_playback_volume` `src/ail/AIL.ASM:1460`
+- [ ] **UU_AIL_get_digi_volume** — `WZD s037p43` 2FC1:0CA4 · `MGC s035p43` 2E35:0CA6 — mom131 `AIL_digital_playback_volume` `src/ail/AIL.ASM:1468`
+- [ ] **UU_AIL_set_digi_panpot** — `WZD s037p44` 2FC1:0CAA · `MGC s035p44` 2E35:0CAC — mom131 `AIL_set_digital_playback_panpot` `src/ail/AIL.ASM:1476`
+- [ ] **UU_AIL_get_digi_panpot** — `WZD s037p45` 2FC1:0CB0 · `MGC s035p45` 2E35:0CB2 — mom131 `AIL_digital_playback_panpot` `src/ail/AIL.ASM:1484`
+- [ ] **_AIL_state_table_size** — `WZD s037p46` 2FC1:0CB6 · `MGC s035p46` 2E35:0CB8 — mom131 `AIL_state_table_size` `src/ail/AIL.ASM:1492`
+- [ ] **_AIL_register_sequence** — `WZD s037p47` 2FC1:0CBC · `MGC s035p47` 2E35:0CBE — mom131 `AIL_register_sequence` `src/ail/AIL.ASM:1500`
+- [ ] **_AIL_release_seq_hnd** — `WZD s037p48` 2FC1:0CC2 · `MGC s035p48` 2E35:0CC4 — mom131 `AIL_release_sequence_handle` `src/ail/AIL.ASM:1508`
+- [ ] **_AIL_default_timbre_cache_size** — `WZD s037p49` 2FC1:0CC8 · `MGC s035p49` 2E35:0CCA — mom131 `AIL_default_timbre_cache_size` `src/ail/AIL.ASM:1516`
+- [ ] **_AIL_define_timbre_cache** — `WZD s037p50` 2FC1:0CCE · `MGC s035p50` 2E35:0CD0 — mom131 `AIL_define_timbre_cache` `src/ail/AIL.ASM:1524`
+- [ ] **_AIL_timbre_request** — `WZD s037p51` 2FC1:0CD4 · `MGC s035p51` 2E35:0CD6 — mom131 `AIL_timbre_request` `src/ail/AIL.ASM:1532`
+- [ ] **_AIL_install_timbre** — `WZD s037p52` 2FC1:0CDA · `MGC s035p52` 2E35:0CDC — mom131 `AIL_install_timbre` `src/ail/AIL.ASM:1540`
+- [ ] **UU_AIL_protect_timbre** — `WZD s037p53` 2FC1:0CE0 · `MGC s035p53` 2E35:0CE2 — mom131 `AIL_protect_timbre` `src/ail/AIL.ASM:1548`
+- [ ] **UU_AIL_unprotect_t** — `WZD s037p54` 2FC1:0CE6 · `MGC s035p54` 2E35:0CE8 — mom131 `AIL_unprotect_timbre` `src/ail/AIL.ASM:1556`
+- [ ] **UU_AIL_timbre_status** — `WZD s037p55` 2FC1:0CEC · `MGC s035p55` 2E35:0CEE — mom131 `AIL_timbre_status` `src/ail/AIL.ASM:1564`
+- [ ] **_AIL_start_sequence** — `WZD s037p56` 2FC1:0CF2 · `MGC s035p56` 2E35:0CF4 — mom131 `AIL_start_sequence` `src/ail/AIL.ASM:1572`
+- [ ] **_AIL_stop_sequence** — `WZD s037p57` 2FC1:0CF8 · `MGC s035p57` 2E35:0CFA — mom131 `AIL_stop_sequence` `src/ail/AIL.ASM:1580`
+- [ ] **UU_AIL_resume_seq** — `WZD s037p58` 2FC1:0CFE · `MGC s035p58` 2E35:0D00 — mom131 `AIL_resume_sequence` `src/ail/AIL.ASM:1588`
+- [ ] **_AIL_sequence_status** — `WZD s037p59` 2FC1:0D04 · `MGC s035p59` 2E35:0D06 — mom131 `AIL_sequence_status` `src/ail/AIL.ASM:1596`
+- [ ] **UU_AIL_relative_volume** — `WZD s037p60` 2FC1:0D0A · `MGC s035p60` 2E35:0D0C — mom131 `AIL_relative_volume` `src/ail/AIL.ASM:1604`
+- [ ] **UU_AIL_relative_tempo** — `WZD s037p61` 2FC1:0D10 · `MGC s035p61` 2E35:0D12 — mom131 `AIL_relative_tempo` `src/ail/AIL.ASM:1612`
+- [ ] **_AIL_set_rel_volume** — `WZD s037p62` 2FC1:0D16 · `MGC s035p62` 2E35:0D18 — mom131 `AIL_set_relative_volume` `src/ail/AIL.ASM:1620`
+- [ ] **UU_AIL_set_rel_tempo** — `WZD s037p63` 2FC1:0D1C · `MGC s035p63` 2E35:0D1E — mom131 `AIL_set_relative_tempo` `src/ail/AIL.ASM:1628`
+- [ ] **UU_AIL_beat_count** — `WZD s037p64` 2FC1:0D22 · `MGC s035p64` 2E35:0D24 — mom131 `AIL_beat_count` `src/ail/AIL.ASM:1636`
+- [ ] **UU_AIL_measure_cnt** — `WZD s037p65` 2FC1:0D28 · `MGC s035p65` 2E35:0D2A — mom131 `AIL_measure_count` `src/ail/AIL.ASM:1644`
+- [ ] **UU_AIL_branch_index** — `WZD s037p66` 2FC1:0D2E · `MGC s035p66` 2E35:0D30 — mom131 `AIL_branch_index` `src/ail/AIL.ASM:1652`
+- [ ] **UU_AIL_ctrl_value** — `WZD s037p67` 2FC1:0D34 · `MGC s035p67` 2E35:0D36 — mom131 `AIL_controller_value` `src/ail/AIL.ASM:1660`
+- [ ] **UU_AIL_set_ctrl_value** — `WZD s037p68` 2FC1:0D3A · `MGC s035p68` 2E35:0D3C — mom131 `AIL_set_controller_value` `src/ail/AIL.ASM:1668`
+- [ ] **UU_AIL_channel_notes** — `WZD s037p69` 2FC1:0D40 · `MGC s035p69` 2E35:0D42 — mom131 `AIL_channel_notes` `src/ail/AIL.ASM:1676`
+- [ ] **UU_AIL_send_cv_msg** — `WZD s037p70` 2FC1:0D46 · `MGC s035p70` 2E35:0D48 — mom131 `AIL_send_channel_voice_message` `src/ail/AIL.ASM:1684`
+- [ ] **UU_AIL_send_sysex_msg** — `WZD s037p71` 2FC1:0D4C · `MGC s035p71` 2E35:0D4E — mom131 `AIL_send_sysex_message` `src/ail/AIL.ASM:1692`
+- [ ] **UU_AIL_write_display** — `WZD s037p72` 2FC1:0D52 · `MGC s035p72` 2E35:0D54 — mom131 `AIL_write_display` `src/ail/AIL.ASM:1700`
+- [ ] **UU_AIL_install_cb** — `WZD s037p73` 2FC1:0D58 · `MGC s035p73` 2E35:0D5A — mom131 `AIL_install_callback` `src/ail/AIL.ASM:1708`
+- [ ] **UU_AIL_cancel_cb** — `WZD s037p74` 2FC1:0D5E · `MGC s035p74` 2E35:0D60 — mom131 `AIL_cancel_callback` `src/ail/AIL.ASM:1716`
+- [ ] **UU_AIL_lock_channel** — `WZD s037p75` 2FC1:0D64 · `MGC s035p75` 2E35:0D66 — mom131 `AIL_lock_channel` `src/ail/AIL.ASM:1724`
+- [ ] **UU_AIL_map_seq_channel** — `WZD s037p76` 2FC1:0D6A · `MGC s035p76` 2E35:0D6C — mom131 `AIL_map_sequence_channel` `src/ail/AIL.ASM:1732`
+- [ ] **UU_AIL_release_channel** — `WZD s037p77` 2FC1:0D70 · `MGC s035p77` 2E35:0D72 — mom131 `AIL_release_channel` `src/ail/AIL.ASM:1740`
+- [ ] **UU_AIL_true_seq_chan** — `WZD s037p78` 2FC1:0D76 · `MGC s035p78` 2E35:0D78 — mom131 `AIL_true_sequence_channel` `src/ail/AIL.ASM:1748`
+- [ ] **_AIL_unhook** — `WZD s037p79` 2FC1:0E7A · `MGC s035p79` 2E35:0E7C — mom131 `AIL_unhook` `src/ail/AIL.ASM:1863`
+- [ ] **_AIL_hook** — `WZD s037p80` 2FC1:0EB1 · `MGC s035p80` 2E35:0EB3 — mom131 `AIL_hook` `src/ail/AIL.ASM:1897`
+- [ ] **UU_sub_ptr** — `WZD s037p81` 2FC1:0EE8 · `MGC s035p81` 2E35:0EEA — mom131 `sub_ptr` `src/ail/AIL.ASM:1928`
+- [ ] **_block_type** — `WZD s037p82` 2FC1:0F2F · `MGC s035p82` 2E35:0F31 — mom131 `block_type` `src/ail/AIL.ASM:1956`
+- [ ] **_marker_num** — `WZD s037p83` 2FC1:0F3E · `MGC s035p83` 2E35:0F40 — mom131 `marker_num` `src/ail/AIL.ASM:1967`
+- [ ] **_get_sample_rate** — `WZD s037p84` 2FC1:0F55 · `MGC s035p84` 2E35:0F57 — mom131 `get_sample_rate` `src/ail/AIL.ASM:1980`
+- [ ] **_DP_preformat** — `WZD s037p85` 2FC1:0F90 · `MGC s035p85` 2E35:0F92 — mom131 `DP_preformat` `src/ail/AIL.ASM:1994`
+- [ ] **_CB_set_vect** — `WZD s037p86` 2FC1:1043 · `MGC s035p86` 2E35:1045 — mom131 `CB_set_vect` `src/ail/AIL.ASM:2049`
+- [ ] **_CB_play_VOC** — `WZD s037p87` 2FC1:105D · `MGC s035p87` 2E35:105F — mom131 `CB_play_VOC` `src/ail/AIL.ASM:2063`
+- [ ] **_CB_play_buffer** — `WZD s037p88` 2FC1:107C · `MGC s035p88` 2E35:107E — mom131 `CB_play_buffer` `src/ail/AIL.ASM:2083`
+- [ ] **_next_block** — `WZD s037p89` 2FC1:10B0 · `MGC s035p89` 2E35:10B2 — mom131 `next_block` `src/ail/AIL.ASM:2109`
+- [ ] **_next_buffer** — `WZD s037p90` 2FC1:1105 · `MGC s035p90` 2E35:1107 — mom131 `next_buffer` `src/ail/AIL.ASM:2128`
+- [ ] **_process_block** — `WZD s037p91` 2FC1:112C · `MGC s035p91` 2E35:112E — mom131 `process_block` `src/ail/AIL.ASM:2145`
+- [ ] **_process_buffer** — `WZD s037p92` 2FC1:1283 · `MGC s035p92` 2E35:1285 — mom131 `process_buffer` `src/ail/AIL.ASM:2217`
+- [ ] **_DMA_transfer** — `WZD s037p93` 2FC1:12D6 · `MGC s035p93` 2E35:12D8 — mom131 `DMA_transfer` `src/ail/AIL.ASM:2239`
+- [ ] **_xfer_chunk** — `WZD s037p94` 2FC1:1301 · `MGC s035p94` 2E35:1303 — mom131 `xfer_chunk` `src/ail/AIL.ASM:2257`
+- [ ] **_DP_describe_driver** — `WZD s037p95` 2FC1:13D8 · `MGC s035p95` 2E35:13DA — mom131 `DP_describe_driver` `src/ail/AIL.ASM:2311`
+- [ ] **_DP_detect_device** — `WZD s037p96` 2FC1:1458 · `MGC s035p96` 2E35:145A — mom131 `DP_detect_device` `src/ail/AIL.ASM:2356`
+- [ ] **_DP_init_driver** — `WZD s037p97` 2FC1:1466 · `MGC s035p97` 2E35:1468 — mom131 `DP_init_driver` `src/ail/AIL.ASM:2365`
+- [ ] **_DP_shutdown_driver** — `WZD s037p98` 2FC1:14CB · `MGC s035p98` 2E35:14CD — mom131 `DP_shutdown_driver` `src/ail/AIL.ASM:2386`
+- [ ] **UU_DP_index_VOC_blk** — `WZD s037p99` 2FC1:14FE · `MGC s035p99` 2E35:1500 — mom131 `DP_index_VOC_blk` `src/ail/AIL.ASM:2403`
+- [ ] **_DP_register_sb** — `WZD s037p100` 2FC1:1624 · `MGC s035p100` 2E35:1626 — mom131 `DP_register_sb` `src/ail/AIL.ASM:2471`
+- [ ] **UU_DP_get_sb_status** — `WZD s037p101` 2FC1:1683 · `MGC s035p101` 2E35:1685 — mom131 `DP_get_sb_status` `src/ail/AIL.ASM:2501`
+- [ ] **_DP_play_VOC_file** — `WZD s037p102` 2FC1:1698 · `MGC s035p102` 2E35:169A — mom131 `DP_play_VOC_file` `src/ail/AIL.ASM:2512`
+- [ ] **_DP_format_VOC_file** — `WZD s037p103` 2FC1:173E · `MGC s035p103` 2E35:1740 — mom131 `DP_format_VOC_file` `src/ail/AIL.ASM:2549`
+- [ ] **UU_DP_format_sb** — `WZD s037p104` 2FC1:182C · `MGC s035p104` 2E35:182E — mom131 `DP_format_sb` `src/ail/AIL.ASM:2621`
+- [ ] **_DP_start_d_pb** — `WZD s037p105` 2FC1:1869 · `MGC s035p105` 2E35:186B — mom131 `DP_start_d_pb` `src/ail/AIL.ASM:2638`
+- [ ] **_DP_stop_d_bp** — `WZD s037p106` 2FC1:18B1 · `MGC s035p106` 2E35:18B3 — mom131 `DP_stop_d_pb` `src/ail/AIL.ASM:2667`
+- [ ] **UU_DP_get_VOC_status** — `WZD s037p107` 2FC1:18F5 · `MGC s035p107` 2E35:18F7 — mom131 `DP_get_VOC_status` `src/ail/AIL.ASM:2686`

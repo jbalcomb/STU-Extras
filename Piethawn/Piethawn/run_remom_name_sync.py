@@ -13,6 +13,8 @@ ReMoM -> WIZARDS.idb procedure-name sync, end to end (ReMoM is the naming author
      the real WIZARDS.idb is backed up and replaced only when every rename succeeded and the copy is healthy.
   6. Verify: export WIZARDS again, compare again, require 0 renames.
   7. MGC follows WZD: run_rename_sync.py carries the new WZD names to MAGIC.idb (--no-mgc skips).
+  8. Refresh every IDA output: run_ida55_dump_and_split.py re-exports MAGIC and WIZARDS (.asm/.inc/.lst/.map and the
+     function .json, into in/), checks the ASM and re-splits out/MAGIC and out/WIZARDS (--no-refresh skips).
 
 Close every IDA window first. --report-only stops after step 3.
 """
@@ -64,6 +66,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--use-existing-export", action="store_true", help=f"Skip step 1 and use the existing {FUNCTIONS_JSON}.")
     p.add_argument("--no-verify", action="store_true", help="Skip step 6.")
     p.add_argument("--no-mgc", action="store_true", help="Skip step 7 (carrying the WZD names to MAGIC.idb).")
+    p.add_argument("--no-refresh", action="store_true", help="Skip step 8 (re-dump both IDBs and re-split the ASM).")
     p.add_argument("--keep-work", action="store_true", help="Keep the apply step's work folder after a successful write-back.")
     p.add_argument("--dry-run", action="store_true", help="Print the IDA steps instead of running them (steps 2-4 still run).")
     p.add_argument("--idb-dir", default=DEFAULT_IDB_DIR, help=f"Folder with WIZARDS.idb. Default: {DEFAULT_IDB_DIR}")
@@ -91,6 +94,11 @@ def apply_command(python: str, ida_exe: str, idb_path: Path, work_dir: Path, bac
 def mgc_command(python: str) -> List[str]:
     """Carry the WZD names to MAGIC.idb with the existing WZD -> MGC rename sync. Powered by Claude."""
     return [python, "-B", "run_rename_sync.py", "--python", python]
+
+
+def refresh_command(python: str, timeout_seconds: int) -> List[str]:
+    """Re-dump both IDBs (asm, inc, lst, map, function json) and re-split the ASM. Powered by Claude."""
+    return [python, "-B", "run_ida55_dump_and_split.py", "--timeout-seconds", str(timeout_seconds), "--python", python]
 
 
 def export_wizards(args: argparse.Namespace) -> None:
@@ -190,6 +198,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = run_step(mgc_command(args.python), args.dry_run)
         if result != 0:
             raise RemomSyncError(f"run_rename_sync.py (WZD -> MGC) failed with exit code {result}.")
+    if not args.no_refresh:
+        result = run_step(refresh_command(args.python, args.timeout_seconds), args.dry_run)
+        if result != 0:
+            raise RemomSyncError(f"run_ida55_dump_and_split.py (refresh the IDA outputs) failed with exit code {result}.")
     print("Dry run complete." if args.dry_run else "ReMoM -> WZD name sync complete.")
     return 0
 

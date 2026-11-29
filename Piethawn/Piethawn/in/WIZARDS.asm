@@ -33,8 +33,8 @@ assume es:nothing, ss:seg162, ds:nothing, fs:nothing, gs:nothing
 
 ; Attributes: library function
 
-public start
-proc start near
+public STARTX
+proc STARTX near
 mov     dx, seg dseg
 
 loc_10003:
@@ -200,8 +200,8 @@ call    _main
 push    ax
 nop
 push    cs
-call    near ptr _exit
-endp start
+call    near ptr exit
+endp STARTX
 
 
 
@@ -469,7 +469,7 @@ mov     ax, 3
 push    ax
 nop
 push    cs
-call    near ptr __exit
+call    near ptr _exit
 endp _abort
 
 DGROUP@ dw 0
@@ -498,7 +498,7 @@ endp abs
 
 ; Attributes: library function bp-based frame
 
-proc RU_atexit far
+proc atexit far
 
 func= dword ptr  6
 
@@ -523,7 +523,7 @@ xor     ax, ax
 allDone:
 pop     bp
 retf
-endp RU_atexit
+endp atexit
 
 
 
@@ -578,7 +578,7 @@ inc     [bp+cmdS]
 push    [bp+cmdS]
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     cx
 mov     di, ax
 or      ax, ax
@@ -700,7 +700,7 @@ add     ax, 0Fh
 push    ax
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     cx
 mov     [bp+bufP], ax
 or      ax, ax
@@ -791,7 +791,7 @@ endp __DOSenv
 
 ; Attributes: library function bp-based frame
 
-proc UU__dos_getfileattr far
+proc _dos_getfileattr far
 
 filename= word ptr  6
 attrib= word ptr  8
@@ -817,13 +817,13 @@ call    __DOSerror
 allDone:
 pop     bp
 retf
-endp UU__dos_getfileattr
+endp _dos_getfileattr
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU__dos_setfileattr far
+proc _dos_setfileattr far
 
 filename= word ptr  6
 attrib= word ptr  8
@@ -846,7 +846,7 @@ call    __DOSerror
 allDone:
 pop     bp
 retf
-endp UU__dos_setfileattr
+endp _dos_setfileattr
 
 
 
@@ -899,7 +899,7 @@ endp _dos_findfirst
 
 ; Attributes: library function bp-based frame
 
-proc UU__dos_findnext far
+proc _dos_findnext far
 
 fileinfo= word ptr  6
 
@@ -936,7 +936,7 @@ call    __DOSerror
 allDone:
 pop     bp
 retf
-endp UU__dos_findnext
+endp _dos_findnext
 
 
 
@@ -966,7 +966,7 @@ endp _dos_getdrive
 
 ; Attributes: library function bp-based frame
 
-proc UU__dos_setdrive far
+proc _dos_setdrive far
 
 drive= word ptr  6
 ndrives= word ptr  8
@@ -984,7 +984,7 @@ mov     [si], ax
 pop     si
 pop     bp
 retf
-endp UU__dos_setdrive
+endp _dos_setdrive
 
 
 
@@ -1060,7 +1060,7 @@ endp ___exit
 
 ; Attributes: library function noreturn bp-based frame
 
-proc _exit far
+proc exit far
 
 errcode= word ptr  6
 
@@ -1068,6 +1068,26 @@ push    bp
 mov     bp, sp
 xor     ax, ax
 push    ax
+push    ax
+push    [bp+errcode]
+call    ___exit
+pop     bp
+retf
+endp exit
+
+
+
+; Attributes: library function noreturn bp-based frame
+
+proc _exit far
+
+errcode= word ptr  6
+
+push    bp
+mov     bp, sp
+mov     ax, 1
+push    ax
+xor     ax, ax
 push    ax
 push    [bp+errcode]
 call    ___exit
@@ -1077,44 +1097,24 @@ endp _exit
 
 
 
-; Attributes: library function noreturn bp-based frame
+; Attributes: library function
 
-proc __exit far
-
-errcode= word ptr  6
-
-push    bp
-mov     bp, sp
+proc _cexit far
+xor     ax, ax
+push    ax
 mov     ax, 1
 push    ax
 xor     ax, ax
 push    ax
-push    [bp+errcode]
 call    ___exit
-pop     bp
 retf
-endp __exit
+endp _cexit
 
 
 
 ; Attributes: library function
 
-proc __cexit far
-xor     ax, ax
-push    ax
-mov     ax, 1
-push    ax
-xor     ax, ax
-push    ax
-call    ___exit
-retf
-endp __cexit
-
-
-
-; Attributes: library function
-
-proc UU__c_exit far
+proc _c_exit far
 mov     ax, 1
 push    ax
 push    ax
@@ -1122,7 +1122,7 @@ xor     ax, ax
 push    ax
 call    ___exit
 retf
-endp UU__c_exit
+endp _c_exit
 
 
 
@@ -1154,7 +1154,7 @@ endp LXMUL@
 
 ; Attributes: library function bp-based frame
 
-proc F_SCOPY@ far
+proc SCOPY@ far
 
 src= dword ptr  6
 dst= dword ptr  0Ah
@@ -1178,7 +1178,7 @@ loc_1062C:
 pop     si
 pop     bp
 retf    8
-endp F_SCOPY@
+endp SCOPY@
 
 
 
@@ -1440,7 +1440,7 @@ endp N_PADD@
 
 ; Attributes: library function
 
-proc F_PADD@ far
+proc PADD@ far
 or      cx, cx
 jge     short add1
 not     bx
@@ -1465,7 +1465,7 @@ add     dx, ax
 mov     al, ch
 and     ax, 0Fh
 retf
-endp F_PADD@
+endp PADD@
 
 
 
@@ -1481,7 +1481,7 @@ endp N_PSUB@
 
 ; Attributes: library function
 
-proc F_PSUB@ far
+proc PSUB@ far
 or      cx, cx
 jge     short sub1
 not     bx
@@ -1509,7 +1509,7 @@ add     dx, ax
 mov     al, ch
 and     ax, 0Fh
 retf
-endp F_PSUB@
+endp PSUB@
 
 
 
@@ -1639,7 +1639,7 @@ endp isalnum
 
 ; Attributes: library function bp-based frame
 
-proc UU_isascii far
+proc isascii far
 
 chr= word ptr  6
 
@@ -1656,13 +1656,13 @@ xor     ax, ax
 loc_10816:
 pop     bp
 retf
-endp UU_isascii
+endp isascii
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_isalpha far
+proc isalpha far
 
 chr= word ptr  6
 
@@ -1676,13 +1676,13 @@ and     ax, _IS_UPP or _IS_LOW
 pop     si
 pop     bp
 retf
-endp UU_isalpha
+endp isalpha
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_iscntrl far
+proc iscntrl far
 
 chr= word ptr  6
 
@@ -1696,13 +1696,13 @@ and     ax, _IS_CTL
 pop     si
 pop     bp
 retf
-endp UU_iscntrl
+endp iscntrl
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_isdigit far
+proc isdigit far
 
 chr= word ptr  6
 
@@ -1716,13 +1716,13 @@ and     ax, _IS_DIG
 pop     si
 pop     bp
 retf
-endp UU_isdigit
+endp isdigit
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_isgraph far
+proc isgraph far
 
 chr= word ptr  6
 
@@ -1744,13 +1744,13 @@ xor     ax, ax
 loc_10865:
 pop     bp
 retf
-endp UU_isgraph
+endp isgraph
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_islower far
+proc islower far
 
 chr= word ptr  6
 
@@ -1764,13 +1764,13 @@ and     ax, _IS_LOW
 pop     si
 pop     bp
 retf
-endp UU_islower
+endp islower
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_isprint far
+proc isprint far
 
 chr= word ptr  6
 
@@ -1790,13 +1790,13 @@ xor     ax, ax
 loc_10890:
 pop     bp
 retf
-endp UU_isprint
+endp isprint
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_ispunct far
+proc ispunct far
 
 chr= word ptr  6
 
@@ -1810,13 +1810,13 @@ and     ax, _IS_PUN
 pop     si
 pop     bp
 retf
-endp UU_ispunct
+endp ispunct
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_isspace far
+proc isspace far
 
 chr= word ptr  6
 
@@ -1832,13 +1832,13 @@ and     ax, _IS_SP
 pop     si
 pop     bp
 retf
-endp UU_isspace
+endp isspace
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_isupper far
+proc isupper far
 
 chr= word ptr  6
 
@@ -1852,13 +1852,13 @@ and     ax, _IS_UPP
 pop     si
 pop     bp
 retf
-endp UU_isupper
+endp isupper
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_isxdigit far
+proc isxdigit far
 
 chr= word ptr  6
 
@@ -1872,13 +1872,13 @@ and     ax, _IS_DIG or _IS_HEX
 pop     si
 pop     bp
 retf
-endp UU_isxdigit
+endp isxdigit
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_getc far
+proc getc far
 
 stream= word ptr  6
 
@@ -1905,13 +1905,13 @@ loc_108F8:
 pop     si
 pop     bp
 retf
-endp UU_getc
+endp getc
 
 
 
 ; Attributes: library function
 
-proc UU_getchar far
+proc getchar far
 dec     [__streams.level]
 jl      short loc_1090F
 mov     bx, [__streams.curp]
@@ -1930,13 +1930,13 @@ pop     cx
 
 locret_10919:
 retf
-endp UU_getchar
+endp getchar
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_putc far
+proc putc far
 
 chr= byte ptr  6
 fp= word ptr  8
@@ -1968,13 +1968,13 @@ loc_1093F:
 pop     si
 pop     bp
 retf
-endp UU_putc
+endp putc
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_putchar far
+proc putchar far
 
 chr= byte ptr  6
 
@@ -2005,13 +2005,13 @@ pop     cx
 loc_1096A:
 pop     bp
 retf
-endp UU_putchar
+endp putchar
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_feof far
+proc feof far
 
 fp= word ptr  6
 
@@ -2024,13 +2024,13 @@ and     ax, _F_EOF
 pop     si
 pop     bp
 retf
-endp UU_feof
+endp feof
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_ferror far
+proc ferror far
 
 fp= word ptr  6
 
@@ -2043,7 +2043,7 @@ and     ax, _F_ERR
 pop     si
 pop     bp
 retf
-endp UU_ferror
+endp ferror
 
 
 
@@ -2232,7 +2232,7 @@ endp lseek
 
 ; Attributes: library function bp-based frame
 
-proc RP___mkname near
+proc __mkname near
 
 num= word ptr  4
 prefix= word ptr  6
@@ -2279,13 +2279,13 @@ mov     ax, si
 pop     si
 pop     bp
 retn    6
-endp RP___mkname
+endp __mkname
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU___tmpnam near
+proc __tmpnam near
 
 attr= word ptr -2
 numP= word ptr  4
@@ -2315,14 +2315,14 @@ increment:
 add     [di], ax
 mov     ax, [di]
 push    ax
-call    RP___mkname
+call    __mkname
 mov     si, ax
 lea     ax, [bp+attr]
 push    ax
 push    si
 nop
 push    cs
-call    near ptr UU__dos_getfileattr
+call    near ptr _dos_getfileattr
 pop     cx
 pop     cx
 or      ax, ax
@@ -2333,7 +2333,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retn    4
-endp UU___tmpnam
+endp __tmpnam
 
 
 
@@ -2848,7 +2848,7 @@ endp __searchpath
 
 ; Attributes: library function bp-based frame
 
-proc UU__searchenv far
+proc _searchenv far
 
 found= word ptr -2
 file= word ptr  6
@@ -2885,13 +2885,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU__searchenv
+endp _searchenv
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU__searchstr far
+proc _searchstr far
 
 found= word ptr -2
 file= word ptr  6
@@ -2928,7 +2928,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU__searchstr
+endp _searchstr
 
 
 
@@ -2988,7 +2988,7 @@ mov     ax, offset __streams
 push    ax
 nop
 push    cs
-call    near ptr _setvbuf
+call    near ptr setvbuf
 add     sp, 8
 mov     al, [__streams.fd+10h]
 cbw
@@ -3020,7 +3020,7 @@ mov     ax, (offset __streams.level+10h)
 push    ax
 nop
 push    cs
-call    near ptr _setvbuf
+call    near ptr setvbuf
 add     sp, 8
 retn
 endp _setupio
@@ -3065,7 +3065,7 @@ endp toupper
 
 ; Attributes: library function bp-based frame
 
-proc LU_unlink far
+proc unlink far
 
 filename= word ptr  6
 
@@ -3085,7 +3085,7 @@ call    __IOerror
 allDone:
 pop     bp
 retf
-endp LU_unlink
+endp unlink
 
 
 
@@ -3125,7 +3125,7 @@ endp UU_Nibble2Ascii
 
 ; Attributes: library function bp-based frame
 
-proc UU___vprinter near
+proc __vprinter near
 
 S= byte ptr -96h
 tempStr= byte ptr -46h
@@ -3157,7 +3157,7 @@ mov     [bp+totalSent], 0
 mov     [bp+Scount], 50h
 mov     [bp+eof_error], 0
 jmp     short func_start
-endp UU___vprinter
+endp __vprinter
 
 
 
@@ -3222,7 +3222,7 @@ exit_PutToS:
 retn
 endp UU_vpr_CallPutter
 
-; START OF FUNCTION CHUNK FOR UU___vprinter
+; START OF FUNCTION CHUNK FOR __vprinter
 
 func_start:
 push    es
@@ -3838,7 +3838,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retn    8
-; END OF FUNCTION CHUNK FOR UU___vprinter
+; END OF FUNCTION CHUNK FOR __vprinter
 vpr_switchtbl dw offset case_si
 dw offset case_af
 dw offset case_ar
@@ -3867,7 +3867,7 @@ dw offset case_fa
 
 ; Attributes: library function bp-based frame
 
-proc UU_vptr near
+proc __vptr near
 
 y= word ptr  4
 x= word ptr  6
@@ -3890,13 +3890,13 @@ shl     ax, 1
 mov     dx, [word ptr ds:_video.displayptr+2]
 pop     bp
 retn    4
-endp UU_vptr
+endp __vptr
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU___vram near
+proc __vram near
 
 snow= word ptr -2
 len= word ptr  4
@@ -3995,7 +3995,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retn    0Ah
-endp UU___vram
+endp __vram
 
 
 
@@ -4098,7 +4098,7 @@ endp __sbrk
 
 ; Attributes: library function bp-based frame
 
-proc UU_brk far
+proc brk far
 
 addr= word ptr  6
 
@@ -4109,13 +4109,13 @@ call    __brk
 pop     cx
 pop     bp
 retf
-endp UU_brk
+endp brk
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_sbrk far
+proc sbrk far
 
 incr= word ptr  6
 
@@ -4130,7 +4130,7 @@ pop     cx
 pop     cx
 pop     bp
 retf
-endp UU_sbrk
+endp sbrk
 
 
 
@@ -4152,7 +4152,7 @@ endp coreleft
 
 ; Attributes: library function bp-based frame
 
-proc UU___cputn near
+proc __cputn near
 
 videochar= word ptr -8
 chr= byte ptr -5
@@ -4170,10 +4170,10 @@ push    di
 mov     si, [bp+s]
 mov     di, [bp+n]
 mov     [bp+chr], 0
-call    UU__wherexy
+call    _wherexy
 mov     ah, 0
 mov     [bp+col], ax
-call    UU__wherexy
+call    _wherexy
 mov     cl, 8
 shr     ax, cl
 mov     ah, 0
@@ -4237,7 +4237,7 @@ push    ax
 mov     ax, [bp+row]
 inc     ax
 push    ax
-call    UU_vptr
+call    __vptr
 push    dx
 push    ax
 push    ss
@@ -4245,7 +4245,7 @@ lea     ax, [bp+videochar]
 push    ax
 mov     ax, 1
 push    ax
-call    UU___vram
+call    __vram
 jmp     short loc_115D8
 
 loc_115BA:
@@ -4292,7 +4292,7 @@ mov     al, [_video.windowy2]
 push    ax
 mov     al, 1
 push    ax
-call    UU___scroll
+call    __scroll
 dec     [bp+row]
 
 loc_11619:
@@ -4315,7 +4315,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retn    6
-endp UU___cputn
+endp __cputn
 
 off_1163D dw offset loc_1155C
 dw offset loc_11565
@@ -4328,24 +4328,24 @@ dw offset loc_11574
 
 ; Attributes: library function bp-based frame
 
-proc UU_cprintf far
+proc cprintf far
 
 formP= word ptr  6
 argP= word ptr  8
 
 push    bp
 mov     bp, sp
-mov     ax, offset UU___cputn
+mov     ax, offset __cputn
 push    ax
 xor     ax, ax
 push    ax
 push    [bp+formP]
 lea     ax, [bp+argP]
 push    ax
-call    UU___vprinter
+call    __vprinter
 pop     bp
 retf
-endp UU_cprintf
+endp cprintf
 
 
 
@@ -4697,7 +4697,7 @@ UseOldEnv db 1
 
 ; Attributes: library function bp-based frame
 
-proc __exec near
+proc _exec near
 
 OldEnv= word ptr -0Ch
 EnvAddr= dword ptr -0Ah
@@ -4976,7 +4976,7 @@ push    ds
 mov     ds, [cs:DGROUP@]
 nop
 push    cs
-call    near ptr __cexit
+call    near ptr _cexit
 pop     ds
 pop     dx
 cmp     [cs:UseOldEnv], 0
@@ -4999,7 +4999,7 @@ call    __IOerror
 mov     sp, bp
 pop     bp
 retn
-endp __exec
+endp _exec
 
 
 
@@ -5018,7 +5018,7 @@ push    ax
 lea     ax, [bp+argP]
 push    ax
 push    [bp+pathP]
-mov     ax, offset __exec
+mov     ax, offset _exec
 push    ax
 call    _LoadProg
 add     sp, 0Ah
@@ -5192,7 +5192,7 @@ endp fInsertFreeBlock
 
 ; Attributes: library function bp-based frame
 
-proc _farfree far
+proc farfree far
 
 Block_To_Free= dword ptr  6
 
@@ -5218,7 +5218,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _farfree
+endp farfree
 
 
 
@@ -5354,7 +5354,7 @@ endp fAllocPartBlock
 
 ; Attributes: library function bp-based frame
 
-proc _farmalloc far
+proc farmalloc far
 
 Amt_Bytes= dword ptr  6
 
@@ -5423,7 +5423,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _farmalloc
+endp farmalloc
 
 
 
@@ -5436,7 +5436,7 @@ push    si
 mov     si, [cs:save_lo]
 push    si
 push    cs
-call    near ptr _farmalloc
+call    near ptr farmalloc
 add     sp, 4
 or      dx, dx
 jnz     short MallocOK
@@ -5500,7 +5500,7 @@ FreeOldBlock:
 mov     ds, [cs:data_seg]
 assume ds:dseg
 push    cs
-call    near ptr _farfree
+call    near ptr farfree
 add     sp, 4
 pop     dx
 mov     ax, 4
@@ -5540,7 +5540,7 @@ mov     [es:MALLOC_header.prev_real2], di
 UnlinkIt:
 mov     si, bx
 push    cs
-call    near ptr _farfree
+call    near ptr farfree
 add     sp, 4
 mov     dx, si
 mov     ax, 4
@@ -5565,7 +5565,7 @@ endp UU_fShrinkBlock
 
 ; Attributes: library function bp-based frame
 
-proc UU_farrealloc far
+proc farrealloc far
 
 Old_Block= dword ptr  6
 New_Size= dword ptr  0Ah
@@ -5619,7 +5619,7 @@ push    ax
 
 loc_11FD4:
 push    cs
-call    near ptr _farmalloc
+call    near ptr farmalloc
 add     sp, 4
 jmp     short AllDone
 
@@ -5627,7 +5627,7 @@ FreeIt:
 push    bx
 push    ax
 push    cs
-call    near ptr _farfree
+call    near ptr farfree
 add     sp, 4
 
 RetNull:
@@ -5640,7 +5640,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp UU_farrealloc
+endp farrealloc
 
 
 
@@ -5843,17 +5843,17 @@ endp getch
 
 ; Attributes: library function
 
-proc UU_Ngetche@ near
+proc _Ngetche near
 pop     ax
 push    cs
 push    ax
-endp UU_Ngetche@
+endp _Ngetche
 
 
 
 ; Attributes: library function
 
-proc UU_getche@ far
+proc getche far
 push    si
 cmp     [_cFlag], 0
 jz      short loc_1215E
@@ -5876,26 +5876,26 @@ loc_1216B:
 mov     ax, si
 pop     si
 retf
-endp UU_getche@
+endp getche
 
 
 
 ; Attributes: library function
 
-proc UU_Nungetch@ near
+proc _Nungetch near
 
 chr= word ptr  2
 
 pop     ax
 push    cs
 push    ax
-endp UU_Nungetch@
+endp _Nungetch
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_ungetch@ far
+proc ungetch far
 
 chr= word ptr  6
 
@@ -5915,13 +5915,13 @@ mov     ah, 0
 loc_1218E:
 pop     bp
 retf
-endp UU_ungetch@
+endp ungetch
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_gettext far
+proc gettext far
 
 size= word ptr -2
 left= word ptr  6
@@ -5941,7 +5941,7 @@ push    di
 push    si
 push    [bp+right]
 push    [bp+bottom]
-call    UU___validatexy
+call    __validatexy
 or      ax, ax
 jnz     short loc_121B1
 xor     ax, ax
@@ -5959,11 +5959,11 @@ push    ds
 push    [bp+buffer]
 push    di
 push    si
-call    UU_vptr
+call    __vptr
 push    dx
 push    ax
 push    [bp+size]
-call    UU___screenio
+call    __screenio
 mov     ax, [bp+size]
 shl     ax, 1
 add     [bp+buffer], ax
@@ -5980,13 +5980,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_gettext
+endp gettext
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_puttext far
+proc puttext far
 
 size= word ptr -2
 left= word ptr  6
@@ -6006,7 +6006,7 @@ push    di
 push    si
 push    [bp+right]
 push    [bp+bottom]
-call    UU___validatexy
+call    __validatexy
 or      ax, ax
 jnz     short loc_12205
 xor     ax, ax
@@ -6022,13 +6022,13 @@ jmp     short loc_1222A
 loc_12210:
 push    di
 push    si
-call    UU_vptr
+call    __vptr
 push    dx
 push    ax
 push    ds
 push    [bp+buffer]
 push    [bp+size]
-call    UU___screenio
+call    __screenio
 mov     ax, [bp+size]
 shl     ax, 1
 add     [bp+buffer], ax
@@ -6045,7 +6045,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_puttext
+endp puttext
 
 
 
@@ -6088,7 +6088,7 @@ endp ioctl
 
 ; Attributes: library function
 
-proc UU_kbhit far
+proc kbhit far
 cmp     [_cFlag], 0
 jz      short loc_1226B
 mov     ax, 1
@@ -6101,7 +6101,7 @@ cbw
 
 locret_12270:
 retf
-endp UU_kbhit
+endp kbhit
 
 
 
@@ -6167,7 +6167,7 @@ mov     [errno], ENOMEM
 push    [bp+cmdP]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 jmp     short loc_12296
 
@@ -6182,12 +6182,12 @@ mov     [bp+rc], ax
 push    [bp+envSave]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 push    [bp+cmdP]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 mov     ax, [bp+rc]
 
@@ -6203,7 +6203,7 @@ endp _LoadProg
 
 ; Attributes: library function bp-based frame
 
-proc UU_movetext far
+proc movetext far
 
 direction= word ptr -4
 last= word ptr -2
@@ -6225,7 +6225,7 @@ push    [bp+x1]
 push    si
 push    [bp+x2]
 push    di
-call    UU___validatexy
+call    __validatexy
 or      ax, ax
 jz      short loc_12348
 push    [bp+dx1]
@@ -6240,7 +6240,7 @@ sub     ax, si
 mov     dx, [bp+dy1]
 add     dx, ax
 push    dx
-call    UU___validatexy
+call    __validatexy
 or      ax, ax
 jnz     short loc_1234C
 
@@ -6269,19 +6269,19 @@ sub     ax, si
 mov     dx, [bp+dy1]
 add     dx, ax
 push    dx
-call    UU_vptr
+call    __vptr
 push    dx
 push    ax
 push    [bp+x1]
 push    di
-call    UU_vptr
+call    __vptr
 push    dx
 push    ax
 mov     ax, [bp+x2]
 sub     ax, [bp+x1]
 inc     ax
 push    ax
-call    UU___screenio
+call    __screenio
 add     di, [bp+direction]
 
 loc_12392:
@@ -6297,13 +6297,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_movetext
+endp movetext
 
 
 
 ; Attributes: library function
 
-proc _free far
+proc free far
 
 block= word ptr  8
 
@@ -6325,7 +6325,7 @@ AllDone:
 pop     di
 pop     si
 retf
-endp _free
+endp free
 
 
 
@@ -6454,7 +6454,7 @@ endp nInsertFreeBlock
 
 ; Attributes: library function
 
-proc _malloc far
+proc malloc far
 
 Amt_Bytes= word ptr  8
 
@@ -6518,7 +6518,7 @@ AllDone:
 pop     di
 pop     si
 retf
-endp _malloc
+endp malloc
 
 
 
@@ -6632,7 +6632,7 @@ push    ax
 push    cx
 push    ax
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     bx
 mov     bx, ax
 or      ax, ax
@@ -6651,7 +6651,7 @@ shr     cx, 1
 rep movsw
 mov     [bp+old_block], ax
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     bx
 mov     bx, [bp+old_block]
 
@@ -6707,7 +6707,7 @@ endp UU_nShrinkBlock
 
 ; Attributes: library function bp-based frame
 
-proc UU_realloc far
+proc realloc far
 
 addr= word ptr  0Ah
 Amt_Bytes= word ptr  0Ch
@@ -6753,13 +6753,13 @@ jmp     short AllDone
 MallocIt:
 push    ax
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 jmp     short Cleanup
 
 FreeIt:
 push    bx
 push    cs
-call    near ptr _free
+call    near ptr free
 xor     ax, ax
 
 Cleanup:
@@ -6770,7 +6770,7 @@ pop     bp
 pop     di
 pop     si
 retf
-endp UU_realloc
+endp realloc
 
 
 
@@ -6788,7 +6788,7 @@ mov     ax, 1
 push    ax
 xor     ax, ax
 push    ax
-call    UU___cputn
+call    __cputn
 pop     bp
 retf
 endp putch
@@ -6899,7 +6899,7 @@ sub     sp, 0Ch
 push    si
 push    di
 mov     di, [bp+len]
-call    UU__wherexy
+call    _wherexy
 mov     [bp+originalpos], ax
 mov     [bp+cursorpos], ax
 mov     ax, [word ptr bp+dst+2]
@@ -7001,7 +7001,7 @@ endp UU_bios
 
 ; Attributes: library function bp-based frame
 
-proc UU___screenio near
+proc __screenio near
 
 len= word ptr  4
 src= dword ptr  6
@@ -7021,7 +7021,7 @@ push    [word ptr bp+dst]
 push    [word ptr bp+src+2]
 push    [word ptr bp+src]
 push    dx
-call    UU___vram
+call    __vram
 jmp     short loc_1279B
 
 loc_1278B:
@@ -7035,13 +7035,13 @@ call    UU_bios
 loc_1279B:
 pop     bp
 retn    0Ah
-endp UU___screenio
+endp __screenio
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU___validatexy near
+proc __validatexy near
 
 y2= word ptr  4
 x2= word ptr  6
@@ -7092,7 +7092,7 @@ pop     di
 pop     si
 pop     bp
 retn    8
-endp UU___validatexy
+endp __validatexy
 
 
 
@@ -7130,7 +7130,7 @@ endp UU_zapline
 
 ; Attributes: library function bp-based frame
 
-proc UU___scroll near
+proc __scroll near
 
 linebuffer= word ptr -0A0h
 lines= byte ptr  4
@@ -7190,7 +7190,7 @@ mov     ah, 0
 push    ax
 nop
 push    cs
-call    near ptr UU_movetext
+call    near ptr movetext
 add     sp, 0Ch
 lea     ax, [bp+linebuffer]
 push    ax
@@ -7208,7 +7208,7 @@ mov     ah, 0
 push    ax
 nop
 push    cs
-call    near ptr UU_gettext
+call    near ptr gettext
 add     sp, 0Ah
 lea     ax, [bp+linebuffer]
 push    ax
@@ -7239,7 +7239,7 @@ mov     ah, 0
 push    ax
 nop
 push    cs
-call    near ptr UU_puttext
+call    near ptr puttext
 add     sp, 0Ah
 jmp     loc_12976
 
@@ -7266,7 +7266,7 @@ mov     ah, 0
 push    ax
 nop
 push    cs
-call    near ptr UU_movetext
+call    near ptr movetext
 add     sp, 0Ch
 lea     ax, [bp+linebuffer]
 push    ax
@@ -7284,7 +7284,7 @@ mov     ah, 0
 push    ax
 nop
 push    cs
-call    near ptr UU_gettext
+call    near ptr gettext
 add     sp, 0Ah
 lea     ax, [bp+linebuffer]
 push    ax
@@ -7320,7 +7320,7 @@ loc_12976:
 mov     sp, bp
 pop     bp
 retn    0Ch
-endp UU___scroll
+endp __scroll
 
 
 
@@ -7363,7 +7363,7 @@ mov     cx, [_envLng]
 push    cx
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     cx
 mov     di, ax
 or      ax, ax
@@ -7382,7 +7382,7 @@ push    es
 push    [_envSize]
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     bx
 mov     bx, ax
 pop     es
@@ -7422,34 +7422,34 @@ endp __setenvp
 
 ; Attributes: library function
 
-proc UU__wherexy near
+proc _wherexy near
 mov     ah, V_GET_CURSOR_POS
 mov     bh, 0
 call    _VideoInt
 mov     ax, dx
 retn
-endp UU__wherexy
+endp _wherexy
 
 
 
 ; Attributes: library function
 
-proc UU_wherex far
-call    UU__wherexy
+proc wherex far
+call    _wherexy
 mov     ah, 0
 mov     dl, [_video.windowx1]
 mov     dh, 0
 sub     ax, dx
 inc     ax
 retf
-endp UU_wherex
+endp wherex
 
 
 
 ; Attributes: library function
 
-proc UU_wherey far
-call    UU__wherexy
+proc wherey far
+call    _wherexy
 mov     cl, 8
 shr     ax, cl
 mov     ah, 0
@@ -7458,7 +7458,7 @@ mov     dh, 0
 sub     ax, dx
 inc     ax
 retf
-endp UU_wherey
+endp wherey
 
 
 
@@ -7577,7 +7577,7 @@ jl      short loc_12AB4
 push    si
 nop
 push    cs
-call    near ptr _fclose
+call    near ptr fclose
 pop     cx
 or      ax, ax
 jz      short loc_12AB3
@@ -7695,7 +7695,7 @@ endp eof
 
 ; Attributes: library function bp-based frame
 
-proc _fclose far
+proc fclose far
 
 fp= word ptr  6
 
@@ -7727,7 +7727,7 @@ jz      short noBuffer
 push    [di+FILE.buffer]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 
 noBuffer:
@@ -7753,11 +7753,11 @@ xor     ax, ax
 push    ax
 push    ax
 push    [di+FILE.istemp]
-call    RP___mkname
+call    __mkname
 push    ax
 nop
 push    cs
-call    near ptr LU_unlink
+call    near ptr unlink
 pop     cx
 mov     [di+FILE.istemp], 0
 
@@ -7767,7 +7767,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _fclose
+endp fclose
 
 
 
@@ -8088,14 +8088,14 @@ push    ax
 push    si
 nop
 push    cs
-call    near ptr _setvbuf
+call    near ptr setvbuf
 add     sp, 8
 or      ax, ax
 jz      short loc_12DCF
 push    si
 nop
 push    cs
-call    near ptr _fclose
+call    near ptr fclose
 pop     cx
 jmp     short loc_12D8B
 
@@ -8503,7 +8503,7 @@ endp fseek
 
 ; Attributes: library function bp-based frame
 
-proc UU_ftell far
+proc ftell far
 
 l= dword ptr -8
 a= dword ptr -4
@@ -8614,7 +8614,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_ftell
+endp ftell
 
 
 
@@ -8781,7 +8781,7 @@ mov     si, [bp+stream]
 inc     [si+FILE.level]
 push    si
 push    cs
-call    near ptr fgetc@
+call    near ptr fgetc
 pop     cx
 pop     si
 pop     bp
@@ -8792,20 +8792,20 @@ endp _fgetc
 
 ; Attributes: library function
 
-proc UU___Nfgetc@ near
+proc _Nfgetc near
 
 fp= word ptr  2
 
 pop     ax
 push    cs
 push    ax
-endp UU___Nfgetc@
+endp _Nfgetc
 
 
 
 ; Attributes: library function bp-based frame
 
-proc fgetc@ far
+proc fgetc far
 
 fp= word ptr  6
 
@@ -8905,20 +8905,20 @@ loc_13264:
 pop     si
 pop     bp
 retf
-endp fgetc@
+endp fgetc
 
 
 
 ; Attributes: library function
 
-proc UU_fgetchar far
+proc fgetchar far
 mov     ax, offset __streams
 push    ax
 push    cs
-call    near ptr fgetc@
+call    near ptr fgetc
 pop     cx
 retf
-endp UU_fgetchar
+endp fgetchar
 
 
 
@@ -9627,7 +9627,7 @@ endp fputc
 
 ; Attributes: library function bp-based frame
 
-proc UU_fputchar far
+proc fputchar far
 
 chr= byte ptr  6
 
@@ -9642,7 +9642,7 @@ pop     cx
 pop     cx
 pop     bp
 retf
-endp UU_fputchar
+endp fputchar
 
 
 
@@ -10033,7 +10033,7 @@ endp __read
 
 ; Attributes: library function bp-based frame
 
-proc _setvbuf far
+proc setvbuf far
 
 stream= word ptr  6
 buf= word ptr  8
@@ -10093,7 +10093,7 @@ jz      short loc_1396F
 push    [si+FILE.buffer]
 nop
 push    cs
-call    near ptr _free
+call    near ptr free
 pop     cx
 
 loc_1396F:
@@ -10114,7 +10114,7 @@ jnz     short loc_139B9
 push    di
 nop
 push    cs
-call    near ptr _malloc
+call    near ptr malloc
 pop     cx
 mov     [bp+buf], ax
 or      ax, ax
@@ -10143,7 +10143,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _setvbuf
+endp setvbuf
 
 
 
@@ -10489,7 +10489,7 @@ dw offset loc_13B5A
 
 ; Attributes: library function bp-based frame
 
-proc UU__splitpath far
+proc _splitpath far
 
 pathP= word ptr  6
 driveP= word ptr  8
@@ -10509,7 +10509,7 @@ call    near ptr _fnsplit
 add     sp, 0Ah
 pop     bp
 retf
-endp UU__splitpath
+endp _splitpath
 
 
 
@@ -10985,7 +10985,7 @@ jz      short nextFile
 push    si
 nop
 push    cs
-call    near ptr _fclose
+call    near ptr fclose
 pop     cx
 
 nextFile:
@@ -11089,7 +11089,7 @@ loc_13EC2:
 push    cs
 
 loc_13EC3:
-call    near ptr __exit
+call    near ptr _exit
 endp __OverlayHalt
 
 
@@ -11175,7 +11175,7 @@ push    ax
 call    fread
 add     sp, 8
 push    [bp+file_handle]
-call    _fclose
+call    fclose
 pop     cx
 call    j_Load_MAGIC_SET
 mov     ax, [config_mom.MIDI_IO]
@@ -11444,7 +11444,7 @@ push    ax
 call    fwrite
 add     sp, 8
 push    [bp+file_handle]
-call    _fclose
+call    fclose
 pop     cx
 
 @@NextSaveGam:
@@ -11481,7 +11481,7 @@ push    [magic_set.input_type]
 call    Init_Drivers
 add     sp, 16h
 call    Release_Version
-call    Disable_Cancel
+call    Enable_Cancel
 mov     ax, 4600
 push    ax
 call    j_Allocate_Data_Space
@@ -11504,14 +11504,14 @@ pop     cx
 pop     cx
 mov     [g_EmmHndl_OVERXYZ], ax
 push    [g_EmmHndl_OVERXYZ]
-call    EMM_Release_Handle
+call    EMM_ReleaseHandle__SUTB
 pop     cx
 push    [bp+EMS_Pages_Left]
 xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    __OvrInitEms
+call    _OvrInitEms
 add     sp, 6
 jmp     short @@GetToDo_ScreenControl
 
@@ -11550,7 +11550,7 @@ mov     ax, 40
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 call    Apply_Palette
 nop
@@ -11761,7 +11761,7 @@ shl     bx, 1
 jmp     [cs:jt_pageflip_effect+bx]
 
 pageflip_effect_00:
-call    RP_VGA_CutRight
+call    PageFlip_Wipe_Right
 jmp     short @@SetDefault_Done
 
 pageflip_effect_01:
@@ -13456,8 +13456,8 @@ mov     bp, sp
 call    Stop_Music__STUB
 call    Reset_System_Mouse
 call    Audio_Uninit__STUB
-call    EMM_Release_All
-call    DBG_Close_ERROR_LOG
+call    EMM_ReleaseAll__STUB
+call    DBG_Close_ERROR_LOG__STUB
 call    Reset_Video
 push    [bp+string]
 call    Quit_With_Message
@@ -13488,8 +13488,8 @@ add     sp, 6
 call    Stop_Music__STUB
 call    Reset_System_Mouse
 call    Audio_Uninit__STUB
-call    EMM_Release_All
-call    DBG_Close_ERROR_LOG
+call    EMM_ReleaseAll__STUB
+call    DBG_Close_ERROR_LOG__STUB
 call    Reset_Video
 lea     ax, [bp+string]
 push    ax
@@ -13627,8 +13627,8 @@ push    di
 call    Stop_Music__STUB
 call    Reset_System_Mouse
 call    Audio_Uninit__STUB
-call    EMM_Release_All
-call    DBG_Close_ERROR_LOG
+call    EMM_ReleaseAll__STUB
+call    DBG_Close_ERROR_LOG__STUB
 call    Reset_Video
 push    [bp+file_name]
 call    LOF
@@ -13719,7 +13719,7 @@ loc_14E8B:
 cmp     di, [bp+line_count]
 jl      short loc_14E18
 push    [bp+file_handle]
-call    _fclose
+call    fclose
 pop     cx
 mov     ax, offset str_CLS_TEXT_MODE
 push    ax
@@ -13981,7 +13981,7 @@ endp Dos_Free
 
 
 
-proc DBG_Open_ERROR_LOG far
+proc DBG_Open_ERROR_LOG__STUB far
 push    es
 push    ds
 
@@ -13995,12 +13995,12 @@ pop     si
 pop     ds
 pop     es
 retf
-endp DBG_Open_ERROR_LOG
+endp DBG_Open_ERROR_LOG__STUB
 
 
 
 
-proc DBG_Close_ERROR_LOG far
+proc DBG_Close_ERROR_LOG__STUB far
 push    es
 
 loc_14F86:
@@ -14018,7 +14018,7 @@ pop     ds
 loc_14F8C:
 pop     es
 retf
-endp DBG_Close_ERROR_LOG
+endp DBG_Close_ERROR_LOG__STUB
 
 ends seg006
 
@@ -14584,7 +14584,7 @@ add     ax, 16
 adc     dx, 0
 push    dx
 push    ax
-call    _farmalloc
+call    farmalloc
 pop     cx
 pop     cx
 mov     [word ptr fp_tmpSAMB+2], dx
@@ -14645,7 +14645,7 @@ endp Allocate_Space
 
 ; Attributes: bp-based frame
 
-proc Allocate_Space_No_Header__LbxHeader far
+proc Allocate_Space_No_Header far
 
 LBX_Data_Start_Seg= word ptr -2
 Amt_Paragraphs= word ptr  6
@@ -14665,7 +14665,7 @@ push    dx
 push    ax
 
 loc_15248:
-call    _farmalloc
+call    farmalloc
 pop     cx
 pop     cx
 
@@ -14698,7 +14698,7 @@ loc_15274:
 mov     sp, bp
 pop     bp
 retf
-endp Allocate_Space_No_Header__LbxHeader
+endp Allocate_Space_No_Header
 
 
 
@@ -14722,7 +14722,7 @@ adc     dx, 0
 loc_15290:
 push    dx
 push    ax
-call    _farmalloc
+call    farmalloc
 pop     cx
 pop     cx
 mov     [word ptr fp_tmpSAMB+2], dx
@@ -15210,7 +15210,7 @@ mov     [word ptr fp_tmpSAMB+2], ax
 mov     [word ptr fp_tmpSAMB], 4
 push    [word ptr fp_tmpSAMB+2]
 push    [word ptr fp_tmpSAMB]
-call    _farfree
+call    farfree
 pop     cx
 pop     cx
 pop     bp
@@ -15672,7 +15672,7 @@ endp lbx_read_ofst
 
 ; Attributes: bp-based frame
 
-proc _fstrcpy far
+proc String_Copy_Far far
 
 dst_ofst= word ptr  6
 dst_sgmt= word ptr  8
@@ -15715,7 +15715,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp _fstrcpy
+endp String_Copy_Far
 
 ends seg009
 
@@ -15891,7 +15891,7 @@ endp LBX_Load_Data
 
 ; Attributes: bp-based frame
 
-proc UU_LBXR_LoadReplace far
+proc LBX_Reload_Data far
 
 FileName@= word ptr  6
 Entry_Index= word ptr  8
@@ -15918,13 +15918,13 @@ call    near ptr LBX_Load_Library_Data
 add     sp, 0Eh
 pop     bp
 retf
-endp UU_LBXR_LoadReplace
+endp LBX_Reload_Data
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_LBXR_LoadAppend far
+proc LBX_Reload_Next_Data far
 
 FileName@= word ptr  6
 Entry_Index= word ptr  8
@@ -15951,7 +15951,7 @@ call    near ptr LBX_Load_Library_Data
 add     sp, 0Eh
 pop     bp
 retf
-endp UU_LBXR_LoadAppend
+endp LBX_Reload_Next_Data
 
 
 
@@ -16091,7 +16091,7 @@ jnz     short loc_1599B
 mov     [farload_lbx_header_flag], e_ST_TRUE
 mov     ax, 32
 push    ax
-call    Allocate_Space_No_Header__LbxHeader
+call    Allocate_Space_No_Header
 pop     cx
 mov     [farload_lbx_header], ax
 
@@ -16660,7 +16660,7 @@ jnz     short loc_15DB2
 mov     [farload_lbx_header_flag], 1
 mov     ax, 32
 push    ax
-call    Allocate_Space_No_Header__LbxHeader
+call    Allocate_Space_No_Header
 pop     cx
 mov     [farload_lbx_header], ax
 
@@ -17316,7 +17316,7 @@ jnz     short loc_1627A
 mov     [farload_lbx_header_flag], e_ST_TRUE
 mov     ax, 32
 push    ax
-call    Allocate_Space_No_Header__LbxHeader
+call    Allocate_Space_No_Header
 pop     cx
 mov     [farload_lbx_header], ax
 
@@ -17731,7 +17731,7 @@ jnz     short loc_165A8
 mov     [farload_lbx_header_flag], e_ST_TRUE
 mov     ax, 32
 push    ax
-call    Allocate_Space_No_Header__LbxHeader
+call    Allocate_Space_No_Header
 pop     cx
 mov     [farload_lbx_header], ax
 
@@ -18565,7 +18565,7 @@ cs_emm_current_first_logical_page dw 0
 
 
 
-proc EMM_Detect_Device far
+proc EMM_DetectDevice far
 push    si
 push    di
 push    es
@@ -18615,12 +18615,12 @@ pop     es
 pop     di
 pop     si
 retf
-endp EMM_Detect_Device
+endp EMM_DetectDevice
 
 
 
 
-proc EMM_Number_Of_Handles far
+proc EMM_GetHandleCount far
 push    es
 push    ds
 push    si
@@ -18643,12 +18643,12 @@ pop     si
 pop     ds
 pop     es
 retf
-endp EMM_Number_Of_Handles
+endp EMM_GetHandleCount
 
 
 
 
-proc EMM_Get_Free_Page_Count far
+proc EMM_GetFreePageCnt far
 push    es
 push    ds
 push    si
@@ -18673,7 +18673,7 @@ pop     ds
 loc_16B2A:
 pop     es
 retf
-endp EMM_Get_Free_Page_Count
+endp EMM_GetFreePageCnt
 
 
 
@@ -18768,7 +18768,7 @@ endp EMM_MakeNamedHandle
 
 ; Attributes: bp-based frame
 
-proc EMM_Get_Handle_Name far
+proc EMM_GetHandleName far
 
 handle_name= word ptr  6
 emm_handle= word ptr  8
@@ -18809,13 +18809,13 @@ pop     ds
 pop     es
 pop     bp
 retf
-endp EMM_Get_Handle_Name
+endp EMM_GetHandleName
 
 
 
 ; Attributes: bp-based frame
 
-proc EMM_Release_Handle far
+proc EMM_ReleaseHandle__SUTB far
 
 handle= word ptr  6
 
@@ -18838,7 +18838,7 @@ pop     ds
 pop     es
 pop     bp
 retf
-endp EMM_Release_Handle
+endp EMM_ReleaseHandle__SUTB
 
 
 
@@ -18988,14 +18988,14 @@ endp EMM_MapnWrite
 
 
 
-proc EMM_Get_Page_Frame far
+proc EMM_GetPageFrame far
 push    ds
 mov     ax, seg dseg
 mov     ds, ax
 mov     ax, [EMS_PFBA]
 pop     ds
 retf
-endp EMM_Get_Page_Frame
+endp EMM_GetPageFrame
 
 
 
@@ -19117,13 +19117,13 @@ loc_16D5C:
 mov     bp, sp
 sub     sp, 66h
 push    itr
-call    EMM_Detect_Device
+call    EMM_DetectDevice
 or      ax, ax
 jnz     short loc_16D6E
 jmp     loc_16EF1
 
 loc_16D6E:
-call    EMM_Number_Of_Handles
+call    EMM_GetHandleCount
 mov     [bp+open_handles], ax
 mov     [EmmHndlNbr_YOMOMA], 0
 mov     itr, 1
@@ -19135,7 +19135,7 @@ lea     ax, [bp+buffer]
 push    ax
 
 loc_16D86:
-call    EMM_Get_Handle_Name
+call    EMM_GetHandleName
 pop     cx
 pop     cx
 or      ax, ax
@@ -19172,7 +19172,7 @@ mov     ax, 1
 push    ax
 nop
 push    cs
-call    near ptr EMM_Get_Handle
+call    near ptr EMM_GetHandle
 add     sp, 6
 mov     [EmmHndlNbr_YOMOMA], ax
 jmp     short loc_16E18
@@ -19208,7 +19208,7 @@ lea     ax, [bp+buffer]
 push    ax
 nop
 push    cs
-call    near ptr EMM_Error_Message
+call    near ptr EMM_GetLowString
 pop     cx
 lea     ax, [bp+buffer]
 push    ax
@@ -19226,7 +19226,7 @@ loc_16E41:
 push    itr
 lea     ax, [bp+buffer]
 push    ax
-call    EMM_Get_Handle_Name
+call    EMM_GetHandleName
 pop     cx
 pop     cx
 or      ax, ax
@@ -19265,14 +19265,14 @@ cmp     [EMM_Open_Handles], 40
 jl      short loc_16E41
 
 loc_16E9C:
-call    EMM_Get_Free_Page_Count
+call    EMM_GetFreePageCnt
 cmp     ax, [EMM_Pages_Reserved]
 jge     short loc_16EBB
 lea     ax, [bp+buffer]
 push    ax
 nop
 push    cs
-call    near ptr EMM_Error_Message
+call    near ptr EMM_GetLowString
 pop     cx
 lea     ax, [bp+buffer]
 push    ax
@@ -19288,7 +19288,7 @@ mov     ax, 5
 push    ax
 nop
 push    cs
-call    near ptr EMM_Get_Handle
+call    near ptr EMM_GetHandle
 add     sp, 6
 mov     [_VGAFILEH_seg], ax
 mov     ax, 1
@@ -19299,7 +19299,7 @@ mov     ax, 4
 push    ax
 nop
 push    cs
-call    near ptr EMM_Get_Handle
+call    near ptr EMM_GetHandle
 add     sp, 6
 mov     [_EMMDATAH_seg], ax
 mov     [EMMDATAH_offset], 0
@@ -19310,7 +19310,7 @@ lea     ax, [bp+buffer]
 push    ax
 nop
 push    cs
-call    near ptr EMM_Error_Message
+call    near ptr EMM_GetLowString
 pop     cx
 lea     ax, [bp+buffer]
 push    ax
@@ -19520,7 +19520,7 @@ inc     [bp+Page_Count]
 loc_1702A:
 cmp     [bp+Reserved], 0
 jnz     short loc_17045
-call    EMM_Get_Free_Page_Count
+call    EMM_GetFreePageCnt
 mov     dx, [EMM_Pages_Reserved]
 add     dx, [bp+Page_Count]
 cmp     ax, dx
@@ -19537,7 +19537,7 @@ push    ax
 push    [bp+Page_Count]
 nop
 push    cs
-call    near ptr EMM_Get_Handle
+call    near ptr EMM_GetHandle
 add     sp, 6
 mov     [bp+EMM_Handle], ax
 cmp     [bp+EMM_Handle], 0
@@ -19545,7 +19545,7 @@ jnz     short loc_17063
 jmp     loc_1711F
 
 loc_17063:
-call    EMM_Get_Page_Frame
+call    EMM_GetPageFrame
 mov     [bp+Load_Segment], ax
 mov     [bp+Target_Logical_Page], 0
 cmp     [bp+Load_Segment], 0
@@ -19865,7 +19865,7 @@ push    ax
 push    [bp+Page_Count]
 nop
 push    cs
-call    near ptr EMM_Get_Handle
+call    near ptr EMM_GetHandle
 add     sp, 6
 mov     [bp+EMM_Handle], ax
 
@@ -19884,7 +19884,7 @@ db 0C4h
 db    6
 
 loc_172B9:
-call    EMM_Get_Page_Frame
+call    EMM_GetPageFrame
 mov     [bp+Page_Frame_Seg], ax
 mov     [bp+Logical_Page], 0
 mov     ax, [word ptr bp+Entry_Size+2]
@@ -20231,7 +20231,7 @@ push    ax
 push    [bp+Page_Count]
 nop
 push    cs
-call    near ptr EMM_Get_Handle
+call    near ptr EMM_GetHandle
 pop     cx
 pop     cx
 mov     [bp+EMM_Handle], ax
@@ -20249,7 +20249,7 @@ db 0C4h
 db    6
 
 loc_1753A:
-call    EMM_Get_Page_Frame
+call    EMM_GetPageFrame
 mov     [bp+Buffer_Seg], ax
 mov     [bp+First_Log_Page], 0
 mov     ax, [word ptr bp+LBX_Entry_Size+2]
@@ -21616,7 +21616,7 @@ endp EMM_CheckHandleOpen
 
 ; Attributes: bp-based frame
 
-proc EMM_Release_All far
+proc EMM_ReleaseAll__STUB far
 itr = si
 push    bp
 mov     bp, sp
@@ -21630,7 +21630,7 @@ mov     dx, size s_EMM_RECORD
 imul    dx
 mov     bx, ax
 push    [EMM_Table.handle+bx]
-call    EMM_Release_Handle
+call    EMM_ReleaseHandle__SUTB
 pop     cx
 inc     itr
 
@@ -21640,14 +21640,14 @@ jl      short loc_17F32
 cmp     [g_EmmHndl_OVERXYZ], 0
 jz      short @@Done
 push    [g_EmmHndl_OVERXYZ]
-call    EMM_Release_Handle
+call    EMM_ReleaseHandle__SUTB
 pop     cx
 
 @@Done:
 pop     itr
 pop     bp
 retf
-endp EMM_Release_All
+endp EMM_ReleaseAll__STUB
 
 
 
@@ -21672,7 +21672,7 @@ mov     dx, 0Ch
 imul    dx
 mov     bx, ax
 push    [EMM_Table.handle+bx]
-call    EMM_Release_Handle
+call    EMM_ReleaseHandle__SUTB
 pop     cx
 
 loc_17F8B:
@@ -21759,7 +21759,7 @@ add     [EMM_Pages_Reserved], ax
 
 loc_1800D:
 push    di
-call    EMM_Release_Handle
+call    EMM_ReleaseHandle__SUTB
 pop     cx
 mov     si, di
 jmp     short loc_1806E
@@ -21836,7 +21836,7 @@ endp UU_EMM_Available
 
 ; Attributes: bp-based frame
 
-proc EMM_Get_Handle far
+proc EMM_GetHandle far
 
 buffer= byte ptr -0Ah
 handle= word ptr -4
@@ -22121,7 +22121,7 @@ pop     handle_name
 mov     sp, bp
 pop     bp
 retf
-endp EMM_Get_Handle
+endp EMM_GetHandle
 
 
 
@@ -22256,7 +22256,7 @@ endp EMMDATAH_Map
 
 ; Attributes: bp-based frame
 
-proc EMMDATAH_Allocate_First far
+proc EMM_EMMDATAH_AllocFirst far
 
 free_paras= word ptr -2
 _nparas= word ptr  6
@@ -22340,13 +22340,13 @@ pop     nparas
 mov     sp, bp
 pop     bp
 retf
-endp EMMDATAH_Allocate_First
+endp EMM_EMMDATAH_AllocFirst
 
 
 
 ; Attributes: bp-based frame
 
-proc EMMDATAH_Allocate_Next far
+proc EMM_EMMDATAH_AllocNext far
 
 free_paras= word ptr -2
 _nparas= word ptr  6
@@ -22431,33 +22431,33 @@ pop     nparas
 mov     sp, bp
 pop     bp
 retf
-endp EMMDATAH_Allocate_Next
+endp EMM_EMMDATAH_AllocNext
 
 
 
 ; Attributes: bp-based frame
 
-proc EMMDATAH_Save_Last_Offset far
+proc UU_EMM_Data_Mark far
 push    bp
 mov     bp, sp
 mov     ax, [EMMDATAH_offset]
 mov     [EMMDATAH_last_offset], ax
 pop     bp
 retf
-endp EMMDATAH_Save_Last_Offset
+endp UU_EMM_Data_Mark
 
 
 
 ; Attributes: bp-based frame
 
-proc EMMDATAH_Restore_Last_Offset far
+proc UU_EMM_Data_Undo far
 push    bp
 mov     bp, sp
 mov     ax, [EMMDATAH_last_offset]
 mov     [EMMDATAH_offset], ax
 pop     bp
 retf
-endp EMMDATAH_Restore_Last_Offset
+endp UU_EMM_Data_Undo
 
 
 
@@ -22563,7 +22563,7 @@ call    Exit_With_Message
 pop     cx
 
 loc_18589:
-call    EMM_Get_Page_Frame
+call    EMM_GetPageFrame
 mov     [bp+Buffer_Seg], ax
 mov     [bp+First_Log_Page], 0
 cmp     [bp+Buffer_Seg], 0
@@ -22663,7 +22663,7 @@ endp EMM_Set_Minimum
 
 ; Attributes: bp-based frame
 
-proc EMM_Error_Message far
+proc EMM_GetLowString far
 
 temp= byte ptr -14h
 _string= word ptr  6
@@ -22717,7 +22717,7 @@ pop     bp
 
 locret_18690:
 retf
-endp EMM_Error_Message
+endp EMM_GetLowString
 
 ends seg013
 
@@ -22754,7 +22754,7 @@ loc_18695:
 mov     _SI_input_type, [bp+input_type]
 
 loc_18698:
-call    DBG_Open_ERROR_LOG
+call    DBG_Open_ERROR_LOG__STUB
 call    EMM_Startup
 call    Set_Video_Mode
 db 83h,0FEh,0FFh ; <BAD>cmp     _SI_input_type, e_ST_UNDEFINED
@@ -22840,7 +22840,7 @@ push    bp
 mov     bp, sp
 push    _SI_input_type
 mov     _SI_input_type, [bp+input_type]
-call    DBG_Open_ERROR_LOG
+call    DBG_Open_ERROR_LOG__STUB
 call    EMM_Startup
 db 83h,0FEh,0FFh ; <BAD>cmp     _SI_input_type, e_ST_UNDEFINED
 jnz     short loc_18763
@@ -26574,7 +26574,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -26607,7 +26607,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -26640,7 +26640,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -26673,7 +26673,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -26706,7 +26706,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -26739,7 +26739,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -28121,7 +28121,7 @@ endp PSTRM
 
 ; Attributes: bp-based frame
 
-proc Disp_PSTR_Wrapper far
+proc DBG_Disp_PSTR far
 
 x= word ptr  6
 y= word ptr  8
@@ -28147,7 +28147,7 @@ add     sp, 6
 @@Done:
 pop     bp
 retf
-endp Disp_PSTR_Wrapper
+endp DBG_Disp_PSTR
 
 
 
@@ -28174,7 +28174,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -28194,7 +28194,7 @@ endp PSTRS
 
 ; Attributes: bp-based frame
 
-proc PSTR far
+proc ST_PSTR far
 
 buffer= byte ptr -10h
 x= word ptr  6
@@ -28231,7 +28231,7 @@ add     sp, 6
 mov     sp, bp
 pop     bp
 retf
-endp PSTR
+endp ST_PSTR
 
 
 
@@ -29187,7 +29187,7 @@ push    ax
 mov     ax, [bp+offset]
 add     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 pop     bp
 retf
@@ -30000,7 +30000,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [bp+bitmap]
 mov     ax, offset near_buffer
@@ -30034,7 +30034,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [bp+IMG_Seg]
 mov     ax, offset near_buffer
@@ -30070,7 +30070,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [bp+bitmap]
 mov     ax, offset near_buffer
@@ -30105,7 +30105,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [bp+IMG_Seg]
 push    [bp+JstfyTo]
@@ -30362,7 +30362,7 @@ shl     bx, 1
 mov     si, [bx+s_FONT_HEADER.current_data_offsets]
 mov     bx, [cs:_CS_skip_x]
 push    cs
-call    near ptr Print_Character_ASM_
+call    near ptr Print_Character_ASM
 nop
 mov     ax, [cs:_CS_next_x]
 pop     di
@@ -30431,7 +30431,7 @@ shl     bx, 1
 mov     si, [bx+s_FONT_HEADER.current_data_offsets]
 mov     bx, [cs:_CS_skip_x]
 push    cs
-call    near ptr Print_Character_No_Alias_ASM_
+call    near ptr Print_Character_No_Alias_ASM
 nop
 mov     ax, [cs:_CS_next_x]
 pop     di
@@ -30558,7 +30558,7 @@ endp Print_Character_To_Bitmap
 
 
 
-proc Print_Character_ASM_ far
+proc Print_Character_ASM far
 _DI_screen_pos = di
 _DX_screen_start = dx
 mov     [cs:_CS_width], _DX_screen_start
@@ -30641,12 +30641,12 @@ mov     _DX_screen_start, _DI_screen_pos
 dec     [cs:_CS_width]
 jnz     short @@While_Width
 retf
-endp Print_Character_ASM_
+endp Print_Character_ASM
 
 
 
 
-proc Print_Character_No_Alias_ASM_ far
+proc Print_Character_No_Alias_ASM far
 _DI_screen_pos = di
 _DX_screen_start = dx
 mov     [cs:_CS_width], _DX_screen_start
@@ -30737,7 +30737,7 @@ jnz     short @@While_Width
 
 @@Done:
 retf
-endp Print_Character_No_Alias_ASM_
+endp Print_Character_No_Alias_ASM
 
 
 
@@ -31291,7 +31291,7 @@ dw offset sw_print_type_03
 
 ; Attributes: bp-based frame
 
-proc UU_VGA_WndDrawText far
+proc Print_Paragraph_Aligned__NIU far
 
 Left= word ptr  6
 Top= word ptr  8
@@ -31436,13 +31436,13 @@ pop     di
 pop     si
 pop     bp
 retf
-endp UU_VGA_WndDrawText
+endp Print_Paragraph_Aligned__NIU
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_CreateHelpLinks far
+proc Add_Paragraph_Link_Fields__NIU far
 
 Link_Ends= word ptr -4Ah
 Link_Starts= word ptr -36h
@@ -31798,7 +31798,7 @@ push    ax
 push    [bp+Link_Ctrl_Index]
 push    [bp+State@]
 push    [bp+GUI_Ctrl_Count]
-call    UU_GUI_CreateHelpLink
+call    Add_Click_Link_Field__NIU
 add     sp, 12h
 inc     [bp+Link_Ctrl_Index]
 inc     si
@@ -31824,7 +31824,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_CreateHelpLinks
+endp Add_Paragraph_Link_Fields__NIU
 
 off_1BF70 dw offset loc_1BD11
 dw offset loc_1BD24
@@ -33620,7 +33620,7 @@ endp Reset_Cycle_Palette_Color
 
 ; Attributes: bp-based frame
 
-proc Cycle_Palette_Color__STUB far
+proc Cycle_Palette_Color far
 
 store_green= word ptr -0Ah
 store_blue= word ptr -8
@@ -33861,7 +33861,7 @@ pop     delta_red
 mov     sp, bp
 pop     bp
 retf
-endp Cycle_Palette_Color__STUB
+endp Cycle_Palette_Color
 
 
 
@@ -34573,7 +34573,7 @@ endp Tint_Palette
 
 ; Attributes: bp-based frame
 
-proc VGA_SlideColors__STUB far
+proc Rotate_Palette_Colors far
 
 First_Color= word ptr  6
 Count= word ptr  8
@@ -34693,13 +34693,13 @@ pop     di
 pop     si
 pop     bp
 retf
-endp VGA_SlideColors__STUB
+endp Rotate_Palette_Colors
 
 
 
 ; Attributes: bp-based frame
 
-proc NX_VGA_ColorWave far
+proc Wave_Palette_Colors__NIU far
 
 First_Color= word ptr  6
 Count= word ptr  8
@@ -34790,7 +34790,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp NX_VGA_ColorWave
+endp Wave_Palette_Colors__NIU
 
 
 
@@ -35982,7 +35982,7 @@ endp Delete_Structure
 
 ; Attributes: bp-based frame
 
-proc Copy_Memory_Less far
+proc Copy_Memory_Less_Than far
 
 dst= dword ptr  6
 src= dword ptr  0Ah
@@ -36042,7 +36042,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp Copy_Memory_Less
+endp Copy_Memory_Less_Than
 
 
 
@@ -36415,7 +36415,7 @@ endp Clear_Bit_Field
 
 ; Attributes: bp-based frame
 
-proc Test_Bitfield_Near far
+proc Test_Bit_Field_Near far
 
 Result= word ptr -2
 bit_idx= word ptr  6
@@ -36452,7 +36452,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Test_Bitfield_Near
+endp Test_Bit_Field_Near
 
 
 
@@ -38032,7 +38032,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc F11_Key__WIP far
+proc F11_Key far
 push    bp
 
 loc_1E467:
@@ -38058,7 +38058,7 @@ pop     bp
 
 locret_1E47A:
 retf
-endp F11_Key__WIP
+endp F11_Key
 
 
 
@@ -38499,7 +38499,7 @@ push    ax
 call    fwrite
 add     sp, 8
 push    _SI_file_pointer
-call    _fclose
+call    fclose
 pop     cx
 call    Restore_Mouse_State
 call    Set_Page_Off
@@ -39893,7 +39893,7 @@ endp UU_VGA_SlowMosaicFlip
 
 ; Attributes: bp-based frame
 
-proc RP_VGA_CutRight far
+proc PageFlip_Wipe_Right far
 push    bp
 mov     bp, sp
 sub     sp, 2
@@ -39971,7 +39971,7 @@ pop     es
 mov     sp, bp
 pop     bp
 retf
-endp RP_VGA_CutRight
+endp PageFlip_Wipe_Right
 
 
 
@@ -42068,7 +42068,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc Draw_Frame_ASM far
+proc FLIC_Draw_Frame far
 
 x_start= word ptr  6
 y_start= word ptr  8
@@ -42289,13 +42289,13 @@ pop     _DI_screen_pos
 pop     si
 pop     bp
 retf
-endp Draw_Frame_ASM
+endp FLIC_Draw_Frame
 
 
 
 ; Attributes: noreturn bp-based frame
 
-proc Remap_Draw_Frame_ASM far
+proc Remap_Draw far
 
 x_start= word ptr  6
 y_start= word ptr  8
@@ -42615,7 +42615,7 @@ loc_20348:
 cmp     dx, 1
 jns     short loc_2030F
 jmp     @@NextColumn1
-endp Remap_Draw_Frame_ASM
+endp Remap_Draw
 
 db  1Fh
 db    7
@@ -44534,7 +44534,7 @@ endp Load_Palette_From_Animation
 
 ; Attributes: bp-based frame
 
-proc FLIC_Draw far
+proc Draw far
 
 animation_header= s_FLIC_HDR ptr -1Ah
 frame_offset_sgmt= word ptr -8
@@ -44632,7 +44632,7 @@ push    [bp+frame_offset_ofst]
 push    [bp+animation_header.width]
 push    _DI_y_start
 push    _SI_x_start
-call    Draw_Frame_ASM
+call    FLIC_Draw_Frame
 jmp     short @@JmpDone
 
 @@YayShading:
@@ -44641,7 +44641,7 @@ push    [bp+frame_offset_ofst]
 push    [bp+animation_header.width]
 push    _DI_y_start
 push    _SI_x_start
-call    Remap_Draw_Frame_ASM
+call    Remap_Draw
 
 @@JmpDone:
 add     sp, 0Ah
@@ -44663,7 +44663,7 @@ pop     _SI_x_start
 mov     sp, bp
 pop     bp
 retf
-endp FLIC_Draw
+endp Draw
 
 
 
@@ -44871,7 +44871,7 @@ push    [bp+actual_height]
 push    [bp+actual_width]
 push    _DI_start_y
 push    _SI_start_x
-call    Clipped_Draw_Frame
+call    Clipped_Draw_Animated_Sprite
 jmp     short loc_21194
 
 loc_2117B:
@@ -45284,7 +45284,7 @@ endp FLIC_Get_Height
 
 ; Attributes: bp-based frame
 
-proc VGA_WndDrawRotateImg far
+proc Draw_Bitmap_Rotated far
 
 width= word ptr -0Eh
 BL_Y= word ptr -0Ch
@@ -45341,7 +45341,7 @@ push    [bp+width]
 push    [bp+angle]
 nop
 push    cs
-call    near ptr VGA_RotateRect
+call    near ptr Get_Rotated_Pixels
 add     sp, 16h
 push    [bp+width]
 push    height
@@ -45356,20 +45356,20 @@ push    [bp+y]
 push    [bp+x]
 nop
 push    cs
-call    near ptr VGA_WndDrawImageRect
+call    near ptr Draw_Bitmap_Animation_Block
 add     sp, 16h
 pop     height
 pop     pict_seg
 mov     sp, bp
 pop     bp
 retf
-endp VGA_WndDrawRotateImg
+endp Draw_Bitmap_Rotated
 
 
 
 ; Attributes: bp-based frame
 
-proc VGA_WndDrawImageRect far
+proc Draw_Bitmap_Animation_Block far
 
 Read_Offset= word ptr -4Eh
 Col1_Hgt= word ptr -4Ch
@@ -45910,7 +45910,7 @@ push    [bp+Col1_Hgt]
 push    [bp+Draw_Width]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    VGA_DrawTexture
+call    Texture_Map_Block
 jmp     short loc_2193C
 
 loc_218E5:
@@ -45946,7 +45946,7 @@ push    [bp+Col1_Hgt]
 push    [bp+Draw_Width]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    VGA_DrawTexture_R
+call    Remap_Texture_Map_Block
 
 loc_2193C:
 add     sp, 2Eh
@@ -46537,7 +46537,7 @@ push    [bp+Col1_Hgt]
 push    [bp+Draw_Width]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    VGA_DrawTexture
+call    Texture_Map_Block
 jmp     short loc_21E7F
 
 loc_21E28:
@@ -46573,7 +46573,7 @@ push    [bp+Col1_Hgt]
 push    [bp+Draw_Width]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    VGA_DrawTexture_R
+call    Remap_Texture_Map_Block
 
 loc_21E7F:
 add     sp, 2Eh
@@ -46927,7 +46927,7 @@ push    [bp+Draw_Top]
 
 loc_22161:
 push    [bp+Draw_Left]
-call    VGA_DrawTexture
+call    Texture_Map_Block
 jmp     short loc_221C2
 
 loc_2216B:
@@ -46963,7 +46963,7 @@ push    [bp+Col1_Hgt]
 push    [bp+Draw_Width]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    VGA_DrawTexture_R
+call    Remap_Texture_Map_Block
 
 loc_221C2:
 add     sp, 2Eh
@@ -47328,7 +47328,7 @@ push    [bp+Col1_Hgt]
 push    [bp+Draw_Width]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    VGA_DrawTexture
+call    Texture_Map_Block
 jmp     short loc_2250F
 
 loc_224B8:
@@ -47366,7 +47366,7 @@ push    [bp+Col1_Hgt]
 push    [bp+Draw_Width]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    VGA_DrawTexture_R
+call    Remap_Texture_Map_Block
 
 loc_2250F:
 add     sp, 2Eh
@@ -47377,7 +47377,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp VGA_WndDrawImageRect
+endp Draw_Bitmap_Animation_Block
 
 off_22518 dw offset loc_22274
 dw offset loc_222D2
@@ -47551,7 +47551,7 @@ push    [bp+RM_X]
 push    [bp+LM_Y]
 push    di
 push    cs
-call    near ptr VGA_WndDrawImageRect
+call    near ptr Draw_Bitmap_Animation_Block
 add     sp, 16h
 pop     di
 pop     si
@@ -47564,7 +47564,7 @@ endp UU_VGA_WndDrawTransform
 
 ; Attributes: bp-based frame
 
-proc VGA_RotateRect far
+proc Get_Rotated_Pixels far
 
 Original_X= word ptr -6
 Center_Y= word ptr -4
@@ -47872,7 +47872,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp VGA_RotateRect
+endp Get_Rotated_Pixels
 
 
 
@@ -48629,7 +48629,7 @@ push    ax
 push    [bp+bitm]
 mov     ax, size s_FLIC_HDR
 push    ax
-call    Clear_Bitmap_Pixels
+call    Clear_Memory_Far
 add     sp, 6
 xor     ax, ax
 jmp     @@Done
@@ -48671,7 +48671,7 @@ push    ax
 push    [bp+bitm]
 mov     ax, 16
 push    ax
-call    Clear_Bitmap_Pixels
+call    Clear_Memory_Far
 add     sp, 6
 
 loc_22E17:
@@ -48692,7 +48692,7 @@ mov     ax, [bp+Col_Index]
 imul    si
 add     ax, 16
 push    ax
-call    Clear_Bitmap_Pixels
+call    Clear_Memory_Far
 add     sp, 6
 
 loc_22E45:
@@ -48705,7 +48705,7 @@ imul    si
 add     ax, [bp+y2]
 add     ax, 16
 push    ax
-call    Clear_Bitmap_Pixels
+call    Clear_Memory_Far
 add     sp, 6
 
 loc_22E65:
@@ -48727,7 +48727,7 @@ mov     ax, di
 imul    si
 add     ax, size s_FLIC_HDR
 push    ax
-call    Clear_Bitmap_Pixels
+call    Clear_Memory_Far
 add     sp, 6
 
 @@Done:
@@ -48793,7 +48793,7 @@ push    ax
 push    [bp+bitm]
 mov     ax, size s_FLIC_HDR
 push    ax
-call    Clear_Bitmap_Pixels
+call    Clear_Memory_Far
 add     sp, 6
 xor     ax, ax
 jmp     @@Done
@@ -49614,7 +49614,7 @@ jz      short loc_2348F
 inc     [bp+page_count]
 
 loc_2348F:
-call    EMM_Get_Page_Frame
+call    EMM_GetPageFrame
 mov     [bp+page_frame], ax
 mov     current_page, [bp+logical_page]
 mov     ax, [word ptr bp+entry_length+2]
@@ -50596,7 +50596,7 @@ CS031_width dw 0
 
 ; Attributes: bp-based frame
 
-proc Clipped_Draw_Frame far
+proc Clipped_Draw_Animated_Sprite far
 
 x_start= word ptr  6
 y_start= word ptr  8
@@ -50986,7 +50986,7 @@ add     si, cx
 cmp     dx, 1
 jns     short @@Decode_Start_Sequence
 jmp     @@next_column_1
-endp Clipped_Draw_Frame
+endp Clipped_Draw_Animated_Sprite
 
 
 
@@ -53666,7 +53666,7 @@ endp Mask_Bitmap_Pixels_Inverse
 
 ; Attributes: bp-based frame
 
-proc Clear_Bitmap_Pixels far
+proc Clear_Memory_Far far
 
 dst= dword ptr  6
 n= word ptr  0Ah
@@ -53689,7 +53689,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp Clear_Bitmap_Pixels
+endp Clear_Memory_Far
 
 CS_Horz_Remainder dw 0
 CS_Horz_Ratio dw 0
@@ -54757,7 +54757,7 @@ Max_Write_Offset dw 0
 
 ; Attributes: bp-based frame
 
-proc VGA_DrawTexture far
+proc Texture_Map_Block far
 
 Start_X= word ptr  6
 Start_Y= word ptr  8
@@ -54943,13 +54943,13 @@ pop     ds
 pop     es
 pop     bp
 retf
-endp VGA_DrawTexture
+endp Texture_Map_Block
 
 
 
 ; Attributes: bp-based frame
 
-proc VGA_DrawTexture_R far
+proc Remap_Texture_Map_Block far
 
 Start_X= word ptr  6
 Start_Y= word ptr  8
@@ -55269,7 +55269,7 @@ pop     bp
 
 locret_25793:
 retf
-endp VGA_DrawTexture_R
+endp Remap_Texture_Map_Block
 
 ends seg034
 
@@ -55587,14 +55587,14 @@ endp Init_Mouse_Driver
 
 
 
-proc RP_MOUSE_SetUsable far
+proc Set_Mouse_Usable far
 push    ds
 mov     ax, seg dseg
 mov     ds, ax
 mov     [MOUSE_Usable], e_ST_TRUE
 pop     ds
 retf
-endp RP_MOUSE_SetUsable
+endp Set_Mouse_Usable
 
 
 
@@ -58016,7 +58016,7 @@ jmp     @@Done
 @@Check_KP_F11:
 cmp     [bp+character], KP_F11
 jnz     short loc_266D6
-call    F11_Key__WIP
+call    F11_Key
 
 loc_266D6:
 cmp     [bp+character], KP_F12
@@ -59909,25 +59909,25 @@ endp UU_GUI_SaveClickFile
 
 ; Attributes: bp-based frame
 
-proc Disable_Cancel far
+proc Enable_Cancel far
 push    bp
 mov     bp, sp
 mov     [mouse_cancel_disabled], e_ST_TRUE
 pop     bp
 retf
-endp Disable_Cancel
+endp Enable_Cancel
 
 
 
 ; Attributes: bp-based frame
 
-proc Enable_Cancel far
+proc Disable_Cancel far
 push    bp
 mov     bp, sp
 mov     [mouse_cancel_disabled], e_ST_FALSE
 pop     bp
 retf
-endp Enable_Cancel
+endp Disable_Cancel
 
 
 
@@ -60099,7 +60099,7 @@ endp Check_Help_List
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_GetControlWidth far
+proc UU_Get_Field_Width far
 
 field_width= word ptr -2
 field_idx= word ptr  6
@@ -60146,13 +60146,13 @@ jmp     short @@JmpDone
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_GetControlWidth
+endp UU_Get_Field_Width
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_GetControlHeight far
+proc UU_Get_Field_Height far
 
 Control_Height= word ptr -2
 Ctrl_Index= word ptr  6
@@ -60201,46 +60201,46 @@ loc_278B8:
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_GetControlHeight
+endp UU_Get_Field_Height
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_GetLastClickX far
+proc UU_Get_Last_Click_X far
 push    bp
 mov     bp, sp
 mov     ax, [last_button_x]
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_GetLastClickX
+endp UU_Get_Last_Click_X
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_GetLastClickY far
+proc UU_Get_Last_Click_Y far
 push    bp
 mov     bp, sp
 mov     ax, [last_button_y]
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_GetLastClickY
+endp UU_Get_Last_Click_Y
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_GetLastClickBtns far
+proc UU_Get_Last_Click_Buttons far
 push    bp
 mov     bp, sp
 mov     ax, [last_button_number]
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_GetLastClickBtns
+endp UU_Get_Last_Click_Buttons
 
 
 
@@ -60259,7 +60259,7 @@ endp Auto_Input
 
 ; Attributes: bp-based frame
 
-proc RP_GUI_KeyInputOnly far
+proc Interpret_Keyboard_Only_Input far
 
 var_C= byte ptr -0Ch
 Input_Key= byte ptr -0Bh
@@ -60318,7 +60318,7 @@ pop     cx
 mov     [bp+Input_Key], al
 cmp     [bp+Input_Key], KP_F11
 jnz     short loc_2796A
-call    F11_Key__WIP
+call    F11_Key
 
 loc_2796A:
 cmp     [bp+Input_Key], KP_F12
@@ -61012,7 +61012,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp RP_GUI_KeyInputOnly
+endp Interpret_Keyboard_Only_Input
 
 
 
@@ -61468,7 +61468,7 @@ loc_28332:
 push    ax
 nop
 push    cs
-call    near ptr Process_Direction_Key__STUB
+call    near ptr Process_Direction_Key
 pop     cx
 mov     [bp+dirkey_field_idx], ax
 jmp     short loc_28363
@@ -61593,7 +61593,7 @@ dw offset dk_PgDn
 
 ; Attributes: bp-based frame
 
-proc GUI_GetNextControl far
+proc Get_Next_Field_In_Direction far
 
 Hypotenuse_Square= dword ptr -14h
 Closest_Distance= dword ptr -10h
@@ -63285,13 +63285,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp GUI_GetNextControl
+endp Get_Next_Field_In_Direction
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_MouseEMUMoveTo far
+proc Center_Emulated_Pointer_On_Field far
 
 ymid= word ptr -2
 field_idx= word ptr  6
@@ -63410,7 +63410,7 @@ pop     _SI_field_idx
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_MouseEMUMoveTo
+endp Center_Emulated_Pointer_On_Field
 
 
 
@@ -63696,7 +63696,7 @@ endp Scan_Input
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_KeyWaitLoop far
+proc Read_Character far
 push    bp
 mov     bp, sp
 jmp     short $+2
@@ -63709,7 +63709,7 @@ call    Read_Key
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_KeyWaitLoop
+endp Read_Character
 
 
 
@@ -63806,7 +63806,7 @@ jz      short loc_295EC
 jmp     short loc_2963B
 
 loc_295E5:
-call    F11_Key__WIP
+call    F11_Key
 jmp     short loc_29643
 
 loc_295EC:
@@ -63859,7 +63859,7 @@ jz      short loc_2966D
 jmp     short loc_296BC
 
 loc_29666:
-call    F11_Key__WIP
+call    F11_Key
 jmp     short loc_296BF
 
 loc_2966D:
@@ -63939,7 +63939,7 @@ endp Wait_For_Input
 
 ; Attributes: bp-based frame
 
-proc Process_Direction_Key__STUB far
+proc Process_Direction_Key far
 
 Y_Direction= word ptr -0Ah
 X_Direction= word ptr -8
@@ -64018,7 +64018,7 @@ xor     _SI_field_num, _SI_field_num
 push    [bp+Y_Direction]
 nop
 push    cs
-call    near ptr GUI_MoveDlgHighlight__STUB
+call    near ptr Move_Dialog_Highlight
 pop     cx
 mov     _SI_field_num, ax
 
@@ -64137,7 +64137,7 @@ push    [bp+Mouse_Cursor_At]
 push    [bp+Y_Direction]
 push    [bp+X_Direction]
 push    cs
-call    near ptr GUI_GetNextControl
+call    near ptr Get_Next_Field_In_Direction
 add     sp, 0Ah
 mov     _SI_field_num, ax
 cmp     _SI_field_num, [bp+Mouse_Cursor_At]
@@ -64263,7 +64263,7 @@ pop     _SI_field_num
 mov     sp, bp
 pop     bp
 retf
-endp Process_Direction_Key__STUB
+endp Process_Direction_Key
 
 sw_dir_key dw offset dirkey__00_D
 dw offset dirkey__01_DNE
@@ -66065,7 +66065,7 @@ endp Add_Continuous_String_Input_Field
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_Ctrl_DecHeight far
+proc Decrement_Field_Height__NIU far
 
 field_idx= word ptr  6
 
@@ -66089,7 +66089,7 @@ pop     ax
 mov     [es:bx+s_Field.y2], ax
 pop     bp
 retf
-endp UU_GUI_Ctrl_DecHeight
+endp Decrement_Field_Height__NIU
 
 
 
@@ -66593,7 +66593,7 @@ endp Add_Picture_Field
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_CreateWndImgLbl far
+proc Add_Clipped_Picture_Field__NIU far
 
 ymax= word ptr -4
 xmax= word ptr -2
@@ -66800,7 +66800,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_CreateWndImgLbl
+endp Add_Clipped_Picture_Field__NIU
 
 
 
@@ -67035,7 +67035,7 @@ endp Add_Button_Field
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_CreateToggleBtn far
+proc Add_Toggle_Button_Field__NIU far
 
 Left= word ptr  6
 Top= word ptr  8
@@ -67077,13 +67077,13 @@ dec     ax
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_CreateToggleBtn
+endp Add_Toggle_Button_Field__NIU
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_CreateLockblBtn far
+proc Add_Locked_Button_Field__NIU far
 
 Left= word ptr  6
 Top= word ptr  8
@@ -67125,13 +67125,13 @@ dec     ax
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_CreateLockblBtn
+endp Add_Locked_Button_Field__NIU
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_CreateMStateBtn far
+proc Add_Multi_Button_Field__NIU far
 
 Left= word ptr  6
 Top= word ptr  8
@@ -67187,7 +67187,7 @@ dec     ax
 jmp     short $+2
 pop     bp
 retf
-endp UU_GUI_CreateMStateBtn
+endp Add_Multi_Button_Field__NIU
 
 
 
@@ -67303,7 +67303,7 @@ endp Add_Hidden_Field
 
 ; Attributes: bp-based frame
 
-proc UU_Add_Clipped_Hidden_Field far
+proc Add_Clipped_Hidden_Field__NIU far
 
 Left= word ptr  6
 Top= word ptr  8
@@ -67501,7 +67501,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp UU_Add_Clipped_Hidden_Field
+endp Add_Clipped_Hidden_Field__NIU
 
 
 
@@ -67606,7 +67606,7 @@ endp Add_Hot_Key
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_CreateHelpLink far
+proc Add_Click_Link_Field__NIU far
 
 Parent= word ptr  6
 State@= word ptr  8
@@ -67742,7 +67742,7 @@ pop     _DI_hotkey
 pop     si
 pop     bp
 retf
-endp UU_GUI_CreateHelpLink
+endp Add_Click_Link_Field__NIU
 
 
 
@@ -68753,7 +68753,7 @@ endp Clear_Fields
 
 ; Attributes: bp-based frame
 
-proc NX_UU_GUI_NoSelectColor far
+proc Set_Unselectable_Text_Color__NIU far
 
 ColorSet_Index= word ptr  6
 
@@ -68773,13 +68773,13 @@ mov     [GUI_NoTxtSelectColor], 0
 @@Done:
 pop     bp
 retf
-endp NX_UU_GUI_NoSelectColor
+endp Set_Unselectable_Text_Color__NIU
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_ScrollableTxtDlg far
+proc Get_Scrolling_List_Field__NIU far
 
 Local_Buffer= byte ptr -34h
 Scroll_Down= word ptr -2Eh
@@ -69074,7 +69074,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -69089,7 +69089,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 mov     [bp+Stage_Finished], 0
@@ -69331,7 +69331,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -69346,7 +69346,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 jmp     loc_2C67F
@@ -69556,7 +69556,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -69571,7 +69571,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 
@@ -69804,7 +69804,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -69819,7 +69819,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 
@@ -69993,7 +69993,7 @@ push    ax
 push    [bp+UATop]
 push    [bp+UALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Up_Arrow_Index], ax
 mov     ax, -1
@@ -70008,7 +70008,7 @@ push    ax
 push    [bp+DATop]
 push    [bp+DALft]
 push    cs
-call    near ptr UU_GUI_CreateLockblBtn
+call    near ptr Add_Locked_Button_Field__NIU
 add     sp, 0Eh
 mov     [bp+Down_Arrow_Index], ax
 
@@ -70065,7 +70065,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_GUI_ScrollableTxtDlg
+endp Get_Scrolling_List_Field__NIU
 
 
 
@@ -70391,19 +70391,19 @@ endp Get_List_Field
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_NoMouseHighlight far
+proc Disable_List_Field_Mouse_Scan far
 push    bp
 mov     bp, sp
 mov     [list_field_scan_flag], e_ST_FALSE
 pop     bp
 retf
-endp UU_GUI_NoMouseHighlight
+endp Disable_List_Field_Mouse_Scan
 
 
 
 ; Attributes: bp-based frame
 
-proc GUI_MoveDlgHighlight__STUB far
+proc Move_Dialog_Highlight far
 
 itr_fields_count= word ptr -2
 Y_Direction= word ptr  6
@@ -70958,7 +70958,7 @@ pop     _SI_field_idx
 mov     sp, bp
 pop     bp
 retf
-endp GUI_MoveDlgHighlight__STUB
+endp Move_Dialog_Highlight
 
 
 
@@ -71020,7 +71020,7 @@ jz      short loc_2D20D
 jmp     short loc_2D20F
 
 @@NayMouse:
-call    RP_MOUSE_SetUsable
+call    Set_Mouse_Usable
 mov     [mouse_installed], e_ST_FALSE
 mov     [MOUSE_Emu_X], 158
 
@@ -71047,7 +71047,7 @@ call    Init_Mouse_Driver
 mov     [mouse_installed], ax
 cmp     [mouse_installed], e_ST_FAILURE
 jnz     short loc_2D205
-call    RP_MOUSE_SetUsable
+call    Set_Mouse_Usable
 mov     [MOUSE_Emu_X], 158
 mov     [MOUSE_Emu_Y], 100
 mov     ax, 100
@@ -71127,7 +71127,7 @@ jmp     short loc_2D274
 
 loc_2D270:
 push    cs
-call    near ptr RP_GUI_KeyInputOnly
+call    near ptr Interpret_Keyboard_Only_Input
 
 loc_2D274:
 mov     si, ax
@@ -71163,20 +71163,20 @@ endp Set_Input_Delay
 
 ; Attributes: bp-based frame
 
-proc UU_Get_Input_Delay far
+proc Get_Input_Delay far
 push    bp
 mov     bp, sp
 mov     ax, [input_delay]
 jmp     short $+2
 pop     bp
 retf
-endp UU_Get_Input_Delay
+endp Get_Input_Delay
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_ClearSelectable far
+proc Disable_String_List_Field far
 
 field_num= word ptr  6
 
@@ -71200,13 +71200,13 @@ mov     [es:bx+s_Field.Selectable], e_ST_FALSE
 @@Done:
 pop     bp
 retf
-endp UU_GUI_ClearSelectable
+endp Disable_String_List_Field
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_GUI_SetSelectable far
+proc Enable_String_List_Field far
 
 field_num= word ptr  6
 
@@ -71230,7 +71230,7 @@ mov     [es:bx+s_Field.Selectable], e_ST_TRUE
 @@Done:
 pop     bp
 retf
-endp UU_GUI_SetSelectable
+endp Enable_String_List_Field
 
 
 
@@ -71340,7 +71340,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, _SI_itr_fields_count
 mov     dx, size s_Field
@@ -71468,7 +71468,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, _SI_itr_fields_count
 mov     dx, size s_Field
@@ -71589,7 +71589,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2D66E
 
@@ -71627,7 +71627,7 @@ add     bx, ax
 
 loc_2D69D:
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr_fields_count
 mov     dx, size s_Field
@@ -71761,7 +71761,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, _SI_itr_fields_count
 mov     dx, size s_Field
@@ -71882,7 +71882,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2D93E
 
@@ -71918,7 +71918,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr_fields_count
 mov     dx, 26h
@@ -72056,7 +72056,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr_fields_count
 mov     dx, 26h
@@ -72177,7 +72177,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2DC1D
 
@@ -72213,7 +72213,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr_fields_count
 mov     dx, size s_Field
@@ -73091,7 +73091,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_2E4D9:
@@ -73499,7 +73499,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, field_num
 mov     dx, 26h
@@ -73620,7 +73620,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2E9D9
 
@@ -73658,7 +73658,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, field_num
 mov     dx, size s_Field
@@ -73792,7 +73792,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, field_num
 mov     dx, 26h
@@ -73913,7 +73913,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2ECB2
 
@@ -73951,7 +73951,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, field_num
 mov     dx, 26h
@@ -74088,7 +74088,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, field_num
 mov     dx, 26h
@@ -74209,7 +74209,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2EF8E
 
@@ -74247,7 +74247,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 mov     ax, field_num
 mov     dx, 26h
@@ -74415,7 +74415,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, di
 mov     dx, 26h
@@ -74536,7 +74536,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 8
 jmp     short loc_2F2B5
 
@@ -74572,7 +74572,7 @@ imul    dx
 les     bx, [p_fields]
 add     bx, ax
 push    [es:bx+s_Field.x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, di
 mov     dx, 26h
@@ -75557,7 +75557,7 @@ endp Deactivate_Auto_Function
 
 ; Attributes: bp-based frame
 
-proc UU_Activate_Auto_Function far
+proc Activate_Auto_Function far
 push    bp
 mov     bp, sp
 mov     [auto_active_flag], e_ST_TRUE
@@ -75565,7 +75565,7 @@ pop     bp
 
 locret_2FB2A:
 retf
-endp UU_Activate_Auto_Function
+endp Activate_Auto_Function
 
 
 
@@ -80352,7 +80352,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset SND_tbank_suffix
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset SND_tbank_suffix
 push    ax
@@ -82915,7 +82915,7 @@ endp _Ovr_GetSize
 
 ; Attributes: library function
 
-proc UU__ISOVERLAYMOD far
+proc __ISOVERLAYMOD far
 push    ds
 push    es
 mov     ds, [cs:__OVRGROUP]
@@ -82943,13 +82943,13 @@ pop     es
 pop     ds
 assume ds:dseg
 retf
-endp UU__ISOVERLAYMOD
+endp __ISOVERLAYMOD
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU__CHECKSTACK far
+proc __CHECKSTACK far
 
 Unloaded_Ovr_Found= byte ptr -2
 
@@ -83031,13 +83031,13 @@ loc_32CBF:
 mov     sp, bp
 pop     bp
 retf
-endp UU__CHECKSTACK
+endp __CHECKSTACK
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU_CHECKOVERLAY far
+proc __CHECKOVERLAY far
 
 j_ip= word ptr  6
 j_cs= word ptr  8
@@ -83088,13 +83088,13 @@ pop     ds
 assume ds:dseg
 pop     bp
 retf
-endp UU_CHECKOVERLAY
+endp __CHECKOVERLAY
 
 
 
 ; Attributes: library function bp-based frame
 
-proc __OvrInitEms far
+proc _OvrInitEms far
 
 emsHandle= word ptr  6
 emsFirst= word ptr  8
@@ -83220,7 +83220,7 @@ pop     ds
 assume ds:dseg
 pop     bp
 retf
-endp __OvrInitEms
+endp _OvrInitEms
 
 assume ds:_OVRDATA_
 
@@ -83378,7 +83378,7 @@ endp __ReadOvrEms
 
 ; Attributes: library function bp-based frame
 
-proc UU__OvrInitExt far
+proc _OvrInitExt far
 
 Passes= byte ptr -2
 ExtStart= dword ptr  6
@@ -83400,7 +83400,7 @@ loc_32EFF:
 mov     [bp+Passes], 0
 nop
 push    cs
-call    near ptr UU__INITEXT
+call    near ptr __INITEXT
 or      ax, dx
 jnz     short loc_32F12
 
@@ -83512,7 +83512,7 @@ mov     ax, cx
 stosw
 nop
 push    cs
-call    near ptr UU__INITEXTMEM
+call    near ptr __INITEXTMEM
 or      ax, ax
 jnz     short loc_32FF8
 cmp     [bp+Passes], 0
@@ -83525,7 +83525,7 @@ mov     [ds:__ExtRec._Read_Fn], offset UU__ReadOvrXms
 mov     [ds:__ExtRec._StubChain], 0
 mov     [ds:__OvrMemorySwap], 1
 or      [__OvrSwapType], 1
-mov     [__CALLEXTEXIT], offset UU__EXITEXT
+mov     [__CALLEXTEXIT], offset __EXITEXT
 mov     [__CALLEXTEMSSWAP], offset __SwapOverlay
 xor     ax, ax
 
@@ -83539,7 +83539,7 @@ loc_32FFB:
 mov     sp, bp
 pop     bp
 retf
-endp UU__OvrInitExt
+endp _OvrInitExt
 
 assume ds:_OVRDATA_
 
@@ -83568,7 +83568,7 @@ mov     ax, [es:BC_OVERLAY_STUB._MemSeg]
 mov     dx, 10h
 mul     dx
 pop     cx
-call    UU__EXTCOPY
+call    __EXTCOPY
 jnb     short locret_3302D
 jmp     far ptr __OverlayHalt
 
@@ -83589,7 +83589,7 @@ mov     bx, ax
 mov     cx, dx
 mov     ax, [es:BC_OVERLAY_STUB._SwapOffset_LO]
 mov     dx, [es:BC_OVERLAY_STUB._SwapOffset_HI]
-call    UU__EXTCOPY
+call    __EXTCOPY
 jnb     short locret_33051
 jmp     far ptr __OverlayHalt
 
@@ -83807,7 +83807,7 @@ mov     ax, 16
 mul     bx
 push    dx
 push    ax
-call    _farmalloc
+call    farmalloc
 pop     bx
 pop     bx
 pop     bx
@@ -84040,7 +84040,7 @@ endp __EXITEMS
 
 ; Attributes: library function bp-based frame
 
-proc UU__INITEXT far
+proc __INITEXT far
 
 DOS_Version= word ptr -22h
 Fake_Boot_Sector_Copy= word ptr -20h
@@ -84183,7 +84183,7 @@ mov     ax, 0
 mov     dx, 10h
 mov     si, 20h
 xor     di, di
-call    UU__EXTCOPY
+call    __EXTCOPY
 jb      short loc_333F4
 lea     di, [bp+Field_03_Name]
 push    ss
@@ -84243,13 +84243,13 @@ assume ds:dseg
 mov     sp, bp
 pop     bp
 retf
-endp UU__INITEXT
+endp __INITEXT
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU__INITEXTMEM far
+proc __INITEXTMEM far
 
 ExtLength= dword ptr  6
 ExtStart= dword ptr  0Ah
@@ -84350,13 +84350,13 @@ pop     ds
 assume ds:dseg
 pop     bp
 retf    8
-endp UU__INITEXTMEM
+endp __INITEXTMEM
 
 
 
 ; Attributes: library function bp-based frame
 
-proc UU__EXITEXT far
+proc __EXITEXT far
 push    bp
 mov     bp, sp
 push    ds
@@ -84396,13 +84396,13 @@ pop     ds
 assume ds:dseg
 pop     bp
 retf
-endp UU__EXITEXT
+endp __EXITEXT
 
 
 
 ; Attributes: library function
 
-proc UU__EXTCOPY near
+proc __EXTCOPY near
 push    ds
 push    es
 add     si, 1
@@ -84491,7 +84491,7 @@ assume es:nothing
 pop     ds
 assume ds:dseg
 retn
-endp UU__EXTCOPY
+endp __EXTCOPY
 
 
 
@@ -84917,7 +84917,7 @@ endp NX_j_o52p4_empty_function
 ; Attributes: thunk
 
 proc NX_j_Main_Screen_Load_Pictures far
-jmp     zzzMain_Screen_Load_Pictures
+jmp     Main_Screen_Load_Pictures
 endp NX_j_Main_Screen_Load_Pictures
 
 
@@ -84972,16 +84972,16 @@ endp j_Empty_Load_Fn6
 
 ; Attributes: thunk
 
-proc j_Empty_Load_Fn7 far
-jmp     fxn_o52p14
-endp j_Empty_Load_Fn7
+proc j_o52p14_empty_function far
+jmp     o52p14_empty_function
+endp j_o52p14_empty_function
 
 
 
 ; Attributes: thunk
 
 proc j_Empty_Load_Fn8 far
-jmp     fxn_o52p15
+jmp     Load_TERRSTAT
 endp j_Empty_Load_Fn8
 
 
@@ -85029,7 +85029,7 @@ endp NX_J_Units_Upkeeps
 ; Attributes: thunk
 
 proc NX_j_City_Screen_Load_Pictures far
-jmp     zzzCity_Screen_Load_Pictures
+jmp     City_Screen_Load_Pictures
 endp NX_j_City_Screen_Load_Pictures
 
 
@@ -85213,7 +85213,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_City_Screen__WIP far
-jmp     City_Screen__WIP
+jmp     City_Screen
 endp j_City_Screen__WIP
 
 
@@ -85221,7 +85221,7 @@ endp j_City_Screen__WIP
 ; Attributes: thunk
 
 proc j_City_Screen_Draw__WIP far
-jmp     City_Screen_Draw__WIP
+jmp     City_Screen_Draw
 endp j_City_Screen_Draw__WIP
 
 
@@ -85237,7 +85237,7 @@ endp NX_j_City_Screen_Draw2__WIP
 ; Attributes: thunk
 
 proc j_IDK_CityScreen_AddUnitsField far
-jmp     City_Screen_Add_Fields
+jmp     City_Screen_Add_Fields__WIP
 endp j_IDK_CityScreen_AddUnitsField
 
 
@@ -85277,7 +85277,7 @@ endp j_City_Built_Building_Message
 ; Attributes: thunk
 
 proc j_NameStartingCity_Dialog_Popup far
-jmp     NameStartingCity_Dialog_Popup
+jmp     Change_Home_City_Name_Popup
 endp j_NameStartingCity_Dialog_Popup
 
 
@@ -85477,7 +85477,7 @@ endp j_City_Building_Has_Requirement
 ; Attributes: thunk
 
 proc j_City_Building_Is_Currently_Required far
-jmp     City_Building_Is_Currently_Required
+jmp     City_Building_Not_Needed_For_Product
 endp j_City_Building_Is_Currently_Required
 
 
@@ -85508,9 +85508,9 @@ endp j_City_Sell_Building_Value
 
 ; Attributes: thunk
 
-proc sub_3401A far
-jmp     sub_4BEF0
-endp sub_3401A
+proc j_Player_Gold_Covers_Production_Cost__NIU far
+jmp     Player_Gold_Covers_Production_Cost__NIU
+endp j_Player_Gold_Covers_Production_Cost__NIU
 
 
 
@@ -85581,7 +85581,7 @@ endp j_Do_Build_City_Enchantment_List
 ; Attributes: thunk
 
 proc j_City_Screen_Draw_City_Enchantments far
-jmp     City_Draw_City_Enchantments
+jmp     City_Screen_Draw_City_Enchantments
 endp j_City_Screen_Draw_City_Enchantments
 
 
@@ -85661,7 +85661,7 @@ endp j_Possessive
 ; Attributes: thunk
 
 proc j_Resource_Breakdown__STUB far
-jmp     Resource_Breakdown__STUB
+jmp     Resource_Breakdown
 endp j_Resource_Breakdown__STUB
 
 
@@ -85669,16 +85669,16 @@ endp j_Resource_Breakdown__STUB
 ; Attributes: thunk
 
 proc j_Resource_Breakdown_Draw__STUB far
-jmp     Resource_Breakdown_Draw__STUB
+jmp     Resource_Breakdown_Draw
 endp j_Resource_Breakdown_Draw__STUB
 
 
 
 ; Attributes: thunk
 
-proc sub_34083 far
-jmp     sub_4E507
-endp sub_34083
+proc j_Draw_Stat_Icons_10_And_1 far
+jmp     Draw_Stat_Icons_10_And_1
+endp j_Draw_Stat_Icons_10_And_1
 
 ends stub055
 
@@ -85749,7 +85749,7 @@ endp j_Production_Screen_Draw_
 ; Attributes: thunk
 
 proc j_Building_Allows_List__WIP far
-jmp     Building_Allows_List__WIP
+jmp     Building_Allows_List
 endp j_Building_Allows_List__WIP
 
 
@@ -85861,7 +85861,7 @@ endp j_Main_Screen_Draw_Game_Buttons
 ; Attributes: thunk
 
 proc NX_j_MainScreen_Add_Unit_Window_Fields far
-jmp     Main_Screen_Add_Unit_Window_Fields
+jmp     Add_Unit_Window_Fields
 endp NX_j_MainScreen_Add_Unit_Window_Fields
 
 
@@ -85885,7 +85885,7 @@ endp j_Main_Screen_Reset
 ; Attributes: thunk
 
 proc NX_j_Move_Stack_DirKey far
-jmp     zMove_Stack_DirKey
+jmp     Move_Stack_DirKey
 endp NX_j_Move_Stack_DirKey
 
 ends stub057
@@ -85933,7 +85933,7 @@ endp j_o58p03_empty_function
 ; Attributes: thunk
 
 proc NX_j_Falsify_CRP_OVL_Obstacle_Var1 far
-jmp     Falsify_CRP_OVL_Obstacle_Var1
+jmp     Clear_Move_Stack_Hook_Called
 endp NX_j_Falsify_CRP_OVL_Obstacle_Var1
 
 
@@ -85957,7 +85957,7 @@ endp NX_j_Get_Background_Music
 ; Attributes: thunk
 
 proc j_Play_Background_Music__STUB far
-jmp     Play_Background_Music__STUB
+jmp     Play_Background_Music
 endp j_Play_Background_Music__STUB
 
 
@@ -86125,7 +86125,7 @@ endp j_o59p17_empty_function
 ; Attributes: thunk
 
 proc j_Set_Map_Square_Explored_Flags_XYP_Range far
-jmp     Set_Map_Square_Explored_Flags_XYP_Range
+jmp     Set_Square_Explored_Flags_Range
 endp j_Set_Map_Square_Explored_Flags_XYP_Range
 
 
@@ -86197,7 +86197,7 @@ endp NX_j_o060p03_empty_function
 ; Attributes: thunk
 
 proc j_Next_Turn_Proc far
-jmp     Next_Turn_Proc__WIP
+jmp     Next_Turn_Proc
 endp j_Next_Turn_Proc
 
 
@@ -86421,7 +86421,7 @@ endp NX_j_Build_Unit_Stack
 ; Attributes: thunk
 
 proc j_OVL_BringIntoView far
-jmp     OVL_BringIntoView
+jmp     Bring_Square_Into_View
 endp j_OVL_BringIntoView
 
 
@@ -86429,7 +86429,7 @@ endp j_OVL_BringIntoView
 ; Attributes: thunk
 
 proc j_OVL_TileOffScrnEdge far
-jmp     OVL_TileOffScrnEdge
+jmp     Scroll_Map_If_Square_On_Edge
 endp j_OVL_TileOffScrnEdge
 
 
@@ -86589,7 +86589,7 @@ endp j_Stack_Moves
 ; Attributes: thunk
 
 proc j_City_At_Square__2 far
-jmp     City_At_Square__2
+jmp     Square_Has_City_Dupe
 endp j_City_At_Square__2
 
 
@@ -86629,7 +86629,7 @@ endp j_Allocate_Reduced_Map__1
 ; Attributes: thunk
 
 proc j_Allocate_Reduced_Map__2 far
-jmp     Allocate_Reduced_Map__2
+jmp     Allocate_Reduced_Map
 endp j_Allocate_Reduced_Map__2
 
 
@@ -86925,7 +86925,7 @@ endp j_Draw_Maps
 ; Attributes: thunk
 
 proc j_IDK_CheckSet_MapDisplay_XY far
-jmp     IDK_CheckSet_MapDisplay_XY
+jmp     Clamp_Map_Window_Position
 endp j_IDK_CheckSet_MapDisplay_XY
 
 
@@ -86997,7 +86997,7 @@ endp j_Add_Nodes_To_Entities_On_Map_Window
 ; Attributes: thunk
 
 proc j_OVL_DrawMapSection far
-jmp     OVL_DrawMapSection
+jmp     Draw_Map_Squares_Around_Screen_Point
 endp j_OVL_DrawMapSection
 
 
@@ -87085,7 +87085,7 @@ endp j_Redraw_Map_Unexplored_Area
 ; Attributes: thunk
 
 proc j_DEPR_MainScr_Draw_Map_Cities far
-jmp     DEPR_MainScr_Draw_Map_Cities
+jmp     Draw_Map_Cities_In_Map_Window
 endp j_DEPR_MainScr_Draw_Map_Cities
 
 
@@ -87093,7 +87093,7 @@ endp j_DEPR_MainScr_Draw_Map_Cities
 ; Attributes: thunk
 
 proc j_Set_Map_Square_Explored_Flags_XYP far
-jmp     Set_Map_Square_Explored_Flags_XYP
+jmp     Set_Square_Explored_Flags
 endp j_Set_Map_Square_Explored_Flags_XYP
 
 
@@ -87229,7 +87229,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_Spell_Casting_Screen__WIP far
-jmp     Spell_Casting_Screen__WIP
+jmp     Spell_Casting_Screen
 endp j_Spell_Casting_Screen__WIP
 
 
@@ -87285,7 +87285,7 @@ endp j_UU_IDK_Entirely_On_Map
 ; Attributes: thunk
 
 proc NX_j_Spell_Casting_Screen_Reset_Map_Draw far
-jmp     Spell_Casting_Screen_Reset_Map_Draw
+jmp     Reset_Spell_Casting_Map_Draw
 endp NX_j_Spell_Casting_Screen_Reset_Map_Draw
 
 
@@ -87293,7 +87293,7 @@ endp NX_j_Spell_Casting_Screen_Reset_Map_Draw
 ; Attributes: thunk
 
 proc j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__1 far
-jmp     Spell_Casting_Screen_Reset_Map_Draw_With_WX__1
+jmp     Set_Spell_Casting_Map_Draw_WX_1
 endp j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__1
 
 
@@ -87301,7 +87301,7 @@ endp j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__1
 ; Attributes: thunk
 
 proc j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__2 far
-jmp     Spell_Casting_Screen_Reset_Map_Draw_With_WX__2
+jmp     Set_Spell_Casting_Map_Draw_WX_2
 endp j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__2
 
 
@@ -87309,7 +87309,7 @@ endp j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__2
 ; Attributes: thunk
 
 proc j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__3 far
-jmp     Spell_Casting_Screen_Reset_Map_Draw_With_WX__3
+jmp     Set_Spell_Casting_Map_Draw_WX_3
 endp j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__3
 
 
@@ -87317,7 +87317,7 @@ endp j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__3
 ; Attributes: thunk
 
 proc j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__4 far
-jmp     Spell_Casting_Screen_Reset_Map_Draw_With_WX__4
+jmp     Set_Spell_Casting_Map_Draw_WX_4
 endp j_Spell_Casting_Screen_Reset_Map_Draw_With_WX__4
 
 
@@ -87493,7 +87493,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_Combat_Unit_Statistics_Window far
-jmp     zzzCombat_Unit_Statistics_Window
+jmp     Combat_Unit_Statistics_Window
 endp j_Combat_Unit_Statistics_Window
 
 
@@ -87637,7 +87637,7 @@ endp j_UV_Setup_HireScr
 ; Attributes: thunk
 
 proc j_Production_Screen_Set_Unit_View far
-jmp     Production_Screen_Set_Unit_View
+jmp     UV_Setup_ProdScr
 endp j_Production_Screen_Set_Unit_View
 
 ends stub072
@@ -87973,7 +87973,7 @@ endp NX_j_Cartograph_Screen_Draw_Map
 ; Attributes: thunk
 
 proc NX_j_GrandVizier_Window far
-jmp     GrandVizier_Window
+jmp     Grand_Vizier_Window
 endp NX_j_GrandVizier_Window
 
 ends stub076
@@ -88469,7 +88469,7 @@ endp j_Diplomacy_Screen_Draw__WIP
 ; Attributes: thunk
 
 proc j_IDK_Diplo_Add_Spell_Or_Gold_To_Message far
-jmp     IDK_Diplo_Add_Spell_Or_Gold_To_Message
+jmp     Diplomacy_Add_Incentive_To_Message
 endp j_IDK_Diplo_Add_Spell_Or_Gold_To_Message
 
 
@@ -88485,7 +88485,7 @@ endp j__sub_6ED5D_Draw
 ; Attributes: thunk
 
 proc j_Get_Main_Diplomacy_Choices_ far
-jmp     Get_Main_Diplomacy_Choices_
+jmp     Get_Main_Diplomacy_Choices
 endp j_Get_Main_Diplomacy_Choices_
 
 
@@ -88501,7 +88501,7 @@ endp j_Diplomacy_Propose_Treaty__WIP
 ; Attributes: thunk
 
 proc j_IDK_Npc_Target_Player__STUB near
-jmp     IDK_Npc_Target_Player__STUB
+jmp     Diplomacy_Choose_Other_Wizard
 endp j_IDK_Npc_Target_Player__STUB
 
 
@@ -88661,7 +88661,7 @@ endp j_Find_Worst_Modifier
 ; Attributes: thunk
 
 proc j_Limit_Temporary_Peace_Modifier far
-jmp     Limit_Temporary_Peace_Modifier
+jmp     Limit_Treaty_Modifiers
 endp j_Limit_Temporary_Peace_Modifier
 
 
@@ -88709,7 +88709,7 @@ endp j_Adjust_Diplomat_Modifiers
 ; Attributes: thunk
 
 proc j_Change_Relations__WIP far
-jmp     Change_Relations__WIP
+jmp     Change_Relations
 endp j_Change_Relations__WIP
 
 
@@ -88741,7 +88741,7 @@ endp j_Get_Exchange_Spell_List
 ; Attributes: thunk
 
 proc j_Diplomacy_Offer_Tribute__STUB far
-jmp     Diplomacy_Offer_Tribute__STUB
+jmp     Diplomacy_Offer_Tribute
 endp j_Diplomacy_Offer_Tribute__STUB
 
 
@@ -88869,7 +88869,7 @@ endp j_G_DIPL_SuperiorityWar
 ; Attributes: thunk
 
 proc j_War_Request far
-jmp     j_NPC_Required_Alliances_
+jmp     NPC_Required_Alliances
 endp j_War_Request
 
 
@@ -88956,17 +88956,17 @@ endp NX_j_s88p04_empty_function
 
 ; Attributes: thunk
 
-proc sub_34C24 far
-jmp     sub_74E38
-endp sub_34C24
+proc j_Army_Strength_Random_Difference__NIU far
+jmp     Army_Strength_Random_Difference__NIU
+endp j_Army_Strength_Random_Difference__NIU
 
 
 
 ; Attributes: thunk
 
-proc sub_34C29 far
-jmp     sub_74F4A
-endp sub_34C29
+proc j_Population_Random_Difference__NIU far
+jmp     Population_Random_Difference__NIU
+endp j_Population_Random_Difference__NIU
 
 ends stub088
 
@@ -88989,7 +88989,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_Prod_Init_Strategic_Unit far
-jmp     Prod_Init_Battle_Unit
+jmp     Prod_Load_Battle_Unit
 endp j_Prod_Init_Strategic_Unit
 
 
@@ -89021,7 +89021,7 @@ endp j_Get_Unit_Enchantment_Names
 ; Attributes: thunk
 
 proc j_Unit_Figure_Draw far
-jmp     Unit_Figure_Draw
+jmp     Draw_Unit_Figure
 endp j_Unit_Figure_Draw
 
 
@@ -89085,7 +89085,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_Combat_Screen far
-jmp     zzzCombat_Screen
+jmp     Combat_Screen
 endp j_Combat_Screen
 
 ends stub090
@@ -89109,7 +89109,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc NX_j_UU_BU_LoadFigureGFX far
-jmp     UU_BU_LoadFigureGFX
+jmp     NIU_Battle_Unit_Load_Figure_Pictures
 endp NX_j_UU_BU_LoadFigureGFX
 
 
@@ -89549,7 +89549,7 @@ endp j_Move_Units_Draw
 ; Attributes: thunk
 
 proc j_AI_ContactWizards far
-jmp     AI_ContactWizards
+jmp     Contact_Players_In_Scouting_Range
 endp j_AI_ContactWizards
 
 
@@ -89629,7 +89629,7 @@ endp NX_j_Update_Defender_Hostility
 ; Attributes: thunk
 
 proc NX_j_UU_IDK_CMB_s7DE08 far
-jmp     UU_IDK_CMB_s7DE08
+jmp     NIU_Enemy_Stack_Combat
 endp NX_j_UU_IDK_CMB_s7DE08
 
 
@@ -89637,7 +89637,7 @@ endp NX_j_UU_IDK_CMB_s7DE08
 ; Attributes: thunk
 
 proc NX_j_UU_IDK_Main_Screen_Draw far
-jmp     UU_IDK_Main_Screen_Draw
+jmp     NIU_Combat_Redraw_Main_Screen
 endp NX_j_UU_IDK_Main_Screen_Draw
 
 ends stub096
@@ -89685,7 +89685,7 @@ endp j_Square_Has_City
 ; Attributes: thunk
 
 proc j_Units_Moves far
-jmp     Units_Moves
+jmp     Army_Moves2
 endp j_Units_Moves
 
 
@@ -89693,7 +89693,7 @@ endp j_Units_Moves
 ; Attributes: thunk
 
 proc j_RP_CTY_CheckSpellWard far
-jmp     RP_CTY_CheckSpellWard__STUB
+jmp     Stack_Blocked_By_Spell_Ward
 endp j_RP_CTY_CheckSpellWard
 
 
@@ -89701,7 +89701,7 @@ endp j_RP_CTY_CheckSpellWard
 ; Attributes: thunk
 
 proc NX_j_CTY_CheckSpellWard far
-jmp     CTY_CheckSpellWard__STUB
+jmp     City_Spell_Ward_Check
 endp NX_j_CTY_CheckSpellWard
 
 
@@ -89821,7 +89821,7 @@ endp j_Assign_Mouse_Image
 ; Attributes: thunk
 
 proc NX_j_BU_GetRangedCursor__WIP far
-jmp     BU_GetRangedCursor__WIP
+jmp     Ranged_Mouse_Image
 endp NX_j_BU_GetRangedCursor__WIP
 
 
@@ -89837,7 +89837,7 @@ endp j_Add_Combat_Enchantment_Fields
 ; Attributes: thunk
 
 proc j_Battle_Unit_Movement_Icon far
-jmp     Battle_Unit_Movement_Icon
+jmp     Battle_Unit_Movement_Mode
 endp j_Battle_Unit_Movement_Icon
 
 
@@ -89869,7 +89869,7 @@ endp j_Prepare_All_Battle_Units
 ; Attributes: thunk
 
 proc j_BU_CheckFlight__WIP far
-jmp     BU_CheckFlight__WIP
+jmp     Battle_Unit_Is_Airborne
 endp j_BU_CheckFlight__WIP
 
 
@@ -89909,7 +89909,7 @@ endp j_Turn_Off_Auto_Combat
 ; Attributes: thunk
 
 proc NX_j_STK_ComposeFleeLost__STUB far
-jmp     STK_ComposeFleeLost__STUB
+jmp     Build_Flee_Loss_Message
 endp NX_j_STK_ComposeFleeLost__STUB
 
 ends stub098
@@ -89949,7 +89949,7 @@ endp NX_j_Draw_Active_Unit_Window
 ; Attributes: thunk
 
 proc NX_j_Tactical_Combat_Draw_Buttons far
-jmp     Combat_Screen_Draw_Buttons
+jmp     Tactical_Combat_Draw_Buttons
 endp NX_j_Tactical_Combat_Draw_Buttons
 
 
@@ -89973,7 +89973,7 @@ endp NX_j_Draw_Active_Unit_Stats_And_Icons
 ; Attributes: thunk
 
 proc NX_j_Combat_Grid_Entities__WIP far
-jmp     Combat_Grid_Entities__WIP
+jmp     Combat_Grid_Entities
 endp NX_j_Combat_Grid_Entities__WIP
 
 
@@ -90029,7 +90029,7 @@ endp NX_j_AI_UNIT_Settle
 ; Attributes: thunk
 
 proc j_Do_Build_Outpost far
-jmp     Do_Build_Outpost
+jmp     Active_Army_Do_Settle
 endp j_Do_Build_Outpost
 
 
@@ -90037,7 +90037,7 @@ endp j_Do_Build_Outpost
 ; Attributes: thunk
 
 proc j_STK_SettleTile far
-jmp     STK_SettleTile
+jmp     Army_Do_Settle
 endp j_STK_SettleTile
 
 
@@ -90085,7 +90085,7 @@ endp NX_j_Unit_Space_At_Square
 ; Attributes: thunk
 
 proc j_AI_UNIT_SeekTransprt far
-jmp     AI_UNIT_SeekTransprt
+jmp     AI_Unit_Army_Do_Ferry
 endp j_AI_UNIT_SeekTransprt
 
 
@@ -90229,7 +90229,7 @@ endp j_Combat_Info_Effects_Count
 ; Attributes: thunk
 
 proc j_Combat_Node_type far
-jmp     Combat_Node_type
+jmp     Combat_Node_Type
 endp j_Combat_Node_type
 
 
@@ -90237,7 +90237,7 @@ endp j_Combat_Node_type
 ; Attributes: thunk
 
 proc j_BU_CreateImage__SEGRAX far
-jmp     BU_CreateImage__SEGRAX
+jmp     Battle_Unit_Compose_Bitmap
 endp j_BU_CreateImage__SEGRAX
 
 
@@ -90261,7 +90261,7 @@ endp NX_j_Next_Battle_Unit_Nearest_Available
 ; Attributes: thunk
 
 proc j_zCombat_Cast_Spell_Error far
-jmp     zCombat_Cast_Spell_Error
+jmp     Combat_Cast_Spell_Error
 endp j_zCombat_Cast_Spell_Error
 
 
@@ -90277,7 +90277,7 @@ endp j_Move_Confused
 ; Attributes: thunk
 
 proc j_CMB_LoadResources__WIP far
-jmp     CMB_LoadResources__WIP
+jmp     Combat_Screen_Load_Resources
 endp j_CMB_LoadResources__WIP
 
 
@@ -90285,7 +90285,7 @@ endp j_CMB_LoadResources__WIP
 ; Attributes: thunk
 
 proc j_CMB_SetNearAllocs__WIP far
-jmp     CMB_SetNearAllocs__WIP
+jmp     Allocate_Combat_Near_Buffers
 endp j_CMB_SetNearAllocs__WIP
 
 
@@ -90293,7 +90293,7 @@ endp j_CMB_SetNearAllocs__WIP
 ; Attributes: thunk
 
 proc j_zCombat_Cast_Spell_With_Caster far
-jmp     zCombat_Cast_Spell_With_Caster
+jmp     Combat_Cast_Spell_With_Caster
 endp j_zCombat_Cast_Spell_With_Caster
 
 ends stub103
@@ -90549,7 +90549,7 @@ endp j_Combat_Figure_Active_Red_Outline
 ; Attributes: thunk
 
 proc j_Combat_Figure_Effect__WIP far
-jmp     Combat_Figure_Effect__WIP
+jmp     Combat_Figure_Effect
 endp j_Combat_Figure_Effect__WIP
 
 
@@ -90557,7 +90557,7 @@ endp j_Combat_Figure_Effect__WIP
 ; Attributes: thunk
 
 proc j_Combat_Unit_Enchantment_Outline_Set far
-jmp     Combat_Unit_Enchantment_Outline_Set
+jmp     Set_Combat_Enchantment_Outline
 endp j_Combat_Unit_Enchantment_Outline_Set
 
 
@@ -90565,7 +90565,7 @@ endp j_Combat_Unit_Enchantment_Outline_Set
 ; Attributes: thunk
 
 proc j_Combat_Unit_Enchantment_Outline_Draw far
-jmp     Combat_Unit_Enchantment_Outline_Draw
+jmp     Draw_Combat_Enchantment_Outline
 endp j_Combat_Unit_Enchantment_Outline_Draw
 
 
@@ -90597,7 +90597,7 @@ endp j_Battle_Unit_Curse_Effects
 ; Attributes: thunk
 
 proc j_BU_SetBaseAnims far
-jmp     BU_SetBaseAnims__WIP
+jmp     Battle_Unit_Set_Animation_Flags
 endp j_BU_SetBaseAnims
 
 
@@ -90765,7 +90765,7 @@ endp j_Remove_Item
 ; Attributes: thunk
 
 proc NX_j_AI_ProcessItems__STUB far
-jmp     AI_ProcessItems__STUB
+jmp     AI_Process_Item_Pool
 endp NX_j_AI_ProcessItems__STUB
 
 
@@ -90773,7 +90773,7 @@ endp NX_j_AI_ProcessItems__STUB
 ; Attributes: thunk
 
 proc j_AI_EquipHeroFirst far
-jmp     AI_EquipHeroFirst
+jmp     AI_Equip_Hero_Best_Items
 endp j_AI_EquipHeroFirst
 
 
@@ -90781,7 +90781,7 @@ endp j_AI_EquipHeroFirst
 ; Attributes: thunk
 
 proc j_AI_EquipRemainder far
-jmp     AI_EquipRemainder
+jmp     AI_Equip_Hero_Empty_Slots
 endp j_AI_EquipRemainder
 
 ends stub109
@@ -90909,7 +90909,7 @@ endp j_AITP_WarpCreature
 ; Attributes: thunk
 
 proc j_UU15_AITP_Disintegrate far
-jmp     UU15_AITP_Disintegrate
+jmp     AITP_Disintegrate
 endp j_UU15_AITP_Disintegrate
 
 
@@ -90933,7 +90933,7 @@ endp j_AITP_HolyWord
 ; Attributes: thunk
 
 proc j_Cast_Spell_On_Battle_Unit far
-jmp     Cast_Spell_On_Battle_Unit
+jmp     Combat_Cast_Apply_Spell_Effect
 endp j_Cast_Spell_On_Battle_Unit
 
 ends stub111
@@ -90997,7 +90997,7 @@ endp j_AITP_CracksCall
 ; Attributes: thunk
 
 proc j_UU_AITP_WordofRecall far
-jmp     UU_AITP_WordofRecall
+jmp     AITP_Word_Of_Recall
 endp j_UU_AITP_WordofRecall
 
 
@@ -91013,7 +91013,7 @@ endp j_AITP_RecallHero
 ; Attributes: thunk
 
 proc NX_j_CMB_ComposeBookBG__WIP far
-jmp     CMB_ComposeBookBG__WIP
+jmp     Combat_Compose_Spellbook_Background
 endp NX_j_CMB_ComposeBookBG__WIP
 
 
@@ -91045,7 +91045,7 @@ endp NX_j_Combat_Spellbook_Screen
 ; Attributes: thunk
 
 proc NX_j_Do_Legal_Spell_Check__WIP far
-jmp     Do_Legal_Spell_Check__WIP
+jmp     Do_Legal_Spell_Check
 endp NX_j_Do_Legal_Spell_Check__WIP
 
 ends stub112
@@ -91109,7 +91109,7 @@ endp j_Melee_Animation
 ; Attributes: thunk
 
 proc j_Apply_Battle_Unit_Damage_From_Spell far
-jmp     Apply_Battle_Unit_Damage_From_Spell
+jmp     Compute_Battle_Unit_Damage_From_Spell
 endp j_Apply_Battle_Unit_Damage_From_Spell
 
 
@@ -91117,7 +91117,7 @@ endp j_Apply_Battle_Unit_Damage_From_Spell
 ; Attributes: thunk
 
 proc j_BU_ApplyDamage__WIP__SEGRAX far
-jmp     BU_ApplyDamage__WIP__SEGRAX
+jmp     Battle_Unit_Commit_Damage
 endp j_BU_ApplyDamage__WIP__SEGRAX
 
 
@@ -91149,7 +91149,7 @@ endp j_Summon_Demon
 ; Attributes: thunk
 
 proc j_BU_MeleeWallCheck far
-jmp     BU_MeleeWallCheck
+jmp     Check_Attack_Melee_City_Wall
 endp j_BU_MeleeWallCheck
 
 
@@ -91189,7 +91189,7 @@ endp NX_j_Eliminated_Opponent
 ; Attributes: thunk
 
 proc j_GUI_DrawNearMessage far
-jmp     GUI_DrawNearMessage
+jmp     Combat_Spell_Counter_Message_Box_Draw
 endp j_GUI_DrawNearMessage
 
 ends stub113
@@ -91237,7 +91237,7 @@ endp NX_j_BU_SortSlowestFirst__WIP
 ; Attributes: thunk
 
 proc NX_j_AI_GetCombatRallyPt__WIP far
-jmp     AI_GetCombatRallyPt
+jmp     AI_Stage_Point_For_Unit
 endp NX_j_AI_GetCombatRallyPt__WIP
 
 
@@ -91381,7 +91381,7 @@ endp NX_j_Itam_Make_Screen_Build_Weapon_Powers_List
 ; Attributes: thunk
 
 proc j_Item_Make_Screen_Spellbook_Popup far
-jmp     Item_Make_Screen_Spellbook_Popup_Draw
+jmp     Draw_Item_Make_Spellbook_Popup
 endp j_Item_Make_Screen_Spellbook_Popup
 
 
@@ -91389,7 +91389,7 @@ endp j_Item_Make_Screen_Spellbook_Popup
 ; Attributes: thunk
 
 proc j_IDK_CreateArtifact_AddSpell far
-jmp     Item_Make_Screen_Spellbook_Popup
+jmp     Item_Make_Spellbook_Popup
 endp j_IDK_CreateArtifact_AddSpell
 
 
@@ -91445,7 +91445,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_BU_Apply_Item_Powers far
-jmp     BU_Apply_Item_Powers
+jmp     Battle_Unit_Item_Stats
 endp j_BU_Apply_Item_Powers
 
 
@@ -91453,7 +91453,7 @@ endp j_BU_Apply_Item_Powers
 ; Attributes: thunk
 
 proc NX_j_BU_Item_To_UEFlags far
-jmp     BU_Apply_Item_Enchantments
+jmp     Item_Powers_To_Unit_Enchantments
 endp NX_j_BU_Item_To_UEFlags
 
 
@@ -91461,7 +91461,7 @@ endp NX_j_BU_Item_To_UEFlags
 ; Attributes: thunk
 
 proc NX_j_BU_Apply_Item_Attack_Specials far
-jmp     BU_Apply_Item_Attack_Specials
+jmp     Item_Powers_To_Attack_Attributes
 endp NX_j_BU_Apply_Item_Attack_Specials
 
 
@@ -91517,7 +91517,7 @@ endp NX_j_Battle_Unit_Level_Stats
 ; Attributes: thunk
 
 proc NX_j_BU_Init_Hero_Unit far
-jmp     BU_Init_Hero_Unit
+jmp     Battle_Unit_Hero_Skill_Stats
 endp NX_j_BU_Init_Hero_Unit
 
 
@@ -91525,7 +91525,7 @@ endp NX_j_BU_Init_Hero_Unit
 ; Attributes: thunk
 
 proc j_BU_Apply_Battlefield_Effects__WIP far
-jmp     BU_Apply_Battlefield_Effects__WIP
+jmp     Battle_Unit_Special_Stats
 endp j_BU_Apply_Battlefield_Effects__WIP
 
 
@@ -91533,7 +91533,7 @@ endp j_BU_Apply_Battlefield_Effects__WIP
 ; Attributes: thunk
 
 proc NX_j_IDK_Unit_Has_Spell_As_Enchantment_Or_Item_Power far
-jmp     NX_Unit_Has_Spell_As_Enchantment_Or_Item_Power
+jmp     NIU_Unit_Has_Spell_Enchantment
 endp NX_j_IDK_Unit_Has_Spell_As_Enchantment_Or_Item_Power
 
 ends stub116
@@ -91597,7 +91597,7 @@ endp j_Combat_Spellbook_Build
 ; Attributes: thunk
 
 proc NX_j_UU_IDK_turn_to_cast far
-jmp     UU_IDK_turn_to_cast
+jmp     UU_IDK_turn_to_cast__STUB
 endp NX_j_UU_IDK_turn_to_cast
 
 
@@ -91725,7 +91725,7 @@ endp j_Learn_Spell_Animation
 ; Attributes: thunk
 
 proc j_SBK_DrawSpellDecode__STUB far
-jmp     SBK_DrawSpellDecode__STUB
+jmp     Learn_Spell_Animation_Decode_Draw
 endp j_SBK_DrawSpellDecode__STUB
 
 
@@ -91741,7 +91741,7 @@ endp NX_j_BigBook_Load_Spell_Descriptions
 ; Attributes: thunk
 
 proc j_Apprentice_Screen__WIP far
-jmp     Apprentice_Screen__WIP
+jmp     Apprentice_Screen
 endp j_Apprentice_Screen__WIP
 
 
@@ -92013,7 +92013,7 @@ endp j_Calc_Unit_Level
 ; Attributes: thunk
 
 proc NX_j_Push_Off_Square_With_Message far
-jmp     Push_Off_Square_With_Message
+jmp     Evict_Unit_With_Message
 endp NX_j_Push_Off_Square_With_Message
 
 
@@ -92021,7 +92021,7 @@ endp NX_j_Push_Off_Square_With_Message
 ; Attributes: thunk
 
 proc j_Evict_Weakest_From_Full_Stack far
-jmp     Evict_Weakest_From_Full_Stack
+jmp     Evict_Weakest_Unit
 endp j_Evict_Weakest_From_Full_Stack
 
 
@@ -92181,7 +92181,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_CMB_AttackRoll far
-jmp     CMB_AttackRoll__SEGRAX
+jmp     Combat_Roll_Damage_Dealt
 endp j_CMB_AttackRoll
 
 
@@ -92189,7 +92189,7 @@ endp j_CMB_AttackRoll
 ; Attributes: thunk
 
 proc j_CMB_DefenseRoll far
-jmp     CMB_DefenseRoll__SEGRAX
+jmp     Combat_Roll_Damage_Blocked
 endp j_CMB_DefenseRoll
 
 
@@ -92317,7 +92317,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_End_Of_Combat__WIP far
-jmp     End_Of_Combat__WIP
+jmp     End_Of_Combat
 endp j_End_Of_Combat__WIP
 
 
@@ -92405,7 +92405,7 @@ endp j_Undeployable_Battle_Units_On_Water
 ; Attributes: thunk
 
 proc j_Get_Player_Mode far
-jmp     Get_Player_Mode
+jmp     AI_Player_Mode
 endp j_Get_Player_Mode
 
 
@@ -92485,7 +92485,7 @@ endp j_Combat_Grid_Cell_Has_City_Wall
 ; Attributes: thunk
 
 proc j_BU_IsCombatSummon__WIP far
-jmp     BU_IsCombatSummon
+jmp     Battle_Unit_Is_Summoned_Creature
 endp j_BU_IsCombatSummon__WIP
 
 
@@ -92493,7 +92493,7 @@ endp j_BU_IsCombatSummon__WIP
 ; Attributes: thunk
 
 proc j_STK_CaptureCity far
-jmp     STK_CaptureCity
+jmp     Combat_City_Capture
 endp j_STK_CaptureCity
 
 
@@ -92501,7 +92501,7 @@ endp j_STK_CaptureCity
 ; Attributes: thunk
 
 proc j_Ranged_Attack_Strength far
-jmp     Ranged_Attack_Strength
+jmp     Total_Ranged_Attack_Strength
 endp j_Ranged_Attack_Strength
 
 
@@ -92525,7 +92525,7 @@ endp j_Raze_City_Prompt_Draw
 ; Attributes: thunk
 
 proc j_AI_RestrictToCity__WIP far
-jmp     AI_RestrictToCity__WIP
+jmp     Update_Move_Map_City_Perimeter_Restrictions
 endp j_AI_RestrictToCity__WIP
 
 
@@ -92549,7 +92549,7 @@ endp j_Raze_Check
 ; Attributes: thunk
 
 proc j_Retreat_Check far
-jmp     Retreat_Check
+jmp     AI_Retreat_Check
 endp j_Retreat_Check
 
 ends stub124
@@ -93029,7 +93029,7 @@ endp j_Cast_Natures_Awareness
 ; Attributes: thunk
 
 proc j_Cast_DeathWish far
-jmp     Cast_DeathWish
+jmp     Cast_Death_Wish
 endp j_Cast_DeathWish
 
 
@@ -93037,7 +93037,7 @@ endp j_Cast_DeathWish
 ; Attributes: thunk
 
 proc j_Cast_GreatUnsummoning far
-jmp     Cast_GreatUnsummoning
+jmp     Cast_Great_Unsummoning
 endp j_Cast_GreatUnsummoning
 
 
@@ -93173,7 +93173,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_Cast_Disenchant far
-jmp     Cast_Disenchant
+jmp     Combat_Cast_Disenchant
 endp j_Cast_Disenchant
 
 
@@ -93181,7 +93181,7 @@ endp j_Cast_Disenchant
 ; Attributes: thunk
 
 proc j_Cast_Dispel_Magic far
-jmp     Cast_Dispel_Magic
+jmp     Combat_Cast_Dispel
 endp j_Cast_Dispel_Magic
 
 
@@ -93285,7 +93285,7 @@ endp j_Cast_Incarnation
 ; Attributes: thunk
 
 proc j_CTY_ChaosRift far
-jmp     CTY_ChaosRift
+jmp     Apply_Chaos_Rift
 endp j_CTY_ChaosRift
 
 
@@ -93293,7 +93293,7 @@ endp j_CTY_ChaosRift
 ; Attributes: thunk
 
 proc j_WIZ_MeteorStorm far
-jmp     WIZ_MeteorStorm
+jmp     Apply_Meteor_Storm
 endp j_WIZ_MeteorStorm
 
 
@@ -93301,7 +93301,7 @@ endp j_WIZ_MeteorStorm
 ; Attributes: thunk
 
 proc j_CTY_StreamOfLife far
-jmp     CTY_StreamOfLife
+jmp     Apply_Stream_Of_Life
 endp j_CTY_StreamOfLife
 
 
@@ -93309,7 +93309,7 @@ endp j_CTY_StreamOfLife
 ; Attributes: thunk
 
 proc j_WIZ_HireHero far
-jmp     WIZ_HireHero
+jmp     Hire_Hero
 endp j_WIZ_HireHero
 
 
@@ -93349,7 +93349,7 @@ endp j_Cast_Plane_Shift
 ; Attributes: thunk
 
 proc j_WIZ_GreatWasting far
-jmp     WIZ_GreatWasting
+jmp     Apply_Great_Wasting
 endp j_WIZ_GreatWasting
 
 
@@ -93357,7 +93357,7 @@ endp j_WIZ_GreatWasting
 ; Attributes: thunk
 
 proc j_CTY_GaiasBlessing far
-jmp     CTY_GaiasBlessing
+jmp     Apply_Gaias_Blessing
 endp j_CTY_GaiasBlessing
 
 
@@ -93365,7 +93365,7 @@ endp j_CTY_GaiasBlessing
 ; Attributes: thunk
 
 proc j_WIZ_Armageddon far
-jmp     WIZ_Armageddon
+jmp     Apply_Armageddon
 endp j_WIZ_Armageddon
 
 
@@ -93381,7 +93381,7 @@ endp j_Cast_Floating_Island
 ; Attributes: thunk
 
 proc j_CTY_NightshadeDispel far
-jmp     CTY_NightshadeDispel
+jmp     Apply_Nightshade_Dispel
 endp j_CTY_NightshadeDispel
 
 
@@ -93389,7 +93389,7 @@ endp j_CTY_NightshadeDispel
 ; Attributes: thunk
 
 proc j_Cast_Lycanthropy far
-jmp     Cast_Lycanthropy
+jmp     Cast_Lycantrophy
 endp j_Cast_Lycanthropy
 
 
@@ -93429,7 +93429,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_Cast_Call_Chaos__WIP far
-jmp     Cast_Call_Chaos__WIP
+jmp     Cast_Call_Chaos
 endp j_Cast_Call_Chaos__WIP
 
 
@@ -93437,7 +93437,7 @@ endp j_Cast_Call_Chaos__WIP
 ; Attributes: thunk
 
 proc NX_j_Apply_Call_Chaos__WIP far
-jmp     Apply_Call_Chaos__WIP
+jmp     Apply_Call_Chaos
 endp NX_j_Apply_Call_Chaos__WIP
 
 
@@ -93485,7 +93485,7 @@ endp j_Wall_Rise
 ; Attributes: thunk
 
 proc j_CMB_CounterMessage__STUB far
-jmp     CMB_CounterMessage__STUB
+jmp     Combat_Spell_Counter_Message
 endp j_CMB_CounterMessage__STUB
 
 
@@ -93493,7 +93493,7 @@ endp j_CMB_CounterMessage__STUB
 ; Attributes: thunk
 
 proc j_WIZ_DispelAttempt__STUB far
-jmp     WIZ_DispelAttempt__STUB
+jmp     Combat_Spell_Dispel_Attempt
 endp j_WIZ_DispelAttempt__STUB
 
 
@@ -93509,7 +93509,7 @@ endp j_Animate_Cracks_Call
 ; Attributes: thunk
 
 proc j_TILE_BoltFromAbove far
-jmp     TILE_BoltFromAbove
+jmp     Combat_Spell_Animation_Bolt
 endp j_TILE_BoltFromAbove
 
 
@@ -93517,7 +93517,7 @@ endp j_TILE_BoltFromAbove
 ; Attributes: thunk
 
 proc j_Combat_Spell_Animation_Generic__WIP far
-jmp     Combat_Spell_Animation_Generic__WIP
+jmp     Combat_Spell_Animation_Default
 endp j_Combat_Spell_Animation_Generic__WIP
 
 
@@ -93525,7 +93525,7 @@ endp j_Combat_Spell_Animation_Generic__WIP
 ; Attributes: thunk
 
 proc j_BU_Teleport far
-jmp     BU_Teleport
+jmp     Battle_Unit_Teleport
 endp j_BU_Teleport
 
 
@@ -93533,7 +93533,7 @@ endp j_BU_Teleport
 ; Attributes: thunk
 
 proc j_BU_TunnelTo far
-jmp     BU_TunnelTo
+jmp     Battle_Unit_Tunnel
 endp j_BU_TunnelTo
 
 
@@ -93677,7 +93677,7 @@ endp j_Fizzle_Notification
 ; Attributes: thunk
 
 proc j_Cast_Spell_City_Enchantment_Animation_Load_Music far
-jmp     Cast_Spell_City_Enchantment_Animation_Load_Music
+jmp     Load_City_Enchantment_Music
 endp j_Cast_Spell_City_Enchantment_Animation_Load_Music
 
 
@@ -93741,7 +93741,7 @@ endp j_Calculate_Dispel_Difficulty
 ; Attributes: thunk
 
 proc NX_j_Overland_Cast_Disenchant far
-jmp     Overland_Cast_Disenchant
+jmp     Cast_Disenchant
 endp NX_j_Overland_Cast_Disenchant
 
 
@@ -93845,7 +93845,7 @@ endp j_Combat_Spellbook_Mana_Adder_Screen
 ; Attributes: thunk
 
 proc NX_j_Spell_Target_Global_Enchantment_Screen_Load far
-jmp     Spell_Target_Global_Enchantment_Screen_Load
+jmp     Load_Global_Enchantment_Screen
 endp NX_j_Spell_Target_Global_Enchantment_Screen_Load
 
 
@@ -93853,7 +93853,7 @@ endp NX_j_Spell_Target_Global_Enchantment_Screen_Load
 ; Attributes: thunk
 
 proc j_Spell_Target_Global_Enchantment_Screen_Draw far
-jmp     Spell_Target_Global_Enchantment_Screen_Draw
+jmp     Draw_Global_Enchantment_Screen
 endp j_Spell_Target_Global_Enchantment_Screen_Draw
 
 
@@ -93861,7 +93861,7 @@ endp j_Spell_Target_Global_Enchantment_Screen_Draw
 ; Attributes: thunk
 
 proc j_Spell_Target_Global_Enchantment_Screen far
-jmp     Spell_Target_Global_Enchantment_Screen
+jmp     Global_Enchantment_Screen
 endp j_Spell_Target_Global_Enchantment_Screen
 
 
@@ -93869,7 +93869,7 @@ endp j_Spell_Target_Global_Enchantment_Screen
 ; Attributes: thunk
 
 proc NX_j_IDK_Spell_DisjunctOrBind__1 far
-jmp     Spell_Target_Global_Enchantment_Bind__WIP
+jmp     Global_Enchantment_Bind__WIP
 endp NX_j_IDK_Spell_DisjunctOrBind__1
 
 
@@ -93877,7 +93877,7 @@ endp NX_j_IDK_Spell_DisjunctOrBind__1
 ; Attributes: thunk
 
 proc NX_j_IDK_Spell_DisjunctOrBind__2 far
-jmp     Spell_Target_Global_Enchantment_Disjunct__WIP
+jmp     Global_Enchantment_Disjunct__WIP
 endp NX_j_IDK_Spell_DisjunctOrBind__2
 
 ends stub136
@@ -93925,7 +93925,7 @@ endp j_Summon_Animation
 ; Attributes: thunk
 
 proc NX_j_Cast_Spell_City_Enchantment_Animation_Load far
-jmp     Cast_Spell_City_Enchantment_Animation_Load
+jmp     Load_City_Enchantment_Anim
 endp NX_j_Cast_Spell_City_Enchantment_Animation_Load
 
 
@@ -93933,7 +93933,7 @@ endp NX_j_Cast_Spell_City_Enchantment_Animation_Load
 ; Attributes: thunk
 
 proc j_Cast_Spell_City_Enchantment_Animation_Draw far
-jmp     Cast_Spell_City_Enchantment_Animation_Draw
+jmp     Draw_City_Enchantment_Anim
 endp j_Cast_Spell_City_Enchantment_Animation_Draw
 
 
@@ -93941,7 +93941,7 @@ endp j_Cast_Spell_City_Enchantment_Animation_Draw
 ; Attributes: thunk
 
 proc j_Cast_Spell_City_Enchantment_Animation_1__WIP far
-jmp     Cast_Spell_City_Enchantment_Animation_1__WIP
+jmp     City_Enchantment_Anim_1__WIP
 endp j_Cast_Spell_City_Enchantment_Animation_1__WIP
 
 
@@ -93949,7 +93949,7 @@ endp j_Cast_Spell_City_Enchantment_Animation_1__WIP
 ; Attributes: thunk
 
 proc j_Cast_Spell_City_Enchantment_Animation_2__WIP far
-jmp     Cast_Spell_City_Enchantment_Animation_2__WIP
+jmp     City_Enchantment_Anim_2__WIP
 endp j_Cast_Spell_City_Enchantment_Animation_2__WIP
 
 
@@ -94229,7 +94229,7 @@ endp j_Players_Apply_Magic_Power
 ; Attributes: thunk
 
 proc j_Players_Apply_Upkeeps far
-jmp     Players_Apply_Upkeeps
+jmp     Players_Apply_Upkeeps__WIP
 endp j_Players_Apply_Upkeeps
 
 
@@ -94269,7 +94269,7 @@ endp j_WIZ_DisbandSummons
 ; Attributes: thunk
 
 proc j_WIZ_RemoveCEs far
-jmp     WIZ_RemoveCEs
+jmp     Remove_City_Enchantments_For_Upkeep
 endp j_WIZ_RemoveCEs
 
 
@@ -94277,7 +94277,7 @@ endp j_WIZ_RemoveCEs
 ; Attributes: thunk
 
 proc j_WIZ_RemoveGEs far
-jmp     WIZ_RemoveGEs
+jmp     Remove_Overland_Enchantments_For_Upkeep
 endp j_WIZ_RemoveGEs
 
 
@@ -94285,24 +94285,24 @@ endp j_WIZ_RemoveGEs
 ; Attributes: thunk
 
 proc j_WIZ_RemoveUEs far
-jmp     WIZ_RemoveUEs
+jmp     Remove_Unit_Enchantments_For_Upkeep
 endp j_WIZ_RemoveUEs
 
 
 
 ; Attributes: thunk
 
-proc sub_35F01 far
-jmp     sub_C538E
-endp sub_35F01
+proc j_Human_Gold_Upkeep_Shortfall__NIU far
+jmp     Human_Gold_Upkeep_Shortfall__NIU
+endp j_Human_Gold_Upkeep_Shortfall__NIU
 
 
 
 ; Attributes: thunk
 
-proc sub_35F06 far
-jmp     sub_C53FA
-endp sub_35F06
+proc j_Human_Mana_Upkeep_Shortfall__NIU far
+jmp     Human_Mana_Upkeep_Shortfall__NIU
+endp j_Human_Mana_Upkeep_Shortfall__NIU
 
 
 
@@ -94373,7 +94373,7 @@ endp j_Heal_All_Units
 ; Attributes: thunk
 
 proc j_Diplomacy_Growth_For_Enchantments__WIP far
-jmp     Diplomacy_Growth_For_Enchantments__WIP
+jmp     Diplomacy_Growth_For_Enchantments
 endp j_Diplomacy_Growth_For_Enchantments__WIP
 
 
@@ -94477,7 +94477,7 @@ endp j_Make_Road_Enchanted
 ; Attributes: thunk
 
 proc j_empty_fxn_o142p03 far
-jmp     empty_fxn_o142p03
+jmp     o142p03_empty_function
 endp j_empty_fxn_o142p03
 
 
@@ -94597,7 +94597,7 @@ endp j_Generate_Mercenaries
 ; Attributes: thunk
 
 proc j_LD_MAP_TFUnk40_Eval far
-jmp     LD_MAP_TFUnk40_Eval
+jmp     Record_Unknown_40H_Squares
 endp j_LD_MAP_TFUnk40_Eval
 
 
@@ -94653,7 +94653,7 @@ endp NX_j_Astrologer_Research
 ; Attributes: thunk
 
 proc NX_j_WIZ_Get_Nation_Size far
-jmp     WIZ_Get_Nation_Size
+jmp     Empire_Population_Points
 endp NX_j_WIZ_Get_Nation_Size
 
 
@@ -94669,7 +94669,7 @@ endp j_City_Rebel_Count
 ; Attributes: thunk
 
 proc j_Compute_Base_Map_Square_Values far
-jmp     Compute_Base_Map_Square_Values
+jmp     Compute_Base_Values_For_Map_Square
 endp j_Compute_Base_Map_Square_Values
 
 
@@ -94701,7 +94701,7 @@ endp j_City_Remove_Road
 ; Attributes: thunk
 
 proc j_CTY_Food_Breakdown far
-jmp     CTY_Food_Breakdown
+jmp     City_Food_Breakdown
 endp j_CTY_Food_Breakdown
 
 
@@ -94709,7 +94709,7 @@ endp j_CTY_Food_Breakdown
 ; Attributes: thunk
 
 proc j_CTY_Gold_Breakdown far
-jmp     CTY_Gold_Breakdown
+jmp     City_Gold_Breakdown
 endp j_CTY_Gold_Breakdown
 
 
@@ -94717,7 +94717,7 @@ endp j_CTY_Gold_Breakdown
 ; Attributes: thunk
 
 proc j_CTY_Prod_Breakdown far
-jmp     CTY_Prod_Breakdown
+jmp     City_Production_Breakdown
 endp j_CTY_Prod_Breakdown
 
 
@@ -94725,7 +94725,7 @@ endp j_CTY_Prod_Breakdown
 ; Attributes: thunk
 
 proc j_CTY_Rsrc_Breakdown far
-jmp     CTY_Rsrc_Breakdown
+jmp     City_Research_Breakdown
 endp j_CTY_Rsrc_Breakdown
 
 
@@ -94733,7 +94733,7 @@ endp j_CTY_Rsrc_Breakdown
 ; Attributes: thunk
 
 proc j_CTY_Pwr_Breakdown far
-jmp     CTY_Pwr_Breakdown
+jmp     City_Power_Breakdown
 endp j_CTY_Pwr_Breakdown
 
 ends stub142
@@ -94837,7 +94837,7 @@ endp j_TILE_GetRoughType
 ; Attributes: thunk
 
 proc NX_j_TILE_GenerateOre far
-jmp     TILE_GenerateOre
+jmp     Generate_Ore
 endp NX_j_TILE_GenerateOre
 
 
@@ -94853,7 +94853,7 @@ endp j_Random_City_Name_By_Race
 ; Attributes: thunk
 
 proc j_EVNT_TargetDepletion__STUB far
-jmp     EVNT_TargetDepletion__STUB
+jmp     Depletion_Event
 endp j_EVNT_TargetDepletion__STUB
 
 
@@ -94861,7 +94861,7 @@ endp j_EVNT_TargetDepletion__STUB
 ; Attributes: thunk
 
 proc j_EVNT_FindNewMineral__STUB far
-jmp     EVNT_FindNewMineral__STUB
+jmp     New_Mineral_Event
 endp j_EVNT_FindNewMineral__STUB
 
 
@@ -94869,7 +94869,7 @@ endp j_EVNT_FindNewMineral__STUB
 ; Attributes: thunk
 
 proc j_TILE_ReplaceMinerals far
-jmp     TILE_ReplaceMinerals
+jmp     Replace_Minerals
 endp j_TILE_ReplaceMinerals
 
 
@@ -94893,7 +94893,7 @@ endp j_Reset_City_Road_Connection_Bitfields
 ; Attributes: thunk
 
 proc j_TILE_ResetRoadConns far
-jmp     TILE_ResetRoadConns
+jmp     Reset_Landmass_Road_Connection_Bitfields
 endp j_TILE_ResetRoadConns
 
 
@@ -95069,7 +95069,7 @@ endp j_AI_Next_Turn__WIP
 ; Attributes: thunk
 
 proc NX_j_AI_Landmass_Strength_Ratios far
-jmp     AI_Landmass_Strength_Ratios
+jmp     AI_Landmass_Values_And_Strengths
 endp NX_j_AI_Landmass_Strength_Ratios
 
 
@@ -95301,7 +95301,7 @@ db 10h dup(0); workarea
 ; Attributes: thunk
 
 proc j_UU_OVL_GetLinePath far
-jmp     UU_OVL_GetLinePath
+jmp     Move_Path_Straight_Line__NIU
 endp j_UU_OVL_GetLinePath
 
 
@@ -95317,16 +95317,16 @@ endp j_Make_Move_Path
 ; Attributes: thunk
 
 proc j_TILE_ExtendRange far
-jmp     TILE_ExtendRange
+jmp     Move_Path_Search_Box
 endp j_TILE_ExtendRange
 
 
 
 ; Attributes: thunk
 
-proc sub_3626F far
-jmp     sub_D601B
-endp sub_3626F
+proc j_Move_Path_Build__NIU far
+jmp     Move_Path_Build__NIU
+endp j_Move_Path_Build__NIU
 
 
 
@@ -95341,7 +95341,7 @@ endp NX_j_Init_MovePath_Cost_Map
 ; Attributes: thunk
 
 proc j_UU_OVL_Return_2 far
-jmp     UU_OVL_Return_2
+jmp     o148p01_empty_function
 endp j_UU_OVL_Return_2
 
 
@@ -95493,7 +95493,7 @@ endp j_Notify2_Draw
 ; Attributes: thunk
 
 proc j_HLP_NoResizeExpand__TODO far
-jmp     HLP_NoResizeExpand__TODO
+jmp     Draw_Expanding_Box
 endp j_HLP_NoResizeExpand__TODO
 
 
@@ -95501,7 +95501,7 @@ endp j_HLP_NoResizeExpand__TODO
 ; Attributes: thunk
 
 proc j_HLP_DrawExpanding__TODO far
-jmp     HLP_DrawExpanding__TODO
+jmp     Draw_Expanding_Box_Picture
 endp j_HLP_DrawExpanding__TODO
 
 
@@ -95509,7 +95509,7 @@ endp j_HLP_DrawExpanding__TODO
 ; Attributes: thunk
 
 proc j_G_USW_DrawEHLines far
-jmp     G_USW_DrawEHLines
+jmp     Redraw_Expanding_Box_Lines
 endp j_G_USW_DrawEHLines
 
 
@@ -95517,7 +95517,7 @@ endp j_G_USW_DrawEHLines
 ; Attributes: thunk
 
 proc NX_j_HLP_DrawExpandLines far
-jmp     HLP_DrawExpandLines__TODO
+jmp     Draw_Expanding_Box_Lines
 endp NX_j_HLP_DrawExpandLines
 
 
@@ -95525,7 +95525,7 @@ endp NX_j_HLP_DrawExpandLines
 ; Attributes: thunk
 
 proc j_ITEM_GetViewDrawPos far
-jmp     ITEM_GetViewDrawPos
+jmp     Expanding_Picture_Position
 endp j_ITEM_GetViewDrawPos
 
 
@@ -95581,7 +95581,7 @@ endp j_Reset_Map_Draw
 ; Attributes: thunk
 
 proc j_OVL_MapStateSave far
-jmp     OVL_MapStateSave
+jmp     Save_Map_Draw_State
 endp j_OVL_MapStateSave
 
 
@@ -95589,7 +95589,7 @@ endp j_OVL_MapStateSave
 ; Attributes: thunk
 
 proc j_OVL_MapStateRestore far
-jmp     OVL_MapStateRestore
+jmp     Restore_Map_Draw_State
 endp j_OVL_MapStateRestore
 
 
@@ -96253,7 +96253,7 @@ endp NX_j_AI_Compute_Spells_Info
 ; Attributes: thunk
 
 proc j_AI_OVL_PickSummon far
-jmp     AI_OVL_PickSummon
+jmp     AI_Select_Spell_Group_Summon
 endp j_AI_OVL_PickSummon
 
 
@@ -96269,7 +96269,7 @@ endp NX_j_AI_Select_Spell_Group_Unit_Enchantment
 ; Attributes: thunk
 
 proc j_AI_OVL_PickRealmSupr far
-jmp     AI_OVL_PickRealmSupr
+jmp     AI_Select_Spell_Group_Suppression
 endp j_AI_OVL_PickRealmSupr
 
 
@@ -96277,7 +96277,7 @@ endp j_AI_OVL_PickRealmSupr
 ; Attributes: thunk
 
 proc j_AI_OVL_PickGlobal far
-jmp     AI_OVL_PickGlobal
+jmp     AI_Select_Spell_Group_Global
 endp j_AI_OVL_PickGlobal
 
 
@@ -96285,7 +96285,7 @@ endp j_AI_OVL_PickGlobal
 ; Attributes: thunk
 
 proc j_AI_OVL_PickCurse far
-jmp     AI_OVL_PickCurse
+jmp     AI_Select_Spell_Group_Attack
 endp j_AI_OVL_PickCurse
 
 
@@ -96501,7 +96501,7 @@ endp j_AITP_Consecration
 ; Attributes: thunk
 
 proc j_UU_DBG_GetKnownSpells far
-jmp     Disp_PSTR_Known_Spells
+jmp     DBG_Disp_PSTR_Known_Spells
 endp j_UU_DBG_GetKnownSpells
 
 
@@ -96565,7 +96565,7 @@ endp NX_j_Select_Unit_For_Enchantment
 ; Attributes: thunk
 
 proc j_ATPI_Node far
-jmp     ATPI_Node
+jmp     AITP_Node
 endp j_ATPI_Node
 
 
@@ -96677,7 +96677,7 @@ endp NX_j_AI_Has_More_Myrror_Cities
 ; Attributes: thunk
 
 proc NX_j_Map_Square_Is_Legal_For_Floating_Island far
-jmp     Map_Square_Is_Legal_For_Floating_Island
+jmp     Square_Is_Legal_For_Floating_Island
 endp NX_j_Map_Square_Is_Legal_For_Floating_Island
 
 
@@ -96829,7 +96829,7 @@ endp NX_j_AI_Stacks_Move_Out_NonMilitary_Garrisoned
 ; Attributes: thunk
 
 proc NX_j_AI_Stacks_Survey_Expedition_Forces far
-jmp     AI_Stacks_Survey_Expedition_Forces
+jmp     AI_Survey_Expedition_Forces
 endp NX_j_AI_Stacks_Survey_Expedition_Forces
 
 
@@ -96973,7 +96973,7 @@ endp NX_j_AI_Stacks_Setup_Ferry
 ; Attributes: thunk
 
 proc NX_j_AI_Ferry_Add_Location far
-jmp     AI_Ferry_Add_Location
+jmp     AI_Stacks_Ferry_Add_Location
 endp NX_j_AI_Ferry_Add_Location
 
 
@@ -96997,7 +96997,7 @@ endp NX_j_AI_Tower_Target_Worthwhile
 ; Attributes: thunk
 
 proc NX_j_AI_Find_Nearest_Target_Unit far
-jmp     AI_Find_Nearest_Target_Unit
+jmp     AI_Stacks_Target_Nearest_Hostile_Stack
 endp NX_j_AI_Find_Nearest_Target_Unit
 
 
@@ -97005,7 +97005,7 @@ endp NX_j_AI_Find_Nearest_Target_Unit
 ; Attributes: thunk
 
 proc NX_j_AI_Stacks_Survey_Expedition_Forces_Stack far
-jmp     AI_Stacks_Survey_Expedition_Forces_Stack
+jmp     AI_Survey_Expedition_Stack
 endp NX_j_AI_Stacks_Survey_Expedition_Forces_Stack
 
 
@@ -97013,7 +97013,7 @@ endp NX_j_AI_Stacks_Survey_Expedition_Forces_Stack
 ; Attributes: thunk
 
 proc NX_j_AI_Order_Meld far
-jmp     AI_Order_Meld
+jmp     AI_Stacks_Order_Meld
 endp NX_j_AI_Order_Meld
 
 
@@ -97093,7 +97093,7 @@ endp j_Draw_Help_Entry
 ; Attributes: thunk
 
 proc j_Draw_Help_Dummy_AF far
-jmp     Draw_Help_Dummy_AF
+jmp     Draw_Help_Entry_Draw
 endp j_Draw_Help_Dummy_AF
 
 
@@ -97101,7 +97101,7 @@ endp j_Draw_Help_Dummy_AF
 ; Attributes: thunk
 
 proc j_Draw_Help_Map_VGAFILEH far
-jmp     Draw_Help_Map_VGAFILEH
+jmp     EMM_Map4Pages_VGAFILEH1234
 endp j_Draw_Help_Map_VGAFILEH
 
 ends stub159
@@ -97149,7 +97149,7 @@ endp NX_j_Set_Load_Screen_Help_List
 ; Attributes: thunk
 
 proc NX_j_Loaded_Game_Update__ovr160 far
-jmp     Loaded_Game_Update__ovr160
+jmp     Loaded_Game_Update
 endp NX_j_Loaded_Game_Update__ovr160
 
 ends stub160
@@ -97261,7 +97261,7 @@ endp j_Square_Clear_Corruption
 ; Attributes: thunk
 
 proc j_Map_Square_Production_Bonus far
-jmp     Map_Square_Production_Bonus
+jmp     Square_Production_Bonus
 endp j_Map_Square_Production_Bonus
 
 
@@ -97269,7 +97269,7 @@ endp j_Map_Square_Production_Bonus
 ; Attributes: thunk
 
 proc j_Map_Square_Gold_Bonus far
-jmp     Map_Square_Gold_Bonus
+jmp     Square_Gold_Bonus
 endp j_Map_Square_Gold_Bonus
 
 
@@ -97293,7 +97293,7 @@ endp j_Square_Gold_Income
 ; Attributes: thunk
 
 proc j_TILE_GetSilverGold far
-jmp     TILE_GetSilverGold
+jmp     Square_Silver_Gold_Income
 endp j_TILE_GetSilverGold
 
 
@@ -97301,7 +97301,7 @@ endp j_TILE_GetSilverGold
 ; Attributes: thunk
 
 proc j_TILE_GetGoldOreGold far
-jmp     TILE_GetGoldOreGold
+jmp     Square_Gold_Ore_Gold_Income
 endp j_TILE_GetGoldOreGold
 
 
@@ -97309,7 +97309,7 @@ endp j_TILE_GetGoldOreGold
 ; Attributes: thunk
 
 proc j_TILE_GetGemGold far
-jmp     TILE_GetGemGold
+jmp     Square_Gems_Gold_Income
 endp j_TILE_GetGemGold
 
 
@@ -97317,7 +97317,7 @@ endp j_TILE_GetGemGold
 ; Attributes: thunk
 
 proc j_Map_Square_Magic_Power far
-jmp     Map_Square_Magic_Power
+jmp     Square_Magic_Power
 endp j_Map_Square_Magic_Power
 
 
@@ -97341,7 +97341,7 @@ endp j_Square_Adamantium_Power
 ; Attributes: thunk
 
 proc j_TILE_GetQuorkPower far
-jmp     TILE_GetQuorkPower
+jmp     Square_Quork_Power
 endp j_TILE_GetQuorkPower
 
 
@@ -97349,7 +97349,7 @@ endp j_TILE_GetQuorkPower
 ; Attributes: thunk
 
 proc j_TILE_GetCrysxPower far
-jmp     TILE_GetCrysxPower
+jmp     Square_Crysx_Power
 endp j_TILE_GetCrysxPower
 
 
@@ -97373,7 +97373,7 @@ endp j_Square_Has_Adamantium
 ; Attributes: thunk
 
 proc j_Terrain_Unit_Cost_Reduction far
-jmp     Terrain_Unit_Cost_Reduction
+jmp     Square_Unit_Cost_Reduction
 endp j_Terrain_Unit_Cost_Reduction
 
 
@@ -104094,7 +104094,7 @@ call    fwrite
 loc_45966:
 add     sp, 8
 push    [bp+Settings_File_Handle]
-call    _fclose
+call    fclose
 pop     cx
 
 loc_45972:
@@ -104883,7 +104883,7 @@ push    cs
 call    near ptr o52p4_empty_function
 nop
 push    cs
-call    near ptr zzzMain_Screen_Load_Pictures
+call    near ptr Main_Screen_Load_Pictures
 nop
 push    cs
 call    near ptr fxn_o52p08
@@ -104904,10 +104904,10 @@ push    cs
 call    near ptr fxn_o52p12
 nop
 push    cs
-call    near ptr fxn_o52p14
+call    near ptr o52p14_empty_function
 nop
 push    cs
-call    near ptr fxn_o52p15
+call    near ptr Load_TERRSTAT
 nop
 push    cs
 call    near ptr Load_SPELLDAT
@@ -105394,7 +105394,7 @@ endp o52p4_empty_function
 
 ; Attributes: bp-based frame
 
-proc zzzMain_Screen_Load_Pictures far
+proc Main_Screen_Load_Pictures far
 _SI_itr = si
 push    bp
 mov     bp, sp
@@ -105837,13 +105837,13 @@ glb_467C2:
 pop     _SI_itr
 pop     bp
 retf
-endp zzzMain_Screen_Load_Pictures
+endp Main_Screen_Load_Pictures
 
 
 
 ; Attributes: bp-based frame
 
-proc zzzCity_Screen_Load_Pictures far
+proc City_Screen_Load_Pictures far
 _SI_itr = si
 push    bp
 mov     bp, sp
@@ -106153,7 +106153,7 @@ mov     [city_half_background_seg], ax
 pop     _SI_itr
 pop     bp
 retf
-endp zzzCity_Screen_Load_Pictures
+endp City_Screen_Load_Pictures
 
 
 
@@ -106252,23 +106252,23 @@ endp Load_Button_Sounds
 
 ; Attributes: bp-based frame
 
-proc fxn_o52p14 far
+proc o52p14_empty_function far
 push    bp
 mov     bp, sp
 pop     bp
 retf
-endp fxn_o52p14
+endp o52p14_empty_function
 
 
 
 ; Attributes: bp-based frame
 
-proc fxn_o52p15 far
+proc Load_TERRSTAT far
 push    bp
 mov     bp, sp
 pop     bp
 retf
-endp fxn_o52p15
+endp Load_TERRSTAT
 
 
 
@@ -108116,7 +108116,7 @@ call    near ptr Reload_Item_Pictures
 push    cs
 call    near ptr Reload_Cityscape_Graphics_Cache
 push    cs
-call    near ptr zzzCity_Screen_Load_Pictures
+call    near ptr City_Screen_Load_Pictures
 push    cs
 call    near ptr Spellbook_Load_Small_Pictures
 pop     bp
@@ -108243,7 +108243,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc City_Screen__WIP far
+proc City_Screen far
 
 zz_active_stack_flag= word ptr -20h
 city_rebel_count= word ptr -1Eh
@@ -108510,7 +108510,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [m_city_screen_product_name]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_47E5E:
@@ -108556,7 +108556,7 @@ jmp     @@Enter_ScreenLoop
 call    Mark_Time
 nop
 push    cs
-call    near ptr City_Screen_Add_Fields
+call    near ptr City_Screen_Add_Fields__WIP
 mov     ax, offset str_hotkey_X
 push    ax
 call    Add_Hot_Key
@@ -108639,7 +108639,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [m_city_screen_product_name]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_47FBD:
@@ -108721,7 +108721,7 @@ cbw
 push    ax
 push    si
 push    [bp+itr]
-call    PSTR
+call    ST_PSTR
 add     sp, 6
 inc     [bp+itr]
 
@@ -108746,7 +108746,7 @@ push    si
 mov     ax, [bp+itr]
 add     ax, -20
 push    ax
-call    PSTR
+call    ST_PSTR
 add     sp, 6
 inc     [bp+itr]
 
@@ -108765,7 +108765,7 @@ push    ax
 push    si
 xor     ax, ax
 push    ax
-call    PSTR
+call    ST_PSTR
 add     sp, 6
 mov     ax, [_city_idx]
 mov     dx, size s_CITY
@@ -108778,7 +108778,7 @@ push    ax
 push    si
 mov     ax, 5
 push    ax
-call    PSTR
+call    ST_PSTR
 add     sp, 6
 mov     ax, [_city_idx]
 mov     dx, size s_CITY
@@ -108791,7 +108791,7 @@ push    ax
 push    si
 mov     ax, 10
 push    ax
-call    PSTR
+call    ST_PSTR
 add     sp, 6
 inc     si
 mov     ax, offset aCity_0
@@ -108836,7 +108836,7 @@ mov     bx, ax
 push    [entities_on_movement_map+bx]
 push    [bp+IDK_Row__prod_idx]
 push    [bp+itr]
-call    PSTR
+call    ST_PSTR
 add     sp, 6
 inc     [bp+itr]
 
@@ -108977,7 +108977,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [m_city_screen_product_name]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_482FF:
@@ -109375,7 +109375,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -109423,7 +109423,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 
@@ -109467,7 +109467,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -109590,7 +109590,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [m_city_screen_product_name]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_4894C:
@@ -109627,7 +109627,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -109650,7 +109650,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -109826,7 +109826,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [m_city_screen_product_name]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_48B92:
@@ -110022,7 +110022,7 @@ cmp     [bp+screen_changed], e_ST_FALSE
 jnz     short loc_48D7C
 nop
 push    cs
-call    near ptr City_Screen_Draw__WIP
+call    near ptr City_Screen_Draw
 call    j_s146p5_empty_function
 call    PageFlip_FX
 mov     ax, 1
@@ -110050,13 +110050,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp City_Screen__WIP
+endp City_Screen
 
 
 
 ; Attributes: bp-based frame
 
-proc City_Screen_Draw__WIP far
+proc City_Screen_Draw far
 _SI_itr = si
 push    bp
 mov     bp, sp
@@ -110267,7 +110267,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 nop
 push    cs
@@ -110325,7 +110325,7 @@ mov     ax, 149
 push    ax
 mov     ax, 260
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -110387,7 +110387,7 @@ pop     cx
 pop     _SI_itr
 pop     bp
 retf
-endp City_Screen_Draw__WIP
+endp City_Screen_Draw
 
 
 
@@ -110446,7 +110446,7 @@ push    ax
 push    [GUI_String_2@]
 
 loc_4911E:
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -110848,7 +110848,7 @@ mov     ax, 218
 
 loc_49504:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -111071,7 +111071,7 @@ endp City_Screen_Draw2__WIP
 
 ; Attributes: bp-based frame
 
-proc City_Screen_Add_Fields far
+proc City_Screen_Add_Fields__WIP far
 
 y2= word ptr -8
 x2= word ptr -6
@@ -111176,7 +111176,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp City_Screen_Add_Fields
+endp City_Screen_Add_Fields__WIP
 
 
 
@@ -111346,7 +111346,7 @@ mov     ax, 188
 push    ax
 mov     ax, 214
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -111359,7 +111359,7 @@ mov     ax, 188
 push    ax
 mov     ax, 247
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -111374,7 +111374,7 @@ mov     ax, 286
 push    ax
 
 loc_4995C:
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [city_enchantment_display_scroll_flag], e_ST_TRUE
 jnz     short @@Done
@@ -111389,7 +111389,7 @@ mov     ax, 50
 push    ax
 mov     ax, 201
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -111402,7 +111402,7 @@ mov     ax, 85
 push    ax
 mov     ax, 201
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@Done:
@@ -111497,7 +111497,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -111520,7 +111520,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 call    j_An
@@ -111677,7 +111677,7 @@ endp City_Built_Building_Message
 
 ; Attributes: bp-based frame
 
-proc NameStartingCity_Dialog_Popup far
+proc Change_Home_City_Name_Popup far
 
 color_array= byte ptr -34h
 default_cityname= byte ptr -26h
@@ -111749,7 +111749,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+city_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+city_name]
 push    ax
@@ -111832,14 +111832,14 @@ mov     dx, [word ptr _CITIES]
 add     dx, ax
 push    [word ptr _CITIES+2]
 push    dx
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     [_page_flip_effect], 3
 pop     city_idx
 mov     sp, bp
 pop     bp
 retf
-endp NameStartingCity_Dialog_Popup
+endp Change_Home_City_Name_Popup
 
 
 
@@ -111859,7 +111859,7 @@ call    Copy_Back_To_Off
 push    [outpost_name_background_seg]
 push    _DI_start_y
 push    _SI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -112602,7 +112602,7 @@ push    ax
 mov     ax, [bp+xstart]
 add     ax, 7
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_4A375:
@@ -113025,7 +113025,7 @@ push    ax
 mov     ax, 4
 push    ax
 push    _SI_itr_troops
-call    PSTR
+call    ST_PSTR
 add     sp, 6
 inc     _SI_itr_troops
 
@@ -113050,7 +113050,7 @@ push    ax
 mov     ax, _SI_itr_troops
 add     ax, -20
 push    ax
-call    PSTR
+call    ST_PSTR
 add     sp, 6
 inc     _SI_itr_troops
 
@@ -113409,7 +113409,7 @@ push    [y_start]
 mov     ax, [x_start]
 dec     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -113465,7 +113465,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -113689,7 +113689,7 @@ add     ax, 139
 push    ax
 nop
 push    cs
-call    near ptr City_Draw_City_Enchantments
+call    near ptr City_Screen_Draw_City_Enchantments
 pop     cx
 pop     cx
 mov     ax, e_ST_UNDEFINED
@@ -115541,7 +115541,7 @@ endp City_Building_Has_Requirement
 
 ; Attributes: bp-based frame
 
-proc City_Building_Is_Currently_Required far
+proc City_Building_Not_Needed_For_Product far
 
 city_idx= word ptr  6
 bldg_idx= word ptr  8
@@ -115614,7 +115614,7 @@ jmp     short @@JmpDone
 pop     _SI_bldg_idx
 pop     bp
 retf
-endp City_Building_Is_Currently_Required
+endp City_Building_Not_Needed_For_Product
 
 
 
@@ -116004,7 +116004,7 @@ endp City_Sell_Building_Value
 
 ; Attributes: bp-based frame
 
-proc sub_4BEF0 far
+proc Player_Gold_Covers_Production_Cost__NIU far
 
 var_4= word ptr -4
 var_2= word ptr -2
@@ -116051,7 +116051,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp sub_4BEF0
+endp Player_Gold_Covers_Production_Cost__NIU
 
 
 
@@ -117399,7 +117399,7 @@ imul    _SI_icon_space
 mov     dx, [bp+curr_xstart]
 add     dx, ax
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr_icon_count]
 
@@ -117487,7 +117487,7 @@ imul    _SI_icon_space
 mov     dx, [bp+curr_xstart]
 add     dx, ax
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr_icon_count]
 
@@ -117606,7 +117606,7 @@ jge     short loc_4CBC8
 push    [city_full_resource_seg]
 push    [bp+ypos]
 push    _DI_xpos
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short @@NextProdCostCoin
 
@@ -117614,7 +117614,7 @@ loc_4CBC8:
 push    [city_reqd_resource_seg]
 push    [bp+ypos]
 push    _DI_xpos
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     _SI_itr, [bp+accumulated_whole_coins]
 jnz     short @@NextProdCostCoin
@@ -117850,7 +117850,7 @@ endp Do_Build_City_Enchantment_List
 
 ; Attributes: bp-based frame
 
-proc City_Draw_City_Enchantments far
+proc City_Screen_Draw_City_Enchantments far
 
 banner_id= byte ptr -0Dh
 banner_colors= byte ptr -0Ch
@@ -117993,7 +117993,7 @@ pop     _SI_itr_colors
 mov     sp, bp
 pop     bp
 retf
-endp City_Draw_City_Enchantments
+endp City_Screen_Draw_City_Enchantments
 
 
 
@@ -118255,7 +118255,7 @@ push    [bp+ystart]
 mov     ax, [bp+xstart]
 add     ax, _DI_xadd
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     _DI_xadd, [bp+icon_space]
 inc     [bp+itr_townsfolk]
@@ -118287,7 +118287,7 @@ push    [bp+ystart]
 mov     ax, [bp+xstart]
 add     ax, _DI_xadd
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     _DI_xadd, [bp+icon_space]
 inc     [bp+itr_townsfolk]
@@ -118325,7 +118325,7 @@ push    ax
 mov     ax, [bp+xstart]
 add     ax, _DI_xadd
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     _DI_xadd, [bp+icon_space]
 inc     [bp+itr_townsfolk]
@@ -119028,7 +119028,7 @@ endp Possessive
 
 ; Attributes: bp-based frame
 
-proc Resource_Breakdown__STUB far
+proc Resource_Breakdown far
 
 var_A= word ptr -0Ah
 var_8= word ptr -8
@@ -119510,7 +119510,7 @@ cmp     [bp+leave_screen], e_ST_FALSE
 jnz     short loc_4D9EC
 nop
 push    cs
-call    near ptr Resource_Breakdown_Draw__STUB
+call    near ptr Resource_Breakdown_Draw
 call    PageFlip_FX
 mov     ax, 1
 push    ax
@@ -119531,7 +119531,7 @@ pop     itr
 mov     sp, bp
 pop     bp
 retf
-endp Resource_Breakdown__STUB
+endp Resource_Breakdown
 
 db 0
 off_4DA0B dw offset loc_4D6B4
@@ -119545,7 +119545,7 @@ dw offset loc_4D86E
 
 ; Attributes: bp-based frame
 
-proc Resource_Breakdown_Draw__STUB far
+proc Resource_Breakdown_Draw far
 
 var_14= word ptr -14h
 var_12= word ptr -12h
@@ -119695,7 +119695,7 @@ push    ax
 push    [bp+x]
 nop
 push    cs
-call    near ptr sub_4E507
+call    near ptr Draw_Stat_Icons_10_And_1
 add     sp, 0Ah
 mov     [bp+var_C], ax
 mov     ax, [bp+var_C]
@@ -119872,7 +119872,7 @@ push    ax
 push    [bp+x]
 nop
 push    cs
-call    near ptr sub_4E507
+call    near ptr Draw_Stat_Icons_10_And_1
 add     sp, 0Ah
 mov     [bp+var_C], ax
 mov     ax, [bp+var_C]
@@ -120072,7 +120072,7 @@ push    ax
 push    [bp+x]
 nop
 push    cs
-call    near ptr sub_4E507
+call    near ptr Draw_Stat_Icons_10_And_1
 add     sp, 0Ah
 mov     [bp+var_C], ax
 mov     ax, [bp+var_C]
@@ -120116,7 +120116,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -120217,7 +120217,7 @@ push    ax
 push    [bp+x]
 nop
 push    cs
-call    near ptr sub_4E507
+call    near ptr Draw_Stat_Icons_10_And_1
 add     sp, 0Ah
 mov     [bp+var_C], ax
 mov     ax, [bp+var_C]
@@ -120441,7 +120441,7 @@ push    ax
 push    [bp+x]
 nop
 push    cs
-call    near ptr sub_4E507
+call    near ptr Draw_Stat_Icons_10_And_1
 add     sp, 0Ah
 mov     [bp+var_C], ax
 mov     ax, [bp+var_C]
@@ -120674,7 +120674,7 @@ push    ax
 push    [bp+x]
 nop
 push    cs
-call    near ptr sub_4E507
+call    near ptr Draw_Stat_Icons_10_And_1
 add     sp, 0Ah
 mov     [bp+var_C], ax
 mov     ax, [bp+var_C]
@@ -120807,7 +120807,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Resource_Breakdown_Draw__STUB
+endp Resource_Breakdown_Draw
 
 off_4E4F9 dw offset loc_4DADC
 dw offset loc_4DADC
@@ -120820,7 +120820,7 @@ dw offset loc_4E367
 
 ; Attributes: bp-based frame
 
-proc sub_4E507 far
+proc Draw_Stat_Icons_10_And_1 far
 
 var_4= word ptr -4
 var_2= word ptr -2
@@ -120855,7 +120855,7 @@ imul    [bp+var_2]
 mov     dx, di
 add     dx, ax
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     si
 
@@ -120898,7 +120898,7 @@ imul    [bp+var_2]
 mov     dx, di
 add     dx, ax
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     si
 
@@ -120920,7 +120920,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp sub_4E507
+endp Draw_Stat_Icons_10_And_1
 
 ends ovr055
 
@@ -121872,7 +121872,7 @@ mov     [bp+ystart], dx
 push    [IMG_CTY_LeftBldTab@]
 push    [bp+ystart]
 push    _DI_xstart
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+build_table_bldg_item_cnt]
 jmp     short loc_4EEA5
@@ -121887,7 +121887,7 @@ mov     [bp+ystart], dx
 push    [IMG_CTY_RightBldTab@]
 push    [bp+ystart]
 push    _DI_xstart
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+build_table_unit_item_cnt]
 
@@ -122025,7 +122025,7 @@ endp Production_Screen_Draw_
 
 ; Attributes: bp-based frame
 
-proc Building_Allows_List__WIP far
+proc Building_Allows_List far
 
 Building_Index= word ptr -0Ah
 reqd_terrtype= word ptr -8
@@ -122292,7 +122292,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Building_Allows_List__WIP
+endp Building_Allows_List
 
 
 
@@ -124838,7 +124838,7 @@ mov     ax, 8
 push    ax
 nop
 push    cs
-call    near ptr zMove_Stack_DirKey
+call    near ptr Move_Stack_DirKey
 pop     cx
 mov     _DI_screen_changed, e_ST_TRUE
 
@@ -124849,7 +124849,7 @@ mov     ax, 7
 push    ax
 nop
 push    cs
-call    near ptr zMove_Stack_DirKey
+call    near ptr Move_Stack_DirKey
 pop     cx
 mov     _DI_screen_changed, e_ST_TRUE
 
@@ -124860,7 +124860,7 @@ mov     ax, 9
 push    ax
 nop
 push    cs
-call    near ptr zMove_Stack_DirKey
+call    near ptr Move_Stack_DirKey
 pop     cx
 mov     _DI_screen_changed, e_ST_TRUE
 
@@ -124871,7 +124871,7 @@ mov     ax, 4
 push    ax
 nop
 push    cs
-call    near ptr zMove_Stack_DirKey
+call    near ptr Move_Stack_DirKey
 pop     cx
 mov     _DI_screen_changed, e_ST_TRUE
 
@@ -124882,7 +124882,7 @@ mov     ax, 6
 push    ax
 nop
 push    cs
-call    near ptr zMove_Stack_DirKey
+call    near ptr Move_Stack_DirKey
 pop     cx
 mov     _DI_screen_changed, e_ST_TRUE
 
@@ -124893,7 +124893,7 @@ mov     ax, 1
 push    ax
 nop
 push    cs
-call    near ptr zMove_Stack_DirKey
+call    near ptr Move_Stack_DirKey
 pop     cx
 mov     _DI_screen_changed, e_ST_TRUE
 
@@ -124904,7 +124904,7 @@ mov     ax, 2
 push    ax
 nop
 push    cs
-call    near ptr zMove_Stack_DirKey
+call    near ptr Move_Stack_DirKey
 pop     cx
 mov     _DI_screen_changed, e_ST_TRUE
 
@@ -124915,7 +124915,7 @@ mov     ax, 3
 push    ax
 nop
 push    cs
-call    near ptr zMove_Stack_DirKey
+call    near ptr Move_Stack_DirKey
 pop     cx
 mov     _DI_screen_changed, e_ST_TRUE
 
@@ -125679,7 +125679,7 @@ cmp     [_unit_stack_count], 0
 jle     short loc_50F59
 nop
 push    cs
-call    near ptr Main_Screen_Add_Unit_Window_Fields
+call    near ptr Add_Unit_Window_Fields
 jmp     short loc_50F83
 
 loc_50F59:
@@ -125926,7 +125926,7 @@ mov     ax, 176
 push    ax
 mov     ax, 246
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_07.help_idx], HLP_DONE
 xor     ax, ax
@@ -125940,7 +125940,7 @@ mov     ax, 176
 push    ax
 mov     ax, 280
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_08.help_idx], HLP_PATROL
 xor     ax, ax
@@ -125954,7 +125954,7 @@ mov     ax, 186
 push    ax
 mov     ax, 246
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_09.help_idx], HLP_WAIT
 db 83h,3Eh,4Eh,0C0h,0FFh ; <BAD>cmp     [special_action_flag], e_ST_UNDEFINED
@@ -125981,7 +125981,7 @@ mov     ax, 186
 push    ax
 mov     ax, 280
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_10.help_idx], HLP_PURIFY
 jmp     short loc_5124B
@@ -125998,7 +125998,7 @@ mov     ax, 186
 push    ax
 mov     ax, 280
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_10.help_idx], HLP_MELD
 jmp     short loc_5124B
@@ -126015,7 +126015,7 @@ mov     ax, 186
 push    ax
 mov     ax, 280
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_10.help_idx], HLP_BUILD
 jmp     short $+2
@@ -126035,7 +126035,7 @@ mov     ax, 186
 push    ax
 mov     ax, 280
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_10.help_idx], 0FFFFh
 
@@ -126054,7 +126054,7 @@ mov     ax, 176
 push    ax
 mov     ax, 246
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_07.help_idx], e_ST_UNDEFINED
 xor     ax, ax
@@ -126068,7 +126068,7 @@ mov     ax, 176
 push    ax
 mov     ax, 280
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_08.help_idx], e_ST_UNDEFINED
 xor     ax, ax
@@ -126082,7 +126082,7 @@ mov     ax, 186
 push    ax
 mov     ax, 280
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_10.help_idx], e_ST_UNDEFINED
 xor     ax, ax
@@ -126096,7 +126096,7 @@ mov     ax, 186
 push    ax
 mov     ax, 246
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [_help_entries.help_09.help_idx], e_ST_UNDEFINED
 
@@ -126234,7 +126234,7 @@ mov     ax, 4
 push    ax
 mov     ax, 7
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -126247,7 +126247,7 @@ mov     ax, 4
 push    ax
 mov     ax, 47
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -126260,7 +126260,7 @@ mov     ax, 4
 push    ax
 mov     ax, 89
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -126273,7 +126273,7 @@ mov     ax, 4
 push    ax
 mov     ax, 140
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -126286,7 +126286,7 @@ mov     ax, 4
 push    ax
 mov     ax, 184
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -126299,7 +126299,7 @@ mov     ax, 4
 push    ax
 mov     ax, 226
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -126312,7 +126312,7 @@ mov     ax, 4
 push    ax
 mov     ax, 270
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     bp
 retf
@@ -126322,7 +126322,7 @@ endp Main_Screen_Draw_Game_Buttons
 
 ; Attributes: bp-based frame
 
-proc Main_Screen_Add_Unit_Window_Fields far
+proc Add_Unit_Window_Fields far
 
 y2= word ptr -8
 x2= word ptr -6
@@ -126381,7 +126381,7 @@ pop     _SI_itr_unit_stack_count
 mov     sp, bp
 pop     bp
 retf
-endp Main_Screen_Add_Unit_Window_Fields
+endp Add_Unit_Window_Fields
 
 
 
@@ -126448,7 +126448,7 @@ endp Main_Screen_Reset
 
 ; Attributes: bp-based frame
 
-proc zMove_Stack_DirKey far
+proc Move_Stack_DirKey far
 
 movement_points= word ptr -2
 movement_direction= word ptr  6
@@ -126704,7 +126704,7 @@ pop     bp
 
 locret_517C4:
 retf
-endp zMove_Stack_DirKey
+endp Move_Stack_DirKey
 
 sw_MoveDir dw offset dir_00
 dw offset dir_01
@@ -126805,7 +126805,7 @@ push    ax
 mov     ax, [bp+x1]
 dec     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, _SI_itr_stack
 mov     cl, 2
@@ -126877,13 +126877,13 @@ endp o58p03_empty_function
 
 ; Attributes: bp-based frame
 
-proc Falsify_CRP_OVL_Obstacle_Var1 far
+proc Clear_Move_Stack_Hook_Called far
 push    bp
 mov     bp, sp
 mov     [CRP_OVL_Obstacle_Var1], 0
 pop     bp
 retf
-endp Falsify_CRP_OVL_Obstacle_Var1
+endp Clear_Move_Stack_Hook_Called
 
 
 
@@ -126912,7 +126912,7 @@ cmp     ax, [m_background_music_num]
 jz      short @@JmpDone
 nop
 push    cs
-call    near ptr Play_Background_Music__STUB
+call    near ptr Play_Background_Music
 
 @@JmpDone:
 jmp     short @@Done
@@ -127085,7 +127085,7 @@ endp Get_Background_Music
 
 ; Attributes: bp-based frame
 
-proc Play_Background_Music__STUB far
+proc Play_Background_Music far
 
 sound_seg= word ptr -2
 
@@ -127121,7 +127121,7 @@ pop     _SI_background_music_num
 mov     sp, bp
 pop     bp
 retf
-endp Play_Background_Music__STUB
+endp Play_Background_Music
 
 
 
@@ -128707,7 +128707,7 @@ endp o59p17_empty_function
 
 ; Attributes: bp-based frame
 
-proc Set_Map_Square_Explored_Flags_XYP_Range far
+proc Set_Square_Explored_Flags_Range far
 
 y_start= word ptr -8
 x_start= word ptr -6
@@ -128819,7 +128819,7 @@ pop     scout_range
 mov     sp, bp
 pop     bp
 retf
-endp Set_Map_Square_Explored_Flags_XYP_Range
+endp Set_Square_Explored_Flags_Range
 
 
 
@@ -128978,7 +128978,7 @@ push    [word ptr _DI_curr_map_plane]
 push    [bp+unit_world_y]
 push    [bp+unit_world_x]
 push    cs
-call    near ptr Set_Map_Square_Explored_Flags_XYP_Range
+call    near ptr Set_Square_Explored_Flags_Range
 add     sp, 8
 push    [bp+_scout_range]
 push    [word ptr _DI_curr_map_plane]
@@ -129601,7 +129601,7 @@ endp o060p03_empty_function
 
 ; Attributes: bp-based frame
 
-proc Next_Turn_Proc__WIP far
+proc Next_Turn_Proc far
 
 temp_string= byte ptr -16h
 orig_map_plane= word ptr -2
@@ -129730,7 +129730,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
@@ -129774,7 +129774,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+temp_string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -129925,7 +129925,7 @@ pop     _SI_itr_msg
 mov     sp, bp
 pop     bp
 retf
-endp Next_Turn_Proc__WIP
+endp Next_Turn_Proc
 
 
 
@@ -134180,7 +134180,7 @@ push    [bp+map_y@]
 push    [bp+map_x@]
 nop
 push    cs
-call    near ptr OVL_BringIntoView
+call    near ptr Bring_Square_Into_View
 add     sp, 0Ah
 call    j_Set_Unit_Action_Special
 lea     ax, [bp+troops]
@@ -134606,7 +134606,7 @@ endp Build_Unit_Stack
 
 ; Attributes: bp-based frame
 
-proc OVL_BringIntoView far
+proc Bring_Square_Into_View far
 
 in_view= word ptr -6
 l_unit_wy= word ptr -4
@@ -134735,7 +134735,7 @@ push    _DI_l_map_y
 push    _SI_l_map_x
 nop
 push    cs
-call    near ptr OVL_TileOffScrnEdge
+call    near ptr Scroll_Map_If_Square_On_Edge
 add     sp, 0Ch
 
 loc_552F0:
@@ -134751,13 +134751,13 @@ pop     _SI_l_map_x
 mov     sp, bp
 pop     bp
 retf
-endp OVL_BringIntoView
+endp Bring_Square_Into_View
 
 
 
 ; Attributes: bp-based frame
 
-proc OVL_TileOffScrnEdge far
+proc Scroll_Map_If_Square_On_Edge far
 
 map_x= word ptr  6
 map_y= word ptr  8
@@ -134860,7 +134860,7 @@ pop     _DI_l_map_y
 pop     _SI_l_map_x
 pop     bp
 retf
-endp OVL_TileOffScrnEdge
+endp Scroll_Map_If_Square_On_Edge
 
 
 
@@ -135424,7 +135424,7 @@ proc EarthGateTeleport__WIP far
 unit_array= word ptr -20h
 moveable_units_count= word ptr -0Eh
 unit_count= word ptr -0Ch
-scout_range= word ptr -0Ah
+_scout_range= word ptr -0Ah
 player_idx= word ptr -8
 dst_city_idx= word ptr -6
 did_earthgate= word ptr -4
@@ -135719,15 +135719,15 @@ push    [bp+wx]
 push    [bp+player_idx]
 call    j_Player_Units_Max_Range
 add     sp, 8
-mov     [bp+scout_range], ax
-push    [bp+scout_range]
+mov     [bp+_scout_range], ax
+push    [bp+_scout_range]
 push    [bp+wp]
 push    [bp+wy]
 push    [bp+wx]
 push    [bp+player_idx]
 call    j_AI_ContactWizards
 add     sp, 0Ah
-push    [bp+scout_range]
+push    [bp+_scout_range]
 push    [bp+wp]
 push    [bp+wy]
 push    [bp+wx]
@@ -136012,7 +136012,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, slo_ReducedMap_H
 push    ax
@@ -136580,7 +136580,7 @@ shl     bx, 1
 push    [_unit_backgrounds_colored_seg+bx]
 push    [bp+start_y]
 push    _DI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_5613F:
@@ -137172,7 +137172,7 @@ mov     [bp+Top], ax
 push    _DI_icon_seg_EL_MW
 push    [bp+Top]
 push    [bp+Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+Icons_Drawn]
 inc     [bp+Level_Index]
@@ -137240,7 +137240,7 @@ pop     cx
 push    _DI_icon_seg_EL_MW
 push    [bp+Wpn_Top]
 push    [bp+Wpn_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@Done:
@@ -137600,7 +137600,7 @@ shl     bx, 1
 push    [move_sail_icon+bx]
 push    [bp+y]
 push    [bp+icon_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _DI_itr
 
@@ -137804,7 +137804,7 @@ cbw
 push    ax
 nop
 push    cs
-call    near ptr City_At_Square__2
+call    near ptr Square_Has_City_Dupe
 add     sp, 6
 mov     _DI_city_idx, ax
 db 83h,0FFh,0FFh ; <BAD>cmp     _DI_city_idx, e_ST_UNDEFINED
@@ -137829,7 +137829,7 @@ cbw
 push    ax
 nop
 push    cs
-call    near ptr City_At_Square__2
+call    near ptr Square_Has_City_Dupe
 add     sp, 6
 mov     _DI_city_idx, ax
 
@@ -138145,7 +138145,7 @@ endp Stack_Moves
 
 ; Attributes: bp-based frame
 
-proc City_At_Square__2 far
+proc Square_Has_City_Dupe far
 
 wx= word ptr  6
 wy= word ptr  8
@@ -138207,7 +138207,7 @@ jmp     short $+2
 pop     _SI_has_city
 pop     bp
 retf
-endp City_At_Square__2
+endp Square_Has_City_Dupe
 
 
 
@@ -138298,7 +138298,7 @@ endp Allocate_Reduced_Map__1
 
 ; Attributes: bp-based frame
 
-proc Allocate_Reduced_Map__2 far
+proc Allocate_Reduced_Map far
 push    bp
 
 loc_56D48:
@@ -138320,7 +138320,7 @@ loc_56D59:
 mov     [_reduced_map_seg], ax
 pop     bp
 retf
-endp Allocate_Reduced_Map__2
+endp Allocate_Reduced_Map
 
 
 
@@ -138431,7 +138431,7 @@ mov     ax, 76
 push    ax
 mov     ax, 240
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+mana]
 push    ax
@@ -138936,7 +138936,7 @@ mov     ax, 40
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 
 @@Done:
@@ -138963,7 +138963,7 @@ mov     ax, 173
 push    ax
 mov     ax, 240
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    j_Set_Draw_Active_Stack_Never
 db 83h,3Eh,90h,99h,0FFh ; <BAD>cmp     [current_screen], e_ST_UNDEFINED
@@ -138975,7 +138975,7 @@ mov     ax, 178
 push    ax
 mov     ax, 246
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short @@Done
 
@@ -139029,7 +139029,7 @@ mov     ax, 176
 push    ax
 mov     ax, 246
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -139042,7 +139042,7 @@ mov     ax, 176
 push    ax
 mov     ax, 280
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -139057,7 +139057,7 @@ push    ax
 loc_5735C:
 mov     ax, 246
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 db 83h,3Eh,4Eh,0C0h,0FFh ; <BAD>cmp     [special_action_flag], e_ST_UNDEFINED
 
@@ -139092,7 +139092,7 @@ mov     ax, 280
 push    ax
 
 loc_5739D:
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     bp
 retf
@@ -139452,7 +139452,7 @@ push    ax
 mov     ax, [bp+movepath_x]
 add     ax, 8
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_5765D:
@@ -140316,7 +140316,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [list_first_item], 0
 jnz     short loc_57D6C
@@ -140333,7 +140333,7 @@ mov     ax, 26
 push    ax
 mov     ax, 11
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 1
 push    ax
@@ -140346,7 +140346,7 @@ mov     ax, 26
 push    ax
 mov     ax, 299
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_57DB7
 
@@ -140364,7 +140364,7 @@ mov     ax, 26
 push    ax
 mov     ax, 11
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -140377,7 +140377,7 @@ mov     ax, 26
 push    ax
 mov     ax, 299
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_57DB7:
@@ -140403,7 +140403,7 @@ mov     ax, 139
 push    ax
 mov     ax, 11
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 1
 push    ax
@@ -140416,7 +140416,7 @@ mov     ax, 139
 push    ax
 mov     ax, 299
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_57E66
 
@@ -140434,7 +140434,7 @@ mov     ax, 139
 push    ax
 mov     ax, 11
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -140447,7 +140447,7 @@ mov     ax, 139
 push    ax
 mov     ax, 299
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_57E66:
@@ -140987,7 +140987,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_1@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_5836F:
@@ -141076,7 +141076,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_1@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_1@]
 call    String_To_Upper
@@ -142331,7 +142331,7 @@ mov     ax, 26
 push    ax
 mov     ax, 250
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 1
 jmp     short loc_58EFA
@@ -142348,7 +142348,7 @@ mov     ax, 26
 push    ax
 mov     ax, 250
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 
@@ -142363,7 +142363,7 @@ mov     ax, 26
 push    ax
 mov     ax, 60
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [m_army_list_count], 6
 jle     short loc_58F5E
@@ -142387,7 +142387,7 @@ mov     ax, 139
 push    ax
 mov     ax, 250
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 1
 jmp     short loc_58F82
@@ -142404,7 +142404,7 @@ mov     ax, 139
 push    ax
 mov     ax, 250
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 
@@ -142421,21 +142421,21 @@ mov     ax, 139
 push    ax
 mov     ax, 60
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [armylist_items_button_seg]
 mov     ax, 163
 push    ax
 mov     ax, 273
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [armylist_ok_button_seg]
 mov     ax, 182
 push    ax
 mov     ax, 273
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [m_army_list_count], 6
 jg      short loc_58FE9
@@ -142503,7 +142503,7 @@ shl     bx, 1
 push    [hero_portraits_seg+bx]
 push    [bp+y1]
 push    [bp+x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+colors2], 236
 mov     [bp+colors2+1], 129
@@ -143689,7 +143689,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 push    [_screen_seg]
@@ -144273,7 +144273,7 @@ endp Draw_Maps
 
 ; Attributes: bp-based frame
 
-proc IDK_CheckSet_MapDisplay_XY far
+proc Clamp_Map_Window_Position far
 push    bp
 mov     bp, sp
 mov     ax, [_prev_world_y]
@@ -144313,7 +144313,7 @@ mov     [_map_x], e_WORLD_WIDTH
 @@Done:
 pop     bp
 retf
-endp IDK_CheckSet_MapDisplay_XY
+endp Clamp_Map_Window_Position
 
 
 
@@ -145418,7 +145418,7 @@ endp Add_Nodes_To_Entities_On_Map_Window
 
 ; Attributes: bp-based frame
 
-proc OVL_DrawMapSection far
+proc Draw_Map_Squares_Around_Screen_Point far
 
 HTiles= word ptr -8
 Adjacent_Tile_X= word ptr -6
@@ -145523,7 +145523,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp OVL_DrawMapSection
+endp Draw_Map_Squares_Around_Screen_Point
 
 
 
@@ -146139,7 +146139,7 @@ shl     bx, 1
 push    [unexplored_mask_seg+bx]
 push    [bp+itr_screen_y]
 push    [bp+itr_screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_5AB0A:
@@ -146192,7 +146192,7 @@ endp Redraw_Map_Unexplored_Area
 
 ; Attributes: bp-based frame
 
-proc DEPR_MainScr_Draw_Map_Cities far
+proc Draw_Map_Cities_In_Map_Window far
 
 Frame_Index= word ptr -0Eh
 Draw_Top= word ptr -0Ch
@@ -146495,13 +146495,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp DEPR_MainScr_Draw_Map_Cities
+endp Draw_Map_Cities_In_Map_Window
 
 
 
 ; Attributes: bp-based frame
 
-proc Set_Map_Square_Explored_Flags_XYP far
+proc Set_Square_Explored_Flags far
 
 ptr_square_explored= dword ptr -16h
 itr_wx= word ptr -12h
@@ -146844,7 +146844,7 @@ pop     wy
 mov     sp, bp
 pop     bp
 retf
-endp Set_Map_Square_Explored_Flags_XYP
+endp Set_Square_Explored_Flags
 
 
 
@@ -146874,7 +146874,7 @@ mov     ax, offset NoSide_Explores
 push    ds
 push    ax
 mov     cx, 6
-call    F_SCOPY@
+call    SCOPY@
 mov     ax, [bp+wp]
 mov     dx, e_WORLD_SIZE
 imul    dx
@@ -148143,7 +148143,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 30
 push    ax
@@ -148183,21 +148183,21 @@ mov     ax, 173
 push    ax
 mov     ax, 242
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [road_background]
 mov     ax, 76
 push    ax
 mov     ax, 240
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [road_button_border]
 mov     ax, 173
 push    ax
 mov     ax, 240
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -149068,7 +149068,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc Spell_Casting_Screen__WIP far
+proc Spell_Casting_Screen far
 
 troops= word ptr -28h
 troop_count= word ptr -16h
@@ -149501,7 +149501,7 @@ loc_5C899:
 push    _SI_entity_idx
 nop
 push    cs
-call    near ptr Spell_Casting_Screen_Reset_Map_Draw_With_WX__2
+call    near ptr Set_Spell_Casting_Map_Draw_WX_2
 jmp     loc_5C9D8
 
 loc_5C8A2:
@@ -149534,7 +149534,7 @@ loc_5C8E1:
 call    Deactivate_Help_List
 nop
 push    cs
-call    near ptr Spell_Casting_Screen_Reset_Map_Draw
+call    near ptr Reset_Spell_Casting_Map_Draw
 nop
 push    cs
 call    near ptr Spell_Casting_Screen_Allocate
@@ -149569,7 +149569,7 @@ loc_5C933:
 push    _SI_entity_idx
 nop
 push    cs
-call    near ptr Spell_Casting_Screen_Reset_Map_Draw_With_WX__1
+call    near ptr Set_Spell_Casting_Map_Draw_WX_1
 jmp     loc_5C9D8
 
 loc_5C93C:
@@ -149599,7 +149599,7 @@ loc_5C979:
 call    Deactivate_Help_List
 nop
 push    cs
-call    near ptr Spell_Casting_Screen_Reset_Map_Draw
+call    near ptr Reset_Spell_Casting_Map_Draw
 nop
 push    cs
 call    near ptr Spell_Casting_Screen_Allocate
@@ -149634,14 +149634,14 @@ loc_5C9CA:
 push    _SI_entity_idx
 nop
 push    cs
-call    near ptr Spell_Casting_Screen_Reset_Map_Draw_With_WX__3
+call    near ptr Set_Spell_Casting_Map_Draw_WX_3
 jmp     short loc_5C9D8
 
 loc_5C9D2:
 push    _SI_entity_idx
 nop
 push    cs
-call    near ptr Spell_Casting_Screen_Reset_Map_Draw_With_WX__4
+call    near ptr Set_Spell_Casting_Map_Draw_WX_4
 
 loc_5C9D8:
 pop     cx
@@ -150044,7 +150044,7 @@ pop     _SI_entity_idx
 mov     sp, bp
 pop     bp
 retf
-endp Spell_Casting_Screen__WIP
+endp Spell_Casting_Screen
 
 align 2
 sw_scs_rtck dw offset jt_scs_rtck_00_01
@@ -150192,7 +150192,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 30
 push    ax
@@ -150224,7 +150224,7 @@ mov     ax, 181
 push    ax
 mov     ax, 263
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     bp
 retf
@@ -150511,7 +150511,7 @@ endp UU_IDK_Entirely_On_Map
 
 ; Attributes: bp-based frame
 
-proc Spell_Casting_Screen_Reset_Map_Draw far
+proc Reset_Spell_Casting_Map_Draw far
 push    bp
 mov     bp, sp
 mov     [_osc_wx], e_ST_UNDEFINED
@@ -150519,13 +150519,13 @@ mov     [_osc_wy], e_ST_UNDEFINED
 mov     [_osc_wp], e_ST_UNDEFINED
 pop     bp
 retf
-endp Spell_Casting_Screen_Reset_Map_Draw
+endp Reset_Spell_Casting_Map_Draw
 
 
 
 ; Attributes: bp-based frame
 
-proc Spell_Casting_Screen_Reset_Map_Draw_With_WX__1 far
+proc Set_Spell_Casting_Map_Draw_WX_1 far
 
 wx= word ptr  6
 
@@ -150537,13 +150537,13 @@ mov     [_osc_wy], e_ST_UNDEFINED
 mov     [_osc_wp], e_ST_UNDEFINED
 pop     bp
 retf
-endp Spell_Casting_Screen_Reset_Map_Draw_With_WX__1
+endp Set_Spell_Casting_Map_Draw_WX_1
 
 
 
 ; Attributes: bp-based frame
 
-proc Spell_Casting_Screen_Reset_Map_Draw_With_WX__2 far
+proc Set_Spell_Casting_Map_Draw_WX_2 far
 
 wx= word ptr  6
 
@@ -150555,13 +150555,13 @@ mov     [_osc_wy], e_ST_UNDEFINED
 mov     [_osc_wp], e_ST_UNDEFINED
 pop     bp
 retf
-endp Spell_Casting_Screen_Reset_Map_Draw_With_WX__2
+endp Set_Spell_Casting_Map_Draw_WX_2
 
 
 
 ; Attributes: bp-based frame
 
-proc Spell_Casting_Screen_Reset_Map_Draw_With_WX__3 far
+proc Set_Spell_Casting_Map_Draw_WX_3 far
 
 wx= word ptr  6
 
@@ -150573,13 +150573,13 @@ mov     [_osc_wy], e_ST_UNDEFINED
 mov     [_osc_wp], e_ST_UNDEFINED
 pop     bp
 retf
-endp Spell_Casting_Screen_Reset_Map_Draw_With_WX__3
+endp Set_Spell_Casting_Map_Draw_WX_3
 
 
 
 ; Attributes: bp-based frame
 
-proc Spell_Casting_Screen_Reset_Map_Draw_With_WX__4 far
+proc Set_Spell_Casting_Map_Draw_WX_4 far
 
 wx= word ptr  6
 
@@ -150591,7 +150591,7 @@ mov     [_osc_wy], e_ST_UNDEFINED
 mov     [_osc_wp], e_ST_UNDEFINED
 pop     bp
 retf
-endp Spell_Casting_Screen_Reset_Map_Draw_With_WX__4
+endp Set_Spell_Casting_Map_Draw_WX_4
 
 
 
@@ -151141,7 +151141,7 @@ mov     ax, 173
 push    ax
 mov     ax, 242
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+IDK_first], 124
 mov     _SI_IDK_ctr, 4
@@ -151165,14 +151165,14 @@ mov     ax, 76
 push    ax
 mov     ax, 240
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [cast_button_border]
 mov     ax, 173
 push    ax
 mov     ax, 240
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+colors], 8
 mov     [bp+colors+1], 161
@@ -151467,7 +151467,7 @@ mov     ax, offset movement_modes_array
 push    ds
 push    ax
 mov     cx, 12
-call    F_SCOPY@
+call    SCOPY@
 mov     [bp+Flying_Units], 0
 mov     [bp+Swimming_Units], 0
 xor     _SI_itr_modes, _SI_itr_modes
@@ -152803,7 +152803,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc zzzCombat_Unit_Statistics_Window far
+proc Combat_Unit_Statistics_Window far
 
 xstart= word ptr  6
 y_start= word ptr  8
@@ -152905,7 +152905,7 @@ call    j_Cache_Graphics_Combat
 pop     _SI_unit_idx
 pop     bp
 retf
-endp zzzCombat_Unit_Statistics_Window
+endp Combat_Unit_Statistics_Window
 
 
 
@@ -153919,7 +153919,7 @@ push    ax
 mov     ax, [uv_x_start]
 add     ax, 222
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -153934,7 +153934,7 @@ push    ax
 mov     ax, [uv_x_start]
 add     ax, 222
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_5EC10:
@@ -153953,7 +153953,7 @@ push    ax
 mov     ax, [uv_x_start]
 add     ax, 204
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -153968,7 +153968,7 @@ push    ax
 mov     ax, [uv_x_start]
 add     ax, 204
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@Done:
@@ -154054,7 +154054,7 @@ jnz     short loc_5ECD3
 push    [unitview_small_background_seg]
 push    [uv_y_start]
 push    [uv_x_start]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_5ED06
 
@@ -154062,7 +154062,7 @@ loc_5ECD3:
 push    [unitview_large_background_seg]
 push    [uv_y_start]
 push    [uv_x_start]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     _DI_CalledFromFlag, 2
 jz      short loc_5ED06
@@ -154073,7 +154073,7 @@ push    ax
 mov     ax, [uv_x_start]
 add     ax, 213
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_5ED06:
@@ -154315,7 +154315,7 @@ push    ax
 mov     ax, [uv_x_start]
 add     ax, 9
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_USW_Portrt_Brdr@]
 mov     ax, [uv_y_start]
@@ -154324,7 +154324,7 @@ push    ax
 mov     ax, [uv_x_start]
 add     ax, 8
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [bp+unit_idx]
 mov     cl, 5
@@ -154438,7 +154438,7 @@ add     ax, 5
 
 loc_5F063:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    _DI_CalledFromFlag
 push    [bp+unit_idx]
@@ -154625,7 +154625,7 @@ add     ax, [uv_x_start]
 add     ax, [bp+bldg_pict_x1]
 add     ax, 84
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+bldg_pict_x1], 8
 inc     [bp+itr]
@@ -155142,7 +155142,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset GUI_NearMsgString
 push    ax
@@ -155267,7 +155267,7 @@ add     dx, [uv_x_start]
 add     dx, ax
 add     dx, 89
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr]
 
@@ -155395,7 +155395,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+temp_string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -155727,7 +155727,7 @@ push    [unitview_stat_icons_seg+bx]
 loc_5FC00:
 push    [bp+icon_y]
 push    _SI_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     _DI_itr, [bp+Grey]
 jl      short loc_5FC2E
@@ -155790,7 +155790,7 @@ push    [unitview_stat_icons_seg+bx]
 loc_5FC7A:
 push    [bp+icon_y]
 push    _SI_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _DI_itr
 add     ax, [bp+row_length]
@@ -155854,7 +155854,7 @@ push    [unitview_stat_icons_seg+bx]
 loc_5FCE5:
 push    [bp+icon_y]
 push    _SI_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     _DI_itr, [bp+Grey]
 jl      short loc_5FD13
@@ -155979,7 +155979,7 @@ push    [unitview_stat_icons_seg+bx]
 loc_5FDAB:
 push    [bp+icon_y]
 push    _SI_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     _SI_icon_x, 10
 mov     ax, _DI_itr
@@ -156027,7 +156027,7 @@ push    [unitview_stat_icons_seg+bx]
 loc_5FE0C:
 push    [bp+icon_y]
 push    _SI_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     _DI_itr, [bp+undamaged_count]
 jl      short loc_5FE3A
@@ -156088,7 +156088,7 @@ push    [unitview_stat_icons_seg+bx]
 loc_5FE78:
 push    [bp+icon_y]
 push    _SI_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 3
 push    ax
@@ -156148,7 +156148,7 @@ push    [unitview_stat_icons_seg+bx]
 loc_5FEF6:
 push    [bp+icon_y]
 push    _SI_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     _DI_itr, [bp+undamaged_count]
 jl      short loc_5FF24
@@ -156209,7 +156209,7 @@ push    [unitview_stat_icons_seg+bx]
 loc_5FF65:
 push    [bp+icon_y]
 push    _SI_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     _DI_itr, [bp+undamaged_count]
 jl      short loc_5FF93
@@ -156446,7 +156446,7 @@ push    ax
 mov     ax, [bp+item_icon_x_start]
 dec     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr
 add     ax, _DI_specials_item
@@ -156461,7 +156461,7 @@ jnz     short loc_60189
 push    [special_seg+6]
 push    [bp+item_icon_y_start]
 push    [bp+item_icon_x_start]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr
 add     ax, _DI_specials_item
@@ -156499,7 +156499,7 @@ add     bx, ax
 push    [bx+s_UV_List.picts]
 push    [bp+item_icon_y_start]
 push    [bp+item_icon_x_start]
-call    FLIC_Draw
+call    Draw
 
 loc_60184:
 add     sp, 6
@@ -156514,7 +156514,7 @@ add     bx, ax
 push    [bx+s_UV_List.picts]
 push    [bp+item_icon_y_start]
 push    [bp+item_icon_x_start]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_601A6:
@@ -157344,7 +157344,7 @@ endp UV_Setup_HireScr
 
 ; Attributes: bp-based frame
 
-proc Production_Screen_Set_Unit_View far
+proc UV_Setup_ProdScr far
 
 effect_count= word ptr  6
 
@@ -157358,7 +157358,7 @@ mov     [uv_hero], e_ST_FALSE
 mov     [uv_fill_base], e_ST_FALSE
 pop     bp
 retf
-endp Production_Screen_Set_Unit_View
+endp UV_Setup_ProdScr
 
 ends ovr072
 
@@ -157747,7 +157747,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -158254,7 +158254,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -158267,7 +158267,7 @@ mov     ax, 181
 push    ax
 mov     ax, 291
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -158280,7 +158280,7 @@ mov     ax, 181
 push    ax
 mov     ax, 232
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [skill_stave_pct]
 cmp     ax, [skill_stave_pct_pos]
@@ -158664,7 +158664,7 @@ mov     ax, 81
 push    ax
 mov     ax, 27
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_61353:
@@ -158711,7 +158711,7 @@ mov     ax, 81
 push    ax
 mov     ax, 74
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_613CC:
@@ -158758,7 +158758,7 @@ mov     ax, 81
 push    ax
 mov     ax, 121
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_61445:
@@ -159144,7 +159144,7 @@ mov     dx, 77
 imul    dx
 add     ax, 24
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _SI_itr
 
@@ -159191,7 +159191,7 @@ add     ax, 23
 
 loc_61863:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     @@Next_Gem
 
@@ -159216,7 +159216,7 @@ mov     dx, 77
 imul    dx
 add     ax, 24
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, _SI_itr
 shl     bx, 1
@@ -159276,7 +159276,7 @@ mov     bx, ax
 push    [magic_dipl_icon_segs+bx]
 push    [bp+y_start]
 push    [bp+x_start]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr
 mov     dx, size s_HELP_ENTRY
@@ -159335,7 +159335,7 @@ mov     bx, ax
 push    [magic_dipl_icon_segs+bx]
 push    [bp+y_start]
 push    [bp+x_start]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr
 mov     dx, size s_HELP_ENTRY
@@ -160779,7 +160779,7 @@ push    [m_alchemy_popup_start_y]
 mov     ax, [m_alchemy_popup_start_x]
 add     ax, -5
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+colors]
 push    ax
@@ -160831,7 +160831,7 @@ add     ax, 7
 
 loc_626BA:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [_players.mana_reserve], 1
 jg      short loc_626E6
@@ -161114,7 +161114,7 @@ mov     ax, [m_alchemy_popup_start_x]
 add     ax, [m_alchemy_arrowbar_pos]
 add     ax, 47
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     sp, bp
 
@@ -161495,7 +161495,7 @@ push    [mirror_start_y]
 
 loc_62C48:
 push    [mirror_start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [lilwiz_gem_segs]
 mov     ax, [mirror_start_y]
@@ -161504,7 +161504,7 @@ push    ax
 mov     ax, [mirror_start_x]
 add     ax, 11
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 234
 push    ax
@@ -161899,7 +161899,7 @@ shl     ax, cl
 mov     dx, [bp+var_6]
 add     dx, ax
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr]
 
@@ -163207,7 +163207,7 @@ call    Copy_Back_To_Off
 push    [hero_background_seg]
 push    [_item_window_start_y]
 push    [_item_window_start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     _SI_itr_heroes, _SI_itr_heroes
 jmp     @@Loop_Heroes
@@ -163255,7 +163255,7 @@ add     sp, 0Ah
 push    [hero_outline_seg]
 push    [bp+portrait_y1]
 push    [bp+portrait_x1]
-call    FLIC_Draw
+call    Draw
 
 loc_63B8C:
 add     sp, 6
@@ -163268,7 +163268,7 @@ push    ax
 mov     ax, [bp+portrait_x1]
 inc     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+colors], 225
 mov     [bp+colors+1], 179
@@ -163358,7 +163358,7 @@ mov     dx, [bp+portrait_x1]
 add     dx, ax
 add     dx, 41
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _DI_itr_hero_items
 shl     ax, 1
@@ -163619,7 +163619,7 @@ push    ax
 mov     ax, [_item_window_start_x]
 add     ax, 219
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -163636,7 +163636,7 @@ push    ax
 mov     ax, [_item_window_start_x]
 add     ax, 219
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 db 83h,3Eh,94h,0C2h,0FFh ; <BAD>cmp     [m_cursor_item_idx], -1
 jle     short @@Done
@@ -164065,7 +164065,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_1@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_1@]
 mov     ax, _DI_y
@@ -164152,7 +164152,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -165991,7 +165991,7 @@ jmp     short loc_651A4
 advisor_idx_07:
 nop
 push    cs
-call    near ptr GrandVizier_Window
+call    near ptr Grand_Vizier_Window
 jmp     short loc_651A4
 
 advisor_idx_08:
@@ -166654,7 +166654,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+itr_players__turns], 1
 jmp     short loc_656D8
@@ -167433,7 +167433,7 @@ call    Set_Page_Off
 push    [status_screen_seg]
 push    [status_screen_y]
 push    [status_screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+itr_players], 1
 jmp     short loc_65D90
@@ -168250,7 +168250,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 2500
 push    ax
@@ -168345,7 +168345,7 @@ add     ax, 80
 push    ax
 mov     ax, 260
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _DI_itr
 mov     dx, size s_WIZARD
@@ -168377,7 +168377,7 @@ add     ax, 80
 push    ax
 mov     ax, 260
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset str_Neutral_0
 push    ax
@@ -169091,7 +169091,7 @@ endp Cartograph_Screen_Draw_Map
 
 ; Attributes: bp-based frame
 
-proc GrandVizier_Window far
+proc Grand_Vizier_Window far
 push    bp
 mov     bp, sp
 cmp     [grand_vizier], e_ST_FALSE
@@ -169113,7 +169113,7 @@ mov     [grand_vizier], e_ST_FALSE
 @@Done:
 pop     bp
 retf
-endp GrandVizier_Window
+endp Grand_Vizier_Window
 
 ends ovr076
 
@@ -169959,7 +169959,7 @@ call    Set_Page_Off
 push    [outpost_background_seg]
 push    [bp+window_start_y]
 push    _DI_window_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [bp+window_start_y]
 add     ax, 30
@@ -170056,7 +170056,7 @@ push    [outpost_dark_icon_seg+bx]
 loc_673B0:
 push    [bp+figure_y1]
 push    [bp+figure_x1]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _SI_itr
 
@@ -170104,7 +170104,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_2@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_2@]
 push    [GUI_String_1@]
@@ -170373,7 +170373,7 @@ lea     ax, [bp+city_name]
 push    ax
 
 loc_67654:
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+city_name]
 push    ax
@@ -170465,7 +170465,7 @@ mov     dx, [word ptr _CITIES]
 add     dx, ax
 push    [word ptr _CITIES+2]
 push    dx
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 call    Deactivate_Auto_Function
 call    Clear_Fields
@@ -170491,7 +170491,7 @@ mov     _DI_start_y, 100
 push    [outpost_name_background_seg]
 push    _DI_start_y
 push    _SI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -171167,7 +171167,7 @@ imul    dx
 mov     dx, [bp+specials_list]
 add     dx, ax
 push    dx
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, _DI_special_abilities_count
 mov     cl, 2
@@ -175349,7 +175349,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Temp_String]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Temp_String]
 push    ax
@@ -176004,7 +176004,7 @@ call    Reset_Window
 push    [_unitlist_bottom_seg]
 push    [m_ulw_height]
 push    [m_ulw_start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [m_ulw_unit_owner_idx], e_NEUTRAL_PLAYER_IDX
 jnz     short loc_6A756
@@ -176507,7 +176507,7 @@ push    ax
 mov     ax, [bp+stat_x]
 inc     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 197
 push    ax
@@ -179372,7 +179372,7 @@ push    ax
 mov     ax, [m_event_message]
 add     ax, _SI_IDK
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_6C73B:
@@ -182077,7 +182077,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Spell_Name]
 push    ax
@@ -183337,7 +183337,7 @@ push    ax
 mov     ax, [message_box_x]
 add     ax, 7
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [lair_confirm_buttons_flag], e_ST_FALSE
 jnz     short loc_6E62B
@@ -183350,7 +183350,7 @@ push    [lair_bottom_with_button_seg]
 loc_6E62F:
 push    _SI_tmp_text_y2
 push    [message_box_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset COL_ConfirmShadows
 push    ax
@@ -183470,7 +183470,7 @@ mov     ax, 8
 push    ax
 mov     ax, 247
 push    ax
-call    VGA_SlideColors__STUB
+call    Rotate_Palette_Colors
 add     sp, 6
 mov     ax, [notify_color_slide_cycle]
 inc     ax
@@ -184009,7 +184009,7 @@ cmp     _DI_input_field_idx, [bp+full_screen_field]
 jnz     short loc_6EB8B
 nop
 push    cs
-call    near ptr Get_Main_Diplomacy_Choices_
+call    near ptr Get_Main_Diplomacy_Choices
 mov     _SI_leave_screen, e_ST_TRUE
 
 loc_6EB8B:
@@ -184122,7 +184122,7 @@ mov     ax, 1
 push    ax
 mov     ax, 95
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 nop
 push    cs
@@ -184183,7 +184183,7 @@ endp Diplomacy_Screen_Draw__WIP
 
 ; Attributes: bp-based frame
 
-proc IDK_Diplo_Add_Spell_Or_Gold_To_Message far
+proc Diplomacy_Add_Incentive_To_Message far
 
 string= byte ptr -1Eh
 _spell_idx= word ptr  6
@@ -184219,7 +184219,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -184259,7 +184259,7 @@ pop     spell_idx
 mov     sp, bp
 pop     bp
 retf
-endp IDK_Diplo_Add_Spell_Or_Gold_To_Message
+endp Diplomacy_Add_Incentive_To_Message
 
 
 
@@ -184279,7 +184279,7 @@ mov     ax, 1
 push    ax
 mov     ax, 95
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 nop
 push    cs
@@ -184345,7 +184345,7 @@ endp _sub_6ED5D_Draw
 
 ; Attributes: bp-based frame
 
-proc Get_Main_Diplomacy_Choices_ far
+proc Get_Main_Diplomacy_Choices far
 
 list_item_active_flags= word ptr -16h
 var_A= word ptr -0Ah
@@ -184552,7 +184552,7 @@ pop     itr
 mov     sp, bp
 pop     bp
 retf
-endp Get_Main_Diplomacy_Choices_
+endp Get_Main_Diplomacy_Choices
 
 db 0
 off_6EF99 dw offset GoodBye__00__05
@@ -184925,7 +184925,7 @@ xor     ax, ax
 push    ax
 nop
 push    cs
-call    near ptr IDK_Npc_Target_Player__STUB
+call    near ptr Diplomacy_Choose_Other_Wizard
 pop     cx
 mov     [Target_Player], ax
 mov     diplomacy_test_result, 2
@@ -185022,7 +185022,7 @@ mov     ax, 1
 push    ax
 nop
 push    cs
-call    near ptr IDK_Npc_Target_Player__STUB
+call    near ptr Diplomacy_Choose_Other_Wizard
 pop     cx
 mov     [m_IDK_break_alliance_player3], ax
 cmp     [m_IDK_break_alliance_player3], 0
@@ -185122,7 +185122,7 @@ dw offset loc_6F3B4
 
 ; Attributes: bp-based frame
 
-proc IDK_Npc_Target_Player__STUB far
+proc Diplomacy_Choose_Other_Wizard far
 
 player3_count= word ptr -4
 _variable= word ptr -2
@@ -185299,7 +185299,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp IDK_Npc_Target_Player__STUB
+endp Diplomacy_Choose_Other_Wizard
 
 
 
@@ -185592,7 +185592,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -185812,7 +185812,7 @@ mov     ax, 1
 push    ax
 mov     ax, 95
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 4
 push    ax
@@ -186457,7 +186457,7 @@ loc_6FE33:
 push    [IMG_DIPL_TalkAnim@]
 push    draw_y
 push    draw_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+var_4]
 
@@ -186477,7 +186477,7 @@ pop     cx
 push    [IMG_MOODWIZPortrait@]
 push    draw_y
 push    draw_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [m_diplomacy_message_IDK_group], 3
 
@@ -186500,7 +186500,7 @@ loc_6FE8E:
 push    [IMG_DIPL_TalkAnim@]
 push    draw_y
 push    draw_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+var_4]
 
@@ -186521,12 +186521,12 @@ pop     cx
 push    [IMG_MOODWIZPortrait@]
 push    draw_y
 push    draw_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_MOODWIZPortrait@]
 push    draw_y
 push    draw_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_6FED9:
@@ -186544,7 +186544,7 @@ loc_6FEE9:
 push    [IMG_MOODWIZPortrait@]
 push    draw_y
 push    draw_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short _off_6FF43_06
 
@@ -186567,14 +186567,14 @@ pop     cx
 push    [IMG_MOODWIZPortrait@]
 push    draw_y
 push    draw_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_6FF25:
 push    [IMG_MOODWIZPortrait@]
 push    draw_y
 push    draw_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_6FEE9
 
@@ -186752,7 +186752,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 nop
 push    cs
@@ -186778,7 +186778,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 nop
 push    cs
@@ -187004,7 +187004,7 @@ mov     ax, 58
 push    ax
 mov     ax, 64
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, si
 shl     ax, 1
@@ -187015,7 +187015,7 @@ mov     ax, 58
 push    ax
 mov     ax, 233
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     si
 pop     bp
@@ -187075,14 +187075,14 @@ mov     ax, 13
 push    ax
 mov     ax, 107
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [diplomacy_mirror_seg]
 mov     ax, 1
 push    ax
 mov     ax, 95
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    PageFlip_FX
 mov     ax, 3
@@ -187490,7 +187490,7 @@ pop     cx
 push    ax
 nop
 push    cs
-call    near ptr Change_Relations__WIP
+call    near ptr Change_Relations
 add     sp, 0Ch
 
 loc_7064D:
@@ -187516,7 +187516,7 @@ pop     cx
 push    ax
 nop
 push    cs
-call    near ptr Change_Relations__WIP
+call    near ptr Change_Relations
 add     sp, 0Ch
 
 loc_7067D:
@@ -187605,7 +187605,7 @@ push    ax
 loc_70720:
 nop
 push    cs
-call    near ptr Change_Relations__WIP
+call    near ptr Change_Relations
 add     sp, 0Ch
 
 loc_70728:
@@ -187741,7 +187741,7 @@ push    itr1
 push    [bp+Reaction_Value]
 nop
 push    cs
-call    near ptr Change_Relations__WIP
+call    near ptr Change_Relations
 add     sp, 0Ch
 
 loc_7082E:
@@ -188404,7 +188404,7 @@ endp Find_Worst_Modifier
 
 ; Attributes: bp-based frame
 
-proc Limit_Temporary_Peace_Modifier far
+proc Limit_Treaty_Modifiers far
 itr1 = cx
 itr2 = si
 push    bp
@@ -188471,7 +188471,7 @@ jl      short loc_70D2F
 pop     itr2
 pop     bp
 retf
-endp Limit_Temporary_Peace_Modifier
+endp Limit_Treaty_Modifiers
 
 
 
@@ -188882,7 +188882,7 @@ endp Adjust_Diplomat_Modifiers
 
 ; Attributes: bp-based frame
 
-proc Change_Relations__WIP far
+proc Change_Relations far
 
 Rel_Divisor= word ptr -4
 NoCharisma_RelValue= word ptr -2
@@ -189567,7 +189567,7 @@ pop     _SI_defender_idx
 mov     sp, bp
 pop     bp
 retf
-endp Change_Relations__WIP
+endp Change_Relations
 
 
 
@@ -190251,7 +190251,7 @@ endp Get_Exchange_Spell_List
 
 ; Attributes: bp-based frame
 
-proc Diplomacy_Offer_Tribute__STUB far
+proc Diplomacy_Offer_Tribute far
 
 string= byte ptr -52h
 gold_amounts= word ptr -34h
@@ -190680,7 +190680,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -190903,7 +190903,7 @@ pop     itr
 mov     sp, bp
 pop     bp
 retf
-endp Diplomacy_Offer_Tribute__STUB
+endp Diplomacy_Offer_Tribute
 
 
 
@@ -191128,7 +191128,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -191244,7 +191244,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -191396,7 +191396,7 @@ push    ax
 mov     ax, 5
 push    ax
 push    cs
-call    near ptr Change_Relations__WIP
+call    near ptr Change_Relations
 add     sp, 0Ch
 
 loc_7255B:
@@ -192556,7 +192556,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -193012,7 +193012,7 @@ mov     ax, 1
 push    ax
 mov     ax, 95
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    j_Diplomacy_Screen_Draw_Gargoyle_Eyes
 mov     ax, 4
@@ -193224,7 +193224,7 @@ push    ax
 mov     ax, [m_diplomacy_message]
 add     ax, pos
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 jmp     short loc_733C4
 
@@ -193295,7 +193295,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 jmp     loc_73639
 
@@ -193826,7 +193826,7 @@ loc_738E6:
 push    player_idx
 nop
 push    cs
-call    near ptr j_NPC_Required_Alliances_
+call    near ptr NPC_Required_Alliances
 pop     cx
 
 loc_738ED:
@@ -194620,7 +194620,7 @@ endp G_DIPL_SuperiorityWar
 
 ; Attributes: bp-based frame
 
-proc j_NPC_Required_Alliances_ far
+proc NPC_Required_Alliances far
 
 victim_idx= word ptr -6
 player2_idx= word ptr -4
@@ -194700,7 +194700,7 @@ pop     itr_players
 mov     sp, bp
 pop     bp
 retf
-endp j_NPC_Required_Alliances_
+endp NPC_Required_Alliances
 
 
 
@@ -196546,7 +196546,7 @@ endp s88p04_empty_function
 
 ; Attributes: bp-based frame
 
-proc sub_74E38 far
+proc Army_Strength_Random_Difference__NIU far
 
 var_C= word ptr -0Ch
 var_A= word ptr -0Ah
@@ -196694,13 +196694,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp sub_74E38
+endp Army_Strength_Random_Difference__NIU
 
 
 
 ; Attributes: bp-based frame
 
-proc sub_74F4A far
+proc Population_Random_Difference__NIU far
 
 var_C= word ptr -0Ch
 var_A= word ptr -0Ah
@@ -196816,7 +196816,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp sub_74F4A
+endp Population_Random_Difference__NIU
 
 ends ovr088
 
@@ -196829,7 +196829,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc Prod_Init_Battle_Unit far
+proc Prod_Load_Battle_Unit far
 
 unit_type= word ptr  6
 battle_unit= dword ptr  8
@@ -196921,7 +196921,7 @@ mov     [es:bx+s_BATTLE_UNIT.Poison_Strength], al
 pop     _SI_unit_type
 pop     bp
 retf
-endp Prod_Init_Battle_Unit
+endp Prod_Load_Battle_Unit
 
 
 
@@ -197196,7 +197196,7 @@ endp Get_Unit_Enchantment_Names
 
 ; Attributes: bp-based frame
 
-proc Unit_Figure_Draw far
+proc Draw_Unit_Figure far
 
 fig_y= word ptr -10h
 fig_x= word ptr -0Eh
@@ -197388,7 +197388,7 @@ pop     _SI_unit_or_type
 mov     sp, bp
 pop     bp
 retf
-endp Unit_Figure_Draw
+endp Draw_Unit_Figure
 
 
 
@@ -198843,7 +198843,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc zzzCombat_Screen far
+proc Combat_Screen far
 
 Battle_Result= word ptr -34h
 defender_unit_count= word ptr -32h
@@ -198935,7 +198935,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset CMB_CityName
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_75F43:
@@ -199072,7 +199072,7 @@ xor     ax, ax
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 mov     ax, 243
 push    ax
@@ -200665,7 +200665,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp zzzCombat_Screen
+endp Combat_Screen
 
 ends ovr090
 
@@ -200678,7 +200678,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc UU_BU_LoadFigureGFX far
+proc NIU_Battle_Unit_Load_Figure_Pictures far
 
 _battle_unit_idx= word ptr  6
 
@@ -200715,7 +200715,7 @@ mov     [es:bx+s_BATTLE_UNIT.bufpi], ax
 pop     battle_unit_idx
 pop     bp
 retf
-endp UU_BU_LoadFigureGFX
+endp NIU_Battle_Unit_Load_Figure_Pictures
 
 
 
@@ -204582,7 +204582,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 call    Copy_Off_To_Page4
@@ -204936,7 +204936,7 @@ mov     ax, 75
 push    ax
 mov     ax, 69
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_793DC:
@@ -205006,7 +205006,7 @@ mov     ax, 75
 push    ax
 mov     ax, 69
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 nop
 push    cs
@@ -205053,7 +205053,7 @@ mov     ax, 75
 push    ax
 mov     ax, 69
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 199
 push    ax
@@ -205380,14 +205380,14 @@ mov     ax, 75
 push    ax
 mov     ax, 69
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_GAME_GrowZap@]
 mov     ax, 62
 push    ax
 mov     ax, 177
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     loc_79880
 
@@ -205397,7 +205397,7 @@ mov     ax, 62
 push    ax
 mov     ax, 177
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, si
 dec     ax
@@ -205425,7 +205425,7 @@ mov     ax, 16
 push    ax
 mov     ax, 66
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_79880
 
@@ -205443,7 +205443,7 @@ mov     ax, 16
 push    ax
 mov     ax, 66
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_797FE
 
@@ -205468,7 +205468,7 @@ mov     ax, 16
 push    ax
 mov     ax, 66
 push    ax
-call    FLIC_Draw
+call    Draw
 
 loc_79867:
 add     sp, 6
@@ -205479,7 +205479,7 @@ mov     ax, 16
 push    ax
 mov     ax, 66
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_79822
 
@@ -205530,7 +205530,7 @@ mov     ax, 75
 push    ax
 mov     ax, 69
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Draw_File_Animation
 push    [conquest_wizard_seg]
@@ -205754,7 +205754,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [bp+player_idx]
 mov     dx, size s_WIZARD
@@ -205806,7 +205806,7 @@ mov     ax, 143
 push    ax
 mov     ax, 22
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 call    Copy_Off_To_Page4
@@ -206032,7 +206032,7 @@ mov     ax, 2
 push    ax
 mov     ax, 93
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     itr
 
@@ -206044,7 +206044,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Draw_File_Animation
 xor     ax, ax
@@ -206381,7 +206381,7 @@ shl     bx, cl
 push    [TBL_DefeatAnimSteps.a+bx]
 push    [bp+y]
 push    [bp+x]
-call    VGA_WndDrawRotateImg
+call    Draw_Bitmap_Rotated
 add     sp, 8
 
 loc_7A01E:
@@ -206780,7 +206780,7 @@ call    Copy_Back_To_Off
 push    [conquest_conehead_seg]
 push    di
 push    si
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_GAME_ZappedWiz@]
 mov     ax, di
@@ -206789,7 +206789,7 @@ push    ax
 mov     ax, si
 add     ax, 8
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 16
 push    ax
@@ -207226,7 +207226,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, slo_ReducedMap_H
 push    ax
@@ -207245,21 +207245,21 @@ mov     ax, 173
 push    ax
 mov     ax, 242
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [survey_background]
 mov     ax, 76
 push    ax
 mov     ax, 240
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [cast_button_border]
 mov     ax, 173
 push    ax
 mov     ax, 240
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 nop
 push    cs
@@ -208300,7 +208300,7 @@ push    dx
 xor     ax, ax
 push    ax
 push    [GUI_String_1@]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [GUI_String_1@]
 mov     ax, 121
@@ -211403,7 +211403,7 @@ push    [word ptr bp-0Eh]
 push    [word ptr bp+6]
 nop
 push    cs
-call    near ptr AI_ContactWizards
+call    near ptr Contact_Players_In_Scouting_Range
 add     sp, 0Ah
 mov     al, [(movepath_x_array+2)+si]
 cbw
@@ -211430,7 +211430,7 @@ retf
 
 ; Attributes: bp-based frame
 
-proc AI_ContactWizards far
+proc Contact_Players_In_Scouting_Range far
 
 Asset_Distance= word ptr -6
 Contacted_Unit= word ptr -4
@@ -211746,7 +211746,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp AI_ContactWizards
+endp Contact_Players_In_Scouting_Range
 
 
 
@@ -214026,7 +214026,7 @@ endp Lair_Combat_Do
 
 ; Attributes: bp-based frame
 
-proc UU_IDK_CMB_s7DE08 far
+proc NIU_Enemy_Stack_Combat far
 
 troops= word ptr -1Ah
 combat_defender_player_idx= word ptr -8
@@ -214098,7 +214098,7 @@ pop     attacker_unit_idx
 mov     sp, bp
 pop     bp
 retf
-endp UU_IDK_CMB_s7DE08
+endp NIU_Enemy_Stack_Combat
 
 
 
@@ -214181,7 +214181,7 @@ endp Update_Defender_Hostility
 
 ; Attributes: bp-based frame
 
-proc UU_IDK_Main_Screen_Draw far
+proc NIU_Combat_Redraw_Main_Screen far
 
 YPos= word ptr -8
 XPos= word ptr -6
@@ -214241,7 +214241,7 @@ mov     [_map_y], ax
 mov     sp, bp
 pop     bp
 retf
-endp UU_IDK_Main_Screen_Draw
+endp NIU_Combat_Redraw_Main_Screen
 
 ends ovr096
 
@@ -214437,7 +214437,7 @@ push    ax
 push    [bp+city_idx]
 nop
 push    cs
-call    near ptr RP_CTY_CheckSpellWard__STUB
+call    near ptr Stack_Blocked_By_Spell_Ward
 add     sp, 6
 mov     [bp+Cant_Enter], ax
 cmp     [bp+Cant_Enter], e_ST_TRUE
@@ -215142,7 +215142,7 @@ endp Square_Has_City
 
 ; Attributes: bp-based frame
 
-proc Units_Moves far
+proc Army_Moves2 far
 
 itr_troops= word ptr -2
 troops= word ptr  6
@@ -215239,13 +215239,13 @@ pop     _SI_movement_points
 mov     sp, bp
 pop     bp
 retf
-endp Units_Moves
+endp Army_Moves2
 
 
 
 ; Attributes: bp-based frame
 
-proc RP_CTY_CheckSpellWard__STUB far
+proc Stack_Blocked_By_Spell_Ward far
 
 UU_troops= word ptr -1Ch
 Cant_Enter= word ptr -0Ah
@@ -215287,7 +215287,7 @@ push    ax
 push    [bp+city_idx]
 nop
 push    cs
-call    near ptr CTY_CheckSpellWard__STUB
+call    near ptr City_Spell_Ward_Check
 add     sp, 0Ah
 mov     [bp+Cant_Enter], ax
 cmp     [bp+Cant_Enter], e_ST_TRUE
@@ -215303,13 +215303,13 @@ pop     _SI_l_troops
 mov     sp, bp
 pop     bp
 retf
-endp RP_CTY_CheckSpellWard__STUB
+endp Stack_Blocked_By_Spell_Ward
 
 
 
 ; Attributes: bp-based frame
 
-proc CTY_CheckSpellWard__STUB far
+proc City_Spell_Ward_Check far
 
 Mutations= word ptr -6
 Cant_Enter= word ptr -4
@@ -215595,7 +215595,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp CTY_CheckSpellWard__STUB
+endp City_Spell_Ward_Check
 
 
 
@@ -216942,7 +216942,7 @@ push    ax
 push    [bp+Fleeing_Death_Count]
 nop
 push    cs
-call    near ptr STK_ComposeFleeLost__STUB
+call    near ptr Build_Flee_Loss_Message
 pop     cx
 pop     cx
 jmp     @@JmpDone__Return_ZERO
@@ -217306,7 +217306,7 @@ push    ax
 push    [bp+Fleeing_Death_Count]
 nop
 push    cs
-call    near ptr STK_ComposeFleeLost__STUB
+call    near ptr Build_Flee_Loss_Message
 pop     cx
 pop     cx
 
@@ -218243,7 +218243,7 @@ push    scanned_battle_unit_idx
 push    [_active_battle_unit]
 nop
 push    cs
-call    near ptr BU_GetRangedCursor__WIP
+call    near ptr Ranged_Mouse_Image
 pop     cx
 pop     cx
 mov     bx, [_combat_mouse_grid]
@@ -218257,7 +218257,7 @@ push    scanned_battle_unit_idx
 push    [_active_battle_unit]
 nop
 push    cs
-call    near ptr BU_GetRangedCursor__WIP
+call    near ptr Ranged_Mouse_Image
 pop     cx
 pop     cx
 mov     bx, [_combat_mouse_grid]
@@ -218300,7 +218300,7 @@ endp Assign_Mouse_Images
 
 ; Attributes: bp-based frame
 
-proc BU_GetRangedCursor__WIP far
+proc Ranged_Mouse_Image far
 
 defender_enchantments= dword ptr -0Ah
 attacker_enchantments= dword ptr -6
@@ -218457,7 +218457,7 @@ pop     image_num
 mov     sp, bp
 pop     bp
 retf
-endp BU_GetRangedCursor__WIP
+endp Ranged_Mouse_Image
 
 
 
@@ -218580,7 +218580,7 @@ endp Add_Combat_Enchantment_Fields
 
 ; Attributes: bp-based frame
 
-proc Battle_Unit_Movement_Icon far
+proc Battle_Unit_Movement_Mode far
 
 battle_unit_idx= word ptr  6
 
@@ -218653,7 +218653,7 @@ jmp     short @@JmpDone
 @@Done:
 pop     bp
 retf
-endp Battle_Unit_Movement_Icon
+endp Battle_Unit_Movement_Mode
 
 
 
@@ -219436,7 +219436,7 @@ endp Prepare_All_Battle_Units
 
 ; Attributes: bp-based frame
 
-proc BU_CheckFlight__WIP far
+proc Battle_Unit_Is_Airborne far
 
 battle_unit_idx= word ptr  6
 
@@ -219482,7 +219482,7 @@ jmp     short $+2
 pop     _SI_battle_unit_idx
 pop     bp
 retf
-endp BU_CheckFlight__WIP
+endp Battle_Unit_Is_Airborne
 
 
 
@@ -219746,7 +219746,7 @@ endp Turn_Off_Auto_Combat
 
 ; Attributes: bp-based frame
 
-proc STK_ComposeFleeLost__STUB far
+proc Build_Flee_Loss_Message far
 
 unit_type_tally= word ptr -32h
 Last_Char_Pointer= word ptr -0Eh
@@ -219993,7 +219993,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp STK_ComposeFleeLost__STUB
+endp Build_Flee_Loss_Message
 
 ends ovr098
 
@@ -220032,7 +220032,7 @@ loc_80D6E:
 push    cs
 
 loc_80D6F:
-call    near ptr Combat_Grid_Entities__WIP
+call    near ptr Combat_Grid_Entities
 
 loc_80D72:
 call    j_Combat_Screen_Map_Draw
@@ -220047,7 +220047,7 @@ mov     [_combat_total_battle_effect_count], ax
 loc_80D84:
 nop
 push    cs
-call    near ptr Combat_Screen_Draw_Buttons
+call    near ptr Tactical_Combat_Draw_Buttons
 
 loc_80D89:
 mov     ax, [_combat_attacker_player]
@@ -220091,7 +220091,7 @@ add     dx, ax
 
 loc_80DFA:
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, _SI_itr
 add     bx, [CMB_ATKR_First_CE]
@@ -220148,7 +220148,7 @@ imul    dx
 mov     dx, [bp+CE_Window_Left]
 add     dx, ax
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, _SI_itr
 add     bx, [CMB_DEFR_First_CE]
@@ -220604,7 +220604,7 @@ xor     ax, ax
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 cmp     [_human_handle_immobile], e_ST_TRUE
 jz      short loc_81225
@@ -220952,7 +220952,7 @@ mov     ax, 194
 push    ax
 mov     ax, 117
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 195
 push    ax
@@ -221089,7 +221089,7 @@ endp Draw_Active_Unit_Window
 
 ; Attributes: bp-based frame
 
-proc Combat_Screen_Draw_Buttons far
+proc Tactical_Combat_Draw_Buttons far
 push    bp
 mov     bp, sp
 cmp     [_auto_combat_flag], e_ST_TRUE
@@ -221105,35 +221105,35 @@ mov     ax, 178
 push    ax
 mov     ax, 170
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [_cmbt_lock_spell_button_seg]
 mov     ax, 168
 push    ax
 mov     ax, 144
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [_cmbt_lock_wait_button_seg]
 mov     ax, 168
 push    ax
 mov     ax, 170
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [_cmbt_lock_done_button_seg]
 mov     ax, 188
 push    ax
 mov     ax, 170
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [_cmbt_lock_info_button_seg]
 mov     ax, 178
 push    ax
 mov     ax, 144
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [_cmbt_lock_flee_button_seg]
 jmp     @@Done
@@ -221188,7 +221188,7 @@ mov     ax, 168
 push    ax
 mov     ax, 144
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -221201,7 +221201,7 @@ mov     ax, 168
 push    ax
 mov     ax, 170
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -221214,7 +221214,7 @@ mov     ax, 188
 push    ax
 mov     ax, 170
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [_combat_total_battle_effect_count], 0
 jle     short loc_817B2
@@ -221235,7 +221235,7 @@ mov     ax, 178
 push    ax
 mov     ax, 144
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -221248,7 +221248,7 @@ mov     ax, 178
 push    ax
 mov     ax, 170
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -221263,11 +221263,11 @@ mov     ax, 188
 push    ax
 mov     ax, 144
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     bp
 retf
-endp Combat_Screen_Draw_Buttons
+endp Tactical_Combat_Draw_Buttons
 
 
 
@@ -221469,7 +221469,7 @@ mov     ax, 172
 push    ax
 mov     ax, 128
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_819C4:
@@ -221501,7 +221501,7 @@ mov     ax, 179
 push    ax
 mov     ax, 128
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_81A13:
@@ -221573,7 +221573,7 @@ mov     ax, 186
 push    ax
 mov     ax, 128
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     _DI_attack_strength
 pop     _SI_icon_idx
@@ -221586,7 +221586,7 @@ endp Draw_Active_Unit_Stats_And_Icons
 
 ; Attributes: bp-based frame
 
-proc Combat_Grid_Entities__WIP far
+proc Combat_Grid_Entities far
 
 combat_curse_entity_idx= word ptr -6
 unit_figure_maximum= word ptr -4
@@ -221811,7 +221811,7 @@ pop     itr
 mov     sp, bp
 pop     bp
 retf
-endp Combat_Grid_Entities__WIP
+endp Combat_Grid_Entities
 
 
 
@@ -222056,7 +222056,7 @@ sw_aius_11:
 push    unit_idx
 nop
 push    cs
-call    near ptr AI_UNIT_SeekTransprt
+call    near ptr AI_Unit_Army_Do_Ferry
 jmp     short loc_81E63
 
 sw_aius_16:
@@ -222296,7 +222296,7 @@ push    ax
 push    [bp+troop_count]
 nop
 push    cs
-call    near ptr STK_SettleTile
+call    near ptr Army_Do_Settle
 pop     cx
 pop     cx
 xor     itr_troops, itr_troops
@@ -222331,7 +222331,7 @@ endp AI_Unit_Army_Do_Settle
 
 ; Attributes: bp-based frame
 
-proc Do_Build_Outpost far
+proc Active_Army_Do_Settle far
 
 troops= word ptr -14h
 troop_count= word ptr -2
@@ -222353,20 +222353,20 @@ push    ax
 push    [bp+troop_count]
 nop
 push    cs
-call    near ptr STK_SettleTile
+call    near ptr Army_Do_Settle
 pop     cx
 pop     cx
 jmp     short $+2
 mov     sp, bp
 pop     bp
 retf
-endp Do_Build_Outpost
+endp Active_Army_Do_Settle
 
 
 
 ; Attributes: bp-based frame
 
-proc STK_SettleTile far
+proc Army_Do_Settle far
 
 unit_owner= word ptr -0Eh
 unit_race= word ptr -0Ch
@@ -222510,7 +222510,7 @@ pop     _SI_unit_idx
 mov     sp, bp
 pop     bp
 retf
-endp STK_SettleTile
+endp Army_Do_Settle
 
 
 
@@ -223354,7 +223354,7 @@ endp Unit_Space_At_Square
 
 ; Attributes: bp-based frame
 
-proc AI_UNIT_SeekTransprt far
+proc AI_Unit_Army_Do_Ferry far
 
 troops= word ptr -1Ch
 unit_owner_idx= word ptr -0Ah
@@ -223465,7 +223465,7 @@ pop     unit_idx
 mov     sp, bp
 pop     bp
 retf
-endp AI_UNIT_SeekTransprt
+endp AI_Unit_Army_Do_Ferry
 
 
 
@@ -224590,7 +224590,7 @@ add     sp, 6
 push    [LVLMAKE_pc_level_bottom]
 push    [bp+y]
 push    [lvlmake_base_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [m_hero_portrait_seg]
 mov     ax, [lvlmake_base_y]
@@ -224599,7 +224599,7 @@ push    ax
 mov     ax, [lvlmake_base_x]
 add     ax, 10
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+colors], 240
 mov     [bp+colors+1], 178
@@ -224696,7 +224696,7 @@ push    ax
 mov     ax, [lvlmake_base_x]
 add     ax, 47
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset str_Plus1_HITS__ovr102
 push    ax
@@ -224715,7 +224715,7 @@ push    ax
 mov     ax, [lvlmake_base_x]
 add     ax, 47
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset str_Plus1_RES__ovr102
 push    ax
@@ -224734,7 +224734,7 @@ push    ax
 mov     ax, [lvlmake_base_x]
 add     ax, 139
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset str_Plus1_ATK__ovr102
 push    ax
@@ -224775,7 +224775,7 @@ push    ax
 mov     ax, [lvlmake_base_x]
 add     ax, 139
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 10
 push    ax
@@ -224830,7 +224830,7 @@ add     bx, ax
 push    [bx+s_UV_List.picts]
 push    [bp+lvlmake_icon_y]
 push    _DI_lvlmake_icon_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_itr_effects
 mov     dx, 30
@@ -226581,7 +226581,7 @@ push    ax
 mov     ax, [bp+Draw_Left]
 dec     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, _SI_IDK_itr
 shl     bx, 1
@@ -226597,7 +226597,7 @@ mov     bx, [_combat_info_effects+bx]
 push    [bx+s_CMB_InfoItem.Icon_IMG_Seg]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     bx, _SI_IDK_itr
 shl     bx, 1
@@ -227329,7 +227329,7 @@ endp Combat_Info_Effects_Count
 
 ; Attributes: bp-based frame
 
-proc Combat_Node_type far
+proc Combat_Node_Type far
 _SI_itr_auras = si
 _CX_itr_nodes = cx
 _DI_node_type = di
@@ -227416,13 +227416,13 @@ pop     _DI_node_type
 pop     _SI_itr_auras
 pop     bp
 retf
-endp Combat_Node_type
+endp Combat_Node_Type
 
 
 
 ; Attributes: bp-based frame
 
-proc BU_CreateImage__SEGRAX far
+proc Battle_Unit_Compose_Bitmap far
 
 itr_figures= word ptr -24h
 offset= word ptr -22h
@@ -227770,7 +227770,7 @@ pop     _SI_battle_unit_idx
 mov     sp, bp
 pop     bp
 retf
-endp BU_CreateImage__SEGRAX
+endp Battle_Unit_Compose_Bitmap
 
 
 
@@ -228115,7 +228115,7 @@ endp Next_Battle_Unit_Nearest_Available
 
 ; Attributes: bp-based frame
 
-proc zCombat_Cast_Spell_Error far
+proc Combat_Cast_Spell_Error far
 
 type= word ptr  6
 
@@ -228145,7 +228145,7 @@ jmp     short loc_84E38
 loc_84E46:
 pop     bp
 retf
-endp zCombat_Cast_Spell_Error
+endp Combat_Cast_Spell_Error
 
 
 
@@ -228239,7 +228239,7 @@ endp Move_Confused
 
 ; Attributes: bp-based frame
 
-proc CMB_LoadResources__WIP far
+proc Combat_Screen_Load_Resources far
 _SI_itr = si
 push    bp
 mov     bp, sp
@@ -228629,17 +228629,17 @@ call    Release_Block
 pop     cx
 nop
 push    cs
-call    near ptr CMB_SetNearAllocs__WIP
+call    near ptr Allocate_Combat_Near_Buffers
 pop     _SI_itr
 pop     bp
 retf
-endp CMB_LoadResources__WIP
+endp Combat_Screen_Load_Resources
 
 
 
 ; Attributes: bp-based frame
 
-proc CMB_SetNearAllocs__WIP far
+proc Allocate_Combat_Near_Buffers far
 _SI_itr = si
 push    bp
 mov     bp, sp
@@ -228698,13 +228698,13 @@ mov     [GUI_String_1@], ax
 pop     _SI_itr
 pop     bp
 retf
-endp CMB_SetNearAllocs__WIP
+endp Allocate_Combat_Near_Buffers
 
 
 
 ; Attributes: bp-based frame
 
-proc zCombat_Cast_Spell_With_Caster far
+proc Combat_Cast_Spell_With_Caster far
 
 selection_list_text= word ptr -0Ah
 selection_list_idx= word ptr -2
@@ -228815,7 +228815,7 @@ jnz     short @@Done
 mov     ax, 2
 push    ax
 push    cs
-call    near ptr zCombat_Cast_Spell_Error
+call    near ptr Combat_Cast_Spell_Error
 pop     cx
 
 @@Done:
@@ -228825,7 +228825,7 @@ pop     cast_status
 mov     sp, bp
 pop     bp
 retf
-endp zCombat_Cast_Spell_With_Caster
+endp Combat_Cast_Spell_With_Caster
 
 ends ovr103
 
@@ -229953,7 +229953,7 @@ endp Combat_Figure_Active_Red_Outline
 
 ; Attributes: bp-based frame
 
-proc Combat_Figure_Effect__WIP far
+proc Combat_Figure_Effect far
 
 effect= word ptr  6
 
@@ -230053,7 +230053,7 @@ jmp     short $+2
 @@Done:
 pop     bp
 retf
-endp Combat_Figure_Effect__WIP
+endp Combat_Figure_Effect
 
 align 2
 off_85BC0 dw offset loc_85B0E
@@ -230065,7 +230065,7 @@ dw offset loc_85B93
 
 ; Attributes: bp-based frame
 
-proc Combat_Unit_Enchantment_Outline_Set far
+proc Set_Combat_Enchantment_Outline far
 
 Combat_Effects= word ptr -6
 unit_enchantments= dword ptr -4
@@ -230466,13 +230466,13 @@ pop     _SI_enchantment_magic_realm
 mov     sp, bp
 pop     bp
 retf
-endp Combat_Unit_Enchantment_Outline_Set
+endp Set_Combat_Enchantment_Outline
 
 
 
 ; Attributes: bp-based frame
 
-proc Combat_Unit_Enchantment_Outline_Draw far
+proc Draw_Combat_Enchantment_Outline far
 
 enchantment_magic_realm= word ptr  6
 
@@ -230510,7 +230510,7 @@ add     sp, 6
 pop     _SI_enchantment_magic_realm
 pop     bp
 retf
-endp Combat_Unit_Enchantment_Outline_Draw
+endp Draw_Combat_Enchantment_Outline
 
 
 
@@ -230929,7 +230929,7 @@ endp Battle_Unit_Curse_Effects
 
 ; Attributes: bp-based frame
 
-proc BU_SetBaseAnims__WIP far
+proc Battle_Unit_Set_Animation_Flags far
 
 Flight_Bob= word ptr -2
 battle_unit_idx= word ptr  6
@@ -231014,7 +231014,7 @@ pop     _SI_battle_unit_idx
 mov     sp, bp
 pop     bp
 retf
-endp BU_SetBaseAnims__WIP
+endp Battle_Unit_Set_Animation_Flags
 
 
 
@@ -231424,7 +231424,7 @@ push    ax
 mov     ax, _SI_x1
 add     ax, 11
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_866E9:
@@ -231461,7 +231461,7 @@ push    ax
 mov     ax, _SI_x1
 add     ax, 11
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_86745:
@@ -231539,7 +231539,7 @@ push    ax
 mov     ax, _SI_x1
 add     ax, 11
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset cnst_Hits_2
 push    ax
@@ -231616,7 +231616,7 @@ push    ax
 mov     ax, _SI_x1
 add     ax, 50
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [_scanned_battle_unit]
 mov     dx, size s_BATTLE_UNIT
@@ -231642,7 +231642,7 @@ push    ax
 mov     ax, _SI_x1
 add     ax, 50
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [_scanned_battle_unit]
 mov     dx, size s_BATTLE_UNIT
@@ -231773,7 +231773,7 @@ mov     dx, _SI_x1
 add     dx, ax
 add     dx, 48
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+level_icon_count]
 inc     [bp+Attribute_Value]
@@ -231877,7 +231877,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Apply_Palette
 call    Copy_Off_To_Back
@@ -232379,7 +232379,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Apply_Palette
 mov     ax, 0FFh
@@ -232513,7 +232513,7 @@ imul    dx
 add     ax, offset _players.Defeated_Wizards
 push    ax
 push    itr
-call    Test_Bitfield_Near
+call    Test_Bit_Field_Near
 pop     cx
 pop     cx
 cmp     ax, e_ST_TRUE
@@ -232683,7 +232683,7 @@ push    ax
 call    fwrite
 add     sp, 8
 push    [bp+fp]
-call    _fclose
+call    fclose
 pop     cx
 jmp     short loc_87206
 
@@ -232939,7 +232939,7 @@ loc_87414:
 push    [IMG_GAME_HoF_Book@]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+Draw_Left], 8
 cmp     [bp+itr], 24
@@ -233053,7 +233053,7 @@ loc_8752F:
 push    [IMG_GAME_HoF_Pop@]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+Draw_Left], 9
 cmp     [bp+itr], 0
@@ -233114,7 +233114,7 @@ imul    dx
 add     ax, offset _players.Defeated_Wizards
 push    ax
 push    [bp+itr]
-call    Test_Bitfield_Near
+call    Test_Bit_Field_Near
 pop     cx
 pop     cx
 cmp     ax, 1
@@ -233213,7 +233213,7 @@ shl     bx, 1
 push    [hof_banished_seg+bx]
 push    [bp+Draw_Top]
 push    [bp+Draw_Left]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+Draw_Left], 23h
 inc     [bp+itr]
@@ -233273,7 +233273,7 @@ push    [IMG_GAME_HoF_Fame@]
 mov     ax, 7Bh
 push    ax
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [GUI_String_1@]
 mov     ax, 80h
@@ -233373,7 +233373,7 @@ push    [IMG_GAME_HoF_Time@]
 mov     ax, 8Eh
 push    ax
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [GUI_String_1@]
 mov     ax, 93h
@@ -233444,7 +233444,7 @@ push    [IMG_GAME_HoF_SoM@]
 mov     ax, 0A1h
 push    ax
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [GUI_String_1@]
 mov     ax, 0A6h
@@ -233774,7 +233774,7 @@ push    _SI_item_count
 push    _DI_player_idx
 nop
 push    cs
-call    near ptr AI_ProcessItems__STUB
+call    near ptr AI_Process_Item_Pool
 add     sp, 6
 
 @@Done:
@@ -233808,7 +233808,7 @@ endp Remove_Item
 
 ; Attributes: bp-based frame
 
-proc AI_ProcessItems__STUB far
+proc AI_Process_Item_Pool far
 
 Hero_List= word ptr -62h
 Local_Item_List= word ptr -56h
@@ -234072,7 +234072,7 @@ push    ax
 push    [bp+player_idx]
 nop
 push    cs
-call    near ptr AI_EquipHeroFirst
+call    near ptr AI_Equip_Hero_Best_Items
 add     sp, 8
 inc     _DI_itr
 
@@ -234104,7 +234104,7 @@ push    ax
 push    [bp+player_idx]
 nop
 push    cs
-call    near ptr AI_EquipRemainder
+call    near ptr AI_Equip_Hero_Empty_Slots
 add     sp, 8
 inc     _DI_itr
 
@@ -234153,13 +234153,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp AI_ProcessItems__STUB
+endp AI_Process_Item_Pool
 
 
 
 ; Attributes: bp-based frame
 
-proc AI_EquipHeroFirst far
+proc AI_Equip_Hero_Best_Items far
 
 Unit_Type= word ptr -0Ch
 Item_Value= word ptr -0Ah
@@ -234902,7 +234902,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp AI_EquipHeroFirst
+endp AI_Equip_Hero_Best_Items
 
 off_883E7 dw offset loc_87DF7
 dw offset loc_87F28
@@ -234914,7 +234914,7 @@ dw offset loc_882C1
 
 ; Attributes: bp-based frame
 
-proc AI_EquipRemainder far
+proc AI_Equip_Hero_Empty_Slots far
 
 Unit_Type= word ptr -0Ch
 Item_Value= word ptr -0Ah
@@ -235472,7 +235472,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp AI_EquipRemainder
+endp AI_Equip_Hero_Empty_Slots
 
 off_888A3 dw offset loc_8848A
 dw offset loc_8852A
@@ -241046,7 +241046,7 @@ endp AITP_WarpCreature
 
 ; Attributes: bp-based frame
 
-proc UU15_AITP_Disintegrate far
+proc AITP_Disintegrate far
 
 selected_target_idx= word ptr -0Ah
 highest_target_value= word ptr -8
@@ -241225,7 +241225,7 @@ pop     itr
 mov     sp, bp
 pop     bp
 retf
-endp UU15_AITP_Disintegrate
+endp AITP_Disintegrate
 
 
 
@@ -241734,7 +241734,7 @@ endp AITP_DispelMagic
 
 ; Attributes: bp-based frame
 
-proc Cast_Spell_On_Battle_Unit far
+proc Combat_Cast_Apply_Spell_Effect far
 
 Not_Moved_Yet= word ptr -18h
 Moves_Left= word ptr -16h; AKA spell base damage
@@ -243676,7 +243676,7 @@ pop     target_idx
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Spell_On_Battle_Unit
+endp Combat_Cast_Apply_Spell_Effect
 
 jt_cscc_cast dw offset jt_cscc_00
 dw offset jt_cscc_01_15
@@ -243799,7 +243799,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc CMB_ComposeBookBG__WIP far
+proc Combat_Compose_Spellbook_Background far
 push    bp
 mov     bp, sp
 
@@ -243812,12 +243812,12 @@ mov     ax, 10
 push    ax
 mov     ax, 16
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 pop     bp
 retf
-endp CMB_ComposeBookBG__WIP
+endp Combat_Compose_Spellbook_Background
 
 
 
@@ -244016,7 +244016,7 @@ jmp     @@JmpDone
 
 loc_8D0C6:
 push    cs
-call    near ptr CMB_ComposeBookBG__WIP
+call    near ptr Combat_Compose_Spellbook_Background
 lea     ax, [bp+Selected_Spell@]
 push    ax
 push    [bp+caster_idx]
@@ -244039,13 +244039,13 @@ jge     short loc_8D0FC
 loc_8D0F2:
 mov     [_page_flip_effect], 3
 push    cs
-call    near ptr CMB_ComposeBookBG__WIP
+call    near ptr Combat_Compose_Spellbook_Background
 
 loc_8D0FC:
 push    spell_idx
 nop
 push    cs
-call    near ptr Do_Legal_Spell_Check__WIP
+call    near ptr Do_Legal_Spell_Check
 pop     cx
 or      ax, ax
 jnz     short loc_8D0C6
@@ -246226,7 +246226,7 @@ endp Combat_Spellbook_Screen
 
 ; Attributes: bp-based frame
 
-proc Do_Legal_Spell_Check__WIP far
+proc Do_Legal_Spell_Check far
 
 Controlled_Units= word ptr -4
 illegal= word ptr -2
@@ -247056,7 +247056,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Do_Legal_Spell_Check__WIP
+endp Do_Legal_Spell_Check
 
 
 
@@ -247963,7 +247963,7 @@ endp AITP_CracksCall
 
 ; Attributes: bp-based frame
 
-proc UU_AITP_WordofRecall far
+proc AITP_Word_Of_Recall far
 
 Current_HP= word ptr -8
 Max_HP= word ptr -6
@@ -248097,7 +248097,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_AITP_WordofRecall
+endp AITP_Word_Of_Recall
 
 
 
@@ -248607,7 +248607,7 @@ mov     ax, 164
 push    ax
 mov     ax, 238
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 240
 push    ax
@@ -248860,7 +248860,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Spell_Name]
 push    ax
@@ -249083,7 +249083,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Spell_Name]
 push    ax
@@ -249133,7 +249133,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Spell_Name]
 push    ax
@@ -249295,7 +249295,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_SpellError_1
 push    ax
@@ -249359,7 +249359,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_SpellError_1
 push    ax
@@ -249570,7 +249570,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_SpellError_1
 push    ax
@@ -249625,7 +249625,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_SpellError_1
 push    ax
@@ -250106,7 +250106,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Spell_Name]
 push    ax
@@ -250940,7 +250940,7 @@ endp Melee_Animation
 
 ; Attributes: bp-based frame
 
-proc Apply_Battle_Unit_Damage_From_Spell far
+proc Compute_Battle_Unit_Damage_From_Spell far
 
 enchantments= dword ptr -18h
 damage_total= word ptr -14h
@@ -251333,13 +251333,13 @@ pop     _SI_damage
 mov     sp, bp
 pop     bp
 retf
-endp Apply_Battle_Unit_Damage_From_Spell
+endp Compute_Battle_Unit_Damage_From_Spell
 
 
 
 ; Attributes: bp-based frame
 
-proc BU_ApplyDamage__WIP__SEGRAX far
+proc Battle_Unit_Commit_Damage far
 
 figures_lost= word ptr -4
 total_damage= word ptr -2
@@ -251713,7 +251713,7 @@ pop     _SI_battle_unit_idx
 mov     sp, bp
 pop     bp
 retf
-endp BU_ApplyDamage__WIP__SEGRAX
+endp Battle_Unit_Commit_Damage
 
 
 
@@ -252482,7 +252482,7 @@ endp Summon_Demon
 
 ; Attributes: bp-based frame
 
-proc BU_MeleeWallCheck far
+proc Check_Attack_Melee_City_Wall far
 
 _src_battle_unit_idx= word ptr  6
 _dst_battle_unit_idx= word ptr  8
@@ -252596,7 +252596,7 @@ pop     dst_battle_unit_idx
 pop     src_battle_unit_idx
 pop     bp
 retf
-endp BU_MeleeWallCheck
+endp Check_Attack_Melee_City_Wall
 
 
 
@@ -252849,7 +252849,7 @@ endp Apply_Mana_Leak
 
 ; Attributes: bp-based frame
 
-proc GUI_DrawNearMessage far
+proc Combat_Spell_Counter_Message_Box_Draw far
 
 height= word ptr -0Ah
 width= word ptr -8
@@ -252991,7 +252991,7 @@ pop     x1
 mov     sp, bp
 pop     bp
 retf
-endp GUI_DrawNearMessage
+endp Combat_Spell_Counter_Message_Box_Draw
 
 
 
@@ -253158,7 +253158,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+spell_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+spell_name]
 jmp     short loc_91F30
@@ -255169,7 +255169,7 @@ endp Sort_Battle_Units
 
 ; Attributes: bp-based frame
 
-proc AI_GetCombatRallyPt far
+proc AI_Stage_Point_For_Unit far
 
 battle_unit_idx= word ptr  6
 Dest_X@= word ptr  8
@@ -255422,7 +255422,7 @@ pop     _DI_battle_unit_idx
 pop     _SI_itr
 pop     bp
 retf
-endp AI_GetCombatRallyPt
+endp AI_Stage_Point_For_Unit
 
 
 
@@ -255678,7 +255678,7 @@ lea     ax, [bp+melee_unit_list]
 add     bx, ax
 push    [word ptr bx]
 push    cs
-call    near ptr AI_GetCombatRallyPt
+call    near ptr AI_Stage_Point_For_Unit
 add     sp, 6
 jmp     short loc_93437
 
@@ -258694,7 +258694,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 call    Set_Page_On
@@ -259970,7 +259970,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+spell_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+spell_name]
 push    ax
@@ -260116,7 +260116,7 @@ mov     ax, offset m_item_type_base_cost
 push    ds
 push    ax
 mov     cx, 20
-call    F_SCOPY@
+call    SCOPY@
 mov     ax, [m_itemmake_weapon_type_bits]
 mov     [bp+item_type_bit_idx], ax
 mov     [bp+item_type], 0
@@ -260645,7 +260645,7 @@ mov     ax, offset ITEM_IconRanges
 push    ds
 push    ax
 mov     cx, 40
-call    F_SCOPY@
+call    SCOPY@
 mov     ax, 50
 push    ax
 mov     ax, [word ptr _ITEMS]
@@ -261019,7 +261019,7 @@ push    cs
 call    near ptr Item_Make_Screen_Build_Spell_List
 nop
 push    cs
-call    near ptr Item_Make_Screen_Spellbook_Popup
+call    near ptr Item_Make_Spellbook_Popup
 mov     ah, 0
 mov     [bp+itr2], ax
 cmp     [bp+itr2], 0
@@ -261511,7 +261511,7 @@ mov     dx, [word ptr _ITEMS]
 add     dx, ax
 push    [word ptr _ITEMS+2]
 push    dx
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, _SI_item_idx
 mov     dx, size s_ITEM
@@ -262105,7 +262105,7 @@ endp Itam_Make_Screen_Build_Weapon_Powers_List
 
 ; Attributes: bp-based frame
 
-proc Item_Make_Screen_Spellbook_Popup_Draw far
+proc Draw_Item_Make_Spellbook_Popup far
 
 colors2= byte ptr -12h
 colors1= byte ptr -0Ch
@@ -262132,12 +262132,12 @@ mov     ax, 180
 push    ax
 mov     ax, 281
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [_spellbook_small_seg]
 push    [bp+y_start]
 push    x_start
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+colors1], 19
 mov     [bp+colors1+1], 177
@@ -262217,7 +262217,7 @@ push    ax
 mov     ax, x_start
 add     ax, 13
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_96BEA:
@@ -262232,7 +262232,7 @@ push    ax
 mov     ax, x_start
 add     ax, 258
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_96C0F:
@@ -262360,7 +262360,7 @@ mov     dx, x_start
 add     dx, 155
 sub     dx, ax
 push    dx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 192
 push    ax
@@ -262405,13 +262405,13 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Item_Make_Screen_Spellbook_Popup_Draw
+endp Draw_Item_Make_Spellbook_Popup
 
 
 
 ; Attributes: bp-based frame
 
-proc Item_Make_Screen_Spellbook_Popup far
+proc Item_Make_Spellbook_Popup far
 
 string= byte ptr -66h
 spell_fields= word ptr -48h
@@ -262746,7 +262746,7 @@ cmp     [byte ptr es:bx+1AEEh], 0
 jnz     short loc_9706E
 call    Set_Page_Off
 push    cs
-call    near ptr Item_Make_Screen_Spellbook_Popup_Draw
+call    near ptr Draw_Item_Make_Spellbook_Popup
 call    PageFlip_FX
 
 loc_9706E:
@@ -262769,7 +262769,7 @@ or      _DI_leave_screen, _DI_leave_screen
 jnz     short loc_9709A
 call    Set_Page_Off
 push    cs
-call    near ptr Item_Make_Screen_Spellbook_Popup_Draw
+call    near ptr Draw_Item_Make_Spellbook_Popup
 call    PageFlip_FX
 
 loc_9709A:
@@ -262792,7 +262792,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Item_Make_Screen_Spellbook_Popup
+endp Item_Make_Spellbook_Popup
 
 
 
@@ -262952,7 +262952,7 @@ mov     ax, offset CRP_ITEM_IconRanges_2
 push    ds
 push    ax
 mov     cx, 40
-call    F_SCOPY@
+call    SCOPY@
 xor     power_ctr, power_ctr
 mov     [m_itemmake_item_cost], 0
 xor     _SI_itr, _SI_itr
@@ -263324,7 +263324,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc BU_Apply_Item_Powers far
+proc Battle_Unit_Item_Stats far
 
 hero_slot_idx= word ptr -8
 hero_owner_idx= word ptr -6
@@ -263444,7 +263444,7 @@ push    [word ptr bp+battle_unit]
 push    _SI_item_idx
 nop
 push    cs
-call    near ptr BU_Apply_Item_Enchantments
+call    near ptr Item_Powers_To_Unit_Enchantments
 add     sp, 6
 mov     ax, _SI_item_idx
 mov     dx, size s_ITEM
@@ -263639,7 +263639,7 @@ nop
 push    cs
 
 loc_97704:
-call    near ptr BU_Apply_Item_Attack_Specials
+call    near ptr Item_Powers_To_Attack_Attributes
 add     sp, 6
 
 loc_9770A:
@@ -263814,7 +263814,7 @@ push    [word ptr bp+battle_unit+2]
 push    ax
 nop
 push    cs
-call    near ptr BU_Apply_Item_Attack_Specials
+call    near ptr Item_Powers_To_Attack_Attributes
 add     sp, 6
 
 @@Next_Items:
@@ -263843,13 +263843,13 @@ pop     _SI_item_idx
 mov     sp, bp
 pop     bp
 retf
-endp BU_Apply_Item_Powers
+endp Battle_Unit_Item_Stats
 
 
 
 ; Attributes: bp-based frame
 
-proc BU_Apply_Item_Enchantments far
+proc Item_Powers_To_Unit_Enchantments far
 
 item_enchants= dword ptr -4
 item_idx= word ptr  6
@@ -264363,13 +264363,13 @@ mov     [word ptr es:bx+s_BATTLE_UNIT.item_enchantments], dx
 mov     sp, bp
 pop     bp
 retf
-endp BU_Apply_Item_Enchantments
+endp Item_Powers_To_Unit_Enchantments
 
 
 
 ; Attributes: bp-based frame
 
-proc BU_Apply_Item_Attack_Specials far
+proc Item_Powers_To_Attack_Attributes far
 
 attack_flags= dword ptr  6
 item_idx= word ptr  0Ah
@@ -264585,7 +264585,7 @@ mov     [es:_BX_attack_flags], _CX_attack_flags
 pop     _SI_item_idx
 pop     bp
 retf
-endp BU_Apply_Item_Attack_Specials
+endp Item_Powers_To_Attack_Attributes
 
 
 
@@ -265592,13 +265592,13 @@ push    [word ptr bp+battle_unit]
 push    unit_idx
 nop
 push    cs
-call    near ptr BU_Init_Hero_Unit
+call    near ptr Battle_Unit_Hero_Skill_Stats
 add     sp, 6
 push    [word ptr bp+battle_unit+2]
 push    [word ptr bp+battle_unit]
 push    unit_idx
 push    cs
-call    near ptr BU_Apply_Item_Powers
+call    near ptr Battle_Unit_Item_Stats
 add     sp, 6
 
 loc_988A9:
@@ -266788,7 +266788,7 @@ endp Battle_Unit_Level_Stats
 
 ; Attributes: bp-based frame
 
-proc BU_Init_Hero_Unit far
+proc Battle_Unit_Hero_Skill_Stats far
 
 unit_idx= word ptr  6
 battle_unit= dword ptr  8
@@ -267197,13 +267197,13 @@ pop     _DI_unit_type
 pop     _SI_unit_owner_idx
 pop     bp
 retf
-endp BU_Init_Hero_Unit
+endp Battle_Unit_Hero_Skill_Stats
 
 
 
 ; Attributes: bp-based frame
 
-proc BU_Apply_Battlefield_Effects__WIP far
+proc Battle_Unit_Special_Stats far
 
 Node_Aura_Applies= word ptr -0Ch
 item_idx= word ptr -0Ah
@@ -268407,13 +268407,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp BU_Apply_Battlefield_Effects__WIP
+endp Battle_Unit_Special_Stats
 
 
 
 ; Attributes: bp-based frame
 
-proc NX_Unit_Has_Spell_As_Enchantment_Or_Item_Power far
+proc NIU_Unit_Has_Spell_Enchantment far
 
 enchantments= dword ptr -4
 _unit_idx= word ptr  6
@@ -268472,7 +268472,7 @@ pop     unit_idx
 mov     sp, bp
 pop     bp
 retf
-endp NX_Unit_Has_Spell_As_Enchantment_Or_Item_Power
+endp NIU_Unit_Has_Spell_Enchantment
 
 ends ovr116
 
@@ -269252,7 +269252,7 @@ endp Build_Spellbook
 
 ; Attributes: bp-based frame
 
-proc UU_IDK_turn_to_cast far
+proc UU_IDK_turn_to_cast__STUB far
 
 Mana_Income= word ptr -4
 Spell_Cost= word ptr -2
@@ -269369,7 +269369,7 @@ pop     player_idx
 mov     sp, bp
 pop     bp
 retf
-endp UU_IDK_turn_to_cast
+endp UU_IDK_turn_to_cast__STUB
 
 
 
@@ -270432,7 +270432,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Spell_Name]
 push    ax
@@ -271049,7 +271049,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+spell_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+spell_name]
 push    ax
@@ -271265,12 +271265,12 @@ mov     ax, 41
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 push    [_spellbook_small_seg]
 push    [bp+y]
 push    _DI_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [g_spellbook_mode], 1
 jnz     short loc_9BB23
@@ -271283,7 +271283,7 @@ push    ax
 mov     ax, _DI_x
 add     ax, 13
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9BAF5:
@@ -271301,7 +271301,7 @@ push    ax
 mov     ax, _DI_x
 add     ax, 258
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9BB23:
@@ -271454,7 +271454,7 @@ mov     _DI_x, [bp+x]
 push    [_spellbook_small_seg]
 push    [bp+y]
 push    _DI_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [g_spellbook_mode], 1
 jnz     short loc_9BCB5
@@ -271467,7 +271467,7 @@ push    ax
 mov     ax, _DI_x
 add     ax, 13
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9BC87:
@@ -271485,7 +271485,7 @@ push    ax
 mov     ax, _DI_x
 add     ax, 258
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9BCB5:
@@ -271722,7 +271722,7 @@ mov     ax, 39
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 mov     [bp+itr__PageTurn_Stage], 0
 jmp     loc_9C5D8
@@ -271752,7 +271752,7 @@ push    ax
 mov     ax, [bp+xstart]
 add     ax, 13
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9BEFB:
@@ -271859,7 +271859,7 @@ push    ax
 mov     ax, [bp+xstart]
 add     ax, 258
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9BFF0:
@@ -273145,7 +273145,7 @@ mov     ax, 9
 push    ax
 mov     ax, 15
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9CA83:
@@ -273196,7 +273196,7 @@ mov     ax, 9
 push    ax
 mov     ax, 289
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9CAE9:
@@ -273748,7 +273748,7 @@ mov     ax, 29
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 push    [_screen_seg]
 call    Mark_Block
@@ -273788,7 +273788,7 @@ mov     ax, 9
 push    ax
 mov     ax, 15
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9CFDE:
@@ -273804,7 +273804,7 @@ mov     ax, 9
 push    ax
 mov     ax, 289
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_9D007:
@@ -273891,7 +273891,7 @@ mov     ax, 133
 push    ax
 mov     ax, 149
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [wizlab_wizard_seg]
 call    Reset_Animation_Frame
@@ -273901,14 +273901,14 @@ mov     ax, 75
 push    ax
 mov     ax, 69
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [wizlab_familiar_seg]
 mov     ax, 160
 push    ax
 mov     ax, 190
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [wizlab_blue_column_seg]
 mov     ax, -3
@@ -273983,7 +273983,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 call    Set_Page_On
@@ -274208,7 +274208,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 call    Set_Page_On
@@ -274453,7 +274453,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Description]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [IMG_SBK_Anims@]
 mov     ax, 37
@@ -274501,7 +274501,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [IMG_SBK_Anims@]
 lea     ax, [bp+Spell_Name]
@@ -274615,14 +274615,14 @@ mov     ax, 18
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 
 loc_9D70E:
 call    Set_Page_Off
 nop
 push    cs
-call    near ptr SBK_DrawSpellDecode__STUB
+call    near ptr Learn_Spell_Animation_Decode_Draw
 call    PageFlip_FX
 cmp     [SBK_NewSpellAnim_Stg], 0
 jnz     short loc_9D72A
@@ -274702,7 +274702,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _SI_spellbook_page
 
@@ -274745,7 +274745,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _SI_spellbook_page
 
@@ -274830,7 +274830,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Spell_Name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Spell_Name]
 push    ax
@@ -274880,7 +274880,7 @@ endp Learn_Spell_Animation
 
 ; Attributes: bp-based frame
 
-proc SBK_DrawSpellDecode__STUB far
+proc Learn_Spell_Animation_Decode_Draw far
 
 wtf= word ptr -44h
 
@@ -274894,7 +274894,7 @@ mov     ax, offset TBL_SpellDecode_Rs
 push    ds
 push    ax
 mov     cx, 12
-call    F_SCOPY@
+call    SCOPY@
 lea     ax, [bp+wtf+2Ch]
 push    ss
 push    ax
@@ -274902,7 +274902,7 @@ mov     ax, offset TBL_SpellDecode_Ls
 push    ds
 push    ax
 mov     cx, 12
-call    F_SCOPY@
+call    SCOPY@
 call    Copy_Back_To_Off
 cmp     [g_spellbook_mode], 1
 jnz     short loc_9D9AC
@@ -275089,7 +275089,7 @@ add     ax, 21
 push    ax
 mov     ax, 20
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@JmpDone:
@@ -275136,14 +275136,14 @@ add     ax, 24
 push    ax
 mov     ax, 168
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@Done:
 mov     sp, bp
 pop     bp
 retf
-endp SBK_DrawSpellDecode__STUB
+endp Learn_Spell_Animation_Decode_Draw
 
 
 
@@ -275174,7 +275174,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _SI_itr
 
@@ -275253,7 +275253,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _DI_count
 
@@ -275283,7 +275283,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _DI_count
 
@@ -275375,7 +275375,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _DI_count
 
@@ -275406,7 +275406,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _DI_count
 
@@ -275436,7 +275436,7 @@ endp BigBook_Load_Spell_Descriptions
 
 ; Attributes: bp-based frame
 
-proc Apprentice_Screen__WIP far
+proc Apprentice_Screen far
 
 dogear_left_field= word ptr -8
 dogear_right_field= word ptr -6
@@ -275475,7 +275475,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 call    Set_Page_On
@@ -275801,7 +275801,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _SI_itr
 
@@ -275845,7 +275845,7 @@ mov     cl, 2
 shl     bx, cl
 push    [word ptr (SBK_Descriptions@+2)+bx]
 push    [word ptr SBK_Descriptions@+bx]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 inc     _SI_itr
 
@@ -275880,7 +275880,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Apprentice_Screen__WIP
+endp Apprentice_Screen
 
 
 
@@ -276052,7 +276052,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+spell_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [bp+pict_seg]
 lea     ax, [bp+spell_name]
@@ -276482,7 +276482,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+spell_description]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 push    [bp+pict_seg]
 xor     ax, ax
@@ -276689,7 +276689,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 mov     ax, 4
@@ -279681,7 +279681,7 @@ mov     dx, [word ptr hero_names_table]
 add     dx, ax
 push    [word ptr hero_names_table+2]
 push    dx
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_9FFD6:
@@ -279833,7 +279833,7 @@ mov     dx, [word ptr hero_names_table]
 add     dx, ax
 push    [word ptr hero_names_table+2]
 push    dx
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_A0135:
@@ -281451,7 +281451,7 @@ endp Unit_Base_Level
 
 ; Attributes: bp-based frame
 
-proc Push_Off_Square_With_Message far
+proc Evict_Unit_With_Message far
 
 _unit_idx= word ptr  6
 
@@ -281520,13 +281520,13 @@ pop     flag
 pop     unit_idx
 pop     bp
 retf
-endp Push_Off_Square_With_Message
+endp Evict_Unit_With_Message
 
 
 
 ; Attributes: bp-based frame
 
-proc Evict_Weakest_From_Full_Stack far
+proc Evict_Weakest_Unit far
 
 troops= word ptr -22h
 unit_wp= word ptr -0Eh
@@ -281685,7 +281685,7 @@ jmp     short @@Done
 loc_A0EAC:
 push    [bp+lowest_trooper_idx]
 push    cs
-call    near ptr Push_Off_Square_With_Message
+call    near ptr Evict_Unit_With_Message
 pop     cx
 
 @@Done:
@@ -281694,7 +281694,7 @@ pop     _SI_itr_troops
 mov     sp, bp
 pop     bp
 retf
-endp Evict_Weakest_From_Full_Stack
+endp Evict_Weakest_Unit
 
 ends ovr120
 
@@ -284005,7 +284005,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc CMB_AttackRoll__SEGRAX far
+proc Combat_Roll_Damage_Dealt far
 
 Die_Roll= word ptr -2
 Attack_Strength= word ptr  6
@@ -284087,13 +284087,13 @@ pop     bp
 
 locret_A22FC:
 retf
-endp CMB_AttackRoll__SEGRAX
+endp Combat_Roll_Damage_Dealt
 
 
 
 ; Attributes: bp-based frame
 
-proc CMB_DefenseRoll__SEGRAX far
+proc Combat_Roll_Damage_Blocked far
 
 Defense= word ptr  6
 To_Block= word ptr  8
@@ -284131,7 +284131,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp CMB_DefenseRoll__SEGRAX
+endp Combat_Roll_Damage_Blocked
 
 
 
@@ -286377,7 +286377,7 @@ loc_A3567:
 push    [bp+attack_tohit]
 push    [bp+attack_strength]
 push    cs
-call    near ptr CMB_AttackRoll__SEGRAX
+call    near ptr Combat_Roll_Damage_Dealt
 pop     cx
 pop     cx
 add     [bp+Attack_Damage], ax
@@ -286447,7 +286447,7 @@ loc_A360A:
 push    [bp+defender_toblock]
 push    [bp+defense_special]
 push    cs
-call    near ptr CMB_DefenseRoll__SEGRAX
+call    near ptr Combat_Roll_Damage_Blocked
 pop     cx
 pop     cx
 sub     [bp+Attack_Damage], ax
@@ -286661,7 +286661,7 @@ jnz     short loc_A3823
 push    [bp+defender_toblock]
 push    [bp+defense_special]
 push    cs
-call    near ptr CMB_DefenseRoll__SEGRAX
+call    near ptr Combat_Roll_Damage_Blocked
 pop     cx
 pop     cx
 sub     [bp+Attack_Damage], ax
@@ -289461,7 +289461,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc End_Of_Combat__WIP far
+proc End_Of_Combat far
 
 Buildings_Lost= word ptr -6Eh
 Rare_Foe_Defeated= word ptr -26h
@@ -292147,7 +292147,7 @@ pop     _SI_IDK_unit_idx_bldg_idx
 mov     sp, bp
 pop     bp
 retf
-endp End_Of_Combat__WIP
+endp End_Of_Combat
 
 
 
@@ -292371,7 +292371,7 @@ add     ax, [_scroll_text_height]
 push    ax
 mov     ax, 54
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 nop
 push    cs
@@ -292911,7 +292911,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_CityLost_Msg
 push    ax
@@ -293004,7 +293004,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Msg_String]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_NewRuins_Msg
 push    ax
@@ -293051,7 +293051,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Msg_String]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_A6F67:
@@ -293906,7 +293906,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc Ranged_Attack_Strength far
+proc Total_Ranged_Attack_Strength far
 
 player_idx= word ptr  6
 
@@ -293971,7 +293971,7 @@ pop     amount
 pop     _SI_battle_unit_idx
 pop     bp
 retf
-endp Ranged_Attack_Strength
+endp Total_Ranged_Attack_Strength
 
 
 
@@ -294319,7 +294319,7 @@ endp Update_Move_Map_City_Area_Restrictions
 
 ; Attributes: bp-based frame
 
-proc AI_RestrictToCity__WIP far
+proc Update_Move_Map_City_Perimeter_Restrictions far
 _SI_itr1 = si
 _CX_itr2 = cx
 push    bp
@@ -294406,7 +294406,7 @@ jmp     loc_A79F4
 pop     _SI_itr1
 pop     bp
 retf
-endp AI_RestrictToCity__WIP
+endp Update_Move_Map_City_Perimeter_Restrictions
 
 
 
@@ -294663,7 +294663,7 @@ endp Undeployable_Battle_Units_On_Water
 
 ; Attributes: bp-based frame
 
-proc Get_Player_Mode far
+proc AI_Player_Mode far
 
 enemy_attack_strength= word ptr -0Ah
 own_attack_strength= word ptr -8
@@ -294864,7 +294864,7 @@ pop     itr
 mov     sp, bp
 pop     bp
 retf
-endp Get_Player_Mode
+endp AI_Player_Mode
 
 
 
@@ -295487,7 +295487,7 @@ endp Combat_Grid_Cell_Has_City_Wall
 
 ; Attributes: bp-based frame
 
-proc BU_IsCombatSummon far
+proc Battle_Unit_Is_Summoned_Creature far
 
 battle_unit_idx= word ptr  6
 
@@ -295555,7 +295555,7 @@ jmp     short @@JmpDone
 pop     _SI_unit_type
 pop     bp
 retf
-endp BU_IsCombatSummon
+endp Battle_Unit_Is_Summoned_Creature
 
 
 
@@ -295889,7 +295889,7 @@ endp Battle_Unit_Moves2
 
 ; Attributes: bp-based frame
 
-proc STK_CaptureCity far
+proc Combat_City_Capture far
 
 city_owner_idx= word ptr -2
 troop_count= word ptr  6
@@ -296308,13 +296308,13 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp STK_CaptureCity
+endp Combat_City_Capture
 
 
 
 ; Attributes: bp-based frame
 
-proc Retreat_Check far
+proc AI_Retreat_Check far
 
 Risked_Unit_Count= word ptr -6
 Builder_Count= word ptr -4
@@ -296331,7 +296331,7 @@ mov     [bp+Builder_Count], 0
 mov     [bp+Risked_Unit_Count], 0
 push    [bp+player_idx]
 push    cs
-call    near ptr Get_Player_Mode
+call    near ptr AI_Player_Mode
 pop     cx
 mov     [bp+Safety_Level], ax
 cmp     [bp+Safety_Level], 0
@@ -296433,7 +296433,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Retreat_Check
+endp AI_Retreat_Check
 
 
 
@@ -296987,7 +296987,7 @@ add     ax, _SI_para_height
 add     ax, 10
 push    ax
 push    [message_box_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset COL_ConfirmShadows
 push    ax
@@ -297119,7 +297119,7 @@ loc_A8FD2:
 mov     cx, 26
 
 loc_A8FD5:
-call    F_SCOPY@
+call    SCOPY@
 
 loc_A8FDA:
 push    [_screen_seg]
@@ -297245,7 +297245,7 @@ push    ax
 call    fread
 add     sp, 8
 push    [bp+file_pointer]
-call    _fclose
+call    fclose
 pop     cx
 
 loc_A90CC:
@@ -297475,7 +297475,7 @@ push    ax
 call    fwrite
 add     sp, 8
 push    [bp+file_pointer]
-call    _fclose
+call    fclose
 pop     cx
 mov     [bp+leave_screen], e_ST_TRUE
 
@@ -297598,7 +297598,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -297657,7 +297657,7 @@ add     ax, 52
 push    ax
 mov     ax, 31
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _DI_IDK
 inc     _SI_itr
@@ -297702,7 +297702,7 @@ add     ax, 101
 push    ax
 mov     ax, 31
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _DI_IDK
 inc     _SI_itr
@@ -297736,7 +297736,7 @@ mov     ax, 163
 push    ax
 mov     ax, 31
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _DI_IDK
 mov     bx, [magic_set_ptr]
@@ -297765,7 +297765,7 @@ mov     ax, 174
 push    ax
 mov     ax, 31
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _DI_IDK
 xor     _SI_itr, _SI_itr
@@ -297805,7 +297805,7 @@ add     ax, 52
 push    ax
 mov     ax, 192
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _DI_IDK
 inc     _SI_itr
@@ -297850,7 +297850,7 @@ add     ax, 101
 push    ax
 mov     ax, 192
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _DI_IDK
 inc     _SI_itr
@@ -297871,7 +297871,7 @@ mov     ax, 74
 push    ax
 mov     ax, 192
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [bp+Focused_Control]
 cmp     ax, [loadsave_ok_button]
@@ -297892,7 +297892,7 @@ loc_A95E9:
 push    ax
 
 loc_A95EA:
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset cnst_Settings_0
 push    ax
@@ -298184,7 +298184,7 @@ add     sp, 8
 push    si
 
 loc_A9866:
-call    _fclose
+call    fclose
 pop     cx
 cmp     [magic_set.movement_animations], 1
 jle     short loc_A9879
@@ -298251,7 +298251,7 @@ push    ax
 call    fwrite
 add     sp, 8
 push    si
-call    _fclose
+call    fclose
 pop     cx
 
 @@Done:
@@ -298405,7 +298405,7 @@ mov     ax, 156
 push    ax
 
 loc_A9A4B:
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_A9A53:
@@ -298423,7 +298423,7 @@ mov     ax, 172
 push    ax
 mov     ax, 156
 push    ax
-call    FLIC_Draw
+call    Draw
 
 loc_A9A72:
 add     sp, 6
@@ -298579,7 +298579,7 @@ lea     ax, [bp+temp_string]
 push    ax
 
 loc_A9B82:
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -299072,7 +299072,7 @@ mov     ax, 13
 push    ax
 mov     ax, 156
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_A9FB8:
@@ -299086,7 +299086,7 @@ mov     ax, 172
 push    ax
 mov     ax, 156
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_A9FDA:
@@ -299223,7 +299223,7 @@ mov     ax, 13
 push    ax
 mov     ax, 156
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_AA120:
@@ -299237,7 +299237,7 @@ mov     ax, 172
 push    ax
 mov     ax, 156
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_AA142:
@@ -299773,7 +299773,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 jmp     short loc_AA60A
 
@@ -299815,7 +299815,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+temp_string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -299851,7 +299851,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+temp_string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -300485,7 +300485,7 @@ call    Copy_Back_To_Off
 push    [hire_banner_seg]
 push    _DI_screen_y
 push    _SI_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset cnst_Merchant_Msg_1
 push    ax
@@ -300505,7 +300505,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+item_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+item_name]
 push    ax
@@ -300889,7 +300889,7 @@ push    ax
 mov     ax, _SI_window_x
 add     ax, -25
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 163
 push    ax
@@ -300999,7 +300999,7 @@ push    ax
 mov     ax, _SI_window_x
 add     ax, 29
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset cnst_Hire_Msg_6
 push    ax
@@ -301021,7 +301021,7 @@ push    ax
 mov     ax, _SI_window_x
 add     ax, 221
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [red_button_seg]
 call    Reset_Animation_Frame
@@ -301033,7 +301033,7 @@ push    ax
 mov     ax, _SI_window_x
 add     ax, 221
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [GAME_HeroHireType], 0
 jnz     short loc_AB05E
@@ -301647,7 +301647,7 @@ mov     dx, [word ptr hero_names_table]
 add     dx, ax
 push    [word ptr hero_names_table+2]
 push    dx
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 
 loc_AB5C8:
@@ -301704,7 +301704,7 @@ push    ax
 mov     ax, _SI_start_x
 add     ax, -25
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 163
 push    ax
@@ -304569,7 +304569,7 @@ push    ax
 mov     al, [byte ptr bp+p_spell_name+1]
 cbw
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     al, [byte ptr bp+p_spell_name+1]
 cbw
@@ -304609,7 +304609,7 @@ push    ax
 mov     al, [byte ptr bp+p_spell_name+1]
 cbw
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     al, [byte ptr bp+p_spell_name+1]
 cbw
@@ -304638,7 +304638,7 @@ push    ax
 mov     al, [byte ptr bp+p_spell_name+1]
 cbw
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     al, [byte ptr bp+p_spell_name+1]
 cbw
@@ -304669,7 +304669,7 @@ push    ax
 mov     al, [byte ptr bp+p_spell_name+1]
 cbw
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     al, [byte ptr bp+p_spell_name+1]
 cbw
@@ -308796,14 +308796,14 @@ mov     ax, 33
 push    ax
 mov     ax, 58
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [spell_animation_seg]
 mov     ax, 41
 push    ax
 mov     ax, 68
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -308881,14 +308881,14 @@ mov     ax, 33
 push    ax
 mov     ax, 58
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [spell_animation_seg]
 mov     ax, 41
 push    ax
 mov     ax, 68
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -309361,7 +309361,7 @@ endp Hero_Slot_Types
 
 ; Attributes: bp-based frame
 
-proc Cast_DeathWish far
+proc Cast_Death_Wish far
 
 Units@= word ptr -22h
 item_list_array@= word ptr -10h
@@ -309682,13 +309682,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Cast_DeathWish
+endp Cast_Death_Wish
 
 
 
 ; Attributes: bp-based frame
 
-proc Cast_GreatUnsummoning far
+proc Cast_Great_Unsummoning far
 
 Units@= word ptr -22h
 player_idx= word ptr -10h
@@ -309985,7 +309985,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Cast_GreatUnsummoning
+endp Cast_Great_Unsummoning
 
 
 
@@ -314127,7 +314127,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc Cast_Disenchant far
+proc Combat_Cast_Disenchant far
 
 spells= word ptr -30h
 enemy_player_idx= word ptr -12h
@@ -314369,7 +314369,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg
 push    ax
@@ -314760,7 +314760,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg
 push    ax
@@ -314864,7 +314864,7 @@ add     bx, ax
 push    [es:bx+s_BATTLE_UNIT.cgx]
 nop
 push    cs
-call    near ptr Cast_Dispel_Magic
+call    near ptr Combat_Cast_Dispel
 add     sp, 0Ah
 
 loc_B2139:
@@ -314878,13 +314878,13 @@ pop     _SI_itr1
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Disenchant
+endp Combat_Cast_Disenchant
 
 
 
 ; Attributes: bp-based frame
 
-proc Cast_Dispel_Magic far
+proc Combat_Cast_Dispel far
 
 dispell1_notify_background_seg= word ptr -12h
 enemy_player_idx= word ptr -10h
@@ -315464,7 +315464,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg
 push    ax
@@ -315767,7 +315767,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg
 push    ax
@@ -315941,7 +315941,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg
 push    ax
@@ -316144,7 +316144,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg
 push    ax
@@ -316367,7 +316367,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg
 push    ax
@@ -316462,7 +316462,7 @@ pop     _SI_D_Count
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Dispel_Magic
+endp Combat_Cast_Dispel
 
 
 
@@ -318931,7 +318931,7 @@ push    random_hero
 push    _SI_player_idx
 nop
 push    cs
-call    near ptr WIZ_HireHero
+call    near ptr Hire_Hero
 add     sp, 8
 mov     ax, [_units]
 dec     ax
@@ -319125,7 +319125,7 @@ push    unit_type
 push    player_idx
 nop
 push    cs
-call    near ptr WIZ_HireHero
+call    near ptr Hire_Hero
 add     sp, 8
 mov     ax, [_units]
 dec     ax
@@ -319154,7 +319154,7 @@ endp Cast_Incarnation
 
 ; Attributes: bp-based frame
 
-proc CTY_ChaosRift far
+proc Apply_Chaos_Rift far
 
 Building_List= word ptr -9Ah
 Items= word ptr -52h
@@ -319437,13 +319437,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp CTY_ChaosRift
+endp Apply_Chaos_Rift
 
 
 
 ; Attributes: bp-based frame
 
-proc WIZ_MeteorStorm far
+proc Apply_Meteor_Storm far
 
 Building_List= word ptr -68h
 Unit_List= word ptr -20h
@@ -319728,13 +319728,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp WIZ_MeteorStorm
+endp Apply_Meteor_Storm
 
 
 
 ; Attributes: bp-based frame
 
-proc CTY_StreamOfLife far
+proc Apply_Stream_Of_Life far
 
 Unit_List= word ptr -14h
 Unit_Count= word ptr -2
@@ -319807,13 +319807,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp CTY_StreamOfLife
+endp Apply_Stream_Of_Life
 
 
 
 ; Attributes: bp-based frame
 
-proc WIZ_HireHero far
+proc Hire_Hero far
 
 itr= word ptr -2
 player_idx= word ptr  6
@@ -319963,7 +319963,7 @@ mov     dx, size s_OWNED_HERO
 imul    dx
 add     ax, offset _players.Heroes.name
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, _DI_unit_type_idx
 mov     cl, 4
@@ -320151,7 +320151,7 @@ pop     _SI_player_idx
 mov     sp, bp
 pop     bp
 retf
-endp WIZ_HireHero
+endp Hire_Hero
 
 
 
@@ -320303,7 +320303,7 @@ push    [bp+hero_slot_idx]
 push    [bp+unit_type]
 push    player_idx
 push    cs
-call    near ptr WIZ_HireHero
+call    near ptr Hire_Hero
 add     sp, 8
 mov     ax, player_idx
 mov     dx, size s_WIZARD
@@ -320449,7 +320449,7 @@ push    [bp+hero_slot_idx]
 push    [bp+unit_type]
 push    player_idx
 push    cs
-call    near ptr WIZ_HireHero
+call    near ptr Hire_Hero
 add     sp, 8
 mov     ax, [_units]
 dec     ax
@@ -321451,7 +321451,7 @@ endp Cast_Plane_Shift
 
 ; Attributes: bp-based frame
 
-proc WIZ_GreatWasting far
+proc Apply_Great_Wasting far
 
 UU_Array2@= word ptr -10h
 UU_Array1@= word ptr -0Eh
@@ -321637,13 +321637,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp WIZ_GreatWasting
+endp Apply_Great_Wasting
 
 
 
 ; Attributes: bp-based frame
 
-proc CTY_GaiasBlessing far
+proc Apply_Gaias_Blessing far
 
 XPos= word ptr -4
 Plane= word ptr -2
@@ -321813,13 +321813,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp CTY_GaiasBlessing
+endp Apply_Gaias_Blessing
 
 
 
 ; Attributes: bp-based frame
 
-proc WIZ_Armageddon far
+proc Apply_Armageddon far
 
 Terrain_Type= word ptr -0Eh
 Plane= word ptr -0Ch
@@ -322024,7 +322024,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp WIZ_Armageddon
+endp Apply_Armageddon
 
 
 
@@ -322267,7 +322267,7 @@ endp Cast_Floating_Island
 
 ; Attributes: bp-based frame
 
-proc CTY_NightshadeDispel far
+proc Apply_Nightshade_Dispel far
 
 Spell_Index= word ptr -0Ah
 City_Enchants_Pointer= dword ptr -8
@@ -322411,13 +322411,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp CTY_NightshadeDispel
+endp Apply_Nightshade_Dispel
 
 
 
 ; Attributes: bp-based frame
 
-proc Cast_Lycanthropy far
+proc Cast_Lycantrophy far
 
 status= word ptr -0Ch
 scsv5= word ptr -0Ah
@@ -322696,7 +322696,7 @@ pop     _SI_return_value
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Lycanthropy
+endp Cast_Lycantrophy
 
 
 
@@ -324069,7 +324069,7 @@ endp Wall_Rise
 
 ; Attributes: bp-based frame
 
-proc CMB_CounterMessage__STUB far
+proc Combat_Spell_Counter_Message far
 
 Temp_String= byte ptr -18h
 Hero_Slot= word ptr -4
@@ -324420,7 +324420,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Temp_String]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+Temp_String]
 push    ax
@@ -324471,13 +324471,13 @@ pop     caster_idx
 mov     sp, bp
 pop     bp
 retf
-endp CMB_CounterMessage__STUB
+endp Combat_Spell_Counter_Message
 
 
 
 ; Attributes: bp-based frame
 
-proc WIZ_DispelAttempt__STUB far
+proc Combat_Spell_Dispel_Attempt far
 
 Target_Number= word ptr -4
 Dispel_Total= word ptr -2
@@ -324538,7 +324538,7 @@ pop     _SI_dispel_strength
 mov     sp, bp
 pop     bp
 retf
-endp WIZ_DispelAttempt__STUB
+endp Combat_Spell_Dispel_Attempt
 
 
 
@@ -324600,7 +324600,7 @@ endp Animate_Cracks_Call
 
 ; Attributes: bp-based frame
 
-proc TILE_BoltFromAbove far
+proc Combat_Spell_Animation_Bolt far
 
 sw_spell_idx= word ptr -0Eh
 cgy_add= word ptr -0Ch
@@ -324825,7 +324825,7 @@ pop     _SI_cgx
 mov     sp, bp
 pop     bp
 retf
-endp TILE_BoltFromAbove
+endp Combat_Spell_Animation_Bolt
 
 jt_bolt_spells dw spl_Ice_Bolt,spl_Fire_Bolt,spl_Fireball,spl_Doom_Bolt
 dw offset jt_spl_Ice_Bolt
@@ -324836,7 +324836,7 @@ dw offset jt_spl_Doom_Bolt
 
 ; Attributes: bp-based frame
 
-proc Combat_Spell_Animation_Generic__WIP far
+proc Combat_Spell_Animation_Default far
 
 screen_y= word ptr -6
 screen_x= word ptr -4
@@ -324919,13 +324919,13 @@ pop     _SI_frame
 mov     sp, bp
 pop     bp
 retf
-endp Combat_Spell_Animation_Generic__WIP
+endp Combat_Spell_Animation_Default
 
 
 
 ; Attributes: bp-based frame
 
-proc BU_Teleport far
+proc Battle_Unit_Teleport far
 
 Frame_Speed= word ptr -10h
 Sound_Data_Seg= word ptr -0Eh
@@ -325203,13 +325203,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp BU_Teleport
+endp Battle_Unit_Teleport
 
 
 
 ; Attributes: bp-based frame
 
-proc BU_TunnelTo far
+proc Battle_Unit_Tunnel far
 
 Sound_Data_Seg= word ptr -0Eh
 Origin_Y= word ptr -0Ch
@@ -325512,7 +325512,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp BU_TunnelTo
+endp Battle_Unit_Tunnel
 
 
 
@@ -326767,7 +326767,7 @@ endp Vortex_Move_And_Attack
 
 ; Attributes: bp-based frame
 
-proc Cast_Call_Chaos__WIP far
+proc Cast_Call_Chaos far
 
 Y_Pos_Array= word ptr -13Ch
 X_Pos_Array= word ptr -0F4h
@@ -326821,7 +326821,7 @@ push    ax
 push    [bp+player_idx]
 nop
 push    cs
-call    near ptr Apply_Call_Chaos__WIP
+call    near ptr Apply_Call_Chaos
 pop     cx
 pop     cx
 xor     ax, ax
@@ -327034,7 +327034,7 @@ push    ax
 push    [bp+player_idx]
 nop
 push    cs
-call    near ptr Apply_Call_Chaos__WIP
+call    near ptr Apply_Call_Chaos
 pop     cx
 pop     cx
 call    Set_Page_Off
@@ -327267,13 +327267,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Call_Chaos__WIP
+endp Cast_Call_Chaos
 
 
 
 ; Attributes: bp-based frame
 
-proc Apply_Call_Chaos__WIP far
+proc Apply_Call_Chaos far
 
 resist_fails= word ptr -8
 damage_types= word ptr -6
@@ -327474,7 +327474,7 @@ pop     _SI_battle_unit_idx
 mov     sp, bp
 pop     bp
 retf
-endp Apply_Call_Chaos__WIP
+endp Apply_Call_Chaos
 
 off_B8AB5 dw offset loc_B8993
 dw offset loc_B8996
@@ -327521,7 +327521,7 @@ mov     ax, 10
 push    ax
 mov     ax, 16
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 call    Set_Page_On
@@ -328124,7 +328124,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+temp_string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -328214,7 +328214,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+temp_string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -328277,7 +328277,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+temp_string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -329622,7 +329622,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+temp_string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+temp_string]
 push    ax
@@ -329689,7 +329689,7 @@ endp Fizzle_Notification
 
 ; Attributes: bp-based frame
 
-proc Cast_Spell_City_Enchantment_Animation_Load_Music far
+proc Load_City_Enchantment_Music far
 
 spell_idx= word ptr  6
 good_bad= word ptr  8
@@ -329807,7 +329807,7 @@ pop     _DI_spell_idx
 pop     _SI_good_bad
 pop     bp
 retf
-endp Cast_Spell_City_Enchantment_Animation_Load_Music
+endp Load_City_Enchantment_Music
 
 
 
@@ -330583,7 +330583,7 @@ endp Calculate_Dispel_Difficulty
 
 ; Attributes: bp-based frame
 
-proc Overland_Cast_Disenchant far
+proc Cast_Disenchant far
 
 spells= word ptr -54h
 test_bit= dword ptr -14h
@@ -330926,7 +330926,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg_2
 push    ax
@@ -331267,7 +331267,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset GUI_NearMsgString
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset cnst_Dispel_Msg_2
 push    ax
@@ -331487,7 +331487,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Overland_Cast_Disenchant
+endp Cast_Disenchant
 
 
 
@@ -331714,7 +331714,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+spell_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     [bp+itr], 0
 jmp     loc_BAD73
@@ -334259,7 +334259,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+spell_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+spell_name]
 push    ax
@@ -334783,7 +334783,7 @@ push    [bp+wp]
 push    [bp+wy]
 push    [bp+spell_target_idx]
 push    cs
-call    near ptr Overland_Cast_Disenchant
+call    near ptr Cast_Disenchant
 add     sp, 0Ah
 
 loc_BC968:
@@ -335248,7 +335248,7 @@ imul    dx
 mov     dx, strings_seg
 add     dx, ax
 push    dx
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset aThe_0
 push    ax
@@ -335485,7 +335485,7 @@ push    ax
 mov     ax, _SI_x_start
 add     ax, -4
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 mov     dx, 100
@@ -335689,7 +335689,7 @@ mov     ax, _SI_x_start
 add     ax, [_xtra_mana_pos]
 add     ax, 5
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Reset_Window
 pop     _DI_y_start
@@ -336046,7 +336046,7 @@ push    ax
 mov     ax, _SI_x_start
 add     ax, -4
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 mov     dx, 100
@@ -336250,7 +336250,7 @@ mov     ax, _SI_x_start
 add     ax, [_xtra_mana_pos]
 add     ax, 5
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Reset_Window
 pop     _DI_y_start
@@ -336624,7 +336624,7 @@ endp Combat_Spellbook_Mana_Adder_Screen
 
 ; Attributes: bp-based frame
 
-proc Spell_Target_Global_Enchantment_Screen_Load far
+proc Load_Global_Enchantment_Screen far
 
 x_start= word ptr -4
 itr1= word ptr -2
@@ -336949,13 +336949,13 @@ pop     _SI_itr2
 mov     sp, bp
 pop     bp
 retf
-endp Spell_Target_Global_Enchantment_Screen_Load
+endp Load_Global_Enchantment_Screen
 
 
 
 ; Attributes: bp-based frame
 
-proc Spell_Target_Global_Enchantment_Screen_Draw far
+proc Draw_Global_Enchantment_Screen far
 
 string= byte ptr -24h
 colors= byte ptr -10h
@@ -337024,7 +337024,7 @@ push    dx
 mov     ax, [bp+x_start]
 add     ax, 73
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_BDC57:
@@ -337065,7 +337065,7 @@ shl     bx, 1
 push    [lilwiz_gem_segs+bx]
 push    [bp+y]
 push    [bp+x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_BDCEB
 
@@ -337092,7 +337092,7 @@ dec     ax
 push    ax
 
 loc_BDCE3:
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_BDCEB:
@@ -337163,7 +337163,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -337267,7 +337267,7 @@ push    dx
 mov     ax, [bp+x_start]
 add     ax, 73
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_BDE63:
@@ -337306,13 +337306,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Spell_Target_Global_Enchantment_Screen_Draw
+endp Draw_Global_Enchantment_Screen
 
 
 
 ; Attributes: bp-based frame
 
-proc Spell_Target_Global_Enchantment_Screen far
+proc Global_Enchantment_Screen far
 
 fields= word ptr -38h
 bot_arrow_fields= word ptr -20h
@@ -337347,7 +337347,7 @@ mov     [_ce_bldg_idx], e_ST_FALSE
 mov     [SBK_Spell_Index], _DI_spell_idx
 push    _DI_spell_idx
 push    cs
-call    near ptr Spell_Target_Global_Enchantment_Screen_Load
+call    near ptr Load_Global_Enchantment_Screen
 pop     cx
 mov     ax, [ovl_ench_cnt]
 sub     ax, [ovl_ench_list_cnt__ovr136]
@@ -337830,7 +337830,7 @@ cmp     [_osc_leave_screen], e_ST_FALSE
 jnz     short loc_BE2DE
 call    Set_Page_Off
 push    cs
-call    near ptr Spell_Target_Global_Enchantment_Screen_Draw
+call    near ptr Draw_Global_Enchantment_Screen
 call    PageFlip_FX
 
 loc_BE2DE:
@@ -337865,7 +337865,7 @@ push    [bp+player_idx]
 push    [bp+field_idx]
 nop
 push    cs
-call    near ptr Spell_Target_Global_Enchantment_Disjunct__WIP
+call    near ptr Global_Enchantment_Disjunct__WIP
 jmp     short loc_BE339
 
 loc_BE32A:
@@ -337875,7 +337875,7 @@ push    [bp+player_idx]
 push    [bp+field_idx]
 nop
 push    cs
-call    near ptr Spell_Target_Global_Enchantment_Bind__WIP
+call    near ptr Global_Enchantment_Bind__WIP
 
 loc_BE339:
 add     sp, 8
@@ -337891,13 +337891,13 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Spell_Target_Global_Enchantment_Screen
+endp Global_Enchantment_Screen
 
 
 
 ; Attributes: bp-based frame
 
-proc Spell_Target_Global_Enchantment_Bind__WIP far
+proc Global_Enchantment_Bind__WIP far
 
 string= byte ptr -26h
 spell_idx= word ptr -12h
@@ -338078,7 +338078,7 @@ push    ax
 loc_BE4E3:
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -338106,7 +338106,7 @@ mov     [bp+input_field_idx], ax
 call    Mark_Time
 call    Set_Page_Off
 push    cs
-call    near ptr Spell_Target_Global_Enchantment_Screen_Draw
+call    near ptr Draw_Global_Enchantment_Screen
 cmp     _SI_itr, 23
 jle     short loc_BE53F
 mov     [_osc_need_target_flag], e_ST_FALSE
@@ -338185,7 +338185,7 @@ mov     ax, [bp+y]
 dec     ax
 push    ax
 push    [bp+IDK_x]
-call    FLIC_Draw
+call    Draw
 jmp     short loc_BE61E
 
 loc_BE5FC:
@@ -338231,13 +338231,13 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Spell_Target_Global_Enchantment_Bind__WIP
+endp Global_Enchantment_Bind__WIP
 
 
 
 ; Attributes: bp-based frame
 
-proc Spell_Target_Global_Enchantment_Disjunct__WIP far
+proc Global_Enchantment_Disjunct__WIP far
 
 spell_idx= word ptr -10h
 input_field_idx= word ptr -0Eh
@@ -338400,7 +338400,7 @@ mov     [bp+input_field_idx], ax
 call    Mark_Time
 call    Set_Page_Off
 push    cs
-call    near ptr Spell_Target_Global_Enchantment_Screen_Draw
+call    near ptr Draw_Global_Enchantment_Screen
 cmp     _SI_itr, 10
 jle     short loc_BE7C3
 mov     [_osc_need_target_flag], e_ST_FALSE
@@ -338446,7 +338446,7 @@ push    ax
 mov     ax, [bp+x]
 add     ax, -4
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    PageFlip_FX
 mov     ax, 2
@@ -338470,7 +338470,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Spell_Target_Global_Enchantment_Disjunct__WIP
+endp Global_Enchantment_Disjunct__WIP
 
 ends ovr136
 
@@ -338545,7 +338545,7 @@ mov     ax, 42
 push    ax
 mov     ax, 30
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 push    [_screen_seg]
@@ -338703,7 +338703,7 @@ push    ax
 mov     ax, _DI_start_x
 add     ax, 55
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_start_y
 add     ax, 105
@@ -338751,7 +338751,7 @@ push    ax
 mov     ax, _DI_start_x
 add     ax, 64
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 16
 push    ax
@@ -338997,7 +338997,7 @@ endp Summon_Animation
 
 ; Attributes: bp-based frame
 
-proc Cast_Spell_City_Enchantment_Animation_Load far
+proc Load_City_Enchantment_Anim far
 
 string= byte ptr -1Ah
 spell_idx= word ptr  6
@@ -339024,7 +339024,7 @@ mov     ax, 38
 push    ax
 mov     ax, 53
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, 17
 push    ax
@@ -339073,7 +339073,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -339148,7 +339148,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -339176,13 +339176,13 @@ pop     _SI_player_idx
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Spell_City_Enchantment_Animation_Load
+endp Load_City_Enchantment_Anim
 
 
 
 ; Attributes: bp-based frame
 
-proc Cast_Spell_City_Enchantment_Animation_Draw far
+proc Draw_City_Enchantment_Anim far
 
 y_start= word ptr -4
 x_start= word ptr -2
@@ -339382,13 +339382,13 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Spell_City_Enchantment_Animation_Draw
+endp Draw_City_Enchantment_Anim
 
 
 
 ; Attributes: bp-based frame
 
-proc Cast_Spell_City_Enchantment_Animation_1__WIP far
+proc City_Enchantment_Anim_1__WIP far
 
 sw_spell_idx= word ptr -8
 good_bad= word ptr -6
@@ -339488,7 +339488,7 @@ loc_BF102:
 push    [bp+player_idx]
 push    _DI_spell_idx
 push    cs
-call    near ptr Cast_Spell_City_Enchantment_Animation_Load
+call    near ptr Load_City_Enchantment_Anim
 pop     cx
 pop     cx
 push    [_screen_seg]
@@ -339505,12 +339505,12 @@ add     sp, 6
 mov     [_osc_need_target_flag], e_ST_FALSE
 call    Set_Page_Off
 push    cs
-call    near ptr Cast_Spell_City_Enchantment_Animation_Draw
+call    near ptr Draw_City_Enchantment_Anim
 call    Copy_Off_To_Page4
 mov     [_osc_need_target_flag], e_ST_TRUE
 call    Set_Page_Off
 push    cs
-call    near ptr Cast_Spell_City_Enchantment_Animation_Draw
+call    near ptr Draw_City_Enchantment_Anim
 mov     [_osc_need_target_flag], e_ST_FALSE
 cmp     [magic_set.spell_animations], e_ST_FALSE
 jnz     short loc_BF162
@@ -339574,7 +339574,7 @@ call    j_Spell_Animation_Load_Sound_Effect__WIP
 pop     cx
 call    Set_Page_Off
 push    cs
-call    near ptr Cast_Spell_City_Enchantment_Animation_Draw
+call    near ptr Draw_City_Enchantment_Anim
 call    Copy_Off_To_Back
 db 83h,3Eh,32h,91h,0FFh ; <BAD>cmp     [SND_SpellCast@], e_ST_UNDEFINED
 jz      short loc_BF214
@@ -339612,7 +339612,7 @@ cmp     _SI_itr, 5
 jg      short loc_BF219
 call    Set_Page_Off
 push    cs
-call    near ptr Cast_Spell_City_Enchantment_Animation_Draw
+call    near ptr Draw_City_Enchantment_Anim
 call    PageFlip_FX
 mov     [SND_SpellCast@], e_ST_UNDEFINED
 jmp     short loc_BF275
@@ -339624,7 +339624,7 @@ jmp     short loc_BF270
 loc_BF261:
 call    Set_Page_Off
 push    cs
-call    near ptr Cast_Spell_City_Enchantment_Animation_Draw
+call    near ptr Draw_City_Enchantment_Anim
 call    PageFlip_FX
 inc     _SI_itr
 
@@ -339644,7 +339644,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Spell_City_Enchantment_Animation_1__WIP
+endp City_Enchantment_Anim_1__WIP
 
 word_BF28F dw    1Ch,   25h,   92h,   94h
 dw    99h,  0A3h,  0CBh,  0D6h
@@ -339660,7 +339660,7 @@ dw offset loc_BF0C2
 
 ; Attributes: bp-based frame
 
-proc Cast_Spell_City_Enchantment_Animation_2__WIP far
+proc City_Enchantment_Anim_2__WIP far
 
 y2= word ptr -0Ah
 y1= word ptr -8
@@ -339694,7 +339694,7 @@ mov     [_ce_bldg_idx], bt_NONE
 mov     [_page_flip_effect], 3
 call    Set_Page_Off
 push    cs
-call    near ptr Cast_Spell_City_Enchantment_Animation_Draw
+call    near ptr Draw_City_Enchantment_Anim
 call    PageFlip_FX
 cmp     _DI_spell_idx, spl_Earthquake
 jz      short loc_BF306
@@ -339795,7 +339795,7 @@ mov     [_temp_sint_4], ax
 call    Mark_Time
 call    Set_Page_Off
 push    cs
-call    near ptr Cast_Spell_City_Enchantment_Animation_Draw
+call    near ptr Draw_City_Enchantment_Anim
 call    PageFlip_FX
 mov     ax, 2
 push    ax
@@ -339826,7 +339826,7 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp Cast_Spell_City_Enchantment_Animation_2__WIP
+endp City_Enchantment_Anim_2__WIP
 
 
 
@@ -340107,7 +340107,7 @@ push    ax
 mov     ax, _SI_start_x
 add     ax, 12
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_SBK_Anims@]
 push    [GAME_MP_SpellVar_2]
@@ -340139,7 +340139,7 @@ add     sp, 6
 push    [diplomacy_mirror_seg]
 push    _DI_start_y
 push    _SI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     @@JmpDone
 
@@ -340153,7 +340153,7 @@ push    ax
 mov     ax, _SI_start_x
 add     ax, 12
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [ge_anim_moodwiz_seg]
 call    Reset_Animation_Frame
@@ -340165,12 +340165,12 @@ push    ax
 mov     ax, _SI_start_x
 add     ax, 12
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [diplomacy_mirror_seg]
 push    _DI_start_y
 push    _SI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     @@JmpDone
 
@@ -340184,7 +340184,7 @@ push    ax
 mov     ax, _SI_start_x
 add     ax, 10
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [IMG_SBK_Anims@]
 push    [GAME_MP_SpellVar_2]
@@ -340219,7 +340219,7 @@ add     sp, 6
 push    [diplomacy_mirror_seg]
 push    _DI_start_y
 push    _SI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short @@JmpDone
 
@@ -340227,7 +340227,7 @@ loc_BF7DB:
 push    [diplomacy_mirror_seg]
 push    _DI_start_y
 push    _SI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [spell_animation_seg]
 mov     ax, _DI_start_y
@@ -340236,7 +340236,7 @@ push    ax
 mov     ax, _SI_start_x
 add     ax, 10
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [SBK_Spell_Index]
 mov     dx, size s_SPELL_DATA
@@ -340300,7 +340300,7 @@ add     sp, 6
 push    [diplomacy_mirror_seg]
 push    _DI_start_y
 push    _SI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [spell_animation_seg]
 mov     ax, _DI_start_y
@@ -340309,7 +340309,7 @@ push    ax
 mov     ax, _SI_start_x
 add     ax, 10
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [SBK_Spell_Index]
 mov     dx, size s_SPELL_DATA
@@ -340654,7 +340654,7 @@ push    ax
 mov     ax, [bp+x_start]
 add     ax, -5
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -340710,7 +340710,7 @@ shl     bx, 1
 push    [(lilwiz_gem_segs+2)+bx]
 push    [bp+y]
 push    [bp+x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_BFC4D
 
@@ -340735,7 +340735,7 @@ push    ax
 
 loc_BFC42:
 push    [bp+x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_BFC4D:
@@ -341035,7 +341035,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+string]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+string]
 push    ax
@@ -341952,7 +341952,7 @@ loc_C0645:
 push    [spell_animation_seg]
 push    [bp+y]
 push    [bp+x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_C0657:
@@ -342037,7 +342037,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 mov     ax, [m_magic_winner_idx]
@@ -342201,7 +342201,7 @@ mov     ax, 68
 push    ax
 mov     ax, 61
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [_osc_anim_ctr]
 cwd
@@ -342216,7 +342216,7 @@ push    [spellose_sphere_seg]
 mov     ax, 34
 push    ax
 push    [bp+start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     loc_C0C0E
 
@@ -342236,7 +342236,7 @@ push    [spellose_sphere_seg]
 mov     ax, 34
 push    ax
 push    [bp+start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     [bp+x], 61
 mov     ax, [bp+y1]
@@ -342617,7 +342617,7 @@ push    [spellose_wizard_sphere_seg]
 mov     ax, 34
 push    ax
 push    [bp+start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_C0C0E:
@@ -342626,7 +342626,7 @@ mov     ax, 160
 push    ax
 mov     ax, 190
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     _DI_itr
 pop     max_shear
@@ -343052,7 +343052,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 call    Set_Page_On
@@ -343103,7 +343103,7 @@ xor     ax, ax
 push    ax
 mov     ax, 90
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [_osc_anim_ctr], 6
 jg      short loc_C1060
@@ -343169,7 +343169,7 @@ mov     ax, 75
 push    ax
 mov     ax, 69
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, [_num_players]
 dec     ax
@@ -343191,7 +343191,7 @@ mov     ax, 55
 push    ax
 mov     ax, 95
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@JmpDone:
@@ -343206,7 +343206,7 @@ mov     ax, 75
 push    ax
 mov     ax, 69
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@Done:
@@ -343584,7 +343584,7 @@ call    Copy_Back_To_Off
 push    [undead_bk_seg]
 push    _SI_y_start
 push    _DI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, _SI_y_start
 add     ax, 109
@@ -343629,7 +343629,7 @@ add     sp, 6
 push    [undead_ms_seg]
 push    _SI_y_start
 push    _DI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [undead_figure_seg]
 mov     ax, [_osc_anim_ctr]
@@ -343651,12 +343651,12 @@ loc_C1514:
 push    [undead_rm_seg]
 push    _SI_y_start
 push    _DI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [undead_fm_seg]
 push    _SI_y_start
 push    _DI_start_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    [undead_figure_seg]
 mov     ax, _SI_y_start
@@ -343665,7 +343665,7 @@ push    ax
 mov     ax, _DI_start_x
 add     ax, 78
 push    ax
-call    FLIC_Draw
+call    Draw
 
 loc_C1545:
 add     sp, 6
@@ -349217,7 +349217,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+city_name]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 lea     ax, [bp+city_name]
 push    ax
@@ -349820,7 +349820,7 @@ endp Players_Apply_Magic_Power
 
 ; Attributes: bp-based frame
 
-proc Players_Apply_Upkeeps far
+proc Players_Apply_Upkeeps__WIP far
 
 excess_foods= word ptr -26h
 mana_upkeeps= word ptr -1Ah
@@ -350099,7 +350099,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp Players_Apply_Upkeeps
+endp Players_Apply_Upkeeps__WIP
 
 
 
@@ -350622,7 +350622,7 @@ push    _SI_mana_upkeep
 push    _DI_player_idx
 nop
 push    cs
-call    near ptr WIZ_RemoveUEs
+call    near ptr Remove_Unit_Enchantments_For_Upkeep
 pop     cx
 pop     cx
 mov     _SI_mana_upkeep, ax
@@ -350634,7 +350634,7 @@ push    _SI_mana_upkeep
 push    _DI_player_idx
 nop
 push    cs
-call    near ptr WIZ_RemoveCEs
+call    near ptr Remove_City_Enchantments_For_Upkeep
 pop     cx
 pop     cx
 mov     _SI_mana_upkeep, ax
@@ -350646,7 +350646,7 @@ push    _SI_mana_upkeep
 push    _DI_player_idx
 nop
 push    cs
-call    near ptr WIZ_RemoveGEs
+call    near ptr Remove_Overland_Enchantments_For_Upkeep
 pop     cx
 pop     cx
 mov     _SI_mana_upkeep, ax
@@ -350902,7 +350902,7 @@ endp WIZ_DisbandSummons
 
 ; Attributes: bp-based frame
 
-proc WIZ_RemoveCEs far
+proc Remove_City_Enchantments_For_Upkeep far
 
 Channeler_Divisor= word ptr -0Ah
 Enchants_Pointer= dword ptr -8
@@ -351016,13 +351016,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp WIZ_RemoveCEs
+endp Remove_City_Enchantments_For_Upkeep
 
 
 
 ; Attributes: bp-based frame
 
-proc WIZ_RemoveGEs far
+proc Remove_Overland_Enchantments_For_Upkeep far
 
 Channeler_Divisor= word ptr -6
 Enchantment_Pointer= word ptr -4
@@ -351096,13 +351096,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp WIZ_RemoveGEs
+endp Remove_Overland_Enchantments_For_Upkeep
 
 
 
 ; Attributes: bp-based frame
 
-proc WIZ_RemoveUEs far
+proc Remove_Unit_Enchantments_For_Upkeep far
 
 Channeler_Divisor= word ptr -8
 UU_Local_Offset= word ptr -6
@@ -351252,13 +351252,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp WIZ_RemoveUEs
+endp Remove_Unit_Enchantments_For_Upkeep
 
 
 
 ; Attributes: bp-based frame
 
-proc sub_C538E far
+proc Human_Gold_Upkeep_Shortfall__NIU far
 
 var_2= word ptr -2
 
@@ -351321,13 +351321,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp sub_C538E
+endp Human_Gold_Upkeep_Shortfall__NIU
 
 
 
 ; Attributes: bp-based frame
 
-proc sub_C53FA far
+proc Human_Mana_Upkeep_Shortfall__NIU far
 push    bp
 mov     bp, sp
 push    si
@@ -351366,7 +351366,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp sub_C53FA
+endp Human_Mana_Upkeep_Shortfall__NIU
 
 
 
@@ -351427,7 +351427,7 @@ mov     dx, 20
 imul    dx
 add     ax, offset MSG_CityLost_Names
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     al, [MSG_CityLost_Count]
 inc     al
@@ -353882,7 +353882,7 @@ endp Heal_All_Units
 
 ; Attributes: bp-based frame
 
-proc Diplomacy_Growth_For_Enchantments__WIP far
+proc Diplomacy_Growth_For_Enchantments far
 _SI_itr_players = si
 push    bp
 mov     bp, sp
@@ -354239,7 +354239,7 @@ jmp     loc_C68D8
 pop     _SI_itr_players
 pop     bp
 retf
-endp Diplomacy_Growth_For_Enchantments__WIP
+endp Diplomacy_Growth_For_Enchantments
 
 
 
@@ -355739,7 +355739,7 @@ endp Make_Road_Enchanted
 
 ; Attributes: bp-based frame
 
-proc empty_fxn_o142p03 far
+proc o142p03_empty_function far
 
 wx= word ptr  6
 wy= word ptr  8
@@ -355749,7 +355749,7 @@ push    bp
 mov     bp, sp
 pop     bp
 retf
-endp empty_fxn_o142p03
+endp o142p03_empty_function
 
 
 
@@ -355853,7 +355853,7 @@ push    [bp+city_wp]
 push    [bp+city_area_square_wy]
 push    _DI_city_area_square_wx
 push    cs
-call    near ptr empty_fxn_o142p03
+call    near ptr o142p03_empty_function
 add     sp, 6
 inc     [bp+city_area_x]
 
@@ -359396,7 +359396,7 @@ endp Generate_Mercenaries
 
 ; Attributes: bp-based frame
 
-proc LD_MAP_TFUnk40_Eval far
+proc Record_Unknown_40H_Squares far
 
 wy= word ptr -4
 wx= word ptr -2
@@ -359470,7 +359470,7 @@ jl      short loc_C9398
 mov     sp, bp
 pop     bp
 retf
-endp LD_MAP_TFUnk40_Eval
+endp Record_Unknown_40H_Squares
 
 
 
@@ -360000,7 +360000,7 @@ mov     [_players.Astr.Spell_Research+bx], ax
 push    _SI_itr
 nop
 push    cs
-call    near ptr WIZ_Get_Nation_Size
+call    near ptr Empire_Population_Points
 pop     cx
 push    ax
 mov     ax, _SI_itr
@@ -360567,7 +360567,7 @@ endp Astrologer_Research
 
 ; Attributes: bp-based frame
 
-proc WIZ_Get_Nation_Size far
+proc Empire_Population_Points far
 
 player_idx= word ptr  6
 
@@ -360613,7 +360613,7 @@ jmp     short $+2
 pop     _SI_empire_population
 pop     bp
 retf
-endp WIZ_Get_Nation_Size
+endp Empire_Population_Points
 
 
 
@@ -361144,7 +361144,7 @@ endp City_Rebel_Count
 
 ; Attributes: bp-based frame
 
-proc Compute_Base_Map_Square_Values far
+proc Compute_Base_Values_For_Map_Square far
 
 city_idx= word ptr -0Eh
 itr= word ptr -0Ch
@@ -361889,7 +361889,7 @@ pop     _SI_curr_wx
 mov     sp, bp
 pop     bp
 retf
-endp Compute_Base_Map_Square_Values
+endp Compute_Base_Values_For_Map_Square
 
 
 
@@ -362280,7 +362280,7 @@ endp City_Remove_Road
 
 ; Attributes: bp-based frame
 
-proc CTY_Food_Breakdown far
+proc City_Food_Breakdown far
 
 Farmed_Food_Total= word ptr -8
 Tile_Food= word ptr -6
@@ -362656,13 +362656,13 @@ pop     city_idx
 mov     sp, bp
 pop     bp
 retf
-endp CTY_Food_Breakdown
+endp City_Food_Breakdown
 
 
 
 ; Attributes: bp-based frame
 
-proc CTY_Gold_Breakdown far
+proc City_Gold_Breakdown far
 
 Tile_Ys= word ptr -74h
 Tile_Xs= word ptr -42h
@@ -363257,13 +363257,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp CTY_Gold_Breakdown
+endp City_Gold_Breakdown
 
 
 
 ; Attributes: bp-based frame
 
-proc CTY_Prod_Breakdown far
+proc City_Production_Breakdown far
 
 Tile_Ys= word ptr -78h
 Tile_Xs= word ptr -46h
@@ -363766,13 +363766,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp CTY_Prod_Breakdown
+endp City_Production_Breakdown
 
 
 
 ; Attributes: bp-based frame
 
-proc CTY_Rsrc_Breakdown far
+proc City_Research_Breakdown far
 
 City_Owner= word ptr -4
 Loop_Var= word ptr -2
@@ -363903,13 +363903,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp CTY_Rsrc_Breakdown
+endp City_Research_Breakdown
 
 
 
 ; Attributes: bp-based frame
 
-proc CTY_Pwr_Breakdown far
+proc City_Power_Breakdown far
 
 Tile_Ys= word ptr -7Ah
 Tile_Xs= word ptr -48h
@@ -364625,7 +364625,7 @@ pop     _SI_breakdown
 mov     sp, bp
 pop     bp
 retf
-endp CTY_Pwr_Breakdown
+endp City_Power_Breakdown
 
 ends ovr142
 
@@ -364755,7 +364755,7 @@ push    _DI_wy
 push    _SI_wx
 nop
 push    cs
-call    near ptr TILE_GenerateOre
+call    near ptr Generate_Ore
 add     sp, 6
 pop     _DI_wy
 pop     _SI_wx
@@ -366364,7 +366364,7 @@ dw offset loc_CC964
 
 ; Attributes: bp-based frame
 
-proc TILE_GenerateOre far
+proc Generate_Ore far
 
 Random_Result= word ptr -4
 terrain_type= word ptr -2
@@ -366466,7 +366466,7 @@ pop     _SI_wx
 mov     sp, bp
 pop     bp
 retf
-endp TILE_GenerateOre
+endp Generate_Ore
 
 db 0
 jt_GenerateOre dw offset rnd_00_01_02_03_04
@@ -366550,7 +366550,7 @@ xor     ax, ax
 push    ax
 lea     ax, [bp+Local_Name_String]
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, [bp+Name_Index]
 mov     dx, 14
@@ -366606,7 +366606,7 @@ add     dx, ax
 push    dx
 push    [word ptr bp+name+2]
 push    [word ptr bp+name]
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 pop     _DI_city_names_buffer
 pop     _SI_itr_cities
@@ -366619,7 +366619,7 @@ endp Random_City_Name_By_Race
 
 ; Attributes: bp-based frame
 
-proc EVNT_TargetDepletion__STUB far
+proc Depletion_Event far
 
 Tile_Tries= word ptr -8
 city_idx= word ptr -6
@@ -366841,13 +366841,13 @@ pop     _SI_wx
 mov     sp, bp
 pop     bp
 retf
-endp EVNT_TargetDepletion__STUB
+endp Depletion_Event
 
 
 
 ; Attributes: bp-based frame
 
-proc EVNT_FindNewMineral__STUB far
+proc New_Mineral_Event far
 
 Tile_Tries= word ptr -8
 city_idx= word ptr -6
@@ -367065,13 +367065,13 @@ pop     _SI_wx
 mov     sp, bp
 pop     bp
 retf
-endp EVNT_FindNewMineral__STUB
+endp New_Mineral_Event
 
 
 
 ; Attributes: bp-based frame
 
-proc TILE_ReplaceMinerals far
+proc Replace_Minerals far
 
 XPos= word ptr  6
 YPos= word ptr  8
@@ -367115,7 +367115,7 @@ pop     di
 pop     si
 pop     bp
 retf
-endp TILE_ReplaceMinerals
+endp Replace_Minerals
 
 
 
@@ -367571,7 +367571,7 @@ endp Reset_City_Road_Connection_Bitfields
 
 ; Attributes: bp-based frame
 
-proc TILE_ResetRoadConns far
+proc Reset_Landmass_Road_Connection_Bitfields far
 
 City_List= word ptr -0E2h
 square_landmass= word ptr -1Ah
@@ -368030,7 +368030,7 @@ pop     _SI__CITIES
 mov     sp, bp
 pop     bp
 retf
-endp TILE_ResetRoadConns
+endp Reset_Landmass_Road_Connection_Bitfields
 
 
 
@@ -372297,7 +372297,7 @@ mov     ax, row_sy
 add     ax, -19
 push    ax
 push    col_sx
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_CF8F6:
@@ -372329,7 +372329,7 @@ push    ax
 mov     ax, col_sx
 add     ax, [bp+random_shift_1]
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_CF942:
@@ -372360,7 +372360,7 @@ push    ax
 mov     ax, col_sx
 add     ax, [bp+random_shift_1]
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_CF98B:
@@ -375272,7 +375272,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 8
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D130A:
@@ -375290,7 +375290,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 29
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D1337:
@@ -375308,7 +375308,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 50
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D1364:
@@ -375326,7 +375326,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 71
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D1391:
@@ -375344,7 +375344,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 92
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D13BE:
@@ -375362,7 +375362,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 113
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D13EB:
@@ -375380,7 +375380,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 134
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D1418:
@@ -375398,7 +375398,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 155
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D1445:
@@ -375416,7 +375416,7 @@ push    ax
 mov     ax, _DI_xstart
 add     ax, 176
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D1472:
@@ -375527,7 +375527,7 @@ push    [cityscape_background_myrror_ground_seg]
 loc_D154D:
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 push    _SI_city_wp
 mov     ax, [bp+city_wy]
@@ -375641,7 +375641,7 @@ loc_D163A:
 push    [cityscape_background_arcanus_river_seg]
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr]
 
@@ -375668,7 +375668,7 @@ loc_D1673:
 push    [cityscape_background_myrror_river_seg]
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr]
 
@@ -375791,7 +375791,7 @@ loc_D1773:
 push    [cityscape_background_arcanus_ocean_seg]
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr]
 
@@ -375818,7 +375818,7 @@ loc_D17AC:
 push    [cityscape_background_myrror_ocean_seg]
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     [bp+itr]
 
@@ -375864,7 +375864,7 @@ push    [cityscape_background_myrror_darkcloud_seg]
 loc_D181A:
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 
 loc_D1825:
 add     sp, 6
@@ -375894,7 +375894,7 @@ push    [cityscape_background_myrror_alkar_seg]
 loc_D185F:
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     @@Done
 
@@ -375922,7 +375922,7 @@ push    [cityscape_background_myrror_chaosrift_seg]
 loc_D18A4:
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     @@Done
 
@@ -375989,7 +375989,7 @@ push    [IMG_CTY_Myr_MtnBG@]
 loc_D193C:
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     @@Done
 
@@ -376056,7 +376056,7 @@ push    [IMG_CTY_Myr_HillBG@]
 loc_D19D4:
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short @@Done
 
@@ -376077,7 +376077,7 @@ push    [cityscape_background_myrror_plain_seg]
 loc_D1A03:
 push    [bp+ystart]
 push    [bp+xstart]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@Done:
@@ -377078,7 +377078,7 @@ pop     cx
 push    player_idx
 nop
 push    cs
-call    near ptr AI_Landmass_Strength_Ratios
+call    near ptr AI_Landmass_Values_And_Strengths
 pop     cx
 push    player_idx
 call    j_AI_Choose_War_Landmass
@@ -377314,7 +377314,7 @@ endp AI_Next_Turn
 
 ; Attributes: bp-based frame
 
-proc AI_Landmass_Strength_Ratios far
+proc AI_Landmass_Values_And_Strengths far
 
 strength_ratio= word ptr -6
 wp= word ptr -4
@@ -377891,7 +377891,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp AI_Landmass_Strength_Ratios
+endp AI_Landmass_Values_And_Strengths
 
 
 
@@ -383876,7 +383876,7 @@ assume es:nothing, ss:nothing, ds:dseg, fs:nothing, gs:nothing
 
 ; Attributes: bp-based frame
 
-proc UU_OVL_Return_2 far
+proc o148p01_empty_function far
 push    bp
 
 loc_D5921:
@@ -383891,13 +383891,13 @@ jmp     short $+2
 loc_D5928:
 pop     bp
 retf
-endp UU_OVL_Return_2
+endp o148p01_empty_function
 
 
 
 ; Attributes: bp-based frame
 
-proc UU_OVL_GetLinePath far
+proc Move_Path_Straight_Line__NIU far
 
 Path_Length= word ptr -2
 SrcX= word ptr  6
@@ -384021,7 +384021,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp UU_OVL_GetLinePath
+endp Move_Path_Straight_Line__NIU
 
 
 
@@ -384342,7 +384342,7 @@ push    [bp+src_wy]
 push    [bp+src_wx]
 nop
 push    cs
-call    near ptr TILE_ExtendRange
+call    near ptr Move_Path_Search_Box
 add     sp, 10h
 mov     [bp+itr_wy], 0
 jmp     short loc_D5C7C
@@ -384687,7 +384687,7 @@ endp Make_Move_Path
 
 ; Attributes: bp-based frame
 
-proc TILE_ExtendRange far
+proc Move_Path_Search_Box far
 
 X_Dist= word ptr -6
 Y_Dist_Quarter= word ptr -4
@@ -384828,13 +384828,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp TILE_ExtendRange
+endp Move_Path_Search_Box
 
 
 
 ; Attributes: bp-based frame
 
-proc sub_D601B far
+proc Move_Path_Build__NIU far
 
 var_8= word ptr -8
 var_6= word ptr -6
@@ -384976,7 +384976,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp sub_D601B
+endp Move_Path_Build__NIU
 
 
 
@@ -385240,7 +385240,7 @@ push    [word ptr movement_mode_cost_maps+2]
 push    dx
 push    [word ptr movepath_cost_map+2]
 push    [word ptr movepath_cost_map]
-call    Copy_Memory_Less
+call    Copy_Memory_Less_Than
 add     sp, 0Ah
 
 loc_D633E:
@@ -385258,7 +385258,7 @@ push    [word ptr movement_mode_cost_maps+2]
 push    dx
 push    [word ptr movepath_cost_map+2]
 push    [word ptr movepath_cost_map]
-call    Copy_Memory_Less
+call    Copy_Memory_Less_Than
 add     sp, 0Ah
 
 loc_D636E:
@@ -385276,7 +385276,7 @@ push    [word ptr movement_mode_cost_maps+2]
 push    dx
 push    [word ptr movepath_cost_map+2]
 push    [word ptr movepath_cost_map]
-call    Copy_Memory_Less
+call    Copy_Memory_Less_Than
 add     sp, 0Ah
 
 loc_D639E:
@@ -385316,7 +385316,7 @@ push    [word ptr movement_mode_cost_maps+2]
 push    dx
 push    [word ptr movepath_cost_map+2]
 push    [word ptr movepath_cost_map]
-call    Copy_Memory_Less
+call    Copy_Memory_Less_Than
 add     sp, 0Ah
 
 loc_D6404:
@@ -385334,7 +385334,7 @@ push    [word ptr movement_mode_cost_maps+2]
 push    dx
 push    [word ptr movepath_cost_map+2]
 push    [word ptr movepath_cost_map]
-call    Copy_Memory_Less
+call    Copy_Memory_Less_Than
 add     sp, 0Ah
 
 loc_D6434:
@@ -385371,7 +385371,7 @@ push    [word ptr movement_mode_cost_maps+2]
 push    dx
 push    [word ptr movepath_cost_map+2]
 push    [word ptr movepath_cost_map]
-call    Copy_Memory_Less
+call    Copy_Memory_Less_Than
 add     sp, 0Ah
 
 loc_D6497:
@@ -386097,7 +386097,7 @@ add     ax, _SI_paragraph_height
 add     ax, 10
 push    ax
 push    [message_box_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 mov     ax, offset COL_ConfirmShadows
 push    ax
@@ -386475,7 +386475,7 @@ add     ax, _SI_max_para_height
 add     ax, 10
 push    ax
 push    [message_box_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 pop     _SI_max_para_height
 pop     bp
@@ -388388,7 +388388,7 @@ mov     ax, 11
 push    ax
 mov     ax, 244
 push    ax
-call    VGA_SlideColors__STUB
+call    Rotate_Palette_Colors
 add     sp, 6
 mov     ax, [notify_color_slide_cycle]
 inc     ax
@@ -388405,7 +388405,7 @@ mov     ax, 8
 push    ax
 mov     ax, 247
 push    ax
-call    VGA_SlideColors__STUB
+call    Rotate_Palette_Colors
 add     sp, 6
 mov     ax, [notify_color_slide_cycle]
 inc     ax
@@ -388463,7 +388463,7 @@ push    ax
 mov     ax, [message_box_x]
 add     ax, -23
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_D7EC8:
@@ -388505,7 +388505,7 @@ add     ax, _DI_max_para_width
 add     ax, _SI_xadd
 add     ax, 12
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [notify_pict1], e_ST_NULL
 jz      short loc_D7F66
@@ -388698,7 +388698,7 @@ mov     ax, 11
 push    ax
 mov     ax, 244
 push    ax
-call    VGA_SlideColors__STUB
+call    Rotate_Palette_Colors
 add     sp, 6
 mov     ax, [notify_color_slide_cycle]
 inc     ax
@@ -388715,7 +388715,7 @@ mov     ax, 8
 push    ax
 mov     ax, 247
 push    ax
-call    VGA_SlideColors__STUB
+call    Rotate_Palette_Colors
 add     sp, 6
 mov     ax, [notify_color_slide_cycle]
 inc     ax
@@ -389013,7 +389013,7 @@ mov     ax, 11
 push    ax
 mov     ax, 244
 push    ax
-call    VGA_SlideColors__STUB
+call    Rotate_Palette_Colors
 add     sp, 6
 mov     ax, [notify_color_slide_cycle]
 inc     ax
@@ -389078,7 +389078,7 @@ mov     ax, [message_box_x]
 add     ax, [notify2_mascot_x1+bx]
 dec     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Reset_Window
 xor     ax, ax
@@ -389112,7 +389112,7 @@ push    [message_box_y]
 mov     ax, _SI_text_x2
 inc     ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [notify_pict1], e_ST_NULL
 jz      short loc_D84BC
@@ -389238,7 +389238,7 @@ mov     ax, 11
 push    ax
 mov     ax, 244
 push    ax
-call    VGA_SlideColors__STUB
+call    Rotate_Palette_Colors
 add     sp, 6
 mov     ax, [notify_color_slide_cycle]
 inc     ax
@@ -389258,7 +389258,7 @@ endp Notify2_Draw
 
 ; Attributes: bp-based frame
 
-proc HLP_NoResizeExpand__TODO far
+proc Draw_Expanding_Box far
 
 TL= word ptr  6
 TT= word ptr  8
@@ -389293,19 +389293,19 @@ push    _DI_TT
 push    _SI_TL
 nop
 push    cs
-call    near ptr HLP_DrawExpanding__TODO
+call    near ptr Draw_Expanding_Box_Picture
 add     sp, 1Ah
 pop     _DI_TT
 pop     _SI_TL
 pop     bp
 retf
-endp HLP_NoResizeExpand__TODO
+endp Draw_Expanding_Box
 
 
 
 ; Attributes: bp-based frame
 
-proc HLP_DrawExpanding__TODO far
+proc Draw_Expanding_Box_Picture far
 
 Full_Height= word ptr -18h
 Full_Width= word ptr -16h
@@ -389665,7 +389665,7 @@ push    [bp+OT]
 push    [bp+OL]
 nop
 push    cs
-call    near ptr HLP_DrawExpandLines__TODO
+call    near ptr Draw_Expanding_Box_Lines
 add     sp, 1Ch
 
 loc_D8922:
@@ -389710,13 +389710,13 @@ pop     _SI_itr
 mov     sp, bp
 pop     bp
 retf
-endp HLP_DrawExpanding__TODO
+endp Draw_Expanding_Box_Picture
 
 
 
 ; Attributes: bp-based frame
 
-proc G_USW_DrawEHLines far
+proc Redraw_Expanding_Box_Lines far
 push    bp
 mov     bp, sp
 cmp     [_draw_expanding_box], e_ST_FALSE
@@ -389748,19 +389748,19 @@ push    [HLP_ExpandOrigTop]
 push    [HLP_ExpandOrigLeft]
 nop
 push    cs
-call    near ptr HLP_DrawExpandLines__TODO
+call    near ptr Draw_Expanding_Box_Lines
 add     sp, 1Ch
 
 @@Done:
 pop     bp
 retf
-endp G_USW_DrawEHLines
+endp Redraw_Expanding_Box_Lines
 
 
 
 ; Attributes: bp-based frame
 
-proc HLP_DrawExpandLines__TODO far
+proc Draw_Expanding_Box_Lines far
 
 Set_0_0= byte ptr -0A2h
 Set_0_1= byte ptr -96h
@@ -390923,13 +390923,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp HLP_DrawExpandLines__TODO
+endp Draw_Expanding_Box_Lines
 
 
 
 ; Attributes: bp-based frame
 
-proc ITEM_GetViewDrawPos far
+proc Expanding_Picture_Position far
 
 scale_percentage= word ptr -0Ch
 y2= word ptr -0Ah
@@ -391112,7 +391112,7 @@ pop     _SI_stages
 mov     sp, bp
 pop     bp
 retf
-endp ITEM_GetViewDrawPos
+endp Expanding_Picture_Position
 
 
 
@@ -391248,7 +391248,7 @@ endp Reset_Map_Draw
 
 ; Attributes: bp-based frame
 
-proc OVL_MapStateSave far
+proc Save_Map_Draw_State far
 push    bp
 
 loc_D95C2:
@@ -391276,13 +391276,13 @@ loc_D95D6:
 mov     [map_draw_prev_x], 0FFFFh
 pop     bp
 retf
-endp OVL_MapStateSave
+endp Save_Map_Draw_State
 
 
 
 ; Attributes: bp-based frame
 
-proc OVL_MapStateRestore far
+proc Restore_Map_Draw_State far
 push    bp
 
 loc_D95DF:
@@ -391307,7 +391307,7 @@ pop     bp
 
 locret_D95F4:
 retf
-endp OVL_MapStateRestore
+endp Restore_Map_Draw_State
 
 
 
@@ -391880,7 +391880,7 @@ shl     bx, 1
 push    [unexplored_mask_seg+bx]
 push    [bp+itr_screen_y]
 push    [bp+itr_screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@NextWorldX:
@@ -392578,7 +392578,7 @@ mov     bx, ax
 push    (IMG_OVL_EZ_Cave@ - (2*EZ_Cave))[bx]
 push    [bp+start_y]
 push    [bp+start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@NextLair:
@@ -392756,7 +392756,7 @@ pop     cx
 push    [bp+node_anim_seg]
 push    [bp+start_y]
 push    [bp+start_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA035:
@@ -393086,7 +393086,7 @@ jz      short loc_DA2E4
 push    [IMG_OVL_Corruption@]
 push    [bp+itr_screen_y]
 push    [bp+itr_screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA2E4:
@@ -393152,14 +393152,14 @@ jnz     short loc_DA396
 push    [IMG_OVL_WildGame@]
 push    [bp+itr_screen_y]
 push    [bp+itr_screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 test    [bp+terrain_special], TS_HuntersLodge
 jz      short loc_DA396
 push    [UU_IMG_OVL_Empty3@]
 push    [bp+itr_screen_y]
 push    [bp+itr_screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA396:
@@ -393168,7 +393168,7 @@ jz      short loc_DA3AE
 push    [IMG_OVL_Nightshade@]
 push    [bp+itr_screen_y]
 push    [bp+itr_screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA3AE:
@@ -393343,7 +393343,7 @@ shl     bx, 1
 push    [_mineral_sites_seg+bx]
 push    [bp+tmp_screen_y]
 push    [bp+tmp_screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@Next_WorldGridX:
@@ -393484,7 +393484,7 @@ jz      short loc_DA5E5
 push    [roads_seg]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA5E5:
@@ -393494,7 +393494,7 @@ jz      short loc_DA5FD
 push    [roads_seg+2]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA5FD:
@@ -393504,7 +393504,7 @@ jz      short loc_DA615
 push    [roads_seg+4]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA615:
@@ -393514,7 +393514,7 @@ jz      short loc_DA62D
 push    [roads_seg+6]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA62D:
@@ -393524,7 +393524,7 @@ jz      short loc_DA645
 push    [roads_seg+8]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA645:
@@ -393534,7 +393534,7 @@ jz      short loc_DA65D
 push    [roads_seg+0Ah]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA65D:
@@ -393546,7 +393546,7 @@ loc_DA667:
 push    [roads_seg+0Ch]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA675:
@@ -393556,7 +393556,7 @@ jz      short @@JmpNextWorldX
 push    [roads_seg+0Eh]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@JmpNextWorldX:
@@ -393574,7 +393574,7 @@ pop     cx
 push    [eroads_seg]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA6B6:
@@ -393589,7 +393589,7 @@ pop     cx
 push    [eroads_seg+2]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA6DD:
@@ -393604,7 +393604,7 @@ pop     cx
 push    [eroads_seg+4]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA704:
@@ -393619,7 +393619,7 @@ pop     cx
 push    [eroads_seg+6]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA72B:
@@ -393634,7 +393634,7 @@ pop     cx
 push    [eroads_seg+8]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA752:
@@ -393649,7 +393649,7 @@ pop     cx
 push    [eroads_seg+0Ah]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA779:
@@ -393664,7 +393664,7 @@ pop     cx
 push    [eroads_seg+0Ch]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_DA7A0:
@@ -393679,7 +393679,7 @@ pop     cx
 push    [eroads_seg+0Eh]
 push    _SI_itr_screen_y
 push    _DI_itr_screen_x
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 @@NextWorldX:
@@ -397601,7 +397601,7 @@ mov     ax, 28
 push    ax
 
 loc_DC570:
-call    EMM_Get_Handle
+call    EMM_GetHandle
 
 loc_DC575:
 add     sp, 6
@@ -397622,7 +397622,7 @@ mov     ax, 3
 push    ax
 
 loc_DC587:
-call    EMM_Get_Handle
+call    EMM_GetHandle
 
 loc_DC58C:
 add     sp, 6
@@ -397793,7 +397793,7 @@ pop     cx
 mov     [World_Data_Extra], ax
 mov     ax, 632
 push    ax
-call    EMMDATAH_Allocate_First
+call    EMM_EMMDATAH_AllocFirst
 pop     cx
 push    ax
 call    SA_MK_FP0
@@ -397806,7 +397806,7 @@ mov     ax, 1802
 push    ax
 
 loc_DC706:
-call    EMMDATAH_Allocate_Next
+call    EMM_EMMDATAH_AllocNext
 pop     cx
 push    ax
 
@@ -397825,7 +397825,7 @@ mov     [word ptr movement_mode_cost_maps], ax
 loc_DC71A:
 mov     ax, 301
 push    ax
-call    EMMDATAH_Allocate_Next
+call    EMM_EMMDATAH_AllocNext
 pop     cx
 push    ax
 call    SA_MK_FP0
@@ -397834,7 +397834,7 @@ mov     [word ptr city_area_shared_bits+2], dx
 mov     [word ptr city_area_shared_bits], ax
 mov     ax, 301
 push    ax
-call    EMMDATAH_Allocate_Next
+call    EMM_EMMDATAH_AllocNext
 pop     cx
 push    ax
 call    SA_MK_FP0
@@ -397843,7 +397843,7 @@ mov     [word ptr city_area_bits+2], dx
 mov     [word ptr city_area_bits], ax
 mov     ax, 1033
 push    ax
-call    EMMDATAH_Allocate_Next
+call    EMM_EMMDATAH_AllocNext
 pop     cx
 push    ax
 call    SA_MK_FP0
@@ -398035,7 +398035,7 @@ mov     ax, offset EmmHndlNm_CONTXXX
 push    ax
 mov     ax, 4
 push    ax
-call    EMM_Get_Handle
+call    EMM_GetHandle
 add     sp, 6
 mov     [EmmHndl_CONTXXX], ax
 pop     _SI_World_Data
@@ -398372,7 +398372,7 @@ mov     bx, dx
 push    [IMG_CMB_Volcano@+bx]
 push    [bp+screen_y]
 push    [bp+screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 add     [bp+screen_x], 10
 add     [bp+screen_y], 2
@@ -412133,7 +412133,7 @@ loc_E3AA2:
 push    player_idx
 nop
 push    cs
-call    near ptr AI_OVL_PickSummon
+call    near ptr AI_Select_Spell_Group_Summon
 jmp     short loc_E3AE5
 
 loc_E3AAA:
@@ -412172,21 +412172,21 @@ loc_E3ACF:
 push    player_idx
 nop
 push    cs
-call    near ptr AI_OVL_PickCurse
+call    near ptr AI_Select_Spell_Group_Attack
 jmp     short loc_E3AE5
 
 loc_E3AD7:
 push    player_idx
 nop
 push    cs
-call    near ptr AI_OVL_PickRealmSupr
+call    near ptr AI_Select_Spell_Group_Suppression
 jmp     short loc_E3AE5
 
 loc_E3ADF:
 push    player_idx
 nop
 push    cs
-call    near ptr AI_OVL_PickGlobal
+call    near ptr AI_Select_Spell_Group_Global
 
 loc_E3AE5:
 pop     cx
@@ -414027,7 +414027,7 @@ endp AI_Compute_Spells_Info
 
 ; Attributes: bp-based frame
 
-proc AI_OVL_PickSummon far
+proc AI_Select_Spell_Group_Summon far
 
 choice= word ptr -4
 have_the_chosen= word ptr -2
@@ -415053,7 +415053,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp AI_OVL_PickSummon
+endp AI_Select_Spell_Group_Summon
 
 align 2
 off_E53CC dw offset sw_jt_sum_00
@@ -415884,7 +415884,7 @@ dw offset loc_E59A7
 
 ; Attributes: bp-based frame
 
-proc AI_OVL_PickRealmSupr far
+proc AI_Select_Spell_Group_Suppression far
 
 Random_Result= word ptr -2
 Player_Index= word ptr  6
@@ -416102,7 +416102,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp AI_OVL_PickRealmSupr
+endp AI_Select_Spell_Group_Suppression
 
 db 0
 off_E5B8B dw offset loc_E5B6C
@@ -416113,7 +416113,7 @@ dw offset loc_E5B7B
 
 ; Attributes: bp-based frame
 
-proc AI_OVL_PickGlobal far
+proc AI_Select_Spell_Group_Global far
 
 Random_Result= word ptr -2
 Player_Index= word ptr  6
@@ -416712,7 +416712,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp AI_OVL_PickGlobal
+endp AI_Select_Spell_Group_Global
 
 off_E6074 dw offset loc_E6006
 dw offset loc_E600B
@@ -416738,7 +416738,7 @@ dw offset loc_E6065
 
 ; Attributes: bp-based frame
 
-proc AI_OVL_PickCurse far
+proc AI_Select_Spell_Group_Attack far
 
 choice= word ptr -2
 player_idx= word ptr  6
@@ -417221,7 +417221,7 @@ pop     players_spell_list
 mov     sp, bp
 pop     bp
 retf
-endp AI_OVL_PickCurse
+endp AI_Select_Spell_Group_Attack
 
 align 2
 off_E6470 dw offset loc_E6406
@@ -420306,7 +420306,7 @@ endp AITP_Consecration
 
 ; Attributes: bp-based frame
 
-proc Disp_PSTR_Known_Spells far
+proc DBG_Disp_PSTR_Known_Spells far
 
 player_spells= word ptr -2
 player_idx= word ptr  6
@@ -420343,14 +420343,14 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset near_buffer
 push    ax
 push    itr
 mov     ax, 20
 push    ax
-call    Disp_PSTR_Wrapper
+call    DBG_Disp_PSTR
 add     sp, 6
 inc     itr
 
@@ -420368,7 +420368,7 @@ pop     spell_idx
 mov     sp, bp
 pop     bp
 retf
-endp Disp_PSTR_Known_Spells
+endp DBG_Disp_PSTR_Known_Spells
 
 
 
@@ -420398,7 +420398,7 @@ xor     ax, ax
 push    ax
 mov     ax, offset near_buffer
 push    ax
-call    _fstrcpy
+call    String_Copy_Far
 add     sp, 8
 mov     ax, offset CRP_AI_SpellTargetError
 push    ax
@@ -422366,7 +422366,7 @@ endp Select_Unit_For_Enchantment
 
 ; Attributes: bp-based frame
 
-proc ATPI_Node far
+proc AITP_Node far
 
 highest_power= word ptr -4
 target_owner_idx= word ptr -2
@@ -422474,7 +422474,7 @@ pop     itr_nodes
 mov     sp, bp
 pop     bp
 retf
-endp ATPI_Node
+endp AITP_Node
 
 
 
@@ -424259,7 +424259,7 @@ add     ax, _SI_itr_squares
 push    ax
 nop
 push    cs
-call    near ptr Map_Square_Is_Legal_For_Floating_Island
+call    near ptr Square_Is_Legal_For_Floating_Island
 add     sp, 6
 cmp     ax, e_ST_TRUE
 jnz     short loc_E9724
@@ -424282,7 +424282,7 @@ push    ax
 push    [bp+city_wx]
 nop
 push    cs
-call    near ptr Map_Square_Is_Legal_For_Floating_Island
+call    near ptr Square_Is_Legal_For_Floating_Island
 add     sp, 6
 cmp     ax, e_ST_TRUE
 jnz     short loc_E9755
@@ -424310,7 +424310,7 @@ sub     ax, _SI_itr_squares
 push    ax
 nop
 push    cs
-call    near ptr Map_Square_Is_Legal_For_Floating_Island
+call    near ptr Square_Is_Legal_For_Floating_Island
 add     sp, 6
 cmp     ax, e_ST_TRUE
 jnz     short loc_E9791
@@ -424333,7 +424333,7 @@ push    ax
 push    [bp+city_wx]
 nop
 push    cs
-call    near ptr Map_Square_Is_Legal_For_Floating_Island
+call    near ptr Square_Is_Legal_For_Floating_Island
 add     sp, 6
 cmp     ax, e_ST_TRUE
 jnz     short loc_E97C2
@@ -426159,7 +426159,7 @@ endp AI_Has_More_Myrror_Cities
 
 ; Attributes: bp-based frame
 
-proc Map_Square_Is_Legal_For_Floating_Island far
+proc Square_Is_Legal_For_Floating_Island far
 
 wx= word ptr  6
 wy= word ptr  8
@@ -426240,7 +426240,7 @@ jmp     short @@JmpDone
 @@Done:
 pop     bp
 retf
-endp Map_Square_Is_Legal_For_Floating_Island
+endp Square_Is_Legal_For_Floating_Island
 
 
 
@@ -429245,7 +429245,7 @@ call    near ptr AI_Stacks_Move_Out_NonMilitary_Garrisoned
 pop     cx
 nop
 push    cs
-call    near ptr AI_Stacks_Survey_Expedition_Forces
+call    near ptr AI_Survey_Expedition_Forces
 push    player_idx
 nop
 push    cs
@@ -432972,7 +432972,7 @@ push    [bp+ocean_wy]
 push    [bp+ocean_wx]
 nop
 push    cs
-call    near ptr AI_Ferry_Add_Location
+call    near ptr AI_Stacks_Ferry_Add_Location
 add     sp, 6
 mov     ax, [bp+stack_wx]
 cmp     ax, [bp+stage_wx]
@@ -435147,7 +435147,7 @@ push    [bp+landmass_idx]
 push    _SI_itr_stacks1__itr_units
 nop
 push    cs
-call    near ptr AI_Find_Nearest_Target_Unit
+call    near ptr AI_Stacks_Target_Nearest_Hostile_Stack
 add     sp, 0Ah
 cmp     ax, e_ST_TRUE
 jnz     short loc_EEF5A
@@ -435248,7 +435248,7 @@ endp AI_Stacks_Init_Build_Target_Order
 
 ; Attributes: bp-based frame
 
-proc AI_Find_Nearest_Target_Unit far
+proc AI_Stacks_Target_Nearest_Hostile_Stack far
 
 Next_Tile_Y= word ptr -12h
 Next_Tile_X= word ptr -10h
@@ -435384,7 +435384,7 @@ pop     _SI_wp
 mov     sp, bp
 pop     bp
 retf
-endp AI_Find_Nearest_Target_Unit
+endp AI_Stacks_Target_Nearest_Hostile_Stack
 
 
 
@@ -436802,7 +436802,7 @@ endp AI_Stacks_Move_Out_NonMilitary_Garrisoned
 
 ; Attributes: bp-based frame
 
-proc AI_Stacks_Survey_Expedition_Forces far
+proc AI_Survey_Expedition_Forces far
 itr_stacks = si
 stack_unit_count = di
 push    bp
@@ -436837,7 +436837,7 @@ push    stack_unit_count
 push    itr_stacks
 nop
 push    cs
-call    near ptr AI_Stacks_Survey_Expedition_Forces_Stack
+call    near ptr AI_Survey_Expedition_Stack
 add     sp, 6
 
 loc_EFC2C:
@@ -436857,7 +436857,7 @@ push    stack_unit_count
 push    itr_stacks
 nop
 push    cs
-call    near ptr AI_Stacks_Survey_Expedition_Forces_Stack
+call    near ptr AI_Survey_Expedition_Stack
 add     sp, 6
 
 loc_EFC4F:
@@ -436885,7 +436885,7 @@ push    stack_unit_count
 push    itr_stacks
 nop
 push    cs
-call    near ptr AI_Stacks_Survey_Expedition_Forces_Stack
+call    near ptr AI_Survey_Expedition_Stack
 add     sp, 6
 
 loc_EFC84:
@@ -436901,13 +436901,13 @@ pop     stack_unit_count
 pop     itr_stacks
 pop     bp
 retf
-endp AI_Stacks_Survey_Expedition_Forces
+endp AI_Survey_Expedition_Forces
 
 
 
 ; Attributes: bp-based frame
 
-proc AI_Stacks_Survey_Expedition_Forces_Stack far
+proc AI_Survey_Expedition_Stack far
 
 Combat_Unit_Indices= word ptr -4Ch
 Combat_Unit_Values= word ptr -38h
@@ -437501,7 +437501,7 @@ pop     j
 mov     sp, bp
 pop     bp
 retf
-endp AI_Stacks_Survey_Expedition_Forces_Stack
+endp AI_Survey_Expedition_Stack
 
 
 
@@ -437784,7 +437784,7 @@ push    itr_stacks
 push    [bp+unit_idx]
 nop
 push    cs
-call    near ptr AI_Order_Meld
+call    near ptr AI_Stacks_Order_Meld
 add     sp, 6
 jmp     short loc_F03E3
 
@@ -439307,7 +439307,7 @@ endp AI_Stacks_Order_Ferry
 
 ; Attributes: bp-based frame
 
-proc AI_Order_Meld far
+proc AI_Stacks_Order_Meld far
 
 unit_idx= word ptr  6
 unit_list_idx= word ptr  8
@@ -439344,7 +439344,7 @@ mov     [word ptr es:bx], e_ST_UNDEFINED
 loc_F0F98:
 pop     bp
 retf
-endp AI_Order_Meld
+endp AI_Stacks_Order_Meld
 
 
 
@@ -440349,7 +440349,7 @@ endp AI_Stacks_Reorder_Settle_Elsewhere
 
 ; Attributes: bp-based frame
 
-proc AI_Ferry_Add_Location far
+proc AI_Stacks_Ferry_Add_Location far
 
 _wx= word ptr  6
 _wy= word ptr  8
@@ -440414,7 +440414,7 @@ pop     wp
 pop     wy
 pop     bp
 retf
-endp AI_Ferry_Add_Location
+endp AI_Stacks_Ferry_Add_Location
 
 
 
@@ -441879,7 +441879,7 @@ nop
 push    cs
 
 loc_F23BE:
-call    near ptr Draw_Help_Map_VGAFILEH
+call    near ptr EMM_Map4Pages_VGAFILEH1234
 mov     [bp+EMM_PageFrame], ax
 
 loc_F23C4:
@@ -442437,7 +442437,7 @@ add     sp, 0Ah
 call    Near_Allocate_Undo
 nop
 push    cs
-call    near ptr Draw_Help_Map_VGAFILEH
+call    near ptr EMM_Map4Pages_VGAFILEH1234
 mov     [bp+EMM_PageFrame], ax
 xor     ax, ax
 mov     dx, 32768
@@ -442480,18 +442480,18 @@ endp Draw_Help_Entry
 
 ; Attributes: bp-based frame
 
-proc Draw_Help_Dummy_AF far
+proc Draw_Help_Entry_Draw far
 push    bp
 mov     bp, sp
 pop     bp
 retf
-endp Draw_Help_Dummy_AF
+endp Draw_Help_Entry_Draw
 
 
 
 ; Attributes: bp-based frame
 
-proc Draw_Help_Map_VGAFILEH far
+proc EMM_Map4Pages_VGAFILEH1234 far
 push    bp
 mov     bp, sp
 push    [_VGAFILEH_seg]
@@ -442504,7 +442504,7 @@ mov     ax, [EMS_PFBA]
 jmp     short $+2
 pop     bp
 retf
-endp Draw_Help_Map_VGAFILEH
+endp EMM_Map4Pages_VGAFILEH1234
 
 ends ovr159
 
@@ -443110,7 +443110,7 @@ mov     ax, 40
 push    ax
 mov     ax, 198
 push    ax
-call    Cycle_Palette_Color__STUB
+call    Cycle_Palette_Color
 add     sp, 10h
 
 loc_F2EA3:
@@ -443118,7 +443118,7 @@ cmp     [bp+loaded_game_flag], e_ST_TRUE
 jnz     short @@Done
 nop
 push    cs
-call    near ptr Loaded_Game_Update__ovr160
+call    near ptr Loaded_Game_Update
 
 @@Done:
 pop     _DI_y_start
@@ -443168,7 +443168,7 @@ xor     ax, ax
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 xor     ax, ax
 push    ax
@@ -443207,7 +443207,7 @@ imul    dx
 add     ax, 47
 push    ax
 push    [bp+x_start]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 inc     _DI_itr_save_gam
 
@@ -443232,7 +443232,7 @@ mov     ax, 43
 
 loc_F2F84:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     _SI_moused_field, [loadsave_settings_button]
 jnz     short loc_F2FA0
@@ -443252,7 +443252,7 @@ loc_F2FAB:
 push    ax
 
 loc_F2FAC:
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 cmp     [selected_load_game_slot_idx], 0
 jl      short loc_F2FE4
@@ -443272,7 +443272,7 @@ mov     ax, 83
 
 loc_F2FD9:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_F2FF8
 
@@ -443282,7 +443282,7 @@ mov     ax, 171
 push    ax
 mov     ax, 83
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_F2FF8:
@@ -443304,7 +443304,7 @@ mov     ax, 122
 
 loc_F301D:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 jmp     short loc_F303C
 
@@ -443314,7 +443314,7 @@ mov     ax, 171
 push    ax
 mov     ax, 122
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_F303C:
@@ -443334,7 +443334,7 @@ mov     ax, 231
 
 loc_F305A:
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 lea     ax, [bp+color_array]
 push    ax
@@ -443394,7 +443394,7 @@ endp Set_Load_Screen_Help_List
 
 ; Attributes: bp-based frame
 
-proc Loaded_Game_Update__ovr160 far
+proc Loaded_Game_Update far
 _SI_itr = si
 push    bp
 mov     bp, sp
@@ -443475,7 +443475,7 @@ jl      short @@CheckTimeStopPlayer
 pop     _SI_itr
 pop     bp
 retf
-endp Loaded_Game_Update__ovr160
+endp Loaded_Game_Update
 
 ends ovr160
 
@@ -443824,7 +443824,7 @@ dw offset sw_terrtype_based_grass_01_21_22
 
 ; Attributes: bp-based frame
 
-proc Map_Square_Production_Bonus far
+proc Square_Production_Bonus far
 
 wx= word ptr  6
 wy= word ptr  8
@@ -443949,13 +443949,13 @@ pop     _DI_production_bonus
 pop     _SI_terrain_type
 pop     bp
 retf
-endp Map_Square_Production_Bonus
+endp Square_Production_Bonus
 
 
 
 ; Attributes: bp-based frame
 
-proc Map_Square_Gold_Bonus far
+proc Square_Gold_Bonus far
 
 on_coast= word ptr -6
 on_river= word ptr -4
@@ -444060,7 +444060,7 @@ pop     _SI_itr_wy
 mov     sp, bp
 pop     bp
 retf
-endp Map_Square_Gold_Bonus
+endp Square_Gold_Bonus
 
 
 
@@ -444417,7 +444417,7 @@ endp Square_Gold_Income
 
 ; Attributes: bp-based frame
 
-proc TILE_GetSilverGold far
+proc Square_Silver_Gold_Income far
 
 terrain_special= word ptr -2
 _wx= word ptr  6
@@ -444496,13 +444496,13 @@ pop     gold_units
 mov     sp, bp
 pop     bp
 retf
-endp TILE_GetSilverGold
+endp Square_Silver_Gold_Income
 
 
 
 ; Attributes: bp-based frame
 
-proc TILE_GetGoldOreGold far
+proc Square_Gold_Ore_Gold_Income far
 
 Terrain_Special= word ptr -2
 XPos= word ptr  6
@@ -444583,13 +444583,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp TILE_GetGoldOreGold
+endp Square_Gold_Ore_Gold_Income
 
 
 
 ; Attributes: bp-based frame
 
-proc TILE_GetGemGold far
+proc Square_Gems_Gold_Income far
 
 Terrain_Special= word ptr -2
 XPos= word ptr  6
@@ -444664,13 +444664,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp TILE_GetGemGold
+endp Square_Gems_Gold_Income
 
 
 
 ; Attributes: bp-based frame
 
-proc Map_Square_Magic_Power far
+proc Square_Magic_Power far
 
 wx= word ptr  6
 wy= word ptr  8
@@ -444758,7 +444758,7 @@ pop     _DI_terrain_special
 pop     _SI_mana_units
 pop     bp
 retf
-endp Map_Square_Magic_Power
+endp Square_Magic_Power
 
 
 
@@ -444907,7 +444907,7 @@ endp Square_Adamantium_Power
 
 ; Attributes: bp-based frame
 
-proc TILE_GetQuorkPower far
+proc Square_Quork_Power far
 
 Terrain_Special= word ptr -2
 XPos= word ptr  6
@@ -444973,13 +444973,13 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp TILE_GetQuorkPower
+endp Square_Quork_Power
 
 
 
 ; Attributes: bp-based frame
 
-proc TILE_GetCrysxPower far
+proc Square_Crysx_Power far
 
 Terrain_Special= word ptr -2
 XPos= word ptr  6
@@ -445047,7 +445047,7 @@ pop     si
 mov     sp, bp
 pop     bp
 retf
-endp TILE_GetCrysxPower
+endp Square_Crysx_Power
 
 
 
@@ -445147,7 +445147,7 @@ endp Square_Has_Adamantium
 
 ; Attributes: bp-based frame
 
-proc Terrain_Unit_Cost_Reduction far
+proc Square_Unit_Cost_Reduction far
 
 terrain_special= word ptr -2
 wx= word ptr  6
@@ -445229,7 +445229,7 @@ pop     _SI_cost_reduction
 mov     sp, bp
 pop     bp
 retf
-endp Terrain_Unit_Cost_Reduction
+endp Square_Unit_Cost_Reduction
 
 
 
@@ -451231,7 +451231,7 @@ add     ax, di
 add     ax, 8FB4h
 push    ax
 push    di
-call    Test_Bitfield_Near
+call    Test_Bit_Field_Near
 pop     cx
 pop     cx
 or      ax, ax
@@ -452401,7 +452401,7 @@ shl     ax, cl
 add     ax, offset IDK_landmass_bitfield
 push    ax
 push    [bp+Landmass_ID]
-call    Test_Bitfield_Near
+call    Test_Bit_Field_Near
 pop     cx
 pop     cx
 or      ax, ax
@@ -457014,7 +457014,7 @@ sub     [bp+screen_y], 13
 push    [IMG_CMB_Volcano@+10h]
 push    [bp+screen_y]
 push    [bp+screen_x]
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 
 loc_F9290:
@@ -457066,7 +457066,7 @@ mov     ax, 164
 push    ax
 xor     ax, ax
 push    ax
-call    FLIC_Draw
+call    Draw
 add     sp, 6
 call    Copy_Off_To_Back
 pop     _DI_itr_x
@@ -460476,4 +460476,4 @@ endp Build_NPC_Stacks
 ends ovr164
 
 
-end start
+end STARTX

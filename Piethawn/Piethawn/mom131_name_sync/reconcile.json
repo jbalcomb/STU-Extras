@@ -9,16 +9,23 @@
       "why": "main: as WZD s001p01"
     },
     "MGC o050p38": {
-      "action": "skip",
-      "why": "asm: MAGIC's proc is only call Toggle_Pages; ReMoM keeps it apart from WIZARDS' PageFlip_FX as PageFlip_FX_MGC"
+      "action": "name",
+      "name": "PageFlip_FX",
+      "why": "asm: MAGIC's proc is only call Toggle_Pages; ReMoM keeps it apart from WIZARDS' PageFlip_FX as PageFlip_FX_MGC. mom131 shares one name between both programs (GAME.H prototype, callers in both), so it takes the WZD name."
     },
     "MGC o050p36": {
-      "action": "skip",
-      "why": "MAGIC's own copy of WZD s01p12_empty_function; ReMoM names it s01p12_empty_function_MGC (pairing from the HLP_DrawExpanding call sites)"
+      "action": "name",
+      "name": "s01p12_empty_function",
+      "why": "MAGIC's own copy of WZD s01p12_empty_function; ReMoM names it s01p12_empty_function_MGC (pairing from the HLP_DrawExpanding call sites). mom131 shares one name between both programs (GAME.H prototype, callers in both), so it takes the WZD name."
     },
     "MGC o050p37": {
+      "action": "name",
+      "name": "s01p11_empty_function",
+      "why": "MAGIC's own copy of WZD s01p11_empty_function; ReMoM names it s01p11_empty_function_MGC (pairing from the HLP_DrawExpanding call sites). mom131 shares one name between both programs (GAME.H prototype, callers in both), so it takes the WZD name."
+    },
+    "MGC s001p02": {
       "action": "skip",
-      "why": "MAGIC's own copy of WZD s01p11_empty_function; ReMoM names it s01p11_empty_function_MGC (pairing from the HLP_DrawExpanding call sites)"
+      "why": "Play_Standard_Click (MoX/src/MOX_T4.c:370) is one function both programs link; ReMoM's MGC name Play_Standard_Click_MGC cannot apply to a shared file: keep Play_Standard_Click (Jim, 2026-11-26)"
     }
   },
   "mentions": [

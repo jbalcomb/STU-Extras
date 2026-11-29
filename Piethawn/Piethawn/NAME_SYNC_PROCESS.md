@@ -15,14 +15,66 @@ The name sync is its own process. It is a **preprocess for the name mapping** de
 are taken after it. It is also a prerequisite for the color sync, described in
 [COLOR_SYNC_PROCESS.md](COLOR_SYNC_PROCESS.md), because that sync matches functions by name.
 
+## Which name wins (2026-11-27)
+
+1. **Compiler runtime-library functions:** the name in the compiler's code (Part 0).
+2. **MoO2 debug-symbol names:** for ORION2.EXE and for every MoM / MoO1 function matched to MoO2 code (SimTex's
+   shared libraries). They outrank ReMoM: ReMoM is given them to adopt, and Part B must not revert them. The matches
+   come from the function mesh (`function_mesh/moo2_names.py` → `in/moo2-names/<EXE>.moo2-names.tsv`, MATCH rows;
+   `.review.tsv` is not applied). For MoM:
+   - apply the `rename` rows with `run_rename_plan.py` (a plan of current_name → moo2_name), then swap;
+   - Part B marks records on those addresses class `moo2` (`library_names/protect.py` `moo2_protected`), so ReMoM's
+     name is not written back;
+   - Part A does not rename a MAGIC function that already has its MoO2 name;
+   - Part C takes the MoO2 name for the row's `remom_id` (`moo2_overrides`: an automatic `"action": "name"`
+     reconcile entry, unless reconcile.json has one for the id).
+   ORION2 and MoO1 (ORION, STARMAP) belong to their own rebuild projects' IDBs.
+3. **ReMoM** for the rest of MoM (Parts B, A, C, D).
+
+A full run reaches every copy: both 1.31 IDBs, mom131-bridge and mom131-source-map, all releases and the demo, the
+J: exports, the color sync, and the function mesh.
+
 ## Parts
 
 | Part | Direction | Tooling | State |
 |---|---|---|---|
+| 0. Compiler → library functions | the compiler's own names for its runtime-library functions, before any other part; the other parts never rename them | `run_library_names.py` | MoM 1.31 (Borland C++ 3.1) exists; other EXEs (library matcher) not yet |
 | A. WZD → MGC | WZD names → MGC duplicates of the same code | `run_ida55_dump_and_split.py`, then `run_rename_sync.py` | exists |
 | B. ReMoM → WZD | ReMoM C names → WIZARDS.idb (then MGC through A) | `run_remom_name_sync.py` | exists |
 | C. ReMoM → mom131-source-map | ReMoM C names → BinAlgo's recovered source (bridge branch) | `run_mom131_name_sync.py` | exists |
-| D. 1.31 → other releases | named 1.31 IDBs → fresh IDBs of the other releases: patched in place (1.40n–1.60.00) by address, earlier builds (1.00–1.30) by code | `run_release_name_sync.py` | groups 1 and 2 exist; ITEMMAKE and the demo not yet |
+| D. 1.31 → other releases | named 1.31 IDBs → fresh IDBs of the other releases: patched in place (1.40n–1.60.00) by address, earlier builds (1.00–1.30) by code | `run_release_name_sync.py` | groups 1 and 2 and the demo exist; ITEMMAKE not yet |
+
+### 0. Library functions keep the compiler's names (MoM 1.31 exists)
+
+Library functions (Borland's C runtime and VROOMM overlay manager in MoM) are named what they are in the code, not
+by ReMoM: ReMoM's usage prefixes (`UU_`, `RP_`, `CRP_`, `RU_`) differ per program and do not belong on them.
+`run_library_names.py` builds `in/library-names/<EXE>.library-names.tsv` for WIZARDS and MAGIC 1.31:
+
+- which functions: the publics of mom131-bridge's TLINK maps (`work/W/WIZARDS.MAP`, `work/L/MAGIC.MAP`) that
+  Borland C++ 3.1's `CM.LIB` (medium-model runtime) or `OVERLAY.LIB` defines (`J:\STU_WD\BCC\BCPP31\BORLANDC\LIB`,
+  read by `library_names/omf_lib.py`), in a CODE segment;
+- the name: from Borland's runtime sources (`C:\STU_DASM\drake178\BORLANDC`, `library_names/rtl_source.py`). A C
+  function loses the one underscore the compiler adds (`_isascii` -> `isascii`, `__dos_findnext` ->
+  `_dos_findnext`); a pascal function gets its declared case (`__DOSCMD` -> `__DOScmd`); an assembly routine keeps
+  its name, and of several names on one address the first one in the source is the name (`SCOPY@`, alias
+  `F_SCOPY@`). The startup code is `STARTX` (C0.ASM). Overlay-manager routines (no sources) keep the linker symbol.
+  Heap pointers and group labels in code segments are named as labels only, by their symbol as written in the
+  assembly source (`___first`, `___rover` in FARHEAP.ASM; not the near heap's `__first` variables in DGROUP).
+  A library name that already belongs to another, non-library address is a `conflict` and is not applied; `--apply`
+  also stops if the IDC took a name from an address outside the table.
+
+`--apply` runs `library_names/apply_idc.py`'s IDC on a work copy of each named 1.31 IDB: it creates missing
+functions, sets each name (a name held elsewhere is cleared there first, and listed), marks them library functions
+(FUNC_LIB) and puts aliases in a repeatable comment. It checks every name in the packed copy and keeps it as
+`out/library-names/IDA55_MOM131/<EXE>.idb`; swap it in by hand.
+
+Afterwards Part B marks every ReMoM record on a library address as class `library` (not renamed), and Part A's
+handoff skips any rename from or to a MAGIC library name (`library_names/protect.py`).
+
+```powershell
+c:/python314/python.exe -B .\run_library_names.py            # tables only
+c:/python314/python.exe -B .\run_library_names.py --apply    # + renamed copies to swap in
+```
 
 ### A. WZD → MGC (exists)
 
@@ -387,11 +439,25 @@ c:/python314/python.exe -B .\run_release_name_sync.py --release IDA55_MOM100 IDA
 #   out/release-name-sync/<release>/<EXE>/fresh-export/ is reused when present (--redo exports again).
 ```
 
-**Not yet:** ITEMMAKE.EXE (three versions: 1.00; 1.01–1.31; 1.40n–1.60.00; its fresh IDBs exist) and the demo (one
-combined program).
+**The demo** (`J:\STU_DASM\IDA55_MOMDEM\MAGIC.idb`, MAGIC.EXE md5 `728725c29133`, `MOMDEM.ZIP` 1994-08-07): one
+combined program with code from both 1.31 programs. `--release IDA55_MOMDEM` matches it by code against 1.31 WIZARDS
+and against 1.31 MAGIC (as group 2). A demo function claimed by both takes the name of the better match: `unique` >
+`in-gap` > `stub-target` > `call-target` > `found-in-gap` > `similar`, then similarity; on a tie the WIZARDS name
+(Jim's choice, 2026-11-26). Names stay exactly as in the 1.31 IDBs, so library functions keep their program's usage
+prefix (`UU_isascii` from WIZARDS, not `RP_isascii` from MAGIC). A name is never given to two demo functions.
+Reports next to the IDB: `MAGIC.release-names.txt`, `MAGIC.demo-map-vs-131.tsv` (every named demo function, the 1.31
+program and address it came from, how, status, the losing claims) and `MAGIC.not-in-demo.tsv`.
+
+```powershell
+c:/python314/python.exe -B .\run_release_name_sync.py --release IDA55_MOMDEM
+```
+
+**Not yet:** ITEMMAKE.EXE (three versions: 1.00; 1.01–1.31; 1.40n–1.60.00; its fresh IDBs exist).
 
 ## Order
 
+0. Part 0, once per database (again only if the libraries or the maps change): `run_library_names.py --apply`, swap
+   the renamed copies in, then refresh `in/` (`run_ida55_dump_and_split.py`).
 1. Part B: `run_remom_name_sync.py`. It runs Part A (`run_rename_sync.py`, so MGC follows), then
    `run_ida55_dump_and_split.py`, so `in/*.asm` and the split `out/` see the new names.
 2. Part A alone, when only WZD/MGC changed: `run_ida55_dump_and_split.py` → `run_rename_sync.py` →

@@ -2200,7 +2200,7 @@
         "start_ea": "14F0:007C",
         "end_ea": "14F0:0085",
         "size": 9,
-        "asm_body_name": "DBG_Open_ERROR_LOG"
+        "asm_body_name": "DBG_Open_ERROR_LOG__STUB"
       },
       "observations": {
         "same_idb_name": true,
@@ -2263,7 +2263,7 @@
         "start_ea": "14F0:0085",
         "end_ea": "14F8:000E",
         "size": 9,
-        "asm_body_name": "DBG_Close_ERROR_LOG"
+        "asm_body_name": "DBG_Close_ERROR_LOG__STUB"
       },
       "observations": {
         "same_idb_name": true,
@@ -3395,7 +3395,7 @@
         "start_ea": "150A:018E",
         "end_ea": "150A:01D8",
         "size": 74,
-        "asm_body_name": "Allocate_Space_No_Header__LbxHeader"
+        "asm_body_name": "Allocate_Space_No_Header"
       },
       "observations": {
         "same_idb_name": true,
@@ -4507,23 +4507,23 @@
       "procedure_ordinal": 7,
       "left": {
         "database": "MGC",
-        "name": "_fstrcpy",
+        "name": "String_Copy_Far",
         "segment": "seg009",
         "procedure_ordinal": 7,
         "start_ea": "14E1:00DD",
         "end_ea": "14F2:0006",
         "size": 57,
-        "asm_body_name": "_fstrcpy"
+        "asm_body_name": "String_Copy_Far"
       },
       "right": {
         "database": "WZD",
-        "name": "_fstrcpy",
+        "name": "String_Copy_Far",
         "segment": "seg009",
         "procedure_ordinal": 7,
         "start_ea": "1573:00E1",
         "end_ea": "1584:000A",
         "size": 57,
-        "asm_body_name": "_fstrcpy"
+        "asm_body_name": "String_Copy_Far"
       },
       "observations": {
         "same_idb_name": true,
@@ -4838,7 +4838,7 @@
         "start_ea": "1584:0082",
         "end_ea": "1584:00A5",
         "size": 35,
-        "asm_body_name": "UU_LBXR_LoadReplace"
+        "asm_body_name": "LBX_Reload_Data"
       },
       "observations": {
         "same_idb_name": true,
@@ -4901,7 +4901,7 @@
         "start_ea": "1584:00A5",
         "end_ea": "1584:00C8",
         "size": 35,
-        "asm_body_name": "UU_LBXR_LoadAppend"
+        "asm_body_name": "LBX_Reload_Next_Data"
       },
       "observations": {
         "same_idb_name": true,
@@ -5965,7 +5965,7 @@
         "start_ea": "16A9:000C",
         "end_ea": "16A9:0064",
         "size": 88,
-        "asm_body_name": "EMM_Detect_Device"
+        "asm_body_name": "EMM_DetectDevice"
       },
       "observations": {
         "same_idb_name": true,
@@ -6028,7 +6028,7 @@
         "start_ea": "16A9:0064",
         "end_ea": "16A9:0080",
         "size": 28,
-        "asm_body_name": "EMM_Number_Of_Handles"
+        "asm_body_name": "EMM_GetHandleCount"
       },
       "observations": {
         "same_idb_name": true,
@@ -6091,7 +6091,7 @@
         "start_ea": "16A9:0080",
         "end_ea": "16A9:009C",
         "size": 28,
-        "asm_body_name": "EMM_Get_Free_Page_Count"
+        "asm_body_name": "EMM_GetFreePageCnt"
       },
       "observations": {
         "same_idb_name": true,
@@ -6280,7 +6280,7 @@
         "start_ea": "16A9:00FC",
         "end_ea": "16A9:0132",
         "size": 54,
-        "asm_body_name": "EMM_Get_Handle_Name"
+        "asm_body_name": "EMM_GetHandleName"
       },
       "observations": {
         "same_idb_name": true,
@@ -6343,7 +6343,7 @@
         "start_ea": "16A9:0132",
         "end_ea": "16A9:014C",
         "size": 26,
-        "asm_body_name": "EMM_Release_Handle"
+        "asm_body_name": "EMM_ReleaseHandle__SUTB"
       },
       "observations": {
         "same_idb_name": true,
@@ -6531,12 +6531,12 @@
         "start_ea": "16A9:024A",
         "end_ea": "16A9:0255",
         "size": 11,
-        "asm_body_name": "EMM_Get_Page_Frame"
+        "asm_body_name": "EMM_GetPageFrame"
       },
       "observations": {
         "same_idb_name": true,
         "same_size": true,
-        "same_raw_body_hash": false,
+        "same_raw_body_hash": true,
         "same_normalized_body_hash": true,
         "same_mnemonic_sequence_hash": true,
         "comparable_body_fields": [
@@ -6548,15 +6548,14 @@
           "instruction_count"
         ],
         "matching_body_fields": [
+          "raw_body_sha256",
           "normalized_body_sha256",
           "mnemonic_sequence_sha256",
           "raw_line_count",
           "normalized_line_count",
           "instruction_count"
         ],
-        "different_body_fields": [
-          "raw_body_sha256"
-        ]
+        "different_body_fields": []
       }
     },
     {
@@ -7659,7 +7658,7 @@
         "start_ea": "16D5:11DA",
         "end_ea": "16D5:1210",
         "size": 54,
-        "asm_body_name": "EMM_Release_All"
+        "asm_body_name": "EMM_ReleaseAll__STUB"
       },
       "observations": {
         "same_idb_name": true,
@@ -7909,7 +7908,7 @@
         "start_ea": "16D5:133A",
         "end_ea": "16D5:1577",
         "size": 573,
-        "asm_body_name": "EMM_Get_Handle"
+        "asm_body_name": "EMM_GetHandle"
       },
       "observations": {
         "same_idb_name": true,
@@ -8285,7 +8284,7 @@
         "start_ea": "16D5:1624",
         "end_ea": "16D5:16CE",
         "size": 170,
-        "asm_body_name": "EMMDATAH_Allocate_First"
+        "asm_body_name": "EMM_EMMDATAH_AllocFirst"
       },
       "observations": {
         "same_idb_name": true,
@@ -8348,7 +8347,7 @@
         "start_ea": "16D5:16CE",
         "end_ea": "16D5:1776",
         "size": 168,
-        "asm_body_name": "EMMDATAH_Allocate_Next"
+        "asm_body_name": "EMM_EMMDATAH_AllocNext"
       },
       "observations": {
         "same_idb_name": true,
@@ -8411,7 +8410,7 @@
         "start_ea": "16D5:1776",
         "end_ea": "16D5:1781",
         "size": 11,
-        "asm_body_name": "EMMDATAH_Save_Last_Offset"
+        "asm_body_name": "UU_EMM_Data_Mark"
       },
       "observations": {
         "same_idb_name": true,
@@ -8474,7 +8473,7 @@
         "start_ea": "16D5:1781",
         "end_ea": "16D5:178C",
         "size": 11,
-        "asm_body_name": "EMMDATAH_Restore_Last_Offset"
+        "asm_body_name": "UU_EMM_Data_Undo"
       },
       "observations": {
         "same_idb_name": true,
@@ -8662,7 +8661,7 @@
         "start_ea": "16D5:18FA",
         "end_ea": "1869:0001",
         "size": 71,
-        "asm_body_name": "EMM_Error_Message"
+        "asm_body_name": "EMM_GetLowString"
       },
       "observations": {
         "same_idb_name": true,
@@ -13092,17 +13091,17 @@
       "procedure_ordinal": 43,
       "left": {
         "database": "MGC",
-        "name": "ST_PSTRM",
+        "name": "PSTRM",
         "segment": "seg017",
         "procedure_ordinal": 43,
         "start_ea": "1922:0BB1",
         "end_ea": "1922:0C4E",
         "size": 157,
-        "asm_body_name": "ST_PSTRM"
+        "asm_body_name": "PSTRM"
       },
       "right": {
         "database": "WZD",
-        "name": "ST_PSTRM",
+        "name": "PSTRM",
         "segment": "seg017",
         "procedure_ordinal": 43,
         "start_ea": "19B4:0BB5",
@@ -13170,7 +13169,7 @@
         "start_ea": "19B4:0C52",
         "end_ea": "19B4:0C76",
         "size": 36,
-        "asm_body_name": "Disp_PSTR_Wrapper"
+        "asm_body_name": "DBG_Disp_PSTR"
       },
       "observations": {
         "same_idb_name": true,
@@ -13296,7 +13295,7 @@
         "start_ea": "19B4:0CB0",
         "end_ea": "19B4:0CED",
         "size": 61,
-        "asm_body_name": "PSTR"
+        "asm_body_name": "ST_PSTR"
       },
       "observations": {
         "same_idb_name": true,
@@ -15051,7 +15050,7 @@
         "start_ea": "1B42:0345",
         "end_ea": "1B42:03C3",
         "size": 126,
-        "asm_body_name": "Print_Character_ASM_"
+        "asm_body_name": "Print_Character_ASM"
       },
       "observations": {
         "same_idb_name": true,
@@ -15113,7 +15112,7 @@
         "start_ea": "1B42:03C3",
         "end_ea": "1B42:044A",
         "size": 135,
-        "asm_body_name": "Print_Character_No_Alias_ASM_"
+        "asm_body_name": "Print_Character_No_Alias_ASM"
       },
       "observations": {
         "same_idb_name": true,
@@ -15424,7 +15423,7 @@
         "start_ea": "1B9D:0195",
         "end_ea": "1B9D:0295",
         "size": 256,
-        "asm_body_name": "UU_VGA_WndDrawText"
+        "asm_body_name": "Print_Paragraph_Aligned__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -15487,7 +15486,7 @@
         "start_ea": "1B9D:0295",
         "end_ea": "1B9D:05A0",
         "size": 779,
-        "asm_body_name": "UU_GUI_CreateHelpLinks"
+        "asm_body_name": "Add_Paragraph_Link_Fields__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -16929,7 +16928,7 @@
         "start_ea": "1C79:0343",
         "end_ea": "1C79:050F",
         "size": 460,
-        "asm_body_name": "Cycle_Palette_Color__STUB"
+        "asm_body_name": "Cycle_Palette_Color"
       },
       "observations": {
         "same_idb_name": true,
@@ -17303,7 +17302,7 @@
         "start_ea": "1CDE:02B2",
         "end_ea": "1CDE:0384",
         "size": 210,
-        "asm_body_name": "VGA_SlideColors__STUB"
+        "asm_body_name": "Rotate_Palette_Colors"
       },
       "observations": {
         "same_idb_name": true,
@@ -17366,7 +17365,7 @@
         "start_ea": "1CDE:0384",
         "end_ea": "1CDE:0419",
         "size": 149,
-        "asm_body_name": "NX_VGA_ColorWave"
+        "asm_body_name": "Wave_Palette_Colors__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -18557,7 +18556,7 @@
         "start_ea": "1D4D:0353",
         "end_ea": "1D4D:03A2",
         "size": 79,
-        "asm_body_name": "Copy_Memory_Less"
+        "asm_body_name": "Copy_Memory_Less_Than"
       },
       "observations": {
         "same_idb_name": true,
@@ -19123,7 +19122,7 @@
         "start_ea": "1D4D:0561",
         "end_ea": "1D4D:0598",
         "size": 55,
-        "asm_body_name": "Test_Bitfield_Near"
+        "asm_body_name": "Test_Bit_Field_Near"
       },
       "observations": {
         "same_idb_name": true,
@@ -19856,23 +19855,23 @@
       "procedure_ordinal": 1,
       "left": {
         "database": "MGC",
-        "name": "F11_Key__WIP",
+        "name": "F11_Key",
         "segment": "seg024",
         "procedure_ordinal": 1,
         "start_ea": "1DB4:0002",
         "end_ea": "1DB4:0017",
         "size": 21,
-        "asm_body_name": "F11_Key__WIP"
+        "asm_body_name": "F11_Key"
       },
       "right": {
         "database": "WZD",
-        "name": "F11_Key__WIP",
+        "name": "F11_Key",
         "segment": "seg024",
         "procedure_ordinal": 1,
         "start_ea": "1E46:0006",
         "end_ea": "1E46:001B",
         "size": 21,
-        "asm_body_name": "F11_Key__WIP"
+        "asm_body_name": "F11_Key"
       },
       "observations": {
         "same_idb_name": true,
@@ -21316,7 +21315,7 @@
         "start_ea": "2006:000A",
         "end_ea": "2006:010A",
         "size": 256,
-        "asm_body_name": "Draw_Frame_ASM"
+        "asm_body_name": "FLIC_Draw_Frame"
       },
       "observations": {
         "same_idb_name": true,
@@ -21362,23 +21361,23 @@
       "procedure_ordinal": 2,
       "left": {
         "database": "MGC",
-        "name": "FLIC_Remap_Draw_Frame",
+        "name": "Remap_Draw",
         "segment": "seg027",
         "procedure_ordinal": 2,
         "start_ea": "1E7A:010C",
         "end_ea": "1E7A:02F8",
         "size": 492,
-        "asm_body_name": "FLIC_Remap_Draw_Frame"
+        "asm_body_name": "Remap_Draw"
       },
       "right": {
         "database": "WZD",
-        "name": "FLIC_Remap_Draw_Frame",
+        "name": "Remap_Draw",
         "segment": "seg029",
         "procedure_ordinal": 2,
         "start_ea": "2006:010A",
         "end_ea": "2006:02F0",
         "size": 486,
-        "asm_body_name": "Remap_Draw_Frame_ASM"
+        "asm_body_name": "Remap_Draw"
       },
       "observations": {
         "same_idb_name": true,
@@ -22234,23 +22233,23 @@
       "procedure_ordinal": 11,
       "left": {
         "database": "MGC",
-        "name": "FLIC_Draw",
+        "name": "Draw",
         "segment": "seg028",
         "procedure_ordinal": 11,
         "start_ea": "1EE7:07E5",
         "end_ea": "1EE7:08D3",
         "size": 238,
-        "asm_body_name": "FLIC_Draw"
+        "asm_body_name": "Draw"
       },
       "right": {
         "database": "WZD",
-        "name": "FLIC_Draw",
+        "name": "Draw",
         "segment": "seg030",
         "procedure_ordinal": 11,
         "start_ea": "2072:07F3",
         "end_ea": "2072:08E1",
         "size": 238,
-        "asm_body_name": "FLIC_Draw"
+        "asm_body_name": "Draw"
       },
       "observations": {
         "same_idb_name": true,
@@ -22813,7 +22812,7 @@
         "start_ea": "2072:0CDC",
         "end_ea": "2072:0D5D",
         "size": 129,
-        "asm_body_name": "VGA_WndDrawRotateImg"
+        "asm_body_name": "Draw_Bitmap_Rotated"
       },
       "observations": {
         "same_idb_name": true,
@@ -22875,7 +22874,7 @@
         "start_ea": "2072:0D5D",
         "end_ea": "2072:1DF8",
         "size": 4251,
-        "asm_body_name": "VGA_WndDrawImageRect"
+        "asm_body_name": "Draw_Bitmap_Animation_Block"
       },
       "observations": {
         "same_idb_name": true,
@@ -23001,7 +23000,7 @@
         "start_ea": "2072:1F53",
         "end_ea": "2072:21B2",
         "size": 607,
-        "asm_body_name": "VGA_RotateRect"
+        "asm_body_name": "Get_Rotated_Pixels"
       },
       "observations": {
         "same_idb_name": true,
@@ -24484,23 +24483,23 @@
       "procedure_ordinal": 1,
       "left": {
         "database": "MGC",
-        "name": "Clipped_Draw_Frame",
+        "name": "Clipped_Draw_Animated_Sprite",
         "segment": "seg029",
         "procedure_ordinal": 1,
         "start_ea": "2218:0014",
         "end_ea": "2218:0249",
         "size": 565,
-        "asm_body_name": "Clipped_Draw_Frame"
+        "asm_body_name": "Clipped_Draw_Animated_Sprite"
       },
       "right": {
         "database": "WZD",
-        "name": "Clipped_Draw_Frame",
+        "name": "Clipped_Draw_Animated_Sprite",
         "segment": "seg031",
         "procedure_ordinal": 1,
         "start_ea": "23A4:0012",
         "end_ea": "23A4:0247",
         "size": 565,
-        "asm_body_name": "Clipped_Draw_Frame"
+        "asm_body_name": "Clipped_Draw_Animated_Sprite"
       },
       "observations": {
         "same_idb_name": true,
@@ -25500,7 +25499,7 @@
         "start_ea": "2459:054F",
         "end_ea": "2459:056B",
         "size": 28,
-        "asm_body_name": "Clear_Bitmap_Pixels"
+        "asm_body_name": "Clear_Memory_Far"
       },
       "observations": {
         "same_idb_name": true,
@@ -26252,7 +26251,7 @@
         "start_ea": "2500:0433",
         "end_ea": "2500:05AF",
         "size": 380,
-        "asm_body_name": "VGA_DrawTexture"
+        "asm_body_name": "Texture_Map_Block"
       },
       "observations": {
         "same_idb_name": true,
@@ -26315,7 +26314,7 @@
         "start_ea": "2500:05AF",
         "end_ea": "2579:0004",
         "size": 485,
-        "asm_body_name": "VGA_DrawTexture_R"
+        "asm_body_name": "Remap_Texture_Map_Block"
       },
       "observations": {
         "same_idb_name": true,
@@ -26801,23 +26800,23 @@
       "procedure_ordinal": 8,
       "left": {
         "database": "MGC",
-        "name": "RP_Mouse_SetUsable",
+        "name": "Set_Mouse_Usable",
         "segment": "seg033",
         "procedure_ordinal": 8,
         "start_ea": "23ED:01FE",
         "end_ea": "23ED:020C",
         "size": 14,
-        "asm_body_name": "RP_Mouse_SetUsable"
+        "asm_body_name": "Set_Mouse_Usable"
       },
       "right": {
         "database": "WZD",
-        "name": "RP_Mouse_SetUsable",
+        "name": "Set_Mouse_Usable",
         "segment": "seg035",
         "procedure_ordinal": 8,
         "start_ea": "2579:01FC",
         "end_ea": "2579:020A",
         "size": 14,
-        "asm_body_name": "RP_MOUSE_SetUsable"
+        "asm_body_name": "Set_Mouse_Usable"
       },
       "observations": {
         "same_idb_name": true,
@@ -29830,12 +29829,12 @@
         "start_ea": "2666:10A4",
         "end_ea": "2666:10AF",
         "size": 11,
-        "asm_body_name": "Disable_Cancel"
+        "asm_body_name": "Enable_Cancel"
       },
       "observations": {
         "same_idb_name": true,
         "same_size": true,
-        "same_raw_body_hash": false,
+        "same_raw_body_hash": true,
         "same_normalized_body_hash": true,
         "same_mnemonic_sequence_hash": true,
         "comparable_body_fields": [
@@ -29847,15 +29846,14 @@
           "instruction_count"
         ],
         "matching_body_fields": [
+          "raw_body_sha256",
           "normalized_body_sha256",
           "mnemonic_sequence_sha256",
           "raw_line_count",
           "normalized_line_count",
           "instruction_count"
         ],
-        "different_body_fields": [
-          "raw_body_sha256"
-        ]
+        "different_body_fields": []
       }
     },
     {
@@ -29893,7 +29891,7 @@
         "start_ea": "2666:10AF",
         "end_ea": "2666:10BA",
         "size": 11,
-        "asm_body_name": "Enable_Cancel"
+        "asm_body_name": "Disable_Cancel"
       },
       "observations": {
         "same_idb_name": true,
@@ -30254,23 +30252,23 @@
       "procedure_ordinal": 15,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_GetControlWidth",
+        "name": "UU_Get_Field_Width",
         "segment": "seg034",
         "procedure_ordinal": 15,
         "start_ea": "24DA:11C3",
         "end_ea": "24DA:1210",
         "size": 77,
-        "asm_body_name": "UU_GUI_GetControlWidth"
+        "asm_body_name": "UU_Get_Field_Width"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_GetControlWidth",
+        "name": "UU_Get_Field_Width",
         "segment": "seg036",
         "procedure_ordinal": 15,
         "start_ea": "2666:11C1",
         "end_ea": "2666:120E",
         "size": 77,
-        "asm_body_name": "UU_GUI_GetControlWidth"
+        "asm_body_name": "UU_Get_Field_Width"
       },
       "observations": {
         "same_idb_name": true,
@@ -30317,23 +30315,23 @@
       "procedure_ordinal": 16,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_GetControlHeight",
+        "name": "UU_Get_Field_Height",
         "segment": "seg034",
         "procedure_ordinal": 16,
         "start_ea": "24DA:1210",
         "end_ea": "24DA:125E",
         "size": 78,
-        "asm_body_name": "UU_GUI_GetControlHeight"
+        "asm_body_name": "UU_Get_Field_Height"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_GetControlHeight",
+        "name": "UU_Get_Field_Height",
         "segment": "seg036",
         "procedure_ordinal": 16,
         "start_ea": "2666:120E",
         "end_ea": "2666:125C",
         "size": 78,
-        "asm_body_name": "UU_GUI_GetControlHeight"
+        "asm_body_name": "UU_Get_Field_Height"
       },
       "observations": {
         "same_idb_name": true,
@@ -30380,23 +30378,23 @@
       "procedure_ordinal": 17,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_GetLastClickX",
+        "name": "UU_Get_Last_Click_X",
         "segment": "seg034",
         "procedure_ordinal": 17,
         "start_ea": "24DA:125E",
         "end_ea": "24DA:1268",
         "size": 10,
-        "asm_body_name": "UU_GUI_GetLastClickX"
+        "asm_body_name": "UU_Get_Last_Click_X"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_GetLastClickX",
+        "name": "UU_Get_Last_Click_X",
         "segment": "seg036",
         "procedure_ordinal": 17,
         "start_ea": "2666:125C",
         "end_ea": "2666:1266",
         "size": 10,
-        "asm_body_name": "UU_GUI_GetLastClickX"
+        "asm_body_name": "UU_Get_Last_Click_X"
       },
       "observations": {
         "same_idb_name": true,
@@ -30443,23 +30441,23 @@
       "procedure_ordinal": 18,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_GetLastClickY",
+        "name": "UU_Get_Last_Click_Y",
         "segment": "seg034",
         "procedure_ordinal": 18,
         "start_ea": "24DA:1268",
         "end_ea": "24DA:1272",
         "size": 10,
-        "asm_body_name": "UU_GUI_GetLastClickY"
+        "asm_body_name": "UU_Get_Last_Click_Y"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_GetLastClickY",
+        "name": "UU_Get_Last_Click_Y",
         "segment": "seg036",
         "procedure_ordinal": 18,
         "start_ea": "2666:1266",
         "end_ea": "2666:1270",
         "size": 10,
-        "asm_body_name": "UU_GUI_GetLastClickY"
+        "asm_body_name": "UU_Get_Last_Click_Y"
       },
       "observations": {
         "same_idb_name": true,
@@ -30506,23 +30504,23 @@
       "procedure_ordinal": 19,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_GetLastClickBtns",
+        "name": "UU_Get_Last_Click_Buttons",
         "segment": "seg034",
         "procedure_ordinal": 19,
         "start_ea": "24DA:1272",
         "end_ea": "24DA:127C",
         "size": 10,
-        "asm_body_name": "UU_GUI_GetLastClickBtns"
+        "asm_body_name": "UU_Get_Last_Click_Buttons"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_GetLastClickBtns",
+        "name": "UU_Get_Last_Click_Buttons",
         "segment": "seg036",
         "procedure_ordinal": 19,
         "start_ea": "2666:1270",
         "end_ea": "2666:127A",
         "size": 10,
-        "asm_body_name": "UU_GUI_GetLastClickBtns"
+        "asm_body_name": "UU_Get_Last_Click_Buttons"
       },
       "observations": {
         "same_idb_name": true,
@@ -30631,23 +30629,23 @@
       "procedure_ordinal": 21,
       "left": {
         "database": "MGC",
-        "name": "RP_GUI_KeyInputOnly",
+        "name": "Interpret_Keyboard_Only_Input",
         "segment": "seg034",
         "procedure_ordinal": 21,
         "start_ea": "24DA:1286",
         "end_ea": "24DA:18FB",
         "size": 1653,
-        "asm_body_name": "RP_GUI_KeyInputOnly"
+        "asm_body_name": "Interpret_Keyboard_Only_Input"
       },
       "right": {
         "database": "WZD",
-        "name": "RP_GUI_KeyInputOnly",
+        "name": "Interpret_Keyboard_Only_Input",
         "segment": "seg036",
         "procedure_ordinal": 21,
         "start_ea": "2666:1284",
         "end_ea": "2666:18F9",
         "size": 1653,
-        "asm_body_name": "RP_GUI_KeyInputOnly"
+        "asm_body_name": "Interpret_Keyboard_Only_Input"
       },
       "observations": {
         "same_idb_name": true,
@@ -30755,23 +30753,23 @@
       "procedure_ordinal": 23,
       "left": {
         "database": "MGC",
-        "name": "GUI_GetNextControl",
+        "name": "Get_Next_Field_In_Direction",
         "segment": "seg034",
         "procedure_ordinal": 23,
         "start_ea": "24DA:1DC7",
         "end_ea": "24DA:2B73",
         "size": 3500,
-        "asm_body_name": "GUI_GetNextControl"
+        "asm_body_name": "Get_Next_Field_In_Direction"
       },
       "right": {
         "database": "WZD",
-        "name": "GUI_GetNextControl",
+        "name": "Get_Next_Field_In_Direction",
         "segment": "seg036",
         "procedure_ordinal": 23,
         "start_ea": "2666:1DC5",
         "end_ea": "2666:2B71",
         "size": 3500,
-        "asm_body_name": "GUI_GetNextControl"
+        "asm_body_name": "Get_Next_Field_In_Direction"
       },
       "observations": {
         "same_idb_name": true,
@@ -30817,23 +30815,23 @@
       "procedure_ordinal": 24,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_MouseEMUMoveTo",
+        "name": "Center_Emulated_Pointer_On_Field",
         "segment": "seg034",
         "procedure_ordinal": 24,
         "start_ea": "24DA:2B73",
         "end_ea": "24DA:2C8B",
         "size": 280,
-        "asm_body_name": "UU_GUI_MouseEMUMoveTo"
+        "asm_body_name": "Center_Emulated_Pointer_On_Field"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_MouseEMUMoveTo",
+        "name": "Center_Emulated_Pointer_On_Field",
         "segment": "seg036",
         "procedure_ordinal": 24,
         "start_ea": "2666:2B71",
         "end_ea": "2666:2C89",
         "size": 280,
-        "asm_body_name": "UU_GUI_MouseEMUMoveTo"
+        "asm_body_name": "Center_Emulated_Pointer_On_Field"
       },
       "observations": {
         "same_idb_name": true,
@@ -31021,7 +31019,7 @@
         "start_ea": "2666:2ECB",
         "end_ea": "2666:2EE2",
         "size": 23,
-        "asm_body_name": "UU_GUI_KeyWaitLoop"
+        "asm_body_name": "Read_Character"
       },
       "observations": {
         "same_idb_name": true,
@@ -31193,23 +31191,23 @@
       "procedure_ordinal": 30,
       "left": {
         "database": "MGC",
-        "name": "Process_Direction_Key__STUB",
+        "name": "Process_Direction_Key",
         "segment": "seg034",
         "procedure_ordinal": 30,
         "start_ea": "24DA:30AB",
         "end_ea": "24DA:3373",
         "size": 712,
-        "asm_body_name": "Process_Direction_Key__STUB"
+        "asm_body_name": "Process_Direction_Key"
       },
       "right": {
         "database": "WZD",
-        "name": "Process_Direction_Key__STUB",
+        "name": "Process_Direction_Key",
         "segment": "seg036",
         "procedure_ordinal": 30,
         "start_ea": "2666:30A9",
         "end_ea": "2666:3371",
         "size": 712,
-        "asm_body_name": "Process_Direction_Key__STUB"
+        "asm_body_name": "Process_Direction_Key"
       },
       "observations": {
         "same_idb_name": true,
@@ -31567,23 +31565,23 @@
       "procedure_ordinal": 36,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_Ctrl_DecHeight",
+        "name": "Decrement_Field_Height__NIU",
         "segment": "seg034",
         "procedure_ordinal": 36,
         "start_ea": "24DA:42DC",
         "end_ea": "24DA:4309",
         "size": 45,
-        "asm_body_name": "UU_GUI_Ctrl_DecHeight"
+        "asm_body_name": "Decrement_Field_Height__NIU"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_Ctrl_DecHeight",
+        "name": "Decrement_Field_Height__NIU",
         "segment": "seg036",
         "procedure_ordinal": 36,
         "start_ea": "2666:42DA",
         "end_ea": "2666:4307",
         "size": 45,
-        "asm_body_name": "UU_GUI_Ctrl_DecHeight"
+        "asm_body_name": "Decrement_Field_Height__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -31817,23 +31815,23 @@
       "procedure_ordinal": 40,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_CreateWndImgLbl",
+        "name": "Add_Clipped_Picture_Field__NIU",
         "segment": "seg034",
         "procedure_ordinal": 40,
         "start_ea": "24DA:47B0",
         "end_ea": "24DA:4980",
         "size": 464,
-        "asm_body_name": "UU_GUI_CreateWndImgLbl"
+        "asm_body_name": "Add_Clipped_Picture_Field__NIU"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_CreateWndImgLbl",
+        "name": "Add_Clipped_Picture_Field__NIU",
         "segment": "seg036",
         "procedure_ordinal": 40,
         "start_ea": "2666:47AE",
         "end_ea": "2666:497E",
         "size": 464,
-        "asm_body_name": "UU_GUI_CreateWndImgLbl"
+        "asm_body_name": "Add_Clipped_Picture_Field__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -32069,23 +32067,23 @@
       "procedure_ordinal": 44,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_CreateToggleBtn",
+        "name": "Add_Toggle_Button_Field__NIU",
         "segment": "seg034",
         "procedure_ordinal": 44,
         "start_ea": "24DA:4B5A",
         "end_ea": "24DA:4BAE",
         "size": 84,
-        "asm_body_name": "UU_GUI_CreateToggleBtn"
+        "asm_body_name": "Add_Toggle_Button_Field__NIU"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_CreateToggleBtn",
+        "name": "Add_Toggle_Button_Field__NIU",
         "segment": "seg036",
         "procedure_ordinal": 44,
         "start_ea": "2666:4B58",
         "end_ea": "2666:4BAC",
         "size": 84,
-        "asm_body_name": "UU_GUI_CreateToggleBtn"
+        "asm_body_name": "Add_Toggle_Button_Field__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -32132,23 +32130,23 @@
       "procedure_ordinal": 45,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_CreateLockblBtn",
+        "name": "Add_Locked_Button_Field__NIU",
         "segment": "seg034",
         "procedure_ordinal": 45,
         "start_ea": "24DA:4BAE",
         "end_ea": "24DA:4C02",
         "size": 84,
-        "asm_body_name": "UU_GUI_CreateLockblBtn"
+        "asm_body_name": "Add_Locked_Button_Field__NIU"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_CreateLockblBtn",
+        "name": "Add_Locked_Button_Field__NIU",
         "segment": "seg036",
         "procedure_ordinal": 45,
         "start_ea": "2666:4BAC",
         "end_ea": "2666:4C00",
         "size": 84,
-        "asm_body_name": "UU_GUI_CreateLockblBtn"
+        "asm_body_name": "Add_Locked_Button_Field__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -32195,23 +32193,23 @@
       "procedure_ordinal": 46,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_CreateMStateBtn",
+        "name": "Add_Multi_Button_Field__NIU",
         "segment": "seg034",
         "procedure_ordinal": 46,
         "start_ea": "24DA:4C02",
         "end_ea": "24DA:4C6B",
         "size": 105,
-        "asm_body_name": "UU_GUI_CreateMStateBtn"
+        "asm_body_name": "Add_Multi_Button_Field__NIU"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_CreateMStateBtn",
+        "name": "Add_Multi_Button_Field__NIU",
         "segment": "seg036",
         "procedure_ordinal": 46,
         "start_ea": "2666:4C00",
         "end_ea": "2666:4C69",
         "size": 105,
-        "asm_body_name": "UU_GUI_CreateMStateBtn"
+        "asm_body_name": "Add_Multi_Button_Field__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -32319,23 +32317,23 @@
       "procedure_ordinal": 48,
       "left": {
         "database": "MGC",
-        "name": "UU_Add_Clipped_Hidden_Field",
+        "name": "Add_Clipped_Hidden_Field__NIU",
         "segment": "seg034",
         "procedure_ordinal": 48,
         "start_ea": "24DA:4D66",
         "end_ea": "24DA:4EF9",
         "size": 403,
-        "asm_body_name": "UU_Add_Clipped_Hidden_Field"
+        "asm_body_name": "Add_Clipped_Hidden_Field__NIU"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_Add_Clipped_Hidden_Field",
+        "name": "Add_Clipped_Hidden_Field__NIU",
         "segment": "seg036",
         "procedure_ordinal": 48,
         "start_ea": "2666:4D64",
         "end_ea": "2666:4EF7",
         "size": 403,
-        "asm_body_name": "UU_Add_Clipped_Hidden_Field"
+        "asm_body_name": "Add_Clipped_Hidden_Field__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -32461,7 +32459,7 @@
         "start_ea": "2666:4FED",
         "end_ea": "2666:5127",
         "size": 314,
-        "asm_body_name": "UU_GUI_CreateHelpLink"
+        "asm_body_name": "Add_Click_Link_Field__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -32959,7 +32957,7 @@
         "start_ea": "2666:5996",
         "end_ea": "2666:59B3",
         "size": 29,
-        "asm_body_name": "NX_UU_GUI_NoSelectColor"
+        "asm_body_name": "Set_Unselectable_Text_Color__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -33006,23 +33004,23 @@
       "procedure_ordinal": 59,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_ScrollableTxtDlg",
+        "name": "Get_Scrolling_List_Field__NIU",
         "segment": "seg034",
         "procedure_ordinal": 59,
         "start_ea": "24DA:59B5",
         "end_ea": "24DA:6459",
         "size": 2724,
-        "asm_body_name": "UU_GUI_ScrollableTxtDlg"
+        "asm_body_name": "Get_Scrolling_List_Field__NIU"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_ScrollableTxtDlg",
+        "name": "Get_Scrolling_List_Field__NIU",
         "segment": "seg036",
         "procedure_ordinal": 59,
         "start_ea": "2666:59B3",
         "end_ea": "2666:6457",
         "size": 2724,
-        "asm_body_name": "UU_GUI_ScrollableTxtDlg"
+        "asm_body_name": "Get_Scrolling_List_Field__NIU"
       },
       "observations": {
         "same_idb_name": true,
@@ -33131,23 +33129,23 @@
       "procedure_ordinal": 61,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_NoMouseHighlight",
+        "name": "Disable_List_Field_Mouse_Scan",
         "segment": "seg034",
         "procedure_ordinal": 61,
         "start_ea": "24DA:66C5",
         "end_ea": "24DA:66D0",
         "size": 11,
-        "asm_body_name": "UU_GUI_NoMouseHighlight"
+        "asm_body_name": "Disable_List_Field_Mouse_Scan"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_NoMouseHighlight",
+        "name": "Disable_List_Field_Mouse_Scan",
         "segment": "seg036",
         "procedure_ordinal": 61,
         "start_ea": "2666:66C3",
         "end_ea": "2666:66CE",
         "size": 11,
-        "asm_body_name": "UU_GUI_NoMouseHighlight"
+        "asm_body_name": "Disable_List_Field_Mouse_Scan"
       },
       "observations": {
         "same_idb_name": true,
@@ -33194,23 +33192,23 @@
       "procedure_ordinal": 62,
       "left": {
         "database": "MGC",
-        "name": "GUI_MoveDlgHighlight__STUB",
+        "name": "Move_Dialog_Highlight",
         "segment": "seg034",
         "procedure_ordinal": 62,
         "start_ea": "24DA:66D0",
         "end_ea": "24DA:6AF5",
         "size": 1061,
-        "asm_body_name": "GUI_MoveDlgHighlight__STUB"
+        "asm_body_name": "Move_Dialog_Highlight"
       },
       "right": {
         "database": "WZD",
-        "name": "GUI_MoveDlgHighlight__STUB",
+        "name": "Move_Dialog_Highlight",
         "segment": "seg036",
         "procedure_ordinal": 62,
         "start_ea": "2666:66CE",
         "end_ea": "2666:6AF3",
         "size": 1061,
-        "asm_body_name": "GUI_MoveDlgHighlight__STUB"
+        "asm_body_name": "Move_Dialog_Highlight"
       },
       "observations": {
         "same_idb_name": true,
@@ -33586,12 +33584,12 @@
         "start_ea": "2666:6C37",
         "end_ea": "2666:6C41",
         "size": 10,
-        "asm_body_name": "UU_Get_Input_Delay"
+        "asm_body_name": "Get_Input_Delay"
       },
       "observations": {
         "same_idb_name": true,
         "same_size": true,
-        "same_raw_body_hash": false,
+        "same_raw_body_hash": true,
         "same_normalized_body_hash": true,
         "same_mnemonic_sequence_hash": true,
         "comparable_body_fields": [
@@ -33603,15 +33601,14 @@
           "instruction_count"
         ],
         "matching_body_fields": [
+          "raw_body_sha256",
           "normalized_body_sha256",
           "mnemonic_sequence_sha256",
           "raw_line_count",
           "normalized_line_count",
           "instruction_count"
         ],
-        "different_body_fields": [
-          "raw_body_sha256"
-        ]
+        "different_body_fields": []
       }
     },
     {
@@ -33633,23 +33630,23 @@
       "procedure_ordinal": 69,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_ClearSelectable",
+        "name": "Disable_String_List_Field",
         "segment": "seg034",
         "procedure_ordinal": 69,
         "start_ea": "24DA:6C43",
         "end_ea": "24DA:6C72",
         "size": 47,
-        "asm_body_name": "UU_GUI_ClearSelectable"
+        "asm_body_name": "Disable_String_List_Field"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_ClearSelectable",
+        "name": "Disable_String_List_Field",
         "segment": "seg036",
         "procedure_ordinal": 69,
         "start_ea": "2666:6C41",
         "end_ea": "2666:6C70",
         "size": 47,
-        "asm_body_name": "UU_GUI_ClearSelectable"
+        "asm_body_name": "Disable_String_List_Field"
       },
       "observations": {
         "same_idb_name": true,
@@ -33696,23 +33693,23 @@
       "procedure_ordinal": 70,
       "left": {
         "database": "MGC",
-        "name": "UU_GUI_SetSelectable",
+        "name": "Enable_String_List_Field",
         "segment": "seg034",
         "procedure_ordinal": 70,
         "start_ea": "24DA:6C72",
         "end_ea": "24DA:6CA1",
         "size": 47,
-        "asm_body_name": "UU_GUI_SetSelectable"
+        "asm_body_name": "Enable_String_List_Field"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_GUI_SetSelectable",
+        "name": "Enable_String_List_Field",
         "segment": "seg036",
         "procedure_ordinal": 70,
         "start_ea": "2666:6C70",
         "end_ea": "2666:6C9F",
         "size": 47,
-        "asm_body_name": "UU_GUI_SetSelectable"
+        "asm_body_name": "Enable_String_List_Field"
       },
       "observations": {
         "same_idb_name": true,
@@ -34322,23 +34319,23 @@
       "procedure_ordinal": 80,
       "left": {
         "database": "MGC",
-        "name": "UU_Activate_Auto_Function",
+        "name": "Activate_Auto_Function",
         "segment": "seg034",
         "procedure_ordinal": 80,
         "start_ea": "24DA:94C2",
         "end_ea": "24DA:94CD",
         "size": 11,
-        "asm_body_name": "UU_Activate_Auto_Function"
+        "asm_body_name": "Activate_Auto_Function"
       },
       "right": {
         "database": "WZD",
-        "name": "UU_Activate_Auto_Function",
+        "name": "Activate_Auto_Function",
         "segment": "seg036",
         "procedure_ordinal": 80,
         "start_ea": "2666:94C0",
         "end_ea": "2666:94CB",
         "size": 11,
-        "asm_body_name": "UU_Activate_Auto_Function"
+        "asm_body_name": "Activate_Auto_Function"
       },
       "observations": {
         "same_idb_name": true,
