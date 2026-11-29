@@ -190,6 +190,29 @@ class CodeMatchTests(unittest.TestCase):
         self.assertEqual(sorted(_unique_pairs(range(4), range(4), rs, ts, 1)), [(0, 2), (3, 0)])
 
 
+class DemoMergeTests(unittest.TestCase):
+    """The demo takes each function's name from its better 1.31 match. Powered by Claude."""
+
+    def test_better_match_then_wizards_and_no_name_twice(self) -> None:
+        """Powered by Claude."""
+        import run_release_name_sync as r
+        from release_name_sync.code_match import CodeMatch, Match
+        d = lambda s: fn(s, s + 8, f"sub_{s:X}")
+        m = lambda ref, rel, how, sim=1.0: Match(ref, rel, how, "same", sim)
+        w, g = CodeMatch(), CodeMatch()
+        w.matches = {0x100: m(fn(0x100, 0x108, "UU_isascii"), d(0x500), "unique"),       # tie: WIZARDS
+                     0x200: m(fn(0x200, 0x208, "F_PSUB@"), d(0x600), "similar", 0.65),   # MAGIC's exact one wins
+                     0x300: m(fn(0x300, 0x308, "Shared"), d(0x700), "similar", 0.7)}     # name used again: dropped
+        g.matches = {0x100: m(fn(0x100, 0x108, "RP_isascii"), d(0x500), "unique"),
+                     0x200: m(fn(0x200, 0x208, "N_PADD@"), d(0x600), "found-in-gap"),
+                     0x400: m(fn(0x400, 0x408, "Shared"), d(0x800), "unique")}
+        names = {e: {o: x.ref.name for o, x in cm.matches.items()} for e, cm in (("WIZARDS", w), ("MAGIC", g))}
+        chosen, lost = r.demo_candidates({"WIZARDS": w, "MAGIC": g}, names)
+        self.assertEqual({s: c[2] for s, c in chosen.items()},
+                         {0x500: "UU_isascii", 0x600: "N_PADD@", 0x800: "Shared"})
+        self.assertEqual(len(lost), 3)
+
+
 class LayoutCheckTests(unittest.TestCase):
     """Group 1 needs 1.31's file size and MZ header; only the relocation count may differ. Powered by Claude."""
 

@@ -32,6 +32,10 @@ from both EXE files, with operands masked; functions IDA did not create in the r
 between matched neighbours and at the targets of matched calls; overlay stub entries follow their targets. Each match
 gets a status (same / operands-differ / changed) and a call check (how many of its calls go where the matching says).
 A changed function is commented like in group 1. 1.31 functions with no match are reported, not named.
+
+The demo (--release IDA55_MOMDEM): one combined MAGIC.EXE, matched by code against 1.31 WIZARDS and MAGIC; each
+function takes the name of its better match (on a tie WIZARDS). Reports: MAGIC.release-names.txt,
+MAGIC.demo-map-vs-131.tsv, MAGIC.not-in-demo.tsv.
 Powered by Claude.
 """
 
@@ -120,6 +124,9 @@ def run_idc(idb: Path, idc_text: str, step_dir: Path) -> Path:
     changed = work / (idb.name + plan.CHANGED)
     if changed.is_file():
         shutil.copy2(changed, step_dir / (idb.stem + plan.CHANGED))
+    for extra in work.glob(idb.name + ".*.txt"):            # other files the IDC wrote (library_names results)
+        if extra.name != idb.name + plan.MARKER:
+            shutil.copy2(extra, step_dir / extra.name)
     shutil.rmtree(work, ignore_errors=True)
     return result
 
@@ -390,6 +397,143 @@ def sync_one(release: str, exe: str, swap: bool, redo: bool, allow_missing: Sequ
     return checked
 
 
+DEMO_RELEASE = "IDA55_MOMDEM"
+# how strongly a code match ties a demo function to a 1.31 function (code_match.Match.how)
+HOW_RANK = {"unique": 6, "in-gap": 5, "stub-target": 4, "call-target": 3, "found-in-gap": 2, "similar": 1}
+
+
+def demo_candidates(cms: Dict[str, "code_match.CodeMatch"], names: Dict[str, Dict[int, str]]):
+    """demo start -> the chosen (program, Match, name), and the losing claims. The better match wins (HOW_RANK, then
+    similarity); on a tie the WIZARDS name. A name already given to a better-ranked demo function is not used again.
+    Powered by Claude."""
+    claims: Dict[int, list] = {}
+    for exe, cm in cms.items():
+        for o, m in cm.matches.items():
+            claims.setdefault(m.rel.start, []).append((exe, m, names[exe].get(o, m.ref.name)))
+
+    def rank(c):
+        """Sort key, best first. Powered by Claude."""
+        exe, m, _ = c
+        return (-HOW_RANK.get(m.how, 0), -m.similarity, 0 if exe == "WIZARDS" else 1)
+
+    chosen, lost = {}, []
+    for start in sorted(claims, key=lambda s: rank(min(claims[s], key=rank))):
+        cs = sorted(claims[start], key=rank)
+        chosen[start] = cs[0]
+        lost += [(start, c) for c in cs[1:]]
+    used: Dict[str, int] = {}
+    for start in sorted(chosen, key=lambda s: rank(chosen[s])):
+        n = chosen[start][2]
+        if plan.copies_name(n) and n in used:
+            lost.append((start, chosen.pop(start)))
+            continue
+        used[n] = start
+    return chosen, lost
+
+
+def sync_demo(swap: bool, redo: bool) -> plan.Verify:
+    """The MoM demo: one combined program (MAGIC.EXE) with code from both 1.31 programs. Matched by code against
+    1.31 WIZARDS and 1.31 MAGIC; each demo function takes the name of its better match. Powered by Claude."""
+    folder = DASM_ROOT / DEMO_RELEASE
+    target, fresh = folder / "MAGIC.idb", folder / "MAGIC.fresh.idb"
+    if fresh.exists() and not redo:
+        print(f"{DEMO_RELEASE}: done before ({fresh.name} exists); skipped")
+        return None
+    step = OUT / DEMO_RELEASE / "MAGIC"
+    start_idb = target
+    if redo and fresh.exists():
+        start_idb = step / "input" / "MAGIC.idb"
+        start_idb.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(fresh, start_idb)
+    (step / ("MAGIC" + plan.CHANGED)).unlink(missing_ok=True)
+    unnamed = step / "fresh-export" / f"MAGIC.idb{export_mod.JSON_SUFFIX}"
+    if redo or not unnamed.is_file():
+        unnamed = export(fresh if fresh.exists() else target, step / "fresh-export")
+    demo_fns = plan.load_functions(unnamed)
+    demo_exe = ExeLayout(folder / "MAGIC.EXE", plan.load_segments(unnamed))
+    cms, names, sources = {}, {}, {}
+    for exe in EXES:
+        sources[exe] = plan.load_functions(source_json(exe))
+        names[exe] = {f.start: f.name for f in sources[exe]}
+        ref = reference_json(exe)
+        cms[exe] = code_match.match(plan.load_functions(ref), ExeLayout(DASM_ROOT / BASE_RELEASE / f"{exe}.EXE",
+                                                                       plan.load_segments(ref)), demo_fns, demo_exe)
+        print(f"  {exe} 1.31: matched {len(cms[exe].matches)} of {len(sources[exe])}")
+    chosen, lost = demo_candidates(cms, names)
+    functions = sorted((plan.Function(m.rel.start, m.rel.end, n, m.rel.chunks) for _, m, n in chosen.values()),
+                       key=lambda f: f.start)
+    marked = {s: ("code" if m.status == "changed" else "operands") for s, (_, m, _) in chosen.items()
+              if m.status != "same"}
+    print(f"  demo: {len(functions)} of {len(demo_fns)} functions named ("
+          + ", ".join(f"{e} {sum(1 for c in chosen.values() if c[0] == e)}" for e in EXES)
+          + f"); {len(lost)} losing claims; {sum(1 for k in marked.values() if k == 'code')} changed, "
+          f"{sum(1 for k in marked.values() if k == 'operands')} operands differ")
+    label = f"{DEMO_RELEASE} MAGIC"
+    result = run_idc(start_idb, plan.render_idc(functions, {}, "MOMDEM", label, "", marked), step)
+    after = export(result, step / "after")
+    result_fns = plan.load_functions(after)
+    checked = plan.verify(functions, result_fns, {})
+    print(f"  verify: missing {len(checked.missing)}, wrong name {len(checked.wrong_name)}, wrong end "
+          f"{len(checked.wrong_end)}, extra {checked.extra}")
+    for f in checked.missing[:10]:
+        print(f"    missing {f.start:X} {f.name}")
+    for f, got in checked.wrong_name[:10]:
+        print(f"    name {f.start:X} {f.name} -> {got}")
+    for f, owner in checked.absorbed:
+        print(f"    absorbed {f.start:X} {f.name} into {owner.name} by IDA's analysis (name kept as a label)")
+    allowed = [f for f in checked.missing if f.name == "LUDIV@"]
+    checked.missing = [f for f in checked.missing if f not in allowed]
+    if not checked.ok:
+        raise ReleaseSyncError(f"{label}: verify failed; nothing swapped. Result kept: {result}")
+    if swap:
+        if not fresh.exists():
+            shutil.copy2(target, fresh)
+        tmp = target.with_name(target.name + ".tmp")
+        shutil.copy2(result, tmp)
+        tmp.replace(target)
+        write_demo_reports(target, chosen, lost, cms, sources, checked, len(demo_fns))
+        print(f"  swapped: {target} (unnamed original kept as {fresh.name})")
+    return checked
+
+
+def write_demo_reports(target: Path, chosen, lost, cms, sources, checked: plan.Verify, demo_count: int) -> None:
+    """MAGIC.release-names.txt, MAGIC.demo-map-vs-131.tsv (every demo function and the 1.31 function it came from)
+    and MAGIC.not-in-demo.tsv (1.31 functions no demo function matched) next to the demo IDB. Powered by Claude."""
+    by_program = {e: sum(1 for c in chosen.values() if c[0] == e) for e in EXES}
+    hows: Dict[str, int] = {}
+    for _, m, _ in chosen.values():
+        hows[m.how] = hows.get(m.how, 0) + 1
+    kinds: Dict[str, int] = {}
+    for _, m, _ in chosen.values():
+        kinds[m.status] = kinds.get(m.status, 0) + 1
+    target.with_name("MAGIC.release-names.txt").write_text(
+        f"names_from=C:\\STU_DASM\\IDA55_MOM131\\{{WIZARDS,MAGIC}}.idb (ReMoM-synced), by code against both 1.31 programs; "
+        f"each demo function takes its better match's name (unique > in-gap > stub > call > found-in-gap > similar, "
+        f"then similarity; tie: WIZARDS)\ntool=Piethawn run_release_name_sync.py\n"
+        f"date={datetime.now().isoformat(timespec='seconds')}\nrelease={DEMO_RELEASE}\ndemo_functions={demo_count}\n"
+        f"named={len(chosen)}\n" + "".join(f"named_from_{e}={v}\n" for e, v in by_program.items())
+        + "".join(f"matched_{k}={v}\n" for k, v in sorted(hows.items()))
+        + "".join(f"status_{k}={v}\n" for k, v in sorted(kinds.items()))
+        + f"losing_claims={len(lost)}\nmissing={len(checked.missing)}\nwrong_name={len(checked.wrong_name)}\n"
+        f"wrong_end={len(checked.wrong_end)}\nabsorbed={len(checked.absorbed)}\n"
+        + "".join(f"absorbed_function={f.start:X} {f.name} (now inside {o.name}; the name stays as a label)\n"
+                  for f, o in checked.absorbed), encoding="utf-8")
+    rows = ["start\tend\tname\tprogram_131\tstart_131\thow\tstatus\tsimilarity\tcalls_agree\tother_claims"]
+    others: Dict[int, list] = {}
+    for s, (e, m, n) in lost:
+        others.setdefault(s, []).append(f"{e}:{m.ref.start:X}:{n}:{m.how}:{m.similarity:.2f}")
+    for s in sorted(chosen):
+        e, m, n = chosen[s]
+        rows.append(f"{s:X}\t{m.rel.end:X}\t{n}\t{e}\t{m.ref.start:X}\t{m.how}\t{m.status}\t{m.similarity:.2f}\t"
+                    f"{m.calls[0]}/{m.calls[1]}\t{'; '.join(others.get(s, []))}")
+    target.with_name("MAGIC.demo-map-vs-131.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    placed = {(e, m.ref.start) for e, m, _ in chosen.values()}
+    miss = ["program_131\tstart_131\tname"]
+    for e in EXES:
+        miss += [f"{e}\t{f.start:X}\t{f.name}" for f in sources[e] if (e, f.start) not in placed]
+    target.with_name("MAGIC.not-in-demo.tsv").write_text("\n".join(miss) + "\n", encoding="utf-8")
+
+
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """CLI. Powered by Claude."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -408,6 +552,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     releases = sorted(args.release, key=lambda r: r != BASE_RELEASE)
     for release in releases:
+        if release == DEMO_RELEASE:                       # one combined program; --exe does not apply
+            print(f"{DEMO_RELEASE} MAGIC (the demo): matched by code against 1.31 WIZARDS and MAGIC")
+            sync_demo(not args.no_swap, args.redo)
+            continue
         for exe in args.exe:
             sync_one(release, exe, not args.no_swap, args.redo, args.allow_missing)
     return 0
