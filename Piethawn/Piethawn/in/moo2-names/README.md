@@ -11,8 +11,8 @@ modules). Rebuild with `.venv\Scripts\python.exe -I function_mesh/moo2_names.py`
 | EXE | MATCH rows (same + rename) | review rows |
 |---|---|---|
 | ORION2 | 4980 (2884 + 2096) | 475 |
-| WIZARDS | 203 (198 + 5) | 159 |
-| MAGIC | 204 (199 + 5) | 33 |
+| WIZARDS | 202 (202 + 0) | 160 |
+| MAGIC | 203 (203 + 0) | 33 |
 | ORION | 151 (2 + 149) | 18 |
 | STARMAP | 151 (2 + 149) | 18 |
 

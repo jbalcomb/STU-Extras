@@ -1608,7 +1608,7 @@ src/wizards/PIC.C	Pic_Add_Rect	c-def	264	312	agreed	5			264	264	264	264	264
 src/wizards/PIC.C	Pic_Replace_Color_Rect	c-def	315	370	agreed	5			315	315	315	315	315
 src/wizards/PIC.C	Replace_Color_All	c-def	373	407	agreed	5			373	373	373	373	373
 src/wizards/PIC.C	Load_Palette_From_Animation	c-def	410	417	agreed	5			410	410	410	410	410
-src/wizards/PIC.C	FLIC_Draw	c-def	421	476	agreed	5			421	421	421	421	421
+src/wizards/PIC.C	Draw	c-def	421	476	agreed	5			421	421	421	421	421
 src/wizards/PIC.C	Clipped_Draw	c-def	479	566	agreed	5			479	479	479	479	479
 src/wizards/PIC.C	Draw_Picture_To_Bitmap	c-def	571	665	agreed	5			571	571	571	571	571
 src/wizards/PIC.C	Set_Animation_Frame	c-def	669	682	agreed	5			669	669	669	669	669
@@ -1644,7 +1644,7 @@ src/wizards/PIC.C	Outline_Bitmap_Pixels_No_Glass	c-def	1863	1968	agreed	5			1863
 src/wizards/PIC.C	Bitmap_Aura_Pixels	c-def	1972	2010	agreed	5			1972	1972	1972	1972	1972
 src/wizards/PIC.C	Pic_Draw_Rect_Outline	c-def	2015	2044	agreed	5			2015	2015	2015	2015	2015
 src/wizards/PIC.C	Get_Bitmap_Actual_Size	c-def	2048	2085	agreed	5			2048	2048	2048	2048	2048
-src/wizards/PICCLIP.ASM	Clipped_Draw_Frame	asm-proc	32		agreed	2			32	-	32	-	-
+src/wizards/PICCLIP.ASM	Clipped_Draw_Animated_Sprite	asm-proc	32		agreed	2			32	-	32	-	-
 src/wizards/PICCLIP.ASM	Clipped_Remap_Draw_Frame__NOP	asm-proc	326		agreed	2			326	-	326	-	-
 src/wizards/PICDEC.ASM	Create_Multi_Frame_Blank_Bitmap	asm-proc	35		agreed	2			35	-	35	-	-
 src/wizards/PICDEC.ASM	Add_Picture_To_Bitmap	asm-proc	72		agreed	2			72	-	72	-	-
@@ -1669,7 +1669,7 @@ src/wizards/PICEMS.ASM	Pic_Draw_Clipped_EMS	asm-proc	32		agreed	2			32	-	32	-	-
 src/wizards/PICEMS.ASM	Pic_Clipped_EMS_Map	asm-proc	407		agreed	2			407	-	407	-	-
 src/wizards/PICEMS.ASM	Pic_Draw_Clipped_EMS_Remap	asm-proc	432		agreed	2			432	-	432	-	-
 src/wizards/PICRLE.ASM	FLIC_Draw_Frame	asm-proc	25		agreed	2			25	-	25	-	-
-src/wizards/PICRLE.ASM	FLIC_Remap_Draw_Frame	asm-proc	165		agreed	2			165	-	165	-	-
+src/wizards/PICRLE.ASM	Remap_Draw	asm-proc	165		agreed	2			165	-	165	-	-
 src/wizards/PICRLE.ASM	Pic_Draw_EMS_Frame	asm-proc	419		agreed	2			419	-	419	-	-
 src/wizards/PICRLE.ASM	Pic_EMS_Map_Next	asm-proc	641		agreed	2			641	-	641	-	-
 src/wizards/PICRLE.ASM	Pic_Draw_EMS_Frame_Remap	asm-proc	662		agreed	2			662	-	662	-	-
@@ -1925,7 +1925,7 @@ src/wizards/TEXT.C	Set_Normal_Colors_On	c-def	526	529	agreed	5			526	526	526	526
 src/wizards/TEXT.C	Set_Highlight_Colors_On	c-def	533	536	agreed	5			533	533	533	533	533
 src/wizards/TEXT.C	Set_Special_Colors_On	c-def	540	543	agreed	5			540	540	540	540	540
 src/wizards/TEXT.C	Set_Color_Set	c-def	546	555	agreed	5			546	546	546	546	546
-src/wizards/TEXT.C	ST_PSTRM	c-def	559	579	agreed	5			559	559	559	559	559
+src/wizards/TEXT.C	PSTRM	c-def	559	579	agreed	5			559	559	559	559	559
 src/wizards/TEXT.C	DBG_Disp_PSTR	c-def	582	587	agreed	5			582	582	582	582	582
 src/wizards/TEXT.C	PSTRS	c-def	591	597	agreed	5			591	591	591	591	591
 src/wizards/TEXT.C	ST_PSTR	c-def	600	608	agreed	5			600	600	600	600	600
@@ -2093,7 +2093,7 @@ src/wizards/UI.C	Assign_Auto_Function	c-def	3826	3834	agreed	5			3826	3826	3826	
 src/wizards/UI.C	Save_Auto_Function	c-def	3838	3841	agreed	5			3838	3838	3838	3838	3838
 src/wizards/UI.C	Restore_Auto_Function	c-def	3845	3849	agreed	5			3845	3845	3845	3845	3845
 src/wizards/UI.C	Deactivate_Auto_Function	c-def	3853	3856	agreed	5			3853	3853	3853	3853	3853
-src/wizards/UI.C	UU_Activate_Auto_Function	c-def	3859	3862	agreed	5			3859	3859	3859	3859	3859
+src/wizards/UI.C	Activate_Auto_Function	c-def	3859	3862	agreed	5			3859	3859	3859	3859	3859
 src/wizards/UI.C	Invoke_Auto_Function	c-def	3866	3870	agreed	5			3866	3866	3866	3866	3866
 src/wizards/UI.C	Quick_Call_Auto_Function	c-def	3874	3887	agreed	5			3874	3874	3874	3874	3874
 src/wizards/UI.C	Call_Auto_Function	c-def	3891	3904	agreed	5			3891	3891	3891	3891	3891

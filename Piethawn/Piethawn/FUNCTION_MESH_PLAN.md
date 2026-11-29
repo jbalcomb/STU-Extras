@@ -509,3 +509,12 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
   `function_mesh/moo2_names.py` writes in/moo2-names/<EXE>.moo2-names{,.review}.tsv + README.md. Shared code =
   MoO2 WLIBS modules. Evidence per game in the README. MoM <-> MoO2 can't be byte-matched (Borland 16-bit vs Watcom
   32-bit); MATCH there = mesh MATCH + same C name or ReMoM's own "MoO2 Module:" comment + calls check + one-to-one.
+
+## MoO2 names applied in MoM (2026-11-29)
+
+- ReMoM 5c789ef0 and the name-sync commits (99800d4, 3deba25, c026278) applied the 5 MoM renames. P2 re-taken,
+  MoM mesh rebuilt: WZD 2009 / MGC 725 MATCH, no holes, no conflicts; P0 ok for all 25 binaries.
+- in/moo2-names rebuilt: WIZARDS 202 / MAGIC 203 MATCH, all `same`, no renames left. ORION2 and MoO1 unchanged.
+- `Draw` (WZD@013913, MGC@011E55) fell to review (check failed, calls 0/1). Now that `Remap_Draw` has its MoO2 name
+  it is an anchor: MoM's Draw calls it and MoO2's Draw_ does not (MoO2 draws the sprite kinds inline). Before, the
+  check was 0/0. The name stays: ReMoM's s30p11 comment and the module both say Draw, and ReMoM already has it.
