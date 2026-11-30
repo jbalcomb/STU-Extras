@@ -137,8 +137,10 @@ def apply(exe: str, rows: list) -> None:
     bad = [r for r in rows if got.get(int(r["ida_start"], 16), ("", False))[0] != r["name"]
            or (r["kind"] == "function" and not got[int(r["ida_start"], 16)][1])]
     cleared = step / f"{exe}.idb{apply_idc.CLEARED}"
-    cleared_rows = [line.split("\t") for line in cleared.read_text(encoding="latin-1").splitlines()] \
-        if cleared.is_file() else []
+    # name lines (address, name), trims (address, function, "trimmed": a function ended at a second entry point) and
+    # splits (address, "split": a shared body made a function, not a name; not listed here)
+    cleared_rows = [line.split("\t")[:2] for line in cleared.read_text(encoding="latin-1").splitlines()
+                    if not line.endswith("\tsplit")] if cleared.is_file() else []
     print(f"  {exe}: applied; {len(rows) - len(bad)} of {len(rows)} names verified; "
           f"{len(cleared_rows)} names taken from other addresses")
     table_starts = {int(r["ida_start"], 16) for r in rows}
