@@ -17,6 +17,7 @@ IDENT = re.compile(r"[A-Za-z_$][A-Za-z0-9_$@?]*")
 ASM_NAME = re.compile(r"^\s*([A-Za-z_$@?][A-Za-z0-9_$@?]*)\s*(?::|\s+PROC\b|\s+LABEL\b)", re.IGNORECASE)
 ASM_PUBLIC = re.compile(r"^\s*public\s+(.+)$", re.IGNORECASE)
 ASM_PROC = re.compile(r"^\s*([A-Za-z_$@?][A-Za-z0-9_$@?]*)\s+PROC\b", re.IGNORECASE)
+CALLED = re.compile(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(")
 PASCAL_DECL = re.compile(r"\bpascal\s+(?:near\s+|far\s+)?\**\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*\(")
 
 
@@ -30,6 +31,7 @@ class SourceIndex:
         self.asm_procs: Set[str] = set()                     # names declared NAME PROC
         self.pascal: Set[str] = set()                        # names declared after the word pascal
         self.entry = ""                                      # the startup code's first PROC (C0.ASM: STARTX)
+        self.callables: Set[str] = set()                     # names written name( in C: functions (or macros)
         for root in roots:
             for p in sorted(Path(root).rglob("*")):
                 if p.suffix.upper() not in (".C", ".CAS", ".ASM", ".H", ".INC", ".ASI", ".CPP"):
@@ -38,6 +40,8 @@ class SourceIndex:
                 for w in IDENT.findall(text):
                     self.idents.add(w)
                 self.pascal.update(PASCAL_DECL.findall(text))
+                if p.suffix.upper() in (".C", ".CAS", ".H", ".CPP"):
+                    self.callables.update(CALLED.findall(text))
                 if p.suffix.upper() in (".ASM", ".CAS", ".ASI", ".INC"):
                     for k, line in enumerate(text.splitlines()):
                         m = ASM_NAME.match(line)
@@ -70,6 +74,19 @@ class SourceIndex:
         if symbol in self.idents:
             return symbol, "asm" if symbol in self.asm_order else "symbol"
         return symbol, "symbol"
+
+    def is_function(self, symbol: str) -> bool:
+        """Whether a library symbol in a code segment names code, not a variable or label: an assembly PROC, a name
+        the C sources call or declare as name(, or a symbol the sources do not have at all (OVERLAY.LIB has no
+        source here; a public in a code segment is code unless a source says otherwise). Powered by Claude."""
+        name, rule = self.source_name(symbol)
+        if symbol in self.asm_procs or name in self.callables or symbol == self.entry:
+            return True
+        if symbol.endswith("@"):
+            # helper routines are code labels (LDIV@:, N_LDIV@:); DGROUP@ / DATASEG@ are data words (DGROUP@ dw ?)
+            return symbol in self.asm_order
+        # no source (OVERLAY.LIB): code, except the overlay manager's segment / group words (__OVRGROUP, __DGROUP)
+        return rule == "symbol" and symbol not in self.idents and not symbol.endswith("GROUP")
 
     def primary(self, symbols: Sequence[str]) -> str:
         """Of several symbols on one address, the one declared first in the source (an assembly label order); else

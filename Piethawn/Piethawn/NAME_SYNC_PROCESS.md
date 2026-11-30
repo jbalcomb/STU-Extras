@@ -38,7 +38,7 @@ J: exports, the color sync, and the function mesh.
 
 | Part | Direction | Tooling | State |
 |---|---|---|---|
-| 0. Compiler → library functions | the compiler's own names for its runtime-library functions, before any other part; the other parts never rename them | `run_library_names.py` | MoM 1.31 (Borland C++ 3.1) exists; other EXEs (library matcher) not yet |
+| 0. Compiler → library functions | the compiler's own names for its runtime-library functions, before any other part; the other parts never rename them | `run_library_names.py`; `run_lib_match.py` without a map | MoM 1.31 (from the maps) and ITEMMAKE, all releases (by code) exist; MoO1 tables exist, not applied |
 | A. WZD → MGC | WZD names → MGC duplicates of the same code | `run_ida55_dump_and_split.py`, then `run_rename_sync.py` | exists |
 | B. ReMoM → WZD | ReMoM C names → WIZARDS.idb (then MGC through A) | `run_remom_name_sync.py` | exists |
 | C. ReMoM → mom131-source-map | ReMoM C names → BinAlgo's recovered source (bridge branch) | `run_mom131_name_sync.py` | exists |
@@ -65,8 +65,22 @@ by ReMoM: ReMoM's usage prefixes (`UU_`, `RP_`, `CRP_`, `RU_`) differ per progra
 
 `--apply` runs `library_names/apply_idc.py`'s IDC on a work copy of each named 1.31 IDB: it creates missing
 functions, sets each name (a name held elsewhere is cleared there first, and listed), marks them library functions
-(FUNC_LIB) and puts aliases in a repeatable comment. It checks every name in the packed copy and keeps it as
-`out/library-names/IDA55_MOM131/<EXE>.idb`; swap it in by hand.
+(FUNC_LIB) and puts aliases in a repeatable comment. A second entry point that IDA folded into the function before
+it (`N_LUMOD@` runs into `LUMOD@`; `abort` in a tail chunk of the startup code) ends that function there; a body
+two or more routines jump to (`H_LDIV.ASM`'s `common:`) becomes a function of its own, unnamed; a jump from one
+routine into another's middle (`PADD@` / `PSUB@`) splits nothing. It works from the highest address down and
+repeats after IDA's analysis settles, because a stub's re-analysis can take back the entry it runs into. It checks
+every name in the packed copy and keeps it as `out/library-names/IDA55_MOM131/<EXE>.idb`; swap it in by hand.
+
+**Without a linker map** (`run_lib_match.py`): `library_names/omf_obj.py` reads the code and fixups of every module
+in the libraries, and `library_names/lib_match.py` finds each module's code in the EXE (fixup bytes masked; a module
+under 24 fixed bytes only next to code already placed; modules with identical code are twins, named as TLINK linked
+them in all four maps). `--check` first compares it with the 1.31 map tables (exact). Tables:
+`in/library-names/<TARGET>.lib-match.tsv` (ITEMMAKE 1.00 / 1.31 / 1.40n, ORION and STARMAP 1.3).
+`--probe` runs an IDC on a work copy that checks IDA's bytes at every table address against the EXE (the load
+base); `--apply` does the same check, runs the IDC above, re-opens the result to see that every name and function
+start holds, and `--swap` puts it in place (backup `ITEMMAKE-<yyyymmddhhmm>.idb`). The ITEMMAKE databases are
+every `J:\STU_DASM\IDA55_MOM*\ITEMMAKE.idb`, matched to a table by the input_md5 in `ITEMMAKE.create.txt`.
 
 Afterwards Part B marks every ReMoM record on a library address as class `library` (not renamed), and Part A's
 handoff skips any rename from or to a MAGIC library name (`library_names/protect.py`).
@@ -74,6 +88,8 @@ handoff skips any rename from or to a MAGIC library name (`library_names/protect
 ```powershell
 c:/python314/python.exe -B .\run_library_names.py            # tables only
 c:/python314/python.exe -B .\run_library_names.py --apply    # + renamed copies to swap in
+c:/python314/python.exe -B .\run_lib_match.py --check        # tables for the EXEs without a map
+c:/python314/python.exe -B .\run_lib_match.py --apply --swap --target ITEMMAKE100 ITEMMAKE131 ITEMMAKE140n
 ```
 
 ### A. WZD → MGC (exists)

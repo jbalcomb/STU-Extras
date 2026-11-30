@@ -1,0 +1,142 @@
+file_offset	image	ida_linear	name	aliases	symbol	rule	library	module	how	kind
+2C00	0	10000	STARTX		STARTX	asm	C0M.OBJ	c0.ASM	unique	function
+2D63	163	10163	_cleanup		__cleanup	cdecl	C0M.OBJ	c0.ASM	unique	function
+2D76	176	10176	_checknull		__checknull	cdecl	C0M.OBJ	c0.ASM	unique	function
+2D9E	19E	1019E	_terminate		__terminate	cdecl	C0M.OBJ	c0.ASM	unique	function
+2DF3	1F3	101F3	_restorezero		__restorezero	cdecl	C0M.OBJ	c0.ASM	unique	function
+2EAD	2AD	102AD	abort		_abort	cdecl	C0M.OBJ	c0.ASM	unique	function
+2EC4	2C4	102C4	DGROUP@		DGROUP@	asm	C0M.OBJ	c0.ASM	unique	label
+2EC6	2C6	102C6	__MMODEL		__MMODEL	asm	C0M.OBJ	c0.ASM	unique	label
+2EC8	2C8	102C8	abs		_abs	cdecl	CM.LIB	ABS	adjacent	function
+2ED6	2D6	102D6	atexit		_atexit	cdecl	CM.LIB	ATEXIT	unique	function
+2F03	303	10303	__DOScmd		__DOSCMD	pascal	CM.LIB	DOSCMD	unique	function
+2FAC	3AC	103AC	__DOSenv		__DOSENV	pascal	CM.LIB	DOSENV	unique	function
+30A9	4A9	104A9	_dos_getfileattr		__dos_getfileattr	cdecl	CM.LIB	DOSFATTR	unique	function
+30C6	4C6	104C6	_dos_setfileattr		__dos_setfileattr	cdecl	CM.LIB	DOSFATTR	unique	function
+30E1	4E1	104E1	_dos_findfirst		__dos_findfirst	cdecl	CM.LIB	DOSFIND	unique	function
+3114	514	10514	_dos_findnext		__dos_findnext	cdecl	CM.LIB	DOSFIND	unique	function
+3141	541	10541	_dos_getdrive		__dos_getdrive	cdecl	CM.LIB	DOSGDRIV	unique	function
+3154	554	10554	_dos_setdrive		__dos_setdrive	cdecl	CM.LIB	DOSGDRIV	unique	function
+31C3	5C3	105C3	exit		_exit	cdecl	CM.LIB	EXIT	unique	function
+31D2	5D2	105D2	_exit		__exit	cdecl	CM.LIB	EXIT	unique	function
+31E4	5E4	105E4	_cexit		__cexit	cdecl	CM.LIB	EXIT	unique	function
+31F2	5F2	105F2	_c_exit		__c_exit	cdecl	CM.LIB	EXIT	unique	function
+31FE	5FE	105FE	LXMUL@	F_LXMUL@	LXMUL@	asm	CM.LIB	F_LXMUL	adjacent	function
+3215	615	10615	SCOPY@	F_SCOPY@	SCOPY@	asm	CM.LIB	F_SCOPY	unique	function
+3231	631	10631	N_LDIV@		N_LDIV@	asm	CM.LIB	H_LDIV	unique	function
+3234	634	10634	LDIV@	F_LDIV@	LDIV@	asm	CM.LIB	H_LDIV	unique	function
+3238	638	10638	N_LUDIV@		N_LUDIV@	asm	CM.LIB	H_LDIV	unique	function
+323B	63B	1063B	LUDIV@	F_LUDIV@	LUDIV@	asm	CM.LIB	H_LDIV	unique	function
+3240	640	10640	N_LMOD@		N_LMOD@	asm	CM.LIB	H_LDIV	unique	function
+3243	643	10643	LMOD@	F_LMOD@	LMOD@	asm	CM.LIB	H_LDIV	unique	function
+3248	648	10648	N_LUMOD@		N_LUMOD@	asm	CM.LIB	H_LDIV	unique	function
+324B	64B	1064B	LUMOD@	F_LUMOD@	LUMOD@	asm	CM.LIB	H_LDIV	unique	function
+32DF	6DF	106DF	N_LXLSH@		N_LXLSH@	asm	CM.LIB	H_LLSH	unique	function
+32E2	6E2	106E2	LXLSH@	F_LXLSH@	LXLSH@	asm	CM.LIB	H_LLSH	unique	function
+3300	700	10700	N_LXURSH@		N_LXURSH@	asm	CM.LIB	H_LURSH	unique	function
+3303	703	10703	LXURSH@	F_LXURSH@	LXURSH@	asm	CM.LIB	H_LURSH	unique	function
+3321	721	10721	N_PADD@		N_PADD@	asm	CM.LIB	H_PADD	unique	function
+3324	724	10724	PADD@	F_PADD@	PADD@	asm	CM.LIB	H_PADD	unique	function
+3350	750	10750	N_PSUB@		N_PSUB@	asm	CM.LIB	H_PADD	unique	function
+3353	753	10753	PSUB@	F_PSUB@	PSUB@	asm	CM.LIB	H_PADD	unique	function
+3381	781	10781	__IOerror		__IOERROR	pascal	CM.LIB	IOERROR	unique	function
+33BA	7BA	107BA	__DOSerror		__DOSERROR	pascal	CM.LIB	IOERROR	unique	function
+33CC	7CC	107CC	isalnum		_isalnum	cdecl	CM.LIB	IS	unique	function
+33DE	7DE	107DE	isascii		_isascii	cdecl	CM.LIB	IS	unique	function
+33F1	7F1	107F1	isalpha		_isalpha	cdecl	CM.LIB	IS	unique	function
+3403	803	10803	iscntrl		_iscntrl	cdecl	CM.LIB	IS	unique	function
+3415	815	10815	isdigit		_isdigit	cdecl	CM.LIB	IS	unique	function
+3427	827	10827	isgraph		_isgraph	cdecl	CM.LIB	IS	unique	function
+3440	840	10840	islower		_islower	cdecl	CM.LIB	IS	unique	function
+3452	852	10852	isprint		_isprint	cdecl	CM.LIB	IS	unique	function
+346B	86B	1086B	ispunct		_ispunct	cdecl	CM.LIB	IS	unique	function
+347D	87D	1087D	isspace		_isspace	cdecl	CM.LIB	IS	unique	function
+348F	88F	1088F	isupper		_isupper	cdecl	CM.LIB	IS	unique	function
+34A1	8A1	108A1	isxdigit		_isxdigit	cdecl	CM.LIB	IS	unique	function
+34B3	8B3	108B3	getc		_getc	cdecl	CM.LIB	IS	unique	function
+34D4	8D4	108D4	getchar		_getchar	cdecl	CM.LIB	IS	unique	function
+34F3	8F3	108F3	putc		_putc	cdecl	CM.LIB	IS	unique	function
+351B	91B	1091B	putchar		_putchar	cdecl	CM.LIB	IS	unique	function
+3545	945	10945	feof		_feof	cdecl	CM.LIB	IS	unique	function
+3555	955	10955	ferror		_ferror	cdecl	CM.LIB	IS	unique	function
+3565	965	10965	isatty		_isatty	cdecl	CM.LIB	ISATTY	adjacent	function
+3576	976	10976	__longtoa		__LONGTOA	pascal	CM.LIB	LONGTOA	unique	function
+35F3	9F3	109F3	__utoa		__UTOA	pascal	CM.LIB	LONGTOA	unique	function
+3610	A10	10A10	lseek		_lseek	cdecl	CM.LIB	LSEEK	unique	function
+3639	A39	10A39	__mkname		__MKNAME	pascal	CM.LIB	MKNAME	unique	function
+3678	A78	10A78	__tmpnam		__TMPNAM	pascal	CM.LIB	MKNAME	unique	function
+36BB	ABB	10ABB	N_LXMUL@		N_LXMUL@	asm	CM.LIB	N_LXMUL	adjacent	function
+36D2	AD2	10AD2	N_PCMP@		N_PCMP@	asm	CM.LIB	N_PCMP	unique	function
+36F3	AF3	10AF3	_read		__read	cdecl	CM.LIB	READA	unique	function
+397E	D7E	10D7E	__searchpath		__SEARCHPATH	pascal	CM.LIB	SEARCHP	unique	function
+3992	D92	10D92	_searchenv		__searchenv	cdecl	CM.LIB	SEARCHP	unique	function
+39C5	DC5	10DC5	_searchstr		__searchstr	cdecl	CM.LIB	SEARCHP	unique	function
+39F8	DF8	10DF8	_setupio		__setupio	cdecl	CM.LIB	SETUPIO	unique	function
+3A9D	E9D	10E9D	toupper	_ftoupper	_toupper	cdecl	CM.LIB	TOUPPER	unique	function
+3AC9	EC9	10EC9	unlink	remove	_unlink	cdecl	CM.LIB	UNLINK	twin	function
+3ADF	EDF	10EDF	_stpcpy	stpcpy	__stpcpy	cdecl	CM.LIB	_STPCPY	twin	function
+3B08	F08	10F08	__brk		___brk	cdecl	CM.LIB	BRK	unique	function
+3B2A	F2A	10F2A	__sbrk		___sbrk	cdecl	CM.LIB	BRK	unique	function
+3B5B	F5B	10F5B	brk		_brk	cdecl	CM.LIB	BRK	unique	function
+3B67	F67	10F67	sbrk		_sbrk	cdecl	CM.LIB	BRK	unique	function
+3B77	F77	10F77	coreleft		_coreleft	cdecl	CM.LIB	CORELEFT	adjacent	function
+3CEE	10EE	110EE	_exec		__exec	cdecl	CM.LIB	EXEC	unique	function
+3F1D	131D	1131D	execl		_execl	cdecl	CM.LIB	EXECL	adjacent	function
+3F37	1337	11337	___first		___first	asm	CM.LIB	FARHEAP	unique	label
+3F39	1339	11339	___last		___last	asm	CM.LIB	FARHEAP	unique	label
+3F3B	133B	1133B	___rover		___rover	asm	CM.LIB	FARHEAP	unique	label
+4077	1477	11477	farfree		_farfree	cdecl	CM.LIB	FARHEAP	unique	function
+4181	1581	11581	farmalloc		_farmalloc	cdecl	CM.LIB	FARHEAP	unique	function
+42DE	16DE	116DE	farrealloc		_farrealloc	cdecl	CM.LIB	FARHEAP	unique	function
+43CE	17CE	117CE	_brk		__brk	cdecl	CM.LIB	FBRK	unique	function
+440D	180D	1180D	_sbrk		__sbrk	cdecl	CM.LIB	FBRK	unique	function
+4498	1898	11898	ioctl		_ioctl	cdecl	CM.LIB	IOCTL	unique	function
+44BF	18BF	118BF	_LoadProg		__LoadProg	cdecl	CM.LIB	LOADPROG	unique	function
+4556	1956	11956	free		_free	cdecl	CM.LIB	NEARHEAP	unique	function
+4625	1A25	11A25	malloc		_malloc	cdecl	CM.LIB	NEARHEAP	unique	function
+477E	1B7E	11B7E	realloc		_realloc	cdecl	CM.LIB	NEARHEAP	unique	function
+47D1	1BD1	11BD1	setblock		_setblock	cdecl	CM.LIB	SETBLOCK	unique	function
+484A	1C4A	11C4A	_chmod		__chmod	cdecl	CM.LIB	CHMODA	unique	function
+4865	1C65	11C65	close		_close	cdecl	CM.LIB	CLOSE	unique	function
+488D	1C8D	11C8D	_close		__close	cdecl	CM.LIB	CLOSEA	unique	function
+48AB	1CAB	11CAB	fcloseall		_fcloseall	cdecl	CM.LIB	CLOSEALL	unique	function
+48FD	1CFD	11CFD	eof		_eof	cdecl	CM.LIB	EOF	unique	function
+4974	1D74	11D74	fclose		_fclose	cdecl	CM.LIB	FCLOSE	unique	function
+49F5	1DF5	11DF5	fflush		_fflush	cdecl	CM.LIB	FFLUSH	unique	function
+4A76	1E76	11E76	flushall		_flushall	cdecl	CM.LIB	FLUSHALL	unique	function
+4B6A	1F6A	11F6A	__openfp		__OPENFP	pascal	CM.LIB	FOPEN	unique	function
+4C06	2006	12006	__getfp		__GETFP	pascal	CM.LIB	FOPEN	unique	function
+4C31	2031	12031	fopen		_fopen	cdecl	CM.LIB	FOPEN	unique	function
+4D27	2127	12127	fread		_fread	cdecl	CM.LIB	FREAD	unique	function
+4DCF	21CF	121CF	fseek		_fseek	cdecl	CM.LIB	FSEEK	unique	function
+4E37	2237	12237	ftell		_ftell	cdecl	CM.LIB	FSEEK	unique	function
+4EFE	22FE	122FE	fwrite		_fwrite	cdecl	CM.LIB	FWRITE	unique	function
+4FCC	23CC	123CC	_fgetc		__fgetc	cdecl	CM.LIB	GETC	unique	function
+4FDE	23DE	123DE	_Nfgetc		__Nfgetc	cdecl	CM.LIB	GETC	unique	function
+4FE1	23E1	123E1	fgetc		_fgetc	cdecl	CM.LIB	GETC	unique	function
+5090	2490	12490	fgetchar		_fgetchar	cdecl	CM.LIB	GETC	unique	function
+509A	249A	1249A	getenv		_getenv	cdecl	CM.LIB	GETENV	unique	function
+50F9	24F9	124F9	itoa		_itoa	cdecl	CM.LIB	LTOA1	unique	function
+5121	2521	12521	ultoa		_ultoa	cdecl	CM.LIB	LTOA1	unique	function
+513B	253B	1253B	ltoa		_ltoa	cdecl	CM.LIB	LTOA1	unique	function
+5160	2560	12560	memcpy		_memcpy	cdecl	CM.LIB	MEMCPY	unique	function
+51AA	25AA	125AA	open		_open	cdecl	CM.LIB	OPEN	unique	function
+5302	2702	12702	_open		__open	cdecl	CM.LIB	OPENA	unique	function
+534F	274F	1274F	_fputc		__fputc	cdecl	CM.LIB	PUTC	unique	function
+5368	2768	12768	fputc		_fputc	cdecl	CM.LIB	PUTC	unique	function
+549E	289E	1289E	fputchar		_fputchar	cdecl	CM.LIB	PUTC	unique	function
+54B0	28B0	128B0	__fputn		__FPUTN	pascal	CM.LIB	PUTC	unique	function
+5658	2A58	12A58	__read		___read	cdecl	CM.LIB	READ	unique	function
+5726	2B26	12B26	setvbuf		_setvbuf	cdecl	CM.LIB	SETVBUF	unique	function
+5894	2C94	12C94	_fnsplit		__fnsplit	cdecl	CM.LIB	SPLITPTH	unique	function
+5A0C	2E0C	12E0C	_splitpath		__splitpath	cdecl	CM.LIB	SPLITPTH	unique	function
+5A27	2E27	12E27	strcat		_strcat	cdecl	CM.LIB	STRCAT	unique	function
+5A60	2E60	12E60	strcpy		_strcpy	cdecl	CM.LIB	STRCPY	unique	function
+5A82	2E82	12E82	stricmp		_stricmp	cdecl	CM.LIB	STRICMP	unique	function
+5AC2	2EC2	12EC2	strlen		_strlen	cdecl	CM.LIB	STRLEN	unique	function
+5ADC	2EDC	12EDC	strncpy		_strncpy	cdecl	CM.LIB	STRNCPY	unique	function
+5B08	2F08	12F08	strupr		_strupr	cdecl	CM.LIB	STRUPR	unique	function
+5B28	2F28	12F28	__write		___write	cdecl	CM.LIB	WRITE	unique	function
+5C36	3036	13036	_write		__write	cdecl	CM.LIB	WRITEA	unique	function
+5C70	3070	13070	_xfclose		__xfclose	cdecl	CM.LIB	XFCLOSE	unique	function
+5C98	3098	13098	_xfflush		__xfflush	cdecl	CM.LIB	XFFLUSH	unique	function
