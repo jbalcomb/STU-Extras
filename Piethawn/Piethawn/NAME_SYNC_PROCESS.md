@@ -85,7 +85,7 @@ start holds, and `--swap` puts it in place (backup `ITEMMAKE-<yyyymmddhhmm>.idb`
 every `J:\STU_DASM\IDA55_MOM*\ITEMMAKE.idb`, matched to a table by the input_md5 in `ITEMMAKE.create.txt`.
 The MoO1 databases are `IDA55_MOO1130\{orion,starmap}.idb` on C: and J: (identical copies: renamed once, swapped into
 both). IDA loaded them at paragraph 0, not 0x1000, so their tables use the image offset as the IDA address; they
-come from the 1.3 EXEs in `C:\STU_DASM\_MoO1v130` (`J:\STU_WD\MoO1_v130` holds an earlier build's). A function IDA
+come from the 1.3 EXEs in `J:\STU_WD\MoO1_v130` (identical to `C:\STU_DASM\_MoO1v130`). A function IDA
 made inside a library module (an overlay manager helper) may be ended at the module's next entry.
 
 Afterwards Part B marks every ReMoM record on a library address as class `library` (not renamed), and Part A's

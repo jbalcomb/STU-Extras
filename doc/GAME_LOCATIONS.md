@@ -130,15 +130,17 @@ Versions come from the readmes (MOOV12, MOOV13) and from the archives; no EXE st
 |---|---|---|---|---|
 | Starlord (pre-release) | `J:\STU_WD\MoO1_v099`, `C:\STU_DASM\_SL` | – (STARLORD.EXE 377,930 `0e4fa3c2269b`; also START, TEST, VORTEX, SETUP, FILES) | – | exe: Microsoft C runtime (c) 1990; no date of its own |
 | first release (1.0) | `J:\STU_WD\moo1_i`: the original install set, `ORION.001`-`.004` (split zip) + INSTALL.EXE, STARMAP.EXE loose | inside `ORION.001`: 207,008, CRC `694DDA8D` | 544,272 `da51092b3532` (loose; no archive date) | archive: ORION.EXE 1993-09-10 02:57:26; data files 1993-09-06..09 |
-| first release (1.0) | `J:\STU_WD\MoO1_v130` (**the folder name says 1.30; these are the first-release EXEs**) | 207,008 `8cb3b0e5d8e1` (CRC `694DDA8D`: the `ORION.001` entry) | 544,272 `da51092b3532` (same as `moo1_i`) | as above |
+| first release (1.0) | `J:\STU_WD\MoO1_1993-09-10` (the full install; until 2026-12-01 it was the content of `J:\STU_WD\MoO1_v130`) | 207,008 `8cb3b0e5d8e1` (CRC `694DDA8D`: the `ORION.001` entry) | 544,272 `da51092b3532` (same as `moo1_i`) | as above |
 | patch of 1993-09-27 (number not stated) | `J:\STU_J\STU-Games\MoO1\MOO0927A.ZIP`, extracted in `MOO0927A\` (not in `J:\STU_WD` or `C:\STU_DASM`) | 207,216 `20df822f1477` | 544,640 `411eda1c641f` | archive: ORION.EXE 1993-09-27 12:19:50, STARMAP.EXE 12:20:06, MOO0927A.TXT 1993-10-09 |
 | patch of 1993-10-08 (number not stated) | `C:\STU_DASM\MOO1008.ZIP`, extracted in `MOO1008\` | 209,712 `cc4e76ae7a6e` | 546,624 `58dea0d48d8c` | archive: ORION.EXE 1993-10-08 04:36:42, STARMAP.EXE 04:36:54; no readme |
 | 1.2 | `C:\STU_DASM\MOOV12.ZIP`, extracted in `MOOV12\` | 210,640 `464dbf8852ad` | 558,160 `ad3dce62fb71` | archive: ORION.EXE 1993-11-12 14:53:04, STARMAP.EXE 14:53:28, README 15:09:54; README "Version 1.2 Changes" |
 | 1.3 | `C:\STU_DASM\MOOV13.ZIP`, extracted in `MOOV13\`; `MPS_ORION` (full install) | 211,008 `b3d04fca9a77` | 563,328 `9f430289b141` | archive: ORION.EXE 1993-12-31 09:13:10, STARMAP.EXE 1994-01-04 13:31:26, README.TXT 1993-12-27, README.1ST 1994-01-05; README "Version 1.3 Changes" |
-| 1.3, STARMAP cracked | `C:\STU_DASM\_MoO1v130` | 211,008 `b3d04fca9a77` | 563,328 `fb27ca6143eb` (sha256 `449d33a6…`): the 1.3 STARMAP with copy protection removed on purpose, one byte at file 0x71BE6 (`75 0D` -> `75 00`, in Copy_Protection_Quiz), so agents can run it | the rebuild / mesh target |
+| 1.3, STARMAP cracked | `C:\STU_DASM\_MoO1v130`, `J:\STU_WD\MoO1_v130` (identical: the first-release install with the MOOV13 files over it; the uncracked STARMAP kept as `STARMAP.EXE.quiz_bak`) | 211,008 `b3d04fca9a77` | 563,328 `fb27ca6143eb` (sha256 `449d33a6…`): the 1.3 STARMAP with copy protection removed on purpose, one byte at file 0x71BE6 (`75 0D` -> `75 00`, in Copy_Protection_Quiz), so agents can run it | the rebuild / mesh target |
 
 The 1.2 and 1.3 patches also replace LBX files (V11, RESEARCH, STARMAP, SPACE, DIPLOMAT; 1.3 adds HELP, INTRO2,
-WINLOSE). `V11.LBX` in both is a hint that the 1993-10-08 patch was 1.1, not proof.
+WINLOSE). `V11.LBX` in both is a hint that the 1993-10-08 patch was 1.1, not proof. The version shows only as a
+picture: `V11.LBX` entry 0 is the title with "PROGRAM VERSION 1.3 (c) 1993 SIMTEX SOFTWARE" (in 1.3) drawn in. The
+first release has no `V11.LBX`, and its main menu shows no version (run in DOSBox, 2026-12-02).
 
 - IDBs: `C:\STU_DASM\IDA55_MOO1130\{orion,starmap}.idb` and `J:\STU_DASM\IDA55_MOO1130\`. orion.idb was built
   from the 1.3 ORION.EXE (`b3d04fca`). starmap.idb's input (`C:\moore\starmap.exe`, md5 `6d109b03`) matches none of
@@ -242,9 +244,8 @@ A PlayStation game (SLPS-00618). The archived discs are in `J:\STU_J\STU-Games\C
 
 - MoM 1.30's release date: no 1.30 archive in STU-Games (the EXE says only "1995"). The unofficial patches'
   dates (1.40n-1.60.00): none in our files.
-- MoO1: the version number of the 1993-10-08 patch (`MOO1008`), and of the first release (1.0?). The version shows on
-  the main menu screen, so running each would tell.
+- MoO1: the version number of the 1993-10-08 patch (`MOO1008`); running it would show whether its menu has one. The
+  first release shows none (hence the dated folder name).
 - MoO1 starmap.idb's input EXE (`6d109b03`) is not one of our STARMAP copies, nor the cracked 1.3 one.
 - Rebuild targets are cracked on purpose where the game asks a copy-protection question (agents must be able to run
   them). A target whose hash differs from the official file is expected: find the bytes and note why.
-- `J:\STU_WD\MoO1_v130` holds the first-release EXEs, not 1.3: rename it, or fill it with 1.3?

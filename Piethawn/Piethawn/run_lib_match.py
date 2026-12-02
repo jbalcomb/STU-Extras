@@ -53,10 +53,10 @@ TARGETS = {
     "ITEMMAKE100": (Path(r"J:\STU_WD\MoM131CP_v100\ITEMMAKE.EXE"), "borland31m"),
     "ITEMMAKE131": (Path(r"J:\STU_WD\MoM131\ITEMMAKE.EXE"), "borland31m"),
     "ITEMMAKE140n": (Path(r"J:\STU_WD\MoM131CP_v140n\ITEMMAKE.EXE"), "borland31m"),
-    # the 1.3 EXEs the IDA55_MOO1130 databases were made from (J:\STU_WD\MoO1_v130 holds an earlier release's;
-    # this STARMAP is the cracked one, one byte from MOOV13's)
-    "ORION130": (Path(r"C:\STU_DASM\_MoO1v130\ORION.EXE"), "borland31m"),
-    "STARMAP130": (Path(r"C:\STU_DASM\_MoO1v130\STARMAP.EXE"), "borland31m"),
+    # the 1.3 EXEs the IDA55_MOO1130 databases were made from (= C:\STU_DASM\_MoO1v130; this STARMAP is the
+    # cracked one, one byte from MOOV13's)
+    "ORION130": (Path(r"J:\STU_WD\MoO1_v130\ORION.EXE"), "borland31m"),
+    "STARMAP130": (Path(r"J:\STU_WD\MoO1_v130\STARMAP.EXE"), "borland31m"),
 }
 CHECKS = {"WIZARDS": Path(r"J:\STU_DASM\IDA55_MOM131\WIZARDS.EXE"), "MAGIC": Path(r"J:\STU_DASM\IDA55_MOM131\MAGIC.EXE")}
 OUT = REPO_ROOT / "in" / "library-names"
