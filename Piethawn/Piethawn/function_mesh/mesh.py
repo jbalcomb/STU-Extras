@@ -438,21 +438,57 @@ def build_binary(code: str, entry: Dict, registry: Dict, snap_root: Path, remom_
     return {"nodes": sorted(nodes.values(), key=lambda n: n.offset), "unplaced": unplaced, "facts": facts}
 
 
-def build_release(code: str, entry: Dict, base: Dict[int, Node]) -> Dict:
-    """One MoM release (1.00-1.60.00) joined to its 1.31 binary's nodes (`base`, by file offset). Nodes are the
-    release IDB's IDA functions; each release-map row ties one to a 1.31 function, and that node's source edges are
-    carried over with the release's kind (RELEASE_KINDS) and the 1.31 key in the evidence. The map's file offsets are
-    checked against the IDA dump's. Powered by Claude."""
+def release_bases(entry: Dict) -> Dict[str, str]:
+    """{1.31 program (EXE stem): base binary code} of a release entry. A release has one base ("release_of": "WZD");
+    the demo, one program built from both 1.31 programs' code, has two ({"WIZARDS": "WZD", "MAGIC": "MGC"}).
+    Powered by Claude."""
+    rel = entry["release_of"]
+    return rel if isinstance(rel, dict) else {Path(entry["exe"]).stem.upper(): rel}
+
+
+def release_rows(entry: Dict, to_file) -> List[Dict]:
+    """The release map as rows of status, release file offset (or None), 1.31 program, 1.31 linear start, how
+    matched and calls_agree. Two formats: run_release_maps.py's <EXE>.<release>.map.tsv (one base, file offsets
+    given), and the demo's MAGIC.demo-map-vs-131.tsv from run_release_name_sync.py (a program_131 column, linear
+    addresses only). Powered by Claude."""
+    out = []
+    program = next(iter(release_bases(entry)))
+    for r in read_tsv(resolve(entry["release_map"])):
+        if "program_131" in r:                             # the demo map
+            out.append({"status": r["status"], "offset": to_file(int(r["start"], 16)), "program": r["program_131"],
+                        "start_131": r["start_131"], "name": r["name"], "match": r["how"],
+                        "calls_agree": r["calls_agree"]})
+        else:
+            out.append({"status": r["status_vs_131"], "offset": int(r["file_offset"], 16) if r["file_offset"] else None,
+                        "program": program, "start_131": r["start_131"], "name": r["name"],
+                        "match": r.get("match", ""), "calls_agree": r.get("calls_agree", "")})
+    return out
+
+
+def build_release(code: str, entry: Dict, bases: Dict[str, Dict[int, Node]]) -> Dict:
+    """One MoM release (1.00-1.60.00, or the demo) joined to its 1.31 binaries' nodes (`bases`: {binary code: nodes
+    by file offset}). Nodes are the release IDB's IDA functions; each release-map row ties one to a 1.31 function,
+    and that node's source edges are carried over with the release's kind (RELEASE_KINDS) and the 1.31 key in the
+    evidence. The map's file offsets are checked against the IDA dump's. Powered by Claude."""
     exe_path = resolve(entry["path"])
     layout = load_layout(exe_path)
     dump = json.loads(resolve(entry["ida_dump"]).read_text(encoding="utf-8"))
     # The release IDBs number stubNNN by IDA's own count, not Borland's segment table, so addresses go through the
     # dump's linear addresses: an overlay by the release map's overlay table (file offset of its code), the resident
-    # image at the MZ header + (linear - 0x10000). Every function's bytes are then checked against the EXE file,
-    # less the relocated words; overlay stubs are skipped (IDA rewrites CD 3F entries as far jumps).
-    overlays = [(int(r["ida_start"], 16), int(r["ida_end"], 16), int(r["file_offset"], 16))
-                for r in read_tsv(resolve(entry["release_map"]).with_name(
-                    resolve(entry["release_map"]).name.replace(".map.tsv", ".overlays.tsv")))]
+    # image at the MZ header + (linear - 0x10000). The demo has no overlay table: there release_name_sync's
+    # ExeLayout places IDA's ovrNNN segments from their stubs' headers. Every function's bytes are then checked
+    # against the EXE file, less the relocated words; overlay stubs are skipped (IDA rewrites CD 3F entries as far
+    # jumps).
+    rm = resolve(entry["release_map"])
+    ov_path = rm.with_name(rm.name[:-len(".map.tsv")] + ".overlays.tsv") if rm.name.endswith(".map.tsv") else None
+    if ov_path and ov_path.is_file():
+        overlays = [(int(r["ida_start"], 16), int(r["ida_end"], 16), int(r["file_offset"], 16))
+                    for r in read_tsv(ov_path)]
+    else:
+        from release_name_sync.exe_layout import ExeLayout
+        from release_name_sync.plan import load_segments
+        rl = ExeLayout(exe_path, load_segments(resolve(entry["ida_dump"])))
+        overlays = [(s.start, s.end, rl.overlays[s.name][0]) for s in rl.segments if s.name in rl.overlays]
 
     def to_file(linear: int) -> int:
         for a, b, f in overlays:
@@ -478,19 +514,21 @@ def build_release(code: str, entry: Dict, base: Dict[int, Node]) -> Dict:
                for i, v in enumerate(bytes.fromhex(ch["bytes"]))):
             byte_mismatch.append(f"{fn['name']}@{off:06X}")
             n.conflicts.append(f"IDA's bytes differ from the EXE file at {off:06X}")
-    base_off = {int(r["linear_start"], 16): int(r["file_offset"], 16)
-                for r in read_tsv(resolve(entry["base_map"])) if r["file_offset"]}
-    facts: Dict = {"binary": code, "exe": entry["exe"], "release_of": entry["release_of"],
+    progs = release_bases(entry)
+    base_maps = entry.get("base_maps") or {next(iter(progs)): entry["base_map"]}
+    base_off = {p: {int(r["linear_start"], 16): int(r["file_offset"], 16)
+                    for r in read_tsv(resolve(m)) if r["file_offset"]} for p, m in base_maps.items()}
+    facts: Dict = {"binary": code, "exe": entry["exe"], "release_of": "+".join(progs.values()),
                    "version": entry.get("version"), "statuses": Counter(), "map_rows_without_ida_function": [],
                    "ida_functions_without_map_row": 0, "base_claimed_twice": 0,
-                   "bytes_checked": bytes_checked, "byte_mismatch": byte_mismatch}
+                   "bytes_checked": bytes_checked, "byte_mismatch": byte_mismatch, "by_program": Counter()}
     mapped, claimed = set(), Counter()
-    for r in read_tsv(resolve(entry["release_map"])):
-        st = r["status_vs_131"]
+    for r in release_rows(entry, to_file):
+        st = r["status"]
         facts["statuses"][st] += 1
-        if not r["file_offset"] or (st not in RELEASE_KINDS and st != "new-in-release"):
+        if r["offset"] is None or (st not in RELEASE_KINDS and st != "new-in-release"):
             continue                                       # no release function: unplaced, absorbed, label-only
-        off = int(r["file_offset"], 16)
+        off = r["offset"]
         n = nodes.get(off)
         if n is None:
             facts["map_rows_without_ida_function"].append(f"{r['name']}@{off:06X}")
@@ -499,11 +537,13 @@ def build_release(code: str, entry: Dict, base: Dict[int, Node]) -> Dict:
         if st == "new-in-release":
             n.note = "new in this release: no 1.31 function"
             continue
-        b = base.get(base_off.get(int(r["start_131"], 16), -1))
+        bcode = progs.get(r["program"])
+        b = bases.get(bcode, {}).get(base_off.get(r["program"], {}).get(int(r["start_131"], 16), -1))
         if b is None:
-            n.conflicts.append(f"1.31 function {r['start_131']} is not a {entry['release_of']} node")
+            n.conflicts.append(f"1.31 {r['program']} function {r['start_131']} is not a {bcode} node")
             continue
-        claimed[b.offset] += 1
+        facts["by_program"][r["program"]] += 1
+        claimed[b.key] += 1
         kind = RELEASE_KINDS[st]
         how = f", matched {r['match']} (calls {r['calls_agree']})" if r.get("match") else ""
         n.note = f"{st} vs {b.key} ({b.level}){how}"
@@ -512,6 +552,9 @@ def build_release(code: str, entry: Dict, base: Dict[int, Node]) -> Dict:
         for e in b.edges:
             if e["kind"] != "marker-todo":
                 n.edges.append({**e, "kind": kind, "evidence": f"{st} vs {b.key}: {e['kind']} {e['evidence']}"})
+    for off in set(nodes) - mapped:
+        if not nodes[off].note:
+            nodes[off].note = "in no release-map row: no 1.31 function matched"
     facts["ida_functions_without_map_row"] = len(set(nodes) - mapped)
     facts["base_claimed_twice"] = sum(1 for v in claimed.values() if v > 1)
     for n in nodes.values():

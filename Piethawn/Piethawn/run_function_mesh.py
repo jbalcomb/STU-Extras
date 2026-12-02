@@ -46,7 +46,10 @@ def coverage_md(results: List[Dict], projects: List[str], remom_unmarked: List[s
             st = ", ".join(f"{k} {v}" for k, v in facts["statuses"].most_common())
             miss = facts["map_rows_without_ida_function"]
             head = (f"Function starts: **{len(nodes)}**. MoM {facts['version']}, joined to {facts['release_of']} "
-                    f"(1.31) through the release map. Map statuses: {st}. Map rows with no IDA function at their "
+                    f"(1.31) through the release map"
+                    + (" (" + ", ".join(f"{v} from {k}" for k, v in facts["by_program"].most_common()) + ")"
+                       if len(facts["by_program"]) > 1 else "") +
+                    f". Map statuses: {st}. Map rows with no IDA function at their "
                     f"file offset: {len(miss)}" + (f" ({', '.join(miss[:6])})" if miss else "") +
                     f". IDA functions whose bytes match the EXE file: "
                     f"{facts['bytes_checked'] - len(facts['byte_mismatch'])} of {facts['bytes_checked']}"
@@ -96,16 +99,18 @@ def main(argv=None) -> int:
     # a MoM release needs its 1.31 binary's nodes: build the 1.31 binaries first, adding any not asked for
     codes = list(dict.fromkeys(args.binaries))
     for b in list(codes):
-        base = registry["binaries"][b].get("release_of")
-        if base and base not in codes:
-            codes.append(base)
+        if registry["binaries"][b].get("release_of"):
+            for base in mesh.release_bases(registry["binaries"][b]).values():
+                if base not in codes:
+                    codes.append(base)
     codes.sort(key=lambda b: bool(registry["binaries"][b].get("release_of")))
     needs_remom = any(registry["binaries"][b].get("marker_project") == "remom" for b in codes)
     rows = remom_rows(registry, args.out) if needs_remom else None
     results, by_code = [], {}
     for b in codes:
         entry = registry["binaries"][b]
-        res = (mesh.build_release(b, entry, by_code[entry["release_of"]]) if entry.get("release_of")
+        res = (mesh.build_release(b, entry, {c: by_code[c] for c in mesh.release_bases(entry).values()})
+               if entry.get("release_of")
                else mesh.build_binary(b, entry, registry, snap_root, rows))
         by_code[b] = {n.offset: n for n in res["nodes"]}
         results.append(res)

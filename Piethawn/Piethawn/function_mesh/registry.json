@@ -477,6 +477,31 @@
       "release_map": "out/release-maps/MAGIC.IDA55_MOM16000.map.tsv",
       "base_map": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv",
       "rename_authority": "release_name_sync"
+    },
+    "MOMDEM": {
+      "game": "Master of Magic",
+      "version": "demo",
+      "exe": "MAGIC.EXE",
+      "path": "J:/STU_WD/MoM099/MAGIC.EXE",
+      "sha256": "94b0ef41a80595f538676d119a945c54e5f12c0369a2c01cd4a35dcc817d607c",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOMDEM/MAGIC.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOMDEM/MAGIC.idb.ida55-functions.json",
+      "projects": [
+        "remom",
+        "mom131"
+      ],
+      "release_of": {
+        "WIZARDS": "WZD",
+        "MAGIC": "MGC"
+      },
+      "release_map": "J:/STU_DASM/IDA55_MOMDEM/MAGIC.demo-map-vs-131.tsv",
+      "base_maps": {
+        "WIZARDS": "out/release-maps/WIZARDS.IDA55_MOM131.map.tsv",
+        "MAGIC": "out/release-maps/MAGIC.IDA55_MOM131.map.tsv"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "The official demo (MOMDEM.ZIP, installer entries 1994-08-07; same file as MAGIC.EXE inside its MAGIC.001), one program built from both 1.31 programs' code. Its map is run_release_name_sync.py's code match against 1.31 WIZARDS and MAGIC (program_131 column). GAME_LOCATIONS.md's 728725c29133 is this file's MD5."
     }
   },
   "projects": {
