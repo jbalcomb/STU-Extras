@@ -1,9 +1,9 @@
 {
   "project": "remom",
   "root": "C:\\STU\\devel\\ReMoM",
-  "commit": "5c789ef0c7249960dc775ffa95636b76dd56260d",
-  "tree_sha256": "fb4cc722e3b29d57de9f6fde79f6974f4beaa81710d817f985a5f154f26af129",
-  "taken": "2026-11-29T17:18:48-05:00",
+  "commit": "c7391e2ba391725d1b833a046409590848285b05-dirty",
+  "tree_sha256": "db490b063b9748af2212e79109bb0f47d67772de838b8fea07b08f0fca7cc45a",
+  "taken": "2026-12-02T13:43:47-05:00",
   "folders": [
     "MoM/src",
     "MoX/src",
@@ -13,23 +13,19 @@
   "exclude": [
     "tests"
   ],
-  "files": 351,
+  "files": 355,
   "parsers": {
     "ctags": "Universal Ctags 6.2.0, Copyright (C) 2015-2025 Universal Ctags Team",
-    "tree_sitter": "tree-sitter 0.26.1, tree-sitter-c 0.24.2",
-    "libclang": "libclang 18.1.1"
+    "tree_sitter": "tree-sitter 0.26.1, tree-sitter-c 0.24.2"
   },
   "found": {
-    "rx_brace": 2470,
-    "rx_line": 2453,
-    "ctags": 2474,
-    "tree_sitter": 2476,
-    "libclang": 2465
+    "rx_brace": 2509,
+    "rx_line": 2486,
+    "ctags": 2513,
+    "tree_sitter": 2515
   },
-  "definitions": 2476,
-  "all_agree": 2427,
+  "definitions": 2515,
+  "all_agree": 2464,
   "in_if0": 2,
-  "tree_sitter_error_files": 24,
-  "libclang_stand_in_headers": [],
-  "libclang_fatal_files": {}
+  "tree_sitter_error_files": 24
 }
