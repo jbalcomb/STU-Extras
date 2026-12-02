@@ -38,11 +38,11 @@ J: exports, the color sync, and the function mesh.
 
 | Part | Direction | Tooling | State |
 |---|---|---|---|
-| 0. Compiler → library functions | the compiler's own names for its runtime-library functions, before any other part; the other parts never rename them | `run_library_names.py`; `run_lib_match.py` without a map | MoM 1.31 (from the maps) and ITEMMAKE, all releases (by code) exist; MoO1 tables exist, not applied |
+| 0. Compiler → library functions | the compiler's own names for its runtime-library functions, before any other part; the other parts never rename them | `run_library_names.py`; `run_lib_match.py` without a map | MoM 1.31 (from the maps), ITEMMAKE all releases and MoO1 1.3 ORION / STARMAP (by code) exist |
 | A. WZD → MGC | WZD names → MGC duplicates of the same code | `run_ida55_dump_and_split.py`, then `run_rename_sync.py` | exists |
 | B. ReMoM → WZD | ReMoM C names → WIZARDS.idb (then MGC through A) | `run_remom_name_sync.py` | exists |
 | C. ReMoM → mom131-source-map | ReMoM C names → BinAlgo's recovered source (bridge branch) | `run_mom131_name_sync.py` | exists |
-| D. 1.31 → other releases | named 1.31 IDBs → fresh IDBs of the other releases: patched in place (1.40n–1.60.00) by address, earlier builds (1.00–1.30) by code | `run_release_name_sync.py` | groups 1 and 2 and the demo exist; ITEMMAKE not yet |
+| D. 1.31 → other releases | named 1.31 IDBs → fresh IDBs of the other releases: patched in place (1.40n–1.60.00) by address, earlier builds (1.00–1.30) by code | `run_release_name_sync.py` | groups 1 and 2, the demo and ITEMMAKE exist |
 
 ### 0. Library functions keep the compiler's names (MoM 1.31 exists)
 
@@ -74,13 +74,19 @@ every name in the packed copy and keeps it as `out/library-names/IDA55_MOM131/<E
 
 **Without a linker map** (`run_lib_match.py`): `library_names/omf_obj.py` reads the code and fixups of every module
 in the libraries, and `library_names/lib_match.py` finds each module's code in the EXE (fixup bytes masked; a module
-under 24 fixed bytes only next to code already placed; modules with identical code are twins, named as TLINK linked
+under 24 fixed bytes only next to code already placed, and one with fixups and under 8 fixed bytes only between
+placed code on both sides, so READU's `jmp ????` does not land on a jump table; modules with identical code are twins, named as TLINK linked
 them in all four maps). `--check` first compares it with the 1.31 map tables (exact). Tables:
-`in/library-names/<TARGET>.lib-match.tsv` (ITEMMAKE 1.00 / 1.31 / 1.40n, ORION and STARMAP 1.3).
+`in/library-names/<TARGET>.lib-match.tsv` (ITEMMAKE 1.00 / 1.31 / 1.40n, ORION and STARMAP 1.3). One local label
+is added by its offset in the module: `H_LDIV.ASM`'s `common:`, named `_DIV_common` as in the 1.31 databases.
 `--probe` runs an IDC on a work copy that checks IDA's bytes at every table address against the EXE (the load
 base); `--apply` does the same check, runs the IDC above, re-opens the result to see that every name and function
 start holds, and `--swap` puts it in place (backup `ITEMMAKE-<yyyymmddhhmm>.idb`). The ITEMMAKE databases are
 every `J:\STU_DASM\IDA55_MOM*\ITEMMAKE.idb`, matched to a table by the input_md5 in `ITEMMAKE.create.txt`.
+The MoO1 databases are `IDA55_MOO1130\{orion,starmap}.idb` on C: and J: (identical copies: renamed once, swapped into
+both). IDA loaded them at paragraph 0, not 0x1000, so their tables use the image offset as the IDA address; they
+come from the 1.3 EXEs in `C:\STU_DASM\_MoO1v130` (`J:\STU_WD\MoO1_v130` holds an earlier build's). A function IDA
+made inside a library module (an overlay manager helper) may be ended at the module's next entry.
 
 Afterwards Part B marks every ReMoM record on a library address as class `library` (not renamed), and Part A's
 handoff skips any rename from or to a MAGIC library name (`library_names/protect.py`).
@@ -89,7 +95,7 @@ handoff skips any rename from or to a MAGIC library name (`library_names/protect
 c:/python314/python.exe -B .\run_library_names.py            # tables only
 c:/python314/python.exe -B .\run_library_names.py --apply    # + renamed copies to swap in
 c:/python314/python.exe -B .\run_lib_match.py --check        # tables for the EXEs without a map
-c:/python314/python.exe -B .\run_lib_match.py --apply --swap --target ITEMMAKE100 ITEMMAKE131 ITEMMAKE140n
+c:/python314/python.exe -B .\run_lib_match.py --apply --swap      # every ITEMMAKE and MoO1 database
 ```
 
 ### A. WZD → MGC (exists)
@@ -468,7 +474,18 @@ program and address it came from, how, status, the losing claims) and `MAGIC.not
 c:/python314/python.exe -B .\run_release_name_sync.py --release IDA55_MOMDEM
 ```
 
-**Not yet:** ITEMMAKE.EXE (three versions: 1.00; 1.01–1.31; 1.40n–1.60.00; its fresh IDBs exist).
+**ITEMMAKE** (`--itemmake --release <each MoM release>`; three EXEs: 1.00; 1.01–1.31; 1.40n–1.60.00): matched like
+the demo against 1.31 WIZARDS and MAGIC, after Part 0. The lib-match library addresses keep their names and no other
+function takes a library name; a `similar` match needs similarity 0.80 (another program, not another build: 1.31's
+`Load_SPELLDAT` 0.65 and `PageFlip_FX` 0.70 were other routines), a non-unique match with changed code 0.85 (1.31's
+`Add_Item` 0.83), and a non-unique match that runs on into a function IDA has is not used (1.00's
+`Redraw_Expanding_Box_Lines` was the tail of the routine before it). The database before these names
+is kept as `ITEMMAKE.fresh.idb`; reports `ITEMMAKE.release-names.txt`, `ITEMMAKE.itemmake-map-vs-131.tsv`,
+`ITEMMAKE.not-in-itemmake.tsv`.
+
+```powershell
+c:/python314/python.exe -B .\run_release_name_sync.py --itemmake --release IDA55_MOM100 IDA55_MOM101 IDA55_MOM110 IDA55_MOM120 IDA55_MOM130 IDA55_MOM131 IDA55_MOM140n IDA55_MOM15000 IDA55_MOM15100 IDA55_MOM15203 IDA55_MOM16000
+```
 
 ## Order
 

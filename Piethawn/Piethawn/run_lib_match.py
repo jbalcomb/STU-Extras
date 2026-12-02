@@ -12,12 +12,14 @@ function without the compiler's underscore, the startup code (C0.ASM at the star
 
 Writes in/library-names/<TARGET>.lib-match.tsv:
   file_offset  image  ida_linear  name  aliases  symbol  rule  library  module  how  kind
-image: offset in the load image; ida_linear: 0x10000 + image (IDA loads an MZ EXE at paragraph 0x1000).
+image: offset in the load image; ida_linear: 0x10000 + image (IDA loads an MZ EXE at paragraph 0x1000), or
+image alone for the MoO1 1.3 databases, which were loaded at paragraph 0 (BASES).
 how: unique (found once, long enough to be sure), adjacent (found next to placed library code), twin (another
 module with exactly the same code; its names are aliases). kind: function, or label (a variable in a code segment).
 
 The databases (every ITEMMAKE.idb under J:\\STU_DASM\\IDA55_MOM*, each matched to its target by the input_md5 in its
-ITEMMAKE.create.txt), always through a work copy (IDA55-Py idaw.py --work-dir; the real IDB is never opened):
+ITEMMAKE.create.txt; MoO1 1.3's orion.idb and starmap.idb on C: and J:, NAMED_DATABASES; byte-identical copies are
+renamed once and the result swapped into each), always through a work copy (IDA55-Py idaw.py --work-dir; the real IDB is never opened):
   --probe   writes out/lib-match/<release>/ITEMMAKE.probe.txt: IDA's segments, and at each table address the 8 bytes
             IDA has, its name and whether a function starts there, checked against the EXE's bytes (relocated words
             + 0x1000): this confirms the load base before anything is renamed;
@@ -41,6 +43,9 @@ sys.path.insert(0, str(REPO_ROOT))
 from library_names import lib_match, rtl_source  # noqa: E402
 
 LOAD_BASE = 0x10000
+# targets whose databases IDA loaded elsewhere (the MoO1 1.3 databases: at paragraph 0; the probe checks the first
+# segment against it)
+BASES = {"ORION130": 0, "STARMAP130": 0}
 BC31 = Path(r"J:\STU_WD\BCC\BCPP31\BORLANDC\LIB")
 BORLAND_SRC = Path(r"C:\STU_DASM\drake178\BORLANDC")
 LIBS = {"borland31m": [BC31 / "C0M.OBJ", BC31 / "CM.LIB", BC31 / "MATHM.LIB", BC31 / "OVERLAY.LIB"]}
@@ -48,8 +53,10 @@ TARGETS = {
     "ITEMMAKE100": (Path(r"J:\STU_WD\MoM131CP_v100\ITEMMAKE.EXE"), "borland31m"),
     "ITEMMAKE131": (Path(r"J:\STU_WD\MoM131\ITEMMAKE.EXE"), "borland31m"),
     "ITEMMAKE140n": (Path(r"J:\STU_WD\MoM131CP_v140n\ITEMMAKE.EXE"), "borland31m"),
-    "ORION130": (Path(r"J:\STU_WD\MoO1_v130\ORION.EXE"), "borland31m"),
-    "STARMAP130": (Path(r"J:\STU_WD\MoO1_v130\STARMAP.EXE"), "borland31m"),
+    # the 1.3 EXEs the IDA55_MOO1130 databases were made from (J:\STU_WD\MoO1_v130 holds an earlier release's;
+    # this STARMAP is the cracked one, one byte from MOOV13's)
+    "ORION130": (Path(r"C:\STU_DASM\_MoO1v130\ORION.EXE"), "borland31m"),
+    "STARMAP130": (Path(r"C:\STU_DASM\_MoO1v130\STARMAP.EXE"), "borland31m"),
 }
 CHECKS = {"WIZARDS": Path(r"J:\STU_DASM\IDA55_MOM131\WIZARDS.EXE"), "MAGIC": Path(r"J:\STU_DASM\IDA55_MOM131\MAGIC.EXE")}
 OUT = REPO_ROOT / "in" / "library-names"
@@ -58,10 +65,13 @@ HEAD = "file_offset\timage\tida_linear\tname\taliases\tsymbol\trule\tlibrary\tmo
 # name TLINK linked in every map we have (MoM 1.31 WIZARDS and MAGIC, MoO1 1.3 ORION and STARMAP) is the name, the
 # other an alias
 TWIN_LINKED = {"_unlink", "__stpcpy"}
+# local labels no library public names, at a fixed offset in their module, given the name the named MoM 1.31
+# databases have for them: H_LDIV.ASM's common:, the body LDIV@ / LUDIV@ / LMOD@ jump to and LUMOD@ runs into
+LOCAL_LABELS = {"H_LDIV": [(0x1D, "_DIV_common", "common")]}
 
 
-def table(exe: bytes, mods, index: rtl_source.SourceIndex) -> List[List[str]]:
-    """One row per library address. Powered by Claude."""
+def table(exe: bytes, mods, index: rtl_source.SourceIndex, base: int = LOAD_BASE) -> List[List[str]]:
+    """One row per library address (ida_linear = base + image). Powered by Claude."""
     header = int.from_bytes(exe[8:10], "little") * 16
     placed = lib_match.match(exe, mods)
     at: Dict[int, list] = defaultdict(list)
@@ -92,9 +102,16 @@ def table(exe: bytes, mods, index: rtl_source.SourceIndex) -> List[List[str]]:
         if not is_function:
             name, rule, aliases = primary, "asm", [s for s in syms if s != primary]
         image = off - header
-        rows.append([f"{off:X}", f"{image:X}", f"{LOAD_BASE + image:X}", name, " ".join(aliases), primary, rule,
+        rows.append([f"{off:X}", f"{image:X}", f"{base + image:X}", name, " ".join(aliases), primary, rule,
                      first.library, first.module, first.how, "function" if is_function else "label"])
-    return rows
+    for p in placed:
+        for rel, name, label in LOCAL_LABELS.get(p.module.name.upper(), []):
+            off = p.start + rel
+            if off not in at:
+                image = off - header
+                rows.append([f"{off:X}", f"{image:X}", f"{base + image:X}", name, "", label, "local",
+                             p.module.library, p.module.name, p.how, "function"])
+    return sorted(rows, key=lambda r: int(r[0], 16))
 
 
 def check(mods, index) -> bool:
@@ -125,10 +142,19 @@ PROBE = ".lib-match-probe.txt"
 PROBE_BYTES = 8
 
 
+# databases with no create.txt beside them, named by hand: every copy (C: and J:)
+NAMED_DATABASES = {
+    "ORION130": [Path(r"C:\STU_DASM\IDA55_MOO1130\orion.idb"), Path(r"J:\STU_DASM\IDA55_MOO1130\orion.idb")],
+    "STARMAP130": [Path(r"C:\STU_DASM\IDA55_MOO1130\starmap.idb"), Path(r"J:\STU_DASM\IDA55_MOO1130\starmap.idb")],
+}
+
+
 def databases(target: str) -> List[Path]:
-    """The ITEMMAKE.idb of every release folder built from this target's EXE (input_md5 in ITEMMAKE.create.txt).
-    Powered by Claude."""
+    """The ITEMMAKE.idb of every release folder built from this target's EXE (input_md5 in ITEMMAKE.create.txt), or
+    the databases NAMED_DATABASES lists for it. Powered by Claude."""
     import hashlib
+    if target in NAMED_DATABASES:
+        return [p for p in NAMED_DATABASES[target] if p.is_file()]
     path, _ = TARGETS[target]
     md5 = hashlib.md5(path.read_bytes()).hexdigest().upper()
     out = []
@@ -140,9 +166,9 @@ def databases(target: str) -> List[Path]:
     return out
 
 
-def ida_bytes(exe: bytes, file_offset: int, n: int = PROBE_BYTES) -> bytes:
-    """The n bytes IDA shows at a file offset of an MZ EXE loaded at paragraph 0x1000: the file's bytes, with every
-    relocated segment word plus 0x1000. Powered by Claude."""
+def ida_bytes(exe: bytes, file_offset: int, n: int = PROBE_BYTES, base: int = LOAD_BASE) -> bytes:
+    """The n bytes IDA shows at a file offset of an MZ EXE loaded at linear address base (paragraph base >> 4): the
+    file's bytes, with every relocated segment word plus that paragraph. Powered by Claude."""
     header = int.from_bytes(exe[8:10], "little") * 16
     image = bytearray(exe[header:])
     count, table_at = int.from_bytes(exe[6:8], "little"), int.from_bytes(exe[0x18:0x1A], "little")
@@ -151,7 +177,7 @@ def ida_bytes(exe: bytes, file_offset: int, n: int = PROBE_BYTES) -> bytes:
         seg = int.from_bytes(exe[table_at + 4 * k + 2:table_at + 4 * k + 4], "little")
         at = seg * 16 + off
         if at + 2 <= len(image):
-            image[at:at + 2] = ((int.from_bytes(image[at:at + 2], "little") + (LOAD_BASE >> 4)) & 0xFFFF).to_bytes(2, "little")
+            image[at:at + 2] = ((int.from_bytes(image[at:at + 2], "little") + (base >> 4)) & 0xFFFF).to_bytes(2, "little")
     start = file_offset - header
     return bytes(image[start:start + n])
 
@@ -210,11 +236,17 @@ def probe(target: str, idb: Path, step: Path | None = None, want_named: bool = F
     segs = [x for x in lines if x[0] == "seg"]
     got = {int(x[1], 16): x for x in lines if x[0] == "row"}
     report = [f"# {idb}: {len(segs)} segments, first {segs[0][3]} at {segs[0][1]}" if segs else f"# {idb}: no segments"]
+    base = BASES.get(target, LOAD_BASE)
+    # the load base: the first segment starts there (a table written for another base cannot match)
+    wrong_base = not segs or int(segs[0][1], 16) != base
+    if wrong_base:
+        report.append(f"# first segment not at {base:X}: not the load base the table was written for")
+        print(f"  {idb}: the first segment is not at {base:X}")
     bad = 0
     named = Counter()
     for r in rows:
         ea = int(r["ida_linear"], 16)
-        want = ida_bytes(exe, int(r["file_offset"], 16)).hex().upper()
+        want = ida_bytes(exe, int(r["file_offset"], 16), base=base).hex().upper()
         _, _, have, name, is_fn = got[ea]
         ok = have == want
         bad += not ok
@@ -231,13 +263,13 @@ def probe(target: str, idb: Path, step: Path | None = None, want_named: bool = F
                 or r["kind"] == "function" and got[int(r["ida_linear"], 16)][4] != "1"]
         for r in lost:
             print(f"    re-opened, NOT RIGHT {r['ida_linear']} {r['name']}: {got[int(r['ida_linear'], 16)][3:]}")
-        return bad == 0 and not lost
-    return bad == 0
+        return bad == 0 and not wrong_base and not lost
+    return bad == 0 and not wrong_base
 
 
-def apply(target: str, idb: Path, swap: bool) -> bool:
-    """The byte check, then the Part 0 IDC on a work copy; every name checked; optionally swapped in.
-    Powered by Claude."""
+def apply(target: str, idb: Path, swap: bool, copies: Sequence[Path] = ()) -> bool:
+    """The byte check, then the Part 0 IDC on a work copy; every name checked; optionally swapped in, into idb and
+    into each of copies (byte-identical to idb). Powered by Claude."""
     import shutil
     from datetime import datetime
     import run_release_name_sync as rs
@@ -261,12 +293,25 @@ def apply(target: str, idb: Path, swap: bool) -> bool:
     trimmed = [x[:2] for x in logged if len(x) == 3 and x[2] == "trimmed"]
     split = sorted({x[0] for x in logged if len(x) == 3 and x[2] == "split"})
     starts = {int(r["ida_start"], 16) for r in rows}
-    foreign = [(ea, name) for ea, name in taken + trimmed if int(ea, 16) not in starts]
+    # a trimmed function that is not a table row but lies between two rows of one module is that module's own
+    # unnamed helper (OVRMAN's code between __ReadOvrDisk and __ISOVERLAYMOD): library code, ended at the next entry
+    import bisect
+    order = sorted(starts)
+    module_at = {int(r["ida_start"], 16): r["module"] for r in rows}
+
+    def inside_module(a: int) -> bool:
+        k = bisect.bisect_right(order, a)
+        return 0 < k < len(order) and module_at[order[k - 1]] == module_at[order[k]]
+
+    foreign = [(ea, name) for ea, name in taken if int(ea, 16) not in starts] + \
+              [(ea, name) for ea, name in trimmed if int(ea, 16) not in starts and not inside_module(int(ea, 16))]
     print(f"  {idb}: {len(rows) - len(bad)} of {len(rows)} names verified; {len(taken)} names taken from other "
           f"addresses, {len(trimmed)} functions ended at a second entry point ({len(foreign)} not library addresses); "
           f"shared bodies made functions: {', '.join(split) or 'none'}")
     for ea, name in trimmed:
-        print(f"    ended {name} ({ea}) at the next entry" + ("  <- NOT a library address" if int(ea, 16) not in starts else ""))
+        where = "" if int(ea, 16) in starts else "  (inside a library module)" if inside_module(int(ea, 16)) \
+            else "  <- NOT a library address"
+        print(f"    ended {name} ({ea}) at the next entry{where}")
     for ea, name in taken:
         print(f"    took {name} from {ea}" + ("  <- NOT a library address" if int(ea, 16) not in starts else ""))
     for r in bad[:20]:
@@ -281,12 +326,14 @@ def apply(target: str, idb: Path, swap: bool) -> bool:
     shutil.copy2(result, final)
     print(f"  renamed copy: {final} (re-opened: every name and function start holds)")
     if swap:
-        backup = idb.with_name(f"{idb.stem}-{datetime.now():%Y%m%d%H%M}.idb")
-        shutil.copy2(idb, backup)
-        tmp = idb.with_name(idb.name + ".tmp")
-        shutil.copy2(final, tmp)
-        tmp.replace(idb)
-        print(f"  swapped: {idb} (previous kept as {backup.name})")
+        stamp = f"{datetime.now():%Y%m%d%H%M}"
+        for target_idb in [idb, *copies]:
+            backup = target_idb.with_name(f"{target_idb.stem}-{stamp}.idb")
+            shutil.copy2(target_idb, backup)
+            tmp = target_idb.with_name(target_idb.name + ".tmp")
+            shutil.copy2(final, tmp)
+            tmp.replace(target_idb)
+            print(f"  swapped: {target_idb} (previous kept as {backup.name})")
     return True
 
 
@@ -302,10 +349,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.probe or args.apply:
         ok = True
         for t in args.target:
+            import hashlib
             idbs = databases(t)
-            print(f"{t}: {len(idbs)} databases")
+            # byte-identical copies (C: and J:) are renamed once and the result swapped into each
+            same: Dict[str, List[Path]] = defaultdict(list)
             for idb in idbs:
-                ok = (apply(t, idb, args.swap) if args.apply else probe(t, idb)) and ok
+                same[hashlib.sha256(idb.read_bytes()).hexdigest()].append(idb)
+            print(f"{t}: {len(idbs)} databases, {len(same)} distinct")
+            for group in same.values():
+                ok = (apply(t, group[0], args.swap, group[1:]) if args.apply else probe(t, group[0])) and ok
         return 0 if ok else 3
     index = rtl_source.SourceIndex([BORLAND_SRC])
     mods = {k: lib_match.modules(v) for k, v in LIBS.items()}
@@ -315,7 +367,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for t in args.target:
         path, libs = TARGETS[t]
-        rows = table(path.read_bytes(), mods[libs], index)
+        rows = table(path.read_bytes(), mods[libs], index, BASES.get(t, LOAD_BASE))
         (OUT / f"{t}.lib-match.tsv").write_text("\n".join([HEAD] + ["\t".join(r) for r in rows]) + "\n",
                                                 encoding="utf-8")
         kinds = Counter(r[10] for r in rows)

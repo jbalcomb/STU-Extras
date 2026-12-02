@@ -24,6 +24,9 @@ MIN_FIXED = 1          # a pattern needs this many unmasked bytes to be searched
 UNIQUE_MIN = 24        # ... and this many to be placed on a single match alone; shorter ones only next to placed code
                        # (a short stub, push-args-and-call, also occurs in game code: MATHM's atof matched SimTex's
                        # EMS_Cache_LBX_File_Optional)
+ADJACENT_MIN = 8       # a pattern with fixups and fewer fixed bytes than this is placed only between placed code on
+                       # both sides, not next to it on one (READU, jmp with a 2-byte fixup, matched a jump table
+                       # just before MoO1 ORION's overlay manager); one with no fixups (OVRHP's lone retf) is exact
 PAD = 16               # the most alignment padding the linker puts between two modules' code
 
 
@@ -135,6 +138,8 @@ def match(exe: bytes, modules: Sequence[omf_obj.ObjModule], lo: int = None, hi: 
         for m, si, s, found in cands:
             if (id(m), si) in done:
                 continue
+            # short and partly fixups (READU: jmp ????): any such instruction would do, so it needs both neighbours
+            short = len(s.mask) - sum(s.mask) < ADJACENT_MIN and sum(s.mask) > 0
             ok = []
             for at in found:
                 if not free(at, at + len(s.data)):
@@ -142,7 +147,9 @@ def match(exe: bytes, modules: Sequence[omf_obj.ObjModule], lo: int = None, hi: 
                 k = bisect.bisect_right(starts, at)
                 before = placed_by_start[starts[k - 1]] if k else None
                 after = placed_by_start[starts[k]] if k < len(starts) else None
-                if (before and 0 <= at - before.end < PAD) or (after and 0 <= after.start - (at + len(s.data)) < PAD):
+                near_before = bool(before) and 0 <= at - before.end < PAD
+                near_after = bool(after) and 0 <= after.start - (at + len(s.data)) < PAD
+                if (near_before and near_after) if short else (near_before or near_after):
                     ok.append(at)
             if len(ok) == 1:
                 put(m, si, s, ok[0], "adjacent")

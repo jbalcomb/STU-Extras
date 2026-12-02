@@ -36,6 +36,11 @@ A changed function is commented like in group 1. 1.31 functions with no match ar
 The demo (--release IDA55_MOMDEM): one combined MAGIC.EXE, matched by code against 1.31 WIZARDS and MAGIC; each
 function takes the name of its better match (on a tie WIZARDS). Reports: MAGIC.release-names.txt,
 MAGIC.demo-map-vs-131.tsv, MAGIC.not-in-demo.tsv.
+
+ITEMMAKE (--itemmake --release <each MoM release>): ITEMMAKE.EXE shares the game libraries with WIZARDS and MAGIC and
+is matched like the demo; the library code Part 0 named (run_lib_match.py's tables) keeps its names, and no other
+function takes a library name. Reports: ITEMMAKE.release-names.txt, ITEMMAKE.itemmake-map-vs-131.tsv,
+ITEMMAKE.not-in-itemmake.tsv; the database before these names is kept as ITEMMAKE.fresh.idb.
 Powered by Claude.
 """
 
@@ -432,25 +437,47 @@ def demo_candidates(cms: Dict[str, "code_match.CodeMatch"], names: Dict[str, Dic
 
 
 def sync_demo(swap: bool, redo: bool) -> plan.Verify:
-    """The MoM demo: one combined program (MAGIC.EXE) with code from both 1.31 programs. Matched by code against
-    1.31 WIZARDS and 1.31 MAGIC; each demo function takes the name of its better match. Powered by Claude."""
-    folder = DASM_ROOT / DEMO_RELEASE
-    target, fresh = folder / "MAGIC.idb", folder / "MAGIC.fresh.idb"
+    """The MoM demo: one combined program (MAGIC.EXE) with code from both 1.31 programs. Powered by Claude."""
+    return sync_combined(DEMO_RELEASE, "MAGIC", swap, redo, {}, "demo")
+
+
+MIN_SIMILAR_OTHER = 0.80      # a "similar" match into another program (ITEMMAKE) needs at least this similarity
+MIN_CHANGED_OTHER = 0.85      # ... and a non-unique match with changed code at least this
+
+
+def itemmake_library(release: str) -> Dict[int, str]:
+    """IDA start -> Part 0 name of every library address in this release's ITEMMAKE (the lib-match table of the
+    target whose EXE built it, run_lib_match.py): the code match leaves them alone. Powered by Claude."""
+    import run_lib_match
+    for t in run_lib_match.TARGETS:
+        if any(idb.parent.name == release for idb in run_lib_match.databases(t)):
+            return {int(r["ida_linear"], 16): r["name"] for r in run_lib_match.read_table(t)}
+    raise ReleaseSyncError(f"{release}: no lib-match table for its ITEMMAKE.EXE; run run_lib_match.py first")
+
+
+def sync_combined(release: str, program: str, swap: bool, redo: bool, keep: Dict[int, str],
+                  tag: str) -> plan.Verify:
+    """One program with code from both 1.31 programs (the demo's MAGIC.EXE; ITEMMAKE.EXE, which shares the game
+    libraries): matched by code against 1.31 WIZARDS and 1.31 MAGIC; each function takes the name of its better
+    match. keep: starts that keep their name (Part 0's library names); no other function is given a library name.
+    Powered by Claude."""
+    folder = DASM_ROOT / release
+    target, fresh = folder / f"{program}.idb", folder / f"{program}.fresh.idb"
     if fresh.exists() and not redo:
-        print(f"{DEMO_RELEASE}: done before ({fresh.name} exists); skipped")
+        print(f"{release}: done before ({fresh.name} exists); skipped")
         return None
-    step = OUT / DEMO_RELEASE / "MAGIC"
+    step = OUT / release / program
     start_idb = target
     if redo and fresh.exists():
-        start_idb = step / "input" / "MAGIC.idb"
+        start_idb = step / "input" / f"{program}.idb"
         start_idb.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(fresh, start_idb)
-    (step / ("MAGIC" + plan.CHANGED)).unlink(missing_ok=True)
-    unnamed = step / "fresh-export" / f"MAGIC.idb{export_mod.JSON_SUFFIX}"
+    (step / (program + plan.CHANGED)).unlink(missing_ok=True)
+    unnamed = step / "fresh-export" / f"{program}.idb{export_mod.JSON_SUFFIX}"
     if redo or not unnamed.is_file():
         unnamed = export(fresh if fresh.exists() else target, step / "fresh-export")
     demo_fns = plan.load_functions(unnamed)
-    demo_exe = ExeLayout(folder / "MAGIC.EXE", plan.load_segments(unnamed))
+    demo_exe = ExeLayout(folder / f"{program}.EXE", plan.load_segments(unnamed))
     cms, names, sources = {}, {}, {}
     for exe in EXES:
         sources[exe] = plan.load_functions(source_json(exe))
@@ -460,19 +487,50 @@ def sync_demo(swap: bool, redo: bool) -> plan.Verify:
                                                                        plan.load_segments(ref)), demo_fns, demo_exe)
         print(f"  {exe} 1.31: matched {len(cms[exe].matches)} of {len(sources[exe])}")
     chosen, lost = demo_candidates(cms, names)
+    if keep:
+        from library_names import protect
+        library_names = set(keep.values()) | set(protect.protected("WIZARDS").values()) \
+            | set(protect.protected("MAGIC").values())
+        held = {s: c for s, c in chosen.items() if s in keep or c[2] in library_names}
+        for s in held:
+            lost.append((s, chosen.pop(s)))
+        print(f"  {len(held)} matches left alone: Part 0 library code, or a library name for another address")
+        # another program, not another build: a loose "similar" match is a different routine (ITEMMAKE 1.31's
+        # Load_SPELLDAT 0.65, PageFlip_FX 0.70); from 0.81 up they are 1.31's routines from another build
+        # and a changed routine found other than uniquely needs MIN_CHANGED_OTHER (1.31's Add_Item 0.83, absorbed by
+        # IDA into its neighbour; 1.00's "Redraw_Expanding_Box_Lines" 0.80, the tail of the routine before it)
+        weak = {s: c for s, c in chosen.items()
+                if c[1].how == "similar" and c[1].similarity < MIN_SIMILAR_OTHER
+                or c[1].how != "unique" and c[1].status == "changed" and c[1].similarity < MIN_CHANGED_OTHER}
+        # a match that runs on into a function IDA has is not that routine
+        import bisect
+        starts = sorted(f.start for f in demo_fns)
+        for s, c in chosen.items():
+            k = bisect.bisect_right(starts, s)
+            if k < len(starts) and starts[k] < c[1].rel.end and c[1].how != "unique":
+                weak[s] = c
+        for s in weak:
+            lost.append((s, chosen.pop(s)))
+        print(f"  {len(weak)} weak matches not used: "
+              + ", ".join(f"{c[2]} {c[1].how} {c[1].status} {c[1].similarity:.2f}" for c in weak.values()))
     functions = sorted((plan.Function(m.rel.start, m.rel.end, n, m.rel.chunks) for _, m, n in chosen.values()),
                        key=lambda f: f.start)
     marked = {s: ("code" if m.status == "changed" else "operands") for s, (_, m, _) in chosen.items()
               if m.status != "same"}
-    print(f"  demo: {len(functions)} of {len(demo_fns)} functions named ("
+    print(f"  {tag}: {len(functions)} of {len(demo_fns)} functions named ("
           + ", ".join(f"{e} {sum(1 for c in chosen.values() if c[0] == e)}" for e in EXES)
           + f"); {len(lost)} losing claims; {sum(1 for k in marked.values() if k == 'code')} changed, "
           f"{sum(1 for k in marked.values() if k == 'operands')} operands differ")
-    label = f"{DEMO_RELEASE} MAGIC"
-    result = run_idc(start_idb, plan.render_idc(functions, {}, "MOMDEM", label, "", marked), step)
+    label = f"{release} {program}"
+    result = run_idc(start_idb, plan.render_idc(functions, {}, release.replace("IDA55_", ""), label, "", marked),
+                     step)
     after = export(result, step / "after")
     result_fns = plan.load_functions(after)
     checked = plan.verify(functions, result_fns, {})
+    by_start = {f.start: f for f in result_fns}
+    kept_wrong = [(s, n, by_start[s].name) for s, n in keep.items() if s in by_start and by_start[s].name != n]
+    for s, n, got in kept_wrong[:10]:
+        print(f"    library name lost: {s:X} {n} -> {got}")
     print(f"  verify: missing {len(checked.missing)}, wrong name {len(checked.wrong_name)}, wrong end "
           f"{len(checked.wrong_end)}, extra {checked.extra}")
     for f in checked.missing[:10]:
@@ -483,7 +541,7 @@ def sync_demo(swap: bool, redo: bool) -> plan.Verify:
         print(f"    absorbed {f.start:X} {f.name} into {owner.name} by IDA's analysis (name kept as a label)")
     allowed = [f for f in checked.missing if f.name == "LUDIV@"]
     checked.missing = [f for f in checked.missing if f not in allowed]
-    if not checked.ok:
+    if not checked.ok or kept_wrong:
         raise ReleaseSyncError(f"{label}: verify failed; nothing swapped. Result kept: {result}")
     if swap:
         if not fresh.exists():
@@ -491,14 +549,17 @@ def sync_demo(swap: bool, redo: bool) -> plan.Verify:
         tmp = target.with_name(target.name + ".tmp")
         shutil.copy2(result, tmp)
         tmp.replace(target)
-        write_demo_reports(target, chosen, lost, cms, sources, checked, len(demo_fns))
-        print(f"  swapped: {target} (unnamed original kept as {fresh.name})")
+        write_demo_reports(target, chosen, lost, cms, sources, checked, len(demo_fns), release, tag)
+        print(f"  swapped: {target} (the database before these names kept as {fresh.name})")
     return checked
 
 
-def write_demo_reports(target: Path, chosen, lost, cms, sources, checked: plan.Verify, demo_count: int) -> None:
-    """MAGIC.release-names.txt, MAGIC.demo-map-vs-131.tsv (every demo function and the 1.31 function it came from)
-    and MAGIC.not-in-demo.tsv (1.31 functions no demo function matched) next to the demo IDB. Powered by Claude."""
+def write_demo_reports(target: Path, chosen, lost, cms, sources, checked: plan.Verify, demo_count: int,
+                       release: str = DEMO_RELEASE, tag: str = "demo") -> None:
+    """<EXE>.release-names.txt, <EXE>.<tag>-map-vs-131.tsv (every function and the 1.31 function it came from)
+    and <EXE>.not-in-<tag>.tsv (1.31 functions nothing matched) next to the IDB (tag: demo, itemmake).
+    Powered by Claude."""
+    program = target.stem
     by_program = {e: sum(1 for c in chosen.values() if c[0] == e) for e in EXES}
     hows: Dict[str, int] = {}
     for _, m, _ in chosen.values():
@@ -506,11 +567,11 @@ def write_demo_reports(target: Path, chosen, lost, cms, sources, checked: plan.V
     kinds: Dict[str, int] = {}
     for _, m, _ in chosen.values():
         kinds[m.status] = kinds.get(m.status, 0) + 1
-    target.with_name("MAGIC.release-names.txt").write_text(
+    target.with_name(f"{program}.release-names.txt").write_text(
         f"names_from=C:\\STU_DASM\\IDA55_MOM131\\{{WIZARDS,MAGIC}}.idb (ReMoM-synced), by code against both 1.31 programs; "
-        f"each demo function takes its better match's name (unique > in-gap > stub > call > found-in-gap > similar, "
+        f"each {tag} function takes its better match's name (unique > in-gap > stub > call > found-in-gap > similar, "
         f"then similarity; tie: WIZARDS)\ntool=Piethawn run_release_name_sync.py\n"
-        f"date={datetime.now().isoformat(timespec='seconds')}\nrelease={DEMO_RELEASE}\ndemo_functions={demo_count}\n"
+        f"date={datetime.now().isoformat(timespec='seconds')}\nrelease={release}\n{tag}_functions={demo_count}\n"
         f"named={len(chosen)}\n" + "".join(f"named_from_{e}={v}\n" for e, v in by_program.items())
         + "".join(f"matched_{k}={v}\n" for k, v in sorted(hows.items()))
         + "".join(f"status_{k}={v}\n" for k, v in sorted(kinds.items()))
@@ -526,12 +587,12 @@ def write_demo_reports(target: Path, chosen, lost, cms, sources, checked: plan.V
         e, m, n = chosen[s]
         rows.append(f"{s:X}\t{m.rel.end:X}\t{n}\t{e}\t{m.ref.start:X}\t{m.how}\t{m.status}\t{m.similarity:.2f}\t"
                     f"{m.calls[0]}/{m.calls[1]}\t{'; '.join(others.get(s, []))}")
-    target.with_name("MAGIC.demo-map-vs-131.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    target.with_name(f"{program}.{tag}-map-vs-131.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     placed = {(e, m.ref.start) for e, m, _ in chosen.values()}
     miss = ["program_131\tstart_131\tname"]
     for e in EXES:
         miss += [f"{e}\t{f.start:X}\t{f.name}" for f in sources[e] if (e, f.start) not in placed]
-    target.with_name("MAGIC.not-in-demo.tsv").write_text("\n".join(miss) + "\n", encoding="utf-8")
+    target.with_name(f"{program}.not-in-{tag}.tsv").write_text("\n".join(miss) + "\n", encoding="utf-8")
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -541,6 +602,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--exe", nargs="+", default=list(EXES), choices=EXES)
     p.add_argument("--no-swap", action="store_true", help="Keep the result in out/ and leave the target alone.")
     p.add_argument("--redo", action="store_true", help="Run again from <EXE>.fresh.idb.")
+    p.add_argument("--itemmake", action="store_true",
+                   help="Name each release's ITEMMAKE.idb by code against 1.31 WIZARDS and MAGIC (like the demo; the "
+                        "lib-match library names stay).")
     p.add_argument("--allow-missing", nargs="*", default=["LUDIV@"],
                    help="Source functions IDA's analysis removes again (default: LUDIV@, Borland's 5-byte long-"
                         "division entry, which N_LUDIV@ falls into). Reported, not fatal.")
@@ -555,6 +619,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         if release == DEMO_RELEASE:                       # one combined program; --exe does not apply
             print(f"{DEMO_RELEASE} MAGIC (the demo): matched by code against 1.31 WIZARDS and MAGIC")
             sync_demo(not args.no_swap, args.redo)
+            continue
+        if args.itemmake:                                 # ITEMMAKE.EXE: one program, like the demo
+            print(f"{release} ITEMMAKE: matched by code against 1.31 WIZARDS and MAGIC; library code left alone")
+            sync_combined(release, "ITEMMAKE", not args.no_swap, args.redo, itemmake_library(release), "itemmake")
             continue
         for exe in args.exe:
             sync_one(release, exe, not args.no_swap, args.redo, args.allow_missing)

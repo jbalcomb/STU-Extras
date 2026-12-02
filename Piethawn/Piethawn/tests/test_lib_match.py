@@ -65,18 +65,24 @@ class LibMatchTests(unittest.TestCase):
         self.assertEqual([(h.file_offset, h.name) for h in lib_match.hits(placed)], [(132, "_f")])
 
     def test_short_pattern_needs_a_neighbour(self) -> None:
-        """A pattern below UNIQUE_MIN is placed only next to placed code. Powered by Claude."""
+        """A pattern below UNIQUE_MIN is placed only next to placed code; one with fixups and under ADJACENT_MIN fixed
+        bytes only between placed code. Powered by Claude."""
         big = self.module("_big")
-        small = omf_obj.ObjModule("S", "X.LIB", [omf_obj.Segment("_TEXT", "CODE", 3)], [("_s", 0, 0, False)])
-        small.segments[0].data[:] = b"\x55\x8B\xEC"
-        small.segments[0].mask[:] = b"\x00\x00\x00"
-        alone = mz(b"\xCC" * 10 + b"\x55\x8B\xEC" + b"\xCC" * 10)
+        s8 = b"\x55\x8B\xEC\x8B\x46\x06\x5D\xCB"
+        small = omf_obj.ObjModule("S", "X.LIB", [omf_obj.Segment("_TEXT", "CODE", 8)], [("_s", 0, 0, False)])
+        small.segments[0].data[:] = s8
+        small.segments[0].mask[:] = b"\x00" * 8
+        jmp = omf_obj.ObjModule("J", "X.LIB", [omf_obj.Segment("_TEXT", "CODE", 3)], [("_j", 0, 0, False)])
+        jmp.segments[0].data[:] = b"\xE9\x00\x00"
+        jmp.segments[0].mask[:] = b"\x00\x01\x01"
+        alone = mz(b"\xCC" * 10 + s8 + b"\xCC" * 10)
         self.assertEqual(lib_match.match(alone, [small]), [])
         code = self.BODY + b"\x9A\x00\x00\x00\x00\xC3"
-        # a decoy copy 40 bytes away (more than PAD) and one right after the big module: only the second touches it
-        image = b"\x55\x8B\xEC" + b"\xCC" * 40 + code + b"\x55\x8B\xEC" + b"\xCC" * 7
-        got = [(p.module.name, p.start - 32, p.how) for p in lib_match.match(mz(image), [big, small])]
-        self.assertEqual(got, [("T.C", 43, "unique"), ("S", 43 + len(code), "adjacent")])
+        # a decoy copy 40 bytes away (more than PAD) and one right after the big module: only the second touches it;
+        # the one-fixed-byte jmp right before the big module is not placed
+        image = s8 + b"\xCC" * 37 + b"\xE9\x12\x34" + code + s8 + b"\xCC" * 7
+        got = [(p.module.name, p.start - 32, p.how) for p in lib_match.match(mz(image), [big, small, jmp])]
+        self.assertEqual(got, [("T.C", 48, "unique"), ("S", 48 + len(code), "adjacent")])
 
     def test_twins_share_a_place(self) -> None:
         """Two modules with the same code: one is placed, the other's publics are aliases there. Powered by Claude."""

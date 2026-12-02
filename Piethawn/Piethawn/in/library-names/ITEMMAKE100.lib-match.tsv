@@ -31,6 +31,7 @@ file_offset	image	ida_linear	name	aliases	symbol	rule	library	module	how	kind
 3243	643	10643	LMOD@	F_LMOD@	LMOD@	asm	CM.LIB	H_LDIV	unique	function
 3248	648	10648	N_LUMOD@		N_LUMOD@	asm	CM.LIB	H_LDIV	unique	function
 324B	64B	1064B	LUMOD@	F_LUMOD@	LUMOD@	asm	CM.LIB	H_LDIV	unique	function
+324E	64E	1064E	_DIV_common		common	local	CM.LIB	H_LDIV	unique	function
 32DF	6DF	106DF	N_LXLSH@		N_LXLSH@	asm	CM.LIB	H_LLSH	unique	function
 32E2	6E2	106E2	LXLSH@	F_LXLSH@	LXLSH@	asm	CM.LIB	H_LLSH	unique	function
 3300	700	10700	N_LXURSH@		N_LXURSH@	asm	CM.LIB	H_LURSH	unique	function
