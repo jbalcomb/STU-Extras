@@ -71,24 +71,76 @@ def resolve_symbol(syms: List[Dict], name: str, module: str) -> List[Dict]:
     return here or hits
 
 
-def remom_comments(root: Path) -> List[Tuple[str, str, str, str]]:
-    """ReMoM's own MoO2 identifications: (procedure id, MoO2 name, MoO2 module, file:line) for every
-    "// MoO2  Module: <m>  <Name>()" comment next to a "// WZD sNNpNN" id (within 6 lines above, else below).
-    Powered by Claude."""
+
+REMOM_COUNTERPARTS = Path("doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv")
+BLOCK_COMMENT = " (from a block comment)"
+
+
+def read_fwv(path: Path) -> List[Dict[str, str]]:
+    """A fixed-width table: each row sliced at the start positions of the header's names. Powered by Claude."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    head = lines[0]
+    cols = [(m.group(0), m.start()) for m in re.finditer(r"\S+", head)]
     out = []
-    for p in sorted(root.rglob("*.c")):
-        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
-        for i, line in enumerate(lines):
-            m = REMOM_MOO2.search(line)
-            if not m or "?" in line[m.end():].split("//")[0][:40]:
-                continue
-            near = [j for j in range(i - 1, max(-1, i - 7), -1)] + list(range(i + 1, min(len(lines), i + 7)))
-            for j in near:
-                idm = REMOM_ID.search(lines[j])
-                if idm:
-                    out.append((norm_id(*idm.groups()), m.group(2), m.group(1),
-                                f"{p.relative_to(root).as_posix()}:{i + 1}"))
-                    break
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        out.append({name: line[s:cols[i + 1][1] if i + 1 < len(cols) else None].strip()
+                    for i, (name, s) in enumerate(cols)})
+    return out
+
+
+def remom_counterparts(root: Path, edges: Path, syms: List[Dict]) -> List[Tuple[str, str, str, str]]:
+    """ReMoM's own MoO2 identifications: (procedure id, MoO2 name, MoO2 module, where) for
+      - every row of ReMoM's doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv, one per original
+        "// MoO2  Module: <m>  <Name>()" comment line, keyed by procedure id (the table's id, moo2_name and
+        moo2_module columns; rows with id or name "-" are skipped, a "?" after the name marks a guess, which is
+        skipped, and the same (id, name) from a .c and a .h copy is kept once), and
+      - every ReMoM function whose own name is a MoO2 code routine and whose procedure id has no table row: it is its
+        own counterpart. The module is the routine's, when exactly one WLIBS module has it; the id is the one the MoM
+        mesh's marker edge gives that ReMoM definition (file + name).
+    Powered by Claude."""
+    out, seen, tabled = [], set(), set()
+    for row in read_fwv(root / REMOM_COUNTERPARTS):
+        rid, name, c = row["id"], row["moo2_name"], row["comment"]
+        if rid == "-" or name == "-":
+            continue
+        m = re.match(r"(WZD|MGC)\s+([os])(\d+)p(\d+)$", rid)
+        rid = norm_id(*m.groups()) if m else rid
+        tabled.add(rid)
+        at = c.find(name)
+        if at > 0 and c[at - 1] in "._":                   # a fragment, e.g. "_Weapon_" of "Best_..._Weapon_()"
+            continue
+        if at >= 0 and "?" in c[at + len(name):].split("//")[0][:40]:
+            continue
+        if (rid, name) in seen:
+            continue
+        seen.add((rid, name))
+        # a "//" line is ReMoM's tie; block "y" is a line inside a /* */ note, where ReMoM often lists several
+        # candidate routines (Clipped_Copy_Bitmap's names four) or quotes an old header: such a row is review only
+        block = BLOCK_COMMENT if row["block"] == "y" else ""
+        module = "" if row["moo2_module"] == "-" else row["moo2_module"]
+        out.append((rid, name, module,
+                    f"{REMOM_COUNTERPARTS.name}, {row['remom_file']}:{row['line']} {row['function']}{block}"))
+    ids: Dict[Tuple[str, str], List[str]] = defaultdict(list)
+    for r in mesh.read_tsv(edges):
+        if r["project"] == "remom" and r["kind"] == "marker":
+            p = r["evidence"].split()
+            m = re.match(r"([os])(\d+)p(\d+)$", p[1]) if len(p) > 1 else None
+            if m and norm_id(p[0], *m.groups()) not in ids[(r["file"], r["name"])]:
+                ids[(r["file"], r["name"])].append(norm_id(p[0], *m.groups()))
+    by_cname = defaultdict(list)
+    for s in syms:
+        by_cname[s["cname"]].append(s)
+    for (file, name), rids in sorted(ids.items()):
+        hits = by_cname.get(name, [])
+        rids = [r for r in rids if r not in tabled]
+        if not hits or not rids:
+            continue
+        wl = {Path(re.split(r"[\\/]", s["module"])[-1]).stem for s in hits if is_wlibs(s["module"])}
+        module = next(iter(wl)) if len(wl) == 1 else ""
+        for rid in rids:
+            out.append((rid, name, module, f"ReMoM name, {file}"))
     return out
 
 
@@ -334,7 +386,7 @@ def mom_rows(code: str, registry: Dict, wl: List[Dict], m2calls: Dict[str, Set[s
         fn, n = by_off.get(off), nodes.get(off)
         if not fn:
             continue
-        ev = f"ReMoM {rid} comment ({where}) names MoO2 {module} {name}"
+        ev = f"ReMoM {rid} ({where}) names MoO2 {(module + ' ') if module else ''}{name}"
         hits = resolve_symbol(syms, name, module)
         if len(hits) != 1:
             review.append({"ida_start": fn["linear"], "current_name": fn["name"], "moo2_name": name,
@@ -356,6 +408,10 @@ def mom_rows(code: str, registry: Dict, wl: List[Dict], m2calls: Dict[str, Set[s
             for r in (main_by_key.pop(key), row):
                 r["confidence"] = "review: sources disagree"
                 review.append(r)
+            continue
+        if BLOCK_COMMENT in where:                         # one of several names mused over, not ReMoM's own tie
+            row["confidence"] = "review: block comment"
+            review.append(row)
             continue
         a, b = map(int, row["calls_agree"].split("/"))
         if n and n.level == "MATCH" and "library-name" not in row["flags"] and (b == 0 or a * 2 >= b):
@@ -616,7 +672,8 @@ def main() -> int:
     write(r, OUT / "ORION2.moo2-names.review.tsv")
     summary.append(("ORION2", m, r))
     mom_main_by_name = {}
-    rc = remom_comments(Path(registry["projects"]["remom"]["root"]))
+    rc = remom_counterparts(Path(registry["projects"]["remom"]["root"]),
+                            ROOT / "out" / "function-mesh" / "mesh" / "edges.tsv", syms)
     carry: Dict = {}
     for code in ("WZD", "MGC"):
         m, r = mom_rows(code, registry, wl, m2calls, name_to_sym, gold,

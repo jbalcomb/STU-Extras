@@ -1,6 +1,6 @@
 # Names from MoO2's debug symbols
 
-Built by Piethawn `function_mesh/moo2_names.py` (2026-11-27), for name rule 2: MoO2 debug-symbol names for ORION2, and
+Built by Piethawn `function_mesh/moo2_names.py` (2026-11-27; ReMoM counterparts table, keyed by procedure id, 2026-12-02), for name rule 2: MoO2 debug-symbol names for ORION2, and
 for every MoM and MoO1 function matched to MoO2's SimTex shared-library code (`F:\WLIBS\...` and `E:\WLIBS\...`
 modules). Rebuild with `.venv\Scripts\python.exe -I function_mesh/moo2_names.py`.
 
@@ -11,16 +11,16 @@ modules). Rebuild with `.venv\Scripts\python.exe -I function_mesh/moo2_names.py`
 | EXE | MATCH rows (same + rename) | review rows |
 |---|---|---|
 | ORION2 | 4980 (2884 + 2096) | 475 |
-| WIZARDS | 202 (202 + 0) | 160 |
-| MAGIC | 203 (203 + 0) | 33 |
+| WIZARDS | 204 (202 + 2) | 193 |
+| MAGIC | 205 (203 + 2) | 40 |
 | ORION | 151 (2 + 149) | 18 |
 | STARMAP | 151 (2 + 149) | 18 |
 
 ## Columns
 
 - `ida_start`: the function's IDA address. For MoM, the linear address, the same form as
-  `in/library-names` uses. For ORION2, the LE linear address. For MoO1, IDA's own `seg013:0084`, because the MoO1
-  dumps carry no linear addresses.
+  `in/library-names` uses. For ORION2, the LE linear address. For MoO1, the linear address (the
+  re-exported P6 dumps carry it; an older dump without it gives IDA's own `seg013:0084`).
 - `current_name`: the name the IDB has now. Sources:
   - MoM: the re-exported `in/{WIZARDS,MAGIC}.idb.ida55-functions.json`.
   - ORION2: `in/moo2/ORION2.idb.ida55-functions.json`, from before P6.
@@ -51,7 +51,9 @@ modules). Rebuild with `.venv\Scripts\python.exe -I function_mesh/moo2_names.py`
   - the mesh puts the MoM function at MATCH: its mom131 source compiles to exactly these bytes;
   - it is tied to exactly one WLIBS routine, in one of two ways:
     - its name is that routine's C name, or
-    - ReMoM's own comment names it (`// MoO2  Module: bitmap  Copy_Bitmap_To_Bitmap()` under `// WZD s030p..`);
+    - ReMoM names it: a row of ReMoM's `doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv` (one row per
+      `// MoO2  Module:` comment line ReMoM removed from its source, keyed by procedure id), or, for an id with no
+      table row, the ReMoM function's own name is the MoO2 routine's (id from the mesh's ReMoM definition);
   - at least half of `calls_agree` holds;
   - it is one-to-one: no other function in the IDB claims the routine or already has the name.
 
@@ -59,8 +61,7 @@ modules). Rebuild with `.venv\Scripts\python.exe -I function_mesh/moo2_names.py`
   the code both programs link are WZD ids.
 - **MoO1**: moo1_130's own source comment (`; Simtex name Fill (MoO2 symbols, module graphics)` above `Fill_Rect`),
   or the same C name, with the MoO1 function at mesh MATCH and one-to-one. Flag `p6-create` marks a function that P6
-  created: it isn't in the old dump, so its address comes from the file offset. It exists once the P6 IDB is swapped
-  in.
+  created but the dump doesn't have yet (none since the P6 IDBs were swapped in and re-exported).
 
 ## Review reasons
 
@@ -74,7 +75,9 @@ modules). Rebuild with `.venv\Scripts\python.exe -I function_mesh/moo2_names.py`
   is a lineage, not a name.
 - `sources disagree`: the same name and ReMoM's comment point at different routines.
 - `call graph`: proposed only from shared, already-matched callers and callees (Jaccard ≥ 0.5, mutual best).
-- `unresolved`: the comment names a routine that the symbols don't have exactly once.
+- `unresolved`: ReMoM names a routine that the symbols don't have exactly once.
+- `block comment`: the counterparts-table row has block `y`: a line inside a `/* */` note, where ReMoM often weighs
+  several candidate routines (`Clipped_Copy_Bitmap`'s names four) or quotes an old header.
 
 ## Flags
 

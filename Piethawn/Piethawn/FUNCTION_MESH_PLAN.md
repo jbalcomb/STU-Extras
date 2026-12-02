@@ -518,3 +518,40 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
 - `Draw` (WZD@013913, MGC@011E55) fell to review (check failed, calls 0/1). Now that `Remap_Draw` has its MoO2 name
   it is an anchor: MoM's Draw calls it and MoO2's Draw_ does not (MoO2 draws the sprite kinds inline). Before, the
   check was 0/0. The name stays: ReMoM's s30p11 comment and the module both say Draw, and ReMoM already has it.
+
+## MoM demo joined (2026-11-29)
+
+- Registry MOMDEM: J:/STU_WD/MoM099/MAGIC.EXE (sha256 94b0ef41..., the same file as MAGIC.EXE in MOMDEM.ZIP's
+  MAGIC.001; GAME_LOCATIONS.md's 728725c29133 is its MD5). IDB and dump in J:/STU_DASM/IDA55_MOMDEM.
+- One program built from both 1.31 programs' code. `release_of` is {"WIZARDS": "WZD", "MAGIC": "MGC"} and
+  `base_maps` has one 1.31 map per program; the release map is run_release_name_sync.py's
+  MAGIC.demo-map-vs-131.tsv (program_131 column, linear addresses). mesh.release_rows reads both map formats.
+- No overlay table for the demo: build_release places IDA's ovrNNN segments with release_name_sync's ExeLayout.
+- Result: 3054 starts; game CARRIED 588, ADAPTED 855, HOLE 198 (unnamed sub_ functions no 1.31 function
+  matched), no conflicts; 2646 rows from WIZARDS, 13 from MAGIC; bytes agree 1969 of 1969; the 3 map rows with no
+  IDA function are the 3 the name sync reports absorbed. P0 ok (26 binaries).
+
+## ReMoM's MoO2 comments become a table (2026-11-29)
+
+- ReMoM is removing its `// MoO2  Module:` source comments: same-name ones are dropped, the rest move to
+  ReMoM doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv (function, moo2_module, remom_file, comment). moo2_names.py
+  now reads that table (`remom_counterparts`, `read_fwv`) plus every ReMoM function whose own name is a MoO2 code
+  routine; the procedure id comes from the mesh's ReMoM marker edge (file + name). The source-comment reader is gone.
+- A table row whose comment came from a `/* */` block is review only (`review: block comment`): Clipped_Copy_Bitmap's
+  row is the last of four candidates in a brainstorm block, not its `//` tie (Mask_Out_Bitmap_With_Bitmap).
+- Result: no MATCH rename; WIZARDS 203 same (+ Set_Animation_Frame, no longer "sources disagree": the table dropped
+  its hedged second comment), MAGIC 203. Review grows with same-name analogues (WIZARDS 171, MAGIC 38).
+- The table does not carry about 49 comments on 38 functions (one row per function; a function with its own MoO2
+  name loses a comment naming another routine; some `//` ties missing). List:
+  out/function-mesh/remom-moo2-comments-not-in-table.tsv (comment tied to the next definition within 80 lines).
+- 2026-12-02: ReMoM rebuilt the table keyed by procedure id (id, function, moo2_module, moo2_name, remom_file,
+  line, block, comment; one row per comment line, same-name pairs included). The reader takes id, name, module and
+  block from it (rows with id or name `-` skipped; (id, name) deduped; a name preceded by `.`/`_` in its comment is
+  a fragment and skipped, e.g. `_Weapon_` of `Best_..._Weapon_()`); the own-name pass covers only ids with no row.
+  Against ReMoM's out/remom-moo2-comments/mesh-readings-baseline.tsv: 190 of 198 (id, name) pairs; the 8 missing
+  are ReMoM's expected 7 (s38p03-06, s38p09, o89p01, s33p07) and o68p06's old misread `code`. New MATCH renames:
+  Clipped_Copy_Mask -> Mask_Out_Bitmap_With_Bitmap, Clipped_Remap_Draw_Frame__NOP ->
+  Remap_Clipped_Draw_Animated_Sprite (WIZARDS and MAGIC); Set_Animation_Frame is "sources disagree" again.
+  WIZARDS 204 MATCH / 193 review, MAGIC 205 / 40.
+- MoO1 dumps in in/moo1 were re-exported from the P6 IDBs (linear addresses, P6-created functions present): MoO1
+  mesh unchanged (ORI 549 / STM 1018 MATCH, no holes), P0 ok; no `p6-create` rows left.

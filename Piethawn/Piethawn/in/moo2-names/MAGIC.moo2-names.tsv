@@ -114,6 +114,7 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 1FAD4	Reset_Animation_Frame	Reset_Animation_Frame	F:\WLIBS\animate\animate.c	same name as WLIBS routine Reset_Animation_Frame_; mesh MATCH; calls agree 0/0	MATCH	same	Reset_Animation_Frame_		0/0		MGC@0122D4
 1FBBF	Draw_Bitmap_Animation_Block	Draw_Bitmap_Animation_Block	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Draw_Bitmap_Animation_Block_; mesh MATCH; calls agree 2/2	MATCH	same	Draw_Bitmap_Animation_Block_		2/2		MGC@0123BF
 20DB5	Get_Rotated_Pixels	Get_Rotated_Pixels	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Get_Rotated_Pixels_; mesh MATCH; calls agree 2/2	MATCH	same	Get_Rotated_Pixels_		2/2		MGC@0135B5
+212E2	Clipped_Copy_Mask	Mask_Out_Bitmap_With_Bitmap	F:\WLIBS\animate\bitmap.c	same mom131 definition as WZD@0155A0 (Clipped_Copy_Mask): ReMoM WZD s30p27 (SimTex-MoO2-Counterparts.fwv, MoX/src/FLIC_Draw.c:2368 Clipped_Copy_Mask) names MoO2 bitmap Mask_Out_Bitmap_With_Bitmap; mesh MATCH; calls agree 0/0	MATCH	rename	Mask_Out_Bitmap_With_Bitmap_	WZD s030p27	0/0		MGC@013AE2
 21829	Scale_Bitmap	Scale_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Scale_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Scale_Bitmap_		0/0		MGC@014029
 21902	Open_File_Animation	Open_File_Animation	F:\WLIBS\animate\file_ani.c	same name as WLIBS routine Open_File_Animation_; mesh MATCH; calls agree 0/0	MATCH	same	Open_File_Animation_		0/0		MGC@014102
 21C58	Get_File_Animation_Frame	Get_File_Animation_Frame	F:\WLIBS\animate\file_ani.c	same name as WLIBS routine Get_File_Animation_Frame_; mesh MATCH; calls agree 0/0	MATCH	same	Get_File_Animation_Frame_		0/0		MGC@014458
@@ -121,6 +122,7 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 21C86	Get_Full_Store_Flag	Get_Full_Store_Flag	F:\WLIBS\animate\animate.c	same name as WLIBS routine Get_Full_Store_Flag_; mesh MATCH; calls agree 0/0	MATCH	same	Get_Full_Store_Flag_		0/0		MGC@014486
 220AA	Get_Bitmap_Actual_Size	Get_Bitmap_Actual_Size	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Get_Bitmap_Actual_Size_; mesh MATCH; calls agree 0/0	MATCH	same	Get_Bitmap_Actual_Size_		0/0		MGC@0148AA
 22194	Clipped_Draw_Animated_Sprite	Clipped_Draw_Animated_Sprite	F:\WLIBS\animate\clipped.c	same name as WLIBS routine Clipped_Draw_Animated_Sprite_; mesh MATCH; calls agree 0/0	MATCH	same	Clipped_Draw_Animated_Sprite_		0/0		MGC@014994
+223C9	Clipped_Remap_Draw_Frame__NOP	Remap_Clipped_Draw_Animated_Sprite	F:\WLIBS\animate\animate.c	same mom131 definition as WZD@016687 (Clipped_Remap_Draw_Frame__NOP): ReMoM WZD s31p02 (SimTex-MoO2-Counterparts.fwv, MoX/src/FLIC_Draw.c:3771 Clipped_Remap_Draw_Frame__NOP) names MoO2 Remap_Clipped_Draw_Animated_Sprite; mesh MATCH; calls agree 0/0	MATCH	rename	Remap_Clipped_Draw_Animated_Sprite_	WZD s031p02	0/0		MGC@014BC9
 22CD8	Create_Multi_Frame_Blank_Bitmap	Create_Multi_Frame_Blank_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Create_Multi_Frame_Blank_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Create_Multi_Frame_Blank_Bitmap_		0/0		MGC@0154D8
 22D1C	Add_Picture_To_Bitmap	Add_Picture_To_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Add_Picture_To_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Add_Picture_To_Bitmap_		0/0		MGC@01551C
 230E7	Flip_Bitmap	Flip_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Flip_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Flip_Bitmap_		0/0		MGC@0158E7
@@ -144,7 +146,7 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 2418E	User_Mouse_Handler	User_Mouse_Handler	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine User_Mouse_Handler_; mesh MATCH; calls agree 2/2	MATCH	same	User_Mouse_Handler_		2/2		MGC@01698E
 2426E	Save_Mouse_State	Save_Mouse_State	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Save_Mouse_State_; mesh MATCH; calls agree 0/0	MATCH	same	Save_Mouse_State_		0/0		MGC@016A6E
 24286	Restore_Mouse_State	Restore_Mouse_State	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Restore_Mouse_State_; mesh MATCH; calls agree 0/0	MATCH	same	Restore_Mouse_State_		0/0		MGC@016A86
-242CD	Read_Key	Read_Key	F:\WLIBS\keybdjoy\key.c	same name as WLIBS routine Read_Key_; mesh MATCH; calls agree 0/0	MATCH	same	Read_Key_	MGC s033p17	0/0		MGC@016ACD
+242CD	Read_Key	Read_Key	F:\WLIBS\keybdjoy\key.c	same name as WLIBS routine Read_Key_; mesh MATCH; calls agree 0/0; ReMoM MGC s33p17 (ReMoM name, MoX/src/Keyboard.c) names MoO2 key Read_Key	MATCH	same	Read_Key_	MGC s033p17	0/0		MGC@016ACD
 2452C	Pointer_X	Pointer_X	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Pointer_X_; mesh MATCH; calls agree 0/0	MATCH	same	Pointer_X_		0/0		MGC@016D2C
 24537	Pointer_Y	Pointer_Y	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Pointer_Y_; mesh MATCH; calls agree 0/0	MATCH	same	Pointer_Y_		0/0		MGC@016D37
 24542	Set_Pointer_Position	Set_Pointer_Position	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Set_Pointer_Position_; mesh MATCH; calls agree 1/1	MATCH	same	Set_Pointer_Position_		1/1		MGC@016D42
@@ -158,7 +160,7 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 245E4	Set_Mouse_Buffer	Set_Mouse_Buffer	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Set_Mouse_Buffer_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Mouse_Buffer_		0/0		MGC@016DE4
 2460E	Check_Mouse_Buffer	Check_Mouse_Buffer	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Check_Mouse_Buffer_; mesh MATCH; calls agree 0/0	MATCH	same	Check_Mouse_Buffer_		0/0		MGC@016E0E
 24A9A	Draw_Mouse_Off_Page	Draw_Mouse_Off_Page	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Draw_Mouse_Off_Page_; mesh MATCH; calls agree 0/0	MATCH	same	Draw_Mouse_Off_Page_		0/0		MGC@01729A
-24DAE	Interpret_Mouse_Input	Interpret_Mouse_Input	F:\WLIBS\fields\fields.c	same name as WLIBS routine Interpret_Mouse_Input_; mesh MATCH; calls agree 29/30	MATCH	same	Interpret_Mouse_Input_	MGC s034p01	29/30		MGC@0175AE
+24DAE	Interpret_Mouse_Input	Interpret_Mouse_Input	F:\WLIBS\fields\fields.c	same name as WLIBS routine Interpret_Mouse_Input_; mesh MATCH; calls agree 29/30; ReMoM MGC s34p01 (ReMoM name, MoX/src/Input.c) names MoO2 fields Interpret_Mouse_Input	MATCH	same	Interpret_Mouse_Input_	MGC s034p01	29/30		MGC@0175AE
 25E46	Enable_Cancel	Enable_Cancel	F:\WLIBS\fields\fields.c	same name as WLIBS routine Enable_Cancel_; mesh MATCH; calls agree 0/0	MATCH	same	Enable_Cancel_		0/0		MGC@018646
 25E51	Disable_Cancel	Disable_Cancel	F:\WLIBS\fields\fields.c	same name as WLIBS routine Disable_Cancel_; mesh MATCH; calls agree 0/0	MATCH	same	Disable_Cancel_		0/0		MGC@018651
 25E5C	Disable_Mouse_Wait	Disable_Mouse_Wait	F:\WLIBS\fields\fields.c	same name as WLIBS routine Disable_Mouse_Wait_; mesh MATCH; calls agree 0/0	MATCH	same	Disable_Mouse_Wait_		0/0		MGC@01865C
@@ -167,7 +169,7 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 25E89	Deactivate_Help_List	Deactivate_Help_List	F:\WLIBS\fields\fields.c	same name as WLIBS routine Deactivate_Help_List_; mesh MATCH; calls agree 0/0	MATCH	same	Deactivate_Help_List_		0/0		MGC@018689
 25EA0	Check_Help_List	Check_Help_List	F:\WLIBS\fields\fields.c	same name as WLIBS routine Check_Help_List_; mesh MATCH; calls agree 2/2	MATCH	same	Check_Help_List_		2/2		MGC@0186A0
 2601C	Auto_Input	Auto_Input	F:\WLIBS\fields\fields.c	same name as WLIBS routine Auto_Input_; mesh MATCH; calls agree 0/0	MATCH	same	Auto_Input_		0/0		MGC@01881C
-2669B	Interpret_Keyboard_Input	Interpret_Keyboard_Input	F:\WLIBS\fields\fields.c	same name as WLIBS routine Interpret_Keyboard_Input_; mesh MATCH; calls agree 3/6	MATCH	same	Interpret_Keyboard_Input_	MGC s034p22	3/6		MGC@018E9B
+2669B	Interpret_Keyboard_Input	Interpret_Keyboard_Input	F:\WLIBS\fields\fields.c	same name as WLIBS routine Interpret_Keyboard_Input_; mesh MATCH; calls agree 3/6; ReMoM MGC s34p22 (ReMoM name, MoX/src/Keyboard.c) names MoO2 fields Interpret_Keyboard_Input	MATCH	same	Interpret_Keyboard_Input_	MGC s034p22	3/6		MGC@018E9B
 27A2B	Scan_Field	Scan_Field	F:\WLIBS\fields\fields.c	same name as WLIBS routine Scan_Field_; mesh MATCH; calls agree 4/4	MATCH	same	Scan_Field_		4/4		MGC@01A22B
 27AFB	Scan_Input	Scan_Input	F:\WLIBS\fields\fields.c	same name as WLIBS routine Scan_Input_; mesh MATCH; calls agree 5/5	MATCH	same	Scan_Input_		5/5		MGC@01A2FB
 27C84	Reset_Wait_For_Input	Reset_Wait_For_Input	F:\WLIBS\fields\fields.c	same name as WLIBS routine Reset_Wait_For_Input_; mesh MATCH; calls agree 6/6	MATCH	same	Reset_Wait_For_Input_		6/6		MGC@01A484

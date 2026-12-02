@@ -51,6 +51,22 @@ class Moo2NamesTest(unittest.TestCase):
         m = mn.MOO1_SIMTEX.search("; Simtex name Fill (MoO2 symbols, module graphics); clarified using ReMoM repo")
         self.assertEqual(m.groups(), ("Fill", "graphics"))
 
+    def test_read_fwv(self):
+        """A fixed-width table is sliced at the header names' start positions; a cell may hold spaces.
+        Powered by Claude."""
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "t.fwv"
+            p.write_text("function     moo2_module  comment\n"
+                         "Clipped_Fill clipped      // MoO2  Module: clipped  Fill()\n"
+                         "Other                     MoO2  Module: x  Y()\n", encoding="utf-8")
+            rows = mn.read_fwv(p)
+        self.assertEqual(rows[0], {"function": "Clipped_Fill", "moo2_module": "clipped",
+                                   "comment": "// MoO2  Module: clipped  Fill()"})
+        self.assertEqual(rows[1]["moo2_module"], "")
+        self.assertEqual(mn.REMOM_MOO2.search(rows[1]["comment"]).groups(), ("x", "Y"))
+
 
 if __name__ == "__main__":
     unittest.main()
