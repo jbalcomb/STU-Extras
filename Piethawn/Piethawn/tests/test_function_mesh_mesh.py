@@ -146,9 +146,11 @@ class RealStarmapTest(unittest.TestCase):
         self.assertTrue(any(n.cls == "fragment" for n in self.result["nodes"]))
 
     def test_map_only_function(self):
-        """DOS_Disk_Free: in the MAP and the source, missed by IDA and Ghidra. Powered by Claude."""
+        """DOS_Disk_Free: in the MAP and the source, missed by Ghidra; IDA missed it too until P6 made it from the MAP
+        (the swapped-in starmap.idb). Powered by Claude."""
         n = [n for n in self.result["nodes"] if n.names.get("map") == "_DOS_Disk_Free"][0]
-        self.assertEqual(set(n.names), {"map"})
+        self.assertEqual(set(n.names), {"map", "ida"})
+        self.assertEqual(n.names["ida"], "DOS_Disk_Free")
         self.assertEqual(n.cls, "game")
 
 
@@ -189,7 +191,7 @@ class RealReleaseTest(unittest.TestCase):
         if not all(p.is_file() for p in need):
             raise unittest.SkipTest("MoM 1.50.00 EXE, dump or release map not here")
         base = mesh.build_binary("MGC", reg["binaries"]["MGC"], reg, ROOT / "in" / "name-snapshots", None)
-        cls.result = mesh.build_release("MGC15000", entry, {n.offset: n for n in base["nodes"]})
+        cls.result = mesh.build_release("MGC15000", entry, {"MGC": {n.offset: n for n in base["nodes"]}})
         cls.by_ida = {n.names.get("ida"): n for n in cls.result["nodes"]}
 
     def test_bytes_agree(self):
@@ -202,6 +204,35 @@ class RealReleaseTest(unittest.TestCase):
         n = self.by_ida["Extend_Islands"]
         self.assertEqual(n.level, "CARRIED")
         self.assertIn("Extend_Islands", {e["name"] for e in n.edges if e["project"] == "mom131"})
+
+
+class RealDemoTest(unittest.TestCase):
+    """The MoM demo (registry MOMDEM): one MAGIC.EXE joined to both 1.31 programs. Powered by Claude."""
+
+    @classmethod
+    def setUpClass(cls):
+        """Build WZD and MGC, then the demo on both. Powered by Claude."""
+        reg = json.loads((ROOT / "function_mesh" / "registry.json").read_text(encoding="utf-8"))
+        entry = reg["binaries"]["MOMDEM"]
+        if not all(Path(p).is_file() for p in (entry["path"], entry["ida_dump"], entry["release_map"])):
+            raise unittest.SkipTest("MoM demo EXE, dump or demo map not here")
+        snaps = ROOT / "in" / "name-snapshots"
+        bases = {c: {n.offset: n for n in mesh.build_binary(c, reg["binaries"][c], reg, snaps, None)["nodes"]}
+                 for c in ("WZD", "MGC")}
+        cls.result = mesh.build_release("MOMDEM", entry, bases)
+        cls.by_ida = {n.names.get("ida"): n for n in cls.result["nodes"]}
+
+    def test_bytes_agree(self):
+        """IDA's bytes equal the EXE file's; the overlays are placed without an overlay table. Powered by Claude."""
+        self.assertEqual(self.result["facts"]["byte_mismatch"], [])
+        self.assertGreater(self.result["facts"]["bytes_checked"], 1900)
+
+    def test_both_programs(self):
+        """Fade_Out comes from 1.31 WIZARDS, Dither_Scramble_Seed from 1.31 MAGIC. Powered by Claude."""
+        self.assertIn("vs WZD@", self.by_ida["Fade_Out"].note)
+        self.assertEqual(self.by_ida["Dither_Scramble_Seed"].level, "CARRIED")
+        self.assertIn("vs MGC@", self.by_ida["Dither_Scramble_Seed"].note)
+        self.assertEqual(self.result["facts"]["base_claimed_twice"], 0)
 
 
 if __name__ == "__main__":
