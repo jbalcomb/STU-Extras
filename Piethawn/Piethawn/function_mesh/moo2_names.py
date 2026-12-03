@@ -653,14 +653,21 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     syms, or2 = moo2_symbols(registry)
     wl = [s for s in syms if is_wlibs(s["module"])]
-    # ORION2.asm names -> symbols, through the IDA dump's names and the mesh's file offsets
-    by_off, _ = ida_index("OR2", registry["binaries"]["OR2"])
+    # ORION2.asm names -> symbols, by address. The .asm is an IDA export of the database before P6 (2026-12-02 it was
+    # replaced by the P6 result, which renamed 1710 functions), so its names are the old ones: in/moo2/
+    # ORION2.asm-names.tsv gives each one's linear address (from the pre-P6 dump, an auto name's hex, or the debug
+    # symbol of that name), and the mesh's file offsets give the symbol there.
     sym_at = {s["node"].offset: s for s in syms}
     name_to_sym: Dict = {"_by_sym": defaultdict(list)}
-    for off, fn in by_off.items():
+    or2_layout = load_layout(resolve(registry["binaries"]["OR2"]["path"]))
+    for r in mesh.read_tsv(ROOT / "in" / "moo2" / "ORION2.asm-names.tsv"):
+        try:
+            off = or2_layout.to_file(("le", int(r["linear"], 16)))
+        except ValueError:
+            continue
         if off in sym_at:
-            name_to_sym[fn["name"]] = sym_at[off]
-            name_to_sym["_by_sym"][sym_at[off]["symbol"]].append(fn["name"])
+            name_to_sym[r["name"]] = sym_at[off]
+            name_to_sym["_by_sym"][sym_at[off]["symbol"]].append(r["name"])
     for s in syms:
         name_to_sym.setdefault(s["symbol"], s)
         name_to_sym.setdefault(s["cname"], s)

@@ -1,9 +1,9 @@
 {
   "project": "moo2",
-  "root": "C:\\STU\\devel\\moo2_131\\moo2-source",
-  "commit": null,
+  "root": "C:\\claudeprojects\\masteroforion2\\moo2-source",
+  "commit": "8c13d5d3e74b31680325eacd0e5d28ae2dddaf7f",
   "tree_sha256": "f06a4d3fd24201c5d7c30864e184605764de1996a03b30cbd38bec3e5281c0e4",
-  "taken": "2026-11-16T15:39:33-05:00",
+  "taken": "2026-12-02T18:01:23-05:00",
   "folders": [
     "src"
   ],
@@ -11,20 +11,16 @@
   "files": 107,
   "parsers": {
     "ctags": "Universal Ctags 6.2.0, Copyright (C) 2015-2025 Universal Ctags Team",
-    "tree_sitter": "tree-sitter 0.26.1, tree-sitter-c 0.24.2",
-    "libclang": "libclang 18.1.1"
+    "tree_sitter": "tree-sitter 0.26.1, tree-sitter-c 0.24.2"
   },
   "found": {
     "rx_brace": 1101,
     "rx_line": 1030,
     "ctags": 1096,
-    "tree_sitter": 1096,
-    "libclang": 1096
+    "tree_sitter": 1096
   },
   "definitions": 1101,
   "all_agree": 1030,
   "in_if0": 0,
-  "tree_sitter_error_files": 5,
-  "libclang_stand_in_headers": [],
-  "libclang_fatal_files": {}
+  "tree_sitter_error_files": 5
 }

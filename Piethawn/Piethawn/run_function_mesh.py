@@ -57,7 +57,9 @@ def coverage_md(results: List[Dict], projects: List[str], remom_unmarked: List[s
                     f". IDA functions in no map row: {facts['ida_functions_without_map_row']}. 1.31 functions "
                     f"claimed by two release functions: {facts['base_claimed_twice']}.")
         else:
-            head = f"Function starts: **{len(nodes)}**. Rebuild byte-identical: {facts.get('rebuild_identical')}."
+            head = (f"Function starts: **{len(nodes)}**. Rebuild byte-identical: {facts.get('rebuild_identical')}."
+                    + (f" Routines matched through a parked draft (identical there, module not yet recovered): "
+                       f"{facts['draft_identical']}." if "draft_identical" in facts else ""))
         out += [f"## {facts['binary']} ({facts['exe']})", "", head, "",
                 "| Class | " + " | ".join(mesh.LEVELS) + " | Total |", "|---" * (len(mesh.LEVELS) + 2) + "|"]
         by = Counter((n.cls, n.level) for n in nodes)

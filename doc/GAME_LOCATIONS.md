@@ -178,8 +178,12 @@ first release has no `V11.LBX`, and its main menu shows no version (run in DOSBo
 - IDBs: `C:\STU_DASM\IDA55_MOO2131\{ORION2,ORION95}.idb`, `J:\STU_DASM\IDA55_MOO2131\`,
   `J:\STU_DASM\IDA55_MOO2131_FUMS_20250611\`.
 - Rebuild repo: imustai `~/devel/moo2_131/moo2-source` (git; the working copy). Copies on this machine:
-  `J:\claudeprojects\masteroforion2\moo2-source` (git, copied 2026-11-25) and `...\moo2` (an older copy with local
-  Ghidra and build work). `C:\STU\devel\moo2_131\moo2-source` is a source-only package (commit dc08ffb).
+  `C:\claudeprojects\masteroforion2\moo2-source` (= `J:\...`; a read-only git clone, refreshed 2026-12-02 to 8c13d5d:
+  the 763 tracked files incl. src/, tools/, trials/, ref/, analysis/ and re/current/ (Ghidra export); untracked
+  work/ and the Ghidra project are not copied; don't edit or commit there; refresh with
+  `git fetch imustai:devel/moo2_131/moo2-source main && git merge --ff-only FETCH_HEAD`) and `...\moo2` (an older
+  copy with local Ghidra and build work). `C:\STU\devel\moo2_131\moo2-source` is a source-only package (commit
+  dc08ffb). Piethawn's function mesh reads the clone (2026-12-02).
 - Toolchain: `J:\claudeprojects\masteroforion2\toolchain\watcom100a`, `watcom106` (junctions to the Watcom ISOs in
   `J:\claudeprojects\Watcom CPP 10.0a ISO`, `...10.6 ISO`).
 

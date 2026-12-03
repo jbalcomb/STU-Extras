@@ -187,8 +187,15 @@ def write_report(project: cx.Project, rows: List[Dict], found: Dict[str, List[cx
 
 
 def run_project(name: str, use_libclang: bool, snap_root: Path, report_root: Path) -> Dict:
-    """Extract, vote, write the snapshot, manifest and report for one project; return its summary. Powered by Claude."""
+    """Extract, vote, write the snapshot, manifest and report for one project; return its summary. The source root is
+    the registry's (function_mesh/registry.json projects.<name>.root), so the mesh and the snapshot read the same
+    tree. Powered by Claude."""
+    from dataclasses import replace
     project = cx.PROJECTS[name]
+    reg = json.loads((Path(__file__).resolve().parent / "registry.json").read_text(encoding="utf-8"))
+    root = reg.get("projects", {}).get(name, {}).get("root")
+    if root:
+        project = replace(project, root=Path(root))
     paths = project.files()
     ran = ["rx_brace", "rx_line", "ctags", "tree_sitter"]
     found = cx.run_extractors(project, paths, ran)

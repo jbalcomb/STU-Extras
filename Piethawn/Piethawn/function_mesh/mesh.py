@@ -421,6 +421,22 @@ def build_binary(code: str, entry: Dict, registry: Dict, snap_root: Path, remom_
                                                      + (" (recovered module)" if module.lower() in recovered else "")})
         unplaced[link_project] = sorted({f"{r['file']}:{r['line']} {r['name']}" for rs in defs.values() for r in rs
                                          if (r["file"], r["name"], r["line"]) not in used})
+        # a routine already byte-identical inside a parked draft of a module not yet recovered (moo2-source
+        # tools/routines.py: wtry SAME / SAME (rel)); function_mesh/moo2_drafts.py names them
+        dr = entry.get("draft_routines") or {}
+        npath = resolve(dr.get("names"))
+        if npath and npath.is_file():
+            ident = {(r["module"].lower(), r["routine"]): r["draft"] for r in read_tsv(npath)
+                     if r["status"] == "identical"}
+            n_draft = 0
+            for off, cname, module in symbols:
+                draft = ident.get((module.lower(), cname))
+                if draft and not any(e["kind"] == "match" for e in nodes[off].edges):
+                    n_draft += 1
+                    nodes[off].edges.append({"project": link_project, "kind": "match", "file": draft, "name": cname,
+                                             "line": "", "evidence": f"identical in the parked draft (moo2-source "
+                                                                     f"{dr.get('commit')} tools/routines.py)"})
+            facts["draft_identical"] = n_draft
 
     # With a byte-identical rebuild and its map, every function of the program has a map public (mom131 and moo1
     # have no static functions), so a game start with no public and no source edge anywhere is a disassembler

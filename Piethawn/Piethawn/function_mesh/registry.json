@@ -95,7 +95,7 @@
       "format": "le",
       "idb": "C:/STU_DASM/IDA55_MOO2131/ORION2.idb",
       "ida_dump": "in/moo2/ORION2.idb.ida55-functions.json",
-      "ghidra_functions": "J:/claudeprojects/masteroforion2/moo2/re/current/functions.tsv",
+      "ghidra_functions": "C:/claudeprojects/masteroforion2/moo2-source/re/current/functions.tsv",
       "ghidra_flat_map": null,
       "linker_map": null,
       "debug_symbols": "C:/STU/devel/ReMoM/doc/@MoO2/MasterOfOrion2-DebugSymbols.md",
@@ -108,6 +108,7 @@
       "debug_names": "in/moo2/ORION2.debug-names.tsv",
       "debug_names_note": "work/flat/names.tsv from moo2-source tools/names_export.py on the official EXE; sha256 matches tools/flat.sha256",
       "recovered_modules": "in/moo2/RECOVERED.txt",
+      "draft_routines": {"counts": "in/moo2/routines.tsv", "names": "in/moo2/routines.names.tsv", "commit": "08439ff", "note": "routines.tsv = moo2-source work/routines.tsv, built by tools/routines.py at 08439ff on imustai (2026-12-02, clean clone; copied as is, no header); names = function_mesh/moo2_drafts.py"},
       "symbols_complete": true,
       "flat_image": "J:/claudeprojects/masteroforion2/moo2/work/flat/ORION2_FLAT.bin",
       "identity_check": {
@@ -518,8 +519,8 @@
       "kind": "byte-matched recreation, Borland"
     },
     "moo2": {
-      "root": "C:/STU/devel/moo2_131/moo2-source",
-      "kind": "byte-matched recreation, Watcom 10.0a/10.6; source-only package, no git"
+      "root": "C:/claudeprojects/masteroforion2/moo2-source",
+      "kind": "byte-matched recreation, Watcom 10.0a/10.6; read-only git clone of imustai:~/devel/moo2_131/moo2-source (8c13d5d, 2026-12-02)"
     }
   }
 }

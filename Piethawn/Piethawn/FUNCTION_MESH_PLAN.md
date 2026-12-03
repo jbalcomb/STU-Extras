@@ -543,7 +543,7 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
   its hedged second comment), MAGIC 203. Review grows with same-name analogues (WIZARDS 171, MAGIC 38).
 - The table does not carry about 49 comments on 38 functions (one row per function; a function with its own MoO2
   name loses a comment naming another routine; some `//` ties missing). List:
-  out/function-mesh/remom-moo2-comments-not-in-table.tsv (comment tied to the next definition within 80 lines).
+  out/function-mesh/remom-moo2-comments-not-in-table.tsv (deleted 2026-12-02: the keyed table replaced it).
 - 2026-12-02: ReMoM rebuilt the table keyed by procedure id (id, function, moo2_module, moo2_name, remom_file,
   line, block, comment; one row per comment line, same-name pairs included). The reader takes id, name, module and
   block from it (rows with id or name `-` skipped; (id, name) deduped; a name preceded by `.`/`_` in its comment is
@@ -555,3 +555,40 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
   WIZARDS 204 MATCH / 193 review, MAGIC 205 / 40.
 - MoO1 dumps in in/moo1 were re-exported from the P6 IDBs (linear addresses, P6-created functions present): MoO1
   mesh unchanged (ORI 549 / STM 1018 MATCH, no holes), P0 ok; no `p6-create` rows left.
+
+## ORION2 holes, conflicts and boundary reviews (2026-12-02)
+
+- HOLE 3587: every one is in a module moo2-source has not recovered as C (131 modules; src/RECOVERED.txt still lists
+  76, same in J:/claudeprojects/masteroforion2/moo2). The byte-identical build links the original objects for
+  those, so there is no definition to join; only recovering C in moo2-source closes them.
+- CONFLICT 62 and moo2-names `review: IDA boundary` 475 (413 no IDA function at the symbol, 62 symbol inside an
+  IDA function): the P6 create step fixes these. p6_plan.py today plans the same 2155 changes (create 445,
+  rename-auto 1061, rename-named 649) as the copy P6 applied on 2026-11-20
+  (out/function-mesh/p6/apply/OR2-20261120113840/3-rename-named/ORION2.idb, verified 2151 of 2155). That copy was
+  never put in place: in/moo2's dump is the state before it (no function the copy lacks; the copy adds 441 and
+  renames 1710).
+- P6 failed 4 creates:
+  - NPC_To_Human_Diplomacy_ 0x26990 and Combat_Screen_ 0x478A2: the symbol's byte is a C3 (ret); IDA has the name
+    one byte later, and at 0x478A3 the debug info has Colony_Has_Defenses_.
+  - Phase3_Building_ 0xEDB2D (66 3D 09 00 0F 95 C0 C3, up to Kill_Buildings_ 0xEDB35): the name is already used
+    elsewhere in the IDB.
+  - Clear_Beam_SFX_Handles_ 0xA6A0E (53 52 BB 28 ...): MakeFunction failed; no IDA function covers it.
+- moo2-source is now read from `C:\claudeprojects\masteroforion2\moo2-source`, a read-only git clone of the imustai
+  repo (registry projects.moo2.root, OR2 ghidra_functions). p2_extract.py now takes every project's root from the
+  registry; c_extract.py's hardcoded moo2 root had kept the snapshot on the old source-only package.
+- Parked drafts: in/moo2/routines.tsv is moo2-source's work/routines.tsv (tools/routines.py at 08439ff, built on
+  imustai 2026-12-02; per module: identical / compared counts, differing names). function_mesh/moo2_drafts.py names
+  the identical routines (draft definitions that are code in the module's debug info, minus the differing) and
+  stops if any module's counts disagree; all 105 agree once the 7 constant tables in the code segment are counted
+  (_orbit_consts, _climate_maintenance_modifiers, ...). Result in/moo2/routines.names.tsv: identical 2551, differs
+  888, tables 6 + 1. The mesh gives each identical routine a "match" edge to its draft: 2546 placed (5 are aliases
+  of one body). ORION2 game: MATCH 1053 -> 3554, HOLE 3587 -> 1086; 45 sit in the 62 IDA-boundary conflicts.
+- P6 put in place (2026-12-02): p6_apply.py re-ran on a copy of C:\STU_DASM\IDA55_MOO2131\ORION2.idb (sha256
+  e4dd116e...; same result as 2026-11-20, 2151 of 2155 verified). The old IDB is kept as ORION2-pre-p6.idb; the P6
+  result (55a3f8a4...) is ORION2.idb. in/moo2's dump is the apply run's verify dump of that same file (a fresh export
+  from the live path was not run). ORION2 game: CONFLICT 62 -> 0, MATCH 3614, HOLE 1088; P0 ok; P6 plan left: the 4
+  failed creates. moo2-names ORION2: MATCH 5421 (5035 same + 386 rename), review 34.
+- ORION2.asm (the MoO2 call graph for calls_agree) is an export of the pre-P6 database, so its names stopped matching
+  the dump (WIZARDS MATCH fell 209 -> 142). in/moo2/ORION2.asm-names.tsv gives each .asm name's linear address (pre-P6
+  dump 4970, auto name 49, debug symbol 4; nullsub_1 unresolved); moo2_names.py maps through it. WIZARDS and MAGIC
+  are back to their committed rows.

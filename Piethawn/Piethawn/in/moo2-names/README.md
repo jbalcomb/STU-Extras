@@ -10,7 +10,7 @@ modules). Rebuild with `.venv\Scripts\python.exe -I function_mesh/moo2_names.py`
 
 | EXE | MATCH rows (same + rename) | review rows |
 |---|---|---|
-| ORION2 | 4980 (2884 + 2096) | 475 |
+| ORION2 | 5421 (5035 + 386) | 34 |
 | WIZARDS | 209 (202 + 7) | 195 |
 | MAGIC | 210 (203 + 7) | 40 |
 | ORION | 151 (2 + 149) | 18 |
@@ -65,8 +65,9 @@ modules). Rebuild with `.venv\Scripts\python.exe -I function_mesh/moo2_names.py`
 
 ## Review reasons
 
-- `IDA boundary` (ORION2): IDA starts no function at the symbol (a create), or the start falls inside an IDA function
-  (one of the mesh's 62 conflicts).
+- `IDA boundary` (ORION2): IDA starts no function at the symbol. Since the P6 database went in (2026-12-02): the 4
+  creates P6 could not make (NPC_To_Human_Diplomacy_, Combat_Screen_, Clear_Beam_SFX_Handles_, Phase3_Building_) and
+  30 Watcom runtime / network library routines P6 does not create (`__exit_`, `gmtime_`, `IPX_Present_`, ...).
 - `analogue`: the MoO2 counterpart is MoO2 game code, not WLIBS: the same job in another game (ReMoM's comments,
   moo1_130's `re/xmatch/gold.tsv`). It isn't shared code, so no name is proposed for adoption.
 - `check failed`: the name matches, but the mesh level, `calls_agree` or a library-name collision says no.
