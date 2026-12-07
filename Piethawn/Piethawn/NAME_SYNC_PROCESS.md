@@ -1,6 +1,6 @@
 # Name Sync Process
 
-Last checked against the code: 2026-11-10.
+Last checked against the code: 2026-12-02.
 
 ## Purpose
 
@@ -10,29 +10,62 @@ Make the names agree across the three places that hold them:
 - `C:\STU_DASM\IDA55_MOM131\MAGIC.idb` (MGC)
 - ReMoM C sources (`C:\STU\devel\ReMoM\MoM`, `\MoX`) and the TODO list generated from them
 
+and carry them to every other database we keep: every MoM release and the demo (Part D), every MoO1 release (Part
+E) and every MoO2 release (Part F). All of these are our IDA databases. The two rebuild projects, moo1_130 and
+moo2-source, don't use IDA and aren't renamed from here; their names are mapped (see "Project name maps").
+
 The name sync is its own process. It is a **preprocess for the name mapping** described in
 [NAME_SNAPSHOT_PIPELINE.md](NAME_SNAPSHOT_PIPELINE.md): the "current IDA" and "current C" name snapshots
 are taken after it. It is also a prerequisite for the color sync, described in
 [COLOR_SYNC_PROCESS.md](COLOR_SYNC_PROCESS.md), because that sync matches functions by name.
 
-## Which name wins (2026-11-27)
+## Which name wins (2026-11-27; rule 2 widened 2026-12-07)
+
+The goal is to track the code's progression from MoO1 to MoM to MoO2, so a routine keeps one name through the
+games that carry it, even where its code changed.
 
 1. **Compiler runtime-library functions:** the name in the compiler's code (Part 0).
-2. **MoO2 debug-symbol names:** for ORION2.EXE and for every MoM / MoO1 function matched to MoO2 code (SimTex's
-   shared libraries). They outrank ReMoM: ReMoM is given them to adopt, and Part B must not revert them. The matches
-   come from the function mesh (`function_mesh/moo2_names.py` → `in/moo2-names/<EXE>.moo2-names.tsv`, MATCH rows;
-   `.review.tsv` is not applied). For MoM:
+2. **MoO2 debug-symbol names:** for ORION2.EXE, and for every MoM / MoO1 function in the same lineage as a MoO2
+   routine. A MoM / MoO1 function pairs with a MoO2 routine in one of three ways:
+
+   | Kind | What it is | Gets the MoO2 name |
+   |---|---|---|
+   | **Same code** | the same routine, unchanged apart from the compiler (16-bit Borland vs 32-bit Watcom) | yes |
+   | **Descendant** | the same SimTex library routine, carried into the later game and changed there (another header layout, another palette format, a path added or dropped); same module, same job, same place in the call graph | yes, after a person reviews it |
+   | **Analogue** | written separately for the same job, usually game code (a MoO2 screen doing what a MoM screen does) | no; recorded as a cross-reference only |
+
+   Example of a descendant pair: MoM `Load_Palette_From_Animation` (WZD s030p10) and MoO2 `Draw_Palette`. Both
+   point at the picture's header, test "has a palette" (MoM: `palette_header_offset != 0`; MoO2: `mask & 0x10`), and
+   call the copier: MoM `FLIC_Load_Palette`, MoO2 `Set_Animation_Palette`. That copier is a descendant pair too.
+
+   They outrank ReMoM: ReMoM is given them to adopt, and Part B must not revert them. The pairs come from the
+   function mesh (`function_mesh/moo2_names.py` → `in/moo2-names/<EXE>.moo2-names.tsv`). Same-code pairs are MATCH
+   rows. Descendant pairs are proposed for review and applied only once accepted. The reviewed pairs are kept in
+   `in/moo2-names/lineage-accepted.tsv`:
+   - `status` is `accepted` (apply) or `proposed` (waiting for review);
+   - the `evidence` column says why;
+   - ReMoM's counterparts table keeps its original `¿ ?` comments word for word, so the review status lives here.
+
+   `.review.tsv` is not applied. For
+   MoM:
    - apply the `rename` rows with `run_rename_plan.py` (a plan of current_name → moo2_name), then swap;
    - Part B marks records on those addresses class `moo2` (`library_names/protect.py` `moo2_protected`), so ReMoM's
      name is not written back;
    - Part A does not rename a MAGIC function that already has its MoO2 name;
    - Part C takes the MoO2 name for the row's `remom_id` (`moo2_overrides`: an automatic `"action": "name"`
      reconcile entry, unless reconcile.json has one for the id).
-   ORION2 and MoO1 (ORION, STARMAP) belong to their own rebuild projects' IDBs.
-3. **ReMoM** for the rest of MoM (Parts B, A, C, D).
 
-A full run reaches every copy: both 1.31 IDBs, mom131-bridge and mom131-source-map, all releases and the demo, the
-J: exports, the color sync, and the function mesh.
+   For MoO1, the same `rename` rows go into the named 1.3 IDBs (Part E, step 1). ORION2's own IDBs take the
+   symbols directly (Part F, and P6 for 1.31).
+3. **ReMoM** for the rest of MoM (Parts B, A, C, D).
+4. **The moo1_130 source names** (P6 wrote them into the MoO1 1.3 IDBs) for the rest of MoO1.
+
+A full run reaches every copy:
+- both 1.31 IDBs, mom131-bridge and mom131-source-map;
+- every MoM release and the demo;
+- the MoO1 1.3 IDBs (C: and J:) and every MoO1 release;
+- every MoO2 release;
+- the J: exports, the color sync, the function mesh and the project name maps.
 
 ## Parts
 
@@ -43,6 +76,9 @@ J: exports, the color sync, and the function mesh.
 | B. ReMoM → WZD | ReMoM C names → WIZARDS.idb (then MGC through A) | `run_remom_name_sync.py` | exists |
 | C. ReMoM → mom131-source-map | ReMoM C names → BinAlgo's recovered source (bridge branch) | `run_mom131_name_sync.py` | exists |
 | D. 1.31 → other releases | named 1.31 IDBs → fresh IDBs of the other releases: patched in place (1.40n–1.60.00) by address, earlier builds (1.00–1.30) by code | `run_release_name_sync.py` | groups 1 and 2, the demo and ITEMMAKE exist |
+| E. MoO1 | MoO2 names → the named 1.3 IDBs; then 1.3 → fresh IDBs of the official 1.3 and of every earlier release, by code | `run_rename_plan.py --moo2-names`; `run_release_name_sync.py --game moo1` | exists (2026-12-02) |
+| F. MoO2 | each release's own Watcom debug symbols → its fresh IDB (no matching) | `run_moo2_versions.py` | 1.1, 1.2, 1.3, 1.31 German exist (2026-12-02); 1.31 is P6's |
+| Project name maps | moo1_130 / moo2-source function names beside our IDB names, for later | `run_project_name_maps.py` | exists (2026-12-02) |
 
 ### 0. Library functions keep the compiler's names (MoM 1.31 exists)
 
@@ -487,6 +523,124 @@ is kept as `ITEMMAKE.fresh.idb`; reports `ITEMMAKE.release-names.txt`, `ITEMMAKE
 c:/python314/python.exe -B .\run_release_name_sync.py --itemmake --release IDA55_MOM100 IDA55_MOM101 IDA55_MOM110 IDA55_MOM120 IDA55_MOM130 IDA55_MOM131 IDA55_MOM140n IDA55_MOM15000 IDA55_MOM15100 IDA55_MOM15203 IDA55_MOM16000
 ```
 
+### E. MoO1: MoO2 names, then 1.3 → other releases (2026-12-02)
+
+**The named databases** are `IDA55_MOO1130\{orion,starmap}.idb`, byte-identical on C: and J:. Their names come
+from three places:
+- the moo1_130 source names, which P6 wrote in;
+- Part 0's library names;
+- the MoO2 names, applied in step 1 below.
+
+IDA loaded them at paragraph 0, not 0x1000. starmap.idb was built from another crack of 1.3 (`C:\moore\starmap.exe`,
+no longer on disk).
+
+**1. MoO2 names.** The `rename` rows of `in/moo2-names/{ORION,STARMAP}.moo2-names.tsv` (149 each on 2026-12-02)
+go in through a work copy. The plan is built from the table and written to
+`out/rename-plan/<EXE>.moo2-names.plan.json`. The renamed copy is exported and every new name is checked at its
+`ida_start`. `--copy` names the J: twin, which gets the same result on `--swap`. Afterwards, re-export `in/moo1`, then
+rebuild the MoO2 tables (their rows turn to `same`) and the mesh.
+
+```powershell
+c:/python314/python.exe -B .\run_rename_plan.py --moo2-names in/moo2-names/ORION.moo2-names.tsv --idb C:\STU_DASM\IDA55_MOO1130\orion.idb --copy J:\STU_DASM\IDA55_MOO1130\orion.idb --swap
+c:/python314/python.exe -B .\run_rename_plan.py --moo2-names in/moo2-names/STARMAP.moo2-names.tsv --idb C:\STU_DASM\IDA55_MOO1130\starmap.idb --copy J:\STU_DASM\IDA55_MOO1130\starmap.idb --swap
+c:/python314/python.exe -B -c "import run_release_name_sync as rs; from pathlib import Path; [rs.export(Path(rf'C:\STU_DASM\IDA55_MOO1130\{n}.idb'), Path('in/moo1')) for n in ('orion', 'starmap')]"
+```
+
+**2. The official 1.3 (the base).** `J:\STU_DASM\IDA55_MOO1130_official\{ORION,STARMAP}.EXE` are the MOOV13 EXEs
+(STARMAP uncracked). Their fresh `--profile borland16` IDBs have the named ones' segments, every address +0x10000.
+`run_release_name_sync.py --game moo1` does the following:
+1. Moves the named export onto those addresses (`<EXE>.named-source.json`). It halts if any segment does not move
+   by exactly 0x10000.
+2. Copies functions and names as for MoM 1.31. Code is not compared: IDA's relocated bytes differ at paragraph 0,
+   and STARMAP's named input is gone.
+
+That database is then the reference for the older releases, as MoM's `IDA55_MOM131` is.
+
+**3. The older releases**, all matched by code (Part D group 2): no older release has 1.3's size.
+
+| Folder (J:\STU_DASM) | Release | ORION placed / 904 | STARMAP placed / 1,713 |
+|---|---|---|---|
+| `IDA55_MOO1120` | 1.2 (MOOV12) | 863 | 1,668 |
+| `IDA55_MOO1_1993-10-08` | patch of 1993-10-08 | 856 | 1,642 |
+| `IDA55_MOO1_1993-09-27` | patch of 1993-09-27 (MOO0927A) | 840 | 1,630 |
+| `IDA55_MOO1_1993-09-10` | first release | 833 | 1,623 |
+
+The unplaced ones are new in 1.3 or rewritten. The reports beside each IDB:
+- `<EXE>.release-names.txt`
+- `<EXE>.changed-vs-130.tsv`
+- `<EXE>.address-map-vs-130.tsv`
+
+The unnamed database is kept as `<EXE>.fresh.idb`. Changed functions get the repeatable comment
+`<release>: code differs from 1.3` (or `same instructions as 1.3, other operands`).
+
+```powershell
+c:/python314/python.exe -B ..\..\IDA55-Py\ida55py\create_idb.py --profile borland16 J:\STU_DASM\<folder>\ORION.EXE J:\STU_DASM\<folder>\STARMAP.EXE   # once per new folder
+c:/python314/python.exe -B .\run_release_name_sync.py --game moo1 --release IDA55_MOO1130_official IDA55_MOO1120 IDA55_MOO1_1993-10-08 IDA55_MOO1_1993-09-27 IDA55_MOO1_1993-09-10
+#   IDA55_MOO1130_official runs first and rebuilds <EXE>.named-source.json from in/moo1 each time; --redo to rerun.
+```
+
+### F. MoO2: every release from its own debug symbols (2026-12-02)
+
+Every MoO2 ORION2.EXE carries its own Watcom debug information, ending in the `0x8386` trailer. That gives the
+original linker symbols for every routine, so **no release is matched to another**. Each is named from its own
+symbols, as 1.31's ORION2.idb was by P6.
+
+`run_moo2_versions.py` takes each version through these steps:
+1. **The EXE.** ORION2.EXE is pulled from its archive and md5-checked. It reads the symbols with moo2-source's
+   `tools/wdbg.py` and `le_info.py`, imported from the read-only clone; nothing is written there.
+2. **The LE image.** It writes `ORION2.LE`: the application MZ + LE, without the DOS/4GW loader in front and without
+   the debug info.
+3. **The IDB.** It creates `ORION2.idb` with IDA55-Py `create_idb.py --profile watcom32le` (1.31's settings,
+   `ORION2-pre-p6.idb`).
+4. **The names** go in on a work copy:
+   - Every code symbol becomes a named function, at its object base + offset.
+   - A register-call routine (`Name_`) inside an IDA function splits it off.
+   - Any other symbol inside a function (`___begtext`, assembly labels, constant tables in the code segment) is only
+     named.
+   - A name several modules define gets `__MODULE`, P6's form (`Update_Fields___COLBLDG`).
+5. **Check and swap.** It exports the result and checks that every symbol's name is at its address. The unnamed
+   database is kept as `ORION2.fresh.idb`. `ORION2.symbols.tsv` and `ORION2.version-names.txt` are written beside it.
+
+| Folder (J:\STU_DASM) | Version | ORION2.EXE | Functions named | Labels only |
+|---|---|---|---|---|
+| `IDA55_MOO2110` | 1.1 | `bef5dfc21965` | 5,482 | 104 (57: MSG.C format strings in code) |
+| `IDA55_MOO2120` | 1.2 | `212fd0303f81` | 5,483 | 103 |
+| `IDA55_MOO2130` | 1.3 | `a15258bd05c5` | 5,551 | 37 |
+| `IDA55_MOO2131D` | 1.31 German | `921969283f9c` | 5,554 | 38 |
+
+**1.2** exists only as the 1.1 → 1.2 updater `MOO2V12.EXE` (RTPatch). Its ORION2.EXE was made by running the updater
+in DOSBox-X over a copy of 1.1's ORION2.EXE, BEAMS.LBX, FONTS.LBX and HELP.LBX. The result says "Version 1.2",
+built Nov 21 1996, with its debug info intact. `J:\STU_DASM\IDA55_MOO2120\ORION2.EXE` is that file.
+
+```powershell
+c:/python314/python.exe -B .\run_moo2_versions.py                      # every version; --version ..., --redo, --no-swap
+```
+
+### Project name maps (moo1_130, moo2-source)
+
+The rebuild projects keep their own names until they are finished and frozen; then copies of them can take ours
+(or ours theirs). Until then `run_project_name_maps.py` maps them. It writes
+`in/project-name-maps/<project>.<EXE>.name-map.tsv`, built from two sources:
+- the function mesh's `match` edges: the project definition compiles to exactly these bytes;
+- the current IDB dumps.
+
+Each row gives:
+- the project's name, file and line;
+- our IDB's name and address now;
+- `same` (y/n);
+- the mesh level.
+
+`same` allows Watcom's trailing `_`, Borland's leading `_` and a shared static's module suffix. The counts on
+2026-12-02:
+
+| Map | Project functions | Same | Differ |
+|---|---|---|---|
+| moo1 ORION | 616 | 464 | 152 (149 of them the MoO2 names of step E1) |
+| moo1 STARMAP | 1,085 | 934 | 151 |
+| moo2 ORION2 | 3,621 | 3,598 | 23 (linker aliases, renamed statics) |
+
+Rebuild after the mesh is rerun: `.venv\Scripts\python.exe -B run_project_name_maps.py`.
+
 ## Order
 
 0. Part 0, once per database (again only if the libraries or the maps change): `run_library_names.py --apply`, swap
@@ -497,4 +651,8 @@ c:/python314/python.exe -B .\run_release_name_sync.py --itemmake --release IDA55
    `run_ida55_dump_and_split.py` again.
 3. Part C: `run_mom131_name_sync.py`, after the IDA exports in `in/` are current.
 4. Part D: `run_release_name_sync.py --redo --release ...`, after Part B, so the releases get the new names.
-5. Then run the color sync ([COLOR_SYNC_PROCESS.md](COLOR_SYNC_PROCESS.md)) and/or take the name snapshots ([NAME_SNAPSHOT_PIPELINE.md](NAME_SNAPSHOT_PIPELINE.md)).
+5. Part E, when the MoO2 tables or the MoO1 1.3 names change: step 1, re-export `in/moo1`, then
+   `run_release_name_sync.py --game moo1 --redo --release ...` (base first).
+6. Part F only for a new MoO2 version: the symbols do not change.
+7. The function mesh, then `run_project_name_maps.py`.
+8. Then run the color sync ([COLOR_SYNC_PROCESS.md](COLOR_SYNC_PROCESS.md)) and/or take the name snapshots ([NAME_SNAPSHOT_PIPELINE.md](NAME_SNAPSHOT_PIPELINE.md)).
