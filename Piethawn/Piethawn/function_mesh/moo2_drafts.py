@@ -10,8 +10,8 @@ which are code symbols but not functions, so they are counted here and listed wi
 
   .venv\\Scripts\\python.exe -I function_mesh\\moo2_drafts.py
 Reads registry binaries.OR2.draft_routines (counts, names, commit) and the moo2 project root (a git clone holding
-that commit). Writes the names table: module, draft, routine (C name), status (identical / differs / table-identical
-/ table-differs). Powered by Claude."""
+that commit). Writes the names table: module, draft, routine (C name), line (in the draft at the commit), status
+(identical / differs / table-identical / table-differs). Powered by Claude."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ if str(ROOT) not in sys.path:
 from function_mesh import c_extract as cx  # noqa: E402
 from function_mesh.p0_check import REGISTRY, resolve  # noqa: E402
 
-COLUMNS = ["module", "draft", "routine", "status"]
+COLUMNS = ["module", "draft", "routine", "line", "status"]
 
 
 def game_code(debug_names: Path) -> Dict[str, Dict[str, str]]:
@@ -46,8 +46,9 @@ def game_code(debug_names: Path) -> Dict[str, Dict[str, str]]:
     return out
 
 
-def draft_definitions(root: Path, commit: str, drafts: List[str]) -> Dict[str, Set[str]]:
-    """Function names each trials/ draft defines at the commit (union of the C extractors). Powered by Claude."""
+def draft_definitions(root: Path, commit: str, drafts: List[str]) -> Dict[str, Dict[str, int]]:
+    """Function names each trials/ draft defines at the commit (union of the C extractors), each with its first
+    definition line. Powered by Claude."""
     tar = subprocess.run(["git", "-C", str(root), "archive", commit, "trials"], capture_output=True, check=True).stdout
     with tempfile.TemporaryDirectory() as d:
         with tarfile.open(fileobj=io.BytesIO(tar)) as t:
@@ -55,10 +56,11 @@ def draft_definitions(root: Path, commit: str, drafts: List[str]) -> Dict[str, S
         proj = cx.Project("moo2-drafts", Path(d), ["trials"], [])
         found = cx.run_extractors(proj, [Path(d) / "trials" / x for x in drafts],
                                   ["rx_brace", "rx_line", "ctags", "tree_sitter"])
-    defs: Dict[str, Set[str]] = defaultdict(set)
+    defs: Dict[str, Dict[str, int]] = defaultdict(dict)
     for ds in found.values():
         for x in ds:
-            defs[x.file[len("trials/"):]].add(x.name)
+            d = defs[x.file[len("trials/"):]]
+            d[x.name] = min(d.get(x.name, x.line), x.line)
     return defs
 
 
@@ -72,7 +74,7 @@ def build(counts: Path, debug_names: Path, root: Path, commit: str) -> List[Dict
         mod, draft, same, total = r[0], r[1], int(r[2]), int(r[3])
         differ = set(r[6].split()) if len(r) > 6 else set()
         code = game[mod.lower()]
-        fns = defs[draft] & set(code)
+        fns = defs[draft].keys() & set(code)
         src = subprocess.run(["git", "-C", str(root), "show", f"{commit}:trials/{draft}"],
                              capture_output=True, check=True).stdout.decode("latin-1")
         # a code symbol that is no function: a table (no trailing "_" on the linker symbol) the draft defines
@@ -83,10 +85,13 @@ def build(counts: Path, debug_names: Path, root: Path, commit: str) -> List[Dict
         if (n_same, n_total) != (same, total):
             bad.append(f"{mod} {draft}: routines.tsv {same}/{total}, here {n_same}/{n_total}")
         for c in sorted(fns):
-            out.append({"module": mod, "draft": f"trials/{draft}", "routine": c,
+            out.append({"module": mod, "draft": f"trials/{draft}", "routine": c, "line": str(defs[draft][c]),
                         "status": "differs" if c in differ else "identical"})
+        lines = src.splitlines()
         for c in sorted(tables):
-            out.append({"module": mod, "draft": f"trials/{draft}", "routine": c,
+            at = next((i + 1 for i, l in enumerate(lines)
+                       if re.search(r"\b%s\s*\[" % re.escape(c.lstrip("_")), l)), "")
+            out.append({"module": mod, "draft": f"trials/{draft}", "routine": c, "line": str(at),
                         "status": "table-differs" if c in differ else "table-identical"})
     if bad:
         raise SystemExit("counts disagree with routines.tsv:\n  " + "\n  ".join(bad))

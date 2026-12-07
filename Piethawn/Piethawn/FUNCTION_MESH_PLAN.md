@@ -592,3 +592,38 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
   the dump (WIZARDS MATCH fell 209 -> 142). in/moo2/ORION2.asm-names.tsv gives each .asm name's linear address (pre-P6
   dump 4970, auto name 49, debug symbol 4; nullsub_1 unresolved); moo2_names.py maps through it. WIZARDS and MAGIC
   are back to their committed rows.
+- MoM rows paired with verified MoO2 C (2026-12-02): function_mesh/moo2_verified_c.py reads the WIZARDS and MAGIC
+  moo2-names rows and gives each its MoO2 C: "recovered" (module in src/RECOVERED.txt, identity_verified; src/ file
+  and line at the moo2 snapshot's commit), "routine-identical" / "routine-differs" (in/moo2/routines.names.tsv, which now
+  carries the draft line), or "none"; the ReMoM definition beside it (procedure id, else a unique same-name
+  definition). The parked drafts hold only game modules (D:\MOX, L:\MOX), so every WLIBS counterpart's C comes from
+  the recovered modules. Result in/moo2-names/MoM.moo2-verified-c.tsv: all 419 MATCH rows recovered (WIZARDS 209,
+  MAGIC 210); review rows WIZARDS recovered 54, routine-identical 72, routine-differs 46, none 23 (assembly modules and
+  unresolved names); MAGIC recovered 28, routine-identical 7, routine-differs 5.
+- MoO2 identity re-checked on the clone (2026-12-02): moo2-source 8c13d5d, cloned to
+  C:\claudeprojects\masteroforion2\moo2-check (LF endings), work/flat rebuilt by the commit's tools, check.sh run with
+  the c:\watcom junction gate replaced by a content hash check and returns.tsv (Ghidra-only) out of the flat gate.
+  Result: 76 modules compiled and linked; LE file, debug block and full EXE IDENTICAL (sha256 4e11be14217b4aaf).
+  Registry identity_check updated. src/ at 8c13d5d is byte-for-byte the src/ of the 2026-11-20 package.
+
+## Descendant pairs: level LINEAGE (2026-12-07)
+
+- Name rule 2 widened (NAME_SYNC_PROCESS.md "Which name wins"): same code (MATCH), descendant (LINEAGE, applied once
+  accepted), analogue (game code, cross-reference only). function_mesh/moo2_lineage.py proposes descendants for
+  WIZARDS and MAGIC from review rows naming a WLIBS routine and from call position (the one unpaired callee under a
+  pair, on both sides); three tests: library (MoX/ file whose MATCH rows point into the routine's module), calls
+  (Jaccard >= 0.5 over paired neighbours, candidates provisional, iterated to a fixed point), shape (loop / test /
+  call count from in/<EXE>.asm and ORION2.asm). Writes <EXE>.moo2-names.lineage.tsv; reads the name-sync session's
+  in/moo2-names/lineage-accepted.tsv (status accepted -> applied like MATCH; not proposed -> flag lineage-not-proposed).
+- The worked example came out of the tests unaided: Load_Palette_From_Animation -> Draw_Palette (calls 1/1) and
+  FLIC_Load_Palette -> Set_Animation_Palette (calls 2/2, shape: leaf, tests, loop on both). LINEAGE: WIZARDS 10 (2
+  accepted), MAGIC 6, ORION / STARMAP 2 each (accepted, lineage-not-proposed: MoO1 has no call graph export).
+- is_wlibs: WLIBS assembly modules (animate\shear.asm, memory\struct.asm, ...: debug-info paths relative to a WLIBS
+  folder) were counted as game code, so their pairs were "analogue". Fixed: WIZARDS +16 MATCH, ORION / STARMAP +7.
+- ReMoM's "¿ ?" counterparts rows are kept as "review: ReMoM guess" (LINEAGE candidates), no longer skipped.
+- MoO1 rows' current_name is now the IDB's name (the name-sync session applied 149 renames, 2026-12-02): ORION /
+  STARMAP same 151, rename 9.
+- Caveat: built while ReMoM's working tree held ~477 uncommitted files of another session; run_function_mesh.py takes
+  ReMoM as it is (WZD s31p02 became "no code yet"; 7 MATCH rows came from the newer counterparts table). Rebuild the
+  mesh with every registry binary, then moo2_names.py, once ReMoM commits.
+- Mesh run with every registry binary (the runner's default is WZD MGC only).

@@ -1,0 +1,716 @@
+exe	key	ida_start	mom_name	confidence	remom_id	remom_file	remom_line	moo2_module	moo2_routine	c_status	moo2_commit	moo2_file	moo2_line
+WIZARDS	WZD@007530	14B30	Disk_Free	MATCH				F:\WLIBS\dos\dos.c	Disk_Free	recovered	8c13d5d	src/WLIBS/dos/dos.c	130
+WIZARDS	WZD@007552	14B52	Exit_With_Size	MATCH	WZD s005p01	MoX/src/EXIT.c	69	F:\WLIBS\dos\exit.c	Exit_With_Size	recovered	8c13d5d	src/WLIBS/dos/exit.c	3
+WIZARDS	WZD@007902	14F02	Reset_Video	MATCH	WZD s006p01	MoX/src/EXIT.c	216	F:\WLIBS\video\video.c	Reset_Video	recovered	8c13d5d	src/WLIBS/video/video.c	164
+WIZARDS	WZD@00795E	14F5E	Dos_Free	MATCH				F:\WLIBS\allocate\allocate.c	Dos_Free	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	288
+WIZARDS	WZD@007B8F	1518F	Allocate_Space	MATCH	WZD s008p07	MoX/src/Allocate.c	344	F:\WLIBS\allocate\allocate.c	Allocate_Space	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	39
+WIZARDS	WZD@007CC2	152C2	Mark_Block	MATCH	WZD s008p10	MoX/src/Allocate.c	400	F:\WLIBS\allocate\allocate.c	Mark_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	379
+WIZARDS	WZD@007CF0	152F0	Release_Block	MATCH	WZD s008p11	MoX/src/Allocate.c	412	F:\WLIBS\allocate\allocate.c	Release_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	391
+WIZARDS	WZD@009187	16787	Set_Alternate_Path	MATCH	WZD s010p14	MoX/src/LBX_Load.c	954	F:\WLIBS\lbx\farload.c	Set_Alternate_Path	recovered	8c13d5d	src/WLIBS/lbx/farload.c	400
+WIZARDS	WZD@00919A	1679A	Error_Handler	MATCH	WZD s010p15	MoX/src/LBX_Load.c	960	F:\WLIBS\lbx\farload.c	Error_Handler	recovered	8c13d5d	src/WLIBS/lbx/farload.c	366
+WIZARDS	WZD@00B188	18788	Load_Font_File	MATCH	WZD s014p03	MoX/src/Fonts.c	201	E:\WLIBS\fonts\fonts.c	Load_Font_File	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	57
+WIZARDS	WZD@00B250	18850	Set_Window	MATCH	WZD s014p04	MoX/src/Graphics.c	72	F:\WLIBS\graphics\graphics.c	Set_Window	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	26
+WIZARDS	WZD@00B2A7	188A7	Reset_Window	MATCH	WZD s014p05	MoX/src/Graphics.c	92	F:\WLIBS\graphics\graphics.c	Reset_Window	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	55
+WIZARDS	WZD@00B340	18940	Clipped_Dot	MATCH	WZD s014p07	MoX/src/Graphics.c	125	F:\WLIBS\fields\fields.c	Clipped_Dot	recovered	8c13d5d	src/WLIBS/fields/fields.c	6306
+WIZARDS	WZD@00B6F6	18CF6	UU_VGA_DrawRect	MATCH	WZD s014p12	MoX/src/Graphics.c	483	F:\WLIBS\graphics\graphics.c	Box	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	441
+WIZARDS	WZD@00B89D	18E9D	Gradient_Fill	MATCH	WZD s014p15	MoX/src/Graphics.c	616	F:\WLIBS\graphics\graphics.c	Gradient_Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	532
+WIZARDS	WZD@00B988	18F88	Set_Video_Mode	MATCH				F:\WLIBS\video\video.c	Set_Video_Mode	recovered	8c13d5d	src/WLIBS/video/video.c	621
+WIZARDS	WZD@00B9E0	18FE0	Fill	MATCH	WZD s016p01	MoX/src/Graphics.c	709	F:\WLIBS\graphics\graphics.c	Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	66
+WIZARDS	WZD@00BAE4	190E4	Dot	MATCH	WZD s016p02	MoX/src/Graphics.c	755	F:\WLIBS\graphics\graphics.c	Dot	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	423
+WIZARDS	WZD@00BB1E	1911E	Line	MATCH	WZD s016p03	MoX/src/Graphics.c	778	F:\WLIBS\graphics\line.c	Line	recovered	8c13d5d	src/WLIBS/graphics/line.c	34
+WIZARDS	WZD@00BC27	19227	Multi_Colored_Line	MATCH	WZD s016p04	MoX/src/Graphics.c	866	F:\WLIBS\graphics\line.c	Multi_Colored_Line	recovered	8c13d5d	src/WLIBS/graphics/line.c	412
+WIZARDS	WZD@00BEC6	194C6	Tint_Fill	MATCH	WZD s016p08	MoX/src/Graphics.c	1131	F:\WLIBS\graphics\graphics.c	Tint_Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	464
+WIZARDS	WZD@00C0C3	196C3	Gray_Scale_Fill	MATCH				F:\WLIBS\graphics\graphics.c	Gray_Scale_Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	325
+WIZARDS	WZD@00C54E	19B4E	Set_Font_Style_Shadow_Down	MATCH	WZD s017p01	MoX/src/Fonts.c	279	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Shadow_Down	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	313
+WIZARDS	WZD@00C57B	19B7B	Set_Font_Style_Shadow_Up	MATCH	WZD s017p02	MoX/src/Fonts.c	287	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Shadow_Up	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	323
+WIZARDS	WZD@00C5A8	19BA8	Set_Font_Style_Shadow_Heavy	MATCH	WZD s017p03	MoX/src/Fonts.c	295	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Shadow_Heavy	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	334
+WIZARDS	WZD@00C5D5	19BD5	Set_Font_Style_Outline	MATCH	WZD s017p04	MoX/src/Fonts.c	303	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Outline	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	344
+WIZARDS	WZD@00C602	19C02	Set_Font_Style_Outline_Heavy	MATCH	WZD s017p05	MoX/src/Fonts.c	311	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Outline_Heavy	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	354
+WIZARDS	WZD@00C62F	19C2F	Set_Outline_Color	MATCH	WZD s017p06	MoX/src/Fonts.c	319	E:\WLIBS\fonts\fonts.c	Set_Outline_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	365
+WIZARDS	WZD@00C63A	19C3A	Set_Font_LF	MATCH	WZD s017p07	MoX/src/Fonts.c	327	E:\WLIBS\fonts\fonts.c	Set_Font_LF	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	375
+WIZARDS	WZD@00C662	19C62	Set_Font_Spacing_Width	MATCH	WZD s017p08	MoX/src/Fonts.c	334	E:\WLIBS\fonts\fonts.c	Set_Font_Spacing_Width	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	385
+WIZARDS	WZD@00C67A	19C7A	Set_Font_Spacing	MATCH	WZD s017p09	MoX/src/Fonts.c	340	E:\WLIBS\fonts\fonts.c	Set_Font_Spacing	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	396
+WIZARDS	WZD@00C692	19C92	Set_Font_Highlight_Colors	MATCH	WZD s017p10	MoX/src/Fonts.c	346	E:\WLIBS\fonts\fonts.c	Set_Font_Highlight_Colors	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	405
+WIZARDS	WZD@00C701	19D01	Set_Alias_Color	MATCH	WZD s017p12	MoX/src/Fonts.c	386	E:\WLIBS\fonts\fonts.c	Set_Alias_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	430
+WIZARDS	WZD@00C778	19D78	Save_Alias_Colors	MATCH	WZD s017p13	MoX/src/Fonts.c	413	E:\WLIBS\fonts\fonts.c	Save_Alias_Colors	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	442
+WIZARDS	WZD@00C7E6	19DE6	Restore_Alias_Colors	MATCH	WZD s017p14	MoX/src/Fonts.c	431	E:\WLIBS\fonts\fonts.c	Restore_Alias_Colors	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	453
+WIZARDS	WZD@00C96B	19F6B	Print_Integer	MATCH	WZD s017p21	MoX/src/Fonts.c	635	E:\WLIBS\fonts\fonts.c	Print_Integer	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	466
+WIZARDS	WZD@00C9DC	19FDC	Print_Right	MATCH	WZD s017p23	MoX/src/Fonts.c	665	E:\WLIBS\fonts\fonts.c	Print_Right	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	493
+WIZARDS	WZD@00CA11	1A011	Print_Centered	MATCH	WZD s017p24	MoX/src/Fonts.c	680	E:\WLIBS\fonts\fonts.c	Print_Centered	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	505
+WIZARDS	WZD@00CA4C	1A04C	Print_Integer_Right	MATCH	WZD s017p25	MoX/src/Fonts.c	695	E:\WLIBS\fonts\fonts.c	Print_Integer_Right	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	517
+WIZARDS	WZD@00CA82	1A082	Print_Integer_Centered	MATCH	WZD s017p26	MoX/src/Fonts.c	709	E:\WLIBS\fonts\fonts.c	Print_Integer_Centered	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	529
+WIZARDS	WZD@00CC41	1A241	Print_Full	MATCH	WZD s017p34	MoX/src/Fonts.c	838	E:\WLIBS\fonts\fonts.c	Print_Full	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	565
+WIZARDS	WZD@00CC63	1A263	Print	MATCH	WZD s017p35	MoX/src/Fonts.c	856	E:\WLIBS\fonts\fonts.c	Print	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	577
+WIZARDS	WZD@00CC7C	1A27C	Print_Display	MATCH	WZD s017p36	MoX/src/Fonts.c	868	E:\WLIBS\fonts\fonts.c	Print_Display	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	584
+WIZARDS	WZD@00CE6D	1A46D	Print_String	MATCH	WZD s017p37	MoX/src/Fonts.c	939	E:\WLIBS\fonts\fonts.c	Print_String	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	716
+WIZARDS	WZD@00D035	1A635	No_Print_Alias	MATCH	WZD s017p38	MoX/src/Fonts.c	1096	E:\WLIBS\fonts\fonts.c	No_Print_Alias	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	812
+WIZARDS	WZD@00D040	1A640	Set_Normal_Colors_On	MATCH	WZD s017p39	MoX/src/Fonts.c	1106	E:\WLIBS\fonts\fonts.c	Set_Normal_Colors_On	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	815
+WIZARDS	WZD@00D04E	1A64E	Set_Highlight_Colors_On	MATCH	WZD s017p40	MoX/src/Fonts.c	1121	E:\WLIBS\fonts\fonts.c	Set_Highlight_Colors_On	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	824
+WIZARDS	WZD@00D075	1A675	Set_Special_Colors_On	MATCH	WZD s017p41	MoX/src/Fonts.c	1140	E:\WLIBS\fonts\fonts.c	Set_Special_Colors_On	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	833
+WIZARDS	WZD@00D0F5	1A6F5	PSTRM	MATCH	WZD s017p43	MoX/src/Fonts.c	1206	E:\WLIBS\fonts\fonts.c	PSTRM	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	842
+WIZARDS	WZD@00D1B6	1A7B6	PSTRS	MATCH	WZD s017p45	MoX/src/Fonts.c	1260	E:\WLIBS\fonts\fonts.c	PSTRS	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	864
+WIZARDS	WZD@00D22D	1A82D	PSTRL	MATCH	WZD s017p47	MoX/src/Fonts.c	1283	E:\WLIBS\fonts\fonts.c	PSTRL	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	879
+WIZARDS	WZD@00D26D	1A86D	PSTRU	MATCH	WZD s017p48	MoX/src/Fonts.c	1295	E:\WLIBS\fonts\fonts.c	PSTRU	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	888
+WIZARDS	WZD@00D2B8	1A8B8	Disp_PSTR	MATCH	WZD s017p49	MoX/src/Fonts.c	1329	E:\WLIBS\fonts\fonts.c	Disp_PSTR	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	952
+WIZARDS	WZD@00D5BA	1ABBA	Clipped_Print_String	MATCH	WZD s017p51	MoX/src/Fonts.c	1516	E:\WLIBS\fonts\fonts.c	Clipped_Print_String	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1055
+WIZARDS	WZD@00D7F5	1ADF5	Get_Current_Font_Style	MATCH	WZD s017p53	MoX/src/Fonts.c	1708	E:\WLIBS\fonts\fonts.c	Get_Current_Font_Style	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1023
+WIZARDS	WZD@00D81F	1AE1F	Get_Current_Highlight_Color	MATCH	WZD s017p55	MoX/src/Fonts.c	1718	E:\WLIBS\fonts\fonts.c	Get_Current_Highlight_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1045
+WIZARDS	WZD@00D834	1AE34	Get_Current_Special_Color	MATCH	WZD s017p56	MoX/src/Fonts.c	1723	E:\WLIBS\fonts\fonts.c	Get_Current_Special_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1049
+WIZARDS	WZD@00D866	1AE66	Get_Font_Vertical_Spacing	MATCH	WZD s017p58	MoX/src/Fonts.c	1743	E:\WLIBS\fonts\fonts.c	Get_Font_Vertical_Spacing	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1040
+WIZARDS	WZD@00D89A	1AE9A	Trim	MATCH	WZD s017p59	MoX/src/Fonts.c	1781	F:\WLIBS\memory\strings.c	Trim	recovered	8c13d5d	src/WLIBS/memory/strings.c	43
+WIZARDS	WZD@00D8F9	1AEF9	Print_To_Bitmap	MATCH	WZD s017p60	MoX/src/Fonts.c	1835	E:\WLIBS\fonts\fonts.c	Print_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1305
+WIZARDS	WZD@00D915	1AF15	Print_Display_To_Bitmap	MATCH	WZD s017p61	MoX/src/Fonts.c	1847	E:\WLIBS\fonts\fonts.c	Print_Display_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1311
+WIZARDS	WZD@00DB23	1B123	Print_String_To_Bitmap	MATCH	WZD s017p62	MoX/src/Fonts.c	1906	E:\WLIBS\fonts\fonts.c	Print_String_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1375
+WIZARDS	WZD@00DCCC	1B2CC	Print_Right_To_Bitmap	MATCH	WZD s017p63	MoX/src/Fonts.c	2050	E:\WLIBS\fonts\fonts.c	Print_Right_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1269
+WIZARDS	WZD@00DD03	1B303	Print_Centered_To_Bitmap	MATCH	WZD s017p64	MoX/src/Fonts.c	2063	E:\WLIBS\fonts\fonts.c	Print_Centered_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1281
+WIZARDS	WZD@00DD40	1B340	Print_Full_To_Bitmap	MATCH	WZD s017p65	MoX/src/Fonts.c	2077	E:\WLIBS\fonts\fonts.c	Print_Full_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1294
+WIZARDS	WZD@00DE88	1B488	Set_Font_Style	MATCH	WZD s018p01	MoX/src/Fonts.c	2214	E:\WLIBS\fonts\fonts.c	Set_Font_Style	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	278
+WIZARDS	WZD@00DFCE	1B5CE	Print_Character	MATCH	WZD s018p02	MoX/src/Fonts.c	2293	E:\WLIBS\fonts\fonts.c	Print_Character	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	899
+WIZARDS	WZD@00E042	1B642	Print_Character_No_Alias	MATCH	WZD s018p03	MoX/src/Fonts.c	2326	E:\WLIBS\fonts\fonts.c	Print_Character_No_Alias	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	919
+WIZARDS	WZD@00E0B6	1B6B6	Print_Character_To_Bitmap	MATCH	WZD s018p04	MoX/src/Fonts.c	2359	E:\WLIBS\fonts\fonts.c	Print_Character_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1476
+WIZARDS	WZD@00E165	1B765	Print_Character_ASM	MATCH	WZD s018p05	MoX/src/Fonts.c	2445	fonts\fontdraw.asm	Print_Character_ASM	none			
+WIZARDS	WZD@00E1E3	1B7E3	Print_Character_No_Alias_ASM	MATCH	WZD s018p06	MoX/src/Fonts.c	2514	fonts\fontdraw.asm	Print_Character_No_Alias_ASM	none			
+WIZARDS	WZD@00E26A	1B86A	Get_String_Width	MATCH	WZD s018p07	MoX/src/Fonts.c	2583	E:\WLIBS\fonts\fonts.c	Get_String_Width	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	114
+WIZARDS	WZD@00E2BF	1B8BF	Print_Clipped_Character	MATCH	WZD s018p08	MoX/src/Fonts.c	2701	E:\WLIBS\fonts\fonts.c	Print_Clipped_Character	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1165
+WIZARDS	WZD@00E313	1B913	Print_Clipped_Letter	MATCH	WZD s018p09	MoX/src/Fonts.c	2827	E:\WLIBS\fonts\fonts.c	Print_Clipped_Letter	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1218
+WIZARDS	WZD@00E3D1	1B9D1	Print_Paragraph	MATCH	WZD s019p01	MoX/src/paragrph.c	129	F:\WLIBS\fonts\paragrph.c	Print_Paragraph	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	30
+WIZARDS	WZD@00E978	1BF78	Mark_Paragraph	MATCH	WZD s019p04	MoX/src/paragrph.c	530	F:\WLIBS\fonts\paragrph.c	Mark_Paragraph	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	68
+WIZARDS	WZD@00ECA8	1C2A8	Get_Paragraph_Max_Height	MATCH	WZD s019p05	MoX/src/paragrph.c	838	F:\WLIBS\fonts\paragrph.c	Get_Paragraph_Max_Height	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	201
+WIZARDS	WZD@00ED06	1C306	Get_Paragraph_Max_Width	MATCH	WZD s019p06	MoX/src/paragrph.c	860	F:\WLIBS\fonts\paragrph.c	Get_Paragraph_Max_Width	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	218
+WIZARDS	WZD@00EE34	1C434	Reset_Paragraph_Exclusions	MATCH	WZD s019p07	MoX/src/paragrph.c	927	F:\WLIBS\fonts\paragrph.c	Reset_Paragraph_Exclusions	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	265
+WIZARDS	WZD@00EE3F	1C43F	Set_Paragraph_Exclusion_Area	MATCH	WZD s019p08	MoX/src/paragrph.c	936	F:\WLIBS\fonts\paragrph.c	Set_Paragraph_Exclusion_Area	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	270
+WIZARDS	WZD@00EEF7	1C4F7	Remove_Paragraph_Marks	MATCH	WZD s019p10	MoX/src/paragrph.c	955	F:\WLIBS\fonts\paragrph.c	Remove_Paragraph_Marks	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	302
+WIZARDS	WZD@00EF1D	1C51D	Get_Font_Height	MATCH	WZD s019p11	MoX/src/Fonts.c	2925	E:\WLIBS\fonts\fonts.c	Get_Font_Height	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1035
+WIZARDS	WZD@00EF89	1C589	Print_Paragraph_To_Bitmap	MATCH	WZD s019p13	MoX/src/paragrph.c	993	F:\WLIBS\fonts\paragrph.c	Print_Paragraph_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	362
+WIZARDS	WZD@00F19E	1C79E	Load_Palette	MATCH	WZD s020p01	MoX/src/Fonts.c	2948	E:\WLIBS\fonts\fonts.c	Load_Palette	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	92
+WIZARDS	WZD@00F3BB	1C9BB	Set_Palette_Changes	MATCH	WZD s020p05	MoX/src/Fonts.c	3104	F:\WLIBS\palette\palette.c	Set_Palette_Changes	recovered	8c13d5d	src/WLIBS/palette/palette.c	57
+WIZARDS	WZD@00F3DE	1C9DE	Clear_Palette_Changes	MATCH	WZD s020p06	MoX/src/Fonts.c	3116	F:\WLIBS\palette\palette.c	Clear_Palette_Changes	recovered	8c13d5d	src/WLIBS/palette/palette.c	69
+WIZARDS	WZD@00F435	1CA35	NX_VGA_SaveDAC	MATCH	WZD s020p08	MoX/src/Fonts.c	3130	F:\WLIBS\palette\palette.c	Save_Palette	recovered	8c13d5d	src/WLIBS/palette/palette.c	83
+WIZARDS	WZD@00F454	1CA54	NX_VGA_RestoreDAC	MATCH	WZD s020p09	MoX/src/Fonts.c	3131	F:\WLIBS\palette\palette.c	Restore_Palette	recovered	8c13d5d	src/WLIBS/palette/palette.c	93
+WIZARDS	WZD@00F4C8	1CAC8	Reset_Cycle_Palette_Color	MATCH	WZD s020p11	MoX/src/Fonts.c	3138	F:\WLIBS\palette\palette.c	Reset_Cycle_Palette_Color	recovered	8c13d5d	src/WLIBS/palette/palette.c	151
+WIZARDS	WZD@00F4D3	1CAD3	Cycle_Palette_Color	MATCH	WZD s020p12	MoX/src/Fonts.c	3177	F:\WLIBS\palette\palette.c	Cycle_Palette_Color	recovered	8c13d5d	src/WLIBS/palette/palette.c	157
+WIZARDS	WZD@00F69F	1CC9F	Update_Cycle	MATCH	WZD s020p13	MoX/src/Fonts.c	3285	F:\WLIBS\palette\palette.c	Update_Cycle	recovered	8c13d5d	src/WLIBS/palette/palette.c	225
+WIZARDS	WZD@00F878	1CE78	Cycle_Palette	MATCH	WZD s021p02	MoX/src/Fonts.c	3576	palette\palstore.asm	Cycle_Palette	none			
+WIZARDS	WZD@00F95C	1CF5C	Tint_Palette	MATCH	WZD s021p03	MoX/src/Fonts.c	3667	palette\palstore.asm	Tint_Palette	none			
+WIZARDS	WZD@00FE29	1D429	FLIC_Load_Palette	LINEAGE accepted	WZD s021p07	MoX/src/FLIC_Draw.c	75	F:\WLIBS\animate\animate.c	Set_Animation_Palette	recovered	8c13d5d	src/WLIBS/animate/animate.c	606
+WIZARDS	WZD@00FF48	1D548	Set_Random_Seed	MATCH	WZD s022p05	MoX/src/random.c	264	F:\WLIBS\special\random.c	Set_Random_Seed	recovered	8c13d5d	src/WLIBS/special/random.c	72
+WIZARDS	WZD@00FF59	1D559	Get_Random_Seed	MATCH	WZD s022p06	MoX/src/random.c	279	F:\WLIBS\special\random.c	Get_Random_Seed	recovered	8c13d5d	src/WLIBS/special/random.c	77
+WIZARDS	WZD@00FF7D	1D57D	Randomize	MATCH	WZD s022p07	MoX/src/random.c	286	F:\WLIBS\special\random.c	Randomize	recovered	8c13d5d	src/WLIBS/special/random.c	82
+WIZARDS	WZD@010038	1D638	String_To_Upper	MATCH	WZD s022p09	MoX/src/Util.c	155	F:\WLIBS\memory\strings.c	String_To_Upper	recovered	8c13d5d	src/WLIBS/memory/strings.c	11
+WIZARDS	WZD@01006E	1D66E	String_To_Lower	MATCH	WZD s022p10	MoX/src/Util.c	181	F:\WLIBS\memory\strings.c	String_To_Lower	recovered	8c13d5d	src/WLIBS/memory/strings.c	27
+WIZARDS	WZD@01014C	1D74C	Clear_Structure	MATCH	WZD s022p15	MoX/src/Util.c	299	memory\struct.asm	Clear_Structure	none			
+WIZARDS	WZD@0101C2	1D7C2	Delete_Structure	MATCH	WZD s022p16	MoX/src/Util.c	396	F:\WLIBS\memory\strings.c	Delete_Structure	recovered	8c13d5d	src/WLIBS/memory/strings.c	119
+WIZARDS	WZD@0102A9	1D8A9	Set_Memory	MATCH	WZD s022p19	MoX/src/Util.c	496	memory\struct.asm	Set_Memory	none			
+WIZARDS	WZD@0102E1	1D8E1	Swap_Short	MATCH	WZD s022p20	MoX/src/Util.c	554	F:\WLIBS\memory\strings.c	Swap_Short	recovered	8c13d5d	src/WLIBS/memory/strings.c	81
+WIZARDS	WZD@010303	1D903	MEM_SwapBytes	MATCH	WZD s022p21	MoX/src/Util.c	564	F:\WLIBS\memory\strings.c	Swap_Char	recovered	8c13d5d	src/WLIBS/memory/strings.c	93
+WIZARDS	WZD@0103A4	1D9A4	Test_Bit_Field	MATCH	WZD s022p23	MoX/src/Util.c	580	memory\struct.asm	Test_Bit_Field	none			
+WIZARDS	WZD@0103D1	1D9D1	Set_Bit_Field	MATCH	WZD s022p24	MoX/src/Util.c	623	memory\struct.asm	Set_Bit_Field	none			
+WIZARDS	WZD@0103FE	1D9FE	Clear_Bit_Field	MATCH	WZD s022p25	MoX/src/Util.c	658	memory\struct.asm	Clear_Bit_Field	none			
+WIZARDS	WZD@010902	1DF02	UU_VGA_GetPointInDir	MATCH	WZD s023p01	MoX/src/special.c	45	F:\WLIBS\special\special.c	Interpolate_Line	recovered	8c13d5d	src/WLIBS/special/special.c	8
+WIZARDS	WZD@0109FD	1DFFD	Range	MATCH	WZD s023p02	MoX/src/special.c	95	F:\WLIBS\special\special.c	Range	recovered	8c13d5d	src/WLIBS/special/special.c	106
+WIZARDS	WZD@010A48	1E048	Delta_XY_With_Wrap	MATCH	WZD s023p03	MoX/src/special.c	145	F:\WLIBS\special\special.c	Delta_XY_With_Wrap	recovered	8c13d5d	src/WLIBS/special/special.c	127
+WIZARDS	WZD@010AA9	1E0A9	Path	MATCH	WZD s023p04	MoX/src/special.c	180	F:\WLIBS\special\special.c	Path	recovered	8c13d5d	src/WLIBS/special/special.c	156
+WIZARDS	WZD@010C2A	1E22A	Path_Wrap	MATCH	WZD s023p05	MoX/src/special.c	347	F:\WLIBS\special\special.c	Path_Wrap	recovered	8c13d5d	src/WLIBS/special/special.c	308
+WIZARDS	WZD@010E66	1E466	F11_Key	MATCH	WZD s024p01	MoX/src/capture.c	60	F:\WLIBS\fields\fields.c	F11_Key	recovered	8c13d5d	src/WLIBS/fields/fields.c	2658
+WIZARDS	WZD@010E7B	1E47B	Screen_Flic_Capture	MATCH	WZD s024p02	MoX/src/capture.c	124	F:\WLIBS\flicplay\capture.c	Screen_Flic_Capture	recovered	8c13d5d	src/WLIBS/flicplay/capture.c	361
+WIZARDS	WZD@011302	1E902	Release_Version	MATCH	WZD s024p05	MoX/src/capture.c	323	F:\WLIBS\flicplay\capture.c	Release_Version	recovered	8c13d5d	src/WLIBS/flicplay/capture.c	804
+WIZARDS	WZD@01130D	1E90D	Check_Release_Version	MATCH	WZD s024p06	MoX/src/capture.c	332	F:\WLIBS\flicplay\capture.c	Check_Release_Version	recovered	8c13d5d	src/WLIBS/flicplay/capture.c	809
+WIZARDS	WZD@011371	1E971	Capture_Screen_Block	MATCH	WZD s024p08	MoX/src/capture.c	360	animate\shear.asm	Capture_Screen_Block	none			
+WIZARDS	WZD@012778	1FD78	Set_Page_On	MATCH	WZD s028p01	MoX/src/Video.c	653	F:\WLIBS\video\video.c	Set_Page_On	recovered	8c13d5d	src/WLIBS/video/video.c	303
+WIZARDS	WZD@01278A	1FD8A	Set_Page_Off	MATCH	WZD s028p02	MoX/src/Video.c	670	F:\WLIBS\video\video.c	Set_Page_Off	recovered	8c13d5d	src/WLIBS/video/video.c	282
+WIZARDS	WZD@01291A	1FF1A	Copy_Off_To_Back	MATCH	WZD s028p08	MoX/src/Video.c	843	F:\WLIBS\video\video.c	Copy_Off_To_Back	recovered	8c13d5d	src/WLIBS/video/video.c	314
+WIZARDS	WZD@01295D	1FF5D	Copy_Back_To_Off	MATCH	WZD s028p09	MoX/src/Video.c	862	F:\WLIBS\video\video.c	Copy_Back_To_Off	recovered	8c13d5d	src/WLIBS/video/video.c	323
+WIZARDS	WZD@012B6A	2016A	Remap_Draw	MATCH	WZD s029p02	MoX/src/FLIC_Draw.c	292	F:\WLIBS\animate\animate.c	Remap_Draw	recovered	8c13d5d	src/WLIBS/animate/animate.c	1142
+WIZARDS	WZD@01312F	2072F	Copy_Bitmap_To_Bitmap	MATCH	WZD s030p01	MoX/src/FLIC_Draw.c	425	F:\WLIBS\animate\bitmap.c	Copy_Bitmap_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	387
+WIZARDS	WZD@0131FA	207FA	Shear_Bitmap_Y	MATCH	WZD s030p03	MoX/src/FLIC_Draw.c	511	F:\WLIBS\animate\bitmap.c	Shear_Bitmap_Y	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	154
+WIZARDS	WZD@0133FD	209FD	Shear_Array_Bitmap_Y	MATCH	WZD s030p04	MoX/src/FLIC_Draw.c	661	F:\WLIBS\animate\bitmap.c	Shear_Array_Bitmap_Y	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	204
+WIZARDS	WZD@01354E	20B4E	Shear_Array_Bitmap_X	MATCH	WZD s030p05	MoX/src/FLIC_Draw.c	778	F:\WLIBS\animate\bitmap.c	Shear_Array_Bitmap_X	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	296
+WIZARDS	WZD@01387D	20E7D	Replace_Color_All	MATCH	WZD s030p09	MoX/src/FLIC_Draw.c	914	F:\WLIBS\animate\replace.c	Replace_Color_All	recovered	8c13d5d	src/WLIBS/animate/replace.c	130
+WIZARDS	WZD@0138DC	20EDC	Load_Palette_From_Animation	LINEAGE accepted	WZD s030p10	MoX/src/FLIC_Draw.c	947	F:\WLIBS\animate\animate.c	Draw_Palette	recovered	8c13d5d	src/WLIBS/animate/animate.c	1044
+WIZARDS	WZD@013D92	21392	Reset_Animation_Frame	MATCH	WZD s030p15	MoX/src/FLIC_Draw.c	1285	F:\WLIBS\animate\animate.c	Reset_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/animate.c	1029
+WIZARDS	WZD@013E7D	2147D	Draw_Bitmap_Animation_Block	MATCH	WZD s030p21	MoX/src/FLIC_Draw.c	1367	F:\WLIBS\animate\bitmap.c	Draw_Bitmap_Animation_Block	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	2011
+WIZARDS	WZD@015073	22673	Get_Rotated_Pixels	MATCH	WZD s030p23	MoX/src/FLIC_Draw.c	2087	F:\WLIBS\animate\bitmap.c	Get_Rotated_Pixels	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1707
+WIZARDS	WZD@0155A0	22BA0	Clipped_Copy_Mask	MATCH	WZD s030p27	MoX/src/FLIC_Draw.c	2403	F:\WLIBS\animate\bitmap.c	Mask_Out_Bitmap_With_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1089
+WIZARDS	WZD@015AE7	230E7	Scale_Bitmap	MATCH	WZD s030p34	MoX/src/FLIC_Draw.c	2645	F:\WLIBS\animate\bitmap.c	Scale_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	511
+WIZARDS	WZD@015BC0	231C0	Open_File_Animation	MATCH	WZD s030p35	MoX/src/FLIC_Draw.c	2769	F:\WLIBS\animate\file_ani.c	Open_File_Animation	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	70
+WIZARDS	WZD@015F16	23516	Get_File_Animation_Frame	MATCH	WZD s030p38	MoX/src/FLIC_Draw.c	2915	F:\WLIBS\animate\file_ani.c	Get_File_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	679
+WIZARDS	WZD@015F2C	2352C	Set_File_Animation_Frame	MATCH	WZD s030p39	MoX/src/FLIC_Draw.c	2939	F:\WLIBS\animate\file_ani.c	Set_File_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	669
+WIZARDS	WZD@015F44	23544	Get_Full_Store_Flag	MATCH	WZD s030p40	MoX/src/FLIC_Draw.c	2946	F:\WLIBS\animate\animate.c	Get_Full_Store_Flag	recovered	8c13d5d	src/WLIBS/animate/animate.c	1019
+WIZARDS	WZD@0161A8	237A8	Bitmap_Aura_Pixels	MATCH	WZD s030p44	MoX/src/FLIC_Draw.c	3177	animate\shear.asm	Bitmap_Aura_Pixels	none			
+WIZARDS	WZD@016368	23968	Get_Bitmap_Actual_Size	MATCH	WZD s030p46	MoX/src/FLIC_Draw.c	3221	F:\WLIBS\animate\bitmap.c	Get_Bitmap_Actual_Size	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	2330
+WIZARDS	WZD@016452	23A52	Clipped_Draw_Animated_Sprite	MATCH		MoX/src/FLIC_Draw.c	3277	F:\WLIBS\animate\clipped.c	Clipped_Draw_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/clipped.c	80
+WIZARDS	WZD@016F96	24596	Create_Multi_Frame_Blank_Bitmap	MATCH	WZD s033p01	MoX/src/FLIC_Draw.c	3809	F:\WLIBS\animate\bitmap.c	Create_Multi_Frame_Blank_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	98
+WIZARDS	WZD@016FDA	245DA	Add_Picture_To_Bitmap	MATCH	WZD s033p02	MoX/src/FLIC_Draw.c	3863	F:\WLIBS\animate\bitmap.c	Add_Picture_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1493
+WIZARDS	WZD@01735A	2495A	Mask_Bitmap_Pixels	MATCH	WZD s033p07	MoX/src/FLIC_Draw.c	4087	animate\shear.asm	Mask_Bitmap_Pixels	none			
+WIZARDS	WZD@0173A5	249A5	Flip_Bitmap	MATCH	WZD s033p08	MoX/src/FLIC_Draw.c	4122	F:\WLIBS\animate\bitmap.c	Flip_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	337
+WIZARDS	WZD@0173E7	249E7	Replace_Color	MATCH	WZD s033p09	MoX/src/FLIC_Draw.c	4145	F:\WLIBS\animate\replace.c	Replace_Color	recovered	8c13d5d	src/WLIBS/animate/replace.c	25
+WIZARDS	WZD@017501	24B01	Reduce_Bitmap	MATCH	WZD s033p13	MoX/src/FLIC_Draw.c	4255	animate\shear.asm	Reduce_Bitmap	none			
+WIZARDS	WZD@0175AB	24BAB	Enlarge_Bitmap	MATCH	WZD s033p14	MoX/src/FLIC_Draw.c	4308	animate\shear.asm	Enlarge_Bitmap	none			
+WIZARDS	WZD@017775	24D75	Vanish_Bitmap	MATCH	WZD s033p15	MoX/src/FLIC_Draw.c	4402	F:\WLIBS\animate\bitmap.c	Vanish_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	574
+WIZARDS	WZD@0177E5	24DE5	Gray_Scale_Bitmap	MATCH	WZD s033p16	MoX/src/FLIC_Draw.c	4428	F:\WLIBS\animate\bitmap.c	Gray_Scale_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1348
+WIZARDS	WZD@017BF5	251F5	Get_Angle	MATCH	WZD s034p01	MoX/src/angle.c	152	F:\WLIBS\special\angle.c	Get_Angle	recovered	8c13d5d	src/WLIBS/special/angle.c	43
+WIZARDS	WZD@017CFB	252FB	Cos	MATCH	WZD s034p03	MoX/src/angle.c	356	F:\WLIBS\special\angle.c	Cos	recovered	8c13d5d	src/WLIBS/special/angle.c	188
+WIZARDS	WZD@017D89	25389	Sin	MATCH	WZD s034p04	MoX/src/angle.c	417	F:\WLIBS\special\angle.c	Sin	recovered	8c13d5d	src/WLIBS/special/angle.c	147
+WIZARDS	WZD@017E33	25433	Texture_Map_Block	MATCH	WZD s034p05	MoX/src/angle.c	478	F:\WLIBS\animate\bitmap.c	Texture_Map_Block	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	2216
+WIZARDS	WZD@0181FC	257FC	Set_Mouse_List	MATCH	WZD s035p01	MoX/src/Mouse.c	148	F:\WLIBS\mouse\mouse.c	Set_Mouse_List	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	395
+WIZARDS	WZD@018240	25840	Check_Mouse_Shape	MATCH	WZD s035p02	MoX/src/Mouse.c	184	F:\WLIBS\mouse\mouse.c	Check_Mouse_Shape	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	402
+WIZARDS	WZD@01829A	2589A	Get_Pointer_Image_Number	MATCH	WZD s035p03	MoX/src/Mouse.c	216	F:\WLIBS\mouse\mouse.c	Get_Pointer_Image_Number	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	429
+WIZARDS	WZD@0182A5	258A5	Get_Pointer_Offset	MATCH	WZD s035p04	MoX/src/Mouse.c	222	F:\WLIBS\mouse\mouse.c	Get_Pointer_Offset	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	427
+WIZARDS	WZD@0182B0	258B0	Mouse_Button	MATCH	WZD s035p05	MoX/src/Mouse.c	236	F:\WLIBS\mouse\mouse.c	Mouse_Button	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	434
+WIZARDS	WZD@0182D6	258D6	Mouse_Wait	MATCH	WZD s035p06	MoX/src/Mouse.c	269	F:\WLIBS\mouse\mouse.c	Mouse_Wait	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	450
+WIZARDS	WZD@0182F6	258F6	Init_Mouse_Driver	MATCH	WZD s035p07	MoX/src/Mouse.c	285	F:\WLIBS\mouse\mouse.c	Init_Mouse_Driver	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	71
+WIZARDS	WZD@01839A	2599A	Reset_System_Mouse	MATCH	WZD s035p09	MoX/src/Mouse.c	323	F:\WLIBS\mouse\mouse.c	Reset_System_Mouse	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	373
+WIZARDS	WZD@0183E2	259E2	Mouse_Movement_Handler	MATCH	WZD s035p10	MoX/src/Mouse.c	350	F:\WLIBS\mouse\mouse.c	Mouse_Movement_Handler	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	275
+WIZARDS	WZD@018417	25A17	Mouse_Button_Handler	MATCH	WZD s035p11	MoX/src/Mouse.c	357	F:\WLIBS\mouse\mouse.c	Mouse_Button_Handler	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	255
+WIZARDS	WZD@01844C	25A4C	User_Mouse_Handler	MATCH	WZD s035p12	MoX/src/Mouse.c	368	F:\WLIBS\mouse\mouse.c	User_Mouse_Handler	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	158
+WIZARDS	WZD@01852C	25B2C	Save_Mouse_State	MATCH	WZD s035p13	MoX/src/Mouse.c	417	F:\WLIBS\mouse\mouse.c	Save_Mouse_State	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	298
+WIZARDS	WZD@018544	25B44	Restore_Mouse_State	MATCH	WZD s035p14	MoX/src/Mouse.c	424	F:\WLIBS\mouse\mouse.c	Restore_Mouse_State	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	299
+WIZARDS	WZD@01858B	25B8B	Read_Key	MATCH	WZD s035p17	MoX/src/Keyboard.c	56	F:\WLIBS\keybdjoy\key.c	Read_Key	recovered	8c13d5d	src/WLIBS/keybdjoy/key.c	35
+WIZARDS	WZD@0187EA	25DEA	Pointer_X	MATCH	WZD s035p18	MoX/src/Mouse.c	442	F:\WLIBS\mouse\mouse.c	Pointer_X	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	301
+WIZARDS	WZD@0187F5	25DF5	Pointer_Y	MATCH	WZD s035p19	MoX/src/Mouse.c	449	F:\WLIBS\mouse\mouse.c	Pointer_Y	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	302
+WIZARDS	WZD@018800	25E00	Set_Pointer_Position	MATCH	WZD s035p20	MoX/src/Mouse.c	457	F:\WLIBS\mouse\mouse.c	Set_Pointer_Position	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	303
+WIZARDS	WZD@01882B	25E2B	Set_Mouse_Position	MATCH	WZD s035p21	MoX/src/Mouse.c	469	F:\WLIBS\mouse\mouse.c	Set_Mouse_Position	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	309
+WIZARDS	WZD@018841	25E41	Mouse_Buffer_X	MATCH	WZD s035p22	MoX/src/Mouse.c	483	F:\WLIBS\mouse\mouse.c	Mouse_Buffer_X	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	317
+WIZARDS	WZD@01884C	25E4C	Mouse_Buffer_Y	MATCH	WZD s035p23	MoX/src/Mouse.c	490	F:\WLIBS\mouse\mouse.c	Mouse_Buffer_Y	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	318
+WIZARDS	WZD@018857	25E57	Mouse_Buffer_Button	MATCH	WZD s035p24	MoX/src/Mouse.c	497	F:\WLIBS\mouse\mouse.c	Mouse_Buffer_Button	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	319
+WIZARDS	WZD@018862	25E62	Mouse_Buffer	MATCH	WZD s035p25	MoX/src/Mouse.c	504	F:\WLIBS\mouse\mouse.c	Mouse_Buffer	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	320
+WIZARDS	WZD@018873	25E73	Mouse_Buffer2	MATCH	WZD s035p26	MoX/src/Mouse.c	514	F:\WLIBS\mouse\mouse.c	Mouse_Buffer2	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	327
+WIZARDS	WZD@018884	25E84	Set_Buffer_2	MATCH	WZD s035p27	MoX/src/Mouse.c	523	F:\WLIBS\mouse\mouse.c	Set_Buffer_2	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	334
+WIZARDS	WZD@0188A2	25EA2	Set_Mouse_Buffer	MATCH	WZD s035p28	MoX/src/Mouse.c	532	F:\WLIBS\mouse\mouse.c	Set_Mouse_Buffer	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	340
+WIZARDS	WZD@0188CC	25ECC	Check_Mouse_Buffer	MATCH	WZD s035p29	MoX/src/Mouse.c	543	F:\WLIBS\mouse\mouse.c	Check_Mouse_Buffer	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	350
+WIZARDS	WZD@0189D9	25FD9	Save_Mouse_Off_Page	MATCH	WZD s035p31	MoX/src/Mouse.c	620	mouse\mouse2.asm	Save_Mouse_Off_Page	none			
+WIZARDS	WZD@018C19	26219	Restore_Mouse_Off_Page	MATCH	WZD s035p35	MoX/src/Mouse.c	753	mouse\mouse2.asm	Restore_Mouse_Off_Page	none			
+WIZARDS	WZD@018D58	26358	Draw_Mouse_Off_Page	MATCH	WZD s035p38	MoX/src/Mouse.c	807	F:\WLIBS\mouse\mouse.c	Draw_Mouse_Off_Page	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	522
+WIZARDS	WZD@01906C	2666C	Interpret_Mouse_Input	MATCH	WZD s036p01	MoX/src/Input.c	323	F:\WLIBS\fields\fields.c	Interpret_Mouse_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	6783
+WIZARDS	WZD@01A104	27704	Enable_Cancel	MATCH	WZD s036p08	MoX/src/Fields.c	608	F:\WLIBS\fields\fields.c	Enable_Cancel	recovered	8c13d5d	src/WLIBS/fields/fields.c	994
+WIZARDS	WZD@01A10F	2770F	Disable_Cancel	MATCH	WZD s036p09	MoX/src/Fields.c	618	F:\WLIBS\fields\fields.c	Disable_Cancel	recovered	8c13d5d	src/WLIBS/fields/fields.c	988
+WIZARDS	WZD@01A11A	2771A	Disable_Mouse_Wait	MATCH	WZD s036p10	MoX/src/Fields.c	625	F:\WLIBS\fields\fields.c	Disable_Mouse_Wait	recovered	8c13d5d	src/WLIBS/fields/fields.c	1000
+WIZARDS	WZD@01A125	27725	Enable_Mouse_Wait	MATCH	WZD s036p11	MoX/src/Fields.c	632	F:\WLIBS\fields\fields.c	Enable_Mouse_Wait	recovered	8c13d5d	src/WLIBS/fields/fields.c	1005
+WIZARDS	WZD@01A130	27730	Set_Help_List	MATCH	WZD s036p12	MoX/src/Input.c	1754	F:\WLIBS\fields\fields.c	Set_Help_List	recovered	8c13d5d	src/WLIBS/fields/fields.c	4055
+WIZARDS	WZD@01A147	27747	Deactivate_Help_List	MATCH	WZD s036p13	MoX/src/Input.c	1764	F:\WLIBS\fields\fields.c	Deactivate_Help_List	recovered	8c13d5d	src/WLIBS/fields/fields.c	4063
+WIZARDS	WZD@01A15E	2775E	Check_Help_List	MATCH	WZD s036p14	MoX/src/Input.c	1799	F:\WLIBS\fields\fields.c	Check_Help_List	recovered	8c13d5d	src/WLIBS/fields/fields.c	4071
+WIZARDS	WZD@01A2DA	278DA	Auto_Input	MATCH	WZD s036p20	MoX/src/Fields.c	647	F:\WLIBS\fields\fields.c	Auto_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	1028
+WIZARDS	WZD@01A959	27F59	Interpret_Keyboard_Input	MATCH	WZD s036p22	MoX/src/Keyboard.c	563	F:\WLIBS\fields\fields.c	Interpret_Keyboard_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	6550
+WIZARDS	WZD@01BCE9	292E9	Scan_Field	MATCH	WZD s036p25	MoX/src/Input.c	2531	F:\WLIBS\fields\fields.c	Scan_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1245
+WIZARDS	WZD@01BDB9	293B9	Scan_Input	MATCH	WZD s036p26	MoX/src/Input.c	2573	F:\WLIBS\fields\fields.c	Scan_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	1298
+WIZARDS	WZD@01BF42	29542	Reset_Wait_For_Input	MATCH	WZD s036p28	MoX/src/Input.c	2645	F:\WLIBS\fields\fields.c	Reset_Wait_For_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	3960
+WIZARDS	WZD@01BF7E	2957E	Wait_For_Input	MATCH	WZD s036p29	MoX/src/Input.c	2671	F:\WLIBS\fields\fields.c	Wait_For_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	3979
+WIZARDS	WZD@01D008	2A608	Add_Input_Field	MATCH	WZD s036p34	MoX/src/Fields.c	693	F:\WLIBS\fields\fields.c	Add_Input_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1897
+WIZARDS	WZD@01D367	2A967	Add_String_List_Field	MATCH	WZD s036p37	MoX/src/Fields.c	795	F:\WLIBS\fields\fields.c	Add_String_List_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	6497
+WIZARDS	WZD@01D577	2AB77	Add_Multi_Hot_Key_Field	MATCH	WZD s036p38	MoX/src/Fields.c	847	F:\WLIBS\fields\fields.c	Add_Multi_Hot_Key_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	4916
+WIZARDS	WZD@01D9DE	2AFDE	Set_Button_Down_Offsets	MATCH	WZD s036p41	MoX/src/Fields.c	967	F:\WLIBS\fields\fields.c	Set_Button_Down_Offsets	recovered	8c13d5d	src/WLIBS/fields/fields.c	1656
+WIZARDS	WZD@01D9EF	2AFEF	Add_Button_Info	MATCH	WZD s036p42	MoX/src/Fields.c	1010	F:\WLIBS\fields\fields.c	Add_Button_Info	recovered	8c13d5d	src/WLIBS/fields/fields.c	1546
+WIZARDS	WZD@01DB79	2B179	Add_Button_Field	MATCH	WZD s036p43	MoX/src/Fields.c	1031	F:\WLIBS\fields\fields.c	Add_Button_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1570
+WIZARDS	WZD@01DC0C	2B20C	Add_Locked_Button_Field__NIU	MATCH	WZD s036p45	MoX/src/Fields.c	1070	F:\WLIBS\fields\fields.c	Add_Locked_Button_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1610
+WIZARDS	WZD@01DC60	2B260	Add_Multi_Button_Field__NIU	MATCH	WZD s036p46	MoX/src/Fields.c	1092	F:\WLIBS\fields\fields.c	Add_Multi_Button_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1632
+WIZARDS	WZD@01DCC9	2B2C9	Add_Hidden_Field	MATCH	WZD s036p47	MoX/src/Fields.c	1111	F:\WLIBS\fields\fields.c	Add_Hidden_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1352
+WIZARDS	WZD@01DDC4	2B3C4	Add_Clipped_Hidden_Field__NIU	MATCH	WZD s036p48	MoX/src/Fields.c	1135	F:\WLIBS\fields\fields.c	Add_Clipped_Hidden_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1450
+WIZARDS	WZD@01DF57	2B557	Add_Hot_Key	MATCH	WZD s036p49	MoX/src/Fields.c	1206	F:\WLIBS\fields\fields.c	Add_Hot_Key	recovered	8c13d5d	src/WLIBS/fields/fields.c	1490
+WIZARDS	WZD@01E187	2B787	Add_Grid_Field	MATCH	WZD s036p51	MoX/src/Fields.c	1267	F:\WLIBS\fields\fields.c	Add_Grid_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1514
+WIZARDS	WZD@01E2E5	2B8E5	Add_Scroll_Field	MATCH	WZD s036p52	MoX/src/Fields.c	1295	F:\WLIBS\fields\fields.c	Add_Scroll_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1668
+WIZARDS	WZD@01E4F3	2BAF3	Find_Bar_Position	MATCH	WZD s036p54	MoX/src/Fields.c	1373	F:\WLIBS\fields\fields.c	Find_Bar_Position	recovered	8c13d5d	src/WLIBS/fields/fields.c	1713
+WIZARDS	WZD@01E770	2BD70	Increment_Scroll_Bar	MATCH	WZD s036p55	MoX/src/Fields.c	1443	F:\WLIBS\fields\fields.c	Increment_Scroll_Bar	recovered	8c13d5d	src/WLIBS/fields/fields.c	1773
+WIZARDS	WZD@01E8A2	2BEA2	Decrement_Scroll_Bar	MATCH	WZD s036p56	MoX/src/Fields.c	1495	F:\WLIBS\fields\fields.c	Decrement_Scroll_Bar	recovered	8c13d5d	src/WLIBS/fields/fields.c	1807
+WIZARDS	WZD@01E9D3	2BFD3	Clear_Fields	MATCH	WZD s036p57	MoX/src/Fields.c	1553	F:\WLIBS\fields\fields.c	Clear_Fields	recovered	8c13d5d	src/WLIBS/fields/fields.c	6290
+WIZARDS	WZD@01F4B7	2CAB7	Get_List_Field	MATCH	WZD s036p60	MoX/src/Fields.c	2530	F:\WLIBS\fields\fields.c	Get_List_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	6353
+WIZARDS	WZD@01FB53	2D153	Clear_Fields_Above	MATCH	WZD s036p63	MoX/src/Fields.c	3054	F:\WLIBS\fields\fields.c	Clear_Fields_Above	recovered	8c13d5d	src/WLIBS/fields/fields.c	3910
+WIZARDS	WZD@01FB65	2D165	Get_Field_Counter	MATCH	WZD s036p64	MoX/src/Fields.c	3062	F:\WLIBS\fields\fields.c	Get_Field_Counter	recovered	8c13d5d	src/WLIBS/fields/fields.c	982
+WIZARDS	WZD@01FC38	2D238	Get_Input	MATCH	WZD s036p66	MoX/src/Input.c	3993	F:\WLIBS\fields\fields.c	Get_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	2603
+WIZARDS	WZD@01FC82	2D282	Set_Input_Delay	MATCH	WZD s036p67	MoX/src/Input.c	4060	F:\WLIBS\fields\fields.c	Set_Input_Delay	recovered	8c13d5d	src/WLIBS/fields/fields.c	2588
+WIZARDS	WZD@021202	2E802	Draw_Field	MATCH	WZD s036p72	MoX/src/Fields.c	3443	F:\WLIBS\fields\fields.c	Draw_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	6044
+WIZARDS	WZD@0222C8	2F8C8	Push_Field_Down	MATCH	WZD s036p73	MoX/src/Fields.c	3647	F:\WLIBS\fields\fields.c	Push_Field_Down	recovered	8c13d5d	src/WLIBS/fields/fields.c	3730
+WIZARDS	WZD@0224B9	2FAB9	Assign_Auto_Function	MATCH	WZD s036p76	MoX/src/Fields.c	3740	F:\WLIBS\fields\fields.c	Assign_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3800
+WIZARDS	WZD@0224E9	2FAE9	Save_Auto_Function	MATCH	WZD s036p77	MoX/src/Fields.c	3763	F:\WLIBS\fields\fields.c	Save_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3813
+WIZARDS	WZD@0224FC	2FAFC	Restore_Auto_Function	MATCH	WZD s036p78	MoX/src/Fields.c	3772	F:\WLIBS\fields\fields.c	Restore_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3819
+WIZARDS	WZD@022515	2FB15	Deactivate_Auto_Function	MATCH	WZD s036p79	MoX/src/Fields.c	3784	F:\WLIBS\fields\fields.c	Deactivate_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3826
+WIZARDS	WZD@022520	2FB20	Activate_Auto_Function	MATCH	WZD s036p80	MoX/src/Fields.c	3792	F:\WLIBS\fields\fields.c	Activate_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3832
+WIZARDS	WZD@02252B	2FB2B	Invoke_Auto_Function	MATCH	WZD s036p81	MoX/src/Fields.c	3803	F:\WLIBS\fields\fields.c	Invoke_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3838
+WIZARDS	WZD@02253B	2FB3B	Quick_Call_Auto_Function	MATCH	WZD s036p82	MoX/src/Fields.c	3814	F:\WLIBS\fields\fields.c	Quick_Call_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3849
+WIZARDS	WZD@022575	2FB75	Call_Auto_Function	MATCH	WZD s036p83	MoX/src/Fields.c	3838	F:\WLIBS\fields\fields.c	Call_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3880
+WIZARDS	WZD@02467B	31C7B	Play_Sound	MATCH	WZD s038p03	MoX/src/SOUND.c	738	F:\WLIBS\sound\sound.c	Play_Sound	recovered	8c13d5d	src/WLIBS/sound/sound.c	464
+WIZARDS	WZD@0249D8	31FD8	Set_Music_Volume__STUB	MATCH	WZD s038p04	MoX/src/SOUND.c	929	F:\WLIBS\sound\sound.c	Set_Music_Volume	recovered	8c13d5d	src/WLIBS/sound/sound.c	860
+WIZARDS	WZD@024A20	32020	Get_Music_Volume__STUB	MATCH	WZD s038p05	MoX/src/SOUND.c	946	F:\WLIBS\sound\sound.c	Get_Music_Volume	recovered	8c13d5d	src/WLIBS/sound/sound.c	871
+WIZARDS	WZD@024A57	32057	Stop_All_Sounds__STUB	MATCH	WZD s038p06	MoX/src/SOUND.c	963	F:\WLIBS\sound\sound.c	Stop_All_Sounds	recovered	8c13d5d	src/WLIBS/sound/sound.c	579
+WIZARDS	WZD@024AEF	320EF	Stop_Music__STUB	MATCH	WZD s038p08	MoX/src/SOUND.c	1030	F:\WLIBS\sound\sound.c	Stop_Music	recovered	8c13d5d	src/WLIBS/sound/sound.c	842
+WIZARDS	WZD@024B6C	3216C	Audio_Uninit__STUB	MATCH	WZD s038p09	MoX/src/SOUND.c	1086	F:\WLIBS\sound\sound.c	Audio_Uninit	recovered	8c13d5d	src/WLIBS/sound/sound.c	381
+WIZARDS	WZD@00D80A	1AE0A	Get_Current_Normal_Color	LINEAGE	WZD s017p54	MoX/src/Fonts.c	1713	E:\WLIBS\fonts\fonts.c	Get_Current_Font_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1029
+WIZARDS	WZD@015C35	23235	Draw_File_Animation	LINEAGE	WZD s030p36	MoX/src/FLIC_Draw.c	2787	F:\WLIBS\animate\file_ani.c	Draw_File_Animation	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	141
+WIZARDS	WZD@017494	24A94	Mask_Bitmap_Pixels_Inverse	LINEAGE	WZD s033p11	MoX/src/FLIC_Draw.c	4203	animate\shear.asm	Mask_Bitmap_Pixels_Inverse	none			
+WIZARDS	WZD@018E4F	2644F	Draw_Mouse_Off_Page_	LINEAGE	WZD s035p40	MoX/src/Mouse.c	860	mouse\mouse2.asm	Draw_Mouse_Off_Page_Buffer	none			
+WIZARDS	WZD@01C3FF	299FF	Input_Box_Popup	LINEAGE	WZD s036p31	MoX/src/Input.c	2939	F:\WLIBS\fields\fields.c	Input_String	recovered	8c13d5d	src/WLIBS/fields/fields.c	1945
+WIZARDS	WZD@01C841	29E41	Setup_Input_Box_Popup	LINEAGE	WZD s036p32	MoX/src/Input.c	3418	F:\WLIBS\fields\fields.c	Get_Input_String	recovered	8c13d5d	src/WLIBS/fields/fields.c	2325
+WIZARDS	WZD@01CC21	2A221	Draw_Input_Box_Popup	LINEAGE	WZD s036p33	MoX/src/Input.c	3769	F:\WLIBS\fields\fields.c	Display_Input_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	2207
+WIZARDS	WZD@0D04A1	D7911	Selection_Box_Coords	LINEAGE	WZD o149p09	MoX/src/GENDRAW.c	1031	F:\WLIBS\fields\fields.c	Print_String_Fields	recovered	8c13d5d	src/WLIBS/fields/fields.c	4621
+WIZARDS	WZD@004B32	12132	getch	review: check failed				F:\WLIBS\keybdjoy\key.c	getch	recovered	8c13d5d	src/WLIBS/keybdjoy/key.c	130
+WIZARDS	WZD@006CCF	142CF	Screen_Control	review: analogue	WZD s001p02	MoM/src/MOM_SCR.c	160	L:\MOX\MOX2.C	Screen_Control	recovered	8c13d5d	src/MOX/MOX2.C	254
+WIZARDS	WZD@006F96	14596	Get_Weighted_Choice	review: analogue	WZD s001p07	MoX/src/random.c	63	D:\MOX\OTHERS\KEN.C	Get_Weighted_Choice	routine-differs	08439ff	trials/t73_ken.c	157
+WIZARDS	WZD@00702B	1462B	Get_Weighted_Choice_Long	review: analogue	WZD s001p08	MoX/src/random.c	122	D:\MOX\OTHERS\KEN.C	Get_Weighted_Choice_Long	routine-identical	08439ff	trials/t73_ken.c	189
+WIZARDS	WZD@0070F5	146F5	Get_Weighted_Best_Choice	review: analogue	WZD s001p09	MoX/src/random.c	187	D:\MOX\OTHERS\KEN.C	Get_Weighted_Best_Choice	routine-identical	08439ff	trials/t73_ken.c	220
+WIZARDS	WZD@007159	14759	Get_Weighted_Choice_Best_Long	review: analogue	WZD s001p10	MoX/src/random.c	226	D:\MOX\OTHERS\KEN.C	Get_Weighted_Choice_Best_Long	routine-identical	08439ff	trials/t73_ken.c	242
+WIZARDS	WZD@007246	14846	Mark_Time	review: analogue	WZD s002p01	MoX/src/Timer.c	38	timer\timer.asm	Mark_Time	none			
+WIZARDS	WZD@00726C	1486C	Release_Time	review: analogue	WZD s002p03	MoX/src/Timer.c	78	timer\timer.asm	Release_Time	none			
+WIZARDS	WZD@007396	14996	LOF	review: check failed	WZD s003p05	MoX/src/DOS.c	189	F:\WLIBS\dos\dos.c	LOF	recovered	8c13d5d	src/WLIBS/dos/dos.c	81
+WIZARDS	WZD@0074B0	14AB0	DIR	review: check failed	WZD s004p01	MoX/src/DOS.c	234	F:\WLIBS\dos\dos.c	DIR	recovered	8c13d5d	src/WLIBS/dos/dos.c	16
+WIZARDS	WZD@007689	14C89	Exit_With_Message	review: check failed	WZD s005p02	MoX/src/EXIT.c	103	F:\WLIBS\dos\exit.c	Exit_With_Message	recovered	8c13d5d	src/WLIBS/dos/exit.c	13
+WIZARDS	WZD@0076B5	14CB5	Exit_With_Value	review: check failed				F:\WLIBS\dos\exit.c	Exit_With_Value	recovered	8c13d5d	src/WLIBS/dos/exit.c	20
+WIZARDS	WZD@007795	14D95	Check_Free	review: check failed				F:\WLIBS\allocate\allocate.c	Check_Free	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	257
+WIZARDS	WZD@007C2E	1522E	Allocate_Space_No_Header	review: check failed	WZD s008p08	MoX/src/Allocate.c	380	F:\WLIBS\allocate\allocate.c	Allocate_Space_No_Header	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	319
+WIZARDS	WZD@007D1E	1531E	Allocate_First_Block	review: check failed	WZD s008p12	MoX/src/Allocate.c	433	F:\WLIBS\allocate\allocate.c	Allocate_First_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	104
+WIZARDS	WZD@007E1C	1541C	Allocate_Next_Block	review: check failed	WZD s008p14	MoX/src/Allocate.c	500	F:\WLIBS\allocate\allocate.c	Allocate_Next_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	124
+WIZARDS	WZD@007EED	154ED	Get_Free_Blocks	review: ReMoM guess	WZD s008p15	MoX/src/Allocate.c	547	F:\WLIBS\allocate\allocate.c	Get_Remaining_Block_Space	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	459
+WIZARDS	WZD@007F93	15593	Allocation_Error	review: check failed	WZD s008p19	MoX/src/Allocate.c	557	F:\WLIBS\allocate\allocate.c	Allocation_Error	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	191
+WIZARDS	WZD@008777	15D77	LBX_Load_Library_Data	review: check failed	WZD s010p11	MoX/src/LBX_Load.c	390	F:\WLIBS\lbx\farload.c	Farload_Data	recovered	8c13d5d	src/WLIBS/lbx/farload.c	89
+WIZARDS	WZD@008C3F	1623F	LBX_Load_Data_Static	review: block comment	WZD s010p12	MoX/src/LBX_Load.c	648	F:\WLIBS\lbx\farload.c	Farload_Data_Static	recovered	8c13d5d	src/WLIBS/lbx/farload.c	116
+WIZARDS	WZD@00B091	18691	Init_Drivers	review: check failed	WZD s014p01	MoM/src/Init.c	39	F:\WLIBS\init\init.c	Init_Drivers	recovered	8c13d5d	src/WLIBS/init/init.c	16
+WIZARDS	WZD@00B2C4	188C4	Clipped_Fill	review: check failed	WZD s014p06	MoX/src/Graphics.c	103	F:\WLIBS\graphics\graphics.c	Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	66
+WIZARDS	WZD@00B3CF	189CF	Clipped_Line_Base	review: check failed	WZD s014p10	MoX/src/Graphics.c	177	F:\WLIBS\graphics\line.c	Clip_Line	recovered	8c13d5d	src/WLIBS/graphics/line.c	244
+WIZARDS	WZD@00B3CF	189CF	Clipped_Line_Base	review: check failed	WZD s014p10	MoX/src/Graphics.c	177	F:\WLIBS\memory\strings.c	Swap_Short	recovered	8c13d5d	src/WLIBS/memory/strings.c	81
+WIZARDS	WZD@00B695	18C95	UU_Interlaced_Fill	review: check failed	WZD s014p11	MoX/src/Graphics.c	462	F:\WLIBS\graphics\graphics.c	Interlaced_Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	155
+WIZARDS	WZD@00DD64	1B364	Print_To_Bitmap_Far	review: check failed	WZD s017p66	MoX/src/Fonts.c	2114	E:\WLIBS\fonts\fonts.c	Print_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1305
+WIZARDS	WZD@00F480	1CA80	NX_VGA_LoadDAC	review: check failed	WZD s020p10	MoX/src/Fonts.c	3132	F:\WLIBS\palette\palette.c	Set_Palette_Colors	recovered	8c13d5d	src/WLIBS/palette/palette.c	36
+WIZARDS	WZD@00F733	1CD33	NX_VGA_CreateHues	review: check failed	WZD s020p14	MoX/src/Fonts.c	3378	F:\WLIBS\palette\palette.c	Set_Palette_Gradient	recovered	8c13d5d	src/WLIBS/palette/palette.c	106
+WIZARDS	WZD@00FFA8	1D5A8	Random	review: check failed	WZD s022p08	MoX/src/random.c	328	F:\WLIBS\special\random.c	Random	recovered	8c13d5d	src/WLIBS/special/random.c	54
+WIZARDS	WZD@0102E1	1D8E1	Swap_Short	review: sources disagree	WZD s022p20	MoX/src/Util.c	554	F:\WLIBS\memory\strings.c	Swap	recovered	8c13d5d	src/WLIBS/memory/strings.c	69
+WIZARDS	WZD@011317	1E917	Screen_Picture_Capture	review: check failed	WZD s024p07	MoX/src/capture.c	339	F:\WLIBS\flicplay\capture.c	Screen_Flic_Capture	recovered	8c13d5d	src/WLIBS/flicplay/capture.c	361
+WIZARDS	WZD@013913	20F13	Draw	review: check failed	WZD s030p11	MoX/src/FLIC_Draw.c	969	F:\WLIBS\animate\animate.c	Draw	recovered	8c13d5d	src/WLIBS/animate/animate.c	210
+WIZARDS	WZD@013BBB	211BB	Draw_Picture_To_Bitmap	review: check failed	WZD s030p13	MoX/src/FLIC_Draw.c	1188	F:\WLIBS\animate\bitmap.c	Draw_Picture_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1388
+WIZARDS	WZD@013D2C	2132C	Set_Animation_Frame	review: sources disagree	WZD s030p14	MoX/src/FLIC_Draw.c	1266	F:\WLIBS\animate\animate.c	Set_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/animate.c	1035
+WIZARDS	WZD@013D2C	2132C	Set_Animation_Frame	review: sources disagree	WZD s030p14	MoX/src/FLIC_Draw.c	1266	F:\WLIBS\animate\file_ani.c	Set_File_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	669
+WIZARDS	WZD@013DFC	213FC	Draw_Bitmap_Rotated	review: check failed	WZD s030p20	MoX/src/FLIC_Draw.c	1338	F:\WLIBS\animate\bitmap.c	Draw_Bitmap_Rotated	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1692
+WIZARDS	WZD@015438	22A38	Clipped_Copy_Bitmap	review: block comment	WZD s030p26	MoX/src/FLIC_Draw.c	2261	F:\WLIBS\animate\clipped.c	Clipped_Draw_Bitmap_Sprite	recovered	8c13d5d	src/WLIBS/animate/clipped.c	11
+WIZARDS	WZD@015438	22A38	Clipped_Copy_Bitmap	review: block comment	WZD s030p26	MoX/src/FLIC_Draw.c	2261	animate\draw.asm	Color_Stream_Copy	none			
+WIZARDS	WZD@015438	22A38	Clipped_Copy_Bitmap	review: sources disagree	WZD s030p26	MoX/src/FLIC_Draw.c	2261	F:\WLIBS\animate\bitmap.c	Copy_Bitmap_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	387
+WIZARDS	WZD@015438	22A38	Clipped_Copy_Bitmap	review: block comment	WZD s030p26	MoX/src/FLIC_Draw.c	2261	animate\draw.asm	Draw_Bitmap_Sprite	none			
+WIZARDS	WZD@015438	22A38	Clipped_Copy_Bitmap	review: sources disagree	WZD s030p26	MoX/src/FLIC_Draw.c	2261	F:\WLIBS\animate\bitmap.c	Mask_Out_Bitmap_With_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1089
+WIZARDS	WZD@015708	22D08	Transparent_Color_Range	review: ReMoM guess	WZD s030p28	MoX/src/FLIC_Draw.c	2512	F:\WLIBS\animate\bitmap.c	Mask_Out_Colors	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1278
+WIZARDS	WZD@015FEC	235EC	Outline_Bitmap_Pixels	review: sources disagree	WZD s030p42	MoX/src/FLIC_Draw.c	2964	F:\WLIBS\animate\bitmap.c	Outline_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	624
+WIZARDS	WZD@015FEC	235EC	Outline_Bitmap_Pixels	review: sources disagree	WZD s030p42	MoX/src/FLIC_Draw.c	2964	animate\shear.asm	Outline_Bitmap_Pixels	none			
+WIZARDS	WZD@0160C6	236C6	Outline_Bitmap_Pixels_No_Glass	review: sources disagree	WZD s030p43	MoX/src/FLIC_Draw.c	3066	F:\WLIBS\animate\bitmap.c	Outline_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	624
+WIZARDS	WZD@0160C6	236C6	Outline_Bitmap_Pixels_No_Glass	review: sources disagree	WZD s030p43	MoX/src/FLIC_Draw.c	3066	animate\shear.asm	Outline_Bitmap_Pixels_No_Glass	none			
+WIZARDS	WZD@017494	24A94	Mask_Bitmap_Pixels_Inverse	review: sources disagree	WZD s033p11	MoX/src/FLIC_Draw.c	4203	animate\draw.asm	Color_Stream_Copy	none			
+WIZARDS	WZD@017867	24E67	Inverse_Gray_Scale_Bitmap	review: not one-to-one	WZD s033p17	MoX/src/FLIC_Draw.c	4495	F:\WLIBS\animate\bitmap.c	Gray_Scale_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1348
+WIZARDS	WZD@01856B	25B6B	Keyboard_Status	review: check failed	WZD s035p16	MoX/src/Keyboard.c	33	F:\WLIBS\keybdjoy\key.c	Keyboard_Status	recovered	8c13d5d	src/WLIBS/keybdjoy/key.c	58
+WIZARDS	WZD@01BF2B	2952B	Read_Character	review: check failed	WZD s036p27	MoX/src/Input.c	2636	F:\WLIBS\fields\fields.c	Read_Character	recovered	8c13d5d	src/WLIBS/fields/fields.c	1341
+WIZARDS	WZD@01C3FF	299FF	Input_Box_Popup	review: analogue	WZD s036p31	MoX/src/Input.c	2939	D:\MOX\OTHERS\NAMESTAR.C	Input_Box_Popup	routine-identical	08439ff	trials/t81_namestar.c	193
+WIZARDS	WZD@01C841	29E41	Setup_Input_Box_Popup	review: analogue	WZD s036p32	MoX/src/Input.c	3418	D:\MOX\OTHERS\NAMESTAR.C	Input_Box_Popup	routine-identical	08439ff	trials/t81_namestar.c	193
+WIZARDS	WZD@01CC21	2A221	Draw_Input_Box_Popup	review: analogue	WZD s036p33	MoX/src/Input.c	3769	D:\MOX\OTHERS\NAMESTAR.C	Draw_Input_Box_Popup	routine-identical	08439ff	trials/t81_namestar.c	108
+WIZARDS	WZD@01D1D7	2A7D7	Add_Continuous_String_Input_Field	review: check failed	WZD s036p35	MoX/src/Fields.c	740	F:\WLIBS\fields\fields.c	Add_Continuous_String_Input_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1842
+WIZARDS	WZD@01E316	2B916	Add_Scroll_Field_Far	review: block comment	WZD s036p53	MoX/src/Fields.c	1332	F:\WLIBS\fields\fields.c	Add_Scroll_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1668
+WIZARDS	WZD@01FB6F	2D16F	Init_Mouse_Keyboard	review: check failed	WZD s036p65	MoX/src/Input.c	3931	F:\WLIBS\fields\fields.c	Init_Mouse_Keyboard	recovered	8c13d5d	src/WLIBS/fields/fields.c	2644
+WIZARDS	WZD@02252B	2FB2B	Invoke_Auto_Function	review: unresolved	WZD s36p81	MoX/src/Fields.c	3792	fields		none			
+WIZARDS	WZD@0225C1	2FBC1	Toggle_Pages	review: check failed	WZD s036p85	MoX/src/Input.c	4112	F:\WLIBS\video\video.c	Toggle_Pages	recovered	8c13d5d	src/WLIBS/video/video.c	480
+WIZARDS	WZD@023FD3	315D3	Audio_Init__WIP	review: check failed	WZD s038p02	MoX/src/SOUND.c	297	F:\WLIBS\sound\sound.c	Audio_Init	recovered	8c13d5d	src/WLIBS/sound/sound.c	307
+WIZARDS	WZD@023FD3	315D3	Audio_Init__WIP	review: call graph	WZD s038p02	MoX/src/SOUND.c	297	F:\WLIBS\fonts\sysfont.c	Load_System_Font	recovered	8c13d5d	src/WLIBS/fonts/sysfont.c	332
+WIZARDS	WZD@024D5D	3235D	Audio_Error__STUB	review: call graph	WZD s038p12	MoX/src/SOUND.c	1225	F:\WLIBS\sound\lbx.c	LBX_readRecord	recovered	8c13d5d	src/WLIBS/sound/lbx.c	62
+WIZARDS	WZD@03C421	496E1	City_Screen_Add_Fields__WIP	review: analogue	WZD o054p04	MoM/src/CityScr.c	1438	D:\MOX\OTHERS\COLONY.C	Add_Fields	routine-identical	08439ff	trials/t75_colony.c	2942
+WIZARDS	WZD@03C421	496E1	City_Screen_Add_Fields__WIP	review: analogue	WZD o054p04	MoM/src/CityScr.c	1438	D:\MOX\OTHERS\COLONY.C	Add_Job_Fields	routine-identical	08439ff	trials/t75_colony.c	1842
+WIZARDS	WZD@03C421	496E1	City_Screen_Add_Fields__WIP	review: analogue	WZD o054p04	MoM/src/CityScr.c	1438	D:\MOX\OTHERS\COLONY.C	Add_Move_Colonist_Job_Field_For	routine-identical	08439ff	trials/t75_colony.c	1854
+WIZARDS	WZD@03C421	496E1	City_Screen_Add_Fields__WIP	review: analogue	WZD o054p04	MoM/src/CityScr.c	1438	D:\MOX\OTHERS\COLONY.C	Add_Screen_Fields	routine-identical	08439ff	trials/t75_colony.c	2883
+WIZARDS	WZD@03C507	497C7	Cityscape_Add_Fields	review: analogue	WZD o054p05	MoM/src/CityScr.c	1492	D:\MOX\OTHERS\COLONY.C	Add_Screen_Fields	routine-identical	08439ff	trials/t75_colony.c	2883
+WIZARDS	WZD@03C507	497C7	Cityscape_Add_Fields	review: analogue	WZD o054p05	MoM/src/CityScr.c	1492	D:\MOX\OTHERS\COLONY.C	N_Bldgs	routine-identical	08439ff	trials/t75_colony.c	547
+WIZARDS	WZD@03CC78	49F38	City_Screen_Allocate_First_Block	review: check failed	WZD o054p14	MoM/src/CityScr.c	1882	F:\WLIBS\allocate\allocate.c	Allocate_First_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	104
+WIZARDS	WZD@03CCCF	49F8F	Draw_Building_Picture_To_Bitmap	review: analogue	WZD o054p15	MoM/src/CityScr.c	1904	D:\MOX\OTHERS\HAROLD.C	Get_Picture_Actual_Size	routine-identical	08439ff	trials/t66_harold.c	1377
+WIZARDS	WZD@03CCCF	49F8F	Draw_Building_Picture_To_Bitmap	review: analogue	WZD o054p15	MoM/src/CityScr.c	1904	D:\MOX\OTHERS\CMBTDRW1.C	Get_Ship_Anim_Dimensions	routine-identical	08439ff	trials/t140_cmbtdrw1.c	1773
+WIZARDS	WZD@03CCCF	49F8F	Draw_Building_Picture_To_Bitmap	review: analogue	WZD o054p15	MoM/src/CityScr.c	1904	D:\MOX\OTHERS\MAINSCR.C	Get_Star_Anim_Dimension	routine-identical	08439ff	trials/t99_mainscr.c	2408
+WIZARDS	WZD@03CF93	4A253	City_Can_Buy_Product	review: analogue	WZD o054p16	MoM/src/CityScr.c	2096	D:\MOX\OTHERS\COLCALC.C	Colony_Can_Afford_To_Buy_Product	routine-identical	08439ff	trials/t77_colcalc.c	2418
+WIZARDS	WZD@03CF93	4A253	City_Can_Buy_Product	review: analogue	WZD o054p16	MoM/src/CityScr.c	2096	D:\MOX\OTHERS\COLONY.C	Colony_Can_Buy_Product_0	routine-differs	08439ff	trials/t75_colony.c	2874
+WIZARDS	WZD@03E4F9	4B489	Change_City_Ownership	review: analogue	WZD o055p06	MoM/src/City_ovr55.c	752	D:\MOX\OTHERS\INVASION.C	Change_Colony_Ownership	routine-differs	08439ff	trials/t118_invasion.c	721
+WIZARDS	WZD@03E6F2	4B682	Apply_Damage_To_City	review: analogue	WZD o055p07	MoM/src/City_ovr55.c	862	D:\MOX\OTHERS\CMBTFIRE.C	Apply_Damage_To_Planet	routine-differs	08439ff	trials/t121_cmbtfire.c	992
+WIZARDS	WZD@03EA6C	4B9FC	City_Remove_Building	review: analogue	WZD o055p12	MoM/src/City_ovr55.c	1054	L:\MOX\ERICNET.C	Remove_Building	routine-identical	08439ff	trials/t76_ericnet.c	492
+WIZARDS	WZD@03EF23	4BEB3	City_Sell_Building_Value	review: analogue	WZD o055p18	MoM/src/City_ovr55.c	1394	D:\MOX\OTHERS\MAINTAIN.C	Building_Worth	routine-identical	08439ff	trials/t87_maintain.c	157
+WIZARDS	WZD@03F007	4BF97	City_Cost_To_Buy_Product	review: analogue	WZD o055p21	MoM/src/City_ovr55.c	1469	D:\MOX\OTHERS\COLCALC.C	Colony_Cost_To_Buy_Product	routine-identical	08439ff	trials/t77_colcalc.c	2404
+WIZARDS	WZD@0401DF	4D16F	City_Screen_Add_Fields_Population_Row	review: analogue	WZD o055p31	MoM/src/City_ovr55.c	2229	D:\MOX\OTHERS\COLONY.C	Add_Job_Fields	routine-identical	08439ff	trials/t75_colony.c	1842
+WIZARDS	WZD@0401DF	4D16F	City_Screen_Add_Fields_Population_Row	review: analogue	WZD o055p31	MoM/src/City_ovr55.c	2229	D:\MOX\OTHERS\COLONY.C	Add_Move_Colonist_Job_Field_For	routine-identical	08439ff	trials/t75_colony.c	1854
+WIZARDS	WZD@041D9F	4EAAF	Production_Screen_Allocate_First_Block	review: check failed	WZD o056p03	MoM/src/ProdScr.c	491	F:\WLIBS\allocate\allocate.c	Allocate_First_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	104
+WIZARDS	WZD@0424B4	4F1C4	Calculate_Product_Array	review: analogue	WZD o056p08	MoM/src/ProdScr.c	881	D:\MOX\OTHERS\COLBLDG.C	Calculate_Building_Array	routine-identical	08439ff	trials/t95_colbldg.c	573
+WIZARDS	WZD@042C28	4F938	City_N_Turns_To_Produce	review: analogue	WZD o056p11	MoM/src/ProdScr.c	1331	D:\MOX\OTHERS\COLCALC.C	Colony_N_Turns_To_Produce	routine-differs	08439ff	trials/t77_colcalc.c	2346
+WIZARDS	WZD@042F20	4FB60	Main_Screen	review: analogue	WZD o057p01	MoM/src/MainScr.c	821	D:\MOX\OTHERS\MAINSCR.C	Main_Screen	routine-differs	08439ff	trials/t99_mainscr.c	2581
+WIZARDS	WZD@045064	519D4	Play_Background_Music	review: analogue	WZD o058p07	MoM/src/MainScr.c	2843	D:\MOX\JIM.C	Play_Background_Music	routine-identical	08439ff	trials/t72_jim.c	196
+WIZARDS	WZD@045A73	523B3	Dismiss_Unit	review: analogue	WZD o059p15	MoM/src/WZD_o059.c	528	D:\MOX\OTHERS\OFFICER.C	Dismiss_Officer	routine-identical	08439ff	trials/t78_officer.c	3698
+WIZARDS	WZD@046070	52970	Delete_Dead_Units	review: analogue	WZD o060p01	MoM/src/NEXTTURN.c	205	D:\MOX\OTHERS\SHIPSTAK.C	Remove_Non_Detected_Ships	routine-differs	08439ff	trials/t84_shipstak.c	298
+WIZARDS	WZD@046755	53055	All_AI_Players_Contacted	review: analogue	WZD o060p07	MoM/src/NEXTTURN.c	605	D:\MOX\OTHERS\CONTACT.C	Compute_Contacts	routine-differs	08439ff	trials/t51_contact.c	51
+WIZARDS	WZD@0485E9	54E29	Select_Unit_Stack	review: analogue	WZD o062p02	MoM/src/MainScr.c	2996	D:\MOX\OTHERS\SHIPSTAK.C	Find_Ship_Stacks	routine-identical	08439ff	trials/t84_shipstak.c	119
+WIZARDS	WZD@04BE79	58549	CityList_Add_List_Fields	review: analogue	WZD o065p07	MoM/src/CityList.c	696	D:\MOX\OTHERS\COLSUM.C	Add_Fields	routine-differs	08439ff	trials/t102_colsum.c	429
+WIZARDS	WZD@04E4C0	5A8C0	Center_Map	review: analogue	WZD o068p01	MoM/src/MainScr_Maps.c	1123	D:\MOX\OTHERS\MAINSCR.C	Center_Map	routine-identical	08439ff	trials/t99_mainscr.c	752
+WIZARDS	WZD@04E9B0	5ADB0	Set_Square_Explored_Flags	review: analogue	WZD o068p06	MoM/src/MainScr_Maps.c	1503	D:\MOX\OTHERS\PLNTSUM.C	Set_Planet_Explored_Flags	routine-identical	08439ff	trials/t92_plntsum.c	1404
+WIZARDS	WZD@050F0A	5D20A	Spell_Casting_Screen_Assign_Mouse_Images	review: analogue	WZD o070p14	MoM/src/SCastScr.c	1004	D:\MOX\OTHERS\COMBAT1.C	Assign_Mouse_Images	routine-differs	08439ff	trials/t124_combat1.c	1906
+WIZARDS	WZD@05BCC9	67599	Change_City_Name_Popup	review: analogue	WZD o077p06	MoM/src/Outpost.c	602	D:\MOX\OTHERS\MAINSCR.C	Change_Home_Star_Name	routine-identical	08439ff	trials/t99_mainscr.c	775
+WIZARDS	WZD@05BCC9	67599	Change_City_Name_Popup	review: analogue	WZD o077p06	MoM/src/Outpost.c	602	D:\MOX\OTHERS\NAMESTAR.C	Change_Home_Star_Name_Popup	routine-identical	08439ff	trials/t81_namestar.c	316
+WIZARDS	WZD@05F7A0	6AD60	Determine_Event	review: analogue	WZD o080p01	MoM/src/EVENTS.c	225	D:\MOX\EVENTS.C	Determine_Event	routine-differs	08439ff	trials/t96_events.c	1314
+WIZARDS	WZD@0600E7	6B6A7	Event_Twiddle	review: analogue	WZD o080p02	MoM/src/EVENTS.c	678	D:\MOX\EVENTS.C	Event_Twiddle	routine-differs	08439ff	trials/t96_events.c	441
+WIZARDS	WZD@06118C	6C6AC	Get_Event_Message	review: analogue	WZD o081p02	MoM/src/EVENTS.c	1526	D:\MOX\EVENTS.C	Get_Event_Message	routine-differs	08439ff	trials/t96_events.c	1072
+WIZARDS	WZD@061475	6C995	Get_Event_Victim	review: analogue	WZD o081p03	MoM/src/EVENTS.c	1724	D:\MOX\EVENTS.C	Get_Event_Victim	routine-identical	08439ff	trials/t96_events.c	1638
+WIZARDS	WZD@0615C4	6CAE4	Pick_Random_City	review: analogue	WZD o081p04	MoM/src/EVENTS.c	1805	D:\MOX\EVENTS.C	Pick_Random_Colony_No_Outpost	routine-identical	08439ff	trials/t96_events.c	2272
+WIZARDS	WZD@062B9B	6DFDB	An	review: analogue	WZD o083p09	MoM/src/Lair.c	825	D:\MOX\DIP-SCRN.C	An	routine-identical	08439ff	trials/t109_dip-scrn.c	3405
+WIZARDS	WZD@063B23	6EE03	Get_Main_Diplomacy_Choices	review: analogue	WZD o084p05	MoM/src/DIPLOMAC.c	923	D:\MOX\DIP-SCRN.C	Get_Main_Diplomacy_Choices	routine-identical	08439ff	trials/t109_dip-scrn.c	669
+WIZARDS	WZD@063CC5	6EFA5	Diplomacy_Propose_Treaty__WIP	review: analogue	WZD o084p06	MoM/src/DIPLOMAC.c	1069	D:\MOX\DIP-SCRN.C	Diplomacy_Propose_Treaty	routine-identical	08439ff	trials/t109_dip-scrn.c	881
+WIZARDS	WZD@06423A	6F51A	Diplomacy_Display_Response	review: analogue	WZD o084p08	MoM/src/DIPLOMAC.c	1584	D:\MOX\DIP-SCRN.C	Diplomacy_Display_Response	routine-identical	08439ff	trials/t109_dip-scrn.c	1542
+WIZARDS	WZD@0643DB	6F6BB	Diplomacy_Ask_For_Sweetener	review: analogue	WZD o084p09	MoM/src/DIPLOMAC.c	1771	D:\MOX\DIP-SCRN.C	Diplomacy_Need_Better_Offer	routine-identical	08439ff	trials/t109_dip-scrn.c	1618
+WIZARDS	WZD@0646A2	6F982	Diplomacy_Break_Treaty	review: analogue	WZD o084p11	MoM/src/DIPLOMAC.c	1968	D:\MOX\DIP-SCRN.C	Diplomacy_Break_Treaty	routine-identical	08439ff	trials/t109_dip-scrn.c	955
+WIZARDS	WZD@064A7C	6FD5C	Start_Diplomacy_Music	review: analogue	WZD o084p12	MoM/src/DIPLOMAC.c	2235	D:\MOX\DIP-SCRN.C	Start_Diplomacy_Music	routine-identical	08439ff	trials/t109_dip-scrn.c	3072
+WIZARDS	WZD@065006	702E6	Diplomacy_Screen_Fade_In	review: analogue	WZD o084p17	MoM/src/DIPLOMAC.c	2722	D:\MOX\DIP-SCRN.C	Diplomacy_Fade_In	routine-identical	08439ff	trials/t109_dip-scrn.c	842
+WIZARDS	WZD@0650B2	70392	Invader_Army_Strength_Comparison	review: analogue	WZD o084p19	MoM/src/DIPLOMAC.c	2789	D:\MOX\DIPLOMAC.C	Fleet_Strength_Comparison	routine-identical	08439ff	trials/t123_diplomac.c	1035
+WIZARDS	WZD@06551B	705FB	Diplomacy_Growth	review: analogue	WZD o085p02	MoM/src/DIPLOMAC.c	2964	D:\MOX\DIPLOMAC.C	Diplomacy_Growth	routine-differs	08439ff	trials/t123_diplomac.c	345
+WIZARDS	WZD@065A1E	70AFE	Diplomacy_Test	review: analogue	WZD o085p04	MoM/src/DIPLOMAC.c	3233	D:\MOX\DIPLOMAC.C	Diplomacy_Test	routine-differs	08439ff	trials/t123_diplomac.c	2106
+WIZARDS	WZD@065BFA	70CDA	Find_Worst_Modifier	review: analogue	WZD o085p05	MoM/src/DIPLOMAC.c	3409	D:\MOX\DIPLOMAC.C	Find_Worst_Modifier	routine-identical	08439ff	trials/t123_diplomac.c	1355
+WIZARDS	WZD@065C47	70D27	Limit_Treaty_Modifiers	review: analogue	WZD o085p06	MoM/src/DIPLOMAC.c	3452	D:\MOX\DIPLOMAC.C	Limit_Treaty_Modifiers	routine-identical	08439ff	trials/t123_diplomac.c	1253
+WIZARDS	WZD@065D6B	70E4B	Start_Treaty	review: analogue	WZD o085p09	MoM/src/DIPLOMAC.c	3534	D:\MOX\DIPLOMAC.C	Start_Treaty	routine-identical	08439ff	trials/t123_diplomac.c	1754
+WIZARDS	WZD@065DE2	70EC2	Declare_Peace	review: analogue	WZD o085p10	MoM/src/DIPLOMAC.c	3572	D:\MOX\DIPLOMAC.C	Declare_Peace	routine-differs	08439ff	trials/t123_diplomac.c	1782
+WIZARDS	WZD@065F28	71008	Adjust_Diplomat_Modifiers	review: analogue	WZD o085p11	MoM/src/DIPLOMAC.c	3650	D:\MOX\DIPLOMAC.C	Adjust_Diplomat_Modifiers	routine-identical	08439ff	trials/t123_diplomac.c	1774
+WIZARDS	WZD@065F71	71051	Change_Relations	review: analogue	WZD o085p12	MoM/src/DIPLOMAC.c	3709	D:\MOX\DIPLOMAC.C	Change_Relations	routine-differs	08439ff	trials/t123_diplomac.c	454
+WIZARDS	WZD@06652C	7160C	Declare_War	review: analogue	WZD o085p13	MoM/src/DIPLOMAC.c	3994	D:\MOX\DIPLOMAC.C	Declare_War	routine-identical	08439ff	trials/t123_diplomac.c	1371
+WIZARDS	WZD@066736	71816	Break_Treaties	review: analogue	WZD o085p14	MoM/src/DIPLOMAC.c	4071	D:\MOX\DIPLOMAC.C	Break_Treaties	routine-identical	08439ff	trials/t123_diplomac.c	1421
+WIZARDS	WZD@067690	72690	Npc_Diplomacy_Screen	review: analogue	WZD o086p01	MoM/src/DIPLOMAC.c	4786	D:\MOX\DIP-SCRN.C	Npc_Diplomacy_Screen	routine-identical	08439ff	trials/t109_dip-scrn.c	1923
+WIZARDS	WZD@067A20	72A20	NPC_To_NPC_Treaty_Negotiations	review: analogue	WZD o086p02	MoM/src/DIPLOMAC.c	5154	D:\MOX\NPCDIPLO.C	NPC_To_NPC_Treaty_Negotiations	routine-differs	08439ff	trials/t142_npcdiplo.c	160
+WIZARDS	WZD@0682D9	732D9	Get_Diplomacy_Statement	review: analogue	WZD o086p05	MoM/src/DIPLOMAC.c	5443	D:\MOX\DIP-SCRN.C	Get_Diplomacy_Statement	routine-differs	08439ff	trials/t109_dip-scrn.c	3188
+WIZARDS	WZD@0687F0	736D0	Determine_First_Contacts	review: analogue	WZD o087p01	MoM/src/DIPLOMAC.c	5840	D:\MOX\DIPLOMAC.C	Determine_First_Contacts	routine-differs	08439ff	trials/t123_diplomac.c	1273
+WIZARDS	WZD@06885B	7373B	NPC_To_Human_Diplomacy	review: analogue	WZD o087p02	MoM/src/DIPLOMAC.c	5862	D:\MOX\NPCDIPLO.C	NPC_To_Human_Diplomacy	routine-identical	08439ff	trials/t142_npcdiplo.c	531
+WIZARDS	WZD@06903C	73F1C	NPC_Required_Alliances	review: analogue	WZD o087p05	MoM/src/DIPLOMAC.c	6204	D:\MOX\NPCDIPLO.C	NPC_Required_Alliances	routine-identical	08439ff	trials/t142_npcdiplo.c	512
+WIZARDS	WZD@0690DF	73FBF	Resolve_Delayed_Diplomacy_Orders	review: analogue	WZD o087p06	MoM/src/DIPLOMAC.c	6243	D:\MOX\DIP-SCRN.C	Resolve_Delayed_Diplomacy_Orders	routine-identical	08439ff	trials/t109_dip-scrn.c	4201
+WIZARDS	WZD@06948F	7436F	End_Of_Turn_Diplomacy_Adjustments	review: analogue	WZD o087p09	MoM/src/DIPLOMAC.c	6404	D:\MOX\DIPLOMAC.C	End_Of_Turn_Diplomacy_Adjustments	routine-identical	08439ff	trials/t123_diplomac.c	291
+WIZARDS	WZD@069CE8	74B68	Modifier_Diplomacy_Adjustments	review: analogue	WZD o088p03	MoM/src/DIPLOMAC.c	6840	D:\MOX\DIPLOMAC.C	Modifier_Diplomacy_Adjustments	routine-differs	08439ff	trials/t123_diplomac.c	1322
+WIZARDS	WZD@06B110	75EB0	Combat_Screen	review: analogue	WZD o090p01	MoM/src/Combat.c	1417	D:\MOX\OTHERS\COMBINIT.C	Combat_Screen	routine-identical	08439ff	trials/t116_combinit.c	394
+WIZARDS	WZD@06B110	75EB0	Combat_Screen	review: analogue	WZD o090p01	MoM/src/Combat.c	1417	D:\MOX\OTHERS\COMBINIT.C	Tactical_Combat	routine-differs	08439ff	trials/t116_combinit.c	434
+WIZARDS	WZD@06D18C	77D9C	Switch_Active_Battle_Unit	review: analogue	WZD o091p05	MoM/src/Combat.c	2790	D:\MOX\OTHERS\COMBAT1.C	Set_Cur_Ship_To	routine-identical	08439ff	trials/t124_combat1.c	1273
+WIZARDS	WZD@06D3EE	77FFE	Assign_Combat_Grids	review: analogue	WZD o091p07	MoM/src/Combat.c	2910	D:\MOX\OTHERS\COMBAT1.C	Assign_Combat_Grids	routine-differs	08439ff	trials/t124_combat1.c	1840
+WIZARDS	WZD@07518B	7F7EB	Process_Retreating_Units	review: analogue	WZD o098p08	MoM/src/Combat.c	4356	D:\MOX\OTHERS\COMBFIND.C	Process_Retreating_Ships	routine-differs	08439ff	trials/t106_combfind.c	565
+WIZARDS	WZD@0755BB	7FC1B	Assign_Mouse_Images	review: analogue	WZD o098p10	MoM/src/Combat.c	4595	D:\MOX\OTHERS\COMBAT1.C	Assign_Mouse_Images	routine-differs	08439ff	trials/t124_combat1.c	1906
+WIZARDS	WZD@075D93	803F3	Prepare_All_Battle_Units	review: analogue	WZD o098p16	MoM/src/Combat.c	4946	D:\MOX\OTHERS\COMBINIT.C	Deploy_Ships	routine-differs	08439ff	trials/t116_combinit.c	1070
+WIZARDS	WZD@0767A0	80D60	Combat_Screen_Draw	review: analogue	WZD o099p01	MoM/src/Combat.c	5304	D:\MOX\OTHERS\CMBTDRW1.C	Draw_Main_Combat_Screen	routine-differs	08439ff	trials/t140_cmbtdrw1.c	1269
+WIZARDS	WZD@077093	81653	Tactical_Combat_Draw_Buttons	review: analogue	WZD o099p03	MoM/src/Combat.c	5634	D:\MOX\OTHERS\COMBAT1.C	Add_Tactical_Combat_Fields	routine-differs	08439ff	trials/t124_combat1.c	1728
+WIZARDS	WZD@077930	81DF0	AI_Execute_Orders	review: analogue	WZD o100p01	MoM/src/SETTLE.c	122	D:\MOX\OTHERS\AIMOVE.C	Move_AI	routine-identical	08439ff	trials/t127_aimove.c	2236
+WIZARDS	WZD@07B220	85460	Set_Main_Screen_Help_List	review: analogue	WZD o104p01	MoX/src/Help.c	34	D:\MOX\OTHERS\EVANHELP.C	Set_Main_Screen_Help_List	routine-differs	08439ff	trials/t80_evanhelp.c	311
+WIZARDS	WZD@07B750	85930	Check_For_Winner	review: analogue	WZD o105p01	MoM/src/Combat.c	7027	D:\MOX\OTHERS\COMBAT1.C	Check_For_Winner	routine-differs	08439ff	trials/t124_combat1.c	1239
+WIZARDS	WZD@07C8F0	86A60	Hall_Of_Fame_Screen	review: analogue	WZD o106p01	MoM/src/SCORE.c	262	D:\MOX\OTHERS\SCORE.C	Hall_Of_Fame_Screen	routine-identical	08439ff	trials/t89_score.c	997
+WIZARDS	WZD@07CDC0	86EA0	End_Of_Game_Score	review: analogue	WZD o107p01	MoM/src/SCORE.c	412	D:\MOX\OTHERS\SCORE.C	End_Of_Game_Hi_Score	routine-differs	08439ff	trials/t89_score.c	1189
+WIZARDS	WZD@07E920	888B0	Strategic_Combat_Allocate	review: analogue	WZD o110p01	MoM/src/Combat.c	7827	D:\MOX\OTHERS\COMBAT.C	Strategic_Combat	routine-differs	08439ff	trials/t134_combat.c	345
+WIZARDS	WZD@07E9E9	88979	Strategic_Combat	review: analogue	WZD o110p02	MoM/src/Combat.c	7845	D:\MOX\OTHERS\COMBAT.C	Strategic_Combat	routine-differs	08439ff	trials/t134_combat.c	345
+WIZARDS	WZD@0800CA	8A05A	Get_Effective_Melee_Strength	review: analogue	WZD o110p06	MoM/src/Combat.c	8824	D:\MOX\OTHERS\CMBTAI.C	Expected_Weapon_Damage	routine-differs	08439ff	trials/t138_cmbtai.c	570
+WIZARDS	WZD@08A6F6	941D6	Do_Auto_Unit_Turn	review: analogue	WZD o114p08	MoM/src/CMBTAI.c	1699	D:\MOX\OTHERS\CMBTAI.C	Auto_Move_Ship	routine-differs	08439ff	trials/t138_cmbtai.c	1195
+WIZARDS	WZD@08EAB9	98369	Load_Battle_Unit	review: analogue	WZD o116p06	MoM/src/COMBINIT.c	458	D:\MOX\OTHERS\COMBINIT.C	Load_Combat_Ship	routine-differs	08439ff	trials/t116_combinit.c	1234
+WIZARDS	WZD@08EDFD	986AD	Battle_Unit_Regular_Stats	review: analogue	WZD o116p07	MoM/src/COMBINIT.c	552	D:\MOX\OTHERS\COMBINIT.C	Load_Combat_Ship	routine-differs	08439ff	trials/t116_combinit.c	1234
+WIZARDS	WZD@08F881	99131	Battle_Unit_Level_Stats	review: analogue	WZD o116p09	MoM/src/COMBINIT.c	919	L:\MOX\ERICNET.C	Calc_Ship_Level	routine-identical	08439ff	trials/t76_ericnet.c	545
+WIZARDS	WZD@08FF09	997B9	Battle_Unit_Special_Stats	review: analogue	WZD o116p11	MoM/src/COMBINIT.c	1196	D:\MOX\OTHERS\COMBINIT.C	Load_Combat_Ship	routine-differs	08439ff	trials/t116_combinit.c	1234
+WIZARDS	WZD@091158	9A9E8	UU_IDK_turn_to_cast__STUB	review: analogue	WZD o117p05	MoM/src/Spellbook.c	699	D:\MOX\OTHERS\COLCALC.C	Player_N_Turns_Until_Research_Complete	routine-identical	08439ff	trials/t77_colcalc.c	2990
+WIZARDS	WZD@095103	9E7E3	Spell_Research_Select	review: unresolved	WZD o118p11	MoM/src/Spellbook.c	2963	TECH		none			
+WIZARDS	WZD@0957C0	9EC10	Next_Turn_Calc	review: analogue	WZD o119p01	MoM/src/NEXTTURN.c	657	L:\MOX\NEXTTURN.C	Next_Turn_Calc	routine-identical	08439ff	trials/t52_nextturn.c	115
+WIZARDS	WZD@095A5C	9EEAC	All_Colony_Calculations	review: unresolved	WZD o119p02	MoM/src/NEXTTURN.c	1027			none			
+WIZARDS	WZD@097575	A0955	Hero_Slot_Open	review: analogue	WZD o120p21	MoM/src/CITYCALC.c	1194	D:\MOX\OTHERS\OFFICER.C	Hero_Slot_Open	routine-identical	08439ff	trials/t78_officer.c	3148
+WIZARDS	WZD@09761F	A09FF	Calc_Unit_Level	review: analogue	WZD o120p23	MoM/src/CITYCALC.c	1248	L:\MOX\ERICNET.C	Calc_Ship_Level	routine-identical	08439ff	trials/t76_ericnet.c	545
+WIZARDS	WZD@097B30	A0EC0	Create_Unit	review: analogue	WZD o121p01	MoM/src/NEXTTURN.c	1084	D:\MOX\OTHERS\COLBLDG.C	Colbldg_Create_Ship	routine-identical	08439ff	trials/t95_colbldg.c	323
+WIZARDS	WZD@098369	A16F9	Pick_Random_Hero	review: analogue	WZD o121p07	MoM/src/NEXTTURN.c	1494	D:\MOX\EVENTS.C	Pick_Random_Officer	routine-identical	08439ff	trials/t96_events.c	2237
+WIZARDS	WZD@09A8AB	A3C0B	Calc_Battlefield_Bonuses	review: analogue	WZD o122p10	MoM/src/Combat.c	14639	D:\MOX\OTHERS\COMBINIT.C	Load_Colony_Defense	routine-identical	08439ff	trials/t116_combinit.c	1796
+WIZARDS	WZD@09B50C	A486C	Range_To_Battle_Unit	review: ReMoM guess	WZD o122p12	MoM/src/Combat.c	15321	F:\WLIBS\special\special.c	Range	recovered	8c13d5d	src/WLIBS/special/special.c	106
+WIZARDS	WZD@09B50C	A486C	Range_To_Battle_Unit	review: analogue	WZD o122p12	MoM/src/Combat.c	15321	D:\MOX\OTHERS\CMBTAI.C	Range_To_Ship	routine-differs	08439ff	trials/t138_cmbtai.c	522
+WIZARDS	WZD@09B590	A48F0	Target_Unit_Value	review: analogue	WZD o122p13	MoM/src/Combat.c	15337	D:\MOX\OTHERS\CMBTAI.C	Target_Ship_Value	routine-differs	08439ff	trials/t138_cmbtai.c	945
+WIZARDS	WZD@09BCE0	A4FA0	End_Of_Combat	review: analogue	WZD o123p01	MoM/src/Combat.c	15788	D:\MOX\OTHERS\COMBINIT.C	End_Of_Combat	routine-differs	08439ff	trials/t116_combinit.c	2028
+WIZARDS	WZD@09D71C	A69DC	Combat_Results_Scroll	review: analogue	WZD o123p04	MoM/src/Combat.c	16841	D:\MOX\OTHERS\COMBFIND.C	Strategic_Results_Popup	routine-identical	08439ff	trials/t106_combfind.c	1354
+WIZARDS	WZD@0A07DE	A990E	Set_Default_Game_Settings	review: analogue	WZD o125p04	MoM/src/Settings.c	630	L:\MOX\INITGAME.C	Set_Default_Game_Settings	routine-identical	08439ff	trials/t136_initgame.c	441
+WIZARDS	WZD@0A312E	ABEFE	Calc_Spell_Value	review: analogue	WZD o128p04	MoM/src/Spells128.c	466	D:\MOX\OTHERS\NEWTECH.C	Calc_Tech_Value	routine-differs	08439ff	trials/t149_newtech.c	115
+WIZARDS	WZD@0A3252	AC022	Get_Differential_Spell_List	review: analogue	WZD o128p05	MoM/src/Spells128.c	543	D:\MOX\NPCDIPLO.C	Get_Exchange_Tech_List	routine-differs	08439ff	trials/t142_npcdiplo.c	634
+WIZARDS	WZD@0AC2B6	B4B16	Hire_Hero	review: analogue	WZD o132p06	MoM/src/Spells132.c	674	D:\MOX\OTHERS\OFFICER.C	Set_Officer_To_Player	routine-differs	08439ff	trials/t78_officer.c	2918
+WIZARDS	WZD@0BC4B9	C3F69	Initialize_Reports	review: analogue	WZD o140p02	MoM/src/NEXTTURN.c	2237	D:\MOX\OTHERS\REPORT.C	Initialize_Reports	routine-identical	08439ff	trials/t117_report.c	270
+WIZARDS	WZD@0BC4F0	C3FA0	City_Apply_Production	review: analogue	WZD o140p03	MoM/src/NEXTTURN.c	2297	D:\MOX\OTHERS\COLCALC.C	Apply_Production	routine-differs	08439ff	trials/t77_colcalc.c	3795
+WIZARDS	WZD@0BD98D	C543D	Apply_City_Changes	review: analogue	WZD o140p16	MoM/src/NEXTTURN.c	3455	D:\MOX\OTHERS\COLCALC.C	Apply_Colony_Changes	routine-identical	08439ff	trials/t77_colcalc.c	4057
+WIZARDS	WZD@0BE765	C6215	Player_Gets_Spell	review: analogue	WZD o140p21	MoM/src/NEXTTURN.c	4282	D:\MOX\OTHERS\COLCALC.C	Player_Gets_Tech_App	routine-identical	08439ff	trials/t77_colcalc.c	4197
+WIZARDS	WZD@0BEE1F	C68CF	Diplomacy_Growth_For_Enchantments	review: analogue	WZD o140p24	MoM/src/NEXTTURN.c	4652	D:\MOX\DIPLOMAC.C	Diplomacy_Growth	routine-differs	08439ff	trials/t123_diplomac.c	345
+WIZARDS	WZD@0BF11F	C6BCF	Do_All_Units_XP_Check	review: analogue	WZD o140p25	MoM/src/NEXTTURN.c	4784	D:\MOX\OTHERS\INITSHIP.C	Repair_Ships_At_Colonies	routine-identical	08439ff	trials/t104_initship.c	2258
+WIZARDS	WZD@0BF8B1	C7361	AI_Calculate_Average_Unit_Cost	review: analogue	WZD o140p28	MoM/src/NEXTTURN.c	5173	D:\MOX\OTHERS\AIBUILD.C	Mean_Ship_Strength	routine-differs	08439ff	trials/t129_aibuild.c	407
+WIZARDS	WZD@0BFB20	C74A0	Do_Autosave	review: analogue	WZD o141p01	MoM/src/NEXTTURN.c	5257	L:\MOX\NEXTTURN.C	Do_Autosave	routine-identical	08439ff	trials/t52_nextturn.c	183
+WIZARDS	WZD@0C1257	C8BD7	City_Current_Product_Cost	review: analogue	WZD o142p16	MoM/src/CITYCALC.c	2710	D:\MOX\OTHERS\COLCALC.C	Colony_Current_Product_Cost	routine-identical	08439ff	trials/t77_colcalc.c	2341
+WIZARDS	WZD@0C1C0B	C958B	All_Outpost_Population_Growth	review: analogue	WZD o142p21	MoM/src/CITYCALC.c	3308	D:\MOX\OTHERS\COLCALC.C	Apply_Colony_Pop_Growth	routine-differs	08439ff	trials/t77_colcalc.c	3488
+WIZARDS	WZD@0C1E32	C97B2	Record_History	review: analogue	WZD o142p22	MoM/src/CITYCALC.c	3402	D:\MOX\BILL.C	Record_History	routine-differs	08439ff	trials/t74_bill.c	159
+WIZARDS	WZD@0C2273	C9BF3	Empire_Population_Points	review: analogue	WZD o142p26	MoM/src/CITYCALC.c	3584	D:\MOX\OTHERS\COLCALC.C	Colony_N_Pops_Of_Empire	routine-identical	08439ff	trials/t77_colcalc.c	2199
+WIZARDS	WZD@0C8765	CFF35	Cityscape_Make_Buildings_Array	review: analogue	WZD o144p09	MoM/src/CITYSCAP.c	1646	D:\MOX\OTHERS\COLONY.C	Make_Bldg_Array_For_Colony	routine-differs	08439ff	trials/t75_colony.c	1574
+WIZARDS	WZD@0CAB1F	D20AF	AI_Next_Turn	review: analogue	WZD o145p02	MoM/src/AIDUDES.c	165	D:\MOX\OTHERS\AIDATA.C	Compute_AI_Data	routine-differs	08439ff	trials/t155_aidata.c	964
+WIZARDS	WZD@0CF300	D6770	Confirmation_Box	review: analogue	WZD o149p01	MoX/src/GENDRAW.c	366	D:\MOX\OTHERS\GENDRAW.C	Confirmation_Box	recovered	8c13d5d	src/MOX/OTHERS/GENDRAW.C	192
+WIZARDS	WZD@0D89F0	DF820	Build_Battlefield	review: call graph	WZD o154p01	MoM/src/Combat.c	21989	F:\WLIBS\animate\bitmap.c	Jumble_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1049
+WIZARDS	WZD@0DC440	E3180	AI_Spell_Research_Select	review: analogue	WZD o156p01	MoM/src/AISPELL.c	304	D:\MOX\OTHERS\AITECH.C	AI_Tech_Select	routine-identical	08439ff	trials/t82_aitech.c	148
+WIZARDS	WZD@0E3FE8	EABE8	Player_Colony_Autobuild_CP	review: analogue	WZD o157p02	MoM/src/AIBUILD.c	145	D:\MOX\OTHERS\AIBUILD.C	Player_Colony_Autobuild	routine-identical	08439ff	trials/t129_aibuild.c	1670
+WIZARDS	WZD@0E475C	EB35C	Player_Colony_Autobuild_NP	review: analogue	WZD o157p03	MoM/src/AIBUILD.c	517	D:\MOX\OTHERS\AIBUILD.C	Player_Colony_Autobuild	routine-identical	08439ff	trials/t129_aibuild.c	1670
+WIZARDS	WZD@0E4A28	EB628	AI_Player_City_Buy_Production	review: analogue	WZD o157p04	MoM/src/AIBUILD.c	622	D:\MOX\OTHERS\COLCALC.C	Colony_Buy_Outright	routine-identical	08439ff	trials/t77_colcalc.c	2409
+WIZARDS	WZD@0E4ACD	EB6CD	Player_Colony_Autobuild_HP	review: analogue	WZD o157p05	MoM/src/AIBUILD.c	676	D:\MOX\OTHERS\AIBUILD.C	Player_Colony_Autobuild	routine-identical	08439ff	trials/t129_aibuild.c	1670
+WIZARDS	WZD@0EB900	F23A0	Draw_Help_Entry	review: analogue	WZD o159p01	MoX/src/TEXTBOX.c	61	D:\MOX\OTHERS\TEXTBOX.C	Draw_Help_Entry	routine-differs	08439ff	trials/t88_textbox.c	118
+WIZARDS	WZD@0F3877	FA107	NPC_Destinations	review: analogue	WZD o164p04	MoM/src/AIDATA.c	538	D:\MOX\OTHERS\AIMOVE.C	Move_NPCs	routine-differs	08439ff	trials/t127_aimove.c	2374
+WIZARDS	WZD@0F3E70	FA700	Allocate_AI_Data	review: analogue	WZD o164p05	MoM/src/AIDATA.c	700	D:\MOX\OTHERS\AIDATA.C	Compute_AI_Data	routine-differs	08439ff	trials/t155_aidata.c	964
+WIZARDS	WZD@0F419C	FAA2C	AI_Evaluate_Hostility	review: analogue	WZD o164p07	MoM/src/AIDATA.c	944	D:\MOX\DIPLOMAC.C	Diplomacy_Growth	routine-differs	08439ff	trials/t123_diplomac.c	345
+WIZARDS	WZD@0F419C	FAA2C	AI_Evaluate_Hostility	review: analogue	WZD o164p07	MoM/src/AIDATA.c	944	D:\MOX\OTHERS\AIMOVE.C	Player_Is_Hostile_To_Player	routine-identical	08439ff	trials/t127_aimove.c	1037
+MAGIC	MGC@006A0C	1420C	Disk_Free	MATCH				F:\WLIBS\dos\dos.c	Disk_Free	recovered	8c13d5d	src/WLIBS/dos/dos.c	130
+MAGIC	MGC@006A2E	1422E	Exit_With_Size	MATCH		MoX/src/EXIT.c	69	F:\WLIBS\dos\exit.c	Exit_With_Size	recovered	8c13d5d	src/WLIBS/dos/exit.c	3
+MAGIC	MGC@006DDE	145DE	Reset_Video	MATCH		MoX/src/EXIT.c	216	F:\WLIBS\video\video.c	Reset_Video	recovered	8c13d5d	src/WLIBS/video/video.c	164
+MAGIC	MGC@006E3A	1463A	Dos_Free	MATCH				F:\WLIBS\allocate\allocate.c	Dos_Free	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	288
+MAGIC	MGC@00706B	1486B	Allocate_Space	MATCH		MoX/src/Allocate.c	344	F:\WLIBS\allocate\allocate.c	Allocate_Space	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	39
+MAGIC	MGC@00719E	1499E	Mark_Block	MATCH		MoX/src/Allocate.c	400	F:\WLIBS\allocate\allocate.c	Mark_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	379
+MAGIC	MGC@0071CC	149CC	Release_Block	MATCH		MoX/src/Allocate.c	412	F:\WLIBS\allocate\allocate.c	Release_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	391
+MAGIC	MGC@008663	15E63	Set_Alternate_Path	MATCH		MoX/src/LBX_Load.c	952	F:\WLIBS\lbx\farload.c	Set_Alternate_Path	recovered	8c13d5d	src/WLIBS/lbx/farload.c	400
+MAGIC	MGC@008676	15E76	Error_Handler	MATCH		MoX/src/LBX_Load.c	958	F:\WLIBS\lbx\farload.c	Error_Handler	recovered	8c13d5d	src/WLIBS/lbx/farload.c	366
+MAGIC	MGC@00A664	17E64	Load_Font_File	MATCH		MoX/src/Fonts.c	201	E:\WLIBS\fonts\fonts.c	Load_Font_File	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	57
+MAGIC	MGC@00A72C	17F2C	Set_Window	MATCH		MoX/src/Graphics.c	72	F:\WLIBS\graphics\graphics.c	Set_Window	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	26
+MAGIC	MGC@00A783	17F83	Reset_Window	MATCH		MoX/src/Graphics.c	91	F:\WLIBS\graphics\graphics.c	Reset_Window	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	55
+MAGIC	MGC@00A81C	1801C	Clipped_Dot	MATCH		MoX/src/Graphics.c	123	F:\WLIBS\fields\fields.c	Clipped_Dot	recovered	8c13d5d	src/WLIBS/fields/fields.c	6306
+MAGIC	MGC@00ABD2	183D2	UU_VGA_DrawRect	MATCH	WZD s014p12	MoX/src/Graphics.c	483	F:\WLIBS\graphics\graphics.c	Box	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	441
+MAGIC	MGC@00AD79	18579	Gradient_Fill	MATCH		MoX/src/Graphics.c	610	F:\WLIBS\graphics\graphics.c	Gradient_Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	532
+MAGIC	MGC@00AE64	18664	Set_Video_Mode	MATCH				F:\WLIBS\video\video.c	Set_Video_Mode	recovered	8c13d5d	src/WLIBS/video/video.c	621
+MAGIC	MGC@00AEBC	186BC	Fill	MATCH		MoX/src/Graphics.c	710	F:\WLIBS\graphics\graphics.c	Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	66
+MAGIC	MGC@00AFC0	187C0	Dot	MATCH		MoX/src/Graphics.c	755	F:\WLIBS\graphics\graphics.c	Dot	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	423
+MAGIC	MGC@00AFFA	187FA	Line	MATCH		MoX/src/Graphics.c	777	F:\WLIBS\graphics\line.c	Line	recovered	8c13d5d	src/WLIBS/graphics/line.c	34
+MAGIC	MGC@00B103	18903	Multi_Colored_Line	MATCH		MoX/src/Graphics.c	865	F:\WLIBS\graphics\line.c	Multi_Colored_Line	recovered	8c13d5d	src/WLIBS/graphics/line.c	412
+MAGIC	MGC@00B3A2	18BA2	Tint_Fill	MATCH		MoX/src/Graphics.c	1129	F:\WLIBS\graphics\graphics.c	Tint_Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	464
+MAGIC	MGC@00B59F	18D9F	Gray_Scale_Fill	MATCH				F:\WLIBS\graphics\graphics.c	Gray_Scale_Fill	recovered	8c13d5d	src/WLIBS/graphics/graphics.c	325
+MAGIC	MGC@00BA2A	1922A	Set_Font_Style_Shadow_Down	MATCH		MoX/src/Fonts.c	278	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Shadow_Down	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	313
+MAGIC	MGC@00BA57	19257	Set_Font_Style_Shadow_Up	MATCH		MoX/src/Fonts.c	285	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Shadow_Up	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	323
+MAGIC	MGC@00BA84	19284	Set_Font_Style_Shadow_Heavy	MATCH		MoX/src/Fonts.c	292	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Shadow_Heavy	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	334
+MAGIC	MGC@00BAB1	192B1	Set_Font_Style_Outline	MATCH		MoX/src/Fonts.c	299	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Outline	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	344
+MAGIC	MGC@00BADE	192DE	Set_Font_Style_Outline_Heavy	MATCH		MoX/src/Fonts.c	306	E:\WLIBS\fonts\fonts.c	Set_Font_Style_Outline_Heavy	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	354
+MAGIC	MGC@00BB0B	1930B	Set_Outline_Color	MATCH		MoX/src/Fonts.c	314	E:\WLIBS\fonts\fonts.c	Set_Outline_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	365
+MAGIC	MGC@00BB16	19316	Set_Font_LF	MATCH		MoX/src/Fonts.c	322	E:\WLIBS\fonts\fonts.c	Set_Font_LF	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	375
+MAGIC	MGC@00BB3E	1933E	Set_Font_Spacing_Width	MATCH		MoX/src/Fonts.c	329	E:\WLIBS\fonts\fonts.c	Set_Font_Spacing_Width	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	385
+MAGIC	MGC@00BB56	19356	Set_Font_Spacing	MATCH		MoX/src/Fonts.c	335	E:\WLIBS\fonts\fonts.c	Set_Font_Spacing	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	396
+MAGIC	MGC@00BB6E	1936E	Set_Font_Highlight_Colors	MATCH				E:\WLIBS\fonts\fonts.c	Set_Font_Highlight_Colors	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	405
+MAGIC	MGC@00BBDD	193DD	Set_Alias_Color	MATCH		MoX/src/Fonts.c	381	E:\WLIBS\fonts\fonts.c	Set_Alias_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	430
+MAGIC	MGC@00BC54	19454	Save_Alias_Colors	MATCH		MoX/src/Fonts.c	408	E:\WLIBS\fonts\fonts.c	Save_Alias_Colors	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	442
+MAGIC	MGC@00BCC2	194C2	Restore_Alias_Colors	MATCH		MoX/src/Fonts.c	426	E:\WLIBS\fonts\fonts.c	Restore_Alias_Colors	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	453
+MAGIC	MGC@00BE47	19647	Print_Integer	MATCH		MoX/src/Fonts.c	630	E:\WLIBS\fonts\fonts.c	Print_Integer	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	466
+MAGIC	MGC@00BEB8	196B8	Print_Right	MATCH		MoX/src/Fonts.c	660	E:\WLIBS\fonts\fonts.c	Print_Right	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	493
+MAGIC	MGC@00BEED	196ED	Print_Centered	MATCH		MoX/src/Fonts.c	675	E:\WLIBS\fonts\fonts.c	Print_Centered	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	505
+MAGIC	MGC@00BF28	19728	Print_Integer_Right	MATCH		MoX/src/Fonts.c	690	E:\WLIBS\fonts\fonts.c	Print_Integer_Right	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	517
+MAGIC	MGC@00BF5E	1975E	Print_Integer_Centered	MATCH		MoX/src/Fonts.c	704	E:\WLIBS\fonts\fonts.c	Print_Integer_Centered	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	529
+MAGIC	MGC@00C11D	1991D	Print_Full	MATCH		MoX/src/Fonts.c	833	E:\WLIBS\fonts\fonts.c	Print_Full	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	565
+MAGIC	MGC@00C13F	1993F	Print	MATCH		MoX/src/Fonts.c	851	E:\WLIBS\fonts\fonts.c	Print	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	577
+MAGIC	MGC@00C158	19958	Print_Display	MATCH		MoX/src/Fonts.c	863	E:\WLIBS\fonts\fonts.c	Print_Display	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	584
+MAGIC	MGC@00C349	19B49	Print_String	MATCH		MoX/src/Fonts.c	934	E:\WLIBS\fonts\fonts.c	Print_String	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	716
+MAGIC	MGC@00C511	19D11	No_Print_Alias	MATCH		MoX/src/Fonts.c	1091	E:\WLIBS\fonts\fonts.c	No_Print_Alias	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	812
+MAGIC	MGC@00C51C	19D1C	Set_Normal_Colors_On	MATCH		MoX/src/Fonts.c	1101	E:\WLIBS\fonts\fonts.c	Set_Normal_Colors_On	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	815
+MAGIC	MGC@00C52A	19D2A	Set_Highlight_Colors_On	MATCH		MoX/src/Fonts.c	1116	E:\WLIBS\fonts\fonts.c	Set_Highlight_Colors_On	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	824
+MAGIC	MGC@00C551	19D51	Set_Special_Colors_On	MATCH		MoX/src/Fonts.c	1135	E:\WLIBS\fonts\fonts.c	Set_Special_Colors_On	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	833
+MAGIC	MGC@00C5D1	19DD1	PSTRM	MATCH		MoX/src/Fonts.c	1200	E:\WLIBS\fonts\fonts.c	PSTRM	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	842
+MAGIC	MGC@00C692	19E92	PSTRS	MATCH		MoX/src/Fonts.c	1254	E:\WLIBS\fonts\fonts.c	PSTRS	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	864
+MAGIC	MGC@00C709	19F09	PSTRL	MATCH		MoX/src/Fonts.c	1277	E:\WLIBS\fonts\fonts.c	PSTRL	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	879
+MAGIC	MGC@00C749	19F49	PSTRU	MATCH		MoX/src/Fonts.c	1289	E:\WLIBS\fonts\fonts.c	PSTRU	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	888
+MAGIC	MGC@00C794	19F94	Disp_PSTR	MATCH		MoX/src/Fonts.c	1322	E:\WLIBS\fonts\fonts.c	Disp_PSTR	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	952
+MAGIC	MGC@00CA96	1A296	Clipped_Print_String	MATCH		MoX/src/Fonts.c	1508	E:\WLIBS\fonts\fonts.c	Clipped_Print_String	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1055
+MAGIC	MGC@00CCD1	1A4D1	Get_Current_Font_Style	MATCH		MoX/src/Fonts.c	1700	E:\WLIBS\fonts\fonts.c	Get_Current_Font_Style	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1023
+MAGIC	MGC@00CCFB	1A4FB	Get_Current_Highlight_Color	MATCH		MoX/src/Fonts.c	1710	E:\WLIBS\fonts\fonts.c	Get_Current_Highlight_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1045
+MAGIC	MGC@00CD10	1A510	Get_Current_Special_Color	MATCH		MoX/src/Fonts.c	1715	E:\WLIBS\fonts\fonts.c	Get_Current_Special_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1049
+MAGIC	MGC@00CD42	1A542	Get_Font_Vertical_Spacing	MATCH		MoX/src/Fonts.c	1735	E:\WLIBS\fonts\fonts.c	Get_Font_Vertical_Spacing	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1040
+MAGIC	MGC@00CD76	1A576	Trim	MATCH				F:\WLIBS\memory\strings.c	Trim	recovered	8c13d5d	src/WLIBS/memory/strings.c	43
+MAGIC	MGC@00CDD5	1A5D5	Print_To_Bitmap	MATCH		MoX/src/Fonts.c	1826	E:\WLIBS\fonts\fonts.c	Print_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1305
+MAGIC	MGC@00CDF1	1A5F1	Print_Display_To_Bitmap	MATCH		MoX/src/Fonts.c	1838	E:\WLIBS\fonts\fonts.c	Print_Display_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1311
+MAGIC	MGC@00CFFF	1A7FF	Print_String_To_Bitmap	MATCH		MoX/src/Fonts.c	1897	E:\WLIBS\fonts\fonts.c	Print_String_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1375
+MAGIC	MGC@00D1A8	1A9A8	Print_Right_To_Bitmap	MATCH		MoX/src/Fonts.c	2041	E:\WLIBS\fonts\fonts.c	Print_Right_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1269
+MAGIC	MGC@00D1DF	1A9DF	Print_Centered_To_Bitmap	MATCH		MoX/src/Fonts.c	2054	E:\WLIBS\fonts\fonts.c	Print_Centered_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1281
+MAGIC	MGC@00D21C	1AA1C	Print_Full_To_Bitmap	MATCH		MoX/src/Fonts.c	2068	E:\WLIBS\fonts\fonts.c	Print_Full_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1294
+MAGIC	MGC@00D364	1AB64	Set_Font_Style	MATCH		MoX/src/Fonts.c	2203	E:\WLIBS\fonts\fonts.c	Set_Font_Style	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	278
+MAGIC	MGC@00D4AA	1ACAA	Print_Character	MATCH		MoX/src/Fonts.c	2282	E:\WLIBS\fonts\fonts.c	Print_Character	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	899
+MAGIC	MGC@00D51E	1AD1E	Print_Character_No_Alias	MATCH		MoX/src/Fonts.c	2315	E:\WLIBS\fonts\fonts.c	Print_Character_No_Alias	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	919
+MAGIC	MGC@00D592	1AD92	Print_Character_To_Bitmap	MATCH		MoX/src/Fonts.c	2348	E:\WLIBS\fonts\fonts.c	Print_Character_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1476
+MAGIC	MGC@00D641	1AE41	Print_Character_ASM	MATCH		MoX/src/Fonts.c	2434	fonts\fontdraw.asm	Print_Character_ASM	none			
+MAGIC	MGC@00D6BF	1AEBF	Print_Character_No_Alias_ASM	MATCH		MoX/src/Fonts.c	2503	fonts\fontdraw.asm	Print_Character_No_Alias_ASM	none			
+MAGIC	MGC@00D746	1AF46	Get_String_Width	MATCH		MoX/src/Fonts.c	2572	E:\WLIBS\fonts\fonts.c	Get_String_Width	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	114
+MAGIC	MGC@00D79B	1AF9B	Print_Clipped_Character	MATCH		MoX/src/Fonts.c	2688	E:\WLIBS\fonts\fonts.c	Print_Clipped_Character	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1165
+MAGIC	MGC@00D7EF	1AFEF	Print_Clipped_Letter	MATCH		MoX/src/Fonts.c	2813	E:\WLIBS\fonts\fonts.c	Print_Clipped_Letter	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1218
+MAGIC	MGC@00D8AD	1B0AD	Print_Paragraph	MATCH		MoX/src/paragrph.c	129	F:\WLIBS\fonts\paragrph.c	Print_Paragraph	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	30
+MAGIC	MGC@00DE54	1B654	Mark_Paragraph	MATCH		MoX/src/paragrph.c	530	F:\WLIBS\fonts\paragrph.c	Mark_Paragraph	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	68
+MAGIC	MGC@00E184	1B984	Get_Paragraph_Max_Height	MATCH		MoX/src/paragrph.c	837	F:\WLIBS\fonts\paragrph.c	Get_Paragraph_Max_Height	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	201
+MAGIC	MGC@00E1E2	1B9E2	Get_Paragraph_Max_Width	MATCH		MoX/src/paragrph.c	858	F:\WLIBS\fonts\paragrph.c	Get_Paragraph_Max_Width	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	218
+MAGIC	MGC@00E310	1BB10	Reset_Paragraph_Exclusions	MATCH		MoX/src/paragrph.c	925	F:\WLIBS\fonts\paragrph.c	Reset_Paragraph_Exclusions	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	265
+MAGIC	MGC@00E31B	1BB1B	Set_Paragraph_Exclusion_Area	MATCH		MoX/src/paragrph.c	934	F:\WLIBS\fonts\paragrph.c	Set_Paragraph_Exclusion_Area	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	270
+MAGIC	MGC@00E3D3	1BBD3	Remove_Paragraph_Marks	MATCH		MoX/src/paragrph.c	953	F:\WLIBS\fonts\paragrph.c	Remove_Paragraph_Marks	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	302
+MAGIC	MGC@00E3F9	1BBF9	Get_Font_Height	MATCH		MoX/src/Fonts.c	2911	E:\WLIBS\fonts\fonts.c	Get_Font_Height	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1035
+MAGIC	MGC@00E465	1BC65	Print_Paragraph_To_Bitmap	MATCH		MoX/src/paragrph.c	991	F:\WLIBS\fonts\paragrph.c	Print_Paragraph_To_Bitmap	recovered	8c13d5d	src/WLIBS/fonts/paragrph.c	362
+MAGIC	MGC@00E67A	1BE7A	Load_Palette	MATCH		MoX/src/Fonts.c	2934	E:\WLIBS\fonts\fonts.c	Load_Palette	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	92
+MAGIC	MGC@00E897	1C097	Set_Palette_Changes	MATCH		MoX/src/Fonts.c	3090	F:\WLIBS\palette\palette.c	Set_Palette_Changes	recovered	8c13d5d	src/WLIBS/palette/palette.c	57
+MAGIC	MGC@00E8BA	1C0BA	Clear_Palette_Changes	MATCH		MoX/src/Fonts.c	3102	F:\WLIBS\palette\palette.c	Clear_Palette_Changes	recovered	8c13d5d	src/WLIBS/palette/palette.c	69
+MAGIC	MGC@00E911	1C111	NX_VGA_SaveDAC	MATCH	WZD s020p08	MoX/src/Fonts.c	3130	F:\WLIBS\palette\palette.c	Save_Palette	recovered	8c13d5d	src/WLIBS/palette/palette.c	83
+MAGIC	MGC@00E930	1C130	NX_VGA_RestoreDAC	MATCH	WZD s020p09	MoX/src/Fonts.c	3131	F:\WLIBS\palette\palette.c	Restore_Palette	recovered	8c13d5d	src/WLIBS/palette/palette.c	93
+MAGIC	MGC@00E9A4	1C1A4	Reset_Cycle_Palette_Color	MATCH		MoX/src/Fonts.c	3124	F:\WLIBS\palette\palette.c	Reset_Cycle_Palette_Color	recovered	8c13d5d	src/WLIBS/palette/palette.c	151
+MAGIC	MGC@00E9AF	1C1AF	Cycle_Palette_Color	MATCH		MoX/src/Fonts.c	3163	F:\WLIBS\palette\palette.c	Cycle_Palette_Color	recovered	8c13d5d	src/WLIBS/palette/palette.c	157
+MAGIC	MGC@00EB7B	1C37B	Update_Cycle	MATCH		MoX/src/Fonts.c	3271	F:\WLIBS\palette\palette.c	Update_Cycle	recovered	8c13d5d	src/WLIBS/palette/palette.c	225
+MAGIC	MGC@00ED54	1C554	Cycle_Palette	MATCH		MoX/src/Fonts.c	3561	palette\palstore.asm	Cycle_Palette	none			
+MAGIC	MGC@00EE38	1C638	Tint_Palette	MATCH		MoX/src/Fonts.c	3651	palette\palstore.asm	Tint_Palette	none			
+MAGIC	MGC@00F424	1CC24	Set_Random_Seed	MATCH		MoX/src/random.c	260	F:\WLIBS\special\random.c	Set_Random_Seed	recovered	8c13d5d	src/WLIBS/special/random.c	72
+MAGIC	MGC@00F435	1CC35	Get_Random_Seed	MATCH		MoX/src/random.c	275	F:\WLIBS\special\random.c	Get_Random_Seed	recovered	8c13d5d	src/WLIBS/special/random.c	77
+MAGIC	MGC@00F459	1CC59	Randomize	MATCH		MoX/src/random.c	282	F:\WLIBS\special\random.c	Randomize	recovered	8c13d5d	src/WLIBS/special/random.c	82
+MAGIC	MGC@00F514	1CD14	String_To_Upper	MATCH		MoX/src/Util.c	154	F:\WLIBS\memory\strings.c	String_To_Upper	recovered	8c13d5d	src/WLIBS/memory/strings.c	11
+MAGIC	MGC@00F54A	1CD4A	String_To_Lower	MATCH		MoX/src/Util.c	179	F:\WLIBS\memory\strings.c	String_To_Lower	recovered	8c13d5d	src/WLIBS/memory/strings.c	27
+MAGIC	MGC@00F628	1CE28	Clear_Structure	MATCH		MoX/src/Util.c	297	memory\struct.asm	Clear_Structure	none			
+MAGIC	MGC@00F69E	1CE9E	Delete_Structure	MATCH		MoX/src/Util.c	393	F:\WLIBS\memory\strings.c	Delete_Structure	recovered	8c13d5d	src/WLIBS/memory/strings.c	119
+MAGIC	MGC@00F785	1CF85	Set_Memory	MATCH		MoX/src/Util.c	492	memory\struct.asm	Set_Memory	none			
+MAGIC	MGC@00F7BD	1CFBD	Swap_Short	MATCH		MoX/src/Util.c	550	F:\WLIBS\memory\strings.c	Swap_Short	recovered	8c13d5d	src/WLIBS/memory/strings.c	81
+MAGIC	MGC@00F7DF	1CFDF	MEM_SwapBytes	MATCH	WZD s022p21	MoX/src/Util.c	564	F:\WLIBS\memory\strings.c	Swap_Char	recovered	8c13d5d	src/WLIBS/memory/strings.c	93
+MAGIC	MGC@00F880	1D080	Test_Bit_Field	MATCH		MoX/src/Util.c	576	memory\struct.asm	Test_Bit_Field	none			
+MAGIC	MGC@00F8AD	1D0AD	Set_Bit_Field	MATCH		MoX/src/Util.c	619	memory\struct.asm	Set_Bit_Field	none			
+MAGIC	MGC@00F8DA	1D0DA	Clear_Bit_Field	MATCH		MoX/src/Util.c	654	memory\struct.asm	Clear_Bit_Field	none			
+MAGIC	MGC@00FDDE	1D5DE	UU_VGA_GetPointInDir	MATCH	WZD s023p01	MoX/src/special.c	45	F:\WLIBS\special\special.c	Interpolate_Line	recovered	8c13d5d	src/WLIBS/special/special.c	8
+MAGIC	MGC@00FED9	1D6D9	Range	MATCH		MoX/src/special.c	95	F:\WLIBS\special\special.c	Range	recovered	8c13d5d	src/WLIBS/special/special.c	106
+MAGIC	MGC@00FF24	1D724	Delta_XY_With_Wrap	MATCH		MoX/src/special.c	145	F:\WLIBS\special\special.c	Delta_XY_With_Wrap	recovered	8c13d5d	src/WLIBS/special/special.c	127
+MAGIC	MGC@00FF85	1D785	Path	MATCH		MoX/src/special.c	179	F:\WLIBS\special\special.c	Path	recovered	8c13d5d	src/WLIBS/special/special.c	156
+MAGIC	MGC@010106	1D906	Path_Wrap	MATCH		MoX/src/special.c	346	F:\WLIBS\special\special.c	Path_Wrap	recovered	8c13d5d	src/WLIBS/special/special.c	308
+MAGIC	MGC@010342	1DB42	F11_Key	MATCH		MoX/src/capture.c	60	F:\WLIBS\fields\fields.c	F11_Key	recovered	8c13d5d	src/WLIBS/fields/fields.c	2658
+MAGIC	MGC@010357	1DB57	Screen_Flic_Capture	MATCH		MoX/src/capture.c	124	F:\WLIBS\flicplay\capture.c	Screen_Flic_Capture	recovered	8c13d5d	src/WLIBS/flicplay/capture.c	361
+MAGIC	MGC@0107DE	1DFDE	Release_Version	MATCH		MoX/src/capture.c	322	F:\WLIBS\flicplay\capture.c	Release_Version	recovered	8c13d5d	src/WLIBS/flicplay/capture.c	804
+MAGIC	MGC@0107E9	1DFE9	Check_Release_Version	MATCH		MoX/src/capture.c	330	F:\WLIBS\flicplay\capture.c	Check_Release_Version	recovered	8c13d5d	src/WLIBS/flicplay/capture.c	809
+MAGIC	MGC@01084D	1E04D	Capture_Screen_Block	MATCH		MoX/src/capture.c	356	animate\shear.asm	Capture_Screen_Block	none			
+MAGIC	MGC@010CBA	1E4BA	Set_Page_On	MATCH		MoX/src/Video.c	653	F:\WLIBS\video\video.c	Set_Page_On	recovered	8c13d5d	src/WLIBS/video/video.c	303
+MAGIC	MGC@010CCC	1E4CC	Set_Page_Off	MATCH		MoX/src/Video.c	670	F:\WLIBS\video\video.c	Set_Page_Off	recovered	8c13d5d	src/WLIBS/video/video.c	282
+MAGIC	MGC@010E5C	1E65C	Copy_Off_To_Back	MATCH		MoX/src/Video.c	843	F:\WLIBS\video\video.c	Copy_Off_To_Back	recovered	8c13d5d	src/WLIBS/video/video.c	314
+MAGIC	MGC@010E9F	1E69F	Copy_Back_To_Off	MATCH		MoX/src/Video.c	862	F:\WLIBS\video\video.c	Copy_Back_To_Off	recovered	8c13d5d	src/WLIBS/video/video.c	323
+MAGIC	MGC@0110AC	1E8AC	Remap_Draw	MATCH		MoX/src/FLIC_Draw.c	290	F:\WLIBS\animate\animate.c	Remap_Draw	recovered	8c13d5d	src/WLIBS/animate/animate.c	1142
+MAGIC	MGC@011671	1EE71	Copy_Bitmap_To_Bitmap	MATCH		MoX/src/FLIC_Draw.c	422	F:\WLIBS\animate\bitmap.c	Copy_Bitmap_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	387
+MAGIC	MGC@01173C	1EF3C	Shear_Bitmap_Y	MATCH		MoX/src/FLIC_Draw.c	507	F:\WLIBS\animate\bitmap.c	Shear_Bitmap_Y	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	154
+MAGIC	MGC@01193F	1F13F	Shear_Array_Bitmap_Y	MATCH		MoX/src/FLIC_Draw.c	656	F:\WLIBS\animate\bitmap.c	Shear_Array_Bitmap_Y	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	204
+MAGIC	MGC@011A90	1F290	Shear_Array_Bitmap_X	MATCH		MoX/src/FLIC_Draw.c	772	F:\WLIBS\animate\bitmap.c	Shear_Array_Bitmap_X	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	296
+MAGIC	MGC@011DBF	1F5BF	Replace_Color_All	MATCH		MoX/src/FLIC_Draw.c	907	F:\WLIBS\animate\replace.c	Replace_Color_All	recovered	8c13d5d	src/WLIBS/animate/replace.c	130
+MAGIC	MGC@01226E	1FA6E	Set_Animation_Frame	MATCH		MoX/src/FLIC_Draw.c	1255	F:\WLIBS\animate\animate.c	Set_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/animate.c	1035
+MAGIC	MGC@0122D4	1FAD4	Reset_Animation_Frame	MATCH		MoX/src/FLIC_Draw.c	1273	F:\WLIBS\animate\animate.c	Reset_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/animate.c	1029
+MAGIC	MGC@0123BF	1FBBF	Draw_Bitmap_Animation_Block	MATCH		MoX/src/FLIC_Draw.c	1353	F:\WLIBS\animate\bitmap.c	Draw_Bitmap_Animation_Block	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	2011
+MAGIC	MGC@0135B5	20DB5	Get_Rotated_Pixels	MATCH		MoX/src/FLIC_Draw.c	2073	F:\WLIBS\animate\bitmap.c	Get_Rotated_Pixels	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1707
+MAGIC	MGC@013AE2	212E2	Clipped_Copy_Mask	MATCH	WZD s030p27	MoX/src/FLIC_Draw.c	2403	F:\WLIBS\animate\bitmap.c	Mask_Out_Bitmap_With_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1089
+MAGIC	MGC@014029	21829	Scale_Bitmap	MATCH		MoX/src/FLIC_Draw.c	2627	F:\WLIBS\animate\bitmap.c	Scale_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	511
+MAGIC	MGC@014102	21902	Open_File_Animation	MATCH		MoX/src/FLIC_Draw.c	2750	F:\WLIBS\animate\file_ani.c	Open_File_Animation	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	70
+MAGIC	MGC@014458	21C58	Get_File_Animation_Frame	MATCH		MoX/src/FLIC_Draw.c	2896	F:\WLIBS\animate\file_ani.c	Get_File_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	679
+MAGIC	MGC@01446E	21C6E	Set_File_Animation_Frame	MATCH		MoX/src/FLIC_Draw.c	2920	F:\WLIBS\animate\file_ani.c	Set_File_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	669
+MAGIC	MGC@014486	21C86	Get_Full_Store_Flag	MATCH		MoX/src/FLIC_Draw.c	2927	F:\WLIBS\animate\animate.c	Get_Full_Store_Flag	recovered	8c13d5d	src/WLIBS/animate/animate.c	1019
+MAGIC	MGC@01452E	21D2E	Outline_Bitmap_Pixels	MATCH		MoX/src/FLIC_Draw.c	2944	animate\shear.asm	Outline_Bitmap_Pixels	none			
+MAGIC	MGC@014608	21E08	Outline_Bitmap_Pixels_No_Glass	MATCH		MoX/src/FLIC_Draw.c	3045	animate\shear.asm	Outline_Bitmap_Pixels_No_Glass	none			
+MAGIC	MGC@0146EA	21EEA	Bitmap_Aura_Pixels	MATCH		MoX/src/FLIC_Draw.c	3156	animate\shear.asm	Bitmap_Aura_Pixels	none			
+MAGIC	MGC@0148AA	220AA	Get_Bitmap_Actual_Size	MATCH		MoX/src/FLIC_Draw.c	3199	F:\WLIBS\animate\bitmap.c	Get_Bitmap_Actual_Size	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	2330
+MAGIC	MGC@014994	22194	Clipped_Draw_Animated_Sprite	MATCH		MoX/src/FLIC_Draw.c	3277	F:\WLIBS\animate\clipped.c	Clipped_Draw_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/clipped.c	80
+MAGIC	MGC@0154D8	22CD8	Create_Multi_Frame_Blank_Bitmap	MATCH		MoX/src/FLIC_Draw.c	3785	F:\WLIBS\animate\bitmap.c	Create_Multi_Frame_Blank_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	98
+MAGIC	MGC@01551C	22D1C	Add_Picture_To_Bitmap	MATCH		MoX/src/FLIC_Draw.c	3839	F:\WLIBS\animate\bitmap.c	Add_Picture_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1493
+MAGIC	MGC@01589C	2309C	Mask_Bitmap_Pixels	MATCH		MoX/src/FLIC_Draw.c	4062	animate\shear.asm	Mask_Bitmap_Pixels	none			
+MAGIC	MGC@0158E7	230E7	Flip_Bitmap	MATCH		MoX/src/FLIC_Draw.c	4097	F:\WLIBS\animate\bitmap.c	Flip_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	337
+MAGIC	MGC@015929	23129	Replace_Color	MATCH		MoX/src/FLIC_Draw.c	4120	F:\WLIBS\animate\replace.c	Replace_Color	recovered	8c13d5d	src/WLIBS/animate/replace.c	25
+MAGIC	MGC@0159D6	231D6	Mask_Bitmap_Pixels_Inverse	MATCH		MoX/src/FLIC_Draw.c	4213	animate\shear.asm	Mask_Bitmap_Pixels_Inverse	none			
+MAGIC	MGC@015A43	23243	Reduce_Bitmap	MATCH		MoX/src/FLIC_Draw.c	4265	animate\shear.asm	Reduce_Bitmap	none			
+MAGIC	MGC@015AED	232ED	Enlarge_Bitmap	MATCH		MoX/src/FLIC_Draw.c	4318	animate\shear.asm	Enlarge_Bitmap	none			
+MAGIC	MGC@015CB7	234B7	Vanish_Bitmap	MATCH		MoX/src/FLIC_Draw.c	4411	F:\WLIBS\animate\bitmap.c	Vanish_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	574
+MAGIC	MGC@015D27	23527	Gray_Scale_Bitmap	MATCH		MoX/src/FLIC_Draw.c	4436	F:\WLIBS\animate\bitmap.c	Gray_Scale_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1348
+MAGIC	MGC@016137	23937	Get_Angle	MATCH		MoX/src/angle.c	151	F:\WLIBS\special\angle.c	Get_Angle	recovered	8c13d5d	src/WLIBS/special/angle.c	43
+MAGIC	MGC@01623D	23A3D	Cos	MATCH		MoX/src/angle.c	355	F:\WLIBS\special\angle.c	Cos	recovered	8c13d5d	src/WLIBS/special/angle.c	188
+MAGIC	MGC@0162CB	23ACB	Sin	MATCH		MoX/src/angle.c	416	F:\WLIBS\special\angle.c	Sin	recovered	8c13d5d	src/WLIBS/special/angle.c	147
+MAGIC	MGC@016375	23B75	Texture_Map_Block	MATCH		MoX/src/angle.c	477	F:\WLIBS\animate\bitmap.c	Texture_Map_Block	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	2216
+MAGIC	MGC@01673E	23F3E	Set_Mouse_List	MATCH		MoX/src/Mouse.c	148	F:\WLIBS\mouse\mouse.c	Set_Mouse_List	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	395
+MAGIC	MGC@016782	23F82	Check_Mouse_Shape	MATCH		MoX/src/Mouse.c	184	F:\WLIBS\mouse\mouse.c	Check_Mouse_Shape	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	402
+MAGIC	MGC@0167DC	23FDC	Get_Pointer_Image_Number	MATCH		MoX/src/Mouse.c	216	F:\WLIBS\mouse\mouse.c	Get_Pointer_Image_Number	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	429
+MAGIC	MGC@0167E7	23FE7	Get_Pointer_Offset	MATCH		MoX/src/Mouse.c	222	F:\WLIBS\mouse\mouse.c	Get_Pointer_Offset	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	427
+MAGIC	MGC@0167F2	23FF2	Mouse_Button	MATCH				F:\WLIBS\mouse\mouse.c	Mouse_Button	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	434
+MAGIC	MGC@016818	24018	Mouse_Wait	MATCH		MoX/src/Mouse.c	269	F:\WLIBS\mouse\mouse.c	Mouse_Wait	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	450
+MAGIC	MGC@016838	24038	Init_Mouse_Driver	MATCH		MoX/src/Mouse.c	285	F:\WLIBS\mouse\mouse.c	Init_Mouse_Driver	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	71
+MAGIC	MGC@0168DC	240DC	Reset_System_Mouse	MATCH		MoX/src/Mouse.c	323	F:\WLIBS\mouse\mouse.c	Reset_System_Mouse	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	373
+MAGIC	MGC@016924	24124	Mouse_Movement_Handler	MATCH		MoX/src/Mouse.c	350	F:\WLIBS\mouse\mouse.c	Mouse_Movement_Handler	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	275
+MAGIC	MGC@016959	24159	Mouse_Button_Handler	MATCH		MoX/src/Mouse.c	357	F:\WLIBS\mouse\mouse.c	Mouse_Button_Handler	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	255
+MAGIC	MGC@01698E	2418E	User_Mouse_Handler	MATCH		MoX/src/Mouse.c	367	F:\WLIBS\mouse\mouse.c	User_Mouse_Handler	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	158
+MAGIC	MGC@016A6E	2426E	Save_Mouse_State	MATCH		MoX/src/Mouse.c	416	F:\WLIBS\mouse\mouse.c	Save_Mouse_State	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	298
+MAGIC	MGC@016A86	24286	Restore_Mouse_State	MATCH		MoX/src/Mouse.c	423	F:\WLIBS\mouse\mouse.c	Restore_Mouse_State	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	299
+MAGIC	MGC@016ACD	242CD	Read_Key	MATCH	MGC s033p17	MoX/src/Keyboard.c	56	F:\WLIBS\keybdjoy\key.c	Read_Key	recovered	8c13d5d	src/WLIBS/keybdjoy/key.c	35
+MAGIC	MGC@016D2C	2452C	Pointer_X	MATCH		MoX/src/Mouse.c	441	F:\WLIBS\mouse\mouse.c	Pointer_X	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	301
+MAGIC	MGC@016D37	24537	Pointer_Y	MATCH		MoX/src/Mouse.c	448	F:\WLIBS\mouse\mouse.c	Pointer_Y	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	302
+MAGIC	MGC@016D42	24542	Set_Pointer_Position	MATCH		MoX/src/Mouse.c	456	F:\WLIBS\mouse\mouse.c	Set_Pointer_Position	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	303
+MAGIC	MGC@016D6D	2456D	Set_Mouse_Position	MATCH		MoX/src/Mouse.c	468	F:\WLIBS\mouse\mouse.c	Set_Mouse_Position	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	309
+MAGIC	MGC@016D83	24583	Mouse_Buffer_X	MATCH		MoX/src/Mouse.c	482	F:\WLIBS\mouse\mouse.c	Mouse_Buffer_X	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	317
+MAGIC	MGC@016D8E	2458E	Mouse_Buffer_Y	MATCH		MoX/src/Mouse.c	489	F:\WLIBS\mouse\mouse.c	Mouse_Buffer_Y	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	318
+MAGIC	MGC@016D99	24599	Mouse_Buffer_Button	MATCH		MoX/src/Mouse.c	496	F:\WLIBS\mouse\mouse.c	Mouse_Buffer_Button	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	319
+MAGIC	MGC@016DA4	245A4	Mouse_Buffer	MATCH		MoX/src/Mouse.c	503	F:\WLIBS\mouse\mouse.c	Mouse_Buffer	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	320
+MAGIC	MGC@016DB5	245B5	Mouse_Buffer2	MATCH		MoX/src/Mouse.c	513	F:\WLIBS\mouse\mouse.c	Mouse_Buffer2	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	327
+MAGIC	MGC@016DC6	245C6	Set_Buffer_2	MATCH		MoX/src/Mouse.c	522	F:\WLIBS\mouse\mouse.c	Set_Buffer_2	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	334
+MAGIC	MGC@016DE4	245E4	Set_Mouse_Buffer	MATCH		MoX/src/Mouse.c	531	F:\WLIBS\mouse\mouse.c	Set_Mouse_Buffer	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	340
+MAGIC	MGC@016E0E	2460E	Check_Mouse_Buffer	MATCH		MoX/src/Mouse.c	542	F:\WLIBS\mouse\mouse.c	Check_Mouse_Buffer	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	350
+MAGIC	MGC@016F1B	2471B	Save_Mouse_Off_Page	MATCH		MoX/src/Mouse.c	619	mouse\mouse2.asm	Save_Mouse_Off_Page	none			
+MAGIC	MGC@01715B	2495B	Restore_Mouse_Off_Page	MATCH		MoX/src/Mouse.c	752	mouse\mouse2.asm	Restore_Mouse_Off_Page	none			
+MAGIC	MGC@01729A	24A9A	Draw_Mouse_Off_Page	MATCH		MoX/src/Mouse.c	806	F:\WLIBS\mouse\mouse.c	Draw_Mouse_Off_Page	recovered	8c13d5d	src/WLIBS/mouse/mouse.c	522
+MAGIC	MGC@0175AE	24DAE	Interpret_Mouse_Input	MATCH	MGC s034p01	MoX/src/Input.c	323	F:\WLIBS\fields\fields.c	Interpret_Mouse_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	6783
+MAGIC	MGC@018646	25E46	Enable_Cancel	MATCH		MoX/src/Fields.c	608	F:\WLIBS\fields\fields.c	Enable_Cancel	recovered	8c13d5d	src/WLIBS/fields/fields.c	994
+MAGIC	MGC@018651	25E51	Disable_Cancel	MATCH		MoX/src/Fields.c	618	F:\WLIBS\fields\fields.c	Disable_Cancel	recovered	8c13d5d	src/WLIBS/fields/fields.c	988
+MAGIC	MGC@01865C	25E5C	Disable_Mouse_Wait	MATCH		MoX/src/Fields.c	625	F:\WLIBS\fields\fields.c	Disable_Mouse_Wait	recovered	8c13d5d	src/WLIBS/fields/fields.c	1000
+MAGIC	MGC@018667	25E67	Enable_Mouse_Wait	MATCH		MoX/src/Fields.c	632	F:\WLIBS\fields\fields.c	Enable_Mouse_Wait	recovered	8c13d5d	src/WLIBS/fields/fields.c	1005
+MAGIC	MGC@018672	25E72	Set_Help_List	MATCH		MoX/src/Input.c	1754	F:\WLIBS\fields\fields.c	Set_Help_List	recovered	8c13d5d	src/WLIBS/fields/fields.c	4055
+MAGIC	MGC@018689	25E89	Deactivate_Help_List	MATCH		MoX/src/Input.c	1764	F:\WLIBS\fields\fields.c	Deactivate_Help_List	recovered	8c13d5d	src/WLIBS/fields/fields.c	4063
+MAGIC	MGC@0186A0	25EA0	Check_Help_List	MATCH		MoX/src/Input.c	1799	F:\WLIBS\fields\fields.c	Check_Help_List	recovered	8c13d5d	src/WLIBS/fields/fields.c	4071
+MAGIC	MGC@01881C	2601C	Auto_Input	MATCH		MoX/src/Fields.c	646	F:\WLIBS\fields\fields.c	Auto_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	1028
+MAGIC	MGC@018E9B	2669B	Interpret_Keyboard_Input	MATCH	MGC s034p22	MoX/src/Keyboard.c	563	F:\WLIBS\fields\fields.c	Interpret_Keyboard_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	6550
+MAGIC	MGC@01A22B	27A2B	Scan_Field	MATCH		MoX/src/Input.c	2531	F:\WLIBS\fields\fields.c	Scan_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1245
+MAGIC	MGC@01A2FB	27AFB	Scan_Input	MATCH		MoX/src/Input.c	2573	F:\WLIBS\fields\fields.c	Scan_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	1298
+MAGIC	MGC@01A484	27C84	Reset_Wait_For_Input	MATCH		MoX/src/Input.c	2643	F:\WLIBS\fields\fields.c	Reset_Wait_For_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	3960
+MAGIC	MGC@01A4C0	27CC0	Wait_For_Input	MATCH		MoX/src/Input.c	2668	F:\WLIBS\fields\fields.c	Wait_For_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	3979
+MAGIC	MGC@01B54A	28D4A	Add_Input_Field	MATCH		MoX/src/Fields.c	691	F:\WLIBS\fields\fields.c	Add_Input_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1897
+MAGIC	MGC@01B8A9	290A9	Add_String_List_Field	MATCH		MoX/src/Fields.c	793	F:\WLIBS\fields\fields.c	Add_String_List_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	6497
+MAGIC	MGC@01BAB9	292B9	Add_Multi_Hot_Key_Field	MATCH		MoX/src/Fields.c	845	F:\WLIBS\fields\fields.c	Add_Multi_Hot_Key_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	4916
+MAGIC	MGC@01BF20	29720	Set_Button_Down_Offsets	MATCH		MoX/src/Fields.c	964	F:\WLIBS\fields\fields.c	Set_Button_Down_Offsets	recovered	8c13d5d	src/WLIBS/fields/fields.c	1656
+MAGIC	MGC@01BF31	29731	Add_Button_Info	MATCH		MoX/src/Fields.c	1007	F:\WLIBS\fields\fields.c	Add_Button_Info	recovered	8c13d5d	src/WLIBS/fields/fields.c	1546
+MAGIC	MGC@01C0BB	298BB	Add_Button_Field	MATCH		MoX/src/Fields.c	1028	F:\WLIBS\fields\fields.c	Add_Button_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1570
+MAGIC	MGC@01C14E	2994E	Add_Locked_Button_Field__NIU	MATCH	WZD s036p45	MoX/src/Fields.c	1070	F:\WLIBS\fields\fields.c	Add_Locked_Button_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1610
+MAGIC	MGC@01C1A2	299A2	Add_Multi_Button_Field__NIU	MATCH	WZD s036p46	MoX/src/Fields.c	1092	F:\WLIBS\fields\fields.c	Add_Multi_Button_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1632
+MAGIC	MGC@01C20B	29A0B	Add_Hidden_Field	MATCH		MoX/src/Fields.c	1108	F:\WLIBS\fields\fields.c	Add_Hidden_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1352
+MAGIC	MGC@01C306	29B06	Add_Clipped_Hidden_Field__NIU	MATCH	WZD s036p48	MoX/src/Fields.c	1135	F:\WLIBS\fields\fields.c	Add_Clipped_Hidden_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1450
+MAGIC	MGC@01C499	29C99	Add_Hot_Key	MATCH		MoX/src/Fields.c	1203	F:\WLIBS\fields\fields.c	Add_Hot_Key	recovered	8c13d5d	src/WLIBS/fields/fields.c	1490
+MAGIC	MGC@01C6C9	29EC9	Add_Grid_Field	MATCH		MoX/src/Fields.c	1264	F:\WLIBS\fields\fields.c	Add_Grid_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1514
+MAGIC	MGC@01C827	2A027	Add_Scroll_Field	MATCH		MoX/src/Fields.c	1292	F:\WLIBS\fields\fields.c	Add_Scroll_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1668
+MAGIC	MGC@01CA35	2A235	Find_Bar_Position	MATCH		MoX/src/Fields.c	1370	F:\WLIBS\fields\fields.c	Find_Bar_Position	recovered	8c13d5d	src/WLIBS/fields/fields.c	1713
+MAGIC	MGC@01CCB2	2A4B2	Increment_Scroll_Bar	MATCH		MoX/src/Fields.c	1440	F:\WLIBS\fields\fields.c	Increment_Scroll_Bar	recovered	8c13d5d	src/WLIBS/fields/fields.c	1773
+MAGIC	MGC@01CDE4	2A5E4	Decrement_Scroll_Bar	MATCH		MoX/src/Fields.c	1492	F:\WLIBS\fields\fields.c	Decrement_Scroll_Bar	recovered	8c13d5d	src/WLIBS/fields/fields.c	1807
+MAGIC	MGC@01CF15	2A715	Clear_Fields	MATCH		MoX/src/Fields.c	1550	F:\WLIBS\fields\fields.c	Clear_Fields	recovered	8c13d5d	src/WLIBS/fields/fields.c	6290
+MAGIC	MGC@01D9F9	2B1F9	Get_List_Field	MATCH		MoX/src/Fields.c	2526	F:\WLIBS\fields\fields.c	Get_List_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	6353
+MAGIC	MGC@01E095	2B895	Clear_Fields_Above	MATCH		MoX/src/Fields.c	3049	F:\WLIBS\fields\fields.c	Clear_Fields_Above	recovered	8c13d5d	src/WLIBS/fields/fields.c	3910
+MAGIC	MGC@01E0A7	2B8A7	Get_Field_Counter	MATCH		MoX/src/Fields.c	3057	F:\WLIBS\fields\fields.c	Get_Field_Counter	recovered	8c13d5d	src/WLIBS/fields/fields.c	982
+MAGIC	MGC@01E17A	2B97A	Get_Input	MATCH		MoX/src/Input.c	3988	F:\WLIBS\fields\fields.c	Get_Input	recovered	8c13d5d	src/WLIBS/fields/fields.c	2603
+MAGIC	MGC@01E1C4	2B9C4	Set_Input_Delay	MATCH		MoX/src/Input.c	4055	F:\WLIBS\fields\fields.c	Set_Input_Delay	recovered	8c13d5d	src/WLIBS/fields/fields.c	2588
+MAGIC	MGC@01F744	2CF44	Draw_Field	MATCH		MoX/src/Fields.c	3438	F:\WLIBS\fields\fields.c	Draw_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	6044
+MAGIC	MGC@02080A	2E00A	Push_Field_Down	MATCH		MoX/src/Fields.c	3642	F:\WLIBS\fields\fields.c	Push_Field_Down	recovered	8c13d5d	src/WLIBS/fields/fields.c	3730
+MAGIC	MGC@0209FB	2E1FB	Assign_Auto_Function	MATCH		MoX/src/Fields.c	3734	F:\WLIBS\fields\fields.c	Assign_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3800
+MAGIC	MGC@020A2B	2E22B	Save_Auto_Function	MATCH		MoX/src/Fields.c	3756	F:\WLIBS\fields\fields.c	Save_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3813
+MAGIC	MGC@020A3E	2E23E	Restore_Auto_Function	MATCH		MoX/src/Fields.c	3764	F:\WLIBS\fields\fields.c	Restore_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3819
+MAGIC	MGC@020A57	2E257	Deactivate_Auto_Function	MATCH		MoX/src/Fields.c	3775	F:\WLIBS\fields\fields.c	Deactivate_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3826
+MAGIC	MGC@020A62	2E262	Activate_Auto_Function	MATCH		MoX/src/Fields.c	3782	F:\WLIBS\fields\fields.c	Activate_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3832
+MAGIC	MGC@020A6D	2E26D	Invoke_Auto_Function	MATCH		MoX/src/Fields.c	3792	F:\WLIBS\fields\fields.c	Invoke_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3838
+MAGIC	MGC@020A7D	2E27D	Quick_Call_Auto_Function	MATCH		MoX/src/Fields.c	3802	F:\WLIBS\fields\fields.c	Quick_Call_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3849
+MAGIC	MGC@020AB7	2E2B7	Call_Auto_Function	MATCH		MoX/src/Fields.c	3825	F:\WLIBS\fields\fields.c	Call_Auto_Function	recovered	8c13d5d	src/WLIBS/fields/fields.c	3880
+MAGIC	MGC@022BBD	303BD	Play_Sound	MATCH		MoX/src/SOUND.c	527	F:\WLIBS\sound\sound.c	Play_Sound	recovered	8c13d5d	src/WLIBS/sound/sound.c	464
+MAGIC	MGC@022F1A	3071A	Set_Music_Volume__STUB	MATCH	WZD s038p04	MoX/src/SOUND.c	929	F:\WLIBS\sound\sound.c	Set_Music_Volume	recovered	8c13d5d	src/WLIBS/sound/sound.c	860
+MAGIC	MGC@022F62	30762	Get_Music_Volume__STUB	MATCH	WZD s038p05	MoX/src/SOUND.c	946	F:\WLIBS\sound\sound.c	Get_Music_Volume	recovered	8c13d5d	src/WLIBS/sound/sound.c	871
+MAGIC	MGC@022F99	30799	Stop_All_Sounds__STUB	MATCH	WZD s038p06	MoX/src/SOUND.c	963	F:\WLIBS\sound\sound.c	Stop_All_Sounds	recovered	8c13d5d	src/WLIBS/sound/sound.c	579
+MAGIC	MGC@023031	30831	Stop_Music__STUB	MATCH	WZD s038p08	MoX/src/SOUND.c	1030	F:\WLIBS\sound\sound.c	Stop_Music	recovered	8c13d5d	src/WLIBS/sound/sound.c	842
+MAGIC	MGC@0230AE	308AE	Audio_Uninit__STUB	MATCH	WZD s038p09	MoX/src/SOUND.c	1086	F:\WLIBS\sound\sound.c	Audio_Uninit	recovered	8c13d5d	src/WLIBS/sound/sound.c	381
+MAGIC	MGC@00CCE6	1A4E6	Get_Current_Normal_Color	LINEAGE		MoX/src/Fonts.c	1705	E:\WLIBS\fonts\fonts.c	Get_Current_Font_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1029
+MAGIC	MGC@017391	24B91	Draw_Mouse_Off_Page_	LINEAGE		MoX/src/Mouse.c	859	mouse\mouse2.asm	Draw_Mouse_Off_Page_Buffer	none			
+MAGIC	MGC@01A941	28141	Input_Box_Popup	LINEAGE		MoX/src/Input.c	2936	F:\WLIBS\fields\fields.c	Input_String	recovered	8c13d5d	src/WLIBS/fields/fields.c	1945
+MAGIC	MGC@01AD83	28583	Setup_Input_Box_Popup	LINEAGE		MoX/src/Input.c	3414	F:\WLIBS\fields\fields.c	Get_Input_String	recovered	8c13d5d	src/WLIBS/fields/fields.c	2325
+MAGIC	MGC@01B163	28963	Draw_Input_Box_Popup	LINEAGE		MoX/src/Input.c	3764	F:\WLIBS\fields\fields.c	Display_Input_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	2207
+MAGIC	MGC@041931	4E751	UU_GUI_SetListSelBounds	LINEAGE				F:\WLIBS\fields\fields.c	Print_String_Fields	recovered	8c13d5d	src/WLIBS/fields/fields.c	4621
+MAGIC	MGC@005FEA	137EA	Main_Menu_Screen	review: analogue	MGC s001p05	MoM/src/MainMenu.c	268	D:\MOX\OTHERS\MAINMENU.C	Main_Menu_Screen	routine-identical	08439ff	trials/t150_mainmenu.c	464
+MAGIC	MGC@006872	14072	LOF	review: check failed		MoX/src/DOS.c	189	F:\WLIBS\dos\dos.c	LOF	recovered	8c13d5d	src/WLIBS/dos/dos.c	81
+MAGIC	MGC@00698C	1418C	DIR	review: check failed		MoX/src/DOS.c	234	F:\WLIBS\dos\dos.c	DIR	recovered	8c13d5d	src/WLIBS/dos/dos.c	16
+MAGIC	MGC@006B65	14365	Exit_With_Message	review: check failed		MoX/src/EXIT.c	103	F:\WLIBS\dos\exit.c	Exit_With_Message	recovered	8c13d5d	src/WLIBS/dos/exit.c	13
+MAGIC	MGC@006B91	14391	Exit_With_Value	review: check failed				F:\WLIBS\dos\exit.c	Exit_With_Value	recovered	8c13d5d	src/WLIBS/dos/exit.c	20
+MAGIC	MGC@006C71	14471	Check_Free	review: check failed				F:\WLIBS\allocate\allocate.c	Check_Free	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	257
+MAGIC	MGC@00710A	1490A	Allocate_Space_No_Header	review: check failed		MoX/src/Allocate.c	380	F:\WLIBS\allocate\allocate.c	Allocate_Space_No_Header	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	319
+MAGIC	MGC@0071FA	149FA	Allocate_First_Block	review: check failed		MoX/src/Allocate.c	433	F:\WLIBS\allocate\allocate.c	Allocate_First_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	104
+MAGIC	MGC@0072F8	14AF8	Allocate_Next_Block	review: check failed		MoX/src/Allocate.c	500	F:\WLIBS\allocate\allocate.c	Allocate_Next_Block	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	124
+MAGIC	MGC@00746F	14C6F	Allocation_Error	review: check failed		MoX/src/Allocate.c	556	F:\WLIBS\allocate\allocate.c	Allocation_Error	recovered	8c13d5d	src/WLIBS/allocate/allocate.c	191
+MAGIC	MGC@00A56D	17D6D	Init_Drivers	review: check failed		MoM/src/Init.c	38	F:\WLIBS\init\init.c	Init_Drivers	recovered	8c13d5d	src/WLIBS/init/init.c	16
+MAGIC	MGC@00F484	1CC84	Random	review: check failed		MoX/src/random.c	362	F:\WLIBS\special\random.c	Random	recovered	8c13d5d	src/WLIBS/special/random.c	54
+MAGIC	MGC@011E55	1F655	Draw	review: check failed		MoX/src/FLIC_Draw.c	960	F:\WLIBS\animate\animate.c	Draw	recovered	8c13d5d	src/WLIBS/animate/animate.c	210
+MAGIC	MGC@0120FD	1F8FD	Draw_Picture_To_Bitmap	review: check failed		MoX/src/FLIC_Draw.c	1179	F:\WLIBS\animate\bitmap.c	Draw_Picture_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1388
+MAGIC	MGC@01233E	1FB3E	Draw_Bitmap_Rotated	review: check failed		MoX/src/FLIC_Draw.c	1325	F:\WLIBS\animate\bitmap.c	Draw_Bitmap_Rotated	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1692
+MAGIC	MGC@014177	21977	Draw_File_Animation	review: check failed		MoX/src/FLIC_Draw.c	2768	F:\WLIBS\animate\file_ani.c	Draw_File_Animation	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	141
+MAGIC	MGC@016AAD	242AD	Keyboard_Status	review: check failed	MGC s033p16	MoX/src/Keyboard.c	33	F:\WLIBS\keybdjoy\key.c	Keyboard_Status	recovered	8c13d5d	src/WLIBS/keybdjoy/key.c	58
+MAGIC	MGC@01A46D	27C6D	Read_Character	review: check failed		MoX/src/Input.c	2635	F:\WLIBS\fields\fields.c	Read_Character	recovered	8c13d5d	src/WLIBS/fields/fields.c	1341
+MAGIC	MGC@01B719	28F19	Add_Continuous_String_Input_Field	review: check failed		MoX/src/Fields.c	738	F:\WLIBS\fields\fields.c	Add_Continuous_String_Input_Field	recovered	8c13d5d	src/WLIBS/fields/fields.c	1842
+MAGIC	MGC@01E0B1	2B8B1	Init_Mouse_Keyboard	review: check failed		MoX/src/Input.c	3926	F:\WLIBS\fields\fields.c	Init_Mouse_Keyboard	recovered	8c13d5d	src/WLIBS/fields/fields.c	2644
+MAGIC	MGC@020B03	2E303	Toggle_Pages	review: check failed		MoX/src/Input.c	4106	F:\WLIBS\video\video.c	Toggle_Pages	recovered	8c13d5d	src/WLIBS/video/video.c	480
+MAGIC	MGC@022515	2FD15	Audio_Init__WIP	review: call graph				F:\WLIBS\fonts\sysfont.c	Load_System_Font	recovered	8c13d5d	src/WLIBS/fonts/sysfont.c	332
+MAGIC	MGC@02329F	30A9F	Audio_Error__STUB	review: call graph				F:\WLIBS\sound\lbx.c	LBX_readRecord	recovered	8c13d5d	src/WLIBS/sound/lbx.c	62
+MAGIC	MGC@0364B0	43580	Init_New_Game	review: analogue	MGC o051p01	MoM/src/MAPGEN.c	284	D:\MOX\OTHERS\HOMEGEN.C	Generate_Home_Worlds	routine-identical	08439ff	trials/t111_homegen.c	604
+MAGIC	MGC@0364B0	43580	Init_New_Game	review: analogue	MGC o051p01	MoM/src/MAPGEN.c	284	L:\MOX\INITGAME.C	Init_New_Game	routine-identical	08439ff	trials/t136_initgame.c	292
+MAGIC	MGC@03FA23	4CAF3	Draw_Building_The_Worlds	review: analogue	MGC o051p36	MoM/src/MAPGEN.c	6314	D:\MOX\OTHERS\MISC.C	Draw_Advancing_Fill_Message	routine-identical	08439ff	trials/t71_misc.c	446
+MAGIC	MGC@0459EA	5244A	Init_Diplomatic_Relations	review: analogue	MGC o056p03	MoM/src/INITGAME.c	253	D:\MOX\DIPLOMAC.C	Init_Diplomatic_Relations	routine-differs	08439ff	trials/t123_diplomac.c	193
+MAGIC	MGC@045D32	52792	Init_Magic_Personalities_Objectives	review: analogue	MGC o056p06	MoM/src/INITGAME.c	460	D:\MOX\OTHERS\KEN.C	Init_NPC_Personalities_Objectives_Themes	routine-identical	08439ff	trials/t73_ken.c	316
+MAGIC	MGC@0461ED	52C4D	Init_CP_Strategy	review: analogue	MGC o056p07	MoM/src/INITGAME.c	806	D:\MOX\DIPLOMAC.C	Init_Diplomatic_Relations	routine-differs	08439ff	trials/t123_diplomac.c	193
+MAGIC	MGC@046287	52CE7	Init_Players	review: analogue	MGC o056p08	MoM/src/INITGAME.c	857	L:\MOX\INITGAME.C	Init_Players	routine-identical	08439ff	trials/t136_initgame.c	501
+MAGIC	MGC@047C2B	5468B	Initialize_Events	review: analogue	MGC o056p11	MoM/src/INITGAME.c	1873	D:\MOX\OTHERS\REPORT.C	Initialize_Reports	routine-identical	08439ff	trials/t117_report.c	270
+MAGIC	MGC@047CED	5474D	Init_Heroes	review: analogue	MGC o056p12	MoM/src/INITGAME.c	1927	L:\MOX\INITGAME.C	Init_Leaders	routine-identical	08439ff	trials/t136_initgame.c	672
+MAGIC	MGC@0488B5	55315	Get_Weighted_Choice__MGC	review: analogue	MGC o056p17	MoX/src/random.c	63	D:\MOX\OTHERS\KEN.C	Get_Weighted_Choice	routine-differs	08439ff	trials/t73_ken.c	157
+MAGIC	MGC@048E70	557E0	Draw_Logos	review: analogue	MGC o058p01	MoM/src/INTRO.c	108	D:\MOX\JIM.C	Draw_Logos	routine-identical	08439ff	trials/t72_jim.c	461
+MAGIC	MGC@0499B0	56240	Draw_Credits	review: analogue	MGC o060p01	MoM/src/CREDITS.c	250	D:\MOX\OTHERS\MAINMENU.C	Draw_Credits	routine-differs	08439ff	trials/t150_mainmenu.c	302
+MAGIC	MGC@049B83	56413	Init_Credits	review: analogue	MGC o060p02	MoM/src/CREDITS.c	378	D:\MOX\OTHERS\MAINMENU.C	Init_Credits	routine-differs	08439ff	trials/t150_mainmenu.c	600
+MAGIC	MGC@049BD0	56450	Hall_Of_Fame_Screen	review: analogue	MGC o061p01	MoM/src/SCORE.c	262	D:\MOX\OTHERS\SCORE.C	Hall_Of_Fame_Screen	routine-identical	08439ff	trials/t89_score.c	997

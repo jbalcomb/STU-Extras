@@ -3,8 +3,10 @@ function matched to MoO2's SimTex shared-library code (F:\\WLIBS\\..., E:\\WLIBS
 
   .venv\\Scripts\\python.exe -I function_mesh/moo2_names.py
 
-Writes in/moo2-names/<EXE>.moo2-names.tsv (MATCH-level rows) and <EXE>.moo2-names.review.tsv (the rest) for
-WIZARDS, MAGIC, ORION, STARMAP and ORION2, plus README.md.
+Writes in/moo2-names/<EXE>.moo2-names.tsv (MATCH rows and accepted LINEAGE rows: the ones to apply),
+<EXE>.moo2-names.lineage.tsv (descendant pairs, function_mesh/moo2_lineage.py) and <EXE>.moo2-names.review.tsv (the
+rest) for WIZARDS, MAGIC, ORION, STARMAP and ORION2 (no LINEAGE file). Reads in/moo2-names/lineage-accepted.tsv (the
+name-sync session's reviewed pairs). README.md there is kept by hand.
 
 Evidence:
   ORION2   the debug symbol starts exactly where IDA starts a function: the symbol is the original's own name.
@@ -34,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from function_mesh import mesh  # noqa: E402
+from function_mesh import moo2_lineage as lineage  # noqa: E402
 from function_mesh.exe_layout import load_layout  # noqa: E402
 from function_mesh.p0_check import REGISTRY, ida_converter, resolve  # noqa: E402
 from function_mesh.p6_plan import module_stem  # noqa: E402
@@ -74,6 +77,7 @@ def resolve_symbol(syms: List[Dict], name: str, module: str) -> List[Dict]:
 
 REMOM_COUNTERPARTS = Path("doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv")
 BLOCK_COMMENT = " (from a block comment)"
+GUESS = " (ReMoM's guess: ¿ ?)"
 
 
 def read_fwv(path: Path) -> List[Dict[str, str]]:
@@ -111,14 +115,15 @@ def remom_counterparts(root: Path, edges: Path, syms: List[Dict]) -> List[Tuple[
         at = c.find(name)
         if at > 0 and c[at - 1] in "._":                   # a fragment, e.g. "_Weapon_" of "Best_..._Weapon_()"
             continue
-        if at >= 0 and "?" in c[at + len(name):].split("//")[0][:40]:
-            continue
+        # "// ¿ MoO2  Module: animate  Draw_Palette() ?": ReMoM's guess; since 2026-12-07 supporting evidence for a
+        # descendant pair (moo2_lineage.py), never a MATCH
+        guess = at >= 0 and ("?" in c[at + len(name):].split("//")[0][:40] or "¿" in c[:at])
         if (rid, name) in seen:
             continue
         seen.add((rid, name))
         # a "//" line is ReMoM's tie; block "y" is a line inside a /* */ note, where ReMoM often lists several
         # candidate routines (Clipped_Copy_Bitmap's names four) or quotes an old header: such a row is review only
-        block = BLOCK_COMMENT if row["block"] == "y" else ""
+        block = (BLOCK_COMMENT if row["block"] == "y" else "") + (GUESS if guess else "")
         module = "" if row["moo2_module"] == "-" else row["moo2_module"]
         out.append((rid, name, module,
                     f"{REMOM_COUNTERPARTS.name}, {row['remom_file']}:{row['line']} {row['function']}{block}"))
@@ -166,9 +171,24 @@ def moo1_comments(root: Path, defs: List[Dict]) -> List[Tuple[str, str, str, str
     return out
 
 
+WL_DIRS: Set[str] = set()                     # WLIBS library folders (animate, fonts, ...), from the C modules' paths
+
+
 def is_wlibs(module: str) -> bool:
-    """A SimTex shared-library module. Powered by Claude."""
-    return "\\WLIBS\\" in module.upper()
+    """A SimTex shared-library module: a C module under ...\\WLIBS\\, or an assembly module the debug info names
+    relative to a WLIBS library folder (animate\\shear.asm, timer\\timer.asm, net\\dshells.msm). Powered by Claude."""
+    if "\\WLIBS\\" in module.upper():
+        return True
+    parts = module.split("\\")
+    return len(parts) == 2 and ":" not in module and parts[0].lower() in WL_DIRS
+
+
+def set_wlibs_dirs(syms: List[Dict]) -> None:
+    """Fill WL_DIRS from the WLIBS C modules (F:\\WLIBS\\animate\\animate.c -> animate). Powered by Claude."""
+    for s in syms:
+        m = re.search(r"\\WLIBS\\([^\\]+)\\", s["module"], re.I)
+        if m:
+            WL_DIRS.add(m.group(1).lower())
 
 
 def call_graph(asm: Path, proc: re.Pattern) -> Dict[str, Set[str]]:
@@ -404,6 +424,10 @@ def mom_rows(code: str, registry: Dict, wl: List[Dict], m2calls: Dict[str, Set[s
         if old and old["moo2_symbol"] == s["symbol"]:
             old["evidence"] += f"; {ev}"
             continue
+        if GUESS in where:                                 # a guess supports a pair; it never makes or breaks one
+            row["confidence"] = "review: ReMoM guess"
+            review.append(row)
+            continue
         if old:
             for r in (main_by_key.pop(key), row):
                 r["confidence"] = "review: sources disagree"
@@ -511,9 +535,10 @@ def mom_rows(code: str, registry: Dict, wl: List[Dict], m2calls: Dict[str, Set[s
 
 
 def moo1_rows(code: str, registry: Dict, wl: List[Dict], gold: List[Dict], mom_main: Dict[str, Dict],
-              wl_all: List[Dict], comments: List[Tuple]) -> Tuple[List[Dict], List[Dict]]:
+              wl_all: List[Dict], comments: List[Tuple],
+              mom_lineage: Dict[str, Dict]) -> Tuple[List[Dict], List[Dict], List[Dict]]:
     """ORION / STARMAP: the moo1 source name (what P6 put in the IDB) against the WLIBS routines, and moo1_130's
-    MoO1 <-> MoM pairs carried to MoM's MATCH rows. Powered by Claude."""
+    MoO1 <-> MoM pairs carried to MoM's MATCH rows (review) and LINEAGE rows (LINEAGE). Powered by Claude."""
     entry = registry["binaries"][code]
     res = mesh.build_binary(code, entry, registry, ROOT / "in" / "name-snapshots", None)
     by_off, _ = ida_index(code, entry)
@@ -612,7 +637,45 @@ def moo1_rows(code: str, registry: Dict, wl: List[Dict], gold: List[Dict], mom_m
                        "key": current[off][1].key, "flags": "name-in-use" if in_use.get(r["moo2_name"]) else "",
                        "evidence": f"moo1_130 gold.tsv SAME with MoM {mm} ({g['source']}); MoM {mm} is a MATCH row",
                        "confidence": "review: via MoM"})
-    return main, review
+
+    # descendant pairs carried through MoM: MoO1 engine code that moo1_130 pairs with a MoM function (SAME) whose
+    # MoO2 pair is LINEAGE. MoO1 has no call graph export yet, so it has no LINEAGE test of its own.
+    lineage_rows = []
+    m1_file = {off: next((e["file"] for e in n.edges if e["project"] == "moo1"), "") for off, (_, n) in current.items()}
+    for g in gold:
+        if g["verdict"] != "SAME" or {g["game_a"], g["game_b"]} != {"moo1", "mom"}:
+            continue
+        m1, mm = (g["name_a"], g["name_b"]) if g["game_a"] == game else (g["name_b"], g["name_a"])
+        r = mom_lineage.get(mm)
+        off = names_here.get(m1)
+        if not r or off is None or not m1_file.get(off, "").startswith("src/engine/"):
+            continue
+        fn = by_off.get(off)
+        lineage_rows.append({
+            "ida_start": fn["linear"] if fn else "", "current_name": m1, "moo2_name": r["moo2_name"],
+            "moo2_module": r["moo2_module"], "moo2_symbol": r["moo2_symbol"],
+            "action": "same" if m1 == r["moo2_name"] else "rename", "key": current[off][1].key,
+            "flags": "name-in-use" if m1 != r["moo2_name"] and in_use.get(r["moo2_name"]) else "",
+            "remom_id": "", "calls_agree": "",
+            "evidence": f"library: moo1 {m1_file[off]}; moo1_130 gold.tsv SAME with MoM {mm} ({g['source']}); "
+                        f"MoM {mm} is LINEAGE with MoO2 {r['moo2_symbol']}: {r['evidence']}",
+            "confidence": "LINEAGE"})
+    taken = {(x["key"], x["moo2_symbol"]) for x in lineage_rows}
+    review = [x for x in review if (x["key"], x.get("moo2_symbol")) not in taken]
+    # current_name is the IDB's name: the moo1 source name P6 wrote, or the MoO2 name once the name-sync session
+    # applied the rename (Part E, 2026-12-02); the matching above runs on the moo1 source names
+    ida_names = Counter(fn["name"] for fn in by_off.values())
+    for x in main + review + lineage_rows:
+        fn = by_off.get(mesh.addr.parse_key(x["key"])[1]) if x.get("key") else None
+        if not fn or not fn["name"]:
+            continue
+        x["current_name"] = fn["name"]
+        x["action"] = "same" if fn["name"] == x["moo2_name"] else "rename"
+        flags = [f for f in x.get("flags", "").split() if f != "name-in-use"]
+        if fn["name"] != x["moo2_name"] and ida_names.get(x["moo2_name"]):
+            flags.append("name-in-use")
+        x["flags"] = " ".join(flags)
+    return main, review, lineage_rows
 
 
 def one_to_one(main: List[Dict], review: List[Dict]) -> Tuple[List[Dict], List[Dict]]:
@@ -639,6 +702,44 @@ def one_to_one(main: List[Dict], review: List[Dict]) -> Tuple[List[Dict], List[D
     return keep, review
 
 
+def apply_accepted(exe: str, lin: List[Dict], accepted: List[Dict], applied: Set,
+                   functions: Dict[str, Tuple[str, str]], wl: List[Dict]) -> List[Dict]:
+    """The descendant pairs a person accepted (in/moo2-names/lineage-accepted.tsv, status "accepted"), as rows for
+    the main table: applied like MATCH rows. A pair is found by its exe, the function's name (before or after the
+    rename: `functions` maps a current IDA name to (key, ida_start)) and the MoO2 name. The LINEAGE row becomes
+    "LINEAGE accepted"; a pair the tests did not propose is applied all the same (the person's review is the
+    authority), flagged lineage-not-proposed. Powered by Claude."""
+    out = []
+    for a in accepted:
+        if a["exe"] != exe or a["status"] != "accepted":
+            continue
+        k = (exe, a["ida_name_before"], a["moo2_name"])
+        names = {a["ida_name_before"], a["moo2_name"]}
+        why = f"accepted ({a.get('reviewed') or '-'}): {a.get('evidence', '')}"
+        hit = next((r for r in lin if r["current_name"] in names and r["moo2_name"] == a["moo2_name"]), None)
+        if hit:
+            hit["confidence"] = "LINEAGE accepted"
+            hit["evidence"] = f"{why}; tests: {hit['evidence']}"
+            out.append(dict(hit))
+            applied.add(k)
+            continue
+        cur = next((n for n in (a["ida_name_before"], a["moo2_name"]) if n in functions), None)
+        mod = a.get("moo2_module", "")
+        sym = [s for s in wl if s["cname"] == a["moo2_name"] and (not mod or s["module"].lower() == mod.lower())]
+        if not cur or len(sym) != 1:
+            continue
+        key, start = functions[cur]
+        s = sym[0]
+        row = {"ida_start": start, "current_name": cur, "moo2_name": a["moo2_name"], "moo2_module": s["module"],
+               "moo2_symbol": s["symbol"], "evidence": f"{why}; the LINEAGE tests did not propose it",
+               "confidence": "LINEAGE accepted", "action": "same" if cur == a["moo2_name"] else "rename",
+               "remom_id": a.get("remom_id", ""), "calls_agree": "", "flags": "lineage-not-proposed", "key": key}
+        lin.append(row)
+        out.append(dict(row))
+        applied.add(k)
+    return out
+
+
 def read_gold() -> List[Dict]:
     """moo1_130's cross-game answer key (comment lines skipped). Powered by Claude."""
     if not GOLD.is_file():
@@ -652,6 +753,7 @@ def main() -> int:
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     syms, or2 = moo2_symbols(registry)
+    set_wlibs_dirs(syms)
     wl = [s for s in syms if is_wlibs(s["module"])]
     # ORION2.asm names -> symbols, by address. The .asm is an IDA export of the database before P6 (2026-12-02 it was
     # replaced by the P6 result, which renamed 1710 functions), so its names are the old ones: in/moo2/
@@ -677,32 +779,64 @@ def main() -> int:
     m, r = orion2_rows(syms, or2, registry)
     write(m, OUT / "ORION2.moo2-names.tsv")
     write(r, OUT / "ORION2.moo2-names.review.tsv")
-    summary.append(("ORION2", m, r))
+    summary.append(("ORION2", m, r, []))
     mom_main_by_name = {}
-    rc = remom_counterparts(Path(registry["projects"]["remom"]["root"]),
-                            ROOT / "out" / "function-mesh" / "mesh" / "edges.tsv", syms)
+    mom_lineage_by_name: Dict[str, Dict] = {}
+    edges = ROOT / "out" / "function-mesh" / "mesh" / "edges.tsv"
+    rc = remom_counterparts(Path(registry["projects"]["remom"]["root"]), edges, syms)
+    accepted = lineage.read_accepted(OUT / lineage.LINEAGE_ACCEPTED)
+    applied = set()
+    edge_rows = mesh.read_tsv(edges)
     carry: Dict = {}
     for code in ("WZD", "MGC"):
-        m, r = mom_rows(code, registry, wl, m2calls, name_to_sym, gold,
-                        ROOT / "out" / "function-mesh" / "mesh" / "edges.tsv", syms, rc, carry)
+        exe = EXES[code]
+        m, r = mom_rows(code, registry, wl, m2calls, name_to_sym, gold, edges, syms, rc, carry)
         m, r = one_to_one(m, r)
+        by_off, used = ida_index(code, registry["binaries"][code])
+        remom_file = {}
+        for e in edge_rows:
+            if e["binary"] == code and e["project"] == "remom" and e["kind"] in ("marker", "marker-todo", "name"):
+                remom_file.setdefault(e["key"], e["file"])
+        lin = lineage.mom_lineage(
+            exe, m, r, ROOT / "in" / f"{exe}.asm", PROC_MOM, OR2_ASM, PROC_OR2, name_to_sym, syms,
+            {fn["name"]: (off, fn) for off, fn in by_off.items()}, lambda off, c=code: mesh.addr.key(c, off),
+            remom_file, remom_ids(edges), is_wlibs, module_stem, used, library_names(exe)[1])
+        acc = apply_accepted(exe, lin, accepted, applied,
+                             {fn["name"]: (mesh.addr.key(code, off), fn["linear"]) for off, fn in by_off.items()}, wl)
+        done = {(x["key"], x["moo2_symbol"]) for x in acc}
+        m, r = one_to_one(m + acc, [x for x in r if (x["key"], x.get("moo2_symbol")) not in done])
         if code == "WZD":
             carry = {d: x for x in m for d in x.get("_defs", [])}
         mom_main_by_name.update({x["current_name"]: x for x in m})
-        write(m, OUT / f"{EXES[code]}.moo2-names.tsv")
-        write(r, OUT / f"{EXES[code]}.moo2-names.review.tsv")
-        summary.append((EXES[code], m, r))
+        mom_lineage_by_name.update({x["current_name"]: x for x in lin})
+        write(m, OUT / f"{exe}.moo2-names.tsv")
+        write(r, OUT / f"{exe}.moo2-names.review.tsv")
+        write(lin, OUT / f"{exe}.moo2-names.lineage.tsv")
+        summary.append((exe, m, r, lin))
     moo1_root = Path(registry["projects"]["moo1"]["root"])
     mc = moo1_comments(moo1_root, mesh.read_tsv(ROOT / "in" / "name-snapshots" / "moo1" / "moo1_c_functions.tsv"))
     for code in ("ORI", "STM"):
-        m, r = moo1_rows(code, registry, wl, gold, mom_main_by_name, syms, mc)
+        exe = EXES[code]
+        m, r, lin = moo1_rows(code, registry, wl, gold, mom_main_by_name, syms, mc, mom_lineage_by_name)
         m, r = one_to_one(m, r)
-        write(m, OUT / f"{EXES[code]}.moo2-names.tsv")
-        write(r, OUT / f"{EXES[code]}.moo2-names.review.tsv")
-        summary.append((EXES[code], m, r))
-    for exe, m, r in summary:
-        print(f"{exe}: MATCH {len(m)} ({Counter(x['action'] for x in m)}), review {len(r)} "
-              f"({Counter(x['confidence'] for x in r)}); flags {Counter(f for x in m + r for f in x['flags'].split())}")
+        by_off, _ = ida_index(code, registry["binaries"][code])
+        acc = apply_accepted(exe, lin, accepted, applied,
+                             {fn["name"]: (mesh.addr.key(code, off), fn["linear"]) for off, fn in by_off.items()}, wl)
+        done = {(x["key"], x["moo2_symbol"]) for x in acc}
+        m, r = one_to_one(m + acc, [x for x in r if (x["key"], x.get("moo2_symbol")) not in done])
+        write(m, OUT / f"{exe}.moo2-names.tsv")
+        write(r, OUT / f"{exe}.moo2-names.review.tsv")
+        write(lin, OUT / f"{exe}.moo2-names.lineage.tsv")
+        summary.append((exe, m, r, lin))
+    for a in accepted:
+        if a["status"] == "accepted" and (a["exe"], a["ida_name_before"], a["moo2_name"]) not in applied:
+            print(f"lineage-accepted.tsv: {a['exe']} {a['ida_name_before']} -> {a['moo2_name']}: no such function "
+                  f"or routine now; not applied")
+    print(f"ORION2: MATCH {len(summary[0][1])}, review {len(summary[0][2])}")
+    for exe, m, r, lin in summary[1:]:
+        print(f"{exe}: MATCH {len(m)} ({Counter(x['action'] for x in m)}), LINEAGE {len(lin)} "
+              f"({Counter(x['confidence'] for x in lin)}), review {len(r)} ({Counter(x['confidence'] for x in r)}); "
+              f"flags {Counter(f for x in m + r for f in x['flags'].split())}")
     print(f"wrote {OUT}")
     return 0
 

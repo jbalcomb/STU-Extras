@@ -112,9 +112,10 @@
       "symbols_complete": true,
       "flat_image": "J:/claudeprojects/masteroforion2/moo2/work/flat/ORION2_FLAT.bin",
       "identity_check": {
-        "date": "2026-11-20",
-        "where": "J:/claudeprojects/masteroforion2/moo2",
-        "how": "tools/check.sh stages without its work/flat hash gate (the package's wlocals.py output disagrees with its own tools/flat.sha256 on locals.tsv and types/; the build reads the EXE's debug info directly)",
+        "date": "2026-12-02",
+        "commit": "8c13d5d",
+        "where": "C:/claudeprojects/masteroforion2/moo2-check (a scratch clone of moo2-source, beside it; the clone itself untouched)",
+        "how": "the commit's tools/check.sh as tools/check_local.sh with two gates changed: c:\\watcom checked by the content hashes of tools/toolchain_watcom100a.sha256 (it is the 10.0a ISO folder, not a junction to toolchain/watcom100a); work/flat/returns.tsv (Ghidra-only, needs re/current/decompiled.c) left out of the work/flat gate. work/flat rebuilt by the commit's own tools; every other file matches tools/flat.sha256 (two JSON files after CRLF -> LF). Previous run: 2026-11-20 on the J:/claudeprojects/masteroforion2/moo2 package, same src/",
         "result": "FULL EXE: IDENTICAL (sha256 4e11be14217b4aaf), 76 declared modules linked (src/RECOVERED.txt + src/LIBRARY.txt)"
       },
       "identity_verified": true

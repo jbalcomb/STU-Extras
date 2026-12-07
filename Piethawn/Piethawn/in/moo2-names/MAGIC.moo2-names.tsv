@@ -12,6 +12,7 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 17F2C	Set_Window	Set_Window	F:\WLIBS\graphics\graphics.c	same name as WLIBS routine Set_Window_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Window_		0/0		MGC@00A72C
 17F83	Reset_Window	Reset_Window	F:\WLIBS\graphics\graphics.c	same name as WLIBS routine Reset_Window_; mesh MATCH; calls agree 0/0	MATCH	same	Reset_Window_		0/0		MGC@00A783
 1801C	Clipped_Dot	Clipped_Dot	F:\WLIBS\fields\fields.c	same name as WLIBS routine Clipped_Dot_; mesh MATCH; calls agree 1/1	MATCH	same	Clipped_Dot_		1/1		MGC@00A81C
+183D2	UU_VGA_DrawRect	Box	F:\WLIBS\graphics\graphics.c	same mom131 definition as WZD@00B6F6 (UU_VGA_DrawRect): ReMoM WZD s14p12 (ReMoM name, MoX/src/Graphics.c) names MoO2 graphics Box; mesh MATCH; calls agree 1/1	MATCH	rename	Box_	WZD s014p12	1/1		MGC@00ABD2
 18579	Gradient_Fill	Gradient_Fill	F:\WLIBS\graphics\graphics.c	same name as WLIBS routine Gradient_Fill_; mesh MATCH; calls agree 3/3	MATCH	same	Gradient_Fill_		3/3		MGC@00AD79
 18664	Set_Video_Mode	Set_Video_Mode	F:\WLIBS\video\video.c	same name as WLIBS routine Set_Video_Mode_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Video_Mode_		0/0		MGC@00AE64
 186BC	Fill	Fill	F:\WLIBS\graphics\graphics.c	same name as WLIBS routine Fill_; mesh MATCH; calls agree 0/0	MATCH	same	Fill_		0/0		MGC@00AEBC
@@ -64,9 +65,11 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 1A9DF	Print_Centered_To_Bitmap	Print_Centered_To_Bitmap	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Centered_To_Bitmap_; mesh MATCH; calls agree 2/2	MATCH	same	Print_Centered_To_Bitmap_		2/2		MGC@00D1DF
 1AA1C	Print_Full_To_Bitmap	Print_Full_To_Bitmap	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Full_To_Bitmap_; mesh MATCH; calls agree 1/1	MATCH	same	Print_Full_To_Bitmap_		1/1		MGC@00D21C
 1AB64	Set_Font_Style	Set_Font_Style	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Set_Font_Style_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Font_Style_		0/0		MGC@00D364
-1ACAA	Print_Character	Print_Character	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Character_; mesh MATCH; calls agree 0/0	MATCH	same	Print_Character_		0/0		MGC@00D4AA
-1AD1E	Print_Character_No_Alias	Print_Character_No_Alias	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Character_No_Alias_; mesh MATCH; calls agree 0/0	MATCH	same	Print_Character_No_Alias_		0/0		MGC@00D51E
+1ACAA	Print_Character	Print_Character	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Character_; mesh MATCH; calls agree 1/1	MATCH	same	Print_Character_		1/1		MGC@00D4AA
+1AD1E	Print_Character_No_Alias	Print_Character_No_Alias	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Character_No_Alias_; mesh MATCH; calls agree 1/1	MATCH	same	Print_Character_No_Alias_		1/1		MGC@00D51E
 1AD92	Print_Character_To_Bitmap	Print_Character_To_Bitmap	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Character_To_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Print_Character_To_Bitmap_		0/0		MGC@00D592
+1AE41	Print_Character_ASM	Print_Character_ASM	fonts\fontdraw.asm	same name as WLIBS routine Print_Character_ASM_; mesh MATCH; calls agree 0/0	MATCH	same	Print_Character_ASM_		0/0		MGC@00D641
+1AEBF	Print_Character_No_Alias_ASM	Print_Character_No_Alias_ASM	fonts\fontdraw.asm	same name as WLIBS routine Print_Character_No_Alias_ASM_; mesh MATCH; calls agree 0/0	MATCH	same	Print_Character_No_Alias_ASM_		0/0		MGC@00D6BF
 1AF46	Get_String_Width	Get_String_Width	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Get_String_Width_; mesh MATCH; calls agree 0/0	MATCH	same	Get_String_Width_		0/0		MGC@00D746
 1AF9B	Print_Clipped_Character	Print_Clipped_Character	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Clipped_Character_; mesh MATCH; calls agree 1/1	MATCH	same	Print_Clipped_Character_		1/1		MGC@00D79B
 1AFEF	Print_Clipped_Letter	Print_Clipped_Letter	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Print_Clipped_Letter_; mesh MATCH; calls agree 0/0	MATCH	same	Print_Clipped_Letter_		0/0		MGC@00D7EF
@@ -82,16 +85,27 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 1BE7A	Load_Palette	Load_Palette	E:\WLIBS\fonts\fonts.c	same name as WLIBS routine Load_Palette_; mesh MATCH; calls agree 1/2	MATCH	same	Load_Palette_		1/2		MGC@00E67A
 1C097	Set_Palette_Changes	Set_Palette_Changes	F:\WLIBS\palette\palette.c	same name as WLIBS routine Set_Palette_Changes_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Palette_Changes_		0/0		MGC@00E897
 1C0BA	Clear_Palette_Changes	Clear_Palette_Changes	F:\WLIBS\palette\palette.c	same name as WLIBS routine Clear_Palette_Changes_; mesh MATCH; calls agree 0/0	MATCH	same	Clear_Palette_Changes_		0/0		MGC@00E8BA
+1C111	NX_VGA_SaveDAC	Save_Palette	F:\WLIBS\palette\palette.c	same mom131 definition as WZD@00F435 (NX_VGA_SaveDAC): ReMoM WZD s20p08 (ReMoM name, MoX/src/Fonts.c) names MoO2 palette Save_Palette; mesh MATCH; calls agree 0/0	MATCH	rename	Save_Palette_	WZD s020p08	0/0		MGC@00E911
+1C130	NX_VGA_RestoreDAC	Restore_Palette	F:\WLIBS\palette\palette.c	same mom131 definition as WZD@00F454 (NX_VGA_RestoreDAC): ReMoM WZD s20p09 (ReMoM name, MoX/src/Fonts.c) names MoO2 palette Restore_Palette; mesh MATCH; calls agree 1/1	MATCH	rename	Restore_Palette_	WZD s020p09	1/1		MGC@00E930
 1C1A4	Reset_Cycle_Palette_Color	Reset_Cycle_Palette_Color	F:\WLIBS\palette\palette.c	same name as WLIBS routine Reset_Cycle_Palette_Color_; mesh MATCH; calls agree 0/0	MATCH	same	Reset_Cycle_Palette_Color_		0/0		MGC@00E9A4
 1C1AF	Cycle_Palette_Color	Cycle_Palette_Color	F:\WLIBS\palette\palette.c	same name as WLIBS routine Cycle_Palette_Color_; mesh MATCH; calls agree 1/1	MATCH	same	Cycle_Palette_Color_		1/1		MGC@00E9AF
 1C37B	Update_Cycle	Update_Cycle	F:\WLIBS\palette\palette.c	same name as WLIBS routine Update_Cycle_; mesh MATCH; calls agree 0/0	MATCH	same	Update_Cycle_		0/0		MGC@00EB7B
+1C554	Cycle_Palette	Cycle_Palette	palette\palstore.asm	same name as WLIBS routine Cycle_Palette_; mesh MATCH; calls agree 0/0	MATCH	same	Cycle_Palette_		0/0		MGC@00ED54
+1C638	Tint_Palette	Tint_Palette	palette\palstore.asm	same name as WLIBS routine Tint_Palette_; mesh MATCH; calls agree 0/0	MATCH	same	Tint_Palette_		0/0		MGC@00EE38
 1CC24	Set_Random_Seed	Set_Random_Seed	F:\WLIBS\special\random.c	same name as WLIBS routine Set_Random_Seed_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Random_Seed_		0/0		MGC@00F424
 1CC35	Get_Random_Seed	Get_Random_Seed	F:\WLIBS\special\random.c	same name as WLIBS routine Get_Random_Seed_; mesh MATCH; calls agree 0/0	MATCH	same	Get_Random_Seed_		0/0		MGC@00F435
 1CC59	Randomize	Randomize	F:\WLIBS\special\random.c	same name as WLIBS routine Randomize_; mesh MATCH; calls agree 0/0	MATCH	same	Randomize_		0/0		MGC@00F459
 1CD14	String_To_Upper	String_To_Upper	F:\WLIBS\memory\strings.c	same name as WLIBS routine String_To_Upper_; mesh MATCH; calls agree 0/0	MATCH	same	String_To_Upper_		0/0		MGC@00F514
 1CD4A	String_To_Lower	String_To_Lower	F:\WLIBS\memory\strings.c	same name as WLIBS routine String_To_Lower_; mesh MATCH; calls agree 0/0	MATCH	same	String_To_Lower_		0/0		MGC@00F54A
+1CE28	Clear_Structure	Clear_Structure	memory\struct.asm	same name as WLIBS routine Clear_Structure_; mesh MATCH; calls agree 0/0	MATCH	same	Clear_Structure_		0/0		MGC@00F628
 1CE9E	Delete_Structure	Delete_Structure	F:\WLIBS\memory\strings.c	same name as WLIBS routine Delete_Structure_; mesh MATCH; calls agree 0/0	MATCH	same	Delete_Structure_		0/0		MGC@00F69E
+1CF85	Set_Memory	Set_Memory	memory\struct.asm	same name as WLIBS routine Set_Memory_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Memory_		0/0		MGC@00F785
 1CFBD	Swap_Short	Swap_Short	F:\WLIBS\memory\strings.c	same name as WLIBS routine Swap_Short_; mesh MATCH; calls agree 0/0	MATCH	same	Swap_Short_		0/0		MGC@00F7BD
+1CFDF	MEM_SwapBytes	Swap_Char	F:\WLIBS\memory\strings.c	same mom131 definition as WZD@010303 (MEM_SwapBytes): ReMoM WZD s22p21 (SimTex-MoO2-Counterparts.fwv, MoX/src/Util.h:84 -) names MoO2 strings Swap_Char; mesh MATCH; calls agree 0/0	MATCH	rename	Swap_Char_	WZD s022p21	0/0		MGC@00F7DF
+1D080	Test_Bit_Field	Test_Bit_Field	memory\struct.asm	same name as WLIBS routine Test_Bit_Field_; mesh MATCH; calls agree 0/0	MATCH	same	Test_Bit_Field_		0/0		MGC@00F880
+1D0AD	Set_Bit_Field	Set_Bit_Field	memory\struct.asm	same name as WLIBS routine Set_Bit_Field_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Bit_Field_		0/0		MGC@00F8AD
+1D0DA	Clear_Bit_Field	Clear_Bit_Field	memory\struct.asm	same name as WLIBS routine Clear_Bit_Field_; mesh MATCH; calls agree 0/0	MATCH	same	Clear_Bit_Field_		0/0		MGC@00F8DA
+1D5DE	UU_VGA_GetPointInDir	Interpolate_Line	F:\WLIBS\special\special.c	same mom131 definition as WZD@010902 (UU_VGA_GetPointInDir): ReMoM WZD s23p01 (ReMoM name, MoX/src/special.c) names MoO2 special Interpolate_Line; mesh MATCH; calls agree 3/3	MATCH	rename	Interpolate_Line_	WZD s023p01	3/3		MGC@00FDDE
 1D6D9	Range	Range	F:\WLIBS\special\special.c	same name as WLIBS routine Range_; mesh MATCH; calls agree 0/0	MATCH	same	Range_		0/0		MGC@00FED9
 1D724	Delta_XY_With_Wrap	Delta_XY_With_Wrap	F:\WLIBS\special\special.c	same name as WLIBS routine Delta_XY_With_Wrap_; mesh MATCH; calls agree 0/0	MATCH	same	Delta_XY_With_Wrap_		0/0		MGC@00FF24
 1D785	Path	Path	F:\WLIBS\special\special.c	same name as WLIBS routine Path_; mesh MATCH; calls agree 0/0	MATCH	same	Path_		0/0		MGC@00FF85
@@ -100,6 +114,7 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 1DB57	Screen_Flic_Capture	Screen_Flic_Capture	F:\WLIBS\flicplay\capture.c	same name as WLIBS routine Screen_Flic_Capture_; mesh MATCH; calls agree 3/5	MATCH	same	Screen_Flic_Capture_		3/5		MGC@010357
 1DFDE	Release_Version	Release_Version	F:\WLIBS\flicplay\capture.c	same name as WLIBS routine Release_Version_; mesh MATCH; calls agree 0/0	MATCH	same	Release_Version_		0/0		MGC@0107DE
 1DFE9	Check_Release_Version	Check_Release_Version	F:\WLIBS\flicplay\capture.c	same name as WLIBS routine Check_Release_Version_; mesh MATCH; calls agree 0/0	MATCH	same	Check_Release_Version_		0/0		MGC@0107E9
+1E04D	Capture_Screen_Block	Capture_Screen_Block	animate\shear.asm	same name as WLIBS routine Capture_Screen_Block_; mesh MATCH; calls agree 0/0	MATCH	same	Capture_Screen_Block_		0/0		MGC@01084D
 1E4BA	Set_Page_On	Set_Page_On	F:\WLIBS\video\video.c	same name as WLIBS routine Set_Page_On_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Page_On_		0/0		MGC@010CBA
 1E4CC	Set_Page_Off	Set_Page_Off	F:\WLIBS\video\video.c	same name as WLIBS routine Set_Page_Off_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Page_Off_		0/0		MGC@010CCC
 1E65C	Copy_Off_To_Back	Copy_Off_To_Back	F:\WLIBS\video\video.c	same name as WLIBS routine Copy_Off_To_Back_; mesh MATCH; calls agree 0/0	MATCH	same	Copy_Off_To_Back_		0/0		MGC@010E5C
@@ -114,19 +129,25 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 1FAD4	Reset_Animation_Frame	Reset_Animation_Frame	F:\WLIBS\animate\animate.c	same name as WLIBS routine Reset_Animation_Frame_; mesh MATCH; calls agree 0/0	MATCH	same	Reset_Animation_Frame_		0/0		MGC@0122D4
 1FBBF	Draw_Bitmap_Animation_Block	Draw_Bitmap_Animation_Block	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Draw_Bitmap_Animation_Block_; mesh MATCH; calls agree 2/2	MATCH	same	Draw_Bitmap_Animation_Block_		2/2		MGC@0123BF
 20DB5	Get_Rotated_Pixels	Get_Rotated_Pixels	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Get_Rotated_Pixels_; mesh MATCH; calls agree 2/2	MATCH	same	Get_Rotated_Pixels_		2/2		MGC@0135B5
-212E2	Clipped_Copy_Mask	Mask_Out_Bitmap_With_Bitmap	F:\WLIBS\animate\bitmap.c	same mom131 definition as WZD@0155A0 (Clipped_Copy_Mask): ReMoM WZD s30p27 (SimTex-MoO2-Counterparts.fwv, MoX/src/FLIC_Draw.c:2368 Clipped_Copy_Mask) names MoO2 bitmap Mask_Out_Bitmap_With_Bitmap; mesh MATCH; calls agree 0/0	MATCH	rename	Mask_Out_Bitmap_With_Bitmap_	WZD s030p27	0/0		MGC@013AE2
-21829	Scale_Bitmap	Scale_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Scale_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Scale_Bitmap_		0/0		MGC@014029
+212E2	Clipped_Copy_Mask	Mask_Out_Bitmap_With_Bitmap	F:\WLIBS\animate\bitmap.c	same mom131 definition as WZD@0155A0 (Clipped_Copy_Mask): ReMoM WZD s30p27 (SimTex-MoO2-Counterparts.fwv, MoX/src/FLIC_Draw.c:2368 Clipped_Copy_Mask) names MoO2 bitmap Mask_Out_Bitmap_With_Bitmap; mesh MATCH; calls agree 1/1	MATCH	rename	Mask_Out_Bitmap_With_Bitmap_	WZD s030p27	1/1		MGC@013AE2
+21829	Scale_Bitmap	Scale_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Scale_Bitmap_; mesh MATCH; calls agree 2/2	MATCH	same	Scale_Bitmap_		2/2		MGC@014029
 21902	Open_File_Animation	Open_File_Animation	F:\WLIBS\animate\file_ani.c	same name as WLIBS routine Open_File_Animation_; mesh MATCH; calls agree 0/0	MATCH	same	Open_File_Animation_		0/0		MGC@014102
 21C58	Get_File_Animation_Frame	Get_File_Animation_Frame	F:\WLIBS\animate\file_ani.c	same name as WLIBS routine Get_File_Animation_Frame_; mesh MATCH; calls agree 0/0	MATCH	same	Get_File_Animation_Frame_		0/0		MGC@014458
 21C6E	Set_File_Animation_Frame	Set_File_Animation_Frame	F:\WLIBS\animate\file_ani.c	same name as WLIBS routine Set_File_Animation_Frame_; mesh MATCH; calls agree 0/0	MATCH	same	Set_File_Animation_Frame_		0/0		MGC@01446E
 21C86	Get_Full_Store_Flag	Get_Full_Store_Flag	F:\WLIBS\animate\animate.c	same name as WLIBS routine Get_Full_Store_Flag_; mesh MATCH; calls agree 0/0	MATCH	same	Get_Full_Store_Flag_		0/0		MGC@014486
+21D2E	Outline_Bitmap_Pixels	Outline_Bitmap_Pixels	animate\shear.asm	same name as WLIBS routine Outline_Bitmap_Pixels_; mesh MATCH; calls agree 0/0	MATCH	same	Outline_Bitmap_Pixels_		0/0		MGC@01452E
+21E08	Outline_Bitmap_Pixels_No_Glass	Outline_Bitmap_Pixels_No_Glass	animate\shear.asm	same name as WLIBS routine Outline_Bitmap_Pixels_No_Glass_; mesh MATCH; calls agree 0/0	MATCH	same	Outline_Bitmap_Pixels_No_Glass_		0/0		MGC@014608
+21EEA	Bitmap_Aura_Pixels	Bitmap_Aura_Pixels	animate\shear.asm	same name as WLIBS routine Bitmap_Aura_Pixels_; mesh MATCH; calls agree 0/0	MATCH	same	Bitmap_Aura_Pixels_		0/0		MGC@0146EA
 220AA	Get_Bitmap_Actual_Size	Get_Bitmap_Actual_Size	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Get_Bitmap_Actual_Size_; mesh MATCH; calls agree 0/0	MATCH	same	Get_Bitmap_Actual_Size_		0/0		MGC@0148AA
 22194	Clipped_Draw_Animated_Sprite	Clipped_Draw_Animated_Sprite	F:\WLIBS\animate\clipped.c	same name as WLIBS routine Clipped_Draw_Animated_Sprite_; mesh MATCH; calls agree 0/0	MATCH	same	Clipped_Draw_Animated_Sprite_		0/0		MGC@014994
-223C9	Clipped_Remap_Draw_Frame__NOP	Remap_Clipped_Draw_Animated_Sprite	F:\WLIBS\animate\animate.c	same mom131 definition as WZD@016687 (Clipped_Remap_Draw_Frame__NOP): ReMoM WZD s31p02 (SimTex-MoO2-Counterparts.fwv, MoX/src/FLIC_Draw.c:3771 Clipped_Remap_Draw_Frame__NOP) names MoO2 Remap_Clipped_Draw_Animated_Sprite; mesh MATCH; calls agree 0/0	MATCH	rename	Remap_Clipped_Draw_Animated_Sprite_	WZD s031p02	0/0		MGC@014BC9
 22CD8	Create_Multi_Frame_Blank_Bitmap	Create_Multi_Frame_Blank_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Create_Multi_Frame_Blank_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Create_Multi_Frame_Blank_Bitmap_		0/0		MGC@0154D8
 22D1C	Add_Picture_To_Bitmap	Add_Picture_To_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Add_Picture_To_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Add_Picture_To_Bitmap_		0/0		MGC@01551C
+2309C	Mask_Bitmap_Pixels	Mask_Bitmap_Pixels	animate\shear.asm	same name as WLIBS routine Mask_Bitmap_Pixels_; mesh MATCH; calls agree 0/0	MATCH	same	Mask_Bitmap_Pixels_		0/0		MGC@01589C
 230E7	Flip_Bitmap	Flip_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Flip_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Flip_Bitmap_		0/0		MGC@0158E7
 23129	Replace_Color	Replace_Color	F:\WLIBS\animate\replace.c	same name as WLIBS routine Replace_Color_; mesh MATCH; calls agree 0/0	MATCH	same	Replace_Color_		0/0		MGC@015929
+231D6	Mask_Bitmap_Pixels_Inverse	Mask_Bitmap_Pixels_Inverse	animate\shear.asm	same name as WLIBS routine Mask_Bitmap_Pixels_Inverse_; mesh MATCH; calls agree 0/0	MATCH	same	Mask_Bitmap_Pixels_Inverse_		0/0		MGC@0159D6
+23243	Reduce_Bitmap	Reduce_Bitmap	animate\shear.asm	same name as WLIBS routine Reduce_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Reduce_Bitmap_		0/0		MGC@015A43
+232ED	Enlarge_Bitmap	Enlarge_Bitmap	animate\shear.asm	same name as WLIBS routine Enlarge_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Enlarge_Bitmap_		0/0		MGC@015AED
 234B7	Vanish_Bitmap	Vanish_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Vanish_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Vanish_Bitmap_		0/0		MGC@015CB7
 23527	Gray_Scale_Bitmap	Gray_Scale_Bitmap	F:\WLIBS\animate\bitmap.c	same name as WLIBS routine Gray_Scale_Bitmap_; mesh MATCH; calls agree 0/0	MATCH	same	Gray_Scale_Bitmap_		0/0		MGC@015D27
 23937	Get_Angle	Get_Angle	F:\WLIBS\special\angle.c	same name as WLIBS routine Get_Angle_; mesh MATCH; calls agree 0/0	MATCH	same	Get_Angle_		0/0		MGC@016137
@@ -159,6 +180,8 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 245C6	Set_Buffer_2	Set_Buffer_2	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Set_Buffer_2_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Buffer_2_		0/0		MGC@016DC6
 245E4	Set_Mouse_Buffer	Set_Mouse_Buffer	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Set_Mouse_Buffer_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Mouse_Buffer_		0/0		MGC@016DE4
 2460E	Check_Mouse_Buffer	Check_Mouse_Buffer	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Check_Mouse_Buffer_; mesh MATCH; calls agree 0/0	MATCH	same	Check_Mouse_Buffer_		0/0		MGC@016E0E
+2471B	Save_Mouse_Off_Page	Save_Mouse_Off_Page	mouse\mouse2.asm	same name as WLIBS routine Save_Mouse_Off_Page_; mesh MATCH; calls agree 0/0	MATCH	same	Save_Mouse_Off_Page_		0/0		MGC@016F1B
+2495B	Restore_Mouse_Off_Page	Restore_Mouse_Off_Page	mouse\mouse2.asm	same name as WLIBS routine Restore_Mouse_Off_Page_; mesh MATCH; calls agree 0/0	MATCH	same	Restore_Mouse_Off_Page_		0/0		MGC@01715B
 24A9A	Draw_Mouse_Off_Page	Draw_Mouse_Off_Page	F:\WLIBS\mouse\mouse.c	same name as WLIBS routine Draw_Mouse_Off_Page_; mesh MATCH; calls agree 0/0	MATCH	same	Draw_Mouse_Off_Page_		0/0		MGC@01729A
 24DAE	Interpret_Mouse_Input	Interpret_Mouse_Input	F:\WLIBS\fields\fields.c	same name as WLIBS routine Interpret_Mouse_Input_; mesh MATCH; calls agree 29/30; ReMoM MGC s34p01 (ReMoM name, MoX/src/Input.c) names MoO2 fields Interpret_Mouse_Input	MATCH	same	Interpret_Mouse_Input_	MGC s034p01	29/30		MGC@0175AE
 25E46	Enable_Cancel	Enable_Cancel	F:\WLIBS\fields\fields.c	same name as WLIBS routine Enable_Cancel_; mesh MATCH; calls agree 0/0	MATCH	same	Enable_Cancel_		0/0		MGC@018646
@@ -180,7 +203,10 @@ ida_start	current_name	moo2_name	moo2_module	evidence	confidence	action	moo2_sym
 29720	Set_Button_Down_Offsets	Set_Button_Down_Offsets	F:\WLIBS\fields\fields.c	same name as WLIBS routine Set_Button_Down_Offsets_; mesh MATCH; calls agree 0/0	MATCH	same	Set_Button_Down_Offsets_		0/0		MGC@01BF20
 29731	Add_Button_Info	Add_Button_Info	F:\WLIBS\fields\fields.c	same name as WLIBS routine Add_Button_Info_; mesh MATCH; calls agree 2/2	MATCH	same	Add_Button_Info_		2/2		MGC@01BF31
 298BB	Add_Button_Field	Add_Button_Field	F:\WLIBS\fields\fields.c	same name as WLIBS routine Add_Button_Field_; mesh MATCH; calls agree 1/1	MATCH	same	Add_Button_Field_		1/1		MGC@01C0BB
+2994E	Add_Locked_Button_Field__NIU	Add_Locked_Button_Field	F:\WLIBS\fields\fields.c	same mom131 definition as WZD@01DC0C (Add_Locked_Button_Field__NIU): ReMoM WZD s36p45 (ReMoM name, MoX/src/Fields.c) names MoO2 fields Add_Locked_Button_Field; mesh MATCH; calls agree 1/1	MATCH	rename	Add_Locked_Button_Field_	WZD s036p45	1/1		MGC@01C14E
+299A2	Add_Multi_Button_Field__NIU	Add_Multi_Button_Field	F:\WLIBS\fields\fields.c	same mom131 definition as WZD@01DC60 (Add_Multi_Button_Field__NIU): ReMoM WZD s36p46 (ReMoM name, MoX/src/Fields.c) names MoO2 fields Add_Multi_Button_Field; mesh MATCH; calls agree 1/1	MATCH	rename	Add_Multi_Button_Field_	WZD s036p46	1/1		MGC@01C1A2
 29A0B	Add_Hidden_Field	Add_Hidden_Field	F:\WLIBS\fields\fields.c	same name as WLIBS routine Add_Hidden_Field_; mesh MATCH; calls agree 0/0	MATCH	same	Add_Hidden_Field_		0/0		MGC@01C20B
+29B06	Add_Clipped_Hidden_Field__NIU	Add_Clipped_Hidden_Field	F:\WLIBS\fields\fields.c	same mom131 definition as WZD@01DDC4 (Add_Clipped_Hidden_Field__NIU): ReMoM WZD s36p48 (ReMoM name, MoX/src/Fields.c) names MoO2 fields Add_Clipped_Hidden_Field; mesh MATCH; calls agree 0/0	MATCH	rename	Add_Clipped_Hidden_Field_	WZD s036p48	0/0		MGC@01C306
 29C99	Add_Hot_Key	Add_Hot_Key	F:\WLIBS\fields\fields.c	same name as WLIBS routine Add_Hot_Key_; mesh MATCH; calls agree 0/0	MATCH	same	Add_Hot_Key_		0/0		MGC@01C499
 29EC9	Add_Grid_Field	Add_Grid_Field	F:\WLIBS\fields\fields.c	same name as WLIBS routine Add_Grid_Field_; mesh MATCH; calls agree 0/0	MATCH	same	Add_Grid_Field_		0/0		MGC@01C6C9
 2A027	Add_Scroll_Field	Add_Scroll_Field	F:\WLIBS\fields\fields.c	same name as WLIBS routine Add_Scroll_Field_; mesh MATCH; calls agree 0/0	MATCH	same	Add_Scroll_Field_		0/0		MGC@01C827
