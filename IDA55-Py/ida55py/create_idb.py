@@ -77,6 +77,27 @@ PROFILES: Dict[str, Profile] = {
         namelen=120,
         signatures=["bc31rtd"],
     ),
+    # Watcom C 10.x, 32-bit flat (DOS/4GW LE): MoO2's ORION2. Give it the LE image (the bound EXE from the
+    # application's own MZ on, without the DOS/4GW loader in front; see Piethawn run_moo2_versions.py). Settings are
+    # C:\STU_DASM\IDA55_MOO2131\ORION2-pre-p6.idb's (1.31, before any renames): cdecl flat, Watcom, 4-byte
+    # int / enum / alignment, its analysis flags and listing layout. No FLIRT signatures: the debug symbols name
+    # the runtime library.
+    "watcom32le": Profile(
+        description="Watcom C 10.x, 32-bit DOS/4GW LE, flat (MoO2)",
+        processor="metapc",
+        file_type="Linear Executable",
+        compiler="w",
+        model=0x33,                     # CM_CC_CDECL 0x30 | CM_N32_F48 0x03 (flat)
+        sizes={"INT": 4, "BOOL": 4, "ENUM": 4, "ALGN": 4, "SHORT": 2, "LONG": 4, "LLONG": 8},
+        analysis=0xFFFF,
+        analysis2=0x3FFD,
+        asmtype=0,
+        indent=20,
+        comment_col=100,
+        margin=80,
+        namelen=56,
+        signatures=[],
+    ),
 }
 
 

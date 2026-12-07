@@ -11,7 +11,7 @@
     "default_color_hex": "FFFFFFFF",
     "segment_count": 53,
     "function_count": 904,
-    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ida55-work\\orion-20261129205516\\orion.idb"
+    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\release-name-sync\\work\\orion-20261202215445\\orion.idb"
   },
   "segments": [
     {
@@ -814,7 +814,7 @@
       "start_linear": "2AD",
       "end_linear": "2C4",
       "size": 23,
-      "flags": 517,
+      "flags": 5,
       "frame": -1,
       "frsize": 0,
       "frregs": 0,
@@ -5143,7 +5143,7 @@
       "start_linear": "1BB7",
       "end_linear": "1C4A",
       "size": 147,
-      "flags": 580,
+      "flags": 68,
       "frame": -1,
       "frsize": 0,
       "frregs": 0,
@@ -5269,7 +5269,7 @@
       "start_linear": "1CEA",
       "end_linear": "1D47",
       "size": 93,
-      "flags": 16964,
+      "flags": 16452,
       "frame": -16773230,
       "frsize": 4,
       "frregs": 0,
@@ -7492,7 +7492,7 @@
       "start_linear": "327B",
       "end_linear": "3298",
       "size": 29,
-      "flags": 580,
+      "flags": 68,
       "frame": -1,
       "frsize": 0,
       "frregs": 0,
@@ -8108,7 +8108,7 @@
       "is_default_color": true
     },
     {
-      "name": "DOS_File_Size",
+      "name": "LOF",
       "segment": "seg003",
       "entry_ea": "seg003:008E",
       "start_ea": "seg003:008E",
@@ -8264,7 +8264,7 @@
       "is_default_color": true
     },
     {
-      "name": "DOS_Find_File",
+      "name": "DIR",
       "segment": "seg004",
       "entry_ea": "seg004:0008",
       "start_ea": "seg004:0008",
@@ -9356,7 +9356,7 @@
       "is_default_color": true
     },
     {
-      "name": "Heap_Alloc_LBX_Header",
+      "name": "Allocate_Space_No_Header",
       "segment": "seg008",
       "entry_ea": "seg008:017B",
       "start_ea": "seg008:017B",
@@ -9434,7 +9434,7 @@
       "is_default_color": true
     },
     {
-      "name": "Heap_Mark",
+      "name": "Mark_Block",
       "segment": "seg008",
       "entry_ea": "seg008:020F",
       "start_ea": "seg008:020F",
@@ -9473,7 +9473,7 @@
       "is_default_color": true
     },
     {
-      "name": "Heap_Release",
+      "name": "Release_Block",
       "segment": "seg008",
       "entry_ea": "seg008:023D",
       "start_ea": "seg008:023D",
@@ -9512,7 +9512,7 @@
       "is_default_color": true
     },
     {
-      "name": "Heap_Alloc_Front",
+      "name": "Allocate_First_Block",
       "segment": "seg008",
       "entry_ea": "seg008:026B",
       "start_ea": "seg008:026B",
@@ -9551,7 +9551,7 @@
       "is_default_color": true
     },
     {
-      "name": "Heap_Alloc_Back",
+      "name": "Allocate_Next_Block",
       "segment": "seg008",
       "entry_ea": "seg008:0334",
       "start_ea": "seg008:0334",
@@ -9746,7 +9746,7 @@
       "is_default_color": true
     },
     {
-      "name": "Heap_Fatal_Error",
+      "name": "Allocation_Error",
       "segment": "seg008",
       "entry_ea": "seg008:04AB",
       "start_ea": "seg008:04AB",
@@ -10565,7 +10565,7 @@
       "is_default_color": true
     },
     {
-      "name": "LBX_Error",
+      "name": "Error_Handler",
       "segment": "seg010",
       "entry_ea": "seg010:0E0D",
       "start_ea": "seg010:0E0D",
@@ -12203,7 +12203,7 @@
       "is_default_color": true
     },
     {
-      "name": "Engine_Init",
+      "name": "Init_Drivers",
       "segment": "seg014",
       "entry_ea": "seg014:000B",
       "start_ea": "seg014:000B",
@@ -12320,7 +12320,7 @@
       "is_default_color": true
     },
     {
-      "name": "Set_Clip_Rect",
+      "name": "Set_Window",
       "segment": "seg014",
       "entry_ea": "seg014:01C5",
       "start_ea": "seg014:01C5",
@@ -12359,7 +12359,7 @@
       "is_default_color": true
     },
     {
-      "name": "Reset_Clip_Rect",
+      "name": "Reset_Window",
       "segment": "seg014",
       "entry_ea": "seg014:021C",
       "start_ea": "seg014:021C",
@@ -12437,7 +12437,7 @@
       "is_default_color": true
     },
     {
-      "name": "Put_Pixel_Clipped",
+      "name": "Clipped_Dot",
       "segment": "seg014",
       "entry_ea": "seg014:02B5",
       "start_ea": "seg014:02B5",
@@ -12749,7 +12749,7 @@
       "is_default_color": true
     },
     {
-      "name": "Fill_Box_Styled",
+      "name": "Gradient_Fill",
       "segment": "seg014",
       "entry_ea": "seg014:0812",
       "start_ea": "seg014:0812",
@@ -12827,7 +12827,7 @@
       "is_default_color": true
     },
     {
-      "name": "Fill_Rect",
+      "name": "Fill",
       "segment": "seg016",
       "entry_ea": "seg016:0020",
       "start_ea": "seg016:0020",
@@ -12866,7 +12866,7 @@
       "is_default_color": true
     },
     {
-      "name": "Put_Pixel",
+      "name": "Dot",
       "segment": "seg016",
       "entry_ea": "seg016:0124",
       "start_ea": "seg016:0124",
@@ -12905,7 +12905,7 @@
       "is_default_color": true
     },
     {
-      "name": "Draw_Line",
+      "name": "Line",
       "segment": "seg016",
       "entry_ea": "seg016:015E",
       "start_ea": "seg016:015E",
@@ -12944,7 +12944,7 @@
       "is_default_color": true
     },
     {
-      "name": "Draw_Line_Pattern",
+      "name": "Multi_Colored_Line",
       "segment": "seg016",
       "entry_ea": "seg016:0267",
       "start_ea": "seg016:0267",
@@ -13178,7 +13178,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Select_Shadow",
+      "name": "Set_Font_Style_Shadow_Down",
       "segment": "seg017",
       "entry_ea": "seg017:0007",
       "start_ea": "seg017:0007",
@@ -13217,7 +13217,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Select_Shadow_UL",
+      "name": "Set_Font_Style_Shadow_Up",
       "segment": "seg017",
       "entry_ea": "seg017:0034",
       "start_ea": "seg017:0034",
@@ -13256,7 +13256,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Select_Shadow_Wide",
+      "name": "Set_Font_Style_Shadow_Heavy",
       "segment": "seg017",
       "entry_ea": "seg017:0061",
       "start_ea": "seg017:0061",
@@ -13295,7 +13295,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Select_Outline",
+      "name": "Set_Font_Style_Outline",
       "segment": "seg017",
       "entry_ea": "seg017:008E",
       "start_ea": "seg017:008E",
@@ -13334,7 +13334,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Select_Outline_Shadow",
+      "name": "Set_Font_Style_Outline_Heavy",
       "segment": "seg017",
       "entry_ea": "seg017:00BB",
       "start_ea": "seg017:00BB",
@@ -13373,7 +13373,7 @@
       "is_default_color": true
     },
     {
-      "name": "Set_Text_Shadow_Color",
+      "name": "Set_Outline_Color",
       "segment": "seg017",
       "entry_ea": "seg017:00E8",
       "start_ea": "seg017:00E8",
@@ -13412,7 +13412,7 @@
       "is_default_color": true
     },
     {
-      "name": "Set_Line_Spacing",
+      "name": "Set_Font_LF",
       "segment": "seg017",
       "entry_ea": "seg017:00F3",
       "start_ea": "seg017:00F3",
@@ -13451,7 +13451,7 @@
       "is_default_color": true
     },
     {
-      "name": "Set_Space_Width",
+      "name": "Set_Font_Spacing_Width",
       "segment": "seg017",
       "entry_ea": "seg017:011B",
       "start_ea": "seg017:011B",
@@ -13841,7 +13841,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Number",
+      "name": "Print_Integer",
       "segment": "seg017",
       "entry_ea": "seg017:02C6",
       "start_ea": "seg017:02C6",
@@ -13919,7 +13919,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_Right",
+      "name": "Print_Right",
       "segment": "seg017",
       "entry_ea": "seg017:0337",
       "start_ea": "seg017:0337",
@@ -13997,7 +13997,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Number_Right",
+      "name": "Print_Integer_Right",
       "segment": "seg017",
       "entry_ea": "seg017:03A7",
       "start_ea": "seg017:03A7",
@@ -14309,7 +14309,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_Justified",
+      "name": "Print_Full",
       "segment": "seg017",
       "entry_ea": "seg017:0566",
       "start_ea": "seg017:0566",
@@ -14348,7 +14348,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text",
+      "name": "Print",
       "segment": "seg017",
       "entry_ea": "seg017:0588",
       "start_ea": "seg017:0588",
@@ -14387,7 +14387,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_Styled",
+      "name": "Print_Display",
       "segment": "seg017",
       "entry_ea": "seg017:05A1",
       "start_ea": "seg017:05A1",
@@ -14426,7 +14426,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_Core",
+      "name": "Print_String",
       "segment": "seg017",
       "entry_ea": "seg017:0786",
       "start_ea": "seg017:0786",
@@ -14465,7 +14465,7 @@
       "is_default_color": true
     },
     {
-      "name": "Text_Color_Normal",
+      "name": "Set_Normal_Colors_On",
       "segment": "seg017",
       "entry_ea": "seg017:0915",
       "start_ea": "seg017:0915",
@@ -14504,7 +14504,7 @@
       "is_default_color": true
     },
     {
-      "name": "Text_Toggle_Highlight",
+      "name": "Set_Highlight_Colors_On",
       "segment": "seg017",
       "entry_ea": "seg017:0923",
       "start_ea": "seg017:0923",
@@ -14543,7 +14543,7 @@
       "is_default_color": true
     },
     {
-      "name": "Text_Toggle_Color2",
+      "name": "Set_Special_Colors_On",
       "segment": "seg017",
       "entry_ea": "seg017:094A",
       "start_ea": "seg017:094A",
@@ -14738,7 +14738,7 @@
       "is_default_color": true
     },
     {
-      "name": "Debug_Print_Long",
+      "name": "PSTRL",
       "segment": "seg017",
       "entry_ea": "seg017:0A65",
       "start_ea": "seg017:0A65",
@@ -14777,7 +14777,7 @@
       "is_default_color": true
     },
     {
-      "name": "Debug_Print_Unsigned",
+      "name": "PSTRU",
       "segment": "seg017",
       "entry_ea": "seg017:0A97",
       "start_ea": "seg017:0A97",
@@ -14816,7 +14816,7 @@
       "is_default_color": true
     },
     {
-      "name": "Debug_Print_Box",
+      "name": "Disp_PSTR",
       "segment": "seg017",
       "entry_ea": "seg017:0AD4",
       "start_ea": "seg017:0AD4",
@@ -14894,7 +14894,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_String_Clipped",
+      "name": "Clipped_Print_String",
       "segment": "seg017",
       "entry_ea": "seg017:0DD6",
       "start_ea": "seg017:0DD6",
@@ -14972,7 +14972,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Get_Current",
+      "name": "Get_Current_Font_Style",
       "segment": "seg017",
       "entry_ea": "seg017:1012",
       "start_ea": "seg017:1012",
@@ -15050,7 +15050,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Get_Color2",
+      "name": "Get_Current_Highlight_Color",
       "segment": "seg017",
       "entry_ea": "seg017:103C",
       "start_ea": "seg017:103C",
@@ -15089,7 +15089,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Get_Color3",
+      "name": "Get_Current_Special_Color",
       "segment": "seg017",
       "entry_ea": "seg017:1051",
       "start_ea": "seg017:1051",
@@ -15167,7 +15167,7 @@
       "is_default_color": true
     },
     {
-      "name": "Get_Text_Spacing",
+      "name": "Get_Font_Vertical_Spacing",
       "segment": "seg017",
       "entry_ea": "seg017:1083",
       "start_ea": "seg017:1083",
@@ -15206,7 +15206,7 @@
       "is_default_color": true
     },
     {
-      "name": "Str_Trim",
+      "name": "Trim",
       "segment": "seg017",
       "entry_ea": "seg017:10B7",
       "start_ea": "seg017:10B7",
@@ -15245,7 +15245,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_To_Pic",
+      "name": "Print_To_Bitmap",
       "segment": "seg017",
       "entry_ea": "seg017:1116",
       "start_ea": "seg017:1116",
@@ -15284,7 +15284,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_Justified_To_Pic",
+      "name": "Print_Display_To_Bitmap",
       "segment": "seg017",
       "entry_ea": "seg017:1132",
       "start_ea": "seg017:1132",
@@ -15323,7 +15323,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_Core_To_Pic",
+      "name": "Print_String_To_Bitmap",
       "segment": "seg017",
       "entry_ea": "seg017:1340",
       "start_ea": "seg017:1340",
@@ -15362,7 +15362,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_Right_To_Pic",
+      "name": "Print_Right_To_Bitmap",
       "segment": "seg017",
       "entry_ea": "seg017:14CF",
       "start_ea": "seg017:14CF",
@@ -15401,7 +15401,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Text_Centered_To_Pic",
+      "name": "Print_Centered_To_Bitmap",
       "segment": "seg017",
       "entry_ea": "seg017:1506",
       "start_ea": "seg017:1506",
@@ -15440,7 +15440,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Justified_To_Pic_Clamped",
+      "name": "Print_Full_To_Bitmap",
       "segment": "seg017",
       "entry_ea": "seg017:1543",
       "start_ea": "seg017:1543",
@@ -15479,7 +15479,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Select",
+      "name": "Set_Font_Style",
       "segment": "seg018",
       "entry_ea": "seg018:0070",
       "start_ea": "seg018:0070",
@@ -15518,7 +15518,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Draw_Char",
+      "name": "Print_Character",
       "segment": "seg018",
       "entry_ea": "seg018:01B6",
       "start_ea": "seg018:01B6",
@@ -15557,7 +15557,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Draw_Char_To_Pic",
+      "name": "Print_Character_To_Bitmap",
       "segment": "seg018",
       "entry_ea": "seg018:022A",
       "start_ea": "seg018:022A",
@@ -15635,7 +15635,7 @@
       "is_default_color": true
     },
     {
-      "name": "Text_Width",
+      "name": "Get_String_Width",
       "segment": "seg018",
       "entry_ea": "seg018:0357",
       "start_ea": "seg018:0357",
@@ -15674,7 +15674,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Draw_Char_Clip_Core",
+      "name": "Print_Clipped_Character",
       "segment": "seg018",
       "entry_ea": "seg018:03AC",
       "start_ea": "seg018:03AC",
@@ -15713,7 +15713,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Glyph_Blit_Clipped",
+      "name": "Print_Clipped_Letter",
       "segment": "seg018",
       "entry_ea": "seg018:0400",
       "start_ea": "seg018:0400",
@@ -15986,7 +15986,7 @@
       "is_default_color": true
     },
     {
-      "name": "Paragraph_Clear_Exclusions",
+      "name": "Reset_Paragraph_Exclusions",
       "segment": "seg019",
       "entry_ea": "seg019:0AE7",
       "start_ea": "seg019:0AE7",
@@ -16025,7 +16025,7 @@
       "is_default_color": true
     },
     {
-      "name": "Paragraph_Add_Exclusion",
+      "name": "Set_Paragraph_Exclusion_Area",
       "segment": "seg019",
       "entry_ea": "seg019:0AF2",
       "start_ea": "seg019:0AF2",
@@ -16142,7 +16142,7 @@
       "is_default_color": true
     },
     {
-      "name": "Font_Get_Height",
+      "name": "Get_Font_Height",
       "segment": "seg019",
       "entry_ea": "seg019:0BD0",
       "start_ea": "seg019:0BD0",
@@ -16259,7 +16259,7 @@
       "is_default_color": true
     },
     {
-      "name": "Palette_Load",
+      "name": "Load_Palette",
       "segment": "seg020",
       "entry_ea": "seg020:0006",
       "start_ea": "seg020:0006",
@@ -16337,7 +16337,7 @@
       "is_default_color": true
     },
     {
-      "name": "Palette_Mark_Range",
+      "name": "Set_Palette_Changes",
       "segment": "seg020",
       "entry_ea": "seg020:014A",
       "start_ea": "seg020:014A",
@@ -16415,7 +16415,7 @@
       "is_default_color": true
     },
     {
-      "name": "Palette_Clear_Range",
+      "name": "Clear_Palette_Changes",
       "segment": "seg020",
       "entry_ea": "seg020:018F",
       "start_ea": "seg020:018F",
@@ -17000,7 +17000,7 @@
       "is_default_color": true
     },
     {
-      "name": "Random_Seed",
+      "name": "Set_Random_Seed",
       "segment": "seg022",
       "entry_ea": "seg022:0072",
       "start_ea": "seg022:0072",
@@ -17039,7 +17039,7 @@
       "is_default_color": true
     },
     {
-      "name": "Random_Get_Seed",
+      "name": "Get_Random_Seed",
       "segment": "seg022",
       "entry_ea": "seg022:0083",
       "start_ea": "seg022:0083",
@@ -17078,7 +17078,7 @@
       "is_default_color": true
     },
     {
-      "name": "Random_Seed_From_Timer",
+      "name": "Randomize",
       "segment": "seg022",
       "entry_ea": "seg022:00AC",
       "start_ea": "seg022:00AC",
@@ -17156,7 +17156,7 @@
       "is_default_color": true
     },
     {
-      "name": "Str_To_Upper",
+      "name": "String_To_Upper",
       "segment": "seg022",
       "entry_ea": "seg022:0167",
       "start_ea": "seg022:0167",
@@ -17195,7 +17195,7 @@
       "is_default_color": true
     },
     {
-      "name": "Str_To_Lower",
+      "name": "String_To_Lower",
       "segment": "seg022",
       "entry_ea": "seg022:019D",
       "start_ea": "seg022:019D",
@@ -17429,7 +17429,7 @@
       "is_default_color": true
     },
     {
-      "name": "Array_Delete",
+      "name": "Delete_Structure",
       "segment": "seg022",
       "entry_ea": "seg022:02F1",
       "start_ea": "seg022:02F1",
@@ -17585,7 +17585,7 @@
       "is_default_color": true
     },
     {
-      "name": "Swap_Words",
+      "name": "Swap_Short",
       "segment": "seg022",
       "entry_ea": "seg022:0410",
       "start_ea": "seg022:0410",
@@ -18014,7 +18014,7 @@
       "is_default_color": true
     },
     {
-      "name": "Dist_Max_Plus_Half_Min",
+      "name": "Range",
       "segment": "seg023",
       "entry_ea": "seg023:0107",
       "start_ea": "seg023:0107",
@@ -18053,7 +18053,7 @@
       "is_default_color": true
     },
     {
-      "name": "Map_Distance",
+      "name": "Delta_XY_With_Wrap",
       "segment": "seg023",
       "entry_ea": "seg023:0152",
       "start_ea": "seg023:0152",
@@ -18092,7 +18092,7 @@
       "is_default_color": true
     },
     {
-      "name": "Line_Path_No_Wrap",
+      "name": "Path",
       "segment": "seg023",
       "entry_ea": "seg023:01B3",
       "start_ea": "seg023:01B3",
@@ -18170,7 +18170,7 @@
       "is_default_color": true
     },
     {
-      "name": "Debug_Memory_Report_Key",
+      "name": "F11_Key",
       "segment": "seg024",
       "entry_ea": "seg024:0001",
       "start_ea": "seg024:0001",
@@ -19184,7 +19184,7 @@
       "is_default_color": true
     },
     {
-      "name": "Set_Draw_Page_Front",
+      "name": "Set_Page_On",
       "segment": "seg027",
       "entry_ea": "seg027:000C",
       "start_ea": "seg027:000C",
@@ -19223,7 +19223,7 @@
       "is_default_color": true
     },
     {
-      "name": "Set_Draw_Page",
+      "name": "Set_Page_Off",
       "segment": "seg027",
       "entry_ea": "seg027:001E",
       "start_ea": "seg027:001E",
@@ -19457,7 +19457,7 @@
       "is_default_color": true
     },
     {
-      "name": "Screen_Save_A800",
+      "name": "Copy_Off_To_Back",
       "segment": "seg027",
       "entry_ea": "seg027:01AE",
       "start_ea": "seg027:01AE",
@@ -19496,7 +19496,7 @@
       "is_default_color": true
     },
     {
-      "name": "Screen_Restore_A800",
+      "name": "Copy_Back_To_Off",
       "segment": "seg027",
       "entry_ea": "seg027:01F1",
       "start_ea": "seg027:01F1",
@@ -19808,7 +19808,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Copy",
+      "name": "Copy_Bitmap_To_Bitmap",
       "segment": "seg029",
       "entry_ea": "seg029:000A",
       "start_ea": "seg029:000A",
@@ -20159,7 +20159,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Decode_Frame_To_Bitmap",
+      "name": "Draw_Picture_To_Bitmap",
       "segment": "seg029",
       "entry_ea": "seg029:05DA",
       "start_ea": "seg029:05DA",
@@ -20198,7 +20198,7 @@
       "is_default_color": true
     },
     {
-      "name": "Set_Pic_Frame",
+      "name": "Set_Animation_Frame",
       "segment": "seg029",
       "entry_ea": "seg029:074B",
       "start_ea": "seg029:074B",
@@ -20237,7 +20237,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Reset_Frame",
+      "name": "Reset_Animation_Frame",
       "segment": "seg029",
       "entry_ea": "seg029:07B1",
       "start_ea": "seg029:07B1",
@@ -20900,7 +20900,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Scale_Percent",
+      "name": "Scale_Bitmap",
       "segment": "seg029",
       "entry_ea": "seg029:23BA",
       "start_ea": "seg029:23BA",
@@ -21056,7 +21056,7 @@
       "is_default_color": true
     },
     {
-      "name": "Anim_Get_Frame",
+      "name": "Get_File_Animation_Frame",
       "segment": "seg029",
       "entry_ea": "seg029:27E9",
       "start_ea": "seg029:27E9",
@@ -21095,7 +21095,7 @@
       "is_default_color": true
     },
     {
-      "name": "Anim_Set_Frame",
+      "name": "Set_File_Animation_Frame",
       "segment": "seg029",
       "entry_ea": "seg029:27FF",
       "start_ea": "seg029:27FF",
@@ -21134,7 +21134,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Full_Frames_Flag",
+      "name": "Get_Full_Store_Flag",
       "segment": "seg029",
       "entry_ea": "seg029:2817",
       "start_ea": "seg029:2817",
@@ -21407,7 +21407,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Header_Write",
+      "name": "Create_Multi_Frame_Blank_Bitmap",
       "segment": "seg032",
       "entry_ea": "seg032:0006",
       "start_ea": "seg032:0006",
@@ -21446,7 +21446,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Decode_Frame",
+      "name": "Add_Picture_To_Bitmap",
       "segment": "seg032",
       "entry_ea": "seg032:004A",
       "start_ea": "seg032:004A",
@@ -21680,7 +21680,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Mirror",
+      "name": "Flip_Bitmap",
       "segment": "seg032",
       "entry_ea": "seg032:0427",
       "start_ea": "seg032:0427",
@@ -21719,7 +21719,7 @@
       "is_default_color": true
     },
     {
-      "name": "Pic_Replace_Color",
+      "name": "Replace_Color",
       "segment": "seg032",
       "entry_ea": "seg032:0469",
       "start_ea": "seg032:0469",
@@ -22226,7 +22226,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Set_Cursor_Regions",
+      "name": "Set_Mouse_List",
       "segment": "seg034",
       "entry_ea": "seg034:006E",
       "start_ea": "seg034:006E",
@@ -22265,7 +22265,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Find_Region",
+      "name": "Check_Mouse_Shape",
       "segment": "seg034",
       "entry_ea": "seg034:00B2",
       "start_ea": "seg034:00B2",
@@ -22304,7 +22304,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Get_Pointer_Image",
+      "name": "Get_Pointer_Image_Number",
       "segment": "seg034",
       "entry_ea": "seg034:010C",
       "start_ea": "seg034:010C",
@@ -22343,7 +22343,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Get_Pointer_Offset",
+      "name": "Get_Pointer_Offset",
       "segment": "seg034",
       "entry_ea": "seg034:0117",
       "start_ea": "seg034:0117",
@@ -22382,7 +22382,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Get_Buttons",
+      "name": "Mouse_Button",
       "segment": "seg034",
       "entry_ea": "seg034:0122",
       "start_ea": "seg034:0122",
@@ -22421,7 +22421,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Wait_Release",
+      "name": "Mouse_Wait",
       "segment": "seg034",
       "entry_ea": "seg034:0148",
       "start_ea": "seg034:0148",
@@ -22460,7 +22460,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Init",
+      "name": "Init_Mouse_Driver",
       "segment": "seg034",
       "entry_ea": "seg034:0168",
       "start_ea": "seg034:0168",
@@ -22538,7 +22538,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Shutdown",
+      "name": "Reset_System_Mouse",
       "segment": "seg034",
       "entry_ea": "seg034:020C",
       "start_ea": "seg034:020C",
@@ -22577,7 +22577,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Click_Handler_Off",
+      "name": "Mouse_Movement_Handler",
       "segment": "seg034",
       "entry_ea": "seg034:0254",
       "start_ea": "seg034:0254",
@@ -22616,7 +22616,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Click_Handler_On",
+      "name": "Mouse_Button_Handler",
       "segment": "seg034",
       "entry_ea": "seg034:0289",
       "start_ea": "seg034:0289",
@@ -22694,7 +22694,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Hide",
+      "name": "Save_Mouse_State",
       "segment": "seg034",
       "entry_ea": "seg034:039E",
       "start_ea": "seg034:039E",
@@ -22733,7 +22733,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Show",
+      "name": "Restore_Mouse_State",
       "segment": "seg034",
       "entry_ea": "seg034:03B6",
       "start_ea": "seg034:03B6",
@@ -22811,7 +22811,7 @@
       "is_default_color": true
     },
     {
-      "name": "Key_Pressed",
+      "name": "Keyboard_Status",
       "segment": "seg034",
       "entry_ea": "seg034:03DD",
       "start_ea": "seg034:03DD",
@@ -22850,7 +22850,7 @@
       "is_default_color": true
     },
     {
-      "name": "Key_Read_Translated",
+      "name": "Read_Key",
       "segment": "seg034",
       "entry_ea": "seg034:03FD",
       "start_ea": "seg034:03FD",
@@ -22889,7 +22889,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_X",
+      "name": "Pointer_X",
       "segment": "seg034",
       "entry_ea": "seg034:065C",
       "start_ea": "seg034:065C",
@@ -22928,7 +22928,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Y",
+      "name": "Pointer_Y",
       "segment": "seg034",
       "entry_ea": "seg034:0667",
       "start_ea": "seg034:0667",
@@ -22967,7 +22967,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Set_Position",
+      "name": "Set_Pointer_Position",
       "segment": "seg034",
       "entry_ea": "seg034:0672",
       "start_ea": "seg034:0672",
@@ -23006,7 +23006,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Driver_Set_Pos",
+      "name": "Set_Mouse_Position",
       "segment": "seg034",
       "entry_ea": "seg034:069D",
       "start_ea": "seg034:069D",
@@ -23045,7 +23045,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Click_X",
+      "name": "Mouse_Buffer_X",
       "segment": "seg034",
       "entry_ea": "seg034:06B3",
       "start_ea": "seg034:06B3",
@@ -23084,7 +23084,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Click_Y",
+      "name": "Mouse_Buffer_Y",
       "segment": "seg034",
       "entry_ea": "seg034:06BE",
       "start_ea": "seg034:06BE",
@@ -23123,7 +23123,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Click_Buttons",
+      "name": "Mouse_Buffer_Button",
       "segment": "seg034",
       "entry_ea": "seg034:06C9",
       "start_ea": "seg034:06C9",
@@ -23162,7 +23162,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Take_Click",
+      "name": "Mouse_Buffer",
       "segment": "seg034",
       "entry_ea": "seg034:06D4",
       "start_ea": "seg034:06D4",
@@ -23201,7 +23201,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Take_Event",
+      "name": "Mouse_Buffer2",
       "segment": "seg034",
       "entry_ea": "seg034:06E5",
       "start_ea": "seg034:06E5",
@@ -23240,7 +23240,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Post_Move",
+      "name": "Set_Buffer_2",
       "segment": "seg034",
       "entry_ea": "seg034:06F6",
       "start_ea": "seg034:06F6",
@@ -23279,7 +23279,7 @@
       "is_default_color": true
     },
     {
-      "name": "Mouse_Handler_Buttons",
+      "name": "Check_Mouse_Buffer",
       "segment": "seg034",
       "entry_ea": "seg034:0714",
       "start_ea": "seg034:0714",
@@ -23747,7 +23747,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Poll_Input",
+      "name": "Interpret_Mouse_Input",
       "segment": "seg035",
       "entry_ea": "seg035:000C",
       "start_ea": "seg035:000C",
@@ -23786,7 +23786,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Right_Click_Ids_On",
+      "name": "Disable_Cancel",
       "segment": "seg035",
       "entry_ea": "seg035:08D6",
       "start_ea": "seg035:08D6",
@@ -23825,7 +23825,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Right_Click_Ids_Off",
+      "name": "Enable_Cancel",
       "segment": "seg035",
       "entry_ea": "seg035:08E1",
       "start_ea": "seg035:08E1",
@@ -23864,7 +23864,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Instant_Click_On",
+      "name": "Disable_Mouse_Wait",
       "segment": "seg035",
       "entry_ea": "seg035:08EC",
       "start_ea": "seg035:08EC",
@@ -23903,7 +23903,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Instant_Click_Off",
+      "name": "Enable_Mouse_Wait",
       "segment": "seg035",
       "entry_ea": "seg035:08F7",
       "start_ea": "seg035:08F7",
@@ -23981,7 +23981,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Poll_Input_Keyboard",
+      "name": "Auto_Input",
       "segment": "seg035",
       "entry_ea": "seg035:090C",
       "start_ea": "seg035:090C",
@@ -24137,7 +24137,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Control_At_Mouse",
+      "name": "Scan_Field",
       "segment": "seg035",
       "entry_ea": "seg035:20BE",
       "start_ea": "seg035:20BE",
@@ -24176,7 +24176,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Hit_Test",
+      "name": "Scan_Input",
       "segment": "seg035",
       "entry_ea": "seg035:218E",
       "start_ea": "seg035:218E",
@@ -24215,7 +24215,7 @@
       "is_default_color": true
     },
     {
-      "name": "Wait_For_Key",
+      "name": "Read_Character",
       "segment": "seg035",
       "entry_ea": "seg035:2246",
       "start_ea": "seg035:2246",
@@ -24254,7 +24254,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Flush_Input",
+      "name": "Reset_Wait_For_Input",
       "segment": "seg035",
       "entry_ea": "seg035:225D",
       "start_ea": "seg035:225D",
@@ -24293,7 +24293,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Wait_Any_Input",
+      "name": "Wait_For_Input",
       "segment": "seg035",
       "entry_ea": "seg035:228F",
       "start_ea": "seg035:228F",
@@ -24488,7 +24488,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Add_Text_Input",
+      "name": "Add_Input_Field",
       "segment": "seg035",
       "entry_ea": "seg035:3098",
       "start_ea": "seg035:3098",
@@ -24566,7 +24566,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Add_Text_Button",
+      "name": "Add_String_List_Field",
       "segment": "seg035",
       "entry_ea": "seg035:3294",
       "start_ea": "seg035:3294",
@@ -24605,7 +24605,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Add_Alt_Hotkey",
+      "name": "Add_Multi_Hot_Key_Field",
       "segment": "seg035",
       "entry_ea": "seg035:34A4",
       "start_ea": "seg035:34A4",
@@ -24722,7 +24722,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Set_Press_Offset",
+      "name": "Set_Button_Down_Offsets",
       "segment": "seg035",
       "entry_ea": "seg035:390B",
       "start_ea": "seg035:390B",
@@ -24761,7 +24761,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Init_Pic_Control",
+      "name": "Add_Button_Info",
       "segment": "seg035",
       "entry_ea": "seg035:391C",
       "start_ea": "seg035:391C",
@@ -24800,7 +24800,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Add_Button",
+      "name": "Add_Button_Field",
       "segment": "seg035",
       "entry_ea": "seg035:3AA6",
       "start_ea": "seg035:3AA6",
@@ -24956,7 +24956,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Add_Region",
+      "name": "Add_Hidden_Field",
       "segment": "seg035",
       "entry_ea": "seg035:3BF6",
       "start_ea": "seg035:3BF6",
@@ -25346,7 +25346,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Clear_Controls",
+      "name": "Clear_Fields",
       "segment": "seg035",
       "entry_ea": "seg035:48FE",
       "start_ea": "seg035:48FE",
@@ -25463,7 +25463,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Text_List_Select",
+      "name": "Get_List_Field",
       "segment": "seg035",
       "entry_ea": "seg035:53D6",
       "start_ea": "seg035:53D6",
@@ -25580,7 +25580,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Set_Control_Count",
+      "name": "Clear_Fields_Above",
       "segment": "seg035",
       "entry_ea": "seg035:5A72",
       "start_ea": "seg035:5A72",
@@ -25619,7 +25619,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Get_Control_Count",
+      "name": "Get_Field_Counter",
       "segment": "seg035",
       "entry_ea": "seg035:5A84",
       "start_ea": "seg035:5A84",
@@ -25658,7 +25658,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Init",
+      "name": "Init_Mouse_Keyboard",
       "segment": "seg035",
       "entry_ea": "seg035:5A8E",
       "start_ea": "seg035:5A8E",
@@ -25697,7 +25697,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Get_Input",
+      "name": "Get_Input",
       "segment": "seg035",
       "entry_ea": "seg035:5B57",
       "start_ea": "seg035:5B57",
@@ -25736,7 +25736,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Input_Delay",
+      "name": "Set_Input_Delay",
       "segment": "seg035",
       "entry_ea": "seg035:5BA1",
       "start_ea": "seg035:5BA1",
@@ -25892,7 +25892,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Draw_Control",
+      "name": "Draw_Field",
       "segment": "seg035",
       "entry_ea": "seg035:69DF",
       "start_ea": "seg035:69DF",
@@ -25931,7 +25931,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Draw_Pressed_Control",
+      "name": "Push_Field_Down",
       "segment": "seg035",
       "entry_ea": "seg035:7918",
       "start_ea": "seg035:7918",
@@ -26048,7 +26048,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Set_Redraw_Fn",
+      "name": "Assign_Auto_Function",
       "segment": "seg035",
       "entry_ea": "seg035:7B09",
       "start_ea": "seg035:7B09",
@@ -26087,7 +26087,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Suspend_Redraw_Fn",
+      "name": "Deactivate_Auto_Function",
       "segment": "seg035",
       "entry_ea": "seg035:7B39",
       "start_ea": "seg035:7B39",
@@ -26165,7 +26165,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Call_Redraw_Fn",
+      "name": "Invoke_Auto_Function",
       "segment": "seg035",
       "entry_ea": "seg035:7B4F",
       "start_ea": "seg035:7B4F",
@@ -26204,7 +26204,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Redraw_Frame_1_Tick",
+      "name": "Quick_Call_Auto_Function",
       "segment": "seg035",
       "entry_ea": "seg035:7B5F",
       "start_ea": "seg035:7B5F",
@@ -26243,7 +26243,7 @@
       "is_default_color": true
     },
     {
-      "name": "UI_Redraw_Frame_Wait",
+      "name": "Call_Auto_Function",
       "segment": "seg035",
       "entry_ea": "seg035:7B99",
       "start_ea": "seg035:7B99",
@@ -29996,7 +29996,7 @@
       "is_default_color": true
     },
     {
-      "name": "Sound_Init",
+      "name": "Audio_Init",
       "segment": "SOUND",
       "entry_ea": "SOUND:00CD",
       "start_ea": "SOUND:00CD",
@@ -30035,7 +30035,7 @@
       "is_default_color": true
     },
     {
-      "name": "Sound_Play",
+      "name": "Play_Sound",
       "segment": "SOUND",
       "entry_ea": "SOUND:0775",
       "start_ea": "SOUND:0775",
@@ -31642,7 +31642,7 @@
       "start_linear": "1EB99",
       "end_linear": "1EBF4",
       "size": 91,
-      "flags": 16966,
+      "flags": 16454,
       "frame": -1,
       "frsize": 0,
       "frregs": 0,

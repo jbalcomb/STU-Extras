@@ -41,6 +41,11 @@ ITEMMAKE (--itemmake --release <each MoM release>): ITEMMAKE.EXE shares the game
 is matched like the demo; the library code Part 0 named (run_lib_match.py's tables) keeps its names, and no other
 function takes a library name. Reports: ITEMMAKE.release-names.txt, ITEMMAKE.itemmake-map-vs-131.tsv,
 ITEMMAKE.not-in-itemmake.tsv; the database before these names is kept as ITEMMAKE.fresh.idb.
+
+MoO1 (--game moo1, NAME_SYNC_PROCESS.md Part E): ORION and STARMAP. The base is IDA55_MOO1130_official (the MOOV13
+EXEs). Its source is the named 1.3 export in/moo1/<exe>.idb.ida55-functions.json moved +0x10000 (those IDBs sit at
+paragraph 0), written to out/moo1-release-sync/<base>/<EXE>.named-source.json on each base run. The older releases
+(IDA55_MOO1120, IDA55_MOO1_1993-10-08, -09-27, -09-10) are matched by code against it. Reports say vs-130.
 Powered by Claude.
 """
 
@@ -66,14 +71,76 @@ BASE_RELEASE = "IDA55_MOM131"
 EXES = ("MAGIC", "WIZARDS")
 OUT = REPO_ROOT / "out" / "release-name-sync"
 MZ_HEADER_BYTES = 0x1C
+GAME = "mom"
+BASE_LABEL, BASE_TAG = "1.31", "131"                  # in report text and report file names (vs-131)
+NAMES_FROM = "C:\\STU_DASM\\IDA55_MOM131\\{exe}.idb (ReMoM-synced)"
+BASE_COMMENT = "official 1.31 code differs from the EXE of the named database (C:\\\\moo\\\\MAGICDV)"
+
+# MoO1: the named 1.3 databases (C:\STU_DASM\IDA55_MOO1130\{orion,starmap}.idb, IDA loaded them at paragraph 0)
+# are copied onto fresh borland16 databases of the official 1.3 EXEs (paragraph 0x1000; the same segments, every
+# address +0x10000), which are then the reference for the older versions, all matched by code (none has 1.3's size).
+MOO1_NAMED = {"ORION": REPO_ROOT / "in" / "moo1" / "orion.idb.ida55-functions.json",
+              "STARMAP": REPO_ROOT / "in" / "moo1" / "starmap.idb.ida55-functions.json"}
+MOO1_SHIFT = 0x10000
 
 
 class ReleaseSyncError(RuntimeError):
     pass
 
 
+def use_game(game: str) -> None:
+    """Point the module at one game's databases: "mom" (the default) or "moo1". Powered by Claude."""
+    global GAME, BASE_RELEASE, EXES, OUT, BASE_LABEL, BASE_TAG, NAMES_FROM, BASE_COMMENT
+    GAME = game
+    if game == "moo1":
+        BASE_RELEASE, EXES = "IDA55_MOO1130_official", ("ORION", "STARMAP")
+        OUT = REPO_ROOT / "out" / "moo1-release-sync"
+        BASE_LABEL, BASE_TAG = "1.3", "130"
+        NAMES_FROM = ("C:\\STU_DASM\\IDA55_MOO1130\\{lower}.idb (moo1_130 source names by P6, MoO2 names, "
+                      "library names), moved +0x10000 onto the official 1.3 EXE's database")
+        BASE_COMMENT = ""
+        plan.MARK_TEXT = {k: v.replace("1.31", "1.3") for k, v in plan.MARK_TEXT.items()}
+
+
+def moo1_source(exe: str) -> Path:
+    """The named MoO1 1.3 export at the fresh database's addresses: every linear address +0x10000 and the fresh
+    export's segment table (two segments P6 renamed keep IDA's names there). Written once per run into
+    OUT/<base>/<EXE>.named-source.json. Powered by Claude."""
+    import json
+    fresh = OUT / BASE_RELEASE / exe / "fresh-export" / f"{exe}.idb{export_mod.JSON_SUFFIX}"
+    if not fresh.is_file():
+        export(DASM_ROOT / BASE_RELEASE / f"{exe}.idb", fresh.parent)
+    named = json.loads(MOO1_NAMED[exe].read_text(encoding="utf-8"))
+    segs = json.loads(fresh.read_text(encoding="utf-8"))["segments"]
+    if len(segs) != len(named["segments"]) or any(
+            int(a["start_linear"], 16) + MOO1_SHIFT != int(b["start_linear"], 16)
+            or int(a["end_linear"], 16) + MOO1_SHIFT != int(b["end_linear"], 16)
+            for a, b in zip(named["segments"], segs)):
+        raise ReleaseSyncError(f"HALT: {exe}: the named 1.3 database's segments are not the fresh one's +0x10000")
+
+    def shift(rec):
+        """Move a function or chunk record's linear addresses. Powered by Claude."""
+        for k in ("start_linear", "end_linear"):
+            if rec.get(k):
+                rec[k] = f"{int(rec[k], 16) + MOO1_SHIFT:X}"
+
+    for f in named["functions"]:
+        shift(f)
+        for c in f.get("chunks", []):
+            shift(c)
+    named["segments"] = segs
+    out = OUT / BASE_RELEASE / f"{exe}.named-source.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(named, indent=1), encoding="utf-8")
+    return out
+
+
 def source_json(exe: str) -> Path:
-    """The named 1.31 database's export. Powered by Claude."""
+    """The named 1.31 database's export (MoO1: the named 1.3 export moved onto the fresh database). Powered by
+    Claude."""
+    if GAME == "moo1":
+        out = OUT / BASE_RELEASE / f"{exe}.named-source.json"
+        return out if out.is_file() else moo1_source(exe)
     return REPO_ROOT / "in" / f"{exe}.idb.ida55-functions.json"
 
 
@@ -91,7 +158,7 @@ def same_layout(base_exe: Path, exe: Path) -> bool:
     a, b = base_exe.read_bytes(), exe.read_bytes()
     ha, hb = bytearray(a[:MZ_HEADER_BYTES]), bytearray(b[:MZ_HEADER_BYTES])
     if ha[MZ_RELOC_COUNT] != hb[MZ_RELOC_COUNT]:
-        print(f"  note: {exe.name} has {int.from_bytes(hb[MZ_RELOC_COUNT], 'little')} relocations, 1.31 has "
+        print(f"  note: {exe.name} has {int.from_bytes(hb[MZ_RELOC_COUNT], 'little')} relocations, {BASE_LABEL} has "
               f"{int.from_bytes(ha[MZ_RELOC_COUNT], 'little')}")
         ha[MZ_RELOC_COUNT] = hb[MZ_RELOC_COUNT]
     return len(a) == len(b) and ha == hb
@@ -158,26 +225,26 @@ def write_reports(target: Path, release: str, checked: plan.Verify, source: List
     if placed.counts:
         layout += "".join(f"{k}={v}\n" for k, v in placed.counts.items())
     names.write_text(
-        f"names_from=C:\\STU_DASM\\IDA55_MOM131\\{target.stem}.idb (ReMoM-synced), {placed.method}\n"
+        f"names_from={NAMES_FROM.format(exe=target.stem, lower=target.stem.lower())}, {placed.method}\n"
         f"tool=Piethawn run_release_name_sync.py\ndate={datetime.now().isoformat(timespec='seconds')}\n"
         f"release={release}\nsource_functions={len(source)}\n" + layout
         + f"placed={len(placed.functions)}\nunplaced={len(placed.unplaced)}\n"
-        + "".join(f"unplaced_function=- {f.name} (1.31: {f.start:X}; {placed.unplaced_reason})\n"
+        + "".join(f"unplaced_function=- {f.name} ({BASE_LABEL}: {f.start:X}; {placed.unplaced_reason})\n"
                   for f in placed.unplaced)
         + f"missing={len(checked.missing)}\n"
         f"wrong_name={len(checked.wrong_name)}\nwrong_end={len(checked.wrong_end)}\n"
-        f"changed_vs_131={len(changed)}\nextra_functions={checked.extra}\n"
+        f"changed_vs_{BASE_TAG}={len(changed)}\nextra_functions={checked.extra}\n"
         f"absorbed={len(checked.absorbed)}\n"
-        + "".join(f"allowed_missing={f.start:X} {f.name} (1.31: {old(f.start)}; IDA's analysis removes this "
+        + "".join(f"allowed_missing={f.start:X} {f.name} ({BASE_LABEL}: {old(f.start)}; IDA's analysis removes this "
                   f"function each time the database is opened; the name stays as a label)\n"
                   for f in getattr(checked, "allowed_missing", []))
         + f"patched_missing={len(getattr(checked, 'patched_missing', []))}\n"
-        + "".join(f"patched_missing_function={f.start:X} {f.name} (1.31: {old(f.start)}; code differs from 1.31 "
+        + "".join(f"patched_missing_function={f.start:X} {f.name} ({BASE_LABEL}: {old(f.start)}; code differs from {BASE_LABEL} "
                   f"and no function fits 1.31's range: review by hand)\n"
                   for f in getattr(checked, "patched_missing", []))
-        + "".join(f"absorbed_function={f.start:X} {f.name} (1.31: {old(f.start)}; now inside {o.name}; the name "
+        + "".join(f"absorbed_function={f.start:X} {f.name} ({BASE_LABEL}: {old(f.start)}; now inside {o.name}; the name "
                   f"stays as a label)\n" for f, o in checked.absorbed), encoding="utf-8")
-    rows = ["start\tstart_131\tname\tsize\tkind\tsimilarity"]
+    rows = [f"start\tstart_{BASE_TAG}\tname\tsize\tkind\tsimilarity"]
     kinds: Dict[str, int] = {}
     for a in changed:
         if a not in by_start:
@@ -196,16 +263,16 @@ def write_reports(target: Path, release: str, checked: plan.Verify, source: List
         rows.append(f"{a:X}\t{old(a)}\t{f.name}\t{f.end - a}\t{kind}\t{sim}")
     with names.open("a", encoding="utf-8") as fh:
         fh.write("".join(f"changed_{k}={v}\n" for k, v in sorted(kinds.items())))
-    target.with_name(target.stem + ".changed-vs-131.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    target.with_name(target.stem + f".changed-vs-{BASE_TAG}.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     new_of = {o: n for n, o in old_of.items()}
-    amap_rows = ["start_131\tstart\tname\thow\tcalls_agree"]
+    amap_rows = [f"start_{BASE_TAG}\tstart\tname\thow\tcalls_agree"]
     for f in source:
         n = new_of.get(f.start)
         c = placed.calls.get(f.start)
         calls = f"{c[0]}/{c[1]}" if c else ""
         amap_rows.append(f"{f.start:X}\t{n:X}\t{f.name}\t{placed.how[f.start]}\t{calls}" if n is not None
                          else f"{f.start:X}\t\t{f.name}\tunplaced\t")
-    target.with_name(target.stem + ".address-map-vs-131.tsv").write_text("\n".join(amap_rows) + "\n",
+    target.with_name(target.stem + f".address-map-vs-{BASE_TAG}.tsv").write_text("\n".join(amap_rows) + "\n",
                                                                           encoding="utf-8")
 
 
@@ -300,7 +367,9 @@ def sync_one(release: str, exe: str, swap: bool, redo: bool, allow_missing: Sequ
     base = release == BASE_RELEASE
     moved = not base and not same_layout(DASM_ROOT / BASE_RELEASE / f"{exe}.EXE", folder / f"{exe}.EXE")
     if moved:
-        print(f"  {exe}.EXE does not have 1.31's size and header: group 2, matched by code")
+        print(f"  {exe}.EXE does not have {BASE_LABEL}'s size and header: group 2, matched by code")
+    if base and GAME == "moo1":
+        moo1_source(exe)                                    # the named databases' current names, every run
     ref_path = source_json(exe) if base else reference_json(exe)
     if not ref_path.is_file():
         raise ReleaseSyncError(f"No reference {ref_path}: run {BASE_RELEASE} first")
@@ -358,7 +427,11 @@ def sync_one(release: str, exe: str, swap: bool, redo: bool, allow_missing: Sequ
             print(f"  EXE files: {sum(1 for k in marked.values() if k == 'code')} functions with other code, "
                   f"{sum(1 for k in marked.values() if k == 'relocations')} with other relocations only")
     # 1.31 is compared with the EXE the named database was built from (for WIZARDS a 4-byte gameplay patch of 1.31)
-    comment = ("official 1.31 code differs from the EXE of the named database (C:\\\\moo\\\\MAGICDV)" if base else "")
+    comment = BASE_COMMENT if base else ""
+    if base and GAME == "moo1":
+        # the named MoO1 databases sit at paragraph 0, so IDA's relocated bytes differ from the fresh database's
+        # everywhere; and STARMAP's was built from another crack of 1.3 (C:\moore\starmap.exe, gone). No check.
+        ref_at, marked = {}, {}
     result = run_idc(start_idb, plan.render_idc(placed.functions, ref_at, release.replace("IDA55_", ""), label,
                                                 comment, marked), step)
     after = export(result, step / "after")
@@ -366,7 +439,7 @@ def sync_one(release: str, exe: str, swap: bool, redo: bool, allow_missing: Sequ
     checked = plan.verify(placed.functions, result_fns, ref_at)
     changed = plan.changed_starts(step / (exe + plan.CHANGED))
     print(f"  verify: missing {len(checked.missing)}, wrong name {len(checked.wrong_name)}, wrong end "
-          f"{len(checked.wrong_end)}, changed vs 1.31 {len(changed)}, extra {checked.extra}")
+          f"{len(checked.wrong_end)}, changed vs {BASE_LABEL} {len(changed)}, extra {checked.extra}")
     for f, end in checked.wrong_end[:10]:
         print(f"    end {f.start:X} {f.name}: {f.end:X} -> {end:X}")
     for f in checked.missing[:10]:
@@ -384,7 +457,7 @@ def sync_one(release: str, exe: str, swap: bool, redo: bool, allow_missing: Sequ
     for f in allowed:
         print(f"    allowed missing {f.start:X} {f.name} (--allow-missing: IDA's analysis removes it; name kept as a label)")
     for f in patched:
-        print(f"    patched missing {f.start:X} {f.name} (code differs from 1.31 and no function fits 1.31's range)")
+        print(f"    patched missing {f.start:X} {f.name} (code differs from {BASE_LABEL} and no function fits {BASE_LABEL}'s range)")
     if not checked.ok:
         raise ReleaseSyncError(f"{label}: verify failed; nothing swapped. Result kept: {result}")
     if base:
@@ -597,7 +670,12 @@ def write_demo_reports(target: Path, chosen, lost, cms, sources, checked: plan.V
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """CLI. Powered by Claude."""
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--game", choices=("mom", "moo1"), default="mom")
+    use_game(pre.parse_known_args(argv)[0].game)
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--game", choices=("mom", "moo1"), default="mom",
+                   help="moo1: MoO1 ORION / STARMAP, from the named 1.3 databases (base IDA55_MOO1130_official).")
     p.add_argument("--release", nargs="+", required=True, help="Folders under J:\\STU_DASM, e.g. IDA55_MOM140n.")
     p.add_argument("--exe", nargs="+", default=list(EXES), choices=EXES)
     p.add_argument("--no-swap", action="store_true", help="Keep the result in out/ and leave the target alone.")

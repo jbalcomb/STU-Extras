@@ -12,12 +12,21 @@ after it is freed; cycles go through a temporary name), refuses a rename whose o
 is held elsewhere, writes one result line per rename, saves a packed copy under a new name and writes a marker; IDA
 is killed once the marker exists (IDA55-Py idaw.py --work-dir: the real IDB is never opened). Every rename is then
 checked. --swap backs the real IDB up as <EXE>-<yyyymmddhhmm>.idb next to it and puts the renamed copy in its place.
+
+    c:/python314/python.exe -B run_rename_plan.py --moo2-names in/moo2-names/ORION.moo2-names.tsv \\
+        --idb C:\\STU_DASM\\IDA55_MOO1130\\orion.idb --copy J:\\STU_DASM\\IDA55_MOO1130\\orion.idb --swap
+
+--moo2-names builds the plan from a name table's `rename` rows (current_name -> moo2_name; name rule 2) and writes it
+to out/rename-plan/<EXE>.moo2-names.plan.json. The renamed copy is then exported and every new name checked at its
+ida_start. --copy names a byte-identical copy of the IDB (C: and J:) to swap the same result into.
 Powered by Claude.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
 import json
 import shutil
 import sys
@@ -111,16 +120,65 @@ static main()
 """
 
 
+def moo2_plan(tsv: Path) -> Dict[str, object]:
+    """A rename plan from a moo2-names table's `rename` rows (MATCH rows only; the review file is never read).
+    Refuses an old name used twice, a new name used twice, or a chain/cycle (none expected: the table is one-to-one).
+    Powered by Claude."""
+    rows = [r for r in csv.DictReader(tsv.open(encoding="utf-8"), delimiter="\t") if r["action"] == "rename"]
+    olds = [r["current_name"] for r in rows]
+    news = [r["moo2_name"] for r in rows]
+    if len(set(olds)) != len(olds) or len(set(news)) != len(news) or set(olds) & set(news):
+        raise SystemExit(f"{tsv}: the rename rows are not one-to-one; build the plan by hand")
+    renames = [{"old_name": r["current_name"], "new_name": r["moo2_name"], "ida_start": r["ida_start"]}
+               for r in rows]
+    return {"source": f"{tsv.as_posix()} (name rule 2)", "renames": renames}
+
+
+def check_export(result: Path, renames: List[Dict[str, str]], step: Path) -> List[str]:
+    """Export the renamed copy and check each new name at its ida_start (when the plan has one); returns problems.
+    Powered by Claude."""
+    out = rs.export(result, step / "export")
+    funcs = json.loads(out.read_text(encoding="utf-8"))["functions"]
+    at = {int(f.get("start_linear") or "0", 16): f["name"] for f in funcs if f.get("start_linear")}
+    names = {f["name"] for f in funcs}
+    bad = []
+    for r in renames:
+        if r["old_name"] in names:
+            bad.append(f"{r['old_name']} still present")
+        if r.get("ida_start") and at.get(int(r["ida_start"], 16)) != r["new_name"]:
+            bad.append(f"{r['ida_start']}: want {r['new_name']}, got {at.get(int(r['ida_start'], 16))}")
+    print(f"  export check: {len(renames) - len(bad)} of {len(renames)} names right ({len(funcs)} functions)")
+    return bad
+
+
+def md5(path: Path) -> str:
+    """md5 of a file. Powered by Claude."""
+    return hashlib.md5(path.read_bytes()).hexdigest()
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Apply, check, optionally swap. Powered by Claude."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plan", type=Path, help="A rename plan (renames: old_name / new_name).")
     ap.add_argument("--color-plan", type=Path,
                     help="ida_proc_status_sync.plan.json: set the completion colors of updates_by_game[<EXE>].")
+    ap.add_argument("--moo2-names", type=Path, help="Build the plan from this moo2-names table's rename rows.")
     ap.add_argument("--idb", type=Path, required=True)
+    ap.add_argument("--copy", type=Path, action="append", default=[],
+                    help="A byte-identical copy of --idb that gets the same result on --swap (repeatable).")
     ap.add_argument("--swap", action="store_true")
     args = ap.parse_args(argv)
     exe = args.idb.stem
+    for c in args.copy:
+        if md5(c) != md5(args.idb):
+            print(f"{c} is not byte-identical to {args.idb}; nothing done")
+            return 2
+    if args.moo2_names:
+        built = moo2_plan(args.moo2_names)
+        args.plan = OUT / f"{args.moo2_names.name.split('.')[0]}.moo2-names.plan.json"
+        args.plan.parent.mkdir(parents=True, exist_ok=True)
+        args.plan.write_text(json.dumps(built, indent=1) + "\n", encoding="utf-8")
+        print(f"{exe}: plan {args.plan} ({len(built['renames'])} renames)")
     if args.color_plan:
         renames = json.loads(args.color_plan.read_text(encoding="utf-8"))["updates_by_game"].get(exe.upper(), [])
         idc = render_colors(renames, f"{args.color_plan.name} -> {args.idb}")
@@ -140,16 +198,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     if bad or len(lines) != len(renames):
         print(f"{exe}: not every rename succeeded; the copy {result} is not for swapping")
         return 3
+    if args.moo2_names:
+        bad = check_export(result, renames, step)
+        for b in bad[:20]:
+            print("    NOT RIGHT " + b)
+        if bad:
+            print(f"{exe}: the export disagrees; the copy {result} is not for swapping")
+            return 3
     final = step / args.idb.name
     shutil.copy2(result, final)
     print(f"  renamed copy: {final}")
     if args.swap:
-        backup = args.idb.with_name(f"{exe}-{datetime.now():%Y%m%d%H%M}.idb")
-        shutil.copy2(args.idb, backup)
-        tmp = args.idb.with_name(args.idb.name + ".tmp")
-        shutil.copy2(final, tmp)
-        tmp.replace(args.idb)
-        print(f"  swapped: {args.idb} (previous kept as {backup.name})")
+        stamp = f"{datetime.now():%Y%m%d%H%M}"
+        for target in [args.idb, *args.copy]:
+            backup = target.with_name(f"{target.stem}-{stamp}.idb")
+            shutil.copy2(target, backup)
+            tmp = target.with_name(target.name + ".tmp")
+            shutil.copy2(final, tmp)
+            tmp.replace(target)
+            print(f"  swapped: {target} (previous kept as {backup.name})")
     return 0
 
 

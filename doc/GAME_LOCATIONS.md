@@ -138,13 +138,20 @@ Versions come from the readmes (MOOV12, MOOV13) and from the archives; no EXE st
 | 1.3, STARMAP cracked | `C:\STU_DASM\_MoO1v130`, `J:\STU_WD\MoO1_v130` (identical: the first-release install with the MOOV13 files over it; the uncracked STARMAP kept as `STARMAP.EXE.quiz_bak`) | 211,008 `b3d04fca9a77` | 563,328 `fb27ca6143eb` (sha256 `449d33a6…`): the 1.3 STARMAP with copy protection removed on purpose, one byte at file 0x71BE6 (`75 0D` -> `75 00`, in Copy_Protection_Quiz), so agents can run it | the rebuild / mesh target |
 
 The 1.2 and 1.3 patches also replace LBX files (V11, RESEARCH, STARMAP, SPACE, DIPLOMAT; 1.3 adds HELP, INTRO2,
-WINLOSE). `V11.LBX` in both is a hint that the 1993-10-08 patch was 1.1, not proof. The version shows only as a
+WINLOSE). `V11.LBX` in both was once read as a hint that the 1993-10-08 patch was 1.1, but that patch's ORION.EXE
+does not load it. The version shows only as a
 picture: `V11.LBX` entry 0 is the title with "PROGRAM VERSION 1.3 (c) 1993 SIMTEX SOFTWARE" (in 1.3) drawn in. The
 first release has no `V11.LBX`, and its main menu shows no version (run in DOSBox, 2026-12-02).
 
 - IDBs: `C:\STU_DASM\IDA55_MOO1130\{orion,starmap}.idb` and `J:\STU_DASM\IDA55_MOO1130\`. orion.idb was built
   from the 1.3 ORION.EXE (`b3d04fca`). starmap.idb's input (`C:\moore\starmap.exe`, md5 `6d109b03`) matches none of
   the STARMAP copies above: **open question**.
+- IDBs of every release (2026-12-02; Piethawn NAME_SYNC_PROCESS.md Part E), each with its two EXEs:
+  - `J:\STU_DASM\IDA55_MOO1130_official`: the MOOV13 EXEs, STARMAP uncracked; named from the 1.3 IDBs above.
+  - `IDA55_MOO1120`, `IDA55_MOO1_1993-10-08`, `IDA55_MOO1_1993-09-27` and `IDA55_MOO1_1993-09-10`: named by code
+    from 1.3.
+
+  The unnamed database is kept beside each as `<EXE>.fresh.idb`.
 - `J:\STU_DASM\IDA55_SL\`: IDBs of the Starlord programs.
 - Rebuild repo: `C:\STU\devel\moo1_130` (and imustai `~/devel/moo1_130`), MoO1 1.3.
 
@@ -160,7 +167,7 @@ first release has no `V11.LBX`, and its main menu shows no version (run in DOSBo
 | Version | Folder | ORION2.EXE (DOS) | ORION95.EXE (Win95) | Date |
 |---|---|---|---|---|
 | 1.1, the release | `J:\STU_J\STU-Games\MoO2\Master Of Orion 2 Battle At Antares (1996)(Microprose Software Inc).zip` (401 entries), extracted in `_Master Of Orion 2 ... (1996)...\` and `_MoO2-v110 Files\` | 2,593,723 `bef5dfc21965` | – (none in the zip) | exe: "Version 1.1", built `Nov 09 1996`; archive: every entry 1996-12-24 23:32:00 (one stamp for all: a repack, not per-file dates) |
-| 1.2 patch | `...\MoO2\ftp.atari.com patches moo2\moo2v12.zip` (one self-extracting `Moo2v12.exe`, 1,647,392) | – | – | archive: 1996-12-20 08:54:04 |
+| 1.2 patch | `...\MoO2\ftp.atari.com patches moo2\moo2v12.zip` (one `Moo2v12.exe`, 1,647,392: an RTPatch 1.1 → 1.2 updater, not an archive) | 2,598,945 `212fd0303f81` (made by running the updater on 1.1; in `J:\STU_DASM\IDA55_MOO2120`) | – | exe: "Version 1.2", built `Nov 21 1996`; archive: 1996-12-20 08:54:04 |
 | 1.3 patch | `...\moo2v13.zip` | 2,606,047 (CRC `B29B268C`) | 1,562,624 (CRC `E78428C9`) | exe: "Version 1.3", built `Mar 03 1997`; archive: ORION2 1997-03-03 14:12:12, ORION95 14:11:58, README 1997-02-11 |
 | 1.31 patch | `...\moo2v131.zip` (29 entries); also `MoO2\moo2v131.zip`, `_moo2v131\`, `moo2v131 (update)\` | = the CD 1.31 below (CRC `4EBDC5F0`) | = below (CRC `6EFED6B7`) | archive: ORION2 1997-03-26 14:06:42, ORION95 14:11:00, Readme 1997-04-11 10:03:10 |
 | 1.31 German patch | `...\moo2131d.zip` (19 entries, German LBXs) | 2,612,010 `921969283f9c` | 1,564,160 `cd89463917aa` | exe: "Version 1.31", built `Mar 26 1997`; archive: ORION2 1997-03-26 15:52:16, ORION95 15:56:56 |
@@ -177,6 +184,17 @@ first release has no `V11.LBX`, and its main menu shows no version (run in DOSBo
   (= `C:\claudeprojects\...`, the same folder) and imustai `~/devel/moo2_131/game/official_131`.
 - IDBs: `C:\STU_DASM\IDA55_MOO2131\{ORION2,ORION95}.idb`, `J:\STU_DASM\IDA55_MOO2131\`,
   `J:\STU_DASM\IDA55_MOO2131_FUMS_20250611\`.
+  - The two 1.31 ORION2.idb files differ:
+    - C: is the P6 database, swapped in 2026-12-02.
+    - J:'s is an older one, from before P6.
+- IDBs of the other DOS releases (2026-12-02; Piethawn NAME_SYNC_PROCESS.md Part F): `J:\STU_DASM\IDA55_MOO2110`,
+  `IDA55_MOO2120`, `IDA55_MOO2130` and `IDA55_MOO2131D` (the German 1.31).
+  - Each holds `ORION2.EXE`, `ORION2.LE` (the IDB's input) and `ORION2.idb`, named from that EXE's own debug
+    symbols (every MoO2 ORION2.EXE has them).
+  - The 1.3 ORION2.EXE is md5 `a15258bd05c5`.
+  - **The 1.2 ORION2.EXE** (2,598,945 bytes, `212fd0303f81`, "Version 1.2", built `Nov 21 1996`) exists only in
+    `IDA55_MOO2120`. It was made by running the 1.2 updater `moo2v12.exe` (RTPatch) in DOSBox-X over a copy of 1.1's
+    ORION2.EXE and its BEAMS, FONTS and HELP LBXs. It has no ORION95.EXE, because 1.1 has none.
 - Rebuild repo: imustai `~/devel/moo2_131/moo2-source` (git; the working copy). Copies on this machine:
   `C:\claudeprojects\masteroforion2\moo2-source` (= `J:\...`; a read-only git clone, refreshed 2026-12-02 to 8c13d5d:
   the 763 tracked files incl. src/, tools/, trials/, ref/, analysis/ and re/current/ (Ghidra export); untracked
@@ -248,8 +266,9 @@ A PlayStation game (SLPS-00618). The archived discs are in `J:\STU_J\STU-Games\C
 
 - MoM 1.30's release date: no 1.30 archive in STU-Games (the EXE says only "1995"). The unofficial patches'
   dates (1.40n-1.60.00): none in our files.
-- MoO1: the version number of the 1993-10-08 patch (`MOO1008`); running it would show whether its menu has one. The
-  first release shows none (hence the dated folder name).
+- MoO1: the version number of the 1993-10-08 patch (`MOO1008`). The game can't tell: its ORION.EXE never loads
+  `V11.LBX` (only the 1.2 and 1.3 EXEs do), and its main menu shows no version (run in DOSBox, 2026-12-02). The first
+  release shows none either (hence the dated folder name).
 - MoO1 starmap.idb's input EXE (`6d109b03`) is not one of our STARMAP copies, nor the cracked 1.3 one.
 - Rebuild targets are cracked on purpose where the game asks a copy-protection question (agents must be able to run
   them). A target whose hash differs from the official file is expected: find the bytes and note why.
