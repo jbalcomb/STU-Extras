@@ -4,8 +4,7 @@
 static const gd_field_t item_fields[] = {
 /*    offset    kind      count   name */
     { 0x0000, GD_STR  ,  30, "name" },
-    { 0x001E, GD_I8   ,   1, "icon_idx" },
-    { 0x001F, GD_I8   ,   1, "IDK_icon_idx" },
+    { 0x001E, GD_I16  ,   1, "icon_idx" },
     { 0x0020, GD_I8   ,   1, "Slot_Type" },
     { 0x0021, GD_I8   ,   1, "type" },
     { 0x0022, GD_I16  ,   1, "cost" },
@@ -18,7 +17,7 @@ static const gd_field_t item_fields[] = {
     { 0x002A, GD_I8   ,   1, "spell_save" },
     { 0x002B, GD_I8   ,   1, "embed_spell_idx" },
     { 0x002C, GD_I16  ,   1, "embed_spell_cnt" },
-    { 0x002E, GD_U32  ,   1, "Powers" },
+    { 0x002E, GD_U32  ,   1, "powers" },
 };
-#define ITEM_FIELD_COUNT 16
+#define ITEM_FIELD_COUNT 15
 #endif /* GD_ITEM_FIELDS_H */

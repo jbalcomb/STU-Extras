@@ -2061,11 +2061,18 @@ static unsigned long og_rng_seg_idx = 0;
 static int    og_force_seed_inited = 0;
 static int    og_force_seed_on     = 0;
 static Bit32u og_force_seed        = 0;
+/* OG_FORCE_SEED2: the same for every WIZARDS.EXE Randomize() -- the last one before play is the Load-Game reseed in PreInit_Overland
+ * (WZD DS:0x7846, store IP 0x00D1), so a loaded game runs from this seed.  It matches ReMoM's --seed2, which ReMoM applies right after
+ * that same Randomize() (MoM/src/LoadScr.c). */
+static int    og_force_seed2_on    = 0;
+static Bit32u og_force_seed2       = 0;
 static inline void og_force_seed_init(void) {
     if (og_force_seed_inited) return;
     og_force_seed_inited = 1;
     const char* s = getenv("OG_FORCE_SEED");
     if (s && *s) { og_force_seed = (Bit32u)strtoul(s, NULL, 0); og_force_seed_on = 1; }
+    const char* s2 = getenv("OG_FORCE_SEED2");
+    if (s2 && *s2) { og_force_seed2 = (Bit32u)strtoul(s2, NULL, 0); og_force_seed2_on = 1; }
 }
 
 /* Identify the reseed function from the seed-store IP.  Randomize() and
@@ -2118,6 +2125,18 @@ static inline void instr_captures_check(Bit16u cs_val, Bit16u ip_val) {
                 fprintf(stderr,
                         "[SEED-FORCE] MAGIC Randomize: was 0x%08X now 0x%08X\n",
                         was, og_force_seed);
+            }
+            if (og_force_seed2_on && strcmp(e->label, "WIZARDS.EXE") == 0 &&
+                strcmp(fn, "Randomize") == 0 && t->width == 4) {
+                Bit32u was = watch_read(e->runtime_ds, t->ds_offset, t->width);
+                real_writew(e->runtime_ds, t->ds_offset,
+                            (Bit16u)(og_force_seed2 & 0xFFFF));
+                real_writew(e->runtime_ds, (Bit16u)(t->ds_offset + 2),
+                            (Bit16u)(og_force_seed2 >> 16));
+                fprintf(stderr,
+                        "[SEED-FORCE] WIZARDS Randomize: was 0x%08X now 0x%08X
+",
+                        was, og_force_seed2);
             }
             Bit32u val = watch_read(e->runtime_ds, t->ds_offset, t->width);
             instr_count[i]++;
