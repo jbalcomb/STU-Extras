@@ -627,3 +627,30 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
   ReMoM as it is (WZD s31p02 became "no code yet"; 7 MATCH rows came from the newer counterparts table). Rebuild the
   mesh with every registry binary, then moo2_names.py, once ReMoM commits.
 - Mesh run with every registry binary (the runner's default is WZD MGC only).
+
+## Every MoO1 and MoO2 release in the mesh (2026-12-07)
+
+- Registry: 14 release binaries, from the name-sync session's new IDBs (J:\STU_DASM\<release folder>, dumps written
+  beside each IDB by IDA on work copies). MoO1: ORI / STM 130o (official 1.3, MOOV13), 120, 931008, 930927, 930910.
+  MoO2: OR2110, OR2120, OR2130, OR2131D (German 1.31).
+- MoO1 releases join through the name-sync session's <EXE>.address-map-vs-130.tsv. Its start_130 is the official
+  1.3's address, which is the named 1.3 IDB's + 0x10000; registry "base_dump" gives the 1.3 dump, EXE and shift, and
+  mesh.release_rows reads the status (same / operands-differ / changed) from <EXE>.changed-vs-130.tsv.
+- MoO2 releases have their own Watcom debug symbols (rename_authority debug_symbols). mesh.build_le_release pairs
+  each release routine with 1.31 by linker symbol + module and grades the bytes with moo2-source's tools/le_flat
+  (imported read-only): same (identical with fixups masked), operands-differ (only rel32 call / jump operands
+  differ), changed.
+- Game functions per release: ORI130o CARRIED 549; STM130o CARRIED 1018; ORI120 CARRIED 539 / ADAPTED 6; STM120 541
+  / 469; the 1993 MoO1 patches CARRIED 380-475 / ADAPTED 135-518; OR2110 CARRIED 987 / ADAPTED 2431 / HOLE 1495;
+  OR2120 1000 / 2424 / 1490; OR2130 1534 / 2066 / 1380; OR2131D 2201 / 1402 / 1380. No conflicts; the base binaries'
+  levels did not change.
+- MoO1 call graph: in/moo1/ORION.asm and STARMAP.asm (+ .inc, IDA's .lst / .map as *.ida.lst / *.ida.map), exported
+  with ida_dasm_export/ida55_clean_export.py --game ORION / STARMAP on work copies of the named 1.3 IDBs. moo2_names.py
+  now runs the LINEAGE tests on MoO1 (library: moo1_130 file under src/engine/); nothing passes yet (in/moo2-names/
+  README.md, "What LINEAGE means").
+- Incident: the first export wrote IDA's ORION.map / STARMAP.map over in/moo1/ORION.MAP and STARMAP.MAP (Windows
+  names ignore case). Both restored to the bytes rebuild.manifest.json records: STARMAP.MAP from moo1_130's
+  work/bcc/L, ORION.MAP by relinking moo1_130 at b40b68b in a scratch clone (EXE and map hashes match the manifest).
+  ida55_clean_export.py now refuses an output whose name differs only in case from a file already there.
+- J:\STU_DASM\IDA55_MOO2131\ORION2.idb is now the P6 database from C: (sha256 55a3f8a4...); the older one is kept
+  beside it as ORION2-pre-p6.idb.

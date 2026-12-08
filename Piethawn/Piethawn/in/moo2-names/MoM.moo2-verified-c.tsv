@@ -138,7 +138,8 @@ WIZARDS	WZD@015F2C	2352C	Set_File_Animation_Frame	MATCH	WZD s030p39	MoX/src/FLIC
 WIZARDS	WZD@015F44	23544	Get_Full_Store_Flag	MATCH	WZD s030p40	MoX/src/FLIC_Draw.c	2946	F:\WLIBS\animate\animate.c	Get_Full_Store_Flag	recovered	8c13d5d	src/WLIBS/animate/animate.c	1019
 WIZARDS	WZD@0161A8	237A8	Bitmap_Aura_Pixels	MATCH	WZD s030p44	MoX/src/FLIC_Draw.c	3177	animate\shear.asm	Bitmap_Aura_Pixels	none			
 WIZARDS	WZD@016368	23968	Get_Bitmap_Actual_Size	MATCH	WZD s030p46	MoX/src/FLIC_Draw.c	3221	F:\WLIBS\animate\bitmap.c	Get_Bitmap_Actual_Size	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	2330
-WIZARDS	WZD@016452	23A52	Clipped_Draw_Animated_Sprite	MATCH		MoX/src/FLIC_Draw.c	3277	F:\WLIBS\animate\clipped.c	Clipped_Draw_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/clipped.c	80
+WIZARDS	WZD@016452	23A52	Clipped_Draw_Animated_Sprite	MATCH	WZD s031p01	MoX/src/FLIC_Draw.c	3300	F:\WLIBS\animate\clipped.c	Clipped_Draw_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/clipped.c	80
+WIZARDS	WZD@016687	23C87	Clipped_Remap_Draw_Frame__NOP	MATCH	WZD s031p02	MoX/src/FLIC_Draw.c	3772	F:\WLIBS\animate\animate.c	Remap_Clipped_Draw_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/animate.c	1280
 WIZARDS	WZD@016F96	24596	Create_Multi_Frame_Blank_Bitmap	MATCH	WZD s033p01	MoX/src/FLIC_Draw.c	3809	F:\WLIBS\animate\bitmap.c	Create_Multi_Frame_Blank_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	98
 WIZARDS	WZD@016FDA	245DA	Add_Picture_To_Bitmap	MATCH	WZD s033p02	MoX/src/FLIC_Draw.c	3863	F:\WLIBS\animate\bitmap.c	Add_Picture_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1493
 WIZARDS	WZD@01735A	2495A	Mask_Bitmap_Pixels	MATCH	WZD s033p07	MoX/src/FLIC_Draw.c	4087	animate\shear.asm	Mask_Bitmap_Pixels	none			
@@ -576,6 +577,7 @@ MAGIC	MGC@014608	21E08	Outline_Bitmap_Pixels_No_Glass	MATCH		MoX/src/FLIC_Draw.c
 MAGIC	MGC@0146EA	21EEA	Bitmap_Aura_Pixels	MATCH		MoX/src/FLIC_Draw.c	3156	animate\shear.asm	Bitmap_Aura_Pixels	none			
 MAGIC	MGC@0148AA	220AA	Get_Bitmap_Actual_Size	MATCH		MoX/src/FLIC_Draw.c	3199	F:\WLIBS\animate\bitmap.c	Get_Bitmap_Actual_Size	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	2330
 MAGIC	MGC@014994	22194	Clipped_Draw_Animated_Sprite	MATCH		MoX/src/FLIC_Draw.c	3277	F:\WLIBS\animate\clipped.c	Clipped_Draw_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/clipped.c	80
+MAGIC	MGC@014BC9	223C9	Clipped_Remap_Draw_Frame__NOP	MATCH	WZD s031p02	MoX/src/FLIC_Draw.c	3772	F:\WLIBS\animate\animate.c	Remap_Clipped_Draw_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/animate.c	1280
 MAGIC	MGC@0154D8	22CD8	Create_Multi_Frame_Blank_Bitmap	MATCH		MoX/src/FLIC_Draw.c	3785	F:\WLIBS\animate\bitmap.c	Create_Multi_Frame_Blank_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	98
 MAGIC	MGC@01551C	22D1C	Add_Picture_To_Bitmap	MATCH		MoX/src/FLIC_Draw.c	3839	F:\WLIBS\animate\bitmap.c	Add_Picture_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1493
 MAGIC	MGC@01589C	2309C	Mask_Bitmap_Pixels	MATCH		MoX/src/FLIC_Draw.c	4062	animate\shear.asm	Mask_Bitmap_Pixels	none			

@@ -44,8 +44,8 @@ def coverage_md(results: List[Dict], projects: List[str], remom_unmarked: List[s
         if facts.get("release_of"):
             st = ", ".join(f"{k} {v}" for k, v in facts["statuses"].most_common())
             miss = facts["map_rows_without_ida_function"]
-            head = (f"Function starts: **{len(nodes)}**. MoM {facts['version']}, joined to {facts['release_of']} "
-                    f"(1.31) through the release map"
+            head = (f"Function starts: **{len(nodes)}**. Release {facts['version']}, joined to {facts['release_of']} "
+                    f"through the release map (MoO2: its own debug symbols)"
                     + (" (" + ", ".join(f"{v} from {k}" for k, v in facts["by_program"].most_common()) + ")"
                        if len(facts["by_program"]) > 1 else "") +
                     f". Map statuses: {st}. Map rows with no IDA function at their "
@@ -110,9 +110,14 @@ def main(argv=None) -> int:
     results, by_code = [], {}
     for b in codes:
         entry = registry["binaries"][b]
-        res = (mesh.build_release(b, entry, {c: by_code[c] for c in mesh.release_bases(entry).values()})
-               if entry.get("release_of")
-               else mesh.build_binary(b, entry, registry, snap_root, rows))
+        if entry.get("release_of") and entry.get("format") == "le":      # a MoO2 release: its own debug symbols
+            res = mesh.build_le_release(b, entry, registry["binaries"][entry["release_of"]],
+                                        {entry["release_of"]: by_code[entry["release_of"]]},
+                                        Path(registry["projects"]["moo2"]["root"]))
+        elif entry.get("release_of"):
+            res = mesh.build_release(b, entry, {c: by_code[c] for c in mesh.release_bases(entry).values()})
+        else:
+            res = mesh.build_binary(b, entry, registry, snap_root, rows)
         by_code[b] = {n.offset: n for n in res["nodes"]}
         results.append(res)
     projects = sorted(registry["projects"])

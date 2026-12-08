@@ -5,11 +5,15 @@ the call graph; applied only once a person accepts them (in/moo2-names/lineage-a
 Candidates (a MoM function F, a MoO2 WLIBS routine R):
   - review rows of moo2_names.py that name a WLIBS routine (same name failing the MATCH checks, ReMoM's counterparts
     rows incl. its "¿ ?" guesses, call-graph proposals, moo1_130 gold pairs);
+  - the pairs a person accepted (lineage-accepted.tsv) and, for MoO1, moo1_130's pairs carried through MoM: tested
+    like the rest, so the evidence says whether the tests agree;
   - call position: a paired F <-> R (MATCH or candidate) where F and R each have exactly one callee not yet paired
     (compiler runtime left out) proposes those two callees.
 A candidate is LINEAGE when all three hold:
-  1. library: R is WLIBS code; F's ReMoM definition is library code (MoX/); F's ReMoM file pairs with R's module
-     (the module of every routine that file's MATCH rows point at includes R's), or that file has no pair yet;
+  1. library: R is WLIBS code; F's ReMoM definition is library code (MoX/; for MoO1, its
+     moo1_130 definition is under src/engine/); the evidence notes whether that
+     file's MATCH rows point into R's module (a condition until 2026-12-08; a library file's routines can land in
+     different modules of the later game);
   2. calls: F's callers and callees, mapped through the pairs (MATCH plus the other candidates, provisionally), and
      R's callers and callees that are paired, share at least one routine at Jaccard >= 0.5; candidates that fail
      drop out and the rest are re-tested until none changes (descendants support each other: Draw -> the palette
@@ -105,8 +109,15 @@ def mom_lineage(exe: str, main: List[Dict], review: List[Dict], mom_asm: Path, p
                 or2_asm: Path, proc_or2: re.Pattern, name_to_sym: Dict, syms: List[Dict],
                 fn_by_name: Dict[str, Tuple[int, Dict]], key_of: Callable[[int], str],
                 remom_file: Dict[str, str], remom_id: Dict[str, str], is_wlibs: Callable[[str], bool],
-                module_stem: Callable[[str], str], used: Counter, runtime_names: Set[str]) -> List[Dict]:
-    """The LINEAGE rows for one MoM program; the review rows they come from are taken out of `review`."""
+                module_stem: Callable[[str], str], used: Counter, runtime_names: Set[str],
+                lib_prefix: str = "MoX/", source: str = "ReMoM",
+                extra: Optional[List[Tuple[str, str, str]]] = None,
+                failed_out: Optional[Dict[Tuple[str, str], str]] = None) -> List[Dict]:
+    """The LINEAGE rows for one MoM or MoO1 program; the review rows they come from are taken out of `review`.
+    `remom_file` gives each mesh key its definition's file in `source` (ReMoM for MoM, moo1_130 for MoO1), and
+    `lib_prefix` is that project's library tree (MoX/, src/engine/). `extra` adds candidates (function name, MoO2
+    symbol, where from) that no review row carries: the accepted list, moo1_130's pairs carried through MoM. A
+    failing one of those has no review row to note it on, so its test results go to `failed_out`."""
     calls_m, shape_m = asm_graph(mom_asm, proc_mom)
     callers_m = callers_of(calls_m)
     asm2, shape2_asm = asm_graph(or2_asm, proc_or2)
@@ -155,6 +166,9 @@ def mom_lineage(exe: str, main: List[Dict], review: List[Dict], mom_asm: Path, p
             continue
         cands[(r["current_name"], sym)].append(f"{r['confidence'][8:]}: {r['evidence']}")
         from_row.setdefault((r["current_name"], sym), r)
+    for f, sym, why in extra or ():
+        if sym in by_sym and f in fn_by_name and f not in p0 and sym not in p0_img:
+            cands[(f, sym)].append(why)
     work = list(p0.items()) + list(cands)
     seen = set(work)
     while work:
@@ -174,10 +188,13 @@ def mom_lineage(exe: str, main: List[Dict], review: List[Dict], mom_asm: Path, p
         sm, file = by_sym[s], remom_file.get(key_of(fn_by_name[f][0]), "")
         stem = module_stem(sm["module"])
         mods = file_mods.get(file, Counter())
-        lib_ok = is_wlibs(sm["module"]) and file.startswith("MoX/") and (not mods or stem in mods)
-        lib = (f"library: {file or 'no ReMoM definition'} -> {stem}"
-               + (f" (the file's pairs: {', '.join(f'{m} {n}' for m, n in mods.most_common())})" if mods
-                  else " (no pair in the file yet)"))
+        # the module agreement is evidence, not a condition (2026-12-08): a library file's routines need not stay
+        # together in the later game (moo1_130 PALUPLD.ASM: Tint_Palette is in palstore.asm, Set_Animation_Palette
+        # in animate.c)
+        lib_ok = is_wlibs(sm["module"]) and file.startswith(lib_prefix)
+        lib = (f"library: {file or 'no ' + source + ' definition'} -> {stem}"
+               + (f" (the file's pairs: {', '.join(f'{m} {n}' for m, n in mods.most_common())}"
+                  + ("" if stem in mods else f"; none in {stem}") + ")" if mods else " (no pair in the file yet)"))
         a, b = shape_m.get(f), shape_2.get(s)
         na, nb = len(real_m(f)), len(real_2(s))
         shape_ok = (a is not None and b is not None and a == b and (na == 0) == (nb == 0)
@@ -230,12 +247,16 @@ def mom_lineage(exe: str, main: List[Dict], review: List[Dict], mom_asm: Path, p
                         "remom_id": remom_id.get(key_of(off), ""), "calls_agree": f"{k}/{n}",
                         "flags": " ".join(flags), "key": key_of(off)})
             taken.add((f, s))
-        elif row is not None:
+        else:
             if (f, s) in live:
                 failed = ["one-to-one"]
             else:
                 failed = [x for x, bad in (("library", not t["lib"]), ("shape", not t["shape"]),
                                            ("calls", t["lib"] and t["shape"])) if bad]
-            row["evidence"] += f"; lineage test failed ({', '.join(failed)}): {tests}"
+            text = f"lineage test failed ({', '.join(failed)}): {tests}"
+            if row is not None:
+                row["evidence"] += f"; {text}"
+            elif failed_out is not None:
+                failed_out[(f, s)] = text
     review[:] = [r for r in review if (r["current_name"], r.get("moo2_symbol")) not in taken]
     return out

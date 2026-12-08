@@ -468,7 +468,20 @@ def release_rows(entry: Dict, to_file) -> List[Dict]:
     addresses only)."""
     out = []
     program = next(iter(release_bases(entry)))
+    # MoO1 (run_release_name_sync.py --game moo1, 2026-12-02): <EXE>.address-map-vs-130.tsv places a release function
+    # (start) on a 1.3 one (start_130, in the official 1.3's addresses); <EXE>.changed-vs-130.tsv lists the placed
+    # ones whose code differs (kind changed / operands-differ); the rest are the same
+    changes = {}
+    if entry.get("release_changes"):
+        changes = {int(r["start"], 16): r["kind"] for r in read_tsv(resolve(entry["release_changes"]))}
     for r in read_tsv(resolve(entry["release_map"])):
+        if "start_130" in r:
+            placed = bool(r["start"]) and r["how"] != "unplaced"
+            start = int(r["start"], 16) if placed else None
+            out.append({"status": changes.get(start, "same") if placed else "unplaced",
+                        "offset": to_file(start) if placed else None, "program": program, "start_131": r["start_130"],
+                        "name": r["name"], "match": r["how"], "calls_agree": r["calls_agree"]})
+            continue
         if "program_131" in r:                             # the demo map
             out.append({"status": r["status"], "offset": to_file(int(r["start"], 16)), "program": r["program_131"],
                         "start_131": r["start_131"], "name": r["name"], "match": r["how"],
@@ -530,9 +543,20 @@ def build_release(code: str, entry: Dict, bases: Dict[str, Dict[int, Node]]) -> 
             byte_mismatch.append(f"{fn['name']}@{off:06X}")
             n.conflicts.append(f"IDA's bytes differ from the EXE file at {off:06X}")
     progs = release_bases(entry)
-    base_maps = entry.get("base_maps") or {next(iter(progs)): entry["base_map"]}
-    base_off = {p: {int(r["linear_start"], 16): int(r["file_offset"], 16)
-                    for r in read_tsv(resolve(m)) if r["file_offset"]} for p, m in base_maps.items()}
+    if entry.get("base_dump"):
+        # MoO1: the base is the named 1.3 IDB, loaded at paragraph 0; the release maps give 1.3 addresses as the
+        # official 1.3 has them, base_shift higher
+        bd = entry["base_dump"]
+        bexe = resolve(bd["exe"])
+        bdump = json.loads(resolve(bd["ida_dump"]).read_text(encoding="utf-8"))
+        conv = ida_converter(load_layout(bexe), bdump, bexe)
+        shift = int(bd["shift"], 16)
+        base_off = {next(iter(progs)): {int(fn["start_linear"], 16) + shift: conv.to_file(fn["start_ea"])
+                                        for fn in bdump["functions"]}}
+    else:
+        base_maps = entry.get("base_maps") or {next(iter(progs)): entry["base_map"]}
+        base_off = {p: {int(r["linear_start"], 16): int(r["file_offset"], 16)
+                        for r in read_tsv(resolve(m)) if r["file_offset"]} for p, m in base_maps.items()}
     facts: Dict = {"binary": code, "exe": entry["exe"], "release_of": "+".join(progs.values()),
                    "version": entry.get("version"), "statuses": Counter(), "map_rows_without_ida_function": [],
                    "ida_functions_without_map_row": 0, "base_claimed_twice": 0,
@@ -571,6 +595,121 @@ def build_release(code: str, entry: Dict, bases: Dict[str, Dict[int, Node]]) -> 
         if not nodes[off].note:
             nodes[off].note = "in no release-map row: no 1.31 function matched"
     facts["ida_functions_without_map_row"] = len(set(nodes) - mapped)
+    facts["base_claimed_twice"] = sum(1 for v in claimed.values() if v > 1)
+    for n in nodes.values():
+        n.level = level_of(n)
+    facts["nodes"] = len(nodes)
+    return {"nodes": sorted(nodes.values(), key=lambda n: n.offset), "unplaced": {}, "facts": facts}
+
+
+JUMP_OPERAND = (0xE8, 0xE9)                       # call / jmp rel32; 0F 80-8F: jcc rel32
+
+
+def le_routines(img: bytes, base: int, fixups: List, code_end: int,
+                symbols: List[Tuple[int, str, str]]) -> Tuple[Dict[Tuple[str, str], Tuple[int, int]], Set[int]]:
+    """{(linker symbol, module lower-case): (linear start, length)} for the code symbols (a routine runs to the next
+    code symbol), and the linear addresses of every fixup byte."""
+    syms = sorted((a, s, m) for a, s, m in symbols if base <= a < code_end)
+    out = {}
+    for i, (a, s, m) in enumerate(syms):
+        end = syms[i + 1][0] if i + 1 < len(syms) else code_end
+        out.setdefault((s, m.lower()), (a, end - a))
+    masked = {va + k for va, _t, _s, _p in fixups for k in range(4)}
+    return out, masked
+
+
+def grade_routine(a: Tuple, b: Tuple) -> str:
+    """same / operands-differ / changed between two routines, each (image, image base, start, length, fixup bytes):
+    fixup bytes are masked; "operands-differ" when every other difference is a rel32 operand of a call, jmp or jcc
+    (a target that moved)."""
+    (ia, ba, sa, la, ma), (ib, bb, sb, lb, mb) = a, b
+    if la != lb:
+        return "changed"
+    da, db = ia[sa - ba:sa - ba + la], ib[sb - bb:sb - bb + lb]
+    diffs = [k for k in range(la) if da[k] != db[k] and sa + k not in ma and sb + k not in mb]
+    if not diffs:
+        return "same"
+    operand = set()
+    for q in range(la):
+        if da[q] == db[q] and da[q] in JUMP_OPERAND:
+            operand.update(range(q + 1, q + 5))
+        elif q + 1 < la and da[q] == db[q] == 0x0F and da[q + 1] == db[q + 1] and 0x80 <= da[q + 1] <= 0x8F:
+            operand.update(range(q + 2, q + 6))
+    return "operands-differ" if all(k in operand for k in diffs) else "changed"
+
+
+def build_le_release(code: str, entry: Dict, base_entry: Dict, bases: Dict[str, Dict[int, Node]],
+                     moo2_root: Path) -> Dict:
+    """One MoO2 release (1.1, 1.2, 1.3, 1.31 German) joined to 1.31's ORION2 nodes. Every release carries its own
+    Watcom debug symbols (run_moo2_versions.py's ORION2.symbols.tsv), so a release routine pairs with the 1.31 routine
+    of the same linker symbol in the same module; no code matching. The pair's kind comes from the bytes, both EXEs
+    flattened by moo2-source's tools/le_flat.py (read from the clone, nothing written there): same, operands-differ
+    (near) or changed. Nodes are the release IDB's functions."""
+    import sys
+    tools = str(moo2_root / "tools")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import le_flat  # moo2-source tools/le_flat.py: the LE image with its fixups applied, and the fixup list
+
+    exe_path = resolve(entry["path"])
+    layout = load_layout(exe_path)
+    dump = json.loads(resolve(entry["ida_dump"]).read_text(encoding="utf-8"))
+    rel_img, rel_info = le_flat.flatten(str(exe_path))
+    old_img, old_info = le_flat.flatten(str(resolve(base_entry["path"])))
+
+    def code_end(info: Dict) -> int:
+        return max(o["base"] + o["vsize"] for o in info["objects"] if o["code"])
+
+    rel_syms = [(int(r["address"], 16), r["symbol"], r["module"]) for r in read_tsv(resolve(entry["release_symbols"]))]
+    old_syms = []
+    for line in resolve(base_entry["debug_names"]).read_text(encoding="utf-8").splitlines():
+        f = line.split("\t")
+        if len(f) >= 6 and f[2] == "code":
+            old_syms.append((int(f[0], 16), f[5], f[4]))
+    rel_rt, rel_mask = le_routines(rel_img, rel_info["base"], rel_info["fixup_list"], code_end(rel_info), rel_syms)
+    old_rt, old_mask = le_routines(old_img, old_info["base"], old_info["fixup_list"], code_end(old_info), old_syms)
+    rel_at = {a: (s, m) for (s, m), (a, _n) in rel_rt.items()}
+
+    base_nodes = bases.get(entry["release_of"], {})
+    by_symbol = {(n.names["map"], n.module.lower()): n for n in base_nodes.values() if "map" in n.names}
+    nodes: Dict[int, Node] = {}
+    facts: Dict = {"binary": code, "exe": entry["exe"], "release_of": entry["release_of"],
+                   "version": entry.get("version"), "statuses": Counter(), "map_rows_without_ida_function": [],
+                   "ida_functions_without_map_row": 0, "base_claimed_twice": 0, "bytes_checked": 0,
+                   "byte_mismatch": [], "by_program": Counter()}
+    claimed = Counter()
+    for fn in dump["functions"]:
+        linear = int(fn["start_ea"].split(":")[-1], 16)
+        try:
+            off = layout.to_file(("le", linear))
+        except ValueError:
+            continue
+        n = nodes.setdefault(off, Node(code, off))
+        n.names["ida"] = fn["name"]
+        n.cls = "game"
+        sm = rel_at.get(linear)
+        if not sm:
+            n.note = "no debug symbol at this start"
+            facts["ida_functions_without_map_row"] += 1
+            continue
+        n.names["map"] = sm[0]
+        b = by_symbol.get(sm)
+        if b is None or sm not in old_rt:
+            n.note = f"{sm[0]} ({sm[1]}): no 1.31 routine of that symbol and module"
+            facts["statuses"]["new-in-release"] += 1
+            continue
+        st = grade_routine((rel_img, rel_info["base"], linear, rel_rt[sm][1], rel_mask),
+                           (old_img, old_info["base"], old_rt[sm][0], old_rt[sm][1], old_mask))
+        facts["statuses"][st] += 1
+        facts["by_program"]["ORION2"] += 1
+        claimed[b.key] += 1
+        kind = RELEASE_KINDS[st]
+        n.note = f"{st} vs {b.key} ({b.level}), debug symbol {sm[0]}"
+        n.cls = b.cls
+        n.module = b.module
+        for e in b.edges:
+            if e["kind"] != "marker-todo":
+                n.edges.append({**e, "kind": kind, "evidence": f"{st} vs {b.key}: {e['kind']} {e['evidence']}"})
     facts["base_claimed_twice"] = sum(1 for v in claimed.values() if v > 1)
     for n in nodes.values():
         n.level = level_of(n)

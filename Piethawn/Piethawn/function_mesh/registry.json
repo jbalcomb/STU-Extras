@@ -504,6 +504,304 @@
       },
       "rename_authority": "release_name_sync",
       "note": "The official demo (MOMDEM.ZIP, installer entries 1994-08-07; same file as MAGIC.EXE inside its MAGIC.001), one program built from both 1.31 programs' code. Its map is run_release_name_sync.py's code match against 1.31 WIZARDS and MAGIC (program_131 column). GAME_LOCATIONS.md's 728725c29133 is this file's MD5."
+    },
+    "ORI130o": {
+      "game": "Master of Orion",
+      "version": "1.3 (official, MOOV13)",
+      "exe": "ORION.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1130_official/ORION.EXE",
+      "sha256": "5f7dcc46a1d9a50efbbd4eb6780768b2789872cd3254cff1b8f0bea551064e18",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1130_official/ORION.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1130_official/ORION.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "ORI",
+      "release_map": "J:/STU_DASM/IDA55_MOO1130_official/ORION.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1130_official/ORION.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/orion.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/ORION.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "STM130o": {
+      "game": "Master of Orion",
+      "version": "1.3 (official, MOOV13)",
+      "exe": "STARMAP.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1130_official/STARMAP.EXE",
+      "sha256": "96f14facad04a576567f236c36e563e5199fb7bd7b69e6a9dc7f6c000601d7b8",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1130_official/STARMAP.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1130_official/STARMAP.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "STM",
+      "release_map": "J:/STU_DASM/IDA55_MOO1130_official/STARMAP.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1130_official/STARMAP.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/starmap.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/STARMAP.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "ORI120": {
+      "game": "Master of Orion",
+      "version": "1.2 (MOOV12)",
+      "exe": "ORION.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1120/ORION.EXE",
+      "sha256": "81a10dc290587d73b1b6ad7fecdbbddb87a77201ff76a396660f043c8233f64c",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1120/ORION.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1120/ORION.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "ORI",
+      "release_map": "J:/STU_DASM/IDA55_MOO1120/ORION.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1120/ORION.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/orion.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/ORION.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "STM120": {
+      "game": "Master of Orion",
+      "version": "1.2 (MOOV12)",
+      "exe": "STARMAP.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1120/STARMAP.EXE",
+      "sha256": "e2f46af5e3b5c4da4c4a5b8240c7aa4b2e844786e6fe9aaa40bf1952124cd7a9",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1120/STARMAP.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1120/STARMAP.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "STM",
+      "release_map": "J:/STU_DASM/IDA55_MOO1120/STARMAP.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1120/STARMAP.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/starmap.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/STARMAP.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "ORI931008": {
+      "game": "Master of Orion",
+      "version": "patch of 1993-10-08",
+      "exe": "ORION.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1_1993-10-08/ORION.EXE",
+      "sha256": "fd63cf19221522274bef4ffad77ce5be4f97117a5e503e922deb60d6e5d743bf",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1_1993-10-08/ORION.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1_1993-10-08/ORION.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "ORI",
+      "release_map": "J:/STU_DASM/IDA55_MOO1_1993-10-08/ORION.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1_1993-10-08/ORION.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/orion.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/ORION.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "STM931008": {
+      "game": "Master of Orion",
+      "version": "patch of 1993-10-08",
+      "exe": "STARMAP.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1_1993-10-08/STARMAP.EXE",
+      "sha256": "2da88d99aaf4fa28901745f9cef069523014b38295d8b884a2b0405ccb73195c",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1_1993-10-08/STARMAP.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1_1993-10-08/STARMAP.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "STM",
+      "release_map": "J:/STU_DASM/IDA55_MOO1_1993-10-08/STARMAP.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1_1993-10-08/STARMAP.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/starmap.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/STARMAP.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "ORI930927": {
+      "game": "Master of Orion",
+      "version": "patch of 1993-09-27 (MOO0927A)",
+      "exe": "ORION.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1_1993-09-27/ORION.EXE",
+      "sha256": "aaf8f0c72c935c04fba71b21df8299c39a346c5fc01516a0fb2fc99188d2098c",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1_1993-09-27/ORION.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1_1993-09-27/ORION.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "ORI",
+      "release_map": "J:/STU_DASM/IDA55_MOO1_1993-09-27/ORION.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1_1993-09-27/ORION.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/orion.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/ORION.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "STM930927": {
+      "game": "Master of Orion",
+      "version": "patch of 1993-09-27 (MOO0927A)",
+      "exe": "STARMAP.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1_1993-09-27/STARMAP.EXE",
+      "sha256": "bdfd3c47045db22dd4ce01abd5dd3d2cfdf4101df34ff0ddddf5b7616b9e4ba7",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1_1993-09-27/STARMAP.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1_1993-09-27/STARMAP.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "STM",
+      "release_map": "J:/STU_DASM/IDA55_MOO1_1993-09-27/STARMAP.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1_1993-09-27/STARMAP.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/starmap.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/STARMAP.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "ORI930910": {
+      "game": "Master of Orion",
+      "version": "first release (1993-09-10)",
+      "exe": "ORION.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1_1993-09-10/ORION.EXE",
+      "sha256": "4f7b42ba9b5ac3621fa1d7d9e95c18200ad11f42b6addae235f5f45396160b30",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1_1993-09-10/ORION.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1_1993-09-10/ORION.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "ORI",
+      "release_map": "J:/STU_DASM/IDA55_MOO1_1993-09-10/ORION.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1_1993-09-10/ORION.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/orion.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/ORION.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "STM930910": {
+      "game": "Master of Orion",
+      "version": "first release (1993-09-10)",
+      "exe": "STARMAP.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO1_1993-09-10/STARMAP.EXE",
+      "sha256": "716bd211036408a729a520c6bfa758aff3374f89b178851d547ad0367879118e",
+      "format": "mz-fbov",
+      "idb": "J:/STU_DASM/IDA55_MOO1_1993-09-10/STARMAP.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO1_1993-09-10/STARMAP.idb.ida55-functions.json",
+      "projects": [
+        "moo1"
+      ],
+      "release_of": "STM",
+      "release_map": "J:/STU_DASM/IDA55_MOO1_1993-09-10/STARMAP.address-map-vs-130.tsv",
+      "release_changes": "J:/STU_DASM/IDA55_MOO1_1993-09-10/STARMAP.changed-vs-130.tsv",
+      "base_dump": {
+        "ida_dump": "in/moo1/starmap.idb.ida55-functions.json",
+        "exe": "C:/STU_DASM/_MoO1v130/STARMAP.EXE",
+        "shift": "0x10000"
+      },
+      "rename_authority": "release_name_sync",
+      "note": "NAME_SYNC_PROCESS.md Part E (2026-12-02): named by code from 1.3; the map's start_130 is the official 1.3's address, the named 1.3 IDB's + 0x10000"
+    },
+    "OR2110": {
+      "game": "Master of Orion II",
+      "version": "1.1",
+      "exe": "ORION2.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO2110/ORION2.EXE",
+      "sha256": "88015c2757b90546017051438bda6723168d51ad446eb30dc1013c230310f64f",
+      "format": "le",
+      "idb": "J:/STU_DASM/IDA55_MOO2110/ORION2.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO2110/ORION2.idb.ida55-functions.json",
+      "projects": [
+        "moo2"
+      ],
+      "release_of": "OR2",
+      "release_symbols": "J:/STU_DASM/IDA55_MOO2110/ORION2.symbols.tsv",
+      "rename_authority": "debug_symbols",
+      "note": "NAME_SYNC_PROCESS.md Part F (2026-12-02): named from its own Watcom debug symbols; joined to 1.31 by linker symbol + module, graded by bytes (mesh.build_le_release)"
+    },
+    "OR2120": {
+      "game": "Master of Orion II",
+      "version": "1.2",
+      "exe": "ORION2.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO2120/ORION2.EXE",
+      "sha256": "558c2bb51354fa48ba3189021374d67873ea0e7b37bab77e32f44eda89e135bc",
+      "format": "le",
+      "idb": "J:/STU_DASM/IDA55_MOO2120/ORION2.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO2120/ORION2.idb.ida55-functions.json",
+      "projects": [
+        "moo2"
+      ],
+      "release_of": "OR2",
+      "release_symbols": "J:/STU_DASM/IDA55_MOO2120/ORION2.symbols.tsv",
+      "rename_authority": "debug_symbols",
+      "note": "NAME_SYNC_PROCESS.md Part F (2026-12-02): named from its own Watcom debug symbols; joined to 1.31 by linker symbol + module, graded by bytes (mesh.build_le_release)"
+    },
+    "OR2130": {
+      "game": "Master of Orion II",
+      "version": "1.3",
+      "exe": "ORION2.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO2130/ORION2.EXE",
+      "sha256": "d2a816e9263aa687aa9682b1f3734435b17441924c223f747ff8dfab2318cc42",
+      "format": "le",
+      "idb": "J:/STU_DASM/IDA55_MOO2130/ORION2.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO2130/ORION2.idb.ida55-functions.json",
+      "projects": [
+        "moo2"
+      ],
+      "release_of": "OR2",
+      "release_symbols": "J:/STU_DASM/IDA55_MOO2130/ORION2.symbols.tsv",
+      "rename_authority": "debug_symbols",
+      "note": "NAME_SYNC_PROCESS.md Part F (2026-12-02): named from its own Watcom debug symbols; joined to 1.31 by linker symbol + module, graded by bytes (mesh.build_le_release)"
+    },
+    "OR2131D": {
+      "game": "Master of Orion II",
+      "version": "1.31 German",
+      "exe": "ORION2.EXE",
+      "path": "J:/STU_DASM/IDA55_MOO2131D/ORION2.EXE",
+      "sha256": "e38efc2765caf45670f1574cab000c3700577d3f3fa5f73781563163a764a829",
+      "format": "le",
+      "idb": "J:/STU_DASM/IDA55_MOO2131D/ORION2.idb",
+      "ida_dump": "J:/STU_DASM/IDA55_MOO2131D/ORION2.idb.ida55-functions.json",
+      "projects": [
+        "moo2"
+      ],
+      "release_of": "OR2",
+      "release_symbols": "J:/STU_DASM/IDA55_MOO2131D/ORION2.symbols.tsv",
+      "rename_authority": "debug_symbols",
+      "note": "NAME_SYNC_PROCESS.md Part F (2026-12-02): named from its own Watcom debug symbols; joined to 1.31 by linker symbol + module, graded by bytes (mesh.build_le_release)"
     }
   },
   "projects": {

@@ -29,8 +29,8 @@ The goal is one name for a routine through the games that carry it, MoO1 to MoM 
 | EXE | MATCH rows (same + rename) | LINEAGE rows (accepted) | review rows |
 |---|---|---|---|
 | ORION2 | 5421 (5035 + 386) | - | 34 |
-| WIZARDS | 234 (218 + 16) | 10 (2) | 196 |
-| MAGIC | 236 (222 + 14) | 6 (0) | 38 |
+| WIZARDS | 235 (218 + 17) | 10 (2) | 196 |
+| MAGIC | 237 (222 + 15) | 6 (0) | 38 |
 | ORION | 160 (151 + 9) | 2 (2) | 11 |
 | STARMAP | 160 (151 + 9) | 2 (2) | 11 |
 
@@ -98,12 +98,13 @@ library routine. `function_mesh/moo2_lineage.py` proposes a pair from the code a
   - call position: when a paired function and its MoO2 partner each have exactly one callee not yet paired (compiler
     runtime left out), those two callees are a candidate.
 - **All three tests must hold**:
-  1. **Library**: the MoO2 routine is WLIBS code; the MoM function's ReMoM definition is library code (`MoX/`); and
-     that ReMoM file's MATCH rows point into the routine's module, or the file has none yet.
+  1. **Library**: the MoO2 routine is WLIBS code; the function's definition is library code (MoM: its ReMoM file is
+     under `MoX/`; MoO1: its moo1_130 file is under `src/engine/`); and that file's MATCH rows point into the
+     routine's module, or the file has none yet.
   2. **Calls**: callers and callees of both, mapped through the pairs, share at least one routine at Jaccard ≥ 0.5.
      Other candidates count as provisional pairs; a candidate that fails drops out and the rest are re-tested until
      nothing changes, since descendants support each other.
-  3. **Shape**, from the two disassemblies (`in/<EXE>.asm`, `ORION2.asm`): both have a loop or neither, both test
+  3. **Shape**, from the two disassemblies (`in/<EXE>.asm` or `in/moo1/<EXE>.asm`, and `ORION2.asm`): both have a loop or neither, both test
      something or neither, and they make a comparable number of calls (both none, or within one or half).
 - **One-to-one**: a function or routine in two passing candidates leaves both in review.
 
@@ -112,8 +113,12 @@ The evidence column gives each test's result and where the candidate came from. 
 `Draw_File_Animation` and `Draw_Palette`; shape: no calls, tests, loop on both sides; from ReMoM's `¿ ?` row s21p07 and
 the call position under `Load_Palette_From_Animation` → `Draw_Palette`).
 
-- **MoO1** has no call-graph export, so it has no tests of its own yet. A MoO1 engine function (`src/engine/`) that
-  moo1_130's gold pairs (SAME) with a MoM function in a LINEAGE pair gets that pair as LINEAGE.
+- **MoO1** runs the same tests on `in/moo1/ORION.asm` / `STARMAP.asm` (IDA exports of the named 1.3 IDBs,
+  2026-12-07). Besides, a MoO1 engine function (`src/engine/`) that moo1_130's gold pairs (SAME) with a MoM function
+  in a LINEAGE pair gets that pair as LINEAGE too. So far the tests propose nothing for MoO1: its review rows are all
+  analogues, and the two accepted palette pairs fail. `Pic_Load_Palette` → `Set_Animation_Palette` fails the library
+  test, because `src/engine/PALUPLD.ASM` pairs only with MoO2's palstore module (MoO2 split that file). Then
+  `Pic_Apply_Palette` → `Draw_Palette` fails the calls test, because its one shared neighbour is that palette pair.
 
 ## Review reasons
 
@@ -146,8 +151,8 @@ the call position under `Load_Palette_From_Animation` → `Draw_Palette`).
 - `moo2-routine-twice`: several functions point at the routine.
 - `compiler-runtime` (ORION2): Watcom runtime.
 - `p6-create` (MoO1): see above.
-- `lineage-not-proposed`: an accepted pair the LINEAGE tests did not propose (for MoO1, every one so far: no call
-  graph yet).
+- `lineage-not-proposed`: an accepted pair the LINEAGE tests did not propose (for MoO1, every one so far; see
+  "What LINEAGE means").
 
 ## MoM.moo2-verified-c.tsv
 

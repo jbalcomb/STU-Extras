@@ -30,6 +30,7 @@ DEFAULT_IDA_EXE = r"C:\STU_DASM\IDA55\idaw.exe"
 # Shared IDA launcher, relative to the Piethawn repo root (STU-Extras/Piethawn/Piethawn -> STU-Extras/IDA55-Py).
 DEFAULT_IDAW_WRAPPER = Path("..") / ".." / "IDA55-Py" / "ida55py" / "idaw.py"
 DEFAULT_GAMES = ("MAGIC", "WIZARDS")
+GAMES = DEFAULT_GAMES + ("ORION", "STARMAP")   # MoO1 1.3: --idb-dir C:/STU_DASM/IDA55_MOO1130 --out-dir in/moo1
 OUTPUT_SUFFIXES = (".map", ".asm", ".inc", ".lst")
 SETTINGS_DUMP_SUFFIXES = (".ida55-clean-export-before.txt", ".ida55-clean-export-active.txt", ".ida55-clean-export-after.txt")
 REGISTRY_KEY = r"HKCU\Software\Hex-Rays\IDA"
@@ -74,7 +75,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument("--idb-dir", default=DEFAULT_IDB_DIR, help=f"Directory containing MAGIC/WIZARDS IDBs. Default: {DEFAULT_IDB_DIR}")
     parser.add_argument("--ida-exe", default=DEFAULT_IDA_EXE, help=f"IDA executable passed to idaw.py. Default: {DEFAULT_IDA_EXE}")
     parser.add_argument("--script", type=Path, default=Path("ida55_clean_export.idc"), help="IDC export script.")
-    parser.add_argument("--game", choices=DEFAULT_GAMES, action="append", help="Game to export. May be specified twice.")
+    parser.add_argument("--game", choices=GAMES, action="append", help="Game to export (repeatable; default MAGIC and WIZARDS).")
     parser.add_argument("--dry-run", action="store_true", help="Print planned actions without running IDA or child scripts.")
     parser.add_argument("--skip-registry-snapshot", action="store_true", help="Do not export before/after registry snapshots.")
     parser.add_argument("--allow-registry-snapshot-failure", action="store_true", help="Continue if reg export fails.")
@@ -151,6 +152,14 @@ def copy_file_atomically(source: Path, destination: Path) -> None:
 def collect_outputs(work_idb: Path, out_dir: Path, log_dir: Path, game: str, dry_run: bool) -> List[Path]:
     """Copy MAP/ASM/INC/LST from the work folder into out_dir, and the settings dumps into log_dir."""
     copied: List[Path] = []
+    # Windows names are case-blind: IDA's ORION.map would overwrite a linker map ORION.MAP already there (in/moo1's
+    # TLINK maps, 2026-12-07); a name that differs only in case is another producer's file, so refuse
+    present = {p.name.lower(): p.name for p in out_dir.iterdir()} if out_dir.is_dir() else {}
+    clash = [present[s.name.lower()] for s in expected_outputs_for_idb(work_idb)
+             if present.get(s.name.lower(), s.name) != s.name]
+    if clash:
+        raise SystemExit(f"{out_dir} holds {', '.join(clash)}: another file under a case-blind name of this export's "
+                         f"outputs; choose another --out-dir")
     for source in expected_outputs_for_idb(work_idb):
         destination = out_dir / source.name
         print(f"{'would copy' if dry_run else 'copy'} {denormalize_for_display(source)} -> {denormalize_for_display(destination)}")

@@ -638,7 +638,7 @@ def moo1_rows(code: str, registry: Dict, wl: List[Dict], gold: List[Dict], mom_m
                        "confidence": "review: via MoM"})
 
     # descendant pairs carried through MoM: MoO1 engine code that moo1_130 pairs with a MoM function (SAME) whose
-    # MoO2 pair is LINEAGE. MoO1 has no call graph export yet, so it has no LINEAGE test of its own.
+    # MoO2 pair is LINEAGE (main() adds MoO1's own LINEAGE tests on in/moo1/<EXE>.asm)
     lineage_rows = []
     m1_file = {off: next((e["file"] for e in n.edges if e["project"] == "moo1"), "") for off, (_, n) in current.items()}
     for g in gold:
@@ -701,13 +701,55 @@ def one_to_one(main: List[Dict], review: List[Dict]) -> Tuple[List[Dict], List[D
     return keep, review
 
 
+def accepted_symbol(a: Dict, functions, wl: List[Dict]) -> Tuple[Optional[str], Optional[Dict]]:
+    """An accepted row's function (its name before or after the rename, whichever the IDB has) and MoO2 routine
+    (by C name, and module when the row gives one), or None where either is missing or not unique."""
+    cur = next((n for n in (a["ida_name_before"], a["moo2_name"]) if n in functions), None)
+    mod = a.get("moo2_module", "")
+    sym = [s for s in wl if s["cname"] == a["moo2_name"] and (not mod or s["module"].lower() == mod.lower())]
+    return cur, (sym[0] if len(sym) == 1 else None)
+
+
+def accepted_candidates(exe: str, accepted: List[Dict], functions, wl: List[Dict]) -> List[Tuple[str, str, str]]:
+    """The accepted pairs of one EXE as LINEAGE candidates (function name, MoO2 symbol, where from), so the tests
+    run on them too."""
+    out = []
+    for a in accepted:
+        if a["exe"] == exe and a["status"] == "accepted":
+            cur, s = accepted_symbol(a, functions, wl)
+            if cur and s:
+                out.append((cur, s["symbol"], f"accepted list ({a.get('reviewed') or '-'})"))
+    return out
+
+
+def displace_by_accepted(exe: str, m: List[Dict], r: List[Dict], accepted: List[Dict], functions,
+                         wl: List[Dict]) -> Tuple[List[Dict], List[Dict]]:
+    """A MATCH row for a function that an accepted pair gives another routine moves to review ("review: replaced by
+    accepted"), before the LINEAGE tests, so they test the accepted pair against the remaining pairs."""
+    to = {}
+    for a in accepted:
+        if a["exe"] == exe and a["status"] == "accepted":
+            cur, s = accepted_symbol(a, functions, wl)
+            if cur and s:
+                to[functions[cur][0]] = s["symbol"]
+    keep = []
+    for x in m:
+        if x.get("key") in to and x.get("moo2_symbol") != to[x["key"]]:
+            r.append({**x, "confidence": "review: replaced by accepted",
+                      "evidence": f"{x['evidence']}; lineage-accepted.tsv pairs this function with another routine"})
+        else:
+            keep.append(x)
+    return keep, r
+
+
 def apply_accepted(exe: str, lin: List[Dict], accepted: List[Dict], applied: Set,
-                   functions: Dict[str, Tuple[str, str]], wl: List[Dict]) -> List[Dict]:
+                   functions: Dict[str, Tuple[str, str]], wl: List[Dict],
+                   failed: Optional[Dict[Tuple[str, str], str]] = None) -> List[Dict]:
     """The descendant pairs a person accepted (in/moo2-names/lineage-accepted.tsv, status "accepted"), as rows for
     the main table: applied like MATCH rows. A pair is found by its exe, the function's name (before or after the
     rename: `functions` maps a current IDA name to (key, ida_start)) and the MoO2 name. The LINEAGE row becomes
     "LINEAGE accepted"; a pair the tests did not propose is applied all the same (the person's review is the
-    authority), flagged lineage-not-proposed."""
+    authority), flagged lineage-not-proposed, with the tests' results from `failed` when they ran on it."""
     out = []
     for a in accepted:
         if a["exe"] != exe or a["status"] != "accepted":
@@ -722,15 +764,13 @@ def apply_accepted(exe: str, lin: List[Dict], accepted: List[Dict], applied: Set
             out.append(dict(hit))
             applied.add(k)
             continue
-        cur = next((n for n in (a["ida_name_before"], a["moo2_name"]) if n in functions), None)
-        mod = a.get("moo2_module", "")
-        sym = [s for s in wl if s["cname"] == a["moo2_name"] and (not mod or s["module"].lower() == mod.lower())]
-        if not cur or len(sym) != 1:
+        cur, s = accepted_symbol(a, functions, wl)
+        if not cur or not s:
             continue
         key, start = functions[cur]
-        s = sym[0]
+        tests = (failed or {}).get((cur, s["symbol"]), "the LINEAGE tests did not run on it (the routine is already paired)")
         row = {"ida_start": start, "current_name": cur, "moo2_name": a["moo2_name"], "moo2_module": s["module"],
-               "moo2_symbol": s["symbol"], "evidence": f"{why}; the LINEAGE tests did not propose it",
+               "moo2_symbol": s["symbol"], "evidence": f"{why}; {tests}",
                "confidence": "LINEAGE accepted", "action": "same" if cur == a["moo2_name"] else "rename",
                "remom_id": a.get("remom_id", ""), "calls_agree": "", "flags": "lineage-not-proposed", "key": key}
         lin.append(row)
@@ -796,12 +836,15 @@ def main() -> int:
         for e in edge_rows:
             if e["binary"] == code and e["project"] == "remom" and e["kind"] in ("marker", "marker-todo", "name"):
                 remom_file.setdefault(e["key"], e["file"])
+        functions = {fn["name"]: (mesh.addr.key(code, off), fn["linear"]) for off, fn in by_off.items()}
+        m, r = displace_by_accepted(exe, m, r, accepted, functions, wl)
+        failed: Dict = {}
         lin = lineage.mom_lineage(
             exe, m, r, ROOT / "in" / f"{exe}.asm", PROC_MOM, OR2_ASM, PROC_OR2, name_to_sym, syms,
             {fn["name"]: (off, fn) for off, fn in by_off.items()}, lambda off, c=code: mesh.addr.key(c, off),
-            remom_file, remom_ids(edges), is_wlibs, module_stem, used, library_names(exe)[1])
-        acc = apply_accepted(exe, lin, accepted, applied,
-                             {fn["name"]: (mesh.addr.key(code, off), fn["linear"]) for off, fn in by_off.items()}, wl)
+            remom_file, remom_ids(edges), is_wlibs, module_stem, used, library_names(exe)[1],
+            extra=accepted_candidates(exe, accepted, functions, wl), failed_out=failed)
+        acc = apply_accepted(exe, lin, accepted, applied, functions, wl, failed)
         done = {(x["key"], x["moo2_symbol"]) for x in acc}
         m, r = one_to_one(m + acc, [x for x in r if (x["key"], x.get("moo2_symbol")) not in done])
         if code == "WZD":
@@ -816,11 +859,32 @@ def main() -> int:
     mc = moo1_comments(moo1_root, mesh.read_tsv(ROOT / "in" / "name-snapshots" / "moo1" / "moo1_c_functions.tsv"))
     for code in ("ORI", "STM"):
         exe = EXES[code]
-        m, r, lin = moo1_rows(code, registry, wl, gold, mom_main_by_name, syms, mc, mom_lineage_by_name)
+        m, r, carried = moo1_rows(code, registry, wl, gold, mom_main_by_name, syms, mc, mom_lineage_by_name)
         m, r = one_to_one(m, r)
-        by_off, _ = ida_index(code, registry["binaries"][code])
-        acc = apply_accepted(exe, lin, accepted, applied,
-                             {fn["name"]: (mesh.addr.key(code, off), fn["linear"]) for off, fn in by_off.items()}, wl)
+        by_off, used = ida_index(code, registry["binaries"][code])
+        m1_file = {}
+        for e in edge_rows:
+            if e["binary"] == code and e["project"] == "moo1" and e["file"]:
+                m1_file.setdefault(e["key"], e["file"])
+        # MoO1's own tests (in/moo1/<EXE>.asm, an IDA export of the named 1.3 IDB), then the pairs carried through MoM
+        functions = {fn["name"]: (mesh.addr.key(code, off), fn["linear"]) for off, fn in by_off.items()}
+        m, r = displace_by_accepted(exe, m, r, accepted, functions, wl)
+        failed = {}
+        extra = accepted_candidates(exe, accepted, functions, wl) + [
+            (x["current_name"], x["moo2_symbol"], "moo1_130 gold pair carried through MoM") for x in carried]
+        lin = lineage.mom_lineage(
+            exe, m, r, ROOT / "in" / "moo1" / f"{exe}.asm", PROC_OR2, OR2_ASM, PROC_OR2, name_to_sym, syms,
+            {fn["name"]: (off, fn) for off, fn in by_off.items()}, lambda off, c=code: mesh.addr.key(c, off),
+            m1_file, {}, is_wlibs, module_stem, used, library_names(exe)[1], "src/engine/", "moo1_130",
+            extra=extra, failed_out=failed)
+        tested = {(x["key"], x["moo2_symbol"]): x for x in lin}
+        for x in carried:
+            k = (x["key"], x["moo2_symbol"])
+            if k in tested:
+                tested[k]["evidence"] += f"; also carried: {x['evidence']}"
+            else:
+                lin.append(x)
+        acc = apply_accepted(exe, lin, accepted, applied, functions, wl, failed)
         done = {(x["key"], x["moo2_symbol"]) for x in acc}
         m, r = one_to_one(m + acc, [x for x in r if (x["key"], x.get("moo2_symbol")) not in done])
         write(m, OUT / f"{exe}.moo2-names.tsv")
