@@ -1,4 +1,60 @@
 
+All five are under C:\STU\devel\STU-Extras\Piethawn\Piethawn\in\:
+C:\STU\devel\STU-Extras\Piethawn\Piethawn\in\MAGIC.idb.ida55-functions.json
+C:\STU\devel\STU-Extras\Piethawn\Piethawn\in\WIZARDS.idb.ida55-functions.json
+C:\STU\devel\STU-Extras\Piethawn\Piethawn\in\moo1\orion.idb.ida55-functions.json
+C:\STU\devel\STU-Extras\Piethawn\Piethawn\in\moo1\starmap.idb.ida55-functions.json
+C:\STU\devel\STU-Extras\Piethawn\Piethawn\in\moo2\ORION2.idb.ida55-functions.json
+The source IDBs they were dumped from:
+C:\STU_DASM\IDA55_MOM131\MAGIC.idb
+C:\STU_DASM\IDA55_MOM131\WIZARDS.idb
+C:\STU_DASM\IDA55_MOO1130\orion.idb
+C:\STU_DASM\IDA55_MOO1130\starmap.idb
+C:\STU_DASM\IDA55_MOO2131\ORION2.idb
+
+
+
+
+The search found it:
+FLILIB, Jim Kent's library, with full source.
+You'd already collected it, and there's an IDA signature built from it.
+
+The best copy is J:\STU_J\SimTexUni-IDA\IDA_SIG\FLILIB\:
+fli.lib, flidoc.txt, readme, and play.c / allflis.c / slicefli.c
+flisrc\: 73 source files, 27 of them assembly. These include unbrun.asm, unlccomp.asm, fcuncomp.asm, csetcolo.asm and skip.asm.
+The readme says: "Copyright 1989-1990 Dancing Flame, San Francisco.
+Program Code and Library by Jim Kent". It's Turbo C, large model, licensed for commercial use for "the retail price of 5 copies".
+
+Other copies:
+J:\STU\DBWD\developc\flilib\ (the same library)
+J:\STU\DBWD\developc\wflilb24\ (BFLILIB, a later Borland port)
+flilib.sig in J:\BLBH0003\PEHDD_2TB\HMS_PinkThad3\STU\WD\IDA55\sig\
+Animator Pro source with FLILIB.OBS in several places, e.g. J:\STU\DBWD\developc\_AnimatorPro\
+Full results: C:\Users\jbalcomb\AppData\Local\Temp\claude\69d99ae6c4d9a440\55aa9a10-ce3a-481f-9dda-0a85d0fd9ffd\scratchpad\fliclib-search.tsv (31,045 rows, mostly noise).
+
+Next: compare the decoders (unbrun, unlccomp, fcuncomp) and the palette setter (csetcolo) instruction by instruction against MoO1's PALUPLD/PIC routines and MoM's FLIC_Draw and palette routines. That would show whether SimTex's code is an optimized version of Kent's, as you remember. Shall I do it?
+
+C:\Users\jbalcomb\AppData\Local\Temp\claude\69d99ae6c4d9a440\55aa9a10-ce3a-481f-9dda-0a85d0fd9ffd\scratchpad\kent_ngrams.py
+
+The decoders differ in design, not just in tuning:
+
+Kent fii_unlccomp (FLI_LC)    MoM FLIC_Draw_Frame = MoO1 Pic_Blit_Planar_Rows
+Order     row by row, 320-byte lines    column by column, Mode X plane masks (3C4h/3C5h), +79 per row
+Packet header    op count byte; skip byte then signed count    FFh = empty column; byte-count word, high bit selects copy/decode; per run: count, skip-y
+Run encoding    negative count → rep stosb    byte ≥ E0h → repeat (low 5 bits + 1) of the next byte
+Kent's idioms    xor ah,ah, test bl,bl / jmp endulcloop, rep movsb    none of them
+The palette code differs the same way. Kent's routine writes each run of colours straight to the DAC. MoM's Apply_Palette writes only colours flagged as changed and waits for vertical retrace every 128 colours.
+
+What does hold:
+MoO1 and MoM share the identical decoder, instruction for instruction.
+The packet idea of "skip, then count, then copy or run" is the same idea as FLI_LC, but SimTex wrote their own column-based version of it.
+
+C:\Users\jbalcomb\.claude\settings.json
+C:\Users\jbalcomb\.claude\CLAUDE.md
+
+
+
+
 
 No, there is no single regular expression that can reliably match every valid C function definition.
 C is a context-free language, meaning its grammar allows for arbitrary nesting and complex structures that standard regular expressions (which only recognize regular languages) cannot parse. While a trivial regex like .* technically matches everything, a regex designed to isolate only valid C function definitions will always break on valid edge cases.
@@ -46,11 +102,11 @@ C:\STU\devel\STU-Extras\Piethawn\Piethawn\run_mom131_name_sync.py
 
 None of the five are Borland's code. Four are SimTex library functions whose names come from MoO2's debug symbols. The fifth, _fstrcpy, carries a Borland RTL name, but the routine linked into WIZARDS isn't Borland's.
 DIR, Line, Fill, Path are SimTex's own library. The MoO2 debug symbols list them with SimTex's source files:
-Name	MoO2 debug symbol	Source file
-DIR	DIR_	F:\WLIBS\dos\dos.c (DebugExtract.md:4190)
-Fill	Fill_	F:\WLIBS\graphics\graphics.c (:4596)
-Path	Path_	F:\WLIBS\special\special.c (:4772)
-Line	Line_	F:\WLIBS\graphics\line.c (:4775)
+Name    MoO2 debug symbol    Source file
+DIR    DIR_    F:\WLIBS\dos\dos.c (DebugExtract.md:4190)
+Fill    Fill_    F:\WLIBS\graphics\graphics.c (:4596)
+Path    Path_    F:\WLIBS\special\special.c (:4772)
+Line    Line_    F:\WLIBS\graphics\line.c (:4775)
 The trailing _ is Watcom's decoration for register-calling functions (MoO2 was built with Watcom); it isn't part of the name.
 None of the four is a public symbol in Borland 3.1's CM.LIB or GRAPHICS.LIB. The only text match was the string "Path not found", a DOS error message inside CM.LIB.
 Borland's BGI graphics functions are lowercase (line, floodfill), and as C symbols they'd get a leading underscore.

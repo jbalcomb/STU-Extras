@@ -1,6 +1,137 @@
 
 
 
+Because it can't be fixed with settings; I tested it. I ran the push's diff through the current config and three stricter candidates:
+
+.clang-format	Lines it would still rewrite
+current	17,641
++ ReflowComments: false, CommentPragmas: ".*" (leave comment text alone)	16,456
++ BreakBeforeBinaryOperators: All, AlignOperands: DontAlign, AlignAfterOpenBracket: DontAlign, ContinuationIndentWidth: 4	15,678
++ SpacesBeforeTrailingComments: 2, bin-packing off	15,678
+What's left is the project's leading-marker convention:
+```c
+    /* CLAUDE */  /* REBUG */  if(product_array[itr] >= 100)
+    /* CLAUDE */  {
+    /* CLAUDE */      product_weights[itr] = ...;
+```
+The marker sits at the block's indent, and the code is indented after it. clang-format sees the marker as just a comment token before the code. It has no setting to:
+keep two spaces between a comment and the next token, since it always normalises that gap to one;
+leave code alone after a leading comment, since it re-indents the whole line from the code's nesting level;
+keep a vertical if( with a marker starting each line, since it tears those apart.
+
+...
+
+I overstated it. Only part of it is written down, and part is just how earlier sessions applied it:
+Written rules:
+The two-space marker form. AGENTS.md:12 and the feedback_rebug_marker memory:
+"the replacement line reads /* CLAUDE */ /* REBUG */ /* asm: <the instructions it now matches> */".
+The two spaces between markers are in the rule's own example.
+Prefixing changed lines.
+MEMORY.md line 33: "ALWAYS add a comment when modifying original game code (e.g., prefix the lines with /* CLAUDE */)".
+Vertical multi-condition ifs.
+The "Multi-condition if style" memory (feedback_conditional_style.md):
+one condition per line, && / || on their own lines.
+Not written anywhere:
+the block layout clang-format chokes on worst,
+  where every line of a changed block gets a /* CLAUDE */ prefix at the block's indent
+  and the code stays indented after it:
+```c
+        /* CLAUDE */  {
+        /* CLAUDE */      product_weights[itr] = ...;
+```
+That's how earlier sessions applied "prefix the lines", not a rule you wrote.
+Your written form is a marker line above or beside the change,
+  which clang-format handles much better.
+
+So I shouldn't have called all of it "your convention".
+The two-space marker form and the vertical if layout are yours, and clang-format still can't preserve either.
+The prefix-every-line block layout came from earlier Claude sessions, and it accounts for much of the 15,678 lines.
+
+```c
+    /* CLAUDE */  /* REBUG */  if(product_array[itr] >= 100)
+    /* CLAUDE */  {
+    /* CLAUDE */      product_weights[itr] = ...;
+```
+```c
+    /* BEGIN:   REBUG */
+    /* BEGIN:   CLAUDE */
+    if(product_array[itr] >= 100)
+    {
+        product_weights[itr] = ...;
+    }
+    /* END:     CLAUDE */
+    /* END:     REBUG */
+```
+OR
+```c
+    product_weights[itr] = ...;  /* REBUG */  /* CLAUDE */
+```
+
+SpacesBeforeTrailingComments: 2 doesn't help, because it only governs // comments
+
+A separate conflict: your vertical if(. No setting keeps && alone on its own line. The closest I found:
+BreakBeforeBinaryOperators: All
+AlignAfterOpenBracket: BlockIndent
+AlignOperands: DontAlign
+
+
+
+
+
+
+
+
+
+Important: MoO1 already has mom_xmatch.py and *_mom_match.tsv / *_mom_rejected.tsv. Let me 
+see what that covered so we don't redo it.
+
+
+
+
+// WZD s36p21
+// RP_GUI_KeyInputOnly()
+C:\STU\devel\STU-Extras\Piethawn\Piethawn\out\WIZARDS\seg036\RP_GUI_KeyInputOnly.asm
+[] .\Rasm-Agy.cmd out\WIZARDS\seg036\RP_GUI_KeyInputOnly.asm --force
+
+
+
+UU_VGA_SlowMosaicFlip()
+UU_VGA_InterleaveOut()
+UU_VGA_InterleaveIn()
+UU_VGA_CrossSlideOut()
+UU_VGA_CrossSlideIn()
+UU_VGA_SplitCutOut()
+UU_VGA_CopyLine()
+
+// WZD s36p34
+// GUI_CreateEditBox()
+C:\STU\devel\STU-Extras\Piethawn\Piethawn\out\WIZARDS\seg036\GUI_CreateEditBox.asm
+[] .\Rasm-Agy.cmd out\WIZARDS\seg036\GUI_CreateEditBox.asm --force
+
+
+
+
+What's left, by severity
+
+Low:
+AI_Stacks_Ocean_Landmass_Orders can read off the edge of the map, but only for a ship in a port city on row 0 or 39.
+Unknown:
+I haven't traced whether a 15th Cityscape lot ever writes outside its array.
+No behaviour change:
+Move_Item's branch order and the AITP bu_ptr locals don't match the asm's layout, but behave the same.
+Notify2 passes 4 extra arguments that are never read.
+Tidy:
+city-drawing numbers to name as constants;
+two helper names to fix;
+the field map to regenerate (runs under WSL).
+
+Yours to decide or check:
+EOG_HACK (keep it, like T and Z?);
+Set_Font_Style (handed off);
+the in-game check lists, including today's new row.
+
+
+
 Still open: 19 triage rows
 All 19 are engine (MoX) items. Almost all are waiting on code that isn't reconstructed yet:
 
@@ -78,57 +209,6 @@ In short: this is a strict subset of sailable water, not all water.
     _Shore000R0000  = 0xE8,
 
 
-
-// WZD s36p21
-// RP_GUI_KeyInputOnly()
-C:\STU\devel\STU-Extras\Piethawn\Piethawn\out\WIZARDS\seg036\RP_GUI_KeyInputOnly.asm
-[x] .\Rasm-Agy.cmd out\WIZARDS\seg036\RP_GUI_KeyInputOnly.asm --force
-
-// UU_GUI_GetControlWidth                         seg036     000011C1 0000004D R F . . B T .
-// UU_GUI_GetControlHeight                        seg036     0000120E 0000004E R F . . B T .
-// UU_GUI_GetLastClickX                           seg036     0000125C 0000000A R F . . B T .
-// UU_GUI_GetLastClickY                           seg036     00001266 0000000A R F . . B T .
-// UU_GUI_GetLastClickBtns                        seg036     00001270 0000000A R F . . B T .
-// Get_Mouse_Field                                seg036     0000127A 0000000A R F . . B T .
-// RP_GUI_KeyInputOnly                            seg036     00001284 00000675 R F . . B T .
-// Interpret_Keyboard_Input                       seg036     000018F9 000004AB R F . . B T .
-// GUI_GetNextControl                             seg036     00001DC5 00000DAC R F . . B T .
-
-// WZD s36p24
-void UU_GUI_MouseEMUMoveTo(int16_t field_idx);
-
-// WZD s36p30
-int16_t Process_Direction_Key__STUB(int16_t dir_key);
-
-// WZD s36p34
-// GUI_CreateEditBox()
-
-
-// WZD s26p02
-// UU_VGA_SlowMosaicFlip()
-
-// WZD s26p03
-// RP_VGA_CutRight()
-C:\STU\devel\STU-Extras\Piethawn\Piethawn\out\WIZARDS\seg026\RP_VGA_CutRight.asm
-[] .\Rasm-Agy.cmd out\WIZARDS\seg026\RP_VGA_CutRight.asm --force
-
-// WZD s26p04
-// UU_VGA_InterleaveOut()
-
-// WZD s26p05
-// UU_VGA_InterleaveIn()
-
-// WZD s26p06
-// UU_VGA_CrossSlideOut()
-
-// WZD s26p07
-// UU_VGA_CrossSlideIn()
-
-// WZD s26p08
-// UU_VGA_SplitCutOut()
-
-// WZD s26p09
-// UU_VGA_CopyLine()
 
 
 
