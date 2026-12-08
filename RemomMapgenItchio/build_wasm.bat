@@ -1,6 +1,5 @@
 @echo off
 REM Build the MoM Scenario Editor for WebAssembly using Emscripten.
-REM Powered by Claude.
 REM
 REM Prerequisites:
 REM   - Emscripten SDK installed and emsdk_env.bat run
@@ -20,7 +19,7 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-REM Parse arguments. Powered by Claude.
+REM Parse arguments.
 set "BUILD_TYPE=Release"
 set "DO_SERVE=0"
 for %%A in (%*) do (
@@ -46,7 +45,7 @@ echo.
 echo === Build complete (%BUILD_TYPE%) ===
 dir /b %BUILD_DIR%\RemomMapgenItchio.html %BUILD_DIR%\RemomMapgenItchio.js %BUILD_DIR%\RemomMapgenItchio.wasm 2>nul
 
-REM Stage to dist/ with index.html so local serve matches itch.io. Powered by Claude.
+REM Stage to dist/ with index.html so local serve matches itch.io.
 set "DIST_DIR=%BUILD_DIR%\dist"
 if exist "%DIST_DIR%" rd /s /q "%DIST_DIR%"
 mkdir "%DIST_DIR%"

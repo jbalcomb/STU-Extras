@@ -1,6 +1,5 @@
 #pragma once
 // Command-pattern undo/redo stack for the map editor.
-// Powered by Claude.
 
 #include <memory>
 #include <vector>
@@ -9,7 +8,6 @@
 namespace mom {
 
 // Abstract command base for undo/redo.
-// Powered by Claude.
 class Command {
 public:
     virtual ~Command() = default;
@@ -18,7 +16,6 @@ public:
 };
 
 // Concrete command using lambdas for simple operations.
-// Powered by Claude.
 class LambdaCommand : public Command {
 public:
     LambdaCommand(std::function<void()> exec, std::function<void()> un)
@@ -33,14 +30,12 @@ private:
 };
 
 // Undo/redo stack with configurable depth.
-// Powered by Claude.
 class UndoStack {
 public:
     static constexpr int MAX_DEPTH = 50;
 
     // Execute a command and push it onto the undo stack.
     // Clears any redo history.
-    // Powered by Claude.
     void execute(std::unique_ptr<Command> cmd) {
         cmd->execute();
         if (static_cast<int>(undo_stack_.size()) >= MAX_DEPTH) {
@@ -51,7 +46,6 @@ public:
     }
 
     // Undo the most recent command.
-    // Powered by Claude.
     bool undo() {
         if (undo_stack_.empty()) return false;
         auto cmd = std::move(undo_stack_.back());
@@ -62,7 +56,6 @@ public:
     }
 
     // Redo the most recently undone command.
-    // Powered by Claude.
     bool redo() {
         if (redo_stack_.empty()) return false;
         auto cmd = std::move(redo_stack_.back());
@@ -76,7 +69,6 @@ public:
     bool can_redo() const { return !redo_stack_.empty(); }
 
     // Clear all undo/redo history.
-    // Powered by Claude.
     void clear() {
         undo_stack_.clear();
         redo_stack_.clear();

@@ -1,6 +1,5 @@
 // Wizard setup panel rendering and interaction.
 // Takes over the full map area when the WIZARDS tool is active.
-// Powered by Claude.
 
 #include "ui/WizardPanel.hpp"
 #include "renderer/UIRenderer.hpp"
@@ -16,7 +15,6 @@
 namespace mom {
 
 // Layout constants for the wizard panel.
-// Powered by Claude.
 static constexpr int PAD = 4;
 static constexpr int BLOCK_H = 20;
 static constexpr int LABEL_H = 14;  // height for label/value text line
@@ -24,7 +22,6 @@ static constexpr int DESC_H = 12;   // height for description text line
 static constexpr int COL_GAP = 16;  // gap between left and right columns
 
 // Race name lookup table for the 14 Master of Magic races.
-// Powered by Claude.
 static const char* RACE_NAMES[] = {
     "Barbarians", "Beastmen", "Dark Elves", "Draconians",
     "Dwarves", "Gnolls", "Halflings", "High Elves",
@@ -33,13 +30,11 @@ static const char* RACE_NAMES[] = {
 };
 
 // Spell realm names in struct order (spellranks[0..4]).
-// Powered by Claude.
 static const char* REALM_NAMES[] = {
     "Nature", "Sorcery", "Chaos", "Life", "Death"
 };
 
 // Retort name lookup table for the 18 retort toggles.
-// Powered by Claude.
 static const char* RETORT_NAMES[] = {
     "Alchemy", "Warlord", "Chaos Mastery", "Nature Mastery",
     "Sorcery Mastery", "Infernal Power", "Divine Power", "Sage Master",
@@ -49,13 +44,11 @@ static const char* RETORT_NAMES[] = {
 };
 
 // Section description strings.
-// Powered by Claude.
 static const char* RACE_DESC = "Starting city population and available units";
 static const char* SPELLS_DESC = "Spell books per realm (0-11)";
 static const char* RETORTS_DESC = "Special wizard abilities and bonuses";
 
 // Banner colors for wizard tabs (matches the game's 6 wizard banners).
-// Powered by Claude.
 static constexpr uint8_t WIZARD_COLORS[][3] = {
     { 80, 120, 200}, // Blue
     {200, 200,  80}, // Yellow
@@ -66,7 +59,6 @@ static constexpr uint8_t WIZARD_COLORS[][3] = {
 };
 
 // Race colors for the race selector display.
-// Powered by Claude.
 static constexpr uint8_t RACE_COLORS[][3] = {
     {180, 100,  60}, // Barbarian
     {140, 100,  60}, // Beastman
@@ -85,7 +77,6 @@ static constexpr uint8_t RACE_COLORS[][3] = {
 };
 
 // Spell realm colors in struct order: Nature, Sorcery, Chaos, Life, Death.
-// Powered by Claude.
 static constexpr uint8_t REALM_COLORS[][3] = {
     { 60, 160,  60}, // Nature (green)
     { 60, 100, 200}, // Sorcery (blue)
@@ -95,7 +86,6 @@ static constexpr uint8_t REALM_COLORS[][3] = {
 };
 
 // Retort colors for the 18 retort toggle squares.
-// Powered by Claude.
 static constexpr uint8_t RETORT_COLORS[][3] = {
     {200, 200, 100}, // Alchemy
     {200, 100,  60}, // Warlord
@@ -120,7 +110,6 @@ static constexpr uint8_t RETORT_COLORS[][3] = {
 void WizardPanel::render(Renderer& renderer, EditorState& state,
                           Scenario& scenario, int window_h) {
     // Compute map area bounds.
-    // Powered by Claude.
     int panel_x = ToolPanel::WIDTH;
     int panel_w = renderer.window_width() - ToolPanel::WIDTH - PropertiesPanel::WIDTH;
     printf("[WizardPanel] render called: panel_x=%d panel_w=%d window_h=%d (build 2026-03-12a)\n",
@@ -131,11 +120,9 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     }
 
     // Fill the entire map area with panel background.
-    // Powered by Claude.
     UIRenderer::draw_panel(renderer, panel_x, 0, panel_w, window_h);
 
     // DEBUG: visible build stamp so we know this is the latest code.
-    // Powered by Claude.
     renderer.draw_text(panel_x + 10, window_h - 20,
                        "BUILD 2026-03-12a map-area wizard panel", 255, 80, 80);
 
@@ -144,7 +131,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     int content_w = panel_w - margin * 2;
 
     // Two-column layout: left for wizard config, right for retorts.
-    // Powered by Claude.
     int left_w = content_w / 2 - COL_GAP / 2;
     int right_x = inner_x + left_w + COL_GAP;
     int right_w = content_w - left_w - COL_GAP;
@@ -152,12 +138,10 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     int y = margin;
 
     // Section label bar spanning full width.
-    // Powered by Claude.
     UIRenderer::draw_label_bar(renderer, inner_x, y, content_w, 180, 100, 200);
     y += 16 + PAD;
 
     // Wizard tabs -- 6 colored boxes with name labels.
-    // Powered by Claude.
     {
         int tab_w = (content_w - 10) / 6;
         int tab_h = 24;
@@ -174,7 +158,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
             }
 
             // Draw wizard name inside the tab.
-            // Powered by Claude.
             bool active = scenario.wizards[i].is_active();
             const char* label = active ? scenario.wizards[i].name : "Empty";
             if (sel) {
@@ -192,13 +175,11 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     y += PAD * 2;
 
     // Clamp wizard tab index.
-    // Powered by Claude.
     int wiz_idx = std::clamp(state.wizard_tab, 0, NUM_PLAYERS - 1);
     auto& wiz = scenario.wizards[wiz_idx];
 
     // Fortress status indicator -- shows whether this wizard has a fortress placed.
     // Fortress index == wizard index (1:1 positional mapping).
-    // Powered by Claude.
     {
         const auto& fort = scenario.fortresses[wiz_idx];
         if (fort.active != 0) {
@@ -215,7 +196,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     }
 
     // Per-wizard "Gen" button — generates this wizard from preset data.
-    // Powered by Claude.
     {
         int gen_btn_w = 80;
         int gen_btn_h = 20;
@@ -226,24 +206,20 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     }
 
     // Save y for both columns to start at the same height.
-    // Powered by Claude.
     int col_start_y = y;
 
     // ========== LEFT COLUMN: Race, Portrait, Spell Ranks ==========
 
     // (1) Race selector -- "Race:" label with inline dropdown for the race name.
-    // Powered by Claude.
     {
         int race_val = static_cast<int>(wiz.capital_race) % RACE_COUNT;
         const char* race_name = (race_val < 14) ? RACE_NAMES[race_val] : "Unknown";
 
         // Draw "Race:" as static label text.
-        // Powered by Claude.
         renderer.draw_text(inner_x, y + 3, "Race:", 200, 200, 200);
         int label_offset = 48; // pixels after "Race:" for the dropdown
 
         // Draw the race name as a dropdown button.
-        // Powered by Claude.
         int dd_x = inner_x + label_offset;
         int dd_w = left_w - label_offset;
         renderer.draw_rect(dd_x, y, dd_w, BLOCK_H,
@@ -264,7 +240,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     }
 
     // (2) Portrait selector -- label, colored square showing wizard_id, click cycles.
-    // Powered by Claude.
     {
         int portrait = wiz.wizard_id % 15;
         std::string label_text = std::string("Portrait: ") + std::to_string(portrait);
@@ -282,7 +257,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     }
 
     // (3) Spell rank selectors -- 5 colored bars in struct order.
-    // Powered by Claude.
     {
         renderer.draw_text(inner_x, y, SPELLS_DESC, 160, 160, 160);
         y += DESC_H + PAD;
@@ -309,7 +283,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
         }
 
         // Picks budget counter — shows remaining spell picks out of 11.
-        // Powered by Claude.
         {
             int remaining = calc_picks_remaining(wiz);
             char picks_buf[32];
@@ -329,7 +302,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
 
     // (4) Retort toggles -- 3-column grid matching original game layout.
     // Column order from NewGame.c: Col1 (general), Col2 (misc), Col3 (realm mastery).
-    // Powered by Claude.
     {
         int ry = col_start_y;
 
@@ -341,7 +313,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
         int row_h = LABEL_H + 4;
 
         // Original game 3-column layout (indices into RETORT_NAMES/retorts arrays).
-        // Powered by Claude.
         static constexpr int RETORT_GRID[6][3] = {
             { 0,  7,  2}, // Alchemy,    Sage Master,  Chaos Mastery
             { 1,  9,  3}, // Warlord,    Myrran,       Nature Mastery
@@ -369,7 +340,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
                 int cx = right_x + col * col_w;
 
                 // Draw toggle indicator and retort name.
-                // Powered by Claude.
                 if (on) {
                     renderer.draw_rect(cx, ry + 1, col_w - 2, row_h - 2,
                                        RETORT_COLORS[ri][0] / 4, RETORT_COLORS[ri][1] / 4,
@@ -386,7 +356,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
     }
 
     // Race dropdown overlay -- drawn last so it appears on top of other elements.
-    // Powered by Claude.
     if (race_dropdown_open_) {
         int race_val = static_cast<int>(wiz.capital_race) % RACE_COUNT;
         int item_h = LABEL_H + 2;
@@ -411,7 +380,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
 
     // Modal confirmation dialog for wizard generation overwrite.
     // Drawn last so it appears on top of all other elements.
-    // Powered by Claude.
     if (state.wizard_gen_confirm_open) {
         int dlg_w = 300;
         int dlg_h = 120;
@@ -466,7 +434,6 @@ void WizardPanel::render(Renderer& renderer, EditorState& state,
 bool WizardPanel::handle_click(int mx, int my, EditorState& state,
                                 Scenario& scenario, UndoStack& undo, int window_w, int window_h) {
     // Compute map area bounds -- must match render().
-    // Powered by Claude.
     int panel_x = ToolPanel::WIDTH;
     int panel_w = window_w - ToolPanel::WIDTH - PropertiesPanel::WIDTH;
     printf("[WizardPanel] handle_click mx=%d my=%d panel_x=%d panel_w=%d (build 2026-03-12a)\n",
@@ -483,7 +450,6 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
     int right_w = content_w - left_w - COL_GAP;
 
     // Modal confirmation dialog — handle clicks first (drawn on top).
-    // Powered by Claude.
     if (state.wizard_gen_confirm_open) {
         int dlg_w = 300;
         int dlg_h = 120;
@@ -517,11 +483,9 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
     int y = margin;
 
     // Skip section label.
-    // Powered by Claude.
     y += 16 + PAD;
 
     // Wizard tabs -- click to select.
-    // Powered by Claude.
     {
         int tab_w = (content_w - 10) / 6;
         int tab_h = 24;
@@ -556,17 +520,14 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
     }
 
     // Skip separator.
-    // Powered by Claude.
     y += PAD * 2;
 
     int wiz_idx = std::clamp(state.wizard_tab, 0, NUM_PLAYERS - 1);
 
     // Skip fortress status line (matches render layout).
-    // Powered by Claude.
     y += LABEL_H + PAD;
 
     // Per-wizard "Gen" button — click to generate this wizard from preset.
-    // Powered by Claude.
     {
         int gen_btn_w = 80;
         int gen_btn_h = 20;
@@ -590,7 +551,6 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
     int col_start_y = y;
 
     // Race dropdown overlay -- handle clicks first since it draws on top.
-    // Powered by Claude.
     if (race_dropdown_open_) {
         int item_h = LABEL_H + 2;
         int list_h = RACE_COUNT * item_h;
@@ -625,7 +585,6 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
     if (mx >= inner_x && mx < inner_x + left_w) {
 
         // (1) Race selector -- click the race name dropdown to open list.
-        // Powered by Claude.
         {
             int label_offset = 48;
             int dd_x = inner_x + label_offset;
@@ -639,7 +598,6 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
         }
 
         // (2) Portrait selector -- click cycles portrait index.
-        // Powered by Claude.
         {
             y += LABEL_H + PAD;   // skip "Portrait: {index}" label
             if (my >= y && my < y + BLOCK_H && mx >= inner_x && mx < inner_x + BLOCK_H) {
@@ -663,7 +621,6 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
 
         // (3) Spell rank selectors -- 5 bars in struct order, click cycles 0-11.
         // Enforces 11-pick budget: increment blocked when no picks remain.
-        // Powered by Claude.
         {
             y += DESC_H + PAD;    // skip description
             int bar_h = 14;
@@ -707,7 +664,6 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
     }
 
     // ========== RIGHT COLUMN clicks: Retorts (3-column grid) ==========
-    // Powered by Claude.
     if (mx >= right_x && mx < right_x + right_w) {
         int ry = col_start_y;
         ry += LABEL_H;         // skip "Retorts" header
@@ -716,7 +672,7 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
         int row_h = LABEL_H + 4;
         int col_w = right_w / 3;
 
-        // Same grid as render(). Powered by Claude.
+        // Same grid as render().
         static constexpr int RETORT_GRID[6][3] = {
             { 0,  7,  2}, // Alchemy,    Sage Master,  Chaos Mastery
             { 1,  9,  3}, // Warlord,    Myrran,       Nature Mastery
@@ -747,7 +703,6 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
 
                 // Enforce picks budget and Runemaster prerequisite on enable.
                 // Disabling a retort is always allowed.
-                // Powered by Claude.
                 if (new_val == 1) {
                     int cost = retort_cost(retort_idx);
                     if (calc_picks_remaining(wiz) < cost) {
@@ -824,7 +779,6 @@ bool WizardPanel::handle_click(int mx, int my, EditorState& state,
 
     // Click was inside the panel area but didn't hit any element -- consume it
     // so it doesn't pass through to the map.
-    // Powered by Claude.
     return true;
 }
 

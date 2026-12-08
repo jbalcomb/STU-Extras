@@ -114,7 +114,7 @@ def denormalize_for_display(path: Path) -> str:
 
 
 def resolve_idaw_wrapper(repo_root: Path) -> Path:
-    """Locate the shared IDA55-Py idaw.py launcher relative to the Piethawn repo root. Powered by Claude."""
+    """Locate the shared IDA55-Py idaw.py launcher relative to the Piethawn repo root."""
     wrapper_path = (repo_root / DEFAULT_IDAW_WRAPPER).resolve()
     if not wrapper_path.exists():
         raise FileNotFoundError(f"IDAW wrapper not found: {wrapper_path}")
@@ -132,24 +132,24 @@ def expected_outputs_for_idb(idb_path: Path) -> List[Path]:
 
 
 def work_dir_for_job(work_root: Path, game: str, stamp: str) -> Path:
-    """Return the per-run work folder <work_root>/<GAME>-clean-<stamp>. Powered by Claude."""
+    """Return the per-run work folder <work_root>/<GAME>-clean-<stamp>."""
     return work_root / f"{game}-clean-{stamp}"
 
 
 def work_idb_for_job(work_root: Path, job: "ExportJob", stamp: str) -> Path:
-    """Return where idaw.py puts the IDB copy for this job. Powered by Claude."""
+    """Return where idaw.py puts the IDB copy for this job."""
     return work_dir_for_job(work_root, job.game, stamp) / job.idb_path.name
 
 
 def copy_file_atomically(source: Path, destination: Path) -> None:
-    """Copy source to destination through a temporary file, so a failed copy never leaves a partial file. Powered by Claude."""
+    """Copy source to destination through a temporary file, so a failed copy never leaves a partial file."""
     temp_path = destination.with_name(destination.name + ".tmp")
     shutil.copy2(source, temp_path)
     os.replace(temp_path, destination)
 
 
 def collect_outputs(work_idb: Path, out_dir: Path, log_dir: Path, game: str, dry_run: bool) -> List[Path]:
-    """Copy MAP/ASM/INC/LST from the work folder into out_dir, and the settings dumps into log_dir. Powered by Claude."""
+    """Copy MAP/ASM/INC/LST from the work folder into out_dir, and the settings dumps into log_dir."""
     copied: List[Path] = []
     for source in expected_outputs_for_idb(work_idb):
         destination = out_dir / source.name
@@ -176,7 +176,7 @@ def build_ida_command(
     backup_dir: Optional[Path] = None,
     work_dir: Optional[Path] = None,
 ) -> List[str]:
-    """Build the idaw.py command line; idaw.py options go before '--', IDA's after. Powered by Claude."""
+    """Build the idaw.py command line; idaw.py options go before '--', IDA's after."""
     command = [python, "-B", str(idaw_wrapper)]
     if ida_exe is not None:
         command.extend(["--ida-exe", str(ida_exe)])
@@ -196,7 +196,7 @@ def build_registry_export_command(output_path: Path) -> List[str]:
 
 
 def terminate_process_tree(process: subprocess.Popen) -> None:
-    """Kill a child process plus any grandchildren (idaw.py and the idaw.exe it started). Powered by Claude."""
+    """Kill a child process plus any grandchildren (idaw.py and the idaw.exe it started)."""
     if os.name == "nt":
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(process.pid)], capture_output=True, check=False)
     else:
@@ -341,7 +341,7 @@ def run_exports(
     skip_verify: bool = False,
     keep_work: bool = False,
 ) -> None:
-    """Export each job on a work copy, then collect its outputs and remove the work folder. Powered by Claude."""
+    """Export each job on a work copy, then collect its outputs and remove the work folder."""
     work_root = work_root or DEFAULT_WORK_ROOT
     out_dir = out_dir or DEFAULT_OUT_DIR
     if not dry_run:

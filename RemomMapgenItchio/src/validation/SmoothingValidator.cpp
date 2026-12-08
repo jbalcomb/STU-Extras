@@ -1,5 +1,4 @@
 // SmoothingValidator — validates terrain smoothing rules for the world map.
-// Powered by Claude.
 
 #include "validation/SmoothingValidator.hpp"
 
@@ -7,7 +6,6 @@ namespace mom {
 
 // Validate a single tile against all smoothing rules (V-009 through V-012).
 // Returns a vector of violations found at the given tile coordinates.
-// Powered by Claude.
 std::vector<SmoothingViolation> SmoothingValidator::validate_tile(
     const MomWorld& world, int plane, int x, int y)
 {
@@ -21,7 +19,6 @@ std::vector<SmoothingViolation> SmoothingValidator::validate_tile(
 
     // V-009: SHORE_NO_WATER (SEVERITY_ERROR)
     // Shore tile must have at least one cardinal neighbor that is ocean or lake.
-    // Powered by Claude.
     if (tile == TERRAIN_SHORE) {
         bool has_water = false;
         for (int d = 0; d < 4; ++d) {
@@ -50,7 +47,6 @@ std::vector<SmoothingViolation> SmoothingValidator::validate_tile(
     // V-010: RIVER_ISOLATED (SEVERITY_ERROR)
     // River tile must have at least one cardinal neighbor that is
     // river, shore, ocean, or lake.
-    // Powered by Claude.
     if (tile == TERRAIN_RIVER) {
         bool has_connection = false;
         for (int d = 0; d < 4; ++d) {
@@ -80,7 +76,6 @@ std::vector<SmoothingViolation> SmoothingValidator::validate_tile(
     // V-011: VOLCANO_ISOLATED (SEVERITY_WARNING)
     // Volcano tile should have at least one cardinal neighbor that is
     // mountain or hill.
-    // Powered by Claude.
     if (tile == TERRAIN_VOLCANO) {
         bool has_highland = false;
         for (int d = 0; d < 4; ++d) {
@@ -108,7 +103,6 @@ std::vector<SmoothingViolation> SmoothingValidator::validate_tile(
 
     // V-012: TUNDRA_DESERT (SEVERITY_WARNING)
     // Tundra tile should not have any cardinal neighbor that is desert.
-    // Powered by Claude.
     if (tile == TERRAIN_TUNDRA) {
         for (int d = 0; d < 4; ++d) {
             int ny = y + dy[d];
@@ -132,7 +126,6 @@ std::vector<SmoothingViolation> SmoothingValidator::validate_tile(
 
     // V-013: OCEAN_LANDLOCKED (SEVERITY_ERROR)
     // Ocean square with no ocean neighbor (8-way) is landlocked inside land.
-    // Powered by Claude.
     if (tile == TERRAIN_OCEAN) {
         static constexpr int dx8[] = {-1,  0,  1, 1, 1, 0, -1, -1};
         static constexpr int dy8[] = {-1, -1, -1, 0, 1, 1,  1,  0};
@@ -162,7 +155,6 @@ std::vector<SmoothingViolation> SmoothingValidator::validate_tile(
 }
 
 // Validate all tiles on a plane, collecting every violation.
-// Powered by Claude.
 std::vector<SmoothingViolation> SmoothingValidator::validate_plane(
     const MomWorld& world, int plane)
 {

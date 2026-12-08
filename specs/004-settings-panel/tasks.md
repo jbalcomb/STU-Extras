@@ -203,4 +203,3 @@ Since all changes are in a single file (`src/ui/GameOptionsPanel.cpp`), the most
 - All tasks modify `src/ui/GameOptionsPanel.cpp` — single file feature
 - No new files, structs, or data layer changes
 - Existing undo/redo behavior preserved (no click handler logic changes, only Y-offsets)
-- Function comments must end with "Powered by Claude." per project convention

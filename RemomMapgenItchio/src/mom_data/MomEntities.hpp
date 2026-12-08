@@ -1,7 +1,6 @@
 #pragma once
 // Game entity structs matching ReMoM's binary layout for .GAM compatibility.
 // All structs use #pragma pack(2) to match the original 8086 alignment.
-// Powered by Claude.
 
 #include "mom_data/MomConstants.hpp"
 #include <cstdint>
@@ -12,7 +11,6 @@ namespace mom {
 #pragma pack(push, 2)
 
 // City data -- 114 bytes (0x72). Matches s_CITY in MOM_Data.H.
-// Powered by Claude.
 struct City {
     char     name[LEN_CITY_NAME]{};  // 0x00
     int8_t   race{};                 // 0x0E
@@ -44,12 +42,10 @@ struct City {
     // total: 0x72 = 114 bytes
 
     // Check if this city slot is active.
-    // Powered by Claude.
     bool is_active() const { return owner_idx >= 0; }
 };
 
 // Unit data -- 32 bytes (0x20). Matches s_UNIT in MOM_Data.H.
-// Powered by Claude.
 struct Unit {
     int8_t   wx{};                   // 0x00
     int8_t   wy{};                   // 0x01
@@ -81,31 +77,26 @@ struct Unit {
     // total: 0x20 = 32 bytes
 
     // Check if this unit slot is active.
-    // Powered by Claude.
     bool is_active() const { return owner_idx >= 0; }
     bool is_hero() const { return type < NUM_HERO_TYPES; }
 };
 
 // Owned hero slot -- 28 bytes. Part of Wizard struct.
-// Powered by Claude.
 struct OwnedHero {
     uint8_t  data[28]{};
 };
 
 // Wizard diplomacy data -- 306 bytes (0x132).
-// Powered by Claude.
 struct WizDipl {
     uint8_t  data[306]{};
 };
 
 // Astrology data -- 6 bytes.
-// Powered by Claude.
 struct AstrData {
     uint8_t  data[6]{};
 };
 
 // Wizard data -- 1224 bytes (0x4C8). Matches s_WIZARD in MOM_Data.H.
-// Powered by Claude.
 struct Wizard {
     uint8_t  wizard_id{};               // 0x0000
     char     name[LEN_WIZARD_NAME]{};   // 0x0001
@@ -195,7 +186,6 @@ struct Wizard {
 };
 
 // Node -- 48 bytes (0x30). Matches s_NODE in MOM_Data.H.
-// Powered by Claude.
 struct Node {
     int8_t  wx{};                    // 0x00
     int8_t  wy{};                    // 0x01
@@ -211,7 +201,6 @@ struct Node {
 };
 
 // Lair -- 24 bytes (0x18). Matches s_LAIR in MOM_Data.H.
-// Powered by Claude.
 struct Lair {
     int8_t   wx{};                   // 0x00
     int8_t   wy{};                   // 0x01
@@ -234,7 +223,6 @@ struct Lair {
 };
 
 // Tower -- 4 bytes. Matches s_TOWER in MOM_Data.H.
-// Powered by Claude.
 struct Tower {
     int8_t wx{};
     int8_t wy{};
@@ -243,7 +231,6 @@ struct Tower {
 };
 
 // Fortress -- 4 bytes. Matches s_FORTRESS in MOM_Data.H.
-// Powered by Claude.
 struct Fortress {
     int8_t wx{};
     int8_t wy{};
@@ -252,7 +239,6 @@ struct Fortress {
 };
 
 // Game settings -- 16 bytes (0x10). Matches s_GAME_DATA in MOM_Data.H.
-// Powered by Claude.
 struct GameData {
     uint16_t Current_Unit{};
     uint16_t Turn{1};
@@ -265,7 +251,6 @@ struct GameData {
 };
 
 // Item -- 50 bytes. Matches s_ITEM in MOM_Data.H.
-// Powered by Claude.
 struct Item {
     uint8_t data[50]{};
 };
@@ -273,7 +258,6 @@ struct Item {
 #pragma pack(pop)
 
 // Static assertions to verify struct sizes match ReMoM.
-// Powered by Claude.
 static_assert(sizeof(City)     == 114, "City must be 114 bytes");
 static_assert(sizeof(Unit)     ==  32, "Unit must be 32 bytes");
 static_assert(sizeof(Wizard)   == 1224, "Wizard must be 1224 bytes");

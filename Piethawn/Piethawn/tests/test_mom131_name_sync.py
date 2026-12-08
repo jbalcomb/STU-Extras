@@ -1,4 +1,4 @@
-"""Tests for the ReMoM -> mom131-source-map name sync: .MAP conversion, comparison rules, renaming. Powered by Claude."""
+"""Tests for the ReMoM -> mom131-source-map name sync: .MAP conversion, comparison rules, renaming."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ Program entry point at 0000:0000
 
 
 def ida_payload():
-    """IDA layout matching MAP_TEXT: seg022 at 1000:0000, stub050 at 1100:0000, ovr050 at 4558:0000. Powered by Claude."""
+    """IDA layout matching MAP_TEXT: seg022 at 1000:0000, stub050 at 1100:0000, ovr050 at 4558:0000."""
     return {
         "segments": [
             {"name": "seg022", "start": "1000:0000", "end": "1001:0000"},
@@ -50,17 +50,17 @@ def ida_payload():
 
 
 def row(exe, rid, function, module="src/wizards/A.C"):
-    """A mom131 snapshot row. Powered by Claude."""
+    """A mom131 snapshot row."""
     return {"exe": exe, "id": rid, "function": function, "module": module, "ida_name": "x"}
 
 
 def remom(rid, function, evidence="definition"):
-    """A ReMoM index row. Powered by Claude."""
+    """A ReMoM index row."""
     return {"exe": rid.split()[0], "id": rid, "function": function, "file": "MoM/src/X.c", "line": 1, "evidence": evidence}
 
 
 def scope(wzd=(), mgc=(), shared=(), modules=None):
-    """A SourceScope: words are given per program's own files and the shared files. Powered by Claude."""
+    """A SourceScope: words are given per program's own files and the shared files."""
     own = {"WZD": Counter(wzd), "MGC": Counter(mgc)}
     shared_words = Counter(shared)
     words = {exe: own[exe] + shared_words for exe in own}
@@ -69,7 +69,7 @@ def scope(wzd=(), mgc=(), shared=(), modules=None):
 
 
 def run(rows, remom_rows, sc, entries=None):
-    """classify -> {(exe, id): record}. Powered by Claude."""
+    """classify -> {(exe, id): record}."""
     records = cmp.classify(rows, remom_rows, {"entries": entries or {}}, sc)
     return {r["id"]: r for r in records}, cmp.plan(records, sc)
 
@@ -226,7 +226,7 @@ class ApplyTests(unittest.TestCase):
 class BorlandNamesTests(unittest.TestCase):
     def test_only_code_of_included_headers_counts(self) -> None:
         """DIR (in a header no module includes) and Fill (only in a comment) are free; _fstrcpy (STRING.H, included
-        through a nested include) is not. Powered by Claude."""
+        through a nested include) is not."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             inc = root / "INCLUDE"

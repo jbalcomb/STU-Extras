@@ -9,7 +9,7 @@ Per file:
   - a header that is still not found is a fatal error in clang (it stops the file), so each run collects the
     "file not found" names, writes an empty stand-in header for each into a scratch folder, and parses again
 A definition is kept when its location is a file of the project (headers included) and is_definition() is true.
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -46,13 +46,13 @@ MAX_PASSES = 40          # clang reports one missing header per pass (it is fata
 
 
 def _clang():
-    """clang.cindex, imported on first use. Powered by Claude."""
+    """clang.cindex, imported on first use."""
     import clang.cindex as ci
     return ci
 
 
 def include_dirs(project: cx.Project, paths: List[Path]) -> List[str]:
-    """Every folder of the project that holds a header, in path order. Powered by Claude."""
+    """Every folder of the project that holds a header, in path order."""
     seen, out = set(), []
     for p in paths:
         if p.suffix.lower() == ".h" and p.parent not in seen:
@@ -62,8 +62,7 @@ def include_dirs(project: cx.Project, paths: List[Path]) -> List[str]:
 
 
 def system_dirs(project: cx.Project, path: Path) -> List[str]:
-    """The compiler header folders for one file: a folder-specific set ("system_by_folder") or the project's.
-    Powered by Claude."""
+    """The compiler header folders for one file: a folder-specific set ("system_by_folder") or the project's."""
     cfg = CONFIG[project.name]
     rel = project.rel(path)
     for folder, dirs in cfg.get("system_by_folder", {}).items():
@@ -73,7 +72,7 @@ def system_dirs(project: cx.Project, path: Path) -> List[str]:
 
 
 def args_for(project: cx.Project, paths: List[Path], stub_dir: str, path: Path = None) -> List[str]:
-    """clang command-line arguments for the project (for one file, when its compiler headers differ). Powered by Claude."""
+    """clang command-line arguments for the project (for one file, when its compiler headers differ)."""
     cfg = CONFIG[project.name]
     args = ["-x", "c", f"-std={cfg['std']}", "-w", "-ferror-limit=0", "-fno-spell-checking",
             "-Wno-error", "-fms-extensions"]
@@ -90,7 +89,7 @@ def args_for(project: cx.Project, paths: List[Path], stub_dir: str, path: Path =
 
 def clang_text(project: cx.Project, path: Path) -> str:
     """What clang reads for a project file: shim() text, with drive-letter includes mapped through the project's
-    "drives" (a SUBSTed drive -> a project folder). Powered by Claude."""
+    "drives" (a SUBSTed drive -> a project folder)."""
     text = cx.shim(path.read_bytes())
     drives = CONFIG[project.name].get("drives", {})
     if drives:
@@ -106,7 +105,7 @@ def clang_text(project: cx.Project, path: Path) -> str:
 
 def _write_stub(stub_dir: str, name: str) -> bool:
     """An empty header at stub_dir/name (sub-folders made, backslashes accepted); False if it already exists or the
-    name is absolute (a stand-in cannot be found there). Powered by Claude."""
+    name is absolute (a stand-in cannot be found there)."""
     if re.match(r"^[A-Za-z]:|^[\\/]", name):
         return False
     target = Path(stub_dir) / name.replace("\\", "/")
@@ -118,7 +117,7 @@ def _write_stub(stub_dir: str, name: str) -> bool:
 
 
 def _definitions(tu, project: cx.Project, files: Set[str]) -> List[cx.Def]:
-    """Function definitions whose location is a project file, walking into extern "C" blocks. Powered by Claude."""
+    """Function definitions whose location is a project file, walking into extern "C" blocks."""
     ci = _clang()
     out, stack = [], list(tu.cursor.get_children())
     while stack:
@@ -138,7 +137,7 @@ def _definitions(tu, project: cx.Project, files: Set[str]) -> List[cx.Def]:
 def extract(project: cx.Project, paths: List[Path], report: Dict = None) -> List[cx.Def]:
     """libclang definitions for every C file of the project (one translation unit per .c / .C file; headers'
     definitions are collected from whichever unit includes them). report gets stand-in headers and fatal files.
-    Powered by Claude."""
+    """
     ci = _clang()
     index = ci.Index.create()
     files = {os.path.normcase(os.path.abspath(p)): p for p in paths}

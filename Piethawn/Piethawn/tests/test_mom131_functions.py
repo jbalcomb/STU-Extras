@@ -1,4 +1,4 @@
-"""Tests for the source-based function lists (mom131_functions, remom_functions) and the name map. Powered by Claude."""
+"""Tests for the source-based function lists (mom131_functions, remom_functions) and the name map."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ _beta   endp
 
 
 def payload():
-    """IDA layout: seg001 at 13EC:0007 (resident), stub050 at 33DC, ovr050 at 4558. Powered by Claude."""
+    """IDA layout: seg001 at 13EC:0007 (resident), stub050 at 33DC, ovr050 at 4558."""
     return {
         "segments": [
             {"name": "seg001", "start": "13EC:0007", "end": "1484:0006"},
@@ -63,17 +63,17 @@ def payload():
 
 class DefinitionTests(unittest.TestCase):
     def test_c_definitions_skip_comments_strings_structs_initializers_prototypes(self):
-        """Only real function definitions, in file order, with lines and linkage. Powered by Claude."""
+        """Only real function definitions, in file order, with lines and linkage."""
         self.assertEqual(mf.c_definitions(C_TEXT), [("First", 10, "public"), ("Second", 15, "static"), ("Third", 17, "public")])
 
     def test_asm_definitions(self):
-        """PROC lines in either case; a PROC in a comment is not one. Powered by Claude."""
+        """PROC lines in either case; a PROC in a comment is not one."""
         self.assertEqual(mf.asm_definitions(ASM_TEXT), [("Alpha", 3, "proc"), ("_beta", 6, "proc")])
 
 
 class LayoutTests(unittest.TestCase):
     def test_addresses(self):
-        """IDA and .MAP addresses, resident and overlay. Powered by Claude."""
+        """IDA and .MAP addresses, resident and overlay."""
         layout = mf.Layout(payload())
         self.assertEqual(layout.segment_for("para:13ec"), "seg001")
         self.assertEqual(layout.segment_for("para:4558"), "ovr050")
@@ -83,7 +83,7 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(layout.map_address("ovr050", 0x45580 + 0x3F8), "23DC:03F8")
 
     def test_fill_between_anchors(self):
-        """Gaps with as many definitions as procedures are filled in order. Powered by Claude."""
+        """Gaps with as many definitions as procedures are filled in order."""
         defs = [("a", 1, "public"), ("b", 2, "proc"), ("c", 3, "public"), ("d", 4, "proc"), ("e", 5, "proc")]
         procs = [{"start_ea": "1000:%04X" % (i * 16)} for i in range(6)]
         by_start = {0x10000 + i * 16: (i + 1, procs[i]) for i in range(6)}
@@ -94,7 +94,7 @@ class LayoutTests(unittest.TestCase):
 
 class ProgramRowsTests(unittest.TestCase):
     def test_rows_from_modules_and_order(self):
-        """MODULES.TSV paragraph -> IDA segment; n-th definition = n-th procedure; ids from the segment. Powered by Claude."""
+        """MODULES.TSV paragraph -> IDA segment; n-th definition = n-th procedure; ids from the segment."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "src" / "wizards").mkdir(parents=True)
@@ -114,7 +114,7 @@ class ProgramRowsTests(unittest.TestCase):
 
 class RemomAndMapTests(unittest.TestCase):
     def test_remom_rows_are_placed_by_id(self):
-        """ReMoM id -> IDA segment + ordinal; an alias names _AIL_. Powered by Claude."""
+        """ReMoM id -> IDA segment + ordinal; an alias names _AIL_."""
         index = [{"exe": "WZD", "id": "WZD o050p02", "letter": "o", "segment": 50, "proc": 2, "function": "Load_SAVE_GAM",
                   "file": "MoX/src/LOADSAVE.c", "line": 9, "evidence": "definition"},
                  {"exe": "WZD", "id": "WZD o050p09", "letter": "o", "segment": 50, "proc": 9, "function": "X",
@@ -128,7 +128,7 @@ class RemomAndMapTests(unittest.TestCase):
         self.assertEqual(rf.ida_segment_name("MGC", "s", 37, aliases), "seg037")
 
     def test_join_classes(self):
-        """same / different / remom-no-code / mom131-only / remom-only. Powered by Claude."""
+        """same / different / remom-no-code / mom131-only / remom-only."""
         def m(rid, fn):
             return {"exe": "WZD", "id": rid, "segment": "ovr050", "proc": "1", "ida_address": "4558:0000",
                     "map_address": "", "ida_name": "", "function": fn, "file": "A.C", "line": "1"}
@@ -146,7 +146,7 @@ class RemomAndMapTests(unittest.TestCase):
 
 class TwinAndMentionTests(unittest.TestCase):
     def test_mark_twins(self):
-        """The MGC id of a shared definition takes the WZD id's outcome. Powered by Claude."""
+        """The MGC id of a shared definition takes the WZD id's outcome."""
         from mom131_name_sync.compare_mom131_remom import mark_twins
 
         def rec(exe, rid, cls, line, new=""):
@@ -162,7 +162,7 @@ class TwinAndMentionTests(unittest.TestCase):
         self.assertEqual(records[1]["new_name"], "Heap_Init")
 
     def test_mention_program_rules(self):
-        """Path, nearest definition address, reconcile mention, file name. Powered by Claude."""
+        """Path, nearest definition address, reconcile mention, file name."""
         from mom131_name_sync.apply_mom131_renames import mention_program
         addresses = {"a0ec:0000": "WZD", "4358:95d5": "MGC"}
         text = '["a0ec:0000","Unit_Create",1],["4358:95d5","Unit_Create",2] plain Unit_Create here'
@@ -179,7 +179,7 @@ class TwinAndMentionTests(unittest.TestCase):
         self.assertEqual(mention_program("C.txt", far, at, at + n, addresses), "")
 
     def test_rename_doc_one_pass(self):
-        """One-meaning names by mapping, two-meaning ones per mention, no chained renames. Powered by Claude."""
+        """One-meaning names by mapping, two-meaning ones per mention, no chained renames."""
         from mom131_name_sync.apply_mom131_renames import rename_doc
         text = "A then (a0ec:0000) Unit_Create and (4358:95d5) Unit_Create and" + " " * 100 + "Unit_Create\n"
         mappings = {"WZD": {"Unit_Create": "Create_Unit", "A": "B"}, "MGC": {"Unit_Create": "Create_Unit_NewGame", "A": "B"}}
@@ -189,7 +189,7 @@ class TwinAndMentionTests(unittest.TestCase):
         self.assertEqual((count, undecided), (3, [("Unit_Create", "x.txt:1")]))
 
     def test_map_fills_from_twin(self):
-        """An MGC row of a shared definition shows the WZD id's ReMoM function, remom_via = the WZD id. Powered by Claude."""
+        """An MGC row of a shared definition shows the WZD id's ReMoM function, remom_via = the WZD id."""
         def row(exe, rid, fn, remom=""):
             return {"exe": exe, "id": rid, "mom131_function": fn, "mom131_file": "src/wizards/HEAP.C", "mom131_line": "10",
                     "remom_function": remom, "remom_file": "x.c" if remom else "", "remom_line": "1" if remom else "",
@@ -202,7 +202,7 @@ class TwinAndMentionTests(unittest.TestCase):
 
 class RemomTodoTests(unittest.TestCase):
     def test_gaps_one_per_function_skip_and_our_name(self):
-        """Twins listed once, skipped ids left out, IDA name first. Powered by Claude."""
+        """Twins listed once, skipped ids left out, IDA name first."""
         from mom131_name_sync import remom_todo
 
         def row(exe, rid, ida, fn, line, evidence="", remom=""):

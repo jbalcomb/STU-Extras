@@ -77,13 +77,13 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 
 def export_command(python: str, timeout_seconds: int) -> List[str]:
-    """Export WIZARDS function data into in/ (IDA on a work copy). Powered by Claude."""
+    """Export WIZARDS function data into in/ (IDA on a work copy)."""
     return [python, "-B", str(Path("ida_proc_data_export") / "ida55_export_function_data.py"),
             "--game", "WIZARDS", "--timeout-seconds", str(timeout_seconds), "--python", python]
 
 
 def apply_command(python: str, ida_exe: str, idb_path: Path, work_dir: Path, backup_dir: Path, log_path: Path) -> List[str]:
-    """idaw.py runs the batch IDC on a work copy of WIZARDS.idb and writes it back only if healthy. Powered by Claude."""
+    """idaw.py runs the batch IDC on a work copy of WIZARDS.idb and writes it back only if healthy."""
     return [
         python, "-B", str((REPO_ROOT / IDAW_WRAPPER).resolve()),
         "--ida-exe", ida_exe, "--work-dir", str(work_dir), "--write-back", "--backup-dir", str(backup_dir),
@@ -92,24 +92,24 @@ def apply_command(python: str, ida_exe: str, idb_path: Path, work_dir: Path, bac
 
 
 def mgc_command(python: str) -> List[str]:
-    """Carry the WZD names to MAGIC.idb with the existing WZD -> MGC rename sync. Powered by Claude."""
+    """Carry the WZD names to MAGIC.idb with the existing WZD -> MGC rename sync."""
     return [python, "-B", "run_rename_sync.py", "--python", python]
 
 
 def refresh_command(python: str, timeout_seconds: int) -> List[str]:
-    """Re-dump both IDBs (asm, inc, lst, map, function json) and re-split the ASM. Powered by Claude."""
+    """Re-dump both IDBs (asm, inc, lst, map, function json) and re-split the ASM."""
     return [python, "-B", "run_ida55_dump_and_split.py", "--timeout-seconds", str(timeout_seconds), "--python", python]
 
 
 def export_wizards(args: argparse.Namespace) -> None:
-    """Steps 1 and 6a. Powered by Claude."""
+    """Steps 1 and 6a."""
     result = run_step(export_command(args.python, args.timeout_seconds), args.dry_run, args.timeout_seconds + 120)
     if result != 0:
         raise RemomSyncError(f"WIZARDS function export failed with exit code {result}.")
 
 
 def run_compare(args: argparse.Namespace) -> dict:
-    """Step 3. Powered by Claude."""
+    """Step 3."""
     result = compare_mod.compare(REPO_ROOT / INDEX_PATH, REPO_ROOT / FUNCTIONS_JSON, REPO_ROOT / args.reconcile, REPO_ROOT / OUT_DIR)
     compare_mod.print_summary(result)
     print(f"Report: {OUT_DIR / 'remom-vs-wzd.report.md'}")
@@ -117,7 +117,7 @@ def run_compare(args: argparse.Namespace) -> dict:
 
 
 def write_idcs() -> int:
-    """Step 4: GUI and batch rename IDCs from the plan; returns the number of rename steps. Powered by Claude."""
+    """Step 4: GUI and batch rename IDCs from the plan; returns the number of rename steps."""
     renames = load_renames(REPO_ROOT / PLAN)
     (REPO_ROOT / GUI_IDC).write_text(render_idc(renames, batch=False, label=LABEL), encoding="utf-8")
     (REPO_ROOT / BATCH_IDC).write_text(render_idc(renames, batch=True, label=LABEL), encoding="utf-8")
@@ -126,7 +126,7 @@ def write_idcs() -> int:
 
 
 def apply_renames(args: argparse.Namespace, stamp: str) -> None:
-    """Step 5: run the batch IDC on a work copy of WIZARDS.idb with write-back, then check the IDA log. Powered by Claude."""
+    """Step 5: run the batch IDC on a work copy of WIZARDS.idb with write-back, then check the IDA log."""
     idb_dir = Path(args.idb_dir)
     work_dir = REPO_ROOT / WORK_ROOT / f"WIZARDS-remom-rename-{stamp}"
     log_path = REPO_ROOT / LOG_DIR / f"WIZARDS-remom-rename-{stamp}.ida.log"

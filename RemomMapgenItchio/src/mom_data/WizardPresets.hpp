@@ -1,7 +1,6 @@
 #pragma once
 // Constexpr preset wizard data from Master of Magic's 14 original wizards.
 // Source: NewGame.c:469-485, NewGame.h:58-68
-// Powered by Claude.
 
 #include "MomConstants.hpp"
 #include "MomEntities.hpp"
@@ -12,7 +11,6 @@
 namespace mom {
 
 // Retort indices matching the boolean fields in the Wizard struct.
-// Powered by Claude.
 enum RetortIndex : int {
     RETORT_NONE            = -1,
     RETORT_ALCHEMY         = 0,
@@ -37,7 +35,6 @@ enum RetortIndex : int {
 };
 
 // Preset wizard configuration. Editor-only, not a packed struct.
-// Powered by Claude.
 struct WizardPreset {
     const char* name;
     int16_t life;
@@ -51,7 +48,6 @@ struct WizardPreset {
 
 // 14 presets from the original game (NewGame.c:469-485).
 // Field order: {name, life, sorcery, nature, death, chaos, retort, race}
-// Powered by Claude.
 constexpr int NUM_WIZARD_PRESETS = 14;
 
 inline const WizardPreset WIZARD_PRESETS[NUM_WIZARD_PRESETS] = {
@@ -74,7 +70,6 @@ inline const WizardPreset WIZARD_PRESETS[NUM_WIZARD_PRESETS] = {
 };
 
 // Clear all 18 retort boolean fields in a Wizard struct.
-// Powered by Claude.
 inline void clear_retorts(Wizard& wiz) {
     wiz.alchemy = 0;
     wiz.warlord = 0;
@@ -97,7 +92,6 @@ inline void clear_retorts(Wizard& wiz) {
 }
 
 // Set a single retort by index. Must call clear_retorts() first.
-// Powered by Claude.
 inline void set_retort(Wizard& wiz, int retort_index) {
     switch (retort_index) {
         case RETORT_ALCHEMY:        wiz.alchemy = 1; break;
@@ -125,7 +119,6 @@ inline void set_retort(Wizard& wiz, int retort_index) {
 // Apply a preset to a Wizard struct at a given slot index.
 // Maps preset fields to Wizard struct fields using verified field mapping:
 //   spellranks[0]=Nature, [1]=Sorcery, [2]=Chaos, [3]=Life, [4]=Death
-// Powered by Claude.
 inline void apply_preset(Wizard& wiz, int slot_idx, const WizardPreset& preset) {
     // Name
     std::memset(wiz.name, 0, LEN_WIZARD_NAME);
@@ -153,7 +146,6 @@ inline void apply_preset(Wizard& wiz, int slot_idx, const WizardPreset& preset) 
 }
 
 // Read a retort boolean by index from a Wizard struct.
-// Powered by Claude.
 inline int8_t get_retort(const Wizard& wiz, int retort_index) {
     switch (retort_index) {
         case RETORT_ALCHEMY:        return wiz.alchemy;
@@ -182,7 +174,6 @@ inline int8_t get_retort(const Wizard& wiz, int retort_index) {
 // 2-pick: Warlord, Infernal Power, Divine Power, Channeler, Famous
 // 3-pick: Myrran
 // All others: 1-pick
-// Powered by Claude.
 inline int retort_cost(int retort_index) {
     switch (retort_index) {
         case RETORT_WARLORD:        return 2;
@@ -196,7 +187,6 @@ inline int retort_cost(int retort_index) {
 }
 
 // Calculate total picks used by a wizard (spell books + retort costs).
-// Powered by Claude.
 inline int calc_picks_used(const Wizard& wiz) {
     int total = 0;
     for (int i = 0; i < 5; ++i)
@@ -209,7 +199,6 @@ inline int calc_picks_used(const Wizard& wiz) {
 }
 
 // Calculate remaining picks (11-pick budget minus used).
-// Powered by Claude.
 inline int calc_picks_remaining(const Wizard& wiz) {
     return 11 - calc_picks_used(wiz);
 }

@@ -1,4 +1,4 @@
-"""Tests for the ReMoM -> WIZARDS.idb name sync: snapshot, comparison, validation and reconciliation. Powered by Claude."""
+"""Tests for the ReMoM -> WIZARDS.idb name sync: snapshot, comparison, validation and reconciliation."""
 
 from __future__ import annotations
 
@@ -14,13 +14,13 @@ from remom_name_sync import remom_index
 
 
 def write(path: Path, text: str) -> None:
-    """Write a test file, creating folders. Powered by Claude."""
+    """Write a test file, creating folders."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
 
 
 def ida_payload(functions):
-    """A minimal function-dump JSON payload: functions = [(segment, start_ea, name)]. Powered by Claude."""
+    """A minimal function-dump JSON payload: functions = [(segment, start_ea, name)]."""
     return {
         "meta": {"idb_path": "C:/ida/WIZARDS.idb"},
         "functions": [
@@ -30,7 +30,7 @@ def ida_payload(functions):
 
 
 def index_row(remom_id, function, evidence="definition", file="MoM/src/X.c", line=1):
-    """One remom_index row for a WZD id like 'o076p01'. Powered by Claude."""
+    """One remom_index row for a WZD id like 'o076p01'."""
     letter, rest = remom_id[0], remom_id[1:]
     segment, proc = rest.split("p")
     return {"exe": "WZD", "id": f"WZD {letter}{int(segment):03d}p{int(proc):02d}", "letter": letter,
@@ -39,7 +39,7 @@ def index_row(remom_id, function, evidence="definition", file="MoM/src/X.c", lin
 
 
 def run_classify(functions, rows, reconcile=None):
-    """classify + order_renames on in-memory data; returns (records by id, plan). Powered by Claude."""
+    """classify + order_renames on in-memory data; returns (records by id, plan)."""
     reconcile = reconcile or {"segment_aliases": {}, "entries": {}}
     ida = cmp.ida_procedures(ida_payload(functions), reconcile["segment_aliases"])
     records = cmp.classify(rows, ida, reconcile)
@@ -80,7 +80,7 @@ class RemomIndexTests(unittest.TestCase):
 
     def test_tag_is_for_the_signature_directly_below(self) -> None:
         """Comments, doc blocks, '/* HACK */' and multi-line signatures are fine between tag and code; code or data
-        first makes the tag bind nothing (Check_Cost is not o147p01); '// === // WZD ...'; a mistyped id. Powered by Claude."""
+        first makes the tag bind nothing (Check_Cost is not o147p01); '// === // WZD ...'; a mistyped id."""
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             doc = ["/*", "; notes"] + ["; more"] * 80 + ["*/"]
@@ -105,7 +105,7 @@ class RemomIndexTests(unittest.TestCase):
 
     def test_tags_in_c_and_h_must_agree(self) -> None:
         """The Fields.c/Fields.h case: s36p08/s36p09 on swapped prototypes vs. definitions is a conflict; an area tag
-        whose id binds through another tag is reported as misplaced. Powered by Claude."""
+        whose id binds through another tag is reported as misplaced."""
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             write(root / "MoX" / "src" / "Fields.c", "\n".join([
@@ -127,7 +127,7 @@ class RemomIndexTests(unittest.TestCase):
 
     def test_consecutive_tags_are_a_list(self) -> None:
         """The Mouse.h case: an index table of '// WZD s35p30 ...' lines over a note and a prototype tags nothing;
-        a 2nd tag of one EXE after a note still replaces the 1st. Powered by Claude."""
+        a 2nd tag of one EXE after a note still replaces the 1st."""
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             write(root / "MoX" / "src" / "Mouse.h", "\n".join([
@@ -144,7 +144,7 @@ class RemomIndexTests(unittest.TestCase):
 
     def test_twice_claimed_function_points_at_the_tags(self) -> None:
         """The EMS.h case: '// s13p16' lacks WZD, so '// WZD s13p15' falls through to the prototype. The row points at
-        the tag (EMS.h), and the bare id is reported as mistyped. Powered by Claude."""
+        the tag (EMS.h), and the bare id is reported as mistyped."""
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             write(root / "MoX" / "src" / "EMS.c", "\n".join([
@@ -161,7 +161,7 @@ class RemomIndexTests(unittest.TestCase):
 
     def test_stacked_wzd_and_mgc_ids_share_the_function(self) -> None:
         """The LOADER.c case: '// MGC s001p07' over '// WZD o52p15' over a note and the function; a 2nd id of one EXE
-        replaces the 1st; two of one EXE on consecutive lines are a list and bind nothing. Powered by Claude."""
+        replaces the 1st; two of one EXE on consecutive lines are a list and bind nothing."""
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             write(root / "MoM" / "src" / "L.c", "\n".join([
@@ -189,7 +189,7 @@ class RemomIndexTests(unittest.TestCase):
         self.assertEqual(got["WZD o052p21"], ("", "comment"))
 
     def test_ids_and_code_inside_block_comments_are_ignored(self) -> None:
-        """The FLIC_Draw.c case: a note pastes '// WZD s33p07' and a header inside /* */. Powered by Claude."""
+        """The FLIC_Draw.c case: a note pastes '// WZD s33p07' and a header inside /* */."""
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             write(root / "MoX" / "src" / "F.c", "\n".join([

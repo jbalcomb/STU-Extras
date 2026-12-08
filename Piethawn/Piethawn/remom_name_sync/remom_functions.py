@@ -38,7 +38,7 @@ COLUMNS = ["exe", "id", "segment", "proc", "function", "file", "line", "evidence
 
 
 def ida_segment_name(exe: str, letter: str, number: int, aliases: Dict[str, str]) -> str:
-    """The IDA segment an id's segment part names. Powered by Claude."""
+    """The IDA segment an id's segment part names."""
     wanted = "%s%03d" % (letter, number)
     for name, alias in aliases.get(exe, {}).items():
         if alias == wanted:
@@ -47,7 +47,7 @@ def ida_segment_name(exe: str, letter: str, number: int, aliases: Dict[str, str]
 
 
 def place_rows(index: List[Dict], layouts: Dict[str, Layout], aliases: Dict[str, str]) -> List[Dict]:
-    """remom_index rows -> remom_functions rows. Powered by Claude."""
+    """remom_index rows -> remom_functions rows."""
     rows = []
     for r in index:
         exe = r["exe"]
@@ -73,7 +73,7 @@ def place_rows(index: List[Dict], layouts: Dict[str, Layout], aliases: Dict[str,
 
 
 def take_snapshot(remom: str, out_path: Path, repo_root: Path) -> List[Dict]:
-    """Scan ReMoM, place each id, write remom_functions.tsv + manifest; return the rows. Powered by Claude."""
+    """Scan ReMoM, place each id, write remom_functions.tsv + manifest; return the rows."""
     aliases = load_aliases(repo_root / "remom_name_sync" / "reconcile.json")
     layouts, exports = {}, {}
     for exe, (_, functions_rel, _) in GAMES.items():
@@ -91,7 +91,7 @@ def take_snapshot(remom: str, out_path: Path, repo_root: Path) -> List[Dict]:
 
 
 def main(argv=None) -> int:
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     p = argparse.ArgumentParser(description="Every ReMoM function with a procedure id, with its IDA / .MAP place.")
     p.add_argument("--remom", default=DEFAULT_REMOM, help=f"ReMoM checkout. Default: {DEFAULT_REMOM}")
     p.add_argument("--out", type=Path, default=DEFAULT_OUT)

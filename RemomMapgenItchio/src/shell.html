@@ -3,7 +3,6 @@
   Emscripten HTML shell template for MoM Scenario Editor.
   Custom dark-themed page with centered canvas, loading progress bar,
   WASM feature detection, and itch.io-friendly viewport.
-  Powered by Claude.
 -->
 <html lang="en">
 <head>
@@ -27,7 +26,7 @@
             overflow: hidden;
         }
 
-        /* Canvas fills the entire viewport. Powered by Claude. */
+        /* Canvas fills the entire viewport. */
         #canvas-container {
             position: absolute;
             top: 0;
@@ -39,7 +38,7 @@
         canvas#canvas {
             display: block;
             background-color: #0f0f23;
-            /* Size managed by resizeCanvas() — no CSS scaling. Powered by Claude. */
+            /* Size managed by resizeCanvas() — no CSS scaling. */
         }
 
         /* Loading overlay with progress bar. */
@@ -143,7 +142,7 @@
         </div>
     </div>
 
-    <!-- Warning banner shown if browser zoom is not 100%. Powered by Claude. -->
+    <!-- Warning banner shown if browser zoom is not 100%. -->
     <div id="zoom-warning" style="display:none;position:fixed;top:0;left:0;right:0;background:#cc6600;color:#fff;text-align:center;padding:8px;font:14px sans-serif;z-index:300;cursor:pointer;"
          onclick="this.style.display='none'">
         Browser zoom is not 100%. Press <strong>Ctrl+0</strong> to reset for the best experience. (Click to dismiss)
@@ -165,7 +164,6 @@
 
     <script>
         // WASM feature detection — show error and hide canvas if unsupported.
-        // Powered by Claude.
         if (typeof WebAssembly === 'undefined' ||
             typeof WebAssembly.instantiate !== 'function') {
             document.getElementById('error-overlay').classList.add('visible');
@@ -174,7 +172,6 @@
         }
 
         // Show warning banner if browser zoom is not 100%.
-        // Powered by Claude.
         if (window.devicePixelRatio && Math.abs(window.devicePixelRatio - 1) > 0.01) {
             document.getElementById('zoom-warning').style.display = 'block';
         }
@@ -183,7 +180,6 @@
         // display to CSS-pixel resolution. This gives a 1:1 pixel mapping so
         // UI elements render at their intended size.
         // Called before Emscripten init and on window resize.
-        // Powered by Claude.
         function resizeCanvas() {
             var c = document.getElementById('canvas');
             var dpr = window.devicePixelRatio || 1;
@@ -205,7 +201,6 @@
 
         // Remote log capture — batches printf/console output and POSTs
         // to /api/log so the dev server can write it to a file.
-        // Powered by Claude.
         var _logBuffer = [];
         var _logTimer = null;
         function _flushLogs() {
@@ -231,19 +226,16 @@
         }
 
         // Emscripten Module configuration.
-        // Powered by Claude.
         var Module = {
             canvas: (function() {
                 return document.getElementById('canvas');
             })(),
 
             // Capture printf output for remote logging.
-            // Powered by Claude.
             print: _capturePrint,
             printErr: _capturePrint,
 
             // Update loading progress bar.
-            // Powered by Claude.
             setStatus: function(text) {
                 var statusEl = document.getElementById('loading-status');
                 if (statusEl) {
@@ -277,10 +269,9 @@
             },
 
             // Log total memory usage on start.
-            // Powered by Claude.
             onRuntimeInitialized: function() {
                 console.log('MoM Scenario Editor WASM runtime initialized.');
-                // DEBUG: log canvas and container dimensions. Powered by Claude.
+                // DEBUG: log canvas and container dimensions.
                 var c = document.getElementById('canvas');
                 var ct = document.getElementById('canvas-container');
                 console.log('[DEBUG] canvas element: ' + c.width + 'x' + c.height +

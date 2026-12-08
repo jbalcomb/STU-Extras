@@ -1,6 +1,5 @@
 // Minimap widget rendering and click handling.
 // Shows both Arcanus and Myrror planes side-by-side with terrain colors.
-// Powered by Claude.
 
 #include "ui/Minimap.hpp"
 #include "renderer/UIRenderer.hpp"
@@ -11,7 +10,6 @@ namespace mom {
 
 // Render the minimap at the given position and size.
 // Draws both planes side-by-side with terrain colors sampled from the world.
-// Powered by Claude.
 void Minimap::render(Renderer& renderer, const EditorState& state,
                      const Scenario& scenario,
                      int x, int y, int w, int h) {
@@ -27,7 +25,6 @@ void Minimap::render(Renderer& renderer, const EditorState& state,
         float sy_scale = static_cast<float>(h) / WORLD_HEIGHT;
 
         // Sample every few tiles for minimap.
-        // Powered by Claude.
         int step_x = WORLD_WIDTH / half_w + 1;
         int step_y = WORLD_HEIGHT / h + 1;
         if (step_x < 1) step_x = 1;
@@ -51,7 +48,6 @@ void Minimap::render(Renderer& renderer, const EditorState& state,
         }
 
         // Highlight the active plane with a yellow outline.
-        // Powered by Claude.
         if (p == state.current_plane) {
             renderer.draw_rect_outline(mx, my, half_w, h, 255, 255, 0);
         } else {
@@ -63,7 +59,6 @@ void Minimap::render(Renderer& renderer, const EditorState& state,
 // Handle a mouse click within the minimap area.
 // Determines which plane and world coordinate was clicked, then updates the
 // camera offset to center on that location. Returns true if consumed.
-// Powered by Claude.
 bool Minimap::handle_click(int mx, int my, Camera& camera,
                            EditorState& state, const Scenario& scenario,
                            int minimap_x, int minimap_y,
@@ -81,7 +76,6 @@ bool Minimap::handle_click(int mx, int my, Camera& camera,
 
         if (mx >= plane_x && mx < plane_x + half_w) {
             // Compute world coordinates from the click position within this plane.
-            // Powered by Claude.
             float sx_scale = static_cast<float>(half_w) / WORLD_WIDTH;
             float sy_scale = static_cast<float>(minimap_h) / WORLD_HEIGHT;
 
@@ -98,7 +92,6 @@ bool Minimap::handle_click(int mx, int my, Camera& camera,
             state.current_plane = p;
 
             // Center the camera on the clicked world tile.
-            // Powered by Claude.
             camera.offset_x = static_cast<float>(wx * camera.tile_w());
             camera.offset_y = static_cast<float>(wy * camera.tile_h());
 

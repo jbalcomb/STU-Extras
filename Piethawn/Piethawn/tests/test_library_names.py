@@ -8,10 +8,9 @@ from library_names import rtl_source, tlink_map
 
 
 class LibraryNameTests(unittest.TestCase):
-    """Part 0: the compiler's names for library functions. Powered by Claude."""
+    """Part 0: the compiler's names for library functions."""
 
     def test_map_pieces_publics_and_code_segments(self) -> None:
-        """Powered by Claude."""
         text = (" Start  Stop   Length Name               Class\n\n"
                 " 00000H 03EC6H 03EC7H _TEXT              CODE\n"
                 " 26AA0H 2FFFFH 09560H _DATA              DATA\n\n"
@@ -32,8 +31,7 @@ class LibraryNameTests(unittest.TestCase):
         self.assertFalse(tlink_map.is_library_module("game.c"))
 
     def test_source_names(self) -> None:
-        """cdecl loses one underscore, pascal gets the declared case, asm aliases: first label wins.
-        Powered by Claude."""
+        """cdecl loses one underscore, pascal gets the declared case, asm aliases: first label wins."""
         with tempfile.TemporaryDirectory() as d:
             src = Path(d)
             (src / "IS.C").write_text("int isascii(int c) { return c < 128; }\nint _dos_findnext(void *f);\n")
@@ -49,7 +47,6 @@ class LibraryNameTests(unittest.TestCase):
         self.assertEqual(idx.entry, "STARTX")
 
     def test_part_b_leaves_library_functions_alone(self) -> None:
-        """Powered by Claude."""
         from unittest import mock
         from remom_name_sync import compare_remom_wzd as cmp
         records = [{"class": "rename", "start_ea": "1000:0805", "ida_name": "isascii", "new_name": "UU_isascii"},
@@ -60,7 +57,7 @@ class LibraryNameTests(unittest.TestCase):
         self.assertEqual([r["class"] for r in records], ["library", "rename", "rename"])
 
     def test_part_b_leaves_moo2_names_alone(self) -> None:
-        """Name rule 2: a function with a MoO2 debug-symbol name is not renamed to ReMoM's name. Powered by Claude."""
+        """Name rule 2: a function with a MoO2 debug-symbol name is not renamed to ReMoM's name."""
         from unittest import mock
         from remom_name_sync import compare_remom_wzd as cmp
         records = [{"class": "rename", "start_ea": "1000:A6F5", "ida_name": "PSTRM", "new_name": "ST_PSTRM"},
@@ -72,7 +69,6 @@ class LibraryNameTests(unittest.TestCase):
         self.assertEqual([r["class"] for r in records], ["moo2", "same", "rename"])
 
     def test_moo2_table_reads_match_rows_only(self) -> None:
-        """Powered by Claude."""
         from unittest import mock
         from library_names import protect
         with tempfile.TemporaryDirectory() as d:

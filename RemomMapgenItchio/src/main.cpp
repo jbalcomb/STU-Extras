@@ -1,6 +1,5 @@
 // MoM Community Scenario Editor -- main entry point.
 // SDL2 application with map editor, tool palette, and properties panel.
-// Powered by Claude.
 
 #include "renderer/Renderer.hpp"
 #include "renderer/MapRenderer.hpp"
@@ -35,7 +34,6 @@
 using namespace mom;
 
 // Generate a new map from params, wrapped in an undo command.
-// Powered by Claude.
 static void do_generate_map(EditorState& state, Scenario& scenario, UndoStack& undo) {
     // Capture the entire world state for undo.
     MomWorld before = scenario.world;
@@ -53,7 +51,6 @@ static void do_generate_map(EditorState& state, Scenario& scenario, UndoStack& u
 }
 
 // Generate all 6 wizard profiles from preset data, wrapped in an undo command.
-// Powered by Claude.
 static void do_generate_wizards(EditorState& state, Scenario& scenario, UndoStack& undo) {
     // Capture all 6 wizard structs for undo.
     Wizard before[NUM_PLAYERS];
@@ -80,7 +77,6 @@ static void do_generate_wizards(EditorState& state, Scenario& scenario, UndoStac
 }
 
 // Generate a single wizard profile from preset data, wrapped in an undo command.
-// Powered by Claude.
 static void do_generate_wizard(EditorState& state, Scenario& scenario, UndoStack& undo, int idx) {
     Wizard before = scenario.wizards[idx];
 
@@ -100,7 +96,6 @@ static void do_generate_wizard(EditorState& state, Scenario& scenario, UndoStack
 // Export the current scenario as a .GAM binary file with status feedback.
 // Updates entity counts, serializes, saves via platform dialog, and shows
 // a status message with entity summary and any warnings.
-// Powered by Claude.
 static void do_export_gam(EditorState& state, Scenario& scenario) {
     // Update entity counts before export.
     int city_count = scenario.count_active_cities();
@@ -113,7 +108,6 @@ static void do_export_gam(EditorState& state, Scenario& scenario) {
     scenario.game_data.Total_Wizards = static_cast<uint16_t>(wiz_count > 1 ? wiz_count : 1);
 
     // Log entity state before export for diagnostics.
-    // Powered by Claude.
     printf("[export] %d wizards, %d cities, %d units\n",
            wiz_count, city_count, unit_count);
     for (int i = 0; i < NUM_TOWERS; ++i) {
@@ -135,7 +129,6 @@ static void do_export_gam(EditorState& state, Scenario& scenario) {
     }
 
     // Smooth terrain on a temporary copy before export.
-    // Powered by Claude.
     Scenario export_sc = scenario;
     int smoothed = smooth_terrain_for_export(export_sc, scenario);
     if (smoothed > 0) {
@@ -163,7 +156,6 @@ static void do_export_gam(EditorState& state, Scenario& scenario) {
 }
 
 // Apply the current editor tool at the cursor position.
-// Powered by Claude.
 static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) {
     int wx = state.cursor_wx;
     int wy = state.cursor_wy;
@@ -186,7 +178,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
             undo.execute(std::move(cmd));
 
             // Revalidate edited tile and cardinal neighbors.
-            // Powered by Claude.
             {
                 auto& v = state.violations;
                 auto remove_at = [&v](int p, int tx, int ty) {
@@ -299,7 +290,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
         }
         case EditorTool::PLACE_NODE: {
             // Find first inactive node slot (owner_idx <= -1 means empty).
-            // Powered by Claude.
             for (int i = 0; i < NUM_NODES; ++i) {
                 if (scenario.nodes[i].owner_idx <= -1) {
                     int idx = i;
@@ -337,7 +327,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
         }
         case EditorTool::PLACE_TOWER: {
             // Find first inactive tower slot (owner_idx <= -1 means empty).
-            // Powered by Claude.
             for (int i = 0; i < NUM_TOWERS; ++i) {
                 auto& t = scenario.towers[i];
                 if (t.owner_idx <= -1) {
@@ -367,7 +356,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
             // Find first inactive fortress slot (active==0 means empty).
             // Fortress index == wizard index (1:1 mapping).
             // Auto-activates the corresponding wizard if inactive.
-            // Powered by Claude.
             for (int i = 0; i < NUM_FORTRESSES; ++i) {
                 auto& f = scenario.fortresses[i];
                 if (f.active == 0) {
@@ -382,7 +370,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                             ft.wp = static_cast<int8_t>(plane);
                             ft.active = 1;
                             // Auto-activate wizard stub if not already active.
-                            // Powered by Claude.
                             if (wiz_was_inactive) {
                                 std::snprintf(scenario.wizards[idx].name,
                                               LEN_WIZARD_NAME, "Wizard %d", idx);
@@ -395,7 +382,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                         [&scenario, idx, wiz_backup]() {
                             scenario.fortresses[idx] = Fortress{};
                             // Restore wizard to previous state on undo.
-                            // Powered by Claude.
                             scenario.wizards[idx] = wiz_backup;
                         }
                     );
@@ -413,7 +399,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
         }
         case EditorTool::PLACE_LAIR: {
             // Find first inactive lair slot (Intact <= -1 means empty).
-            // Powered by Claude.
             for (int i = 0; i < NUM_LAIRS; ++i) {
                 auto& l = scenario.lairs[i];
                 if (l.Intact <= -1) {
@@ -444,7 +429,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
         }
         case EditorTool::ERASE: {
             // Erase any entity at cursor position.
-            // Powered by Claude.
             for (int i = 0; i < NUM_CITIES; ++i) {
                 auto& c = scenario.cities[i];
                 if (c.is_active() && c.wx == wx && c.wy == wy && c.wp == plane) {
@@ -472,7 +456,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Erase nodes at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_NODES; ++i) {
                 auto& n = scenario.nodes[i];
                 if (!(n.owner_idx <= -1) && n.wx == wx && n.wy == wy && n.wp == plane) {
@@ -493,7 +476,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Erase towers at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_TOWERS; ++i) {
                 auto& t = scenario.towers[i];
                 if (!(t.owner_idx <= -1) && t.wx == wx && t.wy == wy) {
@@ -513,7 +495,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Erase fortresses at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_FORTRESSES; ++i) {
                 auto& f = scenario.fortresses[i];
                 if (f.active != 0 && f.wx == wx && f.wy == wy && f.wp == plane) {
@@ -528,7 +509,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Erase lairs at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_LAIRS; ++i) {
                 auto& l = scenario.lairs[i];
                 if (!(l.Intact <= -1) && l.wx == wx && l.wy == wy && l.wp == plane) {
@@ -553,7 +533,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
         case EditorTool::SELECT: {
             state.deselect();
             // Select city at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_CITIES; ++i) {
                 auto& c = scenario.cities[i];
                 if (c.is_active() && c.wx == wx && c.wy == wy && c.wp == plane) {
@@ -562,7 +541,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Select unit at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_UNITS; ++i) {
                 auto& u = scenario.units[i];
                 if (u.is_active() && u.wx == wx && u.wy == wy && u.wp == plane) {
@@ -571,7 +549,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Select node at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_NODES; ++i) {
                 auto& n = scenario.nodes[i];
                 if (!(n.owner_idx <= -1) && n.wx == wx && n.wy == wy && n.wp == plane) {
@@ -580,7 +557,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Select tower at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_TOWERS; ++i) {
                 auto& t = scenario.towers[i];
                 if (!(t.owner_idx <= -1) && t.wx == wx && t.wy == wy) {
@@ -589,7 +565,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Select fortress at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_FORTRESSES; ++i) {
                 auto& f = scenario.fortresses[i];
                 if (f.active != 0 && f.wx == wx && f.wy == wy && f.wp == plane) {
@@ -598,7 +573,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
                 }
             }
             // Select lair at cursor.
-            // Powered by Claude.
             for (int i = 0; i < NUM_LAIRS; ++i) {
                 auto& l = scenario.lairs[i];
                 if (!(l.Intact <= -1) && l.wx == wx && l.wy == wy && l.wp == plane) {
@@ -614,7 +588,6 @@ static void apply_tool(EditorState& state, Scenario& scenario, UndoStack& undo) 
 }
 
 // Application state struct for Emscripten main loop callback.
-// Powered by Claude.
 struct AppState {
     Renderer renderer;
     Scenario scenario;
@@ -649,9 +622,8 @@ int main(int, char**) {
     }
 
     // Log renderer info for WASM builds to aid diagnostics.
-    // Powered by Claude.
 #ifdef __EMSCRIPTEN__
-    // Build timestamp for diagnostics. Powered by Claude.
+    // Build timestamp for diagnostics.
     {
         // __DATE__ = "Mar  9 2026", __TIME__ = "14:30:05"
         // Convert to ISO 8601: 2026-03-09T14:30:05Z
@@ -720,7 +692,6 @@ int main(int, char**) {
 }
 
 // One iteration of the main event/render loop.
-// Powered by Claude.
 static void main_loop_iteration(void* arg) {
     AppState& a = *static_cast<AppState*>(arg);
     auto& renderer = a.renderer;
@@ -738,13 +709,11 @@ static void main_loop_iteration(void* arg) {
     auto& prev_mouse_y = a.prev_mouse_y;
 
         // Calculate frame delta time for status timer.
-        // Powered by Claude.
         Uint32 now_tick = SDL_GetTicks();
         float dt = (now_tick - a.last_tick) / 1000.0f;
         a.last_tick = now_tick;
 
         // Decrement status message timer.
-        // Powered by Claude.
         if (editor_state.status_timer > 0.0f) {
             editor_state.status_timer -= dt;
             if (editor_state.status_timer <= 0.0f) {
@@ -780,7 +749,6 @@ static void main_loop_iteration(void* arg) {
                         undo_stack.redo();
                     } else if (ctrl && key.sym == SDLK_s) {
                         // Save scenario via platform file dialog.
-                        // Powered by Claude.
                         auto buf = serialize_scenario(scenario);
                         if (!buf.empty()) {
                             platform::save_file("scenario.mom_scenario",
@@ -790,17 +758,14 @@ static void main_loop_iteration(void* arg) {
                         }
                     } else if (ctrl && key.sym == SDLK_o) {
                         // Load scenario via platform file dialog.
-                        // Powered by Claude.
                         std::vector<uint8_t> buf;
                         if (platform::load_file("MoM Scenario Files",
                                                 "*.mom_scenario", buf)) {
                             if (deserialize_scenario(buf, scenario)) {
                                 // Clear undo stack after loading a new scenario.
-                                // Powered by Claude.
                                 undo_stack.clear();
 
                                 // Revalidate smoothing violations for both planes.
-                                // Powered by Claude.
                                 editor_state.violations.clear();
                                 for (int p = 0; p < NUM_PLANES; ++p) {
                                     auto pv = SmoothingValidator::validate_plane(
@@ -815,13 +780,11 @@ static void main_loop_iteration(void* arg) {
                         do_generate_map(editor_state, scenario, undo_stack);
                     } else if (ctrl && key.sym == SDLK_e) {
                         // Export .GAM via shared helper (Ctrl+E shortcut).
-                        // Powered by Claude.
                         do_export_gam(editor_state, scenario);
                     }
                     // Import an external .GAM save file (Ctrl+I).
                     // Reads the binary save via file dialog, populates the scenario,
                     // and clears undo history.
-                    // Powered by Claude.
                     else if (ctrl && key.sym == SDLK_i) {
                         std::vector<uint8_t> gam_data;
                         if (platform::load_file("GAM Save Files", "*.GAM", gam_data)) {
@@ -831,7 +794,6 @@ static void main_loop_iteration(void* arg) {
                                 editor_state.set_status("Imported .GAM save file");
 
                                 // Revalidate smoothing violations after import.
-                                // Powered by Claude.
                                 editor_state.violations.clear();
                                 for (int p = 0; p < NUM_PLANES; ++p) {
                                     auto pv = SmoothingValidator::validate_plane(
@@ -846,7 +808,6 @@ static void main_loop_iteration(void* arg) {
                         }
                     }
                     // Toggle smoothing violation overlay.
-                    // Powered by Claude.
                     else if (key.sym == SDLK_v) {
                         editor_state.show_all_violations = !editor_state.show_all_violations;
                     }
@@ -871,7 +832,7 @@ static void main_loop_iteration(void* arg) {
 
                         // Check minimap click in the properties panel.
                         // Clicking a minimap while the wizard editor is open
-                        // closes it so the map becomes active. Powered by Claude.
+                        // closes it so the map becomes active.
                         if (props_panel.handle_minimap_click(
                                 mx, my, renderer.camera, editor_state, scenario,
                                 renderer.window_width(), renderer.window_height())) {
@@ -882,7 +843,6 @@ static void main_loop_iteration(void* arg) {
                         }
 
                         // Check properties panel click for interactive editing.
-                        // Powered by Claude.
                         {
                             int props_x = renderer.window_width() - PropertiesPanel::WIDTH;
                             if (mx >= props_x) {
@@ -892,7 +852,6 @@ static void main_loop_iteration(void* arg) {
                         }
 
                         // Check game options panel when SETTINGS tool is active.
-                        // Powered by Claude.
                         if (editor_state.tool == EditorTool::SETTINGS) {
                             if (game_options_panel.handle_click(mx, my, editor_state, scenario, undo_stack)) {
                                 break;
@@ -900,7 +859,6 @@ static void main_loop_iteration(void* arg) {
                         }
 
                         // Check wizard panel when WIZARDS tool is active.
-                        // Powered by Claude.
                         if (editor_state.tool == EditorTool::WIZARDS) {
                             if (wizard_panel.handle_click(mx, my, editor_state, scenario, undo_stack, renderer.window_width(), renderer.window_height())) {
                                 break;
@@ -916,7 +874,7 @@ static void main_loop_iteration(void* arg) {
                                 editor_state.cursor_wx, editor_state.cursor_wy);
 
                             // Double-click on a fortress opens the wizard editor
-                            // for that fortress's wizard. Powered by Claude.
+                            // for that fortress's wizard.
                             if (event.button.clicks >= 2) {
                                 int cwx = editor_state.cursor_wx;
                                 int cwy = editor_state.cursor_wy;
@@ -961,7 +919,6 @@ static void main_loop_iteration(void* arg) {
                         // Drag-painting with pixel-space interpolation to fill gaps.
                         // Walk the pixel line from previous mouse position to current,
                         // converting each sample to tile coords and painting new tiles.
-                        // Powered by Claude.
                         if (mouse_down && (editor_state.tool == EditorTool::PAINT_TERRAIN ||
                                            editor_state.tool == EditorTool::PAINT_SPECIAL ||
                                            editor_state.tool == EditorTool::PAINT_FLAGS ||
@@ -969,7 +926,6 @@ static void main_loop_iteration(void* arg) {
                             if (prev_mouse_x >= 0 && prev_mouse_y >= 0 &&
                                 (prev_mouse_x != mx || prev_mouse_y != my)) {
                                 // Bresenham in pixel space from prev mouse to current mouse.
-                                // Powered by Claude.
                                 int px0 = prev_mouse_x, py0 = prev_mouse_y;
                                 int px1 = mx, py1 = my;
                                 int dx = std::abs(px1 - px0);
@@ -996,7 +952,6 @@ static void main_loop_iteration(void* arg) {
                                     if (e2 <= dx) { err += dx; py0 += sy; }
                                 }
                                 // Restore cursor to final position.
-                                // Powered by Claude.
                                 renderer.camera.screen_to_world(
                                     mx, my, vp_x, 0,
                                     editor_state.cursor_wx, editor_state.cursor_wy);
@@ -1022,7 +977,6 @@ static void main_loop_iteration(void* arg) {
                 case SDL_MOUSEWHEEL: {
                     float old_zoom = renderer.camera.zoom;
                     // Zoom in 10% increments (additive) for predictable steps.
-                    // Powered by Claude.
                     if (event.wheel.y > 0) {
                         renderer.camera.zoom += 0.1f;
                         if (renderer.camera.zoom > 5.0f) renderer.camera.zoom = 5.0f;
@@ -1030,13 +984,11 @@ static void main_loop_iteration(void* arg) {
                         renderer.camera.zoom -= 0.1f;
                     }
                     // Clamp minimum zoom so map width fills the viewport.
-                    // Powered by Claude.
                     int zvp_w = renderer.window_width() - ToolPanel::WIDTH - PropertiesPanel::WIDTH;
                     float min_zoom = static_cast<float>(zvp_w) /
                                      (WORLD_WIDTH * renderer.camera.tile_size);
                     if (renderer.camera.zoom < min_zoom) renderer.camera.zoom = min_zoom;
                     // Adjust scroll to zoom toward mouse position.
-                    // Powered by Claude.
                     int mx, my;
                     SDL_GetMouseState(&mx, &my);
                     float scale = renderer.camera.zoom / old_zoom;
@@ -1048,13 +1000,11 @@ static void main_loop_iteration(void* arg) {
         }
 
         // Handle generate request from ToolPanel button.
-        // Powered by Claude.
         if (editor_state.generate_requested) {
             editor_state.generate_requested = false;
             do_generate_map(editor_state, scenario, undo_stack);
 
             // Revalidate both planes after map generation.
-            // Powered by Claude.
             editor_state.violations.clear();
             for (int p = 0; p < NUM_PLANES; ++p) {
                 auto pv = SmoothingValidator::validate_plane(scenario.world, p);
@@ -1065,7 +1015,6 @@ static void main_loop_iteration(void* arg) {
 
         // Handle generate wizards request from ToolPanel button.
         // Checks dirty flags; if any wizard is dirty, opens confirmation dialog.
-        // Powered by Claude.
         if (editor_state.generate_wizards_requested) {
             editor_state.generate_wizards_requested = false;
             printf("[main] generate_wizards_requested received\n");
@@ -1086,7 +1035,6 @@ static void main_loop_iteration(void* arg) {
         }
 
         // Handle wizard generation confirmation (from modal dialog).
-        // Powered by Claude.
         if (editor_state.wizard_gen_confirmed) {
             editor_state.wizard_gen_confirmed = false;
             if (editor_state.wizard_gen_confirm_global) {
@@ -1098,7 +1046,6 @@ static void main_loop_iteration(void* arg) {
         }
 
         // Handle .GAM export request from ToolPanel button.
-        // Powered by Claude.
         if (editor_state.export_gam_requested) {
             editor_state.export_gam_requested = false;
             do_export_gam(editor_state, scenario);
@@ -1107,12 +1054,10 @@ static void main_loop_iteration(void* arg) {
         // Poll for async browser file upload completion (WASM only).
         // When the user picks a file via the browser dialog, the data arrives
         // asynchronously. Process it here on the next frame.
-        // Powered by Claude.
         if (platform::has_pending_file()) {
             auto buf = platform::take_pending_file();
             if (!buf.empty()) {
                 // Try .mom_scenario JSON first, then .GAM binary.
-                // Powered by Claude.
                 if (deserialize_scenario(buf, scenario)) {
                     undo_stack.clear();
                     editor_state.deselect();
@@ -1159,13 +1104,11 @@ static void main_loop_iteration(void* arg) {
         tool_panel.render(renderer, editor_state, renderer.window_height());
 
         // Render game options panel when SETTINGS tool is active.
-        // Powered by Claude.
         if (editor_state.tool == EditorTool::SETTINGS) {
             game_options_panel.render(renderer, editor_state, scenario, renderer.window_height());
         }
 
         // Render wizard panel when WIZARDS tool is active.
-        // Powered by Claude.
         if (editor_state.tool == EditorTool::WIZARDS) {
             wizard_panel.render(renderer, editor_state, scenario, renderer.window_height());
         }
@@ -1180,7 +1123,6 @@ static void main_loop_iteration(void* arg) {
             editor_state.current_plane, renderer.camera.zoom);
 
         // Render status message overlay if active.
-        // Powered by Claude.
         if (editor_state.status_timer > 0.0f) {
             UIRenderer::draw_status_message(renderer,
                 renderer.window_width(), renderer.window_height(),

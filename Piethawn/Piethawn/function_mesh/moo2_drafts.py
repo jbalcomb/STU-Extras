@@ -11,7 +11,7 @@ which are code symbols but not functions, so they are counted here and listed wi
   .venv\\Scripts\\python.exe -I function_mesh\\moo2_drafts.py
 Reads registry binaries.OR2.draft_routines (counts, names, commit) and the moo2 project root (a git clone holding
 that commit). Writes the names table: module, draft, routine (C name), line (in the draft at the commit), status
-(identical / differs / table-identical / table-differs). Powered by Claude."""
+(identical / differs / table-identical / table-differs)."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ COLUMNS = ["module", "draft", "routine", "line", "status"]
 
 
 def game_code(debug_names: Path) -> Dict[str, Dict[str, str]]:
-    """Per module (lower-case path): C name -> linker symbol, for every code symbol. Powered by Claude."""
+    """Per module (lower-case path): C name -> linker symbol, for every code symbol."""
     out: Dict[str, Dict[str, str]] = defaultdict(dict)
     for line in debug_names.read_text(encoding="utf-8").splitlines():
         f = line.split("\t")
@@ -48,7 +48,7 @@ def game_code(debug_names: Path) -> Dict[str, Dict[str, str]]:
 
 def draft_definitions(root: Path, commit: str, drafts: List[str]) -> Dict[str, Dict[str, int]]:
     """Function names each trials/ draft defines at the commit (union of the C extractors), each with its first
-    definition line. Powered by Claude."""
+    definition line."""
     tar = subprocess.run(["git", "-C", str(root), "archive", commit, "trials"], capture_output=True, check=True).stdout
     with tempfile.TemporaryDirectory() as d:
         with tarfile.open(fileobj=io.BytesIO(tar)) as t:
@@ -65,7 +65,7 @@ def draft_definitions(root: Path, commit: str, drafts: List[str]) -> Dict[str, D
 
 
 def build(counts: Path, debug_names: Path, root: Path, commit: str) -> List[Dict[str, str]]:
-    """The names table; raises if a module's counts disagree with routines.tsv. Powered by Claude."""
+    """The names table; raises if a module's counts disagree with routines.tsv."""
     rows = [l.split("\t") for l in counts.read_text(encoding="utf-8").splitlines() if l.strip()]
     game = game_code(debug_names)
     defs = draft_definitions(root, commit, [r[1] for r in rows])
@@ -99,7 +99,7 @@ def build(counts: Path, debug_names: Path, root: Path, commit: str) -> List[Dict
 
 
 def main() -> int:
-    """Build and write the names table. Powered by Claude."""
+    """Build and write the names table."""
     reg = json.loads(REGISTRY.read_text(encoding="utf-8"))
     entry = reg["binaries"]["OR2"]
     dr = entry["draft_routines"]

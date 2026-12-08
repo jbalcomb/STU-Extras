@@ -161,7 +161,7 @@ class CleanExportTests(unittest.TestCase):
 
 
 class CleanExportWorkCopyTests(unittest.TestCase):
-    """The clean export runs IDA on a work copy and copies its outputs into in/. Powered by Claude."""
+    """The clean export runs IDA on a work copy and copies its outputs into in/."""
 
     def test_work_dir_for_job_is_per_game_and_run(self) -> None:
         result = clean_export.work_dir_for_job(Path("/repo/out/ida55-work"), "MAGIC", "20261111200000")
@@ -190,7 +190,7 @@ class CleanExportWorkCopyTests(unittest.TestCase):
             seen = {}
 
             def fake_run_command(command, cwd, dry_run, transcript_path=None, timeout_seconds=None, startup_enter=False):
-                """Stand in for idaw.py + IDA: write the IDC's outputs next to the work copy. Powered by Claude."""
+                """Stand in for idaw.py + IDA: write the IDC's outputs next to the work copy."""
                 seen["command"] = list(command)
                 work_idb.parent.mkdir(parents=True)
                 work_idb.write_bytes(b"copy")

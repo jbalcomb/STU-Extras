@@ -1,5 +1,4 @@
-"""Tests for the descendant-pair level (function_mesh/moo2_lineage.py) and its parts in moo2_names.py.
-Powered by Claude."""
+"""Tests for the descendant-pair level (function_mesh/moo2_lineage.py) and its parts in moo2_names.py."""
 
 from __future__ import annotations
 
@@ -50,31 +49,30 @@ Set_Animation_Palette endp
 
 
 class LineageTest(unittest.TestCase):
-    """The disassembly shape, WLIBS assembly modules, ReMoM's guesses and the accepted list. Powered by Claude."""
+    """The disassembly shape, WLIBS assembly modules, ReMoM's guesses and the accepted list."""
 
     def parse(self, text, proc):
-        """asm_graph over a temporary file. Powered by Claude."""
+        """asm_graph over a temporary file."""
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "x.asm"
             p.write_text(text, encoding="latin-1")
             return ln.asm_graph(p, proc)
 
     def test_shape_mom(self):
-        """The wrapper tests and calls, no loop; the copier loops (a `loop` instruction). Powered by Claude."""
+        """The wrapper tests and calls, no loop; the copier loops (a `loop` instruction)."""
         calls, shape = self.parse(MOM_ASM, mn.PROC_MOM)
         self.assertEqual(calls["Load_Palette_From_Animation"], {"_fmemcpy", "FLIC_Load_Palette"})
         self.assertEqual(shape["Load_Palette_From_Animation"], (False, True))
         self.assertEqual(shape["FLIC_Load_Palette"], (True, True))
 
     def test_shape_or2(self):
-        """A jump back to an earlier label is a loop; the 32-bit copier has MoM's copier's shape. Powered by Claude."""
+        """A jump back to an earlier label is a loop; the 32-bit copier has MoM's copier's shape."""
         calls, shape = self.parse(OR2_ASM, mn.PROC_OR2)
         self.assertEqual(calls["Set_Animation_Palette"], {"__CHK"})
         self.assertEqual(shape["Set_Animation_Palette"], (True, True))
 
     def test_wlibs_assembly_modules(self):
-        """A WLIBS assembly module (folder-relative in the debug info) is WLIBS; a game or AIL module is not.
-        Powered by Claude."""
+        """A WLIBS assembly module (folder-relative in the debug info) is WLIBS; a game or AIL module is not."""
         mn.set_wlibs_dirs([{"module": r"F:\WLIBS\animate\animate.c"}, {"module": r"F:\WLIBS\timer\timer.c"}])
         self.assertTrue(mn.is_wlibs(r"animate\shear.asm"))
         self.assertTrue(mn.is_wlibs(r"timer\timer.asm"))
@@ -82,7 +80,7 @@ class LineageTest(unittest.TestCase):
         self.assertFalse(mn.is_wlibs(r"D:\MOX\OTHERS\KEN.C"))
 
     def test_read_accepted(self):
-        """The name-sync session's columns are read; a file without them is refused. Powered by Claude."""
+        """The name-sync session's columns are read; a file without them is refused."""
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "lineage-accepted.tsv"
             p.write_text("\t".join(ln.ACCEPTED_COLUMNS) + "\nWIZARDS\tFLIC_Load_Palette\tSet_Animation_Palette\t"

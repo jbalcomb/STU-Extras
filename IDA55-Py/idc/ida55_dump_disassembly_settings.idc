@@ -3,7 +3,7 @@
 // Read-only batch IDC: write the database's disassembly settings (processor, loader/file type, compiler, memory
 // model, analysis flags, type sizes, assembler and listing layout, counts) to
 // <idb>.ida55-disassembly-settings.txt. Run it on a copy: ida55py/disassembly_settings.py does that.
-// The last line is "settings_done=1". Powered by Claude.
+// The last line is "settings_done=1".
 
 static pc(h, key, off)  { fprintf(h, "%s=%d\n", key, GetCharPrm(off)); }
 static ps(h, key, off)  { fprintf(h, "%s=%d\n", key, GetShortPrm(off)); }

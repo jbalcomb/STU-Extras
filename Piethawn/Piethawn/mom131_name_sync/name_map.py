@@ -49,7 +49,7 @@ PLACE = ["segment", "proc", "ida_address", "map_address", "ida_name"]
 
 
 def names_class(m: Dict, r: Dict) -> str:
-    """The 'names' column for one joined row. Powered by Claude."""
+    """The 'names' column for one joined row."""
     if m and r:
         if not r["function"]:
             return "remom-no-code"
@@ -60,7 +60,7 @@ def names_class(m: Dict, r: Dict) -> str:
 
 
 def join(mom131_rows: List[Dict], remom_rows: List[Dict]) -> List[Dict]:
-    """The map rows. Powered by Claude."""
+    """The map rows."""
     remom = defaultdict(list)
     for r in remom_rows:
         remom[(r["exe"], r["id"])].append(r)
@@ -86,7 +86,7 @@ REMOM_FIELDS = ("remom_function", "remom_file", "remom_line", "remom_evidence")
 
 def fill_from_twins(rows: List[Dict]) -> None:
     """A row with no ReMoM id whose definition (mom131 file + line) is also the other program's procedure takes that
-    twin's ReMoM columns (its function, or its comment-only id), with remom_via = the twin's id. Powered by Claude."""
+    twin's ReMoM columns (its function, or its comment-only id), with remom_via = the twin's id."""
     by_def = defaultdict(list)
     for r in rows:
         if r["mom131_file"]:
@@ -108,7 +108,7 @@ def fill_from_twins(rows: List[Dict]) -> None:
 
 
 def row(m, r) -> Dict:
-    """One map row from a mom131 row and/or a ReMoM row. Powered by Claude."""
+    """One map row from a mom131 row and/or a ReMoM row."""
     src = m or r
     out = {"exe": src["exe"], "id": src["id"]}
     for field in PLACE:
@@ -121,7 +121,7 @@ def row(m, r) -> Dict:
 
 
 def main(argv=None) -> int:
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     p = argparse.ArgumentParser(description="Function-name map mom131-source-map <-> ReMoM.")
     p.add_argument("--source", type=Path, default=Path(DEFAULT_SOURCE), help=f"mom131-source-map checkout. Default: {DEFAULT_SOURCE}")
     p.add_argument("--remom", default=DEFAULT_REMOM, help=f"ReMoM checkout. Default: {DEFAULT_REMOM}")

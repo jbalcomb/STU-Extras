@@ -203,6 +203,5 @@ Since all changes are in a single file (`src/ui/WizardPanel.cpp`), the most effi
 - All tasks modify `src/ui/WizardPanel.cpp` — single file feature
 - No new files, structs, or data layer changes
 - Existing undo/redo behavior preserved (no click handler logic changes beyond Y-offsets and grid layout)
-- Function comments must end with "Powered by Claude." per project convention
 - Spell realm order changes from display-remapped to struct order (research decision 1)
 - Retort grid changes from auto-calculated ~10 columns to fixed 3 columns (research decision 3)

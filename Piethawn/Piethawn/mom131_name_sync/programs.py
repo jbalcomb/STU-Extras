@@ -7,7 +7,7 @@
                                                    them; tools/declbuild.py compiles each program's sources with one)
   other headers                                    the programs of the files that #include them (transitively)
 
-A file in both programs is "shared": a name used there must mean the same in both. Powered by Claude."""
+A file in both programs is "shared": a name used there must mean the same in both."""
 
 from __future__ import annotations
 
@@ -24,12 +24,12 @@ ASM_INCLUDE = re.compile(r"^\s*include\s+(\S+)", re.MULTILINE | re.IGNORECASE)
 
 
 def rel(root: Path, path: Path) -> str:
-    """Checkout-relative path with forward slashes. Powered by Claude."""
+    """Checkout-relative path with forward slashes."""
     return os.path.relpath(path, root).replace(os.sep, "/")
 
 
 def module_files(root: Path, program: str) -> Set[str]:
-    """The source files a program links, from its MODULES.TSV, plus src/ail. Powered by Claude."""
+    """The source files a program links, from its MODULES.TSV, plus src/ail."""
     listing = root / MODULE_LISTS[program]
     files = set()
     for line in listing.read_text(encoding="latin-1").splitlines():
@@ -47,7 +47,7 @@ def module_files(root: Path, program: str) -> Set[str]:
 
 
 def find_include(root: Path, including: Path, name: str) -> str:
-    """Resolve an #include / INCLUDE: next to the file, then src/include (case-insensitive). Powered by Claude."""
+    """Resolve an #include / INCLUDE: next to the file, then src/include (case-insensitive)."""
     for folder in (including.parent, root / "src" / "include"):
         for candidate in folder.iterdir():
             if candidate.name.upper() == Path(name).name.upper():
@@ -56,7 +56,7 @@ def find_include(root: Path, including: Path, name: str) -> str:
 
 
 def program_files(root: Path) -> Dict[str, Set[str]]:
-    """{program: checkout-relative source files} including headers. Powered by Claude."""
+    """{program: checkout-relative source files} including headers."""
     result = {}
     for program in PROGRAMS:
         files = module_files(root, program)
@@ -76,7 +76,7 @@ def program_files(root: Path) -> Dict[str, Set[str]]:
 
 
 def file_programs(files: Dict[str, Set[str]]) -> Dict[str, Set[str]]:
-    """{file: {programs}} from program_files(). Powered by Claude."""
+    """{file: {programs}} from program_files()."""
     out: Dict[str, Set[str]] = {}
     for program, names in files.items():
         for name in names:

@@ -129,18 +129,18 @@ def find_idb_argument(ida_args: Sequence[str]) -> Path:
 
 
 def resolve_ida_exe(cli_value: Optional[str]) -> Path:
-    """Pick the IDA executable: --ida-exe, then the IDA55_EXE variable, then the built-in path. Powered by Claude."""
+    """Pick the IDA executable: --ida-exe, then the IDA55_EXE variable, then the built-in path."""
     return normalize_path(cli_value or os.environ.get(IDA_EXE_ENV) or DEFAULT_IDA_EXE)
 
 
 def resolve_backup_dir(cli_value: Optional[str], idb_path: Path) -> Path:
-    """Pick the backup folder: --backup-dir, then the IDA55_BACKUP_DIR variable, then the IDB's folder. Powered by Claude."""
+    """Pick the backup folder: --backup-dir, then the IDA55_BACKUP_DIR variable, then the IDB's folder."""
     value = cli_value or os.environ.get(BACKUP_DIR_ENV)
     return normalize_path(value) if value else idb_path.parent
 
 
 def backup_path_for_idb(idb_path: Path, timestamp: str, backup_dir: Path) -> Path:
-    """Return <backup_dir>/<stem>-<timestamp>.idb. Powered by Claude."""
+    """Return <backup_dir>/<stem>-<timestamp>.idb."""
     return backup_dir / f"{idb_path.stem}-{timestamp}{idb_path.suffix}"
 
 
@@ -199,7 +199,7 @@ def log_contains_unpacked_database_prompt(log_paths: Sequence[Path], offsets: Op
 
 
 def probe_process_list() -> str:
-    """Return the raw OS process listing, or fail closed if it cannot be read. Powered by Claude."""
+    """Return the raw OS process listing, or fail closed if it cannot be read."""
     command = ["tasklist", "/FO", "CSV", "/NH"] if os.name == "nt" else ["ps", "-eo", "comm="]
     try:
         completed = subprocess.run(command, capture_output=True, text=True, timeout=60)
@@ -217,7 +217,7 @@ def probe_process_list() -> str:
 
 
 def find_running_ida_processes() -> List[str]:
-    """Return process-listing rows that look like a running IDA instance. Powered by Claude."""
+    """Return process-listing rows that look like a running IDA instance."""
     matches: List[str] = []
     for line in probe_process_list().splitlines():
         lowered = line.lower()
@@ -227,7 +227,7 @@ def find_running_ida_processes() -> List[str]:
 
 
 def find_unpacked_parts(idb_path: Path) -> List[Path]:
-    """Return the .id0/.id1/.nam/.til component files sitting beside an IDB. Powered by Claude."""
+    """Return the .id0/.id1/.nam/.til component files sitting beside an IDB."""
     base = idb_path.with_suffix("")
     return [candidate for candidate in (base.with_suffix(suffix) for suffix in UNPACKED_PART_SUFFIXES) if candidate.exists()]
 
@@ -235,7 +235,7 @@ def find_unpacked_parts(idb_path: Path) -> List[Path]:
 def preflight_checks(idb_path: Path, allow_running_ida: bool, allow_unpacked_parts: bool, copy_only: bool = False) -> None:
     """Refuse to launch IDA when a concurrent session or a half-unpacked database is detected. With copy_only (a
     read-only work copy: IDA never opens the real IDB), both only warn: the copy is the IDB as last saved.
-    Powered by Claude."""
+    """
     if allow_running_ida:
         print("PREFLIGHT: running-IDA check SKIPPED (--allow-running-ida).")
     else:
@@ -276,7 +276,7 @@ def preflight_checks(idb_path: Path, allow_running_ida: bool, allow_unpacked_par
 
 
 def print_recovery_guidance(idb_path: Path, backup_path: Path, reason: str) -> None:
-    """Explain, without changing anything, how to manually repair a damaged IDB. Powered by Claude."""
+    """Explain, without changing anything, how to manually repair a damaged IDB."""
     idb_display = denormalize_for_display(idb_path)
     backup_display = denormalize_for_display(backup_path)
     parts = find_unpacked_parts(idb_path)
@@ -332,7 +332,7 @@ def print_recovery_guidance(idb_path: Path, backup_path: Path, reason: str) -> N
 
 
 def prepare_work_copy(idb_path: Path, work_dir: Path, dry_run: bool = False) -> Path:
-    """Copy the packed IDB into a new or empty work directory and return the copy's path. Powered by Claude."""
+    """Copy the packed IDB into a new or empty work directory and return the copy's path."""
     if not idb_path.is_file():
         raise FileNotFoundError(f"IDB not found: {denormalize_for_display(idb_path)}")
     if idb_path.stat().st_size == 0:
@@ -364,12 +364,12 @@ def prepare_work_copy(idb_path: Path, work_dir: Path, dry_run: bool = False) -> 
 
 
 def replace_idb_argument(ida_args: Sequence[str], new_idb: Path) -> List[str]:
-    """Return the IDA arguments with the single .idb argument replaced by new_idb. Powered by Claude."""
+    """Return the IDA arguments with the single .idb argument replaced by new_idb."""
     return [str(new_idb) if arg.lower().endswith(".idb") else arg for arg in ida_args]
 
 
 def work_copy_problem(work_idb: Path, log_paths: Sequence[Path], offsets: Dict[Path, int]) -> Optional[str]:
-    """Describe what is wrong with the work copy after IDA exits, or None if it looks healthy. Powered by Claude."""
+    """Describe what is wrong with the work copy after IDA exits, or None if it looks healthy."""
     if not work_idb.exists() or work_idb.stat().st_size == 0:
         return "IDA left a missing or 0-byte work copy"
     if log_contains_unpacked_database_prompt(log_paths, offsets):
@@ -380,13 +380,13 @@ def work_copy_problem(work_idb: Path, log_paths: Sequence[Path], offsets: Dict[P
 
 
 def file_fingerprint(path: Path) -> tuple:
-    """Size and modification time, used to detect that a file changed. Powered by Claude."""
+    """Size and modification time, used to detect that a file changed."""
     stat = path.stat()
     return (stat.st_size, stat.st_mtime_ns)
 
 
 def sha256_of(path: Path) -> str:
-    """sha256 of a file, read in 1 MiB blocks. Powered by Claude."""
+    """sha256 of a file, read in 1 MiB blocks."""
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
@@ -397,7 +397,7 @@ def sha256_of(path: Path) -> str:
 def write_back(idb_path: Path, work_idb: Path, original_fingerprint: tuple, backup_path: Path, allow_running_ida: bool) -> None:
     """Replace the real IDB with the healthy work copy: refuse if the real IDB changed since it was copied, if IDA is
     running, or if unpacked parts appeared beside it; back the real IDB up first; replace through a temporary file
-    in the same folder; verify by sha256. Powered by Claude."""
+    in the same folder; verify by sha256."""
     if file_fingerprint(idb_path) != original_fingerprint:
         raise IdawError(
             f"Not writing back: the real IDB changed while IDA worked on the copy: {denormalize_for_display(idb_path)}"
@@ -420,7 +420,7 @@ def write_back(idb_path: Path, work_idb: Path, original_fingerprint: tuple, back
 
 def run_on_work_copy(args: argparse.Namespace, ida_exe: Path, idb_path: Path, ida_args: Sequence[str]) -> int:
     """Run IDA on a copy of the IDB in --work-dir; the real IDB is only read, never opened by IDA. With --write-back,
-    a healthy copy replaces the real IDB afterwards. Powered by Claude."""
+    a healthy copy replaces the real IDB afterwards."""
     work_dir = normalize_path(args.work_dir)
     print(f"IDB:    {denormalize_for_display(idb_path)}  ({'replaced only by --write-back' if args.write_back else 'read only'}; IDA runs on the work copy)")
     preflight_checks(idb_path, args.allow_running_ida, args.allow_unpacked_parts, copy_only=not args.write_back)

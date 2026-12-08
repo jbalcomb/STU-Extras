@@ -52,7 +52,7 @@ SEGMENT_LINE = re.compile(r"^\s*([0-9A-F]{5})H\s+([0-9A-F]{5})H\s+([0-9A-F]{5})H
 
 
 def ida_linear(address: str) -> int:
-    """IDA 'SSSS:OOOO' (or IDA 5.5's '0:000LLLLL' linear form) -> linear address. Powered by Claude."""
+    """IDA 'SSSS:OOOO' (or IDA 5.5's '0:000LLLLL' linear form) -> linear address."""
     seg, off = address.split(":")
     if int(seg, 16) == 0 and len(off) > 4:
         return int(off, 16)
@@ -62,7 +62,7 @@ def ida_linear(address: str) -> int:
 def parse_map(path: Path) -> Tuple[List[Tuple[int, int, str]], List[Dict]]:
     """(publics [(paragraph, offset, name)] from 'Publics by Value', segments [{start, length, segment, cls}] from the
     segment list at the top (' Start  Stop  Length Name  Class', linear addresses; /s and /m maps both have it).
-    Powered by Claude."""
+    """
     publics, segments, section = [], [], None
     for line in path.read_text(encoding="latin-1").splitlines():
         if "Publics by Value" in line:
@@ -89,7 +89,7 @@ def parse_map(path: Path) -> Tuple[List[Tuple[int, int, str]], List[Dict]]:
 
 
 class IdaLayout:
-    """IDA segments and function starts from an ida55-functions.json payload. Powered by Claude."""
+    """IDA segments and function starts from an ida55-functions.json payload."""
 
     def __init__(self, payload: Dict):
         self.segments = []
@@ -106,7 +106,7 @@ class IdaLayout:
                 self.functions[linear] = (seg, ordinal, f)
 
     def convert(self, paragraph: int, offset: int) -> Tuple[Optional[int], str]:
-        """MAP paragraph:offset -> (IDA linear address or None, 'overlay'/'resident'/reason). Powered by Claude."""
+        """MAP paragraph:offset -> (IDA linear address or None, 'overlay'/'resident'/reason)."""
         stub = self.stub_by_paragraph.get(paragraph + IDA_BASE_PARAGRAPH)
         if stub is not None:
             ovr = self.by_name.get("ovr" + stub["name"][4:])
@@ -117,7 +117,7 @@ class IdaLayout:
 
 
 def segment_id(exe: str, ida_segment: str, aliases: Dict[str, str]) -> Optional[Tuple[str, int]]:
-    """IDA segment -> (letter, number) of the ReMoM id, or None. Powered by Claude."""
+    """IDA segment -> (letter, number) of the ReMoM id, or None."""
     m = re.fullmatch(r"(seg|ovr)(\d+)", ida_segment)
     if m:
         return ("s" if m.group(1) == "seg" else "o", int(m.group(2)))
@@ -129,7 +129,7 @@ def segment_id(exe: str, ida_segment: str, aliases: Dict[str, str]) -> Optional[
 
 def code_segment_for(segments: List[Dict], paragraph: int, offset: int) -> str:
     """The .MAP code segment (e.g. SAVELOAD_TEXT) that holds paragraph:offset: the overlay's STUBSEG at that
-    paragraph, else the CODE segment containing the address. Powered by Claude."""
+    paragraph, else the CODE segment containing the address."""
     linear = paragraph * 16 + offset
     for s in segments:
         if s["cls"] == "STUBSEG" and s["start"] == paragraph * 16 and s["segment"].endswith("_TEXT"):
@@ -141,7 +141,7 @@ def code_segment_for(segments: List[Dict], paragraph: int, offset: int) -> str:
 
 
 def module_path(segment: str, files: Dict[str, str], program_files) -> str:
-    """Code segment NAME_TEXT -> the program's source file NAME.C / NAME.ASM (checkout-relative), or ''. Powered by Claude."""
+    """Code segment NAME_TEXT -> the program's source file NAME.C / NAME.ASM (checkout-relative), or ''."""
     stem = (segment[:-5] if segment.endswith("_TEXT") else segment).strip("_")
     stem = OBJECT_ALIASES.get(stem.upper(), stem)
     candidates = [path for path in program_files if Path(path).stem.upper() == stem.upper()
@@ -155,7 +155,7 @@ def module_path(segment: str, files: Dict[str, str], program_files) -> str:
 
 
 def source_files(source: Path) -> Dict[str, str]:
-    """Upper-case file name -> path relative to the checkout, for the files under src/. Powered by Claude."""
+    """Upper-case file name -> path relative to the checkout, for the files under src/."""
     found = {}
     for folder, _, names in os.walk(source / "src"):
         for name in names:
@@ -166,7 +166,7 @@ def source_files(source: Path) -> Dict[str, str]:
 
 def full_name(name: str, words) -> str:
     """A public cut to 32 characters -> the one longer identifier in the source that starts with it (else the
-    name as is). Powered by Claude."""
+    name as is)."""
     if len(name) != LINK_SIGNIFICANT or name in words:
         return name
     longer = sorted(w for w in words if len(w) > LINK_SIGNIFICANT and w.startswith(name))
@@ -175,8 +175,7 @@ def full_name(name: str, words) -> str:
 
 def build_rows(exe: str, map_path: Path, payload: Dict, source: Path, aliases: Dict[str, str], words=None,
                program_files=()) -> Tuple[List[Dict], Dict]:
-    """Snapshot rows for one EXE plus counts. words: the source's code identifiers (for names TLINK cut short).
-    Powered by Claude."""
+    """Snapshot rows for one EXE plus counts. words: the source's code identifiers (for names TLINK cut short)."""
     publics, segments = parse_map(map_path)
     layout = IdaLayout(payload)
     files = source_files(source) if source.is_dir() else {}
@@ -210,7 +209,7 @@ def build_rows(exe: str, map_path: Path, payload: Dict, source: Path, aliases: D
 
 
 def write_rows(rows: List[Dict], out_path: Path) -> None:
-    """Write the snapshot TSV (tab-separated, header row, LF). Powered by Claude."""
+    """Write the snapshot TSV (tab-separated, header row, LF)."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
@@ -219,18 +218,18 @@ def write_rows(rows: List[Dict], out_path: Path) -> None:
 
 
 def read_rows(path: Path) -> List[Dict]:
-    """Read a snapshot TSV back. Powered by Claude."""
+    """Read a snapshot TSV back."""
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
 def sha256_of(path: Path) -> str:
-    """sha256 hex digest of a file. Powered by Claude."""
+    """sha256 hex digest of a file."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def git_commit(root: Path) -> str:
-    """HEAD commit of a checkout plus '-dirty' with uncommitted changes, or '' without git. Powered by Claude."""
+    """HEAD commit of a checkout plus '-dirty' with uncommitted changes, or '' without git."""
     try:
         head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
         dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--", "src"], capture_output=True, text=True, check=True).stdout.strip()
@@ -241,7 +240,7 @@ def git_commit(root: Path) -> str:
 
 def load_aliases(path: Path) -> Dict[str, Dict[str, str]]:
     """{exe: {IDA segment: sNNN}} from the ReMoM reconcile file: 'segment_aliases' for WZD (WZD-only tools read it as
-    it is), 'MGC_segment_aliases' for MGC; empty when the file does not exist. Powered by Claude."""
+    it is), 'MGC_segment_aliases' for MGC; empty when the file does not exist."""
     if not path.is_file():
         return {"WZD": {}, "MGC": {}}
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -250,7 +249,7 @@ def load_aliases(path: Path) -> Dict[str, Dict[str, str]]:
 
 def take_snapshot(source: Path, out_dir: Path, repo_root: Path, reconcile: Path = DEFAULT_RECONCILE,
                   exes=("WZD", "MGC")) -> Dict[str, List[Dict]]:
-    """Write {exe}.names.tsv + manifest for each EXE; return {exe: rows}. Powered by Claude."""
+    """Write {exe}.names.tsv + manifest for each EXE; return {exe: rows}."""
     from mom131_name_sync.programs import program_files as programs_of
     from mom131_name_sync.source_words import code_words
     aliases = load_aliases(repo_root / reconcile)
@@ -277,7 +276,7 @@ def take_snapshot(source: Path, out_dir: Path, repo_root: Path, reconcile: Path 
 
 
 def main(argv=None) -> int:
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     p = argparse.ArgumentParser(description="Snapshot mom131-source-map function names keyed by ReMoM procedure id.")
     p.add_argument("--source", type=Path, default=Path(DEFAULT_SOURCE), help=f"Built checkout. Default: {DEFAULT_SOURCE}")
     p.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)

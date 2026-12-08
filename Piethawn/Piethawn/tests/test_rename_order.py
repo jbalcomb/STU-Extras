@@ -1,4 +1,4 @@
-"""Tests for piethawn_sync.rename_order and its use in the WZD -> MGC handoff. Powered by Claude."""
+"""Tests for piethawn_sync.rename_order and its use in the WZD -> MGC handoff."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from piethawn_sync.rename_order import order_rename_pairs
 
 
 def pairs(steps):
-    """(old, new) tuples of rename steps. Powered by Claude."""
+    """(old, new) tuples of rename steps."""
     return [(s["old_name"], s["new_name"]) for s in steps]
 
 

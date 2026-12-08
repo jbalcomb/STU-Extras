@@ -38,7 +38,7 @@ def sha256_of_hex(bytes_hex: str) -> str:
 
 
 def build_function_dump(text: str) -> Dict[str, Any]:
-    """Parse function-dump text into the JSON payload, adding byte hashes and color flags. Powered by Claude."""
+    """Parse function-dump text into the JSON payload, adding byte hashes and color flags."""
     meta, sections = parse_snapshot_text(text)
     convert_int_fields(meta, sections, FUNCTION_DUMP_INT_FIELDS)
 
@@ -67,5 +67,5 @@ def json_path_for_dump(dump_path: Path) -> Path:
 
 
 def write_function_dump_json(dump_path: Path, json_path: Path) -> None:
-    """Convert one .ida55-functions.txt into its .json. Powered by Claude."""
+    """Convert one .ida55-functions.txt into its .json."""
     write_json(json_path, read_function_dump(dump_path))

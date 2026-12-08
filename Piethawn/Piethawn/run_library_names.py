@@ -24,7 +24,6 @@ Nothing is written to any database unless --apply is given:
   idaw.py --work-dir; IDA is killed once the marker exists) and keeps the renamed packed copy as
   out/library-names/IDA55_MOM131/<EXE>.idb, checked name by name. Swap it in by hand; the original is never touched.
 The later syncs (Part B, Part A, the releases) leave every function in these tables alone.
-Powered by Claude.
 """
 
 from __future__ import annotations
@@ -54,7 +53,7 @@ NAMED_IDBS = Path(r"C:\STU_DASM\IDA55_MOM131")
 
 def data_names(exe: str) -> dict:
     """name -> IDA linear address of every map public outside the CODE segments (variables): the names a library
-    name could collide with besides the database's function names. Powered by Claude."""
+    name could collide with besides the database's function names."""
     _, pubs = tlink_map.read(MAPS[exe])
     code = tlink_map.code_ranges(MAPS[exe])
     return {p.name: LOAD_BASE + p.seg * 16 + p.off for p in pubs
@@ -62,7 +61,7 @@ def data_names(exe: str) -> dict:
 
 
 def table(exe: str, index: rtl_source.SourceIndex, lib_publics) -> list:
-    """Rows for one EXE. Powered by Claude."""
+    """Rows for one EXE."""
     mp = MAPS[exe]
     _, pubs = tlink_map.read(mp)
     code = tlink_map.code_ranges(mp)
@@ -119,8 +118,7 @@ def table(exe: str, index: rtl_source.SourceIndex, lib_publics) -> list:
 
 
 def apply(exe: str, rows: list) -> None:
-    """Run the IDC on a work copy of the named 1.31 IDB and check every name in the packed result.
-    Powered by Claude."""
+    """Run the IDC on a work copy of the named 1.31 IDB and check every name in the packed result."""
     import run_release_name_sync as rs
     from library_names import apply_idc
     step = APPLY_OUT / "IDA55_MOM131" / exe
@@ -159,7 +157,7 @@ def apply(exe: str, rows: list) -> None:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Write the tables. Powered by Claude."""
+    """Write the tables."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--exe", nargs="+", default=list(MAPS), choices=list(MAPS))
     ap.add_argument("--apply", action="store_true", help="Rename a work copy of each named 1.31 IDB (see above).")

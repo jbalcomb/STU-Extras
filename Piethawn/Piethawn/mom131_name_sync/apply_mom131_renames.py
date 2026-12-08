@@ -51,7 +51,7 @@ class ApplyError(RuntimeError):
 def merged_mapping(programs: Set[str], mappings: Dict[str, Dict[str, str]]) -> Tuple[Dict[str, str], Set[str]]:
     """The renames for a file linked into these programs, and the names its programs rename differently (left as
     they are: the comparison allows them in a shared file's comments only; in code the build would fail).
-    Powered by Claude."""
+    """
     merged: Dict[str, str] = {}
     disagree: Set[str] = set()
     for program in sorted(programs):
@@ -63,8 +63,7 @@ def merged_mapping(programs: Set[str], mappings: Dict[str, Dict[str, str]]) -> T
 
 
 def unscoped_mapping(mappings: Dict[str, Dict[str, str]], own_words: Dict[str, Counter]) -> Tuple[Dict[str, str], List[str]]:
-    """Renames for files no program links (docs ...): only names with one meaning. Returns (mapping, names left).
-    Powered by Claude."""
+    """Renames for files no program links (docs ...): only names with one meaning. Returns (mapping, names left)."""
     merged: Dict[str, str] = {}
     left: Set[str] = set()
     for old in sorted({o for m in mappings.values() for o in m}):
@@ -92,7 +91,7 @@ LINE_PROGRAM = (("MGC", re.compile(r"\bMAGIC")), ("WZD", re.compile(r"\bWIZARDS"
 def definition_addresses(functions_tsv: Path, steps: List[Dict], names: Set[str]) -> Dict[str, Dict[str, str]]:
     """{old name: {IDA address (lower case): program}} for the names: the renamed ids' addresses from the plan, and a
     program's own unrenamed function of that name. functions_tsv: mom131_functions.tsv taken before the renames.
-    Powered by Claude."""
+    """
     with open(functions_tsv, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     by_id = {(r["exe"], r["id"]): r for r in rows if r["id"]}
@@ -111,7 +110,7 @@ def definition_addresses(functions_tsv: Path, steps: List[Dict], names: Set[str]
 
 def mention_program(rel_path: str, text: str, start: int, end: int, addresses: Dict[str, str],
                     mentions: List[Dict] = ()) -> str:
-    """Which program one mention of a two-meaning name refers to ('WZD', 'MGC', 'keep'), or ''. Powered by Claude."""
+    """Which program one mention of a two-meaning name refers to ('WZD', 'MGC', 'keep'), or ''."""
     for prefix, program in PATH_PROGRAM:
         if rel_path.startswith(prefix):
             return program
@@ -144,7 +143,7 @@ def rename_doc(rel_path: str, text: str, mapping: Dict[str, str], left: List[str
                addresses: Dict[str, Dict[str, str]], mentions: List[Dict] = ()) -> Tuple[str, int, List[Tuple[str, str]]]:
     """One pass over a file no program links: names with one meaning by mapping, each mention of a two-meaning name
     (left) by the program it refers to -- decided on the original text. Returns (text, count, [(name, file:line) not
-    decided]). Powered by Claude."""
+    decided])."""
     two = set(left)
     count, undecided = 0, []
 
@@ -165,7 +164,7 @@ def rename_doc(rel_path: str, text: str, mapping: Dict[str, str], left: List[str
 
 
 def dirty(source: Path) -> List[str]:
-    """Uncommitted changes of tracked files in the checkout. Powered by Claude."""
+    """Uncommitted changes of tracked files in the checkout."""
     out = subprocess.run(["git", "-C", str(source), "status", "--porcelain", "--untracked-files=no"],
                          capture_output=True, text=True, check=True).stdout
     return [line for line in out.splitlines() if line.strip()]
@@ -175,7 +174,7 @@ def apply_plan(source: Path, plan: Dict, dry_run: bool = False, functions_tsv: P
                reconcile: Path = None) -> Dict:
     """Rename across the checkout; returns {files: {path: count}, left_in_docs: [(name, file:line)], renames: n}.
     functions_tsv: mom131_functions.tsv of the checkout before the renames (the addresses that tell a two-meaning
-    name's mentions apart). Powered by Claude."""
+    name's mentions apart)."""
     steps = plan["renames"]
     mappings = mappings_from_plan(steps)
     scope = source_scope(source, None)
@@ -208,7 +207,7 @@ def apply_plan(source: Path, plan: Dict, dry_run: bool = False, functions_tsv: P
 
 
 def main(argv=None) -> int:
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     repo_root = Path(__file__).resolve().parent.parent
     p = argparse.ArgumentParser(description="Apply the mom131 rename plan to a mom131-source-map checkout.")
     p.add_argument("--source", type=Path, default=Path(DEFAULT_SOURCE))

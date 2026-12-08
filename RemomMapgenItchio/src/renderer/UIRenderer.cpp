@@ -1,5 +1,4 @@
 // Simple immediate-mode UI rendering.
-// Powered by Claude.
 
 #include "renderer/UIRenderer.hpp"
 
@@ -44,7 +43,6 @@ void UIRenderer::draw_button_with_label(Renderer& r, int x, int y, int w, int h,
     draw_button(r, x, y, w, h, selected, hovered);
     if (r.font_available()) {
         // Center text vertically in button, left-padded.
-        // Powered by Claude.
         r.draw_text(x + 4, y + (h - 12) / 2, label, 224, 224, 224);
     } else {
         int bar_w = static_cast<int>(label.size()) * 6;
@@ -66,7 +64,6 @@ void UIRenderer::draw_status_bar(Renderer& r, int window_w, int window_h,
     r.draw_line(0, bar_y, window_w, bar_y, 80, 80, 85);
 
     // Coordinate text.
-    // Powered by Claude.
     if (cursor_wx >= 0 && cursor_wy >= 0) {
         std::string coords = "X: " + std::to_string(cursor_wx)
                            + "  Y: " + std::to_string(cursor_wy);
@@ -74,7 +71,6 @@ void UIRenderer::draw_status_bar(Renderer& r, int window_w, int window_h,
     }
 
     // Plane name text.
-    // Powered by Claude.
     const char* plane_name = (plane == 0) ? "Arcanus" : "Myrror";
     uint8_t pr = (plane == 0) ? 120 : 200;
     uint8_t pg = (plane == 0) ? 200 : 120;
@@ -82,7 +78,6 @@ void UIRenderer::draw_status_bar(Renderer& r, int window_w, int window_h,
     r.draw_text(window_w / 2 - 24, bar_y + 6, plane_name, pr, pg, pb);
 
     // Zoom level text.
-    // Powered by Claude.
     char zoom_buf[32];
     std::snprintf(zoom_buf, sizeof(zoom_buf), "Zoom: %.1fx", zoom);
     r.draw_text(window_w - 100, bar_y + 6, zoom_buf, 140, 140, 220);
@@ -91,7 +86,6 @@ void UIRenderer::draw_status_bar(Renderer& r, int window_w, int window_h,
 void UIRenderer::draw_status_message(Renderer& r, int window_w, int window_h,
                                       const std::string& message) {
     // Draw a message overlay above the status bar with text.
-    // Powered by Claude.
     int bar_h = 20;
     int bar_y = window_h - 24 - bar_h - 4;
     int msg_w = static_cast<int>(message.size()) * 7 + 16;
@@ -99,7 +93,6 @@ void UIRenderer::draw_status_message(Renderer& r, int window_w, int window_h,
     if (msg_w < 60) msg_w = 60;
 
     // Semi-transparent dark background.
-    // Powered by Claude.
     r.draw_rect(window_w / 2 - msg_w / 2 - 4, bar_y - 2,
                 msg_w + 8, bar_h + 4, 30, 30, 35, 220);
     r.draw_rect_outline(window_w / 2 - msg_w / 2 - 4, bar_y - 2,

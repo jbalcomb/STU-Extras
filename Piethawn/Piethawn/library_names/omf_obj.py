@@ -1,6 +1,6 @@
 """Read OMF object modules with their code: each segment's bytes and a mask of the bytes the linker patches
 (fixups), from a library (.LIB) or a single object file (.OBJ). Used by lib_match.py to find library code in an EXE
-that has no linker map. 16-bit and 32-bit records (Borland C++, Microsoft C, Watcom). Powered by Claude."""
+that has no linker map. 16-bit and 32-bit records (Borland C++, Microsoft C, Watcom)."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ FIXUP_SIZE = {0: 1, 1: 2, 2: 2, 3: 4, 4: 1, 5: 2, 9: 4, 11: 6, 13: 4}
 @dataclass
 class Segment:
     """One segment of an object module. mask is 1 where the linker patches the byte (a fixup) or where no data
-    record defines it. Powered by Claude."""
+    record defines it."""
     name: str
     cls: str
     length: int
@@ -34,7 +34,7 @@ class Segment:
 
 @dataclass
 class ObjModule:
-    """An object module: segments, publics (static LPUBDEF ones too) and external names. Powered by Claude."""
+    """An object module: segments, publics (static LPUBDEF ones too) and external names."""
     name: str
     library: str
     segments: List[Segment] = field(default_factory=list)
@@ -42,12 +42,12 @@ class ObjModule:
     externs: List[str] = field(default_factory=list)
 
     def code_segments(self) -> List[Tuple[int, Segment]]:
-        """(index, segment) of the CODE-class segments that have bytes. Powered by Claude."""
+        """(index, segment) of the CODE-class segments that have bytes."""
         return [(i, s) for i, s in enumerate(self.segments) if s.cls.upper().endswith("CODE") and s.length]
 
 
 def _lidata(body: bytes, i: int, wide: bool) -> Tuple[bytes, int]:
-    """Expand one LIDATA iterated block. Powered by Claude."""
+    """Expand one LIDATA iterated block."""
     w = 4 if wide else 2
     repeat = int.from_bytes(body[i:i + w], "little")
     blocks = int.from_bytes(body[i + w:i + w + 2], "little")
@@ -66,7 +66,7 @@ def _lidata(body: bytes, i: int, wide: bool) -> Tuple[bytes, int]:
 
 def fixups(body: bytes, wide: bool) -> List[Tuple[int, int]]:
     """(offset in the preceding data record, location type) of each FIXUP subrecord; THREAD subrecords are read
-    past. Powered by Claude."""
+    past."""
     out, i = [], 0
     while i < len(body):
         b = body[i]
@@ -91,7 +91,7 @@ def fixups(body: bytes, wide: bool) -> List[Tuple[int, int]]:
 
 
 def _module(data: bytes, start: int, library: str) -> Tuple[ObjModule, int]:
-    """One module from its THEADR to its MODEND. Returns it and the position after the MODEND. Powered by Claude."""
+    """One module from its THEADR to its MODEND. Returns it and the position after the MODEND."""
     mod, names, last, i = None, [], None, start
     while i < len(data):
         t = data[i]
@@ -174,7 +174,7 @@ def _module(data: bytes, start: int, library: str) -> Tuple[ObjModule, int]:
 
 
 def read_modules(path: Path) -> List[ObjModule]:
-    """Every module of an OMF library or object file, with code bytes and fixup masks. Powered by Claude."""
+    """Every module of an OMF library or object file, with code bytes and fixup masks."""
     data = Path(path).read_bytes()
     lib = Path(path).name
     if data[0] == THEADR:

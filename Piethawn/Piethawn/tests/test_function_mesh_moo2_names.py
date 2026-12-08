@@ -1,4 +1,4 @@
-"""Tests for the MoO2-name tables (function_mesh/moo2_names.py). Powered by Claude."""
+"""Tests for the MoO2-name tables (function_mesh/moo2_names.py)."""
 
 from __future__ import annotations
 
@@ -8,19 +8,19 @@ from function_mesh import moo2_names as mn
 
 
 def sym(cname, symbol, module, tie=False):
-    """A MoO2 routine record. Powered by Claude."""
+    """A MoO2 routine record."""
     return {"cname": cname, "symbol": symbol, "module": module, "tie": tie}
 
 
 class Moo2NamesTest(unittest.TestCase):
-    """Ids, symbol resolution, the one-to-one rule and comment parsing. Powered by Claude."""
+    """Ids, symbol resolution, the one-to-one rule and comment parsing."""
 
     def test_norm_id(self):
-        """Zero padding does not split an id. Powered by Claude."""
+        """Zero padding does not split an id."""
         self.assertEqual(mn.norm_id("WZD", "s", "30", "1"), mn.norm_id("WZD", "s", "030", "01"))
 
     def test_resolve_symbol(self):
-        """C, linker and cdecl spellings; the module narrows. Powered by Claude."""
+        """C, linker and cdecl spellings; the module narrows."""
         syms = [sym("Fill", "Fill_", r"F:\WLIBS\graphics\graphics.c"), sym("Fill", "Fill_", r"D:\MOX\OTHERS\X.C"),
                 sym("TOGGLE_PAGES", "_TOGGLE_PAGES", r"L:\MOX\MOX2.C")]
         self.assertEqual(len(mn.resolve_symbol(syms, "Fill", "graphics")), 1)
@@ -28,8 +28,7 @@ class Moo2NamesTest(unittest.TestCase):
         self.assertEqual(mn.resolve_symbol(syms, "TOGGLE_PAGES", "MOX2")[0]["symbol"], "_TOGGLE_PAGES")
 
     def test_one_to_one(self):
-        """Of two claims on one routine the one already so named stays; a taken name goes to review.
-        Powered by Claude."""
+        """Of two claims on one routine the one already so named stays; a taken name goes to review."""
         rows = [{"moo2_symbol": "Fill_", "action": "same", "flags": "", "confidence": "MATCH"},
                 {"moo2_symbol": "Fill_", "action": "rename", "flags": "name-in-use", "confidence": "MATCH"},
                 {"moo2_symbol": "Draw_", "action": "rename", "flags": "", "confidence": "MATCH"}]
@@ -39,12 +38,12 @@ class Moo2NamesTest(unittest.TestCase):
         self.assertIn("moo2-routine-twice", keep[0]["flags"])
 
     def test_wlibs(self):
-        """Only WLIBS modules are shared library code. Powered by Claude."""
+        """Only WLIBS modules are shared library code."""
         self.assertTrue(mn.is_wlibs(r"E:\WLIBS\fonts\fonts.c"))
         self.assertFalse(mn.is_wlibs(r"D:\MOX\OTHERS\AIBUILD.C"))
 
     def test_comment_patterns(self):
-        """ReMoM's and moo1_130's comment forms. Powered by Claude."""
+        """ReMoM's and moo1_130's comment forms."""
         m = mn.REMOM_MOO2.search("// MoO2  Module: bitmap  Copy_Bitmap_To_Bitmap()")
         self.assertEqual(m.groups(), ("bitmap", "Copy_Bitmap_To_Bitmap"))
         self.assertEqual(mn.REMOM_ID.search("// WZD s30p01").groups(), ("WZD", "s", "30", "01"))
@@ -52,8 +51,7 @@ class Moo2NamesTest(unittest.TestCase):
         self.assertEqual(m.groups(), ("Fill", "graphics"))
 
     def test_read_fwv(self):
-        """A fixed-width table is sliced at the header names' start positions; a cell may hold spaces.
-        Powered by Claude."""
+        """A fixed-width table is sliced at the header names' start positions; a cell may hold spaces."""
         import tempfile
         from pathlib import Path
         with tempfile.TemporaryDirectory() as d:

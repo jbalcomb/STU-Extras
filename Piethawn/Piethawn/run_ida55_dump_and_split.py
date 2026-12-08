@@ -47,7 +47,7 @@ def run_step(command: Sequence[str], dry_run: bool) -> None:
 
 
 def ida_export_commands(python: str, timeout_seconds: int, dry_run: bool) -> List[List[str]]:
-    """Commands for the two IDA exports; both write their outputs into in/ by default. Powered by Claude."""
+    """Commands for the two IDA exports; both write their outputs into in/ by default."""
     shared = ["--timeout-seconds", str(timeout_seconds), "--python", python] + (["--dry-run"] if dry_run else [])
     return [
         [python, "-B", str(Path("ida_dasm_export") / "ida55_clean_export.py"), "--skip-registry-snapshot", *shared],

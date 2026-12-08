@@ -10,7 +10,7 @@ Two formats:
     As in moo2-source/tools/le_info.py.
 
 A location is ("res", image_offset), ("ovl", stub_segment, offset_in_overlay_code) or ("le", linear_address).
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ INT3F = b"\xCD\x3F"
 
 @dataclass
 class Overlay:
-    """One VROOMM overlay: its stub segment (load-relative paragraph) and where its code is. Powered by Claude."""
+    """One VROOMM overlay: its stub segment (load-relative paragraph) and where its code is."""
     stub_seg: int
     ovl_ofs: int
     code_size: int
@@ -34,12 +34,12 @@ class Overlay:
 
 
 class MzOverlayLayout:
-    """File layout of a Borland MZ EXE with VROOMM overlays. Powered by Claude."""
+    """File layout of a Borland MZ EXE with VROOMM overlays."""
 
     kind = "mz-fbov"
 
     def __init__(self, data: bytes, path: str = ""):
-        """Parse the MZ header, the FBOV header and every overlay stub. Powered by Claude."""
+        """Parse the MZ header, the FBOV header and every overlay stub."""
         if data[:2] != b"MZ":
             raise ValueError(f"{path}: not an MZ file")
         cblp, cp, _crlc, cparhdr = struct.unpack_from("<4H", data, 2)
@@ -63,7 +63,7 @@ class MzOverlayLayout:
         self._by_ofs = sorted(self.overlays.values(), key=lambda o: o.ovl_ofs)
 
     def _stub_at(self, p: int) -> Optional[Overlay]:
-        """A well-formed overlay stub at image offset p, else None. Powered by Claude."""
+        """A well-formed overlay stub at image offset p, else None."""
         d, base = self.data, self.hdr + p
         if d[base:base + 2] != INT3F:
             return None
@@ -90,7 +90,7 @@ class MzOverlayLayout:
 
     def reloc_file_offsets(self) -> set:
         """File offsets of every byte a loader rewrites: the 2-byte segment words of the MZ relocation table and of
-        each overlay's relocation list. Powered by Claude."""
+        each overlay's relocation list."""
         crlc, = struct.unpack_from("<H", self.data, 6)
         lfarlc, = struct.unpack_from("<H", self.data, 0x18)
         out = set()
@@ -106,7 +106,7 @@ class MzOverlayLayout:
         return out
 
     def to_file(self, loc: Tuple) -> int:
-        """File offset of a ("res", image_offset) or ("ovl", stub_seg, offset) location. Powered by Claude."""
+        """File offset of a ("res", image_offset) or ("ovl", stub_seg, offset) location."""
         if loc[0] == "res":
             if not 0 <= loc[1] < self.image_size:
                 raise ValueError(f"image offset {loc[1]:#x} outside the resident image")
@@ -121,7 +121,7 @@ class MzOverlayLayout:
         raise ValueError(f"not an MZ location: {loc!r}")
 
     def from_file(self, offset: int) -> Tuple:
-        """The location holding a file offset; raises for the header, FBOV header and relocation lists. Powered by Claude."""
+        """The location holding a file offset; raises for the header, FBOV header and relocation lists."""
         if self.hdr <= offset < self.img_end:
             return ("res", offset - self.hdr)
         x = offset - self.ovl_base
@@ -134,7 +134,7 @@ class MzOverlayLayout:
 
 @dataclass
 class LeObject:
-    """One LE object: number, link-time base, size and first page. Powered by Claude."""
+    """One LE object: number, link-time base, size and first page."""
     n: int
     base: int
     vsize: int
@@ -143,12 +143,12 @@ class LeObject:
 
 
 class LeLayout:
-    """File layout of a DOS/4GW-bound LE EXE. Powered by Claude."""
+    """File layout of a DOS/4GW-bound LE EXE."""
 
     kind = "le"
 
     def __init__(self, data: bytes, path: str = ""):
-        """Find the LE image behind the DOS/4GW loader and read its object table and page map. Powered by Claude."""
+        """Find the LE image behind the DOS/4GW loader and read its object table and page map."""
         self.data = data
         self.path = path
         self.mz, self.le = self._find_le(data, path)
@@ -162,7 +162,7 @@ class LeLayout:
 
     @staticmethod
     def _find_le(d: bytes, path: str) -> Tuple[int, int]:
-        """(mz_offset, le_offset) of the MZ whose e_lfanew points at an 'LE' signature. Powered by Claude."""
+        """(mz_offset, le_offset) of the MZ whose e_lfanew points at an 'LE' signature."""
         for m in re.finditer(rb"MZ", d):
             o = m.start()
             if o + 0x40 > len(d):
@@ -173,21 +173,21 @@ class LeLayout:
         raise ValueError(f"{path}: no LE image")
 
     def _page(self, page: int) -> Tuple[int, int, int]:
-        """(file offset, flags, size in file) of logical page `page` (1-based). Powered by Claude."""
+        """(file offset, flags, size in file) of logical page `page` (1-based)."""
         e = self.data[self.le + self.page_map + 4 * (page - 1):self.le + self.page_map + 4 * page]
         num = (e[0] << 16) | (e[1] << 8) | e[2]
         size = self.page_size if page < self.num_pages else self.last_page_bytes
         return self.mz + self.data_pages + (num - 1) * self.page_size, e[3], size
 
     def object_of(self, va: int) -> LeObject:
-        """The object containing linear address va. Powered by Claude."""
+        """The object containing linear address va."""
         for o in self.objects:
             if o.base <= va < o.base + o.vsize:
                 return o
         raise ValueError(f"linear address {va:#x} is in no LE object")
 
     def to_file(self, loc: Tuple) -> int:
-        """File offset of an ("le", linear_address) location; raises if that byte is not stored in the file. Powered by Claude."""
+        """File offset of an ("le", linear_address) location; raises if that byte is not stored in the file."""
         if loc[0] != "le":
             raise ValueError(f"not an LE location: {loc!r}")
         va = loc[1]
@@ -201,7 +201,7 @@ class LeLayout:
         return off + within
 
     def from_file(self, offset: int) -> Tuple:
-        """The ("le", linear_address) stored at a file offset. Powered by Claude."""
+        """The ("le", linear_address) stored at a file offset."""
         for o in self.objects:
             for k in range(o.num_pages):
                 off, flags, size = self._page(o.page_index + k)
@@ -211,7 +211,7 @@ class LeLayout:
 
 
 def load_layout(path: Path):
-    """MzOverlayLayout or LeLayout for an EXE, by its format. Powered by Claude."""
+    """MzOverlayLayout or LeLayout for an EXE, by its format."""
     data = Path(path).read_bytes()
     if data[:2] == b"MZ":
         cblp, cp = struct.unpack_from("<2H", data, 2)

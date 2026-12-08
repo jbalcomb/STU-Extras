@@ -16,7 +16,7 @@ A candidate is LINEAGE when all three hold:
      wrapper -> the palette copier);
   3. shape: from the two disassemblies, both have a loop or neither, both test something or neither, and they
      make a comparable number of calls (both none, or within one / half).
-One-to-one: a function or routine in two passing candidates leaves both in review. Powered by Claude."""
+One-to-one: a function or routine in two passing candidates leaves both in review."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ JACCARD = 0.5
 def asm_graph(asm: Path, proc: re.Pattern) -> Tuple[Dict[str, Set[str]], Dict[str, Tuple[bool, bool]]]:
     """{function: names it calls} and {function: (has a loop, tests something)} from an IDA .asm export. A loop is a
     `loop` instruction or a jump back to a label earlier in the function; a test is any conditional jump.
-    Powered by Claude."""
+    """
     calls: Dict[str, Set[str]] = defaultdict(set)
     shape: Dict[str, Tuple[bool, bool]] = {}
     cur, labels, loop, cond = None, set(), False, False
@@ -76,7 +76,7 @@ def asm_graph(asm: Path, proc: re.Pattern) -> Tuple[Dict[str, Set[str]], Dict[st
 
 
 def callers_of(calls: Dict[str, Set[str]]) -> Dict[str, Set[str]]:
-    """The reverse call graph. Powered by Claude."""
+    """The reverse call graph."""
     out: Dict[str, Set[str]] = defaultdict(set)
     for f, cs in calls.items():
         for c in cs:
@@ -86,7 +86,7 @@ def callers_of(calls: Dict[str, Set[str]]) -> Dict[str, Set[str]]:
 
 def read_accepted(path: Path) -> List[Dict[str, str]]:
     """The reviewed descendant pairs (in/moo2-names/lineage-accepted.tsv, kept by the name-sync session): one row per
-    (exe, IDA name before the rename, MoO2 name), status "accepted" or "proposed". Powered by Claude."""
+    (exe, IDA name before the rename, MoO2 name), status "accepted" or "proposed"."""
     if not path.is_file():
         return []
     rows = mesh.read_tsv(path)
@@ -97,7 +97,7 @@ def read_accepted(path: Path) -> List[Dict[str, str]]:
 
 
 def shape_text(loop: bool, cond: bool, n: int) -> str:
-    """A shape in words. Powered by Claude."""
+    """A shape in words."""
     return f"{n} call{'s' if n != 1 else ''}, {'tests' if cond else 'no test'}, {'loop' if loop else 'no loop'}"
 
 
@@ -106,8 +106,7 @@ def mom_lineage(exe: str, main: List[Dict], review: List[Dict], mom_asm: Path, p
                 fn_by_name: Dict[str, Tuple[int, Dict]], key_of: Callable[[int], str],
                 remom_file: Dict[str, str], remom_id: Dict[str, str], is_wlibs: Callable[[str], bool],
                 module_stem: Callable[[str], str], used: Counter, runtime_names: Set[str]) -> List[Dict]:
-    """The LINEAGE rows for one MoM program; the review rows they come from are taken out of `review`.
-    Powered by Claude."""
+    """The LINEAGE rows for one MoM program; the review rows they come from are taken out of `review`."""
     calls_m, shape_m = asm_graph(mom_asm, proc_mom)
     callers_m = callers_of(calls_m)
     asm2, shape2_asm = asm_graph(or2_asm, proc_or2)

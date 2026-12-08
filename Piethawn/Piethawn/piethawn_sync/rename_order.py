@@ -11,7 +11,7 @@ def order_rename_pairs(renames: Iterable[Dict[str, str]], existing_names: Iterab
     """Return rename steps {old_name, new_name} in a safe order: a procedure that frees a name is renamed before the
     one that takes it (chains), and a cycle (names swapped) is broken by first moving one member to
     <old>__rnsync_tmp. Input order is kept wherever nothing forces a change. Raises ValueError when two renames share
-    an old or new name, or a temporary name is already in existing_names. Powered by Claude."""
+    an old or new name, or a temporary name is already in existing_names."""
     renames = [{"old_name": str(r["old_name"]), "new_name": str(r["new_name"])} for r in renames]
     by_old: Dict[str, Dict[str, str]] = {}
     targets: Dict[str, str] = {}

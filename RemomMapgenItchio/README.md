@@ -135,7 +135,6 @@ tests/             GoogleTest suite
 - **Naming**: PascalCase classes, snake_case functions/members, UPPER_CASE enums/constants
 - **Error handling**: Return codes, no exceptions
 - **Indentation**: 4 spaces (no tabs)
-- **Function comments**: End with "Powered by Claude."
 
 ### Before Committing
 

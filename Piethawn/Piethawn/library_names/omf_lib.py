@@ -1,5 +1,5 @@
 """Read OMF object libraries (.LIB): Borland C++, Microsoft C and Watcom all write them. For each module: its name
-(THEADR) and its public symbols (PUBDEF). Powered by Claude."""
+(THEADR) and its public symbols (PUBDEF)."""
 
 from __future__ import annotations
 
@@ -12,13 +12,13 @@ THEADR, MODEND, MODEND32, PUBDEF, PUBDEF32, LIBHDR, LIBEND = 0x80, 0x8A, 0x8B, 0
 
 @dataclass
 class Module:
-    """One object module in a library. Powered by Claude."""
+    """One object module in a library."""
     name: str
     publics: List[Tuple[str, int]] = field(default_factory=list)   # (name, offset in its segment)
 
 
 def _index(data: bytes, i: int) -> Tuple[int, int]:
-    """An OMF index field: 1 byte below 0x80, else 2. Returns (value, next position). Powered by Claude."""
+    """An OMF index field: 1 byte below 0x80, else 2. Returns (value, next position)."""
     b = data[i]
     if b & 0x80:
         return ((b & 0x7F) << 8) | data[i + 1], i + 2
@@ -26,7 +26,7 @@ def _index(data: bytes, i: int) -> Tuple[int, int]:
 
 
 def _pubdef(rec: bytes, wide: bool) -> List[Tuple[str, int]]:
-    """Names and offsets of a PUBDEF record body. Powered by Claude."""
+    """Names and offsets of a PUBDEF record body."""
     out, i = [], 0
     _, i = _index(rec, i)                  # group
     seg, i = _index(rec, i)                # segment
@@ -44,7 +44,7 @@ def _pubdef(rec: bytes, wide: bool) -> List[Tuple[str, int]]:
 
 
 def read(path: Path) -> List[Module]:
-    """Modules of an OMF library, in file order. Powered by Claude."""
+    """Modules of an OMF library, in file order."""
     data = Path(path).read_bytes()
     if data[0] != LIBHDR:
         raise ValueError(f"{path}: not an OMF library")
@@ -70,7 +70,7 @@ def read(path: Path) -> List[Module]:
 
 
 def publics(paths: List[Path]) -> Dict[str, Tuple[str, str]]:
-    """public name -> (library file name, module name), over several libraries. Powered by Claude."""
+    """public name -> (library file name, module name), over several libraries."""
     out: Dict[str, Tuple[str, str]] = {}
     for p in paths:
         for m in read(p):

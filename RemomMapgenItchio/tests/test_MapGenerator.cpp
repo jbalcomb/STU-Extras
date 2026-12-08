@@ -1,5 +1,4 @@
 // Tests for procedural map generation.
-// Powered by Claude.
 
 #include <gtest/gtest.h>
 #include "mapgen/MapGenerator.hpp"
@@ -7,7 +6,6 @@
 #include "mom_data/MomConstants.hpp"
 
 // Test fixture for MapGenerator tests.
-// Powered by Claude.
 class MapGeneratorTest : public ::testing::Test {
 protected:
     mom::MomWorld world;
@@ -19,7 +17,6 @@ protected:
 };
 
 // Verify every tile on both planes has a valid BaseTerrain enum value.
-// Powered by Claude.
 TEST_F(MapGeneratorTest, GenerateProducesValidTerrain) {
     mom::MapGenerator gen(params);
     gen.generate(world);
@@ -37,7 +34,6 @@ TEST_F(MapGeneratorTest, GenerateProducesValidTerrain) {
 }
 
 // Verify that land proportion approximately matches the requested value.
-// Powered by Claude.
 TEST_F(MapGeneratorTest, LandProportionApproximatelyMatchesInput) {
     params.land_proportion = 0.5f;
     mom::MapGenerator gen(params);
@@ -61,7 +57,6 @@ TEST_F(MapGeneratorTest, LandProportionApproximatelyMatchesInput) {
 }
 
 // Verify that both planes contain at least one non-ocean tile.
-// Powered by Claude.
 TEST_F(MapGeneratorTest, BothPlanesHaveTerrain) {
     mom::MapGenerator gen(params);
     gen.generate(world);
@@ -81,7 +76,6 @@ TEST_F(MapGeneratorTest, BothPlanesHaveTerrain) {
 }
 
 // Verify that shore tiles exist at land/ocean boundaries.
-// Powered by Claude.
 TEST_F(MapGeneratorTest, ShoresAtLandOceanBoundaries) {
     mom::MapGenerator gen(params);
     gen.generate(world);
@@ -100,7 +94,6 @@ TEST_F(MapGeneratorTest, ShoresAtLandOceanBoundaries) {
 }
 
 // Verify that at least one land tile has a nonzero landmass ID.
-// Powered by Claude.
 TEST_F(MapGeneratorTest, LandmassIDsComputedForLand) {
     mom::MapGenerator gen(params);
     gen.generate(world);
@@ -123,7 +116,6 @@ TEST_F(MapGeneratorTest, LandmassIDsComputedForLand) {
 }
 
 // Verify that different seeds produce different maps.
-// Powered by Claude.
 TEST_F(MapGeneratorTest, DifferentSeedsProduceDifferentMaps) {
     mom::MomWorld world1;
     mom::MomWorld world2;
@@ -152,7 +144,6 @@ TEST_F(MapGeneratorTest, DifferentSeedsProduceDifferentMaps) {
 }
 
 // Verify that the same seed produces identical maps.
-// Powered by Claude.
 TEST_F(MapGeneratorTest, SameSeedProducesSameMap) {
     mom::MomWorld world1;
     mom::MomWorld world2;

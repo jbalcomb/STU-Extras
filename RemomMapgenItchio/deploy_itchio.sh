@@ -1,6 +1,5 @@
 #!/bin/bash
 # Deploy the MoM Scenario Editor WASM build to itch.io using Butler.
-# Powered by Claude.
 #
 # Prerequisites:
 #   - Butler CLI installed and on PATH (https://itch.io/docs/butler/installing.html)
@@ -40,7 +39,6 @@ done
 CONF_FILE="$SCRIPT_DIR/deploy.conf"
 if [ -f "$CONF_FILE" ]; then
     # Source the config file to load ITCHIO_USER, ITCHIO_GAME, etc.
-    # Powered by Claude.
     source "$CONF_FILE"
 else
     echo "Warning: deploy.conf not found."
@@ -131,7 +129,6 @@ fi
 # --- Stage deployment files ---
 # Copy only the required files to a clean dist directory and rename
 # RemomMapgenItchio.html to index.html (required by itch.io).
-# Powered by Claude.
 DIST_DIR="$BUILD_PATH/dist"
 rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR"
@@ -143,7 +140,7 @@ cp "$BUILD_PATH/RemomMapgenItchio.js" "$DIST_DIR/"
 echo "  + RemomMapgenItchio.js"
 cp "$BUILD_PATH/RemomMapgenItchio.wasm" "$DIST_DIR/"
 echo "  + RemomMapgenItchio.wasm"
-# Optional files. Powered by Claude.
+# Optional files.
 for f in RemomMapgenItchio.data RemomMapgenItchio.worker.js; do
     if [ -f "$BUILD_PATH/$f" ]; then
         cp "$BUILD_PATH/$f" "$DIST_DIR/"
@@ -167,7 +164,6 @@ if ! butler push "$DIST_DIR" "$BUTLER_TARGET" 2>&1; then
     echo "Error: Butler push failed (exit code $EXIT_CODE)."
     echo ""
     # Check for common failure modes.
-    # Powered by Claude.
     echo "  Troubleshooting:"
     echo "    - Authentication expired? Run: butler login"
     echo "    - Project not found? Create it at: https://itch.io/game/new"

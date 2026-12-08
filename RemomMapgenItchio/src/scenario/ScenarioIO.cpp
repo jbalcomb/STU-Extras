@@ -1,5 +1,4 @@
 // JSON serialization for .mom_scenario files.
-// Powered by Claude.
 
 #include "scenario/ScenarioIO.hpp"
 #include <nlohmann/json.hpp>
@@ -7,7 +6,6 @@
 #include <cstring>
 
 // Base64 encode/decode for binary terrain data.
-// Powered by Claude.
 namespace {
 
 static const char b64_table[] =
@@ -57,7 +55,7 @@ std::vector<uint8_t> base64_decode(const std::string& encoded) {
     return out;
 }
 
-// Convert Roughness enum to string. Powered by Claude.
+// Convert Roughness enum to string.
 std::string roughness_to_string(mom::Roughness r) {
     switch (r) {
         case mom::ROUGHNESS_SMOOTH: return "SMOOTH";
@@ -67,7 +65,7 @@ std::string roughness_to_string(mom::Roughness r) {
     }
 }
 
-// Convert string to Roughness enum. Powered by Claude.
+// Convert string to Roughness enum.
 mom::Roughness string_to_roughness(const std::string& s) {
     if (s == "SMOOTH") return mom::ROUGHNESS_SMOOTH;
     if (s == "ROUGH")  return mom::ROUGHNESS_ROUGH;
@@ -81,7 +79,6 @@ namespace mom {
 using json = nlohmann::json;
 
 // Serialize a city to JSON.
-// Powered by Claude.
 static json city_to_json(const City& c) {
     json j;
     j["name"] = std::string(c.name, strnlen(c.name, LEN_CITY_NAME));
@@ -102,7 +99,6 @@ static json city_to_json(const City& c) {
 }
 
 // Deserialize a city from JSON.
-// Powered by Claude.
 static City city_from_json(const json& j) {
     City c{};
     std::string name = j.value("name", "");
@@ -124,7 +120,6 @@ static City city_from_json(const json& j) {
 }
 
 // Serialize a unit to JSON.
-// Powered by Claude.
 static json unit_to_json(const Unit& u) {
     json j;
     j["type"]  = u.type;
@@ -140,7 +135,6 @@ static json unit_to_json(const Unit& u) {
 }
 
 // Deserialize a unit from JSON.
-// Powered by Claude.
 static Unit unit_from_json(const json& j) {
     Unit u{};
     u.type      = j.value("type", (uint8_t)0);
@@ -156,7 +150,6 @@ static Unit unit_from_json(const json& j) {
 }
 
 // Serialize a wizard to JSON (key fields only for readability).
-// Powered by Claude.
 static json wizard_to_json(const Wizard& w) {
     json j;
     j["id"]   = w.wizard_id;
@@ -201,7 +194,6 @@ static json wizard_to_json(const Wizard& w) {
 }
 
 // Deserialize a wizard from JSON.
-// Powered by Claude.
 static Wizard wizard_from_json(const json& j) {
     Wizard w{};
     w.wizard_id = j.value("id", (uint8_t)0);
@@ -252,7 +244,6 @@ static Wizard wizard_from_json(const json& j) {
 }
 
 // Build the JSON object for a scenario (shared by file-based and buffer-based save).
-// Powered by Claude.
 static json scenario_to_json(const Scenario& sc) {
     json root;
     root["format_version"] = Scenario::FORMAT_VERSION;
@@ -364,7 +355,6 @@ static json scenario_to_json(const Scenario& sc) {
 }
 
 // Parse a JSON object into a scenario (shared by file-based and buffer-based load).
-// Powered by Claude.
 static bool json_to_scenario(const json& root, Scenario& sc) {
     sc.clear();
 
@@ -531,7 +521,6 @@ bool load_scenario(const std::string& path, Scenario& sc) {
 }
 
 // Serialize a scenario to a JSON byte buffer for use with platform file dialogs.
-// Powered by Claude.
 std::vector<uint8_t> serialize_scenario(const Scenario& sc) {
     json root = scenario_to_json(sc);
     std::string s = root.dump(2);
@@ -539,7 +528,6 @@ std::vector<uint8_t> serialize_scenario(const Scenario& sc) {
 }
 
 // Deserialize a scenario from a JSON byte buffer loaded via platform file dialogs.
-// Powered by Claude.
 bool deserialize_scenario(const std::vector<uint8_t>& data, Scenario& sc) {
     if (data.empty()) return false;
 

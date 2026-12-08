@@ -42,7 +42,7 @@ MODELS = {0x00: "small", 0x04: "large", 0x08: "compact", 0x0C: "medium"}
 
 
 def decode(key: str, value: str) -> str:
-    """value with a readable name for the coded fields. Powered by Claude."""
+    """value with a readable name for the coded fields."""
     if key == "filetype":
         return f"{value} {FILETYPES.get(value, '')}".strip()
     if key == "compiler":
@@ -57,13 +57,13 @@ def decode(key: str, value: str) -> str:
 
 
 def read_dump(path: Path) -> Dict[str, str]:
-    """key=value lines of one dump. Powered by Claude."""
+    """key=value lines of one dump."""
     return dict(line.split("=", 1) for line in path.read_text(encoding="utf-8", errors="replace").splitlines()
                 if "=" in line)
 
 
 def dump_complete(path: Path) -> bool:
-    """The IDC has written its last line. Powered by Claude."""
+    """The IDC has written its last line."""
     try:
         return path.read_text(encoding="utf-8", errors="replace").endswith(DONE)
     except OSError:
@@ -71,7 +71,7 @@ def dump_complete(path: Path) -> bool:
 
 
 def table(dumps: Dict[str, Dict[str, str]], width: int = 22) -> str:
-    """The dumps side by side, one row per setting, with decoded values. Powered by Claude."""
+    """The dumps side by side, one row per setting, with decoded values."""
     names = list(dumps)
     keys: List[str] = []
     for d in dumps.values():
@@ -85,13 +85,13 @@ def table(dumps: Dict[str, Dict[str, str]], width: int = 22) -> str:
 
 
 def idaw_command(python: str, ida_exe: Path, work: Path, idb: Path) -> List[str]:
-    """idaw.py runs the IDC on a copy of idb in work. Powered by Claude."""
+    """idaw.py runs the IDC on a copy of idb in work."""
     return [python, "-B", str(IDAW), "--ida-exe", str(ida_exe), "--work-dir", str(work), "--", "-A", f"-S{IDC}",
             str(idb)]
 
 
 def read_settings(idb: Path, out_dir: Path, work_root: Path, ida_exe: Path, timeout_seconds: int) -> Path:
-    """Dump one IDB's disassembly settings from a copy; returns the dump in out_dir. Powered by Claude."""
+    """Dump one IDB's disassembly settings from a copy; returns the dump in out_dir."""
     if not idb.is_file():
         raise FileNotFoundError(f"IDB not found: {idb}")
     work = work_root / f"{idb.stem}-{datetime.now().strftime('%Y%m%d%H%M%S%f')}"
@@ -110,7 +110,7 @@ def read_settings(idb: Path, out_dir: Path, work_root: Path, ida_exe: Path, time
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
-    """CLI. Powered by Claude."""
+    """CLI."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("idbs", nargs="*", type=Path, help="IDBs to read (only copies are opened).")
     p.add_argument("--out-dir", type=Path, default=Path("disassembly-settings"), help="Where the dumps go. Default: disassembly-settings")
@@ -122,7 +122,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    """Dump each IDB, then print the comparison. Powered by Claude."""
+    """Dump each IDB, then print the comparison."""
     args = parse_args(argv)
     if args.table_only:
         paths = sorted(args.out_dir.glob("*" + SUFFIX))

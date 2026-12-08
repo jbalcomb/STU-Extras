@@ -1,5 +1,4 @@
 // Tests for .GAM file read/write and struct binary compatibility.
-// Powered by Claude.
 
 #include <gtest/gtest.h>
 #include "mom_data/MomConstants.hpp"
@@ -341,7 +340,6 @@ TEST_F(GamFileTest, LoadTruncatedFileFails) {
 
 TEST(TerrainMapping, ExportWritesCorrectGameValues) {
     // Simple terrain types (not shore/river) export to fixed game values.
-    // Powered by Claude.
     struct { BaseTerrain editor; uint16_t game; } simple_cases[] = {
         {TERRAIN_OCEAN,     0x00},
         {TERRAIN_GRASSLAND, 0xA2},
@@ -375,7 +373,6 @@ TEST(TerrainMapping, ExportWritesCorrectGameValues) {
 TEST(TerrainMapping, ExportShoreUsesAdjacency) {
     // Shore square with land only at SE (diagonal) → bitmask 00001000 = 0x08
     // → game value 0x02 (_Shore00001000).  Diagonal-only IS valid in MoM.
-    // Powered by Claude.
     Scenario sc;
     sc.clear();
     sc.world.set_terrain(5, 5, 0, TERRAIN_SHORE);
@@ -391,7 +388,6 @@ TEST(TerrainMapping, ExportShoreDiagonalForcing) {
     // Shore square with land at E and S → diagonal forcing sets SE too.
     // Bitmask becomes 00011100 (E+SE+S) = 0x1C → game value 0x26.
     // MoM requires SE when both E and S are land.
-    // Powered by Claude.
     Scenario sc;
     sc.clear();
     sc.world.set_terrain(5, 5, 0, TERRAIN_SHORE);
@@ -408,7 +404,6 @@ TEST(TerrainMapping, ExportShoreDiagonalForcing) {
 TEST(TerrainMapping, ExportShoreAllLandBecomesLake) {
     // Shore square surrounded entirely by land is fully enclosed water —
     // must export as tt_Lake (0x12), not ocean (0x00).
-    // Powered by Claude.
     Scenario sc;
     sc.clear();
     // Fill all neighbors of (5,5) with grassland.
@@ -426,7 +421,6 @@ TEST(TerrainMapping, ExportShoreAllLandBecomesLake) {
 
 TEST(TerrainMapping, ExportRiverUsesConnections) {
     // River square with river to the south → game value 0xB9 (River0010 = S).
-    // Powered by Claude.
     Scenario sc;
     sc.clear();
     sc.world.set_terrain(5, 5, 0, TERRAIN_RIVER);
@@ -443,7 +437,6 @@ TEST(TerrainMapping, ExportRiverUsesConnections) {
 
     // Check the south river square connects N only → 0xBB (River1000 = N).
     // Must also surround it with land so E/S/W don't connect to ocean.
-    // Powered by Claude.
     sc.world.set_terrain(6, 6, 0, TERRAIN_GRASSLAND); // E of south river
     sc.world.set_terrain(4, 6, 0, TERRAIN_GRASSLAND); // W of south river
     sc.world.set_terrain(5, 7, 0, TERRAIN_GRASSLAND); // S of south river
@@ -456,7 +449,6 @@ TEST(TerrainMapping, ExportRiverUsesConnections) {
 TEST(TerrainMapping, RoundTripAllBaseTerrains) {
     // Every BaseTerrain value must survive an export→import round-trip.
     // Shore and river squares need proper neighbors for adjacency export.
-    // Powered by Claude.
     Scenario sc1;
     sc1.clear();
 
@@ -467,13 +459,11 @@ TEST(TerrainMapping, RoundTripAllBaseTerrains) {
 
     // Give the shore square (TERRAIN_SHORE=1) a land neighbor so it exports
     // as a valid shore variant that round-trips back to TERRAIN_SHORE.
-    // Powered by Claude.
     sc1.world.set_terrain(1 * 3 + 2, 6, 0, TERRAIN_GRASSLAND); // SE of shore
 
     // Give the river square (TERRAIN_RIVER=9) a river neighbor so it exports
     // with a connection pattern that round-trips back to TERRAIN_RIVER.
     // Surround both river squares with land so ocean doesn't create extra connections.
-    // Powered by Claude.
     int rx = 9 * 3 + 1;
     sc1.world.set_terrain(rx, 6, 0, TERRAIN_RIVER);      // S of river
     sc1.world.set_terrain(rx - 1, 5, 0, TERRAIN_GRASSLAND); // W of river
@@ -497,7 +487,6 @@ TEST(TerrainMapping, RoundTripAllBaseTerrains) {
 TEST(TerrainMapping, ImportGameVariantsToBaseType) {
     // Game terrain variants (autotile indices) must import as the correct
     // editor BaseTerrain. Verifies the gam_terrain_to_editor conversion.
-    // Powered by Claude.
     struct { uint16_t game; BaseTerrain editor; } cases[] = {
         // Base values
         {0x00, TERRAIN_OCEAN},
@@ -550,7 +539,6 @@ TEST(TerrainMapping, ImportGameVariantsToBaseType) {
 // -- Export smoothing validation tests --
 
 // Helper: fill entire plane with a base terrain type.
-// Powered by Claude.
 static void fill_plane(Scenario& sc, int plane, uint16_t terrain) {
     for (int y = 0; y < WORLD_HEIGHT; ++y)
         for (int x = 0; x < WORLD_WIDTH; ++x)
@@ -560,7 +548,6 @@ static void fill_plane(Scenario& sc, int plane, uint16_t terrain) {
 TEST(ExportSmoothing, NoOrphanedOceanInsideLand) {
     // A single ocean square surrounded by forest on all 8 sides must
     // not remain as ocean after smoothing — it should become shore.
-    // Powered by Claude.
     Scenario original;
     original.clear();
     fill_plane(original, 0, TERRAIN_FOREST);
@@ -578,7 +565,6 @@ TEST(ExportSmoothing, NoOrphanedOceanInsideLand) {
 TEST(ExportSmoothing, NoOrphanedOceanIn2x2Pocket) {
     // A 2x2 ocean pocket inside land: all 4 squares should become shore.
     // This tests the iterative peeling in Pass 2.
-    // Powered by Claude.
     Scenario original;
     original.clear();
     fill_plane(original, 0, TERRAIN_GRASSLAND);
@@ -602,7 +588,6 @@ TEST(ExportSmoothing, NoOrphanedOceanIn2x2Pocket) {
 TEST(ExportSmoothing, NoOrphanedOceanIn3x3Pocket) {
     // A 3x3 ocean pocket: the center square has all ocean neighbors
     // initially, but after peeling it should also become shore.
-    // Powered by Claude.
     Scenario original;
     original.clear();
     fill_plane(original, 0, TERRAIN_FOREST);
@@ -624,7 +609,6 @@ TEST(ExportSmoothing, NoOrphanedOceanIn3x3Pocket) {
 
 TEST(ExportSmoothing, ShoresAddedAtLandOceanBoundary) {
     // Ocean squares adjacent to land become shore; land squares stay land.
-    // Powered by Claude.
     Scenario original;
     original.clear();
     fill_plane(original, 0, TERRAIN_OCEAN);
@@ -651,7 +635,6 @@ TEST(ExportSmoothing, ShoresAddedAtLandOceanBoundary) {
 
 TEST(ExportSmoothing, IsolatedRiverBecomesGrassland) {
     // A river square with no adjacent water connection becomes grassland.
-    // Powered by Claude.
     Scenario original;
     original.clear();
     fill_plane(original, 0, TERRAIN_FOREST);
@@ -666,7 +649,6 @@ TEST(ExportSmoothing, IsolatedRiverBecomesGrassland) {
 
 TEST(ExportSmoothing, ConnectedRiverSurvives) {
     // A river connected to shore should survive smoothing.
-    // Powered by Claude.
     Scenario original;
     original.clear();
     fill_plane(original, 0, TERRAIN_FOREST);
@@ -682,7 +664,6 @@ TEST(ExportSmoothing, ConnectedRiverSurvives) {
 
 TEST(ExportSmoothing, BothPlanesSmoothed) {
     // Smoothing applies to both Arcanus (0) and Myrror (1).
-    // Powered by Claude.
     Scenario original;
     original.clear();
     fill_plane(original, 0, TERRAIN_FOREST);

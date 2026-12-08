@@ -121,7 +121,6 @@ class FunctionDataExportTests(unittest.TestCase):
                 export_function_data.verify_file(path, "dump")
 
     def test_dump_complete_needs_the_final_function_count_line(self) -> None:
-        """Powered by Claude."""
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "orion.idb.ida55-functions.txt"
             self.assertFalse(export_function_data.dump_complete(path))
@@ -133,7 +132,7 @@ class FunctionDataExportTests(unittest.TestCase):
             self.assertTrue(export_function_data.dump_complete(path))
 
     def test_run_command_kills_ida_that_hangs_after_a_complete_dump(self) -> None:
-        """IDA 5.5 can hang on exit: once the dump is complete, the run succeeds without waiting. Powered by Claude."""
+        """IDA 5.5 can hang on exit: once the dump is complete, the run succeeds without waiting."""
         import time
         hang = [sys.executable, "-c", "import time; time.sleep(60)"]
         with redirect_stdout(StringIO()):
@@ -143,7 +142,6 @@ class FunctionDataExportTests(unittest.TestCase):
         self.assertLess(time.monotonic() - start, 30)
 
     def test_run_command_still_times_out_without_a_complete_dump_counterexample(self) -> None:
-        """Powered by Claude."""
         hang = [sys.executable, "-c", "import time; time.sleep(60)"]
         with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
             with self.assertRaises(export_function_data.subprocess.TimeoutExpired):

@@ -22,7 +22,7 @@ DEFAULT_OUTPUT = Path("ida_proc_name_sync/magic_sync_names_from_wzd.json")
 def collect_minimal_renames(comparison: Dict[str, Any]) -> List[Dict[str, str]]:
     """MGC (left) -> WZD (right) renames. A MAGIC library function Part 0 named (in/library-names/
     MAGIC.library-names.tsv) keeps its name, and no MAGIC function is given a library name. A MAGIC function that
-    already has its MoO2 debug-symbol name (in/moo2-names/MAGIC.moo2-names.tsv) keeps it. Powered by Claude."""
+    already has its MoO2 debug-symbol name (in/moo2-names/MAGIC.moo2-names.tsv) keeps it."""
     from library_names.protect import moo2_protected_names, protected_names
     library = protected_names("MAGIC")
     moo2 = moo2_protected_names("MAGIC")            # a MAGIC function that has its MoO2 name keeps it
@@ -58,7 +58,7 @@ def collect_minimal_renames(comparison: Dict[str, Any]) -> List[Dict[str, str]]:
 
 def build_handoff(comparison: Dict[str, Any]) -> Dict[str, Any]:
     """The handoff JSON: the minimal renames, ordered so chains and swaps (e.g. Enable_Cancel <-> Disable_Cancel)
-    apply one at a time without colliding. Powered by Claude."""
+    apply one at a time without colliding."""
     existing = {
         str(pair.get(side, {}).get("name"))
         for pair in comparison.get("procedure_pairs", [])

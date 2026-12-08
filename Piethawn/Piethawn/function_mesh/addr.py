@@ -14,7 +14,7 @@ directly.
   WatcomDebug  the MoO2 debug-symbol listing: "NN:VVVVVVVV", object number and linear address.
 
 Resident MZ addresses alias (1000:0010 == 1001:0000), so comparisons go through norm(), which every converter
-defines as the location itself. Powered by Claude."""
+defines as the location itself."""
 
 from __future__ import annotations
 
@@ -28,12 +28,12 @@ SEG_OFF = re.compile(r"^\s*([0-9A-Fa-f]{1,4}):([0-9A-Fa-f]{1,8})\s*$")
 
 
 def key(binary: str, file_offset: int) -> str:
-    """The mesh key "<BIN>@<file offset>". Powered by Claude."""
+    """The mesh key "<BIN>@<file offset>"."""
     return f"{binary}@{file_offset:06X}"
 
 
 def parse_key(text: str) -> Tuple[str, int]:
-    """(binary, file_offset) from a mesh key. Powered by Claude."""
+    """(binary, file_offset) from a mesh key."""
     binary, _, off = text.partition("@")
     if not binary or not off:
         raise ValueError(f"not a mesh key: {text!r}")
@@ -41,7 +41,7 @@ def parse_key(text: str) -> Tuple[str, int]:
 
 
 def seg_off(text: str) -> Tuple[int, int]:
-    """(segment, offset) from "SSSS:OOOO"; IDA writes linear addresses as "0:000FAF09". Powered by Claude."""
+    """(segment, offset) from "SSSS:OOOO"; IDA writes linear addresses as "0:000FAF09"."""
     m = SEG_OFF.match(text)
     if not m:
         raise ValueError(f"not a seg:off address: {text!r}")
@@ -49,38 +49,38 @@ def seg_off(text: str) -> Tuple[int, int]:
 
 
 class Converter:
-    """Base: to_loc / from_loc are per tool; to_file / from_file go through the layout. Powered by Claude."""
+    """Base: to_loc / from_loc are per tool; to_file / from_file go through the layout."""
 
     def __init__(self, layout):
-        """Keep the EXE layout the locations refer to. Powered by Claude."""
+        """Keep the EXE layout the locations refer to."""
         self.layout = layout
 
     def to_loc(self, text: str) -> Tuple:
-        """The layout location an address names. Powered by Claude."""
+        """The layout location an address names."""
         raise NotImplementedError
 
     def from_loc(self, loc: Tuple) -> str:
-        """The address this tool would write for a location. Powered by Claude."""
+        """The address this tool would write for a location."""
         raise NotImplementedError
 
     def to_file(self, text: str) -> int:
-        """File offset of an address. Powered by Claude."""
+        """File offset of an address."""
         return self.layout.to_file(self.to_loc(text))
 
     def from_file(self, offset: int) -> str:
-        """This tool's address for a file offset. Powered by Claude."""
+        """This tool's address for a file offset."""
         return self.from_loc(self.layout.from_file(offset))
 
     def norm(self, text: str) -> Tuple:
-        """Alias-free form of an address, for round-trip comparison. Powered by Claude."""
+        """Alias-free form of an address, for round-trip comparison."""
         return self.to_loc(text)
 
 
 class IdaMz(Converter):
-    """IDA 5.5 addresses on an MZ+VROOMM EXE; needs the IDA segment list (dump "segments"). Powered by Claude."""
+    """IDA 5.5 addresses on an MZ+VROOMM EXE; needs the IDA segment list (dump "segments")."""
 
     def __init__(self, layout: MzOverlayLayout, segments: Iterable[Dict]):
-        """Index IDA's segments; pair each ovrNNN with the overlay whose stub is stubNNN. Powered by Claude."""
+        """Index IDA's segments; pair each ovrNNN with the overlay whose stub is stubNNN."""
         super().__init__(layout)
         self.segments = []                       # (start_linear, end_linear, selector, name)
         stubs: Dict[str, int] = {}
@@ -103,14 +103,14 @@ class IdaMz(Converter):
                 self.stub_ovr[stub] = (sel, name)
 
     def segment_at(self, linear: int) -> Optional[Tuple[int, int, int, str]]:
-        """The IDA segment containing a linear address. Powered by Claude."""
+        """The IDA segment containing a linear address."""
         for seg in self.segments:
             if seg[0] <= linear < seg[1]:
                 return seg
         return None
 
     def to_loc(self, text: str) -> Tuple:
-        """Overlay segments by name; everything else is resident at linear - 0x10000. Powered by Claude."""
+        """Overlay segments by name; everything else is resident at linear - 0x10000."""
         sel, off = seg_off(text)
         linear = sel * 16 + off
         seg = self.segment_at(linear)
@@ -119,7 +119,7 @@ class IdaMz(Converter):
         return ("res", linear - IDA_BASE * 16)
 
     def from_loc(self, loc: Tuple) -> str:
-        """Written against the containing segment's selector, as IDA does. Powered by Claude."""
+        """Written against the containing segment's selector, as IDA does."""
         if loc[0] == "ovl":
             sel, _name = self.stub_ovr[loc[1]]
             return f"{sel:04X}:{loc[2]:04X}"
@@ -134,7 +134,7 @@ NUMBERED = re.compile(r"^(seg|stub|ovr)(\d{3})$")
 
 
 def is_named(text: str) -> bool:
-    """True for IDA's "name:offset" form (segment names shown instead of selectors). Powered by Claude."""
+    """True for IDA's "name:offset" form (segment names shown instead of selectors)."""
     return NAMED.match(text) is not None and not SEG_OFF.match(text)
 
 
@@ -145,14 +145,14 @@ class IdaMzNamed(Converter):
     resident at table[NNN]'s paragraph, ovrNNN is the overlay whose stub is table[NNN] (checked on WZD: seg001 =
     entry 1 at 03EC, stub050 = entry 50 at 23DC). A renamed segment (_AIL_, SOUND, dseg) takes the unclaimed table
     entries, in order, between the numbered segments around it. Needs no load base: offsets are within the segment.
-    Powered by Claude."""
+    """
 
     def __init__(self, layout: MzOverlayLayout, segments: Iterable[Dict], segtable: Iterable[Dict]):
         """Resolve every IDA segment name to a table entry. IDA's number equals the table index only while IDA's own
         count agrees (on ORION, up to seg040; seg047 after dseg is IDA's count), so a numbered resident segment keeps
         its entry only when the entry's address fits between its neighbours; the rest, like renamed segments, take
         free entries in address order. One that cannot be placed stays unresolved (an error only if an address
-        uses it). Powered by Claude."""
+        uses it)."""
         super().__init__(layout)
         table = {e["index"]: e for e in segtable if "VIRTUAL" not in e["flag_names"]}
         segs = [(s["name"], NAMED.match(s["start"])) for s in segments]
@@ -211,7 +211,7 @@ class IdaMzNamed(Converter):
         self.stub_ovr = {stub: name for name, stub in self.ovr_stub.items()}
 
     def to_loc(self, text: str) -> Tuple:
-        """name:offset to a resident or overlay location. Powered by Claude."""
+        """name:offset to a resident or overlay location."""
         m = NAMED.match(text)
         if not m:
             raise ValueError(f"not a name:offset address: {text!r}")
@@ -223,7 +223,7 @@ class IdaMzNamed(Converter):
         raise ValueError(f"unknown IDA segment {name}")
 
     def from_loc(self, loc: Tuple) -> str:
-        """Written against the last resident segment starting at or before it; overlays by their ovrNNN. Powered by Claude."""
+        """Written against the last resident segment starting at or before it; overlays by their ovrNNN."""
         if loc[0] == "ovl":
             return f"{self.stub_ovr[loc[1]]}:{loc[2]:04X}"
         name = None
@@ -237,11 +237,10 @@ class IdaMzNamed(Converter):
 
 
 class IdaLe(Converter):
-    """IDA 5.5 on an LE program: "cseg01:00010000", where the offset is the linear address (flat selectors).
-    Powered by Claude."""
+    """IDA 5.5 on an LE program: "cseg01:00010000", where the offset is the linear address (flat selectors)."""
 
     def __init__(self, layout: LeLayout, segments: Iterable[Dict]):
-        """Pair each IDA segment with the LE object it starts in. Powered by Claude."""
+        """Pair each IDA segment with the LE object it starts in."""
         super().__init__(layout)
         self.name_of: Dict[int, str] = {}
         for s in segments:
@@ -250,39 +249,39 @@ class IdaLe(Converter):
                 self.name_of[layout.object_of(int(m.group(2), 16)).n] = s["name"]
 
     def to_loc(self, text: str) -> Tuple:
-        """The linear address after the colon. Powered by Claude."""
+        """The linear address after the colon."""
         m = NAMED.match(text) or SEG_OFF.match(text)
         if not m:
             raise ValueError(f"not an IDA LE address: {text!r}")
         return ("le", int(m.group(2), 16))
 
     def from_loc(self, loc: Tuple) -> str:
-        """Segment name of the object, then eight hex digits. Powered by Claude."""
+        """Segment name of the object, then eight hex digits."""
         return f"{self.name_of[self.layout.object_of(loc[1]).n]}:{loc[1]:08X}"
 
 
 class TlinkMap(Converter):
-    """Borland TLINK .MAP publics: load-relative seg:off; overlays at their stub segment. Powered by Claude."""
+    """Borland TLINK .MAP publics: load-relative seg:off; overlays at their stub segment."""
 
     def to_loc(self, text: str) -> Tuple:
-        """A stub segment means the overlay; anything else is resident. Powered by Claude."""
+        """A stub segment means the overlay; anything else is resident."""
         sel, off = seg_off(text)
         if sel in self.layout.overlays:
             return ("ovl", sel, off)
         return ("res", sel * 16 + off)
 
     def from_loc(self, loc: Tuple) -> str:
-        """Resident written with a paragraph-normalized segment (the MAP's own segment is not recoverable). Powered by Claude."""
+        """Resident written with a paragraph-normalized segment (the MAP's own segment is not recoverable)."""
         if loc[0] == "ovl":
             return f"{loc[1]:04X}:{loc[2]:04X}"
         return f"{loc[1] // 16:04X}:{loc[1] % 16:04X}"
 
 
 class GhidraFlat(Converter):
-    """Ghidra addresses on the vroomm.py-flattened EXE, using its <PROG>_FLAT_map.json. Powered by Claude."""
+    """Ghidra addresses on the vroomm.py-flattened EXE, using its <PROG>_FLAT_map.json."""
 
     def __init__(self, layout: MzOverlayLayout, flat_map: Dict):
-        """Check the flat map against the EXE's own overlays, then index it. Powered by Claude."""
+        """Check the flat map against the EXE's own overlays, then index it."""
         super().__init__(layout)
         self.resident_paras = flat_map["resident_paras"]
         if self.resident_paras * 16 != layout.image_size:
@@ -297,7 +296,7 @@ class GhidraFlat(Converter):
         self.by_stub = {stub: fseg for fseg, stub, _size in self.flat}
 
     def to_loc(self, text: str) -> Tuple:
-        """Below the resident size: resident; above: the overlay laid out there. Powered by Claude."""
+        """Below the resident size: resident; above: the overlay laid out there."""
         sel, off = seg_off(text)
         linear = (sel - IDA_BASE) * 16 + off
         if linear < self.resident_paras * 16:
@@ -308,34 +307,34 @@ class GhidraFlat(Converter):
         raise ValueError(f"Ghidra address {text} is in no resident or overlay range")
 
     def from_loc(self, loc: Tuple) -> str:
-        """Lower-case like Ghidra; resident written with a paragraph-normalized segment. Powered by Claude."""
+        """Lower-case like Ghidra; resident written with a paragraph-normalized segment."""
         if loc[0] == "ovl":
             return f"{self.by_stub[loc[1]] + IDA_BASE:04x}:{loc[2]:04x}"
         return f"{loc[1] // 16 + IDA_BASE:04x}:{loc[1] % 16:04x}"
 
 
 class LeLinear(Converter):
-    """Linear addresses in an LE EXE ("0x00010018", "00010018"). Powered by Claude."""
+    """Linear addresses in an LE EXE ("0x00010018", "00010018")."""
 
     def to_loc(self, text: str) -> Tuple:
-        """The linear address itself. Powered by Claude."""
+        """The linear address itself."""
         t = text.strip()
         return ("le", int(t, 16))
 
     def from_loc(self, loc: Tuple) -> str:
-        """Eight hex digits. Powered by Claude."""
+        """Eight hex digits."""
         return f"{loc[1]:08X}"
 
 
 class WatcomDebug(Converter):
-    """MoO2 debug-symbol addresses "NN:VVVVVVVV": object number and linear address (not an offset). Powered by Claude."""
+    """MoO2 debug-symbol addresses "NN:VVVVVVVV": object number and linear address (not an offset)."""
 
     def __init__(self, layout: LeLayout):
-        """Keep the LE layout. Powered by Claude."""
+        """Keep the LE layout."""
         super().__init__(layout)
 
     def to_loc(self, text: str) -> Tuple:
-        """The linear address, after checking it lies in the named object. Powered by Claude."""
+        """The linear address, after checking it lies in the named object."""
         obj, va = seg_off(text)
         found = self.layout.object_of(va)
         if found.n != obj:
@@ -343,5 +342,5 @@ class WatcomDebug(Converter):
         return ("le", va)
 
     def from_loc(self, loc: Tuple) -> str:
-        """Object number from the layout. Powered by Claude."""
+        """Object number from the layout."""
         return f"{self.layout.object_of(loc[1]).n:02X}:{loc[1]:08X}"

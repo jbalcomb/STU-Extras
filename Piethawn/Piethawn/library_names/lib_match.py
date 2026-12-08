@@ -9,7 +9,7 @@ its masked bytes match the EXE's load image exactly:
   3. a module found several times (short routines) is placed where it touches a placed module (within the linker's
      alignment padding), if exactly one of its matches does; repeated until nothing changes.
 Each public of a placed module (static ones too) then has its file offset.
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ PAD = 16               # the most alignment padding the linker puts between two 
 
 @dataclass
 class Placed:
-    """A module's code segment found in the EXE. Powered by Claude."""
+    """A module's code segment found in the EXE."""
     module: omf_obj.ObjModule
     seg: int
     start: int          # file offset
@@ -46,13 +46,12 @@ class Placed:
 
     @property
     def end(self) -> int:
-        """Powered by Claude."""
         return self.start + self.length
 
 
 @dataclass
 class Hit:
-    """One public of a placed module. Powered by Claude."""
+    """One public of a placed module."""
     file_offset: int
     name: str
     local: bool
@@ -62,7 +61,7 @@ class Hit:
 
 
 def load_image(exe: bytes) -> Tuple[int, int]:
-    """(start, end) file offsets of an MZ EXE's load image. Powered by Claude."""
+    """(start, end) file offsets of an MZ EXE's load image."""
     pages = int.from_bytes(exe[4:6], "little")
     last = int.from_bytes(exe[2:4], "little")
     size = pages * 512 - (512 - last if last else 0)
@@ -70,7 +69,7 @@ def load_image(exe: bytes) -> Tuple[int, int]:
 
 
 def _anchor(data: bytes, mask: bytes) -> Tuple[int, int]:
-    """(offset, length) of the longest run of unmasked bytes. Powered by Claude."""
+    """(offset, length) of the longest run of unmasked bytes."""
     best, run_start, best_at = 0, None, 0
     for i, m in enumerate(bytes(mask) + b"\x01"):
         if not m and run_start is None:
@@ -83,7 +82,7 @@ def _anchor(data: bytes, mask: bytes) -> Tuple[int, int]:
 
 
 def find_all(exe: bytes, lo: int, hi: int, data: bytes, mask: bytes) -> List[int]:
-    """Every file offset in [lo, hi) where the masked pattern matches. Powered by Claude."""
+    """Every file offset in [lo, hi) where the masked pattern matches."""
     at, n = _anchor(data, mask)
     if n == 0:
         return []
@@ -100,7 +99,7 @@ def find_all(exe: bytes, lo: int, hi: int, data: bytes, mask: bytes) -> List[int
 
 def match(exe: bytes, modules: Sequence[omf_obj.ObjModule], lo: int = None, hi: int = None,
           unique_min: int = UNIQUE_MIN) -> List[Placed]:
-    """Place the modules' code segments in the EXE (see the module doc). Powered by Claude."""
+    """Place the modules' code segments in the EXE (see the module doc)."""
     if lo is None:
         lo, hi = load_image(exe)
     cands: List[Tuple[omf_obj.ObjModule, int, omf_obj.Segment, List[int]]] = []
@@ -171,7 +170,7 @@ def match(exe: bytes, modules: Sequence[omf_obj.ObjModule], lo: int = None, hi: 
 
 
 def hits(placed: Sequence[Placed]) -> List[Hit]:
-    """The publics of the placed modules (and of their twins, how "twin"), by file offset. Powered by Claude."""
+    """The publics of the placed modules (and of their twins, how "twin"), by file offset."""
     out = []
     for p in placed:
         for mod, si, how in [(p.module, p.seg, p.how)] + [(m, s, "twin") for m, s in p.twins]:
@@ -182,7 +181,7 @@ def hits(placed: Sequence[Placed]) -> List[Hit]:
 
 
 def modules(paths: Sequence[Path]) -> List[omf_obj.ObjModule]:
-    """Every module of the given libraries and object files. Powered by Claude."""
+    """Every module of the given libraries and object files."""
     out = []
     for p in paths:
         out += omf_obj.read_modules(Path(p))

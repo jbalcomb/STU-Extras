@@ -77,7 +77,7 @@ def required_inputs() -> List[Path]:
 
 
 def rename_chain_commands(python: str) -> List[List[str]]:
-    """The six chain steps in order; every input and output path is explicit. Powered by Claude."""
+    """The six chain steps in order; every input and output path is explicit."""
     commands: List[List[str]] = []
     for database, game in DATABASES:
         inventory = SNAPSHOTS / f"{database}.procedure-inventory.json"
@@ -100,13 +100,13 @@ def rename_chain_commands(python: str) -> List[List[str]]:
 
 
 def batch_idc_command(python: str) -> List[str]:
-    """Generate the command-line (Exit()-terminated) variant of the rename IDC. Powered by Claude."""
+    """Generate the command-line (Exit()-terminated) variant of the rename IDC."""
     return [python, "-B", str(Path("ida_proc_name_sync") / "generate_magic_name_sync.py"),
             "--renames", str(HANDOFF), "--output-idc", str(BATCH_RENAME_IDC), "--batch"]
 
 
 def apply_command(python: str, ida_exe: str, idb_path: Path, work_dir: Path, backup_dir: Path, log_path: Path) -> List[str]:
-    """idaw.py runs the batch IDC on a work copy of MAGIC.idb and writes it back only if healthy. Powered by Claude."""
+    """idaw.py runs the batch IDC on a work copy of MAGIC.idb and writes it back only if healthy."""
     return [
         python, "-B", str((REPO_ROOT / IDAW_WRAPPER).resolve()),
         "--ida-exe", ida_exe, "--work-dir", str(work_dir), "--write-back", "--backup-dir", str(backup_dir),
@@ -115,7 +115,7 @@ def apply_command(python: str, ida_exe: str, idb_path: Path, work_dir: Path, bac
 
 
 def verify_export_commands(python: str, timeout_seconds: int) -> List[List[str]]:
-    """Re-export MAGIC's function .json and clean .asm into in/ (both on work copies). Powered by Claude."""
+    """Re-export MAGIC's function .json and clean .asm into in/ (both on work copies)."""
     shared = ["--game", "MAGIC", "--timeout-seconds", str(timeout_seconds), "--python", python]
     return [
         [python, "-B", str(Path("ida_proc_data_export") / "ida55_export_function_data.py"), *shared],
@@ -124,12 +124,12 @@ def verify_export_commands(python: str, timeout_seconds: int) -> List[List[str]]
 
 
 def rename_count(handoff_path: Path) -> int:
-    """Number of renames listed in the handoff JSON. Powered by Claude."""
+    """Number of renames listed in the handoff JSON."""
     return len(json.loads(handoff_path.read_text(encoding="utf-8")).get("renames", []))
 
 
 def parse_rename_log(text: str, label: str = "magic-name-sync") -> Dict[str, object]:
-    """Count the batch IDC's per-entry result lines and pick out its <label>-summary and <label>-saved lines. Powered by Claude."""
+    """Count the batch IDC's per-entry result lines and pick out its <label>-summary and <label>-saved lines."""
     counts = {result: 0 for result in RENAME_RESULTS}
     problems: List[str] = []
     summary = None
@@ -149,7 +149,7 @@ def parse_rename_log(text: str, label: str = "magic-name-sync") -> Dict[str, obj
 
 
 def terminate_process_tree(process: subprocess.Popen) -> None:
-    """Kill a child process plus any grandchildren (idaw.py and the idaw.exe it started). Powered by Claude."""
+    """Kill a child process plus any grandchildren (idaw.py and the idaw.exe it started)."""
     if os.name == "nt":
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(process.pid)], capture_output=True, check=False)
     else:
@@ -161,7 +161,7 @@ def terminate_process_tree(process: subprocess.Popen) -> None:
 
 
 def run_step(command: Sequence[str], dry_run: bool, timeout_seconds: int | None = None) -> int:
-    """Print and run one step from the repo root; kill the whole process tree on timeout. Powered by Claude."""
+    """Print and run one step from the repo root; kill the whole process tree on timeout."""
     print("+", " ".join(map(str, command)), flush=True)
     if dry_run:
         return 0
@@ -174,7 +174,7 @@ def run_step(command: Sequence[str], dry_run: bool, timeout_seconds: int | None 
 
 
 def run_chain(python: str, dry_run: bool) -> None:
-    """Steps 1-6 plus the batch IDC. Powered by Claude."""
+    """Steps 1-6 plus the batch IDC."""
     for command in rename_chain_commands(python) + [batch_idc_command(python)]:
         result = run_step(command, dry_run)
         if result != 0:
@@ -182,7 +182,7 @@ def run_chain(python: str, dry_run: bool) -> None:
 
 
 def apply_renames(args: argparse.Namespace, stamp: str) -> None:
-    """Step 7: run the batch IDC on a work copy of MAGIC.idb with write-back, then check the IDA log. Powered by Claude."""
+    """Step 7: run the batch IDC on a work copy of MAGIC.idb with write-back, then check the IDA log."""
     idb_dir = Path(args.idb_dir)
     idb_path = idb_dir / "MAGIC.idb"
     work_dir = REPO_ROOT / WORK_ROOT / f"MAGIC-rename-{stamp}"
@@ -214,7 +214,7 @@ def apply_renames(args: argparse.Namespace, stamp: str) -> None:
 
 
 def verify(args: argparse.Namespace) -> None:
-    """Step 8: re-export MAGIC into in/, re-run the chain, and require 0 renames. Powered by Claude."""
+    """Step 8: re-export MAGIC into in/, re-run the chain, and require 0 renames."""
     for command in verify_export_commands(args.python, args.timeout_seconds):
         result = run_step(command, args.dry_run, args.timeout_seconds + 120)
         if result != 0:

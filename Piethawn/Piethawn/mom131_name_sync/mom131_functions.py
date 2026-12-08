@@ -68,14 +68,14 @@ PREPROCESSOR = re.compile(r"(?m)^[ \t]*#.*$")
 
 def c_code_only(text: str) -> str:
     """The text with comments, string / char literals and preprocessor lines blanked (newlines kept, so offsets and
-    line numbers stay). Powered by Claude."""
+    line numbers stay)."""
     out = [chunk if kind == "code" else re.sub(r"[^\n]", " ", chunk) for kind, chunk in split_c(text)]
     return PREPROCESSOR.sub(lambda m: " " * len(m.group(0)), "".join(out))
 
 
 def c_definitions(text: str) -> List[Tuple[str, int, str]]:
     """[(name, line, 'public'|'static')] of the function definitions in C text, in file order: a top-level '{' whose
-    declaration has a parameter list and no '=' before it. Powered by Claude."""
+    declaration has a parameter list and no '=' before it."""
     code = c_code_only(text)
     found, depth, start = [], 0, 0
     for i, ch in enumerate(code):
@@ -100,7 +100,7 @@ def c_definitions(text: str) -> List[Tuple[str, int, str]]:
 
 
 def asm_definitions(text: str) -> List[Tuple[str, int, str]]:
-    """[(name, line, 'proc')] of the PROC definitions in assembly text, in file order. Powered by Claude."""
+    """[(name, line, 'proc')] of the PROC definitions in assembly text, in file order."""
     found = []
     for number, line in enumerate(text.splitlines(), 1):
         m = ASM_PROC.match(line.split(";")[0])
@@ -110,14 +110,14 @@ def asm_definitions(text: str) -> List[Tuple[str, int, str]]:
 
 
 def definitions(path: Path) -> List[Tuple[str, int, str]]:
-    """The function definitions of a C or assembly file. Powered by Claude."""
+    """The function definitions of a C or assembly file."""
     text = read_text(path)
     return asm_definitions(text) if path.suffix.upper() == ".ASM" else c_definitions(text)
 
 
 def modules(source: Path, exe: str) -> List[Tuple[str, str]]:
     """[(checkout-relative file, IDA segment key)] of one program: MODULES.TSV's paragraph (as 'para:XXXX') plus the
-    EXTRA_MODULES segment names. Powered by Claude."""
+    EXTRA_MODULES segment names."""
     listing = source / MODULE_LISTS[exe]
     out = []
     for line in listing.read_text(encoding="latin-1").splitlines():
@@ -133,7 +133,7 @@ def modules(source: Path, exe: str) -> List[Tuple[str, str]]:
 
 
 class Layout:
-    """IDA segments (with their paragraph bases) and procedures of one program. Powered by Claude."""
+    """IDA segments (with their paragraph bases) and procedures of one program."""
 
     def __init__(self, payload: Dict):
         self.segments: Dict[str, Dict] = {}
@@ -149,7 +149,7 @@ class Layout:
             items.sort(key=lambda f: ida_linear(f["start_ea"]))
 
     def segment_for(self, key: str) -> Optional[str]:
-        """'para:4558' or a segment name -> the IDA segment name. Powered by Claude."""
+        """'para:4558' or a segment name -> the IDA segment name."""
         if not key.startswith("para:"):
             return key if key in self.segments else None
         paragraph = int(key[5:], 16)
@@ -157,13 +157,13 @@ class Layout:
         return hits[0] if len(hits) == 1 else None
 
     def address(self, segment: str, linear: int) -> str:
-        """IDA 'SSSS:OOOO' of a linear address in a segment. Powered by Claude."""
+        """IDA 'SSSS:OOOO' of a linear address in a segment."""
         base = self.segments[segment]["base"]
         return "%04X:%04X" % (base, linear - base * 16)
 
     def map_address(self, segment: str, linear: int) -> str:
         """The .MAP's 'SSSS:OOOO' for an IDA address: resident (paragraph - 1000h), overlay (the stub's paragraph -
-        1000h, offset in the overlay). Powered by Claude."""
+        1000h, offset in the overlay)."""
         seg = self.segments[segment]
         if segment.startswith("ovr"):
             stub = self.segments.get("stub" + segment[3:])
@@ -174,8 +174,7 @@ class Layout:
 
 
 def map_publics(map_path: Optional[Path], ida: IdaLayout) -> Dict[str, int]:
-    """{public name without the C underscore, cut to 32: IDA linear address} from a .MAP, or {} without one.
-    Powered by Claude."""
+    """{public name without the C underscore, cut to 32: IDA linear address} from a .MAP, or {} without one."""
     if map_path is None or not map_path.is_file():
         return {}
     publics, _ = parse_map(map_path)
@@ -189,7 +188,7 @@ def map_publics(map_path: Optional[Path], ida: IdaLayout) -> Dict[str, int]:
 
 def public_address(publics: Dict[str, int], name: str) -> Optional[int]:
     """A function's address from the .MAP publics: the full name (TASM keeps long names), else cut to 32 characters
-    (Borland C++ -i32); assembly names may differ in case. Powered by Claude."""
+    (Borland C++ -i32); assembly names may differ in case."""
     for key in (name, name[:LINK_SIGNIFICANT]):
         if key in publics:
             return publics[key]
@@ -204,7 +203,7 @@ def fill_between_anchors(defs: List[Tuple[str, int, str]], procs: List[Dict], pu
                          by_start: Dict[int, Tuple[int, Dict]]) -> Dict[int, int]:
     """{definition index: proc ordinal} for the definitions between two .MAP-placed ones (or a module end) where the
     definitions and the procedures in that gap are equally many: the n-th of the gap is the n-th procedure.
-    Powered by Claude."""
+    """
     anchors = [(-1, 0)]
     for index, (name, _, linkage) in enumerate(defs):
         mapped = public_address(publics, name) if linkage != "static" else None
@@ -220,7 +219,7 @@ def fill_between_anchors(defs: List[Tuple[str, int, str]], procs: List[Dict], pu
 
 
 def program_rows(exe: str, source: Path, payload: Dict, aliases: Dict[str, str], map_path: Optional[Path]) -> Tuple[List[Dict], Dict]:
-    """Rows for one program plus counts. Powered by Claude."""
+    """Rows for one program plus counts."""
     layout, ida = Layout(payload), IdaLayout(payload)
     publics = map_publics(map_path, ida)
     rows, counts = [], {"modules": 0, "functions": 0, "by_order": 0, "by_map": 0, "by_between": 0, "not_placed": 0,
@@ -279,7 +278,7 @@ def program_rows(exe: str, source: Path, payload: Dict, aliases: Dict[str, str],
 def map_is_stale(source: Path, exe: str, map_path: Path) -> bool:
     """True when the .MAP is not from this source: a public C function the source defines is not among its publics
     (renamed or reverted since the build). File times cannot tell: build/build.py dates its output 1995-03-03.
-    Powered by Claude."""
+    """
     publics, _ = parse_map(map_path)
     names = {n[1:] if n.startswith("_") else n for _, _, n in publics}
     for rel, _ in modules(source, exe):
@@ -292,7 +291,7 @@ def map_is_stale(source: Path, exe: str, map_path: Path) -> bool:
 
 
 def write_rows(rows: List[Dict], out_path: Path, columns=COLUMNS) -> None:
-    """Write a TSV (tab-separated, header row, LF). Powered by Claude."""
+    """Write a TSV (tab-separated, header row, LF)."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=columns, delimiter="\t", lineterminator="\n")
@@ -301,13 +300,13 @@ def write_rows(rows: List[Dict], out_path: Path, columns=COLUMNS) -> None:
 
 
 def read_rows(path: Path) -> List[Dict]:
-    """Read a TSV back as row dicts. Powered by Claude."""
+    """Read a TSV back as row dicts."""
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
 def take_snapshot(source: Path, out_path: Path, repo_root: Path, exes=("WZD", "MGC")) -> Tuple[List[Dict], Dict]:
-    """Write mom131_functions.tsv + manifest; return (rows, manifest). Powered by Claude."""
+    """Write mom131_functions.tsv + manifest; return (rows, manifest)."""
     aliases = load_aliases(repo_root / "remom_name_sync" / "reconcile.json")
     rows, manifest = [], {"source": str(source), "commit": git_commit(source),
                           "taken": datetime.now().astimezone().isoformat(timespec="seconds"), "programs": {}}
@@ -331,7 +330,7 @@ def take_snapshot(source: Path, out_path: Path, repo_root: Path, exes=("WZD", "M
 
 
 def main(argv=None) -> int:
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     p = argparse.ArgumentParser(description="Every function of mom131-source-map with its IDA / .MAP place and ReMoM id.")
     p.add_argument("--source", type=Path, default=Path(DEFAULT_SOURCE), help=f"Checkout. Default: {DEFAULT_SOURCE}")
     p.add_argument("--out", type=Path, default=DEFAULT_OUT)

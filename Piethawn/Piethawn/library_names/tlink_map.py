@@ -3,7 +3,7 @@ publics. Used to name a byte-identical rebuild's library functions exactly as th
 
 A detailed-map line:  ' 0000:02D6 002D C=CODE   S=_TEXT          G=(none)  M=ATEXIT     ACBP=28'
 A public line:        ' 0000:02D6 idle  _atexit'   ('idle' = nothing references it)
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ PUBLIC = re.compile(r"^\s*([0-9A-F]{4}):([0-9A-F]{4})\s+(idle\s+|Abs\s+)?(\S+)\s
 
 @dataclass(frozen=True)
 class Piece:
-    """One module's contribution to a segment. Powered by Claude."""
+    """One module's contribution to a segment."""
     seg: int
     off: int
     size: int
@@ -30,7 +30,7 @@ class Piece:
 
 @dataclass(frozen=True)
 class Public:
-    """One public symbol. Powered by Claude."""
+    """One public symbol."""
     seg: int
     off: int
     name: str
@@ -38,7 +38,7 @@ class Public:
 
 
 def read(path: Path):
-    """(pieces, publics) of a TLINK map; publics from the 'Publics by Value' list. Powered by Claude."""
+    """(pieces, publics) of a TLINK map; publics from the 'Publics by Value' list."""
     lines = Path(path).read_text(encoding="latin-1").splitlines()
     pieces: List[Piece] = []
     publics: List[Public] = []
@@ -65,8 +65,7 @@ def read(path: Path):
 
 
 def code_ranges(path: Path) -> List[tuple]:
-    """(start, end) image offsets of the segments whose class is CODE, from the map's segment list.
-    Powered by Claude."""
+    """(start, end) image offsets of the segments whose class is CODE, from the map's segment list."""
     out = []
     for line in Path(path).read_text(encoding="latin-1").splitlines():
         m = SEGMENT.match(line)
@@ -77,5 +76,5 @@ def code_ranges(path: Path) -> List[tuple]:
 
 def is_library_module(module: str) -> bool:
     """A module from a library (.LIB): TLINK prints its object name with no extension. Our own sources carry .c /
-    .ASM; Borland's startup code is c0.ASM (counted as library: it is the compiler's). Powered by Claude."""
+    .ASM; Borland's startup code is c0.ASM (counted as library: it is the compiler's)."""
     return "." not in module or module.lower() == "c0.asm"

@@ -14,7 +14,7 @@ and puts the ReMoM definition beside it (by the row's procedure id, else by the 
 exactly one definition of it).
 
   .venv\\Scripts\\python.exe -I function_mesh\\moo2_verified_c.py
-Writes in/moo2-names/MoM.moo2-verified-c.tsv. Powered by Claude."""
+Writes in/moo2-names/MoM.moo2-verified-c.tsv."""
 
 from __future__ import annotations
 
@@ -39,20 +39,20 @@ COLUMNS = ["exe", "key", "ida_start", "mom_name", "confidence", "remom_id", "rem
 
 
 def c_name(symbol: str) -> str:
-    """The C name of a Watcom linker symbol: register convention "Name_", cdecl "_Name". Powered by Claude."""
+    """The C name of a Watcom linker symbol: register convention "Name_", cdecl "_Name"."""
     if symbol.endswith("_"):
         return symbol[:-1]
     return symbol[1:] if symbol.startswith("_") else symbol
 
 
 def manifest_commit(project: str) -> str:
-    """The commit a name snapshot was taken at, short. Powered by Claude."""
+    """The commit a name snapshot was taken at, short."""
     m = json.loads((SNAP / project / f"{project}_c_functions.tsv.manifest.json").read_text(encoding="utf-8"))
     return m["commit"][:7]
 
 
 def main() -> int:
-    """Build and write the pairing table. Powered by Claude."""
+    """Build and write the pairing table."""
     reg = json.loads(REGISTRY.read_text(encoding="utf-8"))
     entry = reg["binaries"]["OR2"]
     verified = bool(entry.get("identity_verified"))

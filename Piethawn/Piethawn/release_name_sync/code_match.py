@@ -18,7 +18,7 @@ Matching (1.31 functions R, release functions T, both in address order):
      the 1.31 entry's target function went.
 Status of a matched pair: "same" (strict signatures equal), "operands-differ" (loose equal: same instructions, other
 constants), "changed" (similar code; with the similarity).
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -39,14 +39,14 @@ MASK = 0x100            # a masked byte (signatures are tuples of ints, so a mas
 
 @dataclass
 class Sig:
-    """One function's signatures and where its code came from. Powered by Claude."""
+    """One function's signatures and where its code came from."""
     loose: Tuple[int, ...]
     strict: Tuple[int, ...]
     stub_target: Optional[Tuple[str, int]] = None   # (ovrNNN, offset) for an overlay stub entry
 
 
 def _disassembler():
-    """capstone, 16-bit, with operand details. Powered by Claude."""
+    """capstone, 16-bit, with operand details."""
     import capstone
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_16)
     md.detail = True
@@ -58,7 +58,7 @@ _CALLS: Dict[tuple, List[int]] = {}
 
 
 def signatures(data: bytes, relocated: Sequence[int]) -> Sig:
-    """Loose and strict signatures of code bytes; relocated: positions of relocated words. Powered by Claude."""
+    """Loose and strict signatures of code bytes; relocated: positions of relocated words."""
     global _MD
     if _MD is None:
         _MD = _disassembler()
@@ -102,7 +102,7 @@ def signatures(data: bytes, relocated: Sequence[int]) -> Sig:
 
 def _absolute(data: bytes, opcode_at: int, end: int) -> bool:
     """The instruction's memory operand is [disp16] (no base or index register): a global's address, or the moffs
-    forms A0-A3. Powered by Claude."""
+    forms A0-A3."""
     op = data[opcode_at]
     if 0xA0 <= op <= 0xA3:
         return True
@@ -116,13 +116,13 @@ def _absolute(data: bytes, opcode_at: int, end: int) -> bool:
 
 
 def function_ranges(f: Function) -> List[Tuple[int, int]]:
-    """Chunk ranges of a function. Powered by Claude."""
+    """Chunk ranges of a function."""
     return [(a, b) for a, b, _ in f.chunks]
 
 
 def sig_of(f: Function, layout: ExeLayout) -> Sig:
     """Signatures from the EXE file; IDA's bytes when the file cannot be placed (then no relocation masks).
-    An overlay stub entry gets its target. Powered by Claude."""
+    An overlay stub entry gets its target."""
     ranges = function_ranges(f)
     data = layout.code(ranges)
     if data is None:
@@ -135,7 +135,7 @@ def sig_of(f: Function, layout: ExeLayout) -> Sig:
 
 
 def _lis(pairs: Sequence[Tuple[int, int]]) -> List[Tuple[int, int]]:
-    """Longest run of (i, j) pairs, sorted by i, whose j increase too. Powered by Claude."""
+    """Longest run of (i, j) pairs, sorted by i, whose j increase too."""
     pairs = sorted(pairs)
     tails, tail_idx, prev = [], [], [-1] * len(pairs)
     for k, (_, j) in enumerate(pairs):
@@ -156,7 +156,7 @@ def _lis(pairs: Sequence[Tuple[int, int]]) -> List[Tuple[int, int]]:
 
 def _unique_pairs(ri: Sequence[int], tj: Sequence[int], rs: Sequence[Sig], ts: Sequence[Sig],
                   min_len: int) -> List[Tuple[int, int]]:
-    """(i, j) whose loose signatures are equal and occur once among ri and once among tj. Powered by Claude."""
+    """(i, j) whose loose signatures are equal and occur once among ri and once among tj."""
     a: Dict[tuple, List[int]] = {}
     b: Dict[tuple, List[int]] = {}
     for i in ri:
@@ -169,7 +169,7 @@ def _unique_pairs(ri: Sequence[int], tj: Sequence[int], rs: Sequence[Sig], ts: S
 
 
 def _similar(x: Sig, y: Sig) -> float:
-    """Similarity of loose signatures (0 when clearly apart). Powered by Claude."""
+    """Similarity of loose signatures (0 when clearly apart)."""
     lx, ly = len(x.loose), len(y.loose)
     if not lx or not ly or min(lx, ly) < MIN_SIMILARITY * max(lx, ly) * 0.5:
         return 0.0
@@ -180,7 +180,7 @@ def _similar(x: Sig, y: Sig) -> float:
 
 
 def _align(ri: Sequence[int], tj: Sequence[int], rs: Sequence[Sig], ts: Sequence[Sig]) -> List[Tuple[int, int, float]]:
-    """In-order alignment maximising total similarity (pairs >= MIN_SIMILARITY). Powered by Claude."""
+    """In-order alignment maximising total similarity (pairs >= MIN_SIMILARITY)."""
     n, m = len(ri), len(tj)
     if not n or not m or n * m > MAX_DP_CELLS:
         return []
@@ -221,7 +221,7 @@ def _search_gaps(R, rs, T, ts, code_r, pairs, taken, ref_layout: ExeLayout, rel_
     file between the release functions their matched 1.31 neighbours went to (same segment on both sides). First at
     the expected place (same distance from the previous neighbour), then anywhere in the gap; the loose signature
     must be equal, or at the expected place similar (>= FOUND_SIMILARITY). New release functions are appended to T.
-    Functions with tails are not searched. Powered by Claude."""
+    Functions with tails are not searched."""
     order = sorted(code_r, key=lambda i: R[i].start)
     for k, i in enumerate(order):
         if i in pairs or len(R[i].chunks) != 1:
@@ -253,7 +253,7 @@ def _search_gaps(R, rs, T, ts, code_r, pairs, taken, ref_layout: ExeLayout, rel_
         first = ref_layout.code([(R[i].start, R[i].start + 1)])
 
         def at(a):
-            """Signatures of the release's bytes at a. Powered by Claude."""
+            """Signatures of the release's bytes at a."""
             return signatures(region[a - lo:a - lo + size], sorted(rel_layout.relocations([(a, a + size)])))
 
         found = None
@@ -293,12 +293,12 @@ def _follow_calls(R, rs, T, ts, pairs, taken, ref_layout: ExeLayout, rel_layout:
     """A matched pair that makes the same number of calls: its k-th call in 1.31 and in the release go to the same
     function. An unmatched 1.31 callee whose every such call points at one release address is matched there, when
     the code there is alike (loose similarity >= MIN_SIMILARITY; IDA's function when it has one, else the 1.31 size
-    from the file). Stub entries are left to the stub pass. Powered by Claude."""
+    from the file). Stub entries are left to the stub pass."""
     r_at = {f.start: i for i, f in enumerate(R)}
     t_at = {f.start: j for j, f in enumerate(T)}
 
     def through_stub(fns, sigs, layout):
-        """stub entry start -> the overlay address it loads and jumps to. Powered by Claude."""
+        """stub entry start -> the overlay address it loads and jumps to."""
         seg_start = {s.name: s.start for s in layout.segments}
         return {f.start: seg_start[s.stub_target[0]] + s.stub_target[1] for f, s in zip(fns, sigs)
                 if s.stub_target and s.stub_target[0] in seg_start}
@@ -357,7 +357,7 @@ def _follow_calls(R, rs, T, ts, pairs, taken, ref_layout: ExeLayout, rel_layout:
 
 @dataclass
 class Match:
-    """1.31 function -> release function. Powered by Claude."""
+    """1.31 function -> release function."""
     ref: Function
     rel: Function
     how: str              # unique, in-gap, similar, stub-target
@@ -368,7 +368,7 @@ class Match:
 
 def call_targets(f: Function, layout: ExeLayout) -> List[int]:
     """Linear addresses the function calls, in order (E8 near and 9A far calls), from IDA's bytes (IDA has applied
-    the relocations, so a far pointer is IDA's own segment:offset). Powered by Claude."""
+    the relocations, so a far pointer is IDA's own segment:offset)."""
     global _MD
     if _MD is None:
         _MD = _disassembler()
@@ -395,7 +395,7 @@ def call_targets(f: Function, layout: ExeLayout) -> List[int]:
 
 @dataclass
 class CodeMatch:
-    """The result for one EXE. Powered by Claude."""
+    """The result for one EXE."""
     matches: Dict[int, Match] = field(default_factory=dict)      # 1.31 start -> Match
     unmatched_ref: List[Function] = field(default_factory=list)
     unmatched_rel: List[Function] = field(default_factory=list)
@@ -403,7 +403,7 @@ class CodeMatch:
 
 def match(ref_fns: Sequence[Function], ref_layout: ExeLayout, rel_fns: Sequence[Function],
           rel_layout: ExeLayout) -> CodeMatch:
-    """Match 1.31's functions (ref) to a release's (rel) by code. Powered by Claude."""
+    """Match 1.31's functions (ref) to a release's (rel) by code."""
     R, T = sorted(ref_fns, key=lambda f: f.start), sorted(rel_fns, key=lambda f: f.start)
     rs, ts = [sig_of(f, ref_layout) for f in R], [sig_of(f, rel_layout) for f in T]
     pairs: Dict[int, Tuple[int, str, float]] = {}                 # i -> (j, how, similarity)
@@ -418,7 +418,7 @@ def match(ref_fns: Sequence[Function], ref_layout: ExeLayout, rel_fns: Sequence[
         taken.add(j)
 
     def gaps(ri: List[int], tj: List[int], depth: int) -> None:
-        """2. inside the in-order anchors. Powered by Claude."""
+        """2. inside the in-order anchors."""
         anchors = _lis([(i, pairs[i][0]) for i in ri if i in pairs and pairs[i][0] in set(tj)])
         cuts = [(-1, -1)] + anchors + [(10 ** 9, 10 ** 9)]
         for (i0, j0), (i1, j1) in zip(cuts, cuts[1:]):

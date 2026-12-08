@@ -45,7 +45,7 @@ class RunRenameSyncTests(unittest.TestCase):
 
 
 class RenameApplyTests(unittest.TestCase):
-    """Applying the renames automatically: batch IDC, work copy with write-back, log check. Powered by Claude."""
+    """Applying the renames automatically: batch IDC, work copy with write-back, log check."""
 
     def test_batch_idc_command_reads_the_handoff_and_passes_batch(self) -> None:
         command = rename_sync.batch_idc_command("py")
@@ -103,7 +103,7 @@ class RenameApplyTests(unittest.TestCase):
 
 
 class BatchIdcTests(unittest.TestCase):
-    """The batch rename IDC must end IDA with an exit code; the GUI one must not. Powered by Claude."""
+    """The batch rename IDC must end IDA with an exit code; the GUI one must not."""
 
     def test_batch_idc_exits_with_status(self) -> None:
         from ida_proc_name_sync.generate_magic_name_sync import render_idc

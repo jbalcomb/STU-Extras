@@ -44,19 +44,19 @@ PROTOTYPE = re.compile(r"^[A-Za-z_][\w \t\*]*?\b([A-Za-z_]\w*)\s*\([^;]*\)\s*;\s
 
 
 def key(exe, kind, seg, proc):
-    """(exe, letter, segment number, proc number). Powered by Claude."""
+    """(exe, letter, segment number, proc number)."""
     return (exe, kind, int(seg), int(proc))
 
 
 def key_text(k):
-    """'WZD o076p01' form of a key. Powered by Claude."""
+    """'WZD o076p01' form of a key."""
     return "%s %s%03dp%02d" % k
 
 
 def block_comment_lines(lines):
     """[bool per line]: True when the line starts inside a /* */ block comment, or its first non-blank text opens one.
     Such lines are notes: an id comment or function definition there is not real. "//" comments and "..." / '...'
-    literals are honoured so a "/*" inside them does not open a block. Powered by Claude."""
+    literals are honoured so a "/*" inside them does not open a block."""
     mask, inside = [], False
     for line in lines:
         text = line.lstrip()
@@ -88,7 +88,7 @@ def block_comment_lines(lines):
 def load_same_as(path: Path = None):
     """{id key: id key} from the 'same_as' object of remom_name_sync/reconcile.json ("MGC o050p03": "WZD o160p01"):
     procedures whose code ReMoM already has under another id, as a "// === // WZD ..." line in ReMoM would say.
-    Raises ValueError on a malformed entry. Powered by Claude."""
+    Raises ValueError on a malformed entry."""
     path = path or Path(__file__).resolve().parent / "reconcile.json"
     if not path.is_file():
         return {}
@@ -106,7 +106,7 @@ SIGNATURE_START = re.compile(r"^[A-Za-z_][\w \t\*]*?\b([A-Za-z_]\w*)\s*\(")
 
 def signature_at(lines, i):
     """(name, kind, last line index) when lines[i] starts a top-level function signature: kind "definition" (a "{"
-    follows) or "prototype" (it ends with ";"); a signature may span lines. None otherwise. Powered by Claude."""
+    follows) or "prototype" (it ends with ";"); a signature may span lines. None otherwise."""
     if not SIGNATURE_START.match(lines[i]) or "=" in lines[i].split("(")[0]:
         return None
     text, j = lines[i], i
@@ -145,7 +145,7 @@ def scan_remom(root, malformed=None, extra_same_as=None, misplaced=None):
     A tag with code or data (not a signature) after it binds nothing: alone, its id is "comment" (no code yet); when
     another tag of the id binds, it is appended to 'misplaced' as (file, line, id, function) -- it marks an area of
     code, which BEGIN/END notes are for. Any "?" is a problem for the compare tools. Mistyped id comments
-    ("// WZD s14o03") are appended to 'malformed' as (file, line, text). Powered by Claude.
+    ("// WZD s14o03") are appended to 'malformed' as (file, line, text).
     """
     definitions = {}                                    # function name -> (file, line), every definition in the .c files
     sites = defaultdict(list)                           # key -> [(function, file, line, kind)]: tags on signatures
@@ -245,7 +245,7 @@ def scan_remom(root, malformed=None, extra_same_as=None, misplaced=None):
 
 
 def index_rows(found):
-    """Flatten scan_remom() output into TSV rows (dicts) in key order. Powered by Claude."""
+    """Flatten scan_remom() output into TSV rows (dicts) in key order."""
     rows = []
     for k in sorted(found):
         for fn, path, line, evidence in found[k]:
@@ -254,7 +254,7 @@ def index_rows(found):
 
 
 def write_index(rows, out_path: Path) -> None:
-    """Write the index TSV (tab-separated, header row, LF). Powered by Claude."""
+    """Write the index TSV (tab-separated, header row, LF)."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
@@ -263,7 +263,7 @@ def write_index(rows, out_path: Path) -> None:
 
 
 def read_index(path: Path):
-    """Read an index TSV back into row dicts (segment/proc/line as int). Powered by Claude."""
+    """Read an index TSV back into row dicts (segment/proc/line as int)."""
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     for row in rows:
@@ -273,7 +273,7 @@ def read_index(path: Path):
 
 
 def git_commit(root) -> str:
-    """The ReMoM checkout's HEAD commit plus '-dirty' when it has uncommitted changes, or '' without git. Powered by Claude."""
+    """The ReMoM checkout's HEAD commit plus '-dirty' when it has uncommitted changes, or '' without git."""
     try:
         head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
         dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain"], capture_output=True, text=True, check=True).stdout.strip()
@@ -283,7 +283,7 @@ def git_commit(root) -> str:
 
 
 def take_snapshot(remom_root, out_path: Path):
-    """Scan ReMoM and write the index TSV plus its manifest; return the rows. Powered by Claude."""
+    """Scan ReMoM and write the index TSV plus its manifest; return the rows."""
     malformed, misplaced = [], []
     rows = index_rows(scan_remom(str(remom_root), malformed, load_same_as(), misplaced))
     write_index(rows, out_path)
@@ -301,7 +301,7 @@ def take_snapshot(remom_root, out_path: Path):
 
 
 def main(argv=None):
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[1].strip())
     p.add_argument("--remom", default=DEFAULT_REMOM, help=f"the ReMoM checkout. Default: {DEFAULT_REMOM}")
     p.add_argument("--out", type=Path, default=DEFAULT_OUT, help=f"TSV to write. Default: {DEFAULT_OUT}")

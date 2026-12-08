@@ -10,10 +10,9 @@ from ida55py import create_idb
 
 
 class CreateIdbTests(unittest.TestCase):
-    """Fresh databases: one fixed profile, built on a copy, never over an existing IDB. Powered by Claude."""
+    """Fresh databases: one fixed profile, built on a copy, never over an existing IDB."""
 
     def test_borland16_idc_sets_the_profile_then_saves_a_packed_copy_and_a_marker(self) -> None:
-        """Powered by Claude."""
         idc = create_idb.render_idc(create_idb.PROFILES["borland16"], "borland16")
         for line in ('SetCharPrm(INF_MODEL, 0x3E);', 'SetShortPrm(INF_AF2, 0x0FDD);', 'SetCharPrm(INF_ASMTYPE, 1);',
                      'SetCharPrm(INF_INDENT, 4);', 'SetShortPrm(INF_MARGIN, 256);', 'ApplySig("bc31rtd");'):
@@ -25,7 +24,6 @@ class CreateIdbTests(unittest.TestCase):
         self.assertNotIn('SaveBase("", 0)', idc)
 
     def test_command_creates_a_new_database_with_the_profile(self) -> None:
-        """Powered by Claude."""
         cmd = create_idb.ida_command(Path("ida.exe"), create_idb.PROFILES["borland16"], Path("s.idc"), Path("w/M.idb"),
                                      Path("w/M.log"), Path("w/M.EXE"))
         for arg in ("-c", "-A", "-pmetapc", "-TMS-DOS executable", "-Cb", "-DANALYSIS2=0x0FDD", "-DINDENTION=4"):
@@ -34,7 +32,6 @@ class CreateIdbTests(unittest.TestCase):
         self.assertIn(f"-o{Path('w/M.idb')}", cmd)
 
     def test_existing_database_is_never_overwritten_counterexample(self) -> None:
-        """Powered by Claude."""
         with tempfile.TemporaryDirectory() as temp_dir:
             exe = Path(temp_dir) / "MAGIC.EXE"
             exe.write_bytes(b"MZ")
@@ -44,7 +41,6 @@ class CreateIdbTests(unittest.TestCase):
             self.assertEqual((Path(temp_dir) / "MAGIC.idb").read_bytes(), b"IDA1old")
 
     def test_dry_run_writes_nothing(self) -> None:
-        """Powered by Claude."""
         with tempfile.TemporaryDirectory() as temp_dir:
             exe = Path(temp_dir) / "MAGIC.EXE"
             exe.write_bytes(b"MZ")

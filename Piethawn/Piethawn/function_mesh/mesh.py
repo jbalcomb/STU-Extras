@@ -24,7 +24,7 @@ Levels (most severe first wins):
   HOLE      class "game", seen by a tool, no source edge from any project
   SINGLE    one evidence class only
 Classes: game, borland-rtl (seg000), ail (_AIL_), overlay-manager (_OVRTEXT_), overlay-thunk (stubNNN); HOLE counts
-only "game". Powered by Claude."""
+only "game"."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ MAP_SEGMENT = re.compile(r"^\s*([0-9A-F]{5})H\s+([0-9A-F]{5})H\s+[0-9A-F]{5}H\s+
 
 @dataclass
 class Node:
-    """One binary function start. Powered by Claude."""
+    """One binary function start."""
     binary: str
     offset: int
     cls: str = "game"
@@ -74,19 +74,18 @@ class Node:
 
     @property
     def key(self) -> str:
-        """The mesh key. Powered by Claude."""
+        """The mesh key."""
         return addr.key(self.binary, self.offset)
 
 
 def read_tsv(path: Path) -> List[Dict[str, str]]:
-    """A TSV with a header row. Powered by Claude."""
+    """A TSV with a header row."""
     with path.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
 def map_code_ranges(path: Path) -> List[Tuple[int, int, str, str]]:
-    """(start, stop, name, class) of the resident segments in a TLINK .MAP's segment list (image offsets).
-    Powered by Claude."""
+    """(start, stop, name, class) of the resident segments in a TLINK .MAP's segment list (image offsets)."""
     out = []
     for line in path.read_text(encoding="latin-1").splitlines():
         m = MAP_SEGMENT.match(line)
@@ -98,7 +97,7 @@ def map_code_ranges(path: Path) -> List[Tuple[int, int, str, str]]:
 
 
 def ida_segment(conv, layout, off: int) -> str:
-    """Name of the IDA segment holding a file offset, for classing. Powered by Claude."""
+    """Name of the IDA segment holding a file offset, for classing."""
     try:
         loc = layout.from_file(off)
     except ValueError:
@@ -115,7 +114,7 @@ def ida_segment(conv, layout, off: int) -> str:
 
 
 def class_of(segment: str) -> str:
-    """Function class from its IDA segment. Powered by Claude."""
+    """Function class from its IDA segment."""
     if segment.startswith("stub"):
         return "overlay-thunk"
     if segment == "seg000":
@@ -129,7 +128,7 @@ def class_of(segment: str) -> str:
 
 def map_class(segments: List[Tuple[int, int, str, str]], layout, off: int) -> str:
     """Function class from the linker map's resident segment holding a file offset (overlays are game code):
-    _TEXT = C0 + RTL, AIL_TEXT / _AIL_ = AIL, _OVRTEXT_ and OVRINFO-class = overlay manager. Powered by Claude."""
+    _TEXT = C0 + RTL, AIL_TEXT / _AIL_ = AIL, _OVRTEXT_ and OVRINFO-class = overlay manager."""
     try:
         loc = layout.from_file(off)
     except ValueError:
@@ -149,7 +148,7 @@ def map_class(segments: List[Tuple[int, int, str, str]], layout, off: int) -> st
 
 
 def module_at(ranges: List[Tuple[int, int, str]], off: int) -> str:
-    """The debug-info module whose code range holds a file offset, or "". Powered by Claude."""
+    """The debug-info module whose code range holds a file offset, or ""."""
     found = ""
     for start, end, module in ranges:
         if start > off:
@@ -161,7 +160,7 @@ def module_at(ranges: List[Tuple[int, int, str]], off: int) -> str:
 
 def module_class(module: str) -> str:
     """Class from a Watcom debug-info module path: Miles AIL (R:\\NET\\LIBS\\AIL), the Watcom C library (bare module
-    names, cstrt386), other libraries (relative paths), SimTex game / engine code (drive paths). Powered by Claude."""
+    names, cstrt386), other libraries (relative paths), SimTex game / engine code (drive paths)."""
     m = module.replace("/", "\\").upper()
     if "\\AIL\\" in m:
         return "ail"
@@ -176,13 +175,13 @@ def module_class(module: str) -> str:
 
 def module_source(module: str) -> str:
     """The project-relative src/ file of a debug-info module: drive dropped ("L:\\MOX\\MOX.C" -> src/MOX/MOX.C);
-    "" when it is not a drive path. Powered by Claude."""
+    "" when it is not a drive path."""
     m = re.match(r"^[A-Za-z]:\\(.*)$", module)
     return "src/" + m.group(1).replace("\\", "/") if m else ""
 
 
 def program_membership(project: str, binary: str, root: Path):
-    """A predicate: is this project-relative source file part of this binary's program? Powered by Claude."""
+    """A predicate: is this project-relative source file part of this binary's program?"""
     if project == "mom131":
         from mom131_name_sync.programs import program_files
         files = program_files(root).get(binary, set())
@@ -195,12 +194,12 @@ def program_membership(project: str, binary: str, root: Path):
 
 
 def sha256(path: Path) -> str:
-    """sha256 of a file. Powered by Claude."""
+    """sha256 of a file."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def build_binary(code: str, entry: Dict, registry: Dict, snap_root: Path, remom_rows: Optional[List[Dict]]) -> Dict:
-    """All nodes and edges of one binary; returns {"nodes": [...], "unplaced": {...}, "facts": {...}}. Powered by Claude."""
+    """All nodes and edges of one binary; returns {"nodes": [...], "unplaced": {...}, "facts": {...}}."""
     exe_path = resolve(entry["path"])
     layout = load_layout(exe_path)
     nodes: Dict[int, Node] = {}
@@ -457,7 +456,7 @@ def build_binary(code: str, entry: Dict, registry: Dict, snap_root: Path, remom_
 def release_bases(entry: Dict) -> Dict[str, str]:
     """{1.31 program (EXE stem): base binary code} of a release entry. A release has one base ("release_of": "WZD");
     the demo, one program built from both 1.31 programs' code, has two ({"WIZARDS": "WZD", "MAGIC": "MGC"}).
-    Powered by Claude."""
+    """
     rel = entry["release_of"]
     return rel if isinstance(rel, dict) else {Path(entry["exe"]).stem.upper(): rel}
 
@@ -466,7 +465,7 @@ def release_rows(entry: Dict, to_file) -> List[Dict]:
     """The release map as rows of status, release file offset (or None), 1.31 program, 1.31 linear start, how
     matched and calls_agree. Two formats: run_release_maps.py's <EXE>.<release>.map.tsv (one base, file offsets
     given), and the demo's MAGIC.demo-map-vs-131.tsv from run_release_name_sync.py (a program_131 column, linear
-    addresses only). Powered by Claude."""
+    addresses only)."""
     out = []
     program = next(iter(release_bases(entry)))
     for r in read_tsv(resolve(entry["release_map"])):
@@ -485,7 +484,7 @@ def build_release(code: str, entry: Dict, bases: Dict[str, Dict[int, Node]]) -> 
     """One MoM release (1.00-1.60.00, or the demo) joined to its 1.31 binaries' nodes (`bases`: {binary code: nodes
     by file offset}). Nodes are the release IDB's IDA functions; each release-map row ties one to a 1.31 function,
     and that node's source edges are carried over with the release's kind (RELEASE_KINDS) and the 1.31 key in the
-    evidence. The map's file offsets are checked against the IDA dump's. Powered by Claude."""
+    evidence. The map's file offsets are checked against the IDA dump's."""
     exe_path = resolve(entry["path"])
     layout = load_layout(exe_path)
     dump = json.loads(resolve(entry["ida_dump"]).read_text(encoding="utf-8"))
@@ -580,7 +579,7 @@ def build_release(code: str, entry: Dict, bases: Dict[str, Dict[int, Node]]) -> 
 
 
 def level_of(n: Node) -> str:
-    """The node's confidence level (see the module docstring). Powered by Claude."""
+    """The node's confidence level (see the module docstring)."""
     if n.conflicts:
         return "CONFLICT"
     tools = set(n.names)
@@ -603,7 +602,7 @@ def level_of(n: Node) -> str:
 
 
 def project_cover(n: Node, project: str) -> str:
-    """How a project covers a node: the strongest edge kind it has there, or "". Powered by Claude."""
+    """How a project covers a node: the strongest edge kind it has there, or ""."""
     kinds = {e["kind"] for e in n.edges if e["project"] == project}
     for k in COVER_KINDS:
         if k in kinds:
@@ -617,7 +616,7 @@ EDGE_COLUMNS = ["key", "binary", "project", "kind", "file", "line", "name", "evi
 
 
 def node_row(n: Node, projects: List[str]) -> Dict:
-    """A nodes.tsv row. Powered by Claude."""
+    """A nodes.tsv row."""
     names = sorted({e["name"] for e in n.edges if e["name"]})
     return {"key": n.key, "binary": n.binary, "offset": f"{n.offset:06X}", "class": n.cls, "level": n.level,
             "ida": n.names.get("ida", ""), "ghidra": n.names.get("ghidra", ""), "map": n.names.get("map", ""),
@@ -627,7 +626,7 @@ def node_row(n: Node, projects: List[str]) -> Dict:
 
 
 def write_tsv(rows: List[Dict], columns: List[str], path: Path) -> None:
-    """Rows to TSV. Powered by Claude."""
+    """Rows to TSV."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as f:
         f.write("\t".join(columns) + "\n")
@@ -636,7 +635,7 @@ def write_tsv(rows: List[Dict], columns: List[str], path: Path) -> None:
 
 
 def write_sqlite(nodes: List[Dict], edges: List[Dict], path: Path) -> None:
-    """nodes and edges tables for ad-hoc queries. Powered by Claude."""
+    """nodes and edges tables for ad-hoc queries."""
     if path.exists():
         path.unlink()
     con = sqlite3.connect(path)

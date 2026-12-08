@@ -13,7 +13,7 @@ Layout (checked on MoM 1.31 and 1.60.00 WIZARDS.EXE):
     dw relsize, dw nentries, ...;
   - overlay ovrNNN: its code is at file offset (end of load image) + 0x10 (the 'FBOV' header) + fileoff, codesize
     bytes, followed by relsize bytes of fixups: word offsets inside the overlay code.
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ STUB_HEADER = 0x20
 
 
 class ExeLayout:
-    """One EXE file with IDA's segment table for it. Powered by Claude."""
+    """One EXE file with IDA's segment table for it."""
 
     def __init__(self, exe: Path, segments: Sequence[Segment]):
         self.path = Path(exe)
@@ -61,18 +61,18 @@ class ExeLayout:
             self.overlays[ovr.name] = (base, size, fix)
 
     def image_offset(self, ea: int) -> int:
-        """File offset of a load-image address. Powered by Claude."""
+        """File offset of a load-image address."""
         return self.header + ea - LOAD_BASE
 
     def segment(self, ea: int) -> Optional[Segment]:
-        """IDA segment holding ea. Powered by Claude."""
+        """IDA segment holding ea."""
         for s in self.segments:
             if s.start <= ea < s.end:
                 return s
         return None
 
     def file_offset(self, ea: int) -> Optional[int]:
-        """File offset of IDA address ea, or None. Powered by Claude."""
+        """File offset of IDA address ea, or None."""
         s = self.segment(ea)
         if s is None:
             return None
@@ -83,12 +83,12 @@ class ExeLayout:
         return off if off < self.image_end else None
 
     def overlay_file_base(self, name: str) -> Optional[int]:
-        """File offset where overlay `name`'s code starts. Powered by Claude."""
+        """File offset where overlay `name`'s code starts."""
         o = self.overlays.get(name)
         return o[0] if o else None
 
     def code(self, ranges: Sequence[Tuple[int, int]]) -> Optional[bytes]:
-        """File bytes of IDA ranges [(start, end)], or None when one cannot be placed. Powered by Claude."""
+        """File bytes of IDA ranges [(start, end)], or None when one cannot be placed."""
         out = bytearray()
         for a, e in ranges:
             fa, fe = self.file_offset(a), self.file_offset(e - 1)
@@ -98,7 +98,7 @@ class ExeLayout:
         return bytes(out)
 
     def relocations(self, ranges: Sequence[Tuple[int, int]]) -> FrozenSet[int]:
-        """Positions (in the concatenated range bytes) of the relocated words' first bytes. Powered by Claude."""
+        """Positions (in the concatenated range bytes) of the relocated words' first bytes."""
         out, pos = set(), 0
         for a, e in ranges:
             s = self.segment(a)
@@ -116,7 +116,7 @@ def compare(old: ExeLayout, old_ranges: Sequence[Tuple[int, int]], new: ExeLayou
             new_ranges: Sequence[Tuple[int, int]]) -> Optional[str]:
     """None when the file bytes and the relocated positions are the same; "code" when the file bytes differ;
     "relocations" when only the relocations differ (same file bytes, but the loaded code differs: a word that was
-    relocated is not, or the other way round). Powered by Claude."""
+    relocated is not, or the other way round)."""
     a, b = old.code(old_ranges), new.code(new_ranges)
     if a is None or b is None or a != b:
         return "code"

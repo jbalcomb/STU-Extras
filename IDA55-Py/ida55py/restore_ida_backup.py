@@ -65,7 +65,7 @@ def sha256_file(path: Path) -> str:
 
 
 def idb_names(idb_dir: Path, requested: Optional[Sequence[str]]) -> list[str]:
-    """Return the IDB stems to restore: the requested ones, else every non-backup .idb in idb_dir. Powered by Claude."""
+    """Return the IDB stems to restore: the requested ones, else every non-backup .idb in idb_dir."""
     if requested:
         return [Path(name).stem if name.lower().endswith(".idb") else name for name in requested]
     names = sorted(
@@ -128,7 +128,7 @@ def restore_game(
     stamp: str,
     backup_dir: Optional[Path] = None,
 ) -> list[str]:
-    """Restore one IDB from its newest nonzero backup (backups looked up in backup_dir, else idb_dir). Powered by Claude."""
+    """Restore one IDB from its newest nonzero backup (backups looked up in backup_dir, else idb_dir)."""
     backup_path = latest_backup(backup_dir or idb_dir, game)
     idb_path = idb_path_for_game(idb_dir, game)
     damaged_path = damaged_copy_path(idb_path, stamp)

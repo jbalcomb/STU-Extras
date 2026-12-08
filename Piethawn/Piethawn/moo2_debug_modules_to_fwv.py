@@ -50,12 +50,12 @@ TYPE_TITLE_RE = re.compile(r"^(.*) \(#(\d+), (.*)\)$")
 
 
 def split_row(line):
-    """Split a markdown table row into stripped cells. Powered by Claude."""
+    """Split a markdown table row into stripped cells."""
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
 def addr_parts(text):
-    """Return (seg, off, linear) ints from 'S:0xOFF (linear 0xLIN)', or None. Powered by Claude."""
+    """Return (seg, off, linear) ints from 'S:0xOFF (linear 0xLIN)', or None."""
     m = ADDR_RE.search(text)
     if not m:
         return None
@@ -63,17 +63,17 @@ def addr_parts(text):
 
 
 def fmt_segoff(seg, off):
-    """Format an LE object:offset. Powered by Claude."""
+    """Format an LE object:offset."""
     return f"{seg}:0x{off:08X}"
 
 
 def fmt_lin(lin):
-    """Format a linear address. Powered by Claude."""
+    """Format a linear address."""
     return f"0x{lin:08X}"
 
 
 def parse_module_md(path):
-    """Parse one module Markdown file into header info and per-section tables. Powered by Claude."""
+    """Parse one module Markdown file into header info and per-section tables."""
     mod = {"path": None, "num": None, "ranges": [], "globals": [], "vars": [], "routines": [],
            "locals": [], "types": [], "members": [], "lines": [], "unparsed": []}
     h4 = None           # current #### title
@@ -163,7 +163,7 @@ def parse_module_md(path):
 
 
 def build_sections(mod):
-    """Turn parsed module tables into (section title, columns, rows) lists. Powered by Claude."""
+    """Turn parsed module tables into (section title, columns, rows) lists."""
     num = mod["num"] if mod["num"] is not None else -1
     sections = []
 
@@ -225,7 +225,7 @@ def build_sections(mod):
 
     # Routines.
     def routine_key(r):
-        """Find the function key for a routine by name, then by address. Powered by Claude."""
+        """Find the function key for a routine by name, then by address."""
         k = key_by_name.get(r["name"].lower())
         if not k and r["seg"] is not None:
             k = keys_by_addr.get((r["seg"], r["off"]), "")
@@ -254,7 +254,7 @@ def build_sections(mod):
 
     def span_for(lin):
         """Return (key, name) of the routine containing a linear address; if the module has
-        no routine record there, the nearest preceding code symbol in the module. Powered by Claude."""
+        no routine record there, the nearest preceding code symbol in the module."""
         for lo, hi, k, n in spans:
             if lo <= lin < hi:
                 return k, n
@@ -320,7 +320,7 @@ def build_sections(mod):
 
 
 def convert(md_path, out_dir):
-    """Convert one module .md to .fwv; return (out_path, row counts, unparsed lines). Powered by Claude."""
+    """Convert one module .md to .fwv; return (out_path, row counts, unparsed lines)."""
     mod = parse_module_md(md_path)
     out = [f"module_num={mod['num']}", f"module={mod['path']}", f"source={md_path.name}"]
     for i, (s, o, lin, n) in enumerate(mod["ranges"]):
@@ -337,7 +337,7 @@ def convert(md_path, out_dir):
 
 
 def main():
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[1])
     ap.add_argument("modules_dir", nargs="?", type=Path, default=DEFAULT_DIR)
     ap.add_argument("files", nargs="*", help="specific .md files (default: all in modules_dir)")

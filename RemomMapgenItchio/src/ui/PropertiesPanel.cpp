@@ -1,5 +1,4 @@
 // Right-side property inspector panel.
-// Powered by Claude.
 
 #include "ui/PropertiesPanel.hpp"
 #include "ui/Minimap.hpp"
@@ -13,7 +12,6 @@
 namespace mom {
 
 // Preset scenario titles for click-cycling in the metadata section.
-// Powered by Claude.
 static const std::array<std::string, 5> PRESET_TITLES = {
     "Untitled Scenario",
     "Custom Campaign",
@@ -24,7 +22,6 @@ static const std::array<std::string, 5> PRESET_TITLES = {
 
 // Preset author names for click-cycling in the metadata section.
 // The first entry is empty to allow clearing the author field.
-// Powered by Claude.
 static const std::array<std::string, 3> PRESET_AUTHORS = {
     "",
     "Anonymous",
@@ -32,7 +29,6 @@ static const std::array<std::string, 3> PRESET_AUTHORS = {
 };
 
 // Race name lookup.
-// Powered by Claude.
 static const char* race_name(int8_t race) {
     static const char* names[] = {
         "Barbarian", "Beastmen", "Dark Elf", "Draconian", "Dwarf",
@@ -44,7 +40,6 @@ static const char* race_name(int8_t race) {
 }
 
 // Node type name lookup.
-// Powered by Claude.
 static const char* node_type_name(int8_t type) {
     switch (type) {
         case NODE_SORCERY: return "Sorcery";
@@ -55,7 +50,6 @@ static const char* node_type_name(int8_t type) {
 }
 
 // Terrain type name lookup for properties panel.
-// Powered by Claude.
 static const char* terrain_type_name(uint8_t t) {
     switch (static_cast<BaseTerrain>(t)) {
         case TERRAIN_OCEAN:     return "Ocean";
@@ -75,7 +69,6 @@ static const char* terrain_type_name(uint8_t t) {
 }
 
 // Special resource name lookup for properties panel.
-// Powered by Claude.
 static const char* special_res_name(int8_t s) {
     switch (static_cast<TerrainSpecial>(s)) {
         case TS_NONE:            return "None";
@@ -95,7 +88,6 @@ static const char* special_res_name(int8_t s) {
 }
 
 // Render scenario metadata fields with text labels.
-// Powered by Claude.
 static void render_metadata_section(Renderer& renderer, const Scenario& scenario,
                                     int panel_x, int& y) {
     int bar_x = panel_x + 8;
@@ -103,12 +95,10 @@ static void render_metadata_section(Renderer& renderer, const Scenario& scenario
     int pad = 4;
 
     // Section header.
-    // Powered by Claude.
     UIRenderer::draw_label(renderer, bar_x, y, "Scenario", 160, 160, 180);
     y += 16;
 
     // Title.
-    // Powered by Claude.
     renderer.draw_text(bar_x, y, "Title:", 140, 140, 150);
     y += 14;
     if (!scenario.meta.title.empty()) {
@@ -117,7 +107,6 @@ static void render_metadata_section(Renderer& renderer, const Scenario& scenario
     y += 16;
 
     // Author.
-    // Powered by Claude.
     renderer.draw_text(bar_x, y, "Author:", 140, 140, 150);
     y += 14;
     if (!scenario.meta.author.empty()) {
@@ -126,14 +115,12 @@ static void render_metadata_section(Renderer& renderer, const Scenario& scenario
     y += 16;
 
     // Description indicator.
-    // Powered by Claude.
     if (!scenario.meta.description.empty()) {
         renderer.draw_text(bar_x, y, "Desc:", 140, 140, 150);
         y += 14;
     }
 
     // Tags count.
-    // Powered by Claude.
     int tag_count = static_cast<int>(scenario.meta.tags.size());
     if (tag_count > 0) {
         renderer.draw_text(bar_x, y, "Tags: " + std::to_string(tag_count), 160, 140, 200);
@@ -153,7 +140,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     int pad = 4;
 
     // Show scenario metadata section when no entity is selected.
-    // Powered by Claude.
     bool has_entity_selected = (state.selected_city >= 0) ||
                                (state.selected_unit >= 0) ||
                                (state.selected_node >= 0) ||
@@ -165,7 +151,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     }
 
     // Show selected tile info with text labels.
-    // Powered by Claude.
     if (state.cursor_wx >= 0 && state.cursor_wy >= 0) {
         int plane = state.current_plane;
         int bar_x = panel_x + 8;
@@ -178,7 +163,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
             state.cursor_wx, state.cursor_wy, plane);
 
         // Terrain type label with color swatch.
-        // Powered by Claude.
         auto tc = MapRenderer::terrain_color(
             static_cast<BaseTerrain>(terrain_val & 0xFF));
         renderer.draw_rect(bar_x, y, 12, 12, tc.r, tc.g, tc.b);
@@ -189,7 +173,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
         y += 18;
 
         // Special resource label.
-        // Powered by Claude.
         if (special != TS_NONE) {
             auto sc = MapRenderer::special_color(static_cast<TerrainSpecial>(special));
             renderer.draw_rect(bar_x, y, 12, 12, sc.r, sc.g, sc.b);
@@ -201,7 +184,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
         }
 
         // Flags label.
-        // Powered by Claude.
         if (flags & MSF_ROAD) {
             renderer.draw_text(bar_x, y, "Flags: Road", 160, 140, 100);
             y += 16;
@@ -212,33 +194,28 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     }
 
     // Show selected city info with text labels (clickable race and population).
-    // Powered by Claude.
     if (state.selected_city >= 0 && state.selected_city < NUM_CITIES) {
         const auto& c = scenario.cities[state.selected_city];
         if (c.is_active()) {
             int bar_x = panel_x + 8;
 
             // Owner banner swatch.
-            // Powered by Claude.
             auto bc = MapRenderer::banner_color(c.owner_idx);
             renderer.draw_rect(bar_x, y, 12, 12, bc.r, bc.g, bc.b);
             renderer.draw_text(bar_x + 16, y, "City", 200, 200, 200);
             y += 18;
 
             // Race label (clickable).
-            // Powered by Claude.
             renderer.draw_text(bar_x, y,
                 std::string("Race: ") + race_name(c.race), 180, 140, 200);
             y += 16;
 
             // Population label (clickable).
-            // Powered by Claude.
             renderer.draw_text(bar_x, y,
                 "Pop: " + std::to_string(c.population), 120, 200, 120);
             y += 16;
 
             // Buildings count label.
-            // Powered by Claude.
             renderer.draw_text(bar_x, y,
                 "Buildings: " + std::to_string(c.bldg_cnt), 200, 160, 100);
             y += 16;
@@ -246,27 +223,23 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     }
 
     // Show selected unit info with text labels (clickable type area).
-    // Powered by Claude.
     if (state.selected_unit >= 0 && state.selected_unit < NUM_UNITS) {
         const auto& u = scenario.units[state.selected_unit];
         if (u.is_active()) {
             int bar_x = panel_x + 8;
 
             // Owner banner swatch.
-            // Powered by Claude.
             auto bc = MapRenderer::banner_color(u.owner_idx);
             renderer.draw_rect(bar_x, y, 12, 12, bc.r, bc.g, bc.b);
             renderer.draw_text(bar_x + 16, y, "Unit", 200, 200, 200);
             y += 18;
 
             // Unit type label (clickable).
-            // Powered by Claude.
             renderer.draw_text(bar_x, y,
                 "Type: " + std::to_string(u.type), 100, 150, 200);
             y += 16;
 
             // Level label.
-            // Powered by Claude.
             renderer.draw_text(bar_x, y,
                 "Level: " + std::to_string(u.Level), 200, 200, 100);
             y += 16;
@@ -274,14 +247,12 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     }
 
     // Show selected node info with text labels (clickable type area).
-    // Powered by Claude.
     if (state.selected_node >= 0 && state.selected_node < NUM_NODES) {
         const auto& n = scenario.nodes[state.selected_node];
         if (!(n.owner_idx <= -1)) {
             int bar_x = panel_x + 8;
 
             // Node type with color swatch (clickable).
-            // Powered by Claude.
             uint8_t nr = 0, ng = 0, nb = 0;
             switch (n.type) {
                 case NODE_NATURE:  ng = 200; break;
@@ -294,7 +265,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
             y += 18;
 
             // Power label.
-            // Powered by Claude.
             renderer.draw_text(bar_x, y,
                 "Power: " + std::to_string(n.power), 200, 180, 100);
             y += 16;
@@ -302,7 +272,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     }
 
     // Show selected tower info with text label.
-    // Powered by Claude.
     if (state.selected_tower >= 0 && state.selected_tower < NUM_TOWERS) {
         const auto& t = scenario.towers[state.selected_tower];
         if (!(t.owner_idx <= -1)) {
@@ -314,7 +283,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     }
 
     // Show selected fortress info with text label.
-    // Powered by Claude.
     if (state.selected_fortress >= 0 && state.selected_fortress < NUM_FORTRESSES) {
         const auto& f = scenario.fortresses[state.selected_fortress];
         if (f.active != 0) {
@@ -326,20 +294,17 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     }
 
     // Show selected lair info with text labels.
-    // Powered by Claude.
     if (state.selected_lair >= 0 && state.selected_lair < NUM_LAIRS) {
         const auto& l = scenario.lairs[state.selected_lair];
         if (!(l.Intact <= -1)) {
             int bar_x = panel_x + 8;
 
             // Lair type label.
-            // Powered by Claude.
             renderer.draw_text(bar_x, y,
                 "Lair Type: " + std::to_string(l.type), 160, 40, 40);
             y += 16;
 
             // Intact/Cleared status label.
-            // Powered by Claude.
             if (l.Intact) {
                 renderer.draw_text(bar_x, y, "Intact", 200, 100, 100);
             } else {
@@ -350,7 +315,6 @@ void PropertiesPanel::render(Renderer& renderer, const EditorState& state,
     }
 
     // Delegate minimap rendering to the Minimap component.
-    // Powered by Claude.
     int minimap_h = 80;
     int minimap_w = WIDTH - 16;
     int minimap_y = window_h - minimap_h - 32; // above status bar
@@ -363,13 +327,11 @@ void PropertiesPanel::handle_click(int mx, int my, EditorState& state,
     // Determine the panel X position (right-aligned).
     // The y-coordinate layout must match the render() method to detect
     // which property bar was clicked.
-    // Powered by Claude.
 
     // Metadata editing: cycle title and author when no entity is selected.
     // Layout matches render_metadata_section: header at y=8 (+16),
     // "Title:" at y=24 (+14), title value at y=38 (+16),
     // "Author:" at y=54 (+14), author value at y=68 (+16).
-    // Powered by Claude.
     {
         bool has_entity_selected = (state.selected_city >= 0) ||
                                    (state.selected_unit >= 0) ||
@@ -379,11 +341,9 @@ void PropertiesPanel::handle_click(int mx, int my, EditorState& state,
                                    (state.selected_fortress >= 0);
         if (!has_entity_selected) {
             // Title click area: y range [24, 54) covers label + value.
-            // Powered by Claude.
             if (my >= 24 && my < 54) {
                 std::string old_title = scenario.meta.title;
                 // Find current title in presets and advance to the next one.
-                // Powered by Claude.
                 size_t next_idx = 0;
                 for (size_t i = 0; i < PRESET_TITLES.size(); ++i) {
                     if (PRESET_TITLES[i] == old_title) {
@@ -405,11 +365,9 @@ void PropertiesPanel::handle_click(int mx, int my, EditorState& state,
             }
 
             // Author click area: y range [54, 84) covers label + value.
-            // Powered by Claude.
             if (my >= 54 && my < 84) {
                 std::string old_author = scenario.meta.author;
                 // Find current author in presets and advance to the next one.
-                // Powered by Claude.
                 size_t next_idx = 0;
                 for (size_t i = 0; i < PRESET_AUTHORS.size(); ++i) {
                     if (PRESET_AUTHORS[i] == old_author) {
@@ -433,7 +391,6 @@ void PropertiesPanel::handle_click(int mx, int my, EditorState& state,
     }
 
     // City property editing: race and population.
-    // Powered by Claude.
     if (state.selected_city >= 0 && state.selected_city < NUM_CITIES) {
         auto& c = scenario.cities[state.selected_city];
         if (c.is_active()) {
@@ -443,10 +400,8 @@ void PropertiesPanel::handle_click(int mx, int my, EditorState& state,
             // The race bar is rendered at approximately y=8+tile_section+28 (after banner).
             // For simplicity, we detect clicks within the race and population bar areas
             // based on approximate Y ranges from the render layout.
-            // Powered by Claude.
 
             // Race click area: cycle to next race (0-13).
-            // Powered by Claude.
             int8_t old_race = c.race;
             int8_t new_race = static_cast<int8_t>((old_race + 1) % RACE_COUNT);
             int idx = state.selected_city;
@@ -464,7 +419,6 @@ void PropertiesPanel::handle_click(int mx, int my, EditorState& state,
     }
 
     // Unit property editing: increment type.
-    // Powered by Claude.
     if (state.selected_unit >= 0 && state.selected_unit < NUM_UNITS) {
         auto& u = scenario.units[state.selected_unit];
         if (u.is_active()) {
@@ -485,7 +439,6 @@ void PropertiesPanel::handle_click(int mx, int my, EditorState& state,
     }
 
     // Node property editing: cycle type through Sorcery/Nature/Chaos.
-    // Powered by Claude.
     if (state.selected_node >= 0 && state.selected_node < NUM_NODES) {
         auto& n = scenario.nodes[state.selected_node];
         if (!(n.owner_idx <= -1)) {

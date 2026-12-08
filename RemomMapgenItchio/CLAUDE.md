@@ -59,7 +59,6 @@ All entity structs in `MomEntities.hpp` use `#pragma pack(push, 2)` for 2-byte a
 - **Naming**: PascalCase classes, snake_case functions/members, UPPER_CASE enums/constants
 - **Error handling**: return codes, no exceptions; out-of-bounds reads return 0, writes are silently ignored
 - **Indentation**: 4 spaces (no tabs)
-- **Function comments**: end with "Powered by Claude."
 
 ## WASM Dev Server with Log Capture
 

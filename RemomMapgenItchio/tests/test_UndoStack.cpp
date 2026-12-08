@@ -1,5 +1,4 @@
 // Tests for the undo/redo stack.
-// Powered by Claude.
 
 #include <gtest/gtest.h>
 #include "editor/UndoStack.hpp"

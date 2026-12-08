@@ -22,7 +22,6 @@ $ResultFile = Join-Path $env:TEMP 'Setup-IDA55-Task.result.txt'
 
 <#
     Returns $true if the current process is running elevated.
-    Powered by Claude.
 #>
 function Test-Admin {
     $id = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -31,7 +30,6 @@ function Test-Admin {
 
 <#
     Registers (or replaces) the elevated, interactive scheduled task that runs the launcher.
-    Powered by Claude.
 #>
 function Register-IdaTask {
     $psArgs = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$Launcher`""
@@ -49,7 +47,6 @@ function Register-IdaTask {
 
 <#
     Rewrites the desktop shortcut to trigger the scheduled task.
-    Powered by Claude.
 #>
 function Set-IdaShortcut {
     $sh = New-Object -ComObject WScript.Shell

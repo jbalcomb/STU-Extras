@@ -18,7 +18,6 @@ $LogFile = Join-Path $IdbDir 'ida55-launcher.log'
 
 <#
     Appends a timestamped line to the launcher log.
-    Powered by Claude.
 #>
 function Write-Log([string]$Message) {
     $line = '{0:yyyy-MM-dd HH:mm:ss}  {1}' -f (Get-Date), $Message
@@ -27,7 +26,6 @@ function Write-Log([string]$Message) {
 
 <#
     Returns $true if the current process is running elevated.
-    Powered by Claude.
 #>
 function Test-Admin {
     $id = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -37,7 +35,6 @@ function Test-Admin {
 <#
     Copies each live NAME.idb (no '-' / ' ' in the base name) to NAME-YYYYMMDDHHMM.idb,
     unless its content matches the newest existing NAME-*.idb backup.
-    Powered by Claude.
 #>
 function Backup-Idbs([string]$Phase) {
     $stamp = Get-Date -Format 'yyyyMMddHHmm'

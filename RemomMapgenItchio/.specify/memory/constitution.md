@@ -117,8 +117,7 @@ Premature complexity adds maintenance burden without proven benefit.
   appear as placed in the editor
 - **Undo coverage**: Every user-facing mutation MUST be wrapped in an
   undo command. No direct state modification from input handlers.
-- **Code style**: Four spaces for indentation. Function comments end
-  with "Powered by Claude."
+- **Code style**: Four spaces for indentation.
 
 ## Governance
 

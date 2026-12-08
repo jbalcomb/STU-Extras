@@ -39,7 +39,7 @@ def render_idc(renames: Iterable[Dict[str, Any]], batch: bool = False, label: st
     """Render the rename IDC. batch=False: GUI script (SaveBase, IDA stays open).
     batch=True: command-line script for idaw.py -A; it also calls Exit(0) when every rename is ok or already synced,
     Exit(1) when any entry failed, Exit(2) when SaveBase failed. label prefixes the summary/save log lines
-    (<label>-summary, <label>-saved, <label>-save-failed). Powered by Claude."""
+    (<label>-summary, <label>-saved, <label>-save-failed)."""
     lines = [
         "#include <idc.idc>",
         "",

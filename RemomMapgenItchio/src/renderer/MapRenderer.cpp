@@ -1,5 +1,4 @@
 // Map tile rendering with terrain colors and entity icons.
-// Powered by Claude.
 
 #include "renderer/MapRenderer.hpp"
 #include "scenario/Scenario.hpp"
@@ -58,18 +57,15 @@ TerrainColor MapRenderer::banner_color(int owner_idx) {
 // Editor-painted tiles store the raw BaseTerrain enum (0-11).
 // Imported .GAM tiles use the original game's tile indices where each
 // base terrain type occupies a range of 4 values (edge transitions).
-// Powered by Claude.
 static BaseTerrain terrain_to_base(uint16_t terrain_val) {
     uint8_t base = static_cast<uint8_t>(terrain_val & 0xFF);
 
     // Direct enum values from editor painting (0-11).
-    // Powered by Claude.
     if (base < BASE_TERRAIN_COUNT) {
         return static_cast<BaseTerrain>(base);
     }
 
     // Imported .GAM tile indices: each base type spans a range of 4.
-    // Powered by Claude.
     uint8_t group = base / 4;
     if (group < BASE_TERRAIN_COUNT) {
         return static_cast<BaseTerrain>(group);
@@ -79,7 +75,6 @@ static BaseTerrain terrain_to_base(uint16_t terrain_val) {
 
 // Adjust a world x coordinate for horizontal wrapping so it falls
 // in the visible tile range [start_x, start_x + WORLD_WIDTH).
-// Powered by Claude.
 static int wrap_to_visible(int wx, int start_x) {
     int wrapped = wx;
     while (wrapped < start_x) wrapped += WORLD_WIDTH;
@@ -97,7 +92,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     int plane = state.current_plane;
 
     // Determine visible tile range with horizontal wrapping support.
-    // Powered by Claude.
     int start_x = static_cast<int>(cam.offset_x / tw);
     int start_y = static_cast<int>(cam.offset_y / th);
     int end_x = start_x + (viewport.w / tw) + 2;
@@ -106,11 +100,9 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     if (end_y > WORLD_HEIGHT) end_y = WORLD_HEIGHT;
 
     // Render terrain tiles with horizontal wrapping.
-    // Powered by Claude.
     for (int wy = start_y; wy < end_y; ++wy) {
         for (int ix = start_x; ix < end_x; ++ix) {
             // Wrap x coordinate horizontally.
-            // Powered by Claude.
             int wx = ((ix % WORLD_WIDTH) + WORLD_WIDTH) % WORLD_WIDTH;
             int sx, sy;
             cam.world_to_screen(ix, wy, viewport.x, viewport.y, sx, sy);
@@ -125,7 +117,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
             renderer.draw_rect(sx, sy, tw, th, tc.r, tc.g, tc.b);
 
             // Draw terrain special overlay (small dot in corner).
-            // Powered by Claude.
             int8_t special = scenario.world.get_special(wx, wy, plane);
             if (special != TS_NONE) {
                 auto sc = special_color(static_cast<TerrainSpecial>(special));
@@ -136,7 +127,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
             }
 
             // Draw map square flag overlays (road, enchanted road, corruption).
-            // Powered by Claude.
             uint8_t tile_flags = scenario.world.get_flags(wx, wy, plane);
             if (tile_flags & MSF_ROAD) {
                 int line_h = 2;
@@ -162,7 +152,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     }
 
     // Render smoothing violation overlays with horizontal wrapping.
-    // Powered by Claude.
     if (state.show_all_violations) {
         for (const auto& v : state.violations) {
             if (v.plane != plane) continue;
@@ -177,7 +166,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     }
 
     // Render cities with horizontal wrapping.
-    // Powered by Claude.
     for (int i = 0; i < NUM_CITIES; ++i) {
         const auto& c = scenario.cities[i];
         if (!c.is_active() || c.wp != plane) continue;
@@ -196,7 +184,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     }
 
     // Render units with horizontal wrapping.
-    // Powered by Claude.
     for (int i = 0; i < NUM_UNITS; ++i) {
         const auto& u = scenario.units[i];
         if (!u.is_active() || u.wp != plane) continue;
@@ -213,7 +200,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     }
 
     // Render nodes with horizontal wrapping.
-    // Powered by Claude.
     for (int i = 0; i < NUM_NODES; ++i) {
         const auto& n = scenario.nodes[i];
         if (n.owner_idx <= -1) continue;
@@ -238,7 +224,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
 
     // Render towers with horizontal wrapping.
     // Towers have no plane field; they appear on both planes.
-    // Powered by Claude.
     for (int i = 0; i < NUM_TOWERS; ++i) {
         const auto& t = scenario.towers[i];
         if (t.owner_idx <= -1) continue;
@@ -263,7 +248,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     }
 
     // Render fortresses with horizontal wrapping.
-    // Powered by Claude.
     for (int i = 0; i < NUM_FORTRESSES; ++i) {
         const auto& f = scenario.fortresses[i];
         if (f.active == 0) continue;
@@ -290,7 +274,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     }
 
     // Render lairs with horizontal wrapping.
-    // Powered by Claude.
     for (int i = 0; i < NUM_LAIRS; ++i) {
         const auto& l = scenario.lairs[i];
         if (l.Intact <= -1) continue;
@@ -314,7 +297,6 @@ void MapRenderer::render(Renderer& renderer, const Scenario& scenario,
     }
 
     // Cursor highlight with horizontal wrapping.
-    // Powered by Claude.
     if (state.cursor_wx >= 0 && state.cursor_wy >= 0) {
         int cur_x = wrap_to_visible(state.cursor_wx, start_x);
         int sx, sy;

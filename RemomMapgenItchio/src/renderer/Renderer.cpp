@@ -1,5 +1,4 @@
 // SDL2 renderer implementation.
-// Powered by Claude.
 
 #include "renderer/Renderer.hpp"
 #include <cstdio>
@@ -18,7 +17,6 @@ bool Renderer::init(const std::string& title, int width, int height) {
     // window.innerWidth returns CSS pixels which may be smaller than the
     // actual screen, causing the browser to stretch a small canvas.
     // Minimum 1280x720 — targets desktop users at 1920x1080.
-    // Powered by Claude.
 #ifdef __EMSCRIPTEN__
     double dpr = EM_ASM_DOUBLE({ return window.devicePixelRatio || 1.0; });
     width  = static_cast<int>(EM_ASM_INT({ return window.innerWidth;  }) * dpr);
@@ -45,7 +43,6 @@ bool Renderer::init(const std::string& title, int width, int height) {
 
     // Under Emscripten, SDL_GetWindowSize returns CSS display size which may
     // differ from the backing buffer. Use renderer output size for layout.
-    // Powered by Claude.
 #ifdef __EMSCRIPTEN__
     SDL_GetRendererOutputSize(renderer_, &win_w_, &win_h_);
 #else
@@ -54,7 +51,6 @@ bool Renderer::init(const std::string& title, int width, int height) {
 #endif
 
     // Initialize SDL_ttf and load the UI font.
-    // Powered by Claude.
     if (TTF_Init() == 0) {
 #ifdef __EMSCRIPTEN__
         const char* font_path = "/assets/Cousine-Regular.ttf";
@@ -77,7 +73,6 @@ bool Renderer::init(const std::string& title, int width, int height) {
 
 void Renderer::shutdown() {
     // Clean up text texture cache.
-    // Powered by Claude.
     for (auto& pair : text_cache_) {
         SDL_DestroyTexture(pair.second);
     }
@@ -126,13 +121,11 @@ void Renderer::draw_text(int x, int y, const std::string& text,
     if (!font_available_ || text.empty()) return;
 
     // Build cache key from text + color.
-    // Powered by Claude.
     std::string key = text + '\0' + static_cast<char>(r)
                      + static_cast<char>(g) + static_cast<char>(b);
 
     // Evict cache when it grows too large (dynamic text like coordinates
     // creates new entries every mouse move).
-    // Powered by Claude.
     if (text_cache_.size() > 256) {
         for (auto& pair : text_cache_) {
             SDL_DestroyTexture(pair.second);
@@ -163,13 +156,12 @@ void Renderer::draw_text(int x, int y, const std::string& text,
 void Renderer::update_window_size() {
     // Under Emscripten, SDL_GetWindowSize returns CSS display size which may
     // differ from the backing buffer. Use renderer output size for layout.
-    // Powered by Claude.
 #ifdef __EMSCRIPTEN__
     SDL_GetRendererOutputSize(renderer_, &win_w_, &win_h_);
 #else
     SDL_GetWindowSize(window_, &win_w_, &win_h_);
 #endif
-    // DEBUG: log resize. Powered by Claude.
+    // DEBUG: log resize.
     int render_w = 0, render_h = 0;
     SDL_GetRendererOutputSize(renderer_, &render_w, &render_h);
     std::fprintf(stderr, "[DEBUG] resize: window=%dx%d renderer=%dx%d\n",

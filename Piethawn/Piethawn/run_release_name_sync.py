@@ -46,7 +46,6 @@ MoO1 (--game moo1, NAME_SYNC_PROCESS.md Part E): ORION and STARMAP. The base is 
 EXEs). Its source is the named 1.3 export in/moo1/<exe>.idb.ida55-functions.json moved +0x10000 (those IDBs sit at
 paragraph 0), written to out/moo1-release-sync/<base>/<EXE>.named-source.json on each base run. The older releases
 (IDA55_MOO1120, IDA55_MOO1_1993-10-08, -09-27, -09-10) are matched by code against it. Reports say vs-130.
-Powered by Claude.
 """
 
 from __future__ import annotations
@@ -89,7 +88,7 @@ class ReleaseSyncError(RuntimeError):
 
 
 def use_game(game: str) -> None:
-    """Point the module at one game's databases: "mom" (the default) or "moo1". Powered by Claude."""
+    """Point the module at one game's databases: "mom" (the default) or "moo1"."""
     global GAME, BASE_RELEASE, EXES, OUT, BASE_LABEL, BASE_TAG, NAMES_FROM, BASE_COMMENT
     GAME = game
     if game == "moo1":
@@ -105,7 +104,7 @@ def use_game(game: str) -> None:
 def moo1_source(exe: str) -> Path:
     """The named MoO1 1.3 export at the fresh database's addresses: every linear address +0x10000 and the fresh
     export's segment table (two segments P6 renamed keep IDA's names there). Written once per run into
-    OUT/<base>/<EXE>.named-source.json. Powered by Claude."""
+    OUT/<base>/<EXE>.named-source.json."""
     import json
     fresh = OUT / BASE_RELEASE / exe / "fresh-export" / f"{exe}.idb{export_mod.JSON_SUFFIX}"
     if not fresh.is_file():
@@ -119,7 +118,7 @@ def moo1_source(exe: str) -> Path:
         raise ReleaseSyncError(f"HALT: {exe}: the named 1.3 database's segments are not the fresh one's +0x10000")
 
     def shift(rec):
-        """Move a function or chunk record's linear addresses. Powered by Claude."""
+        """Move a function or chunk record's linear addresses."""
         for k in ("start_linear", "end_linear"):
             if rec.get(k):
                 rec[k] = f"{int(rec[k], 16) + MOO1_SHIFT:X}"
@@ -145,7 +144,7 @@ def source_json(exe: str) -> Path:
 
 
 def reference_json(exe: str) -> Path:
-    """The official 1.31 code, from the IDA55_MOM131 run. Powered by Claude."""
+    """The official 1.31 code, from the IDA55_MOM131 run."""
     return OUT / BASE_RELEASE / f"{exe}.idb.ida55-functions.json"
 
 
@@ -154,7 +153,7 @@ MZ_RELOC_COUNT = slice(6, 8)
 
 def same_layout(base_exe: Path, exe: Path) -> bool:
     """Same file size and MZ header as 1.31 (the release was patched in place); only the relocation count may differ
-    (1.50.00-1.52.03 WIZARDS.EXE drop 4 relocations: patched code, no moved code). Powered by Claude."""
+    (1.50.00-1.52.03 WIZARDS.EXE drop 4 relocations: patched code, no moved code)."""
     a, b = base_exe.read_bytes(), exe.read_bytes()
     ha, hb = bytearray(a[:MZ_HEADER_BYTES]), bytearray(b[:MZ_HEADER_BYTES])
     if ha[MZ_RELOC_COUNT] != hb[MZ_RELOC_COUNT]:
@@ -165,7 +164,7 @@ def same_layout(base_exe: Path, exe: Path) -> bool:
 
 
 def export(idb: Path, out_dir: Path) -> Path:
-    """Function export of idb (on a copy) into out_dir. Powered by Claude."""
+    """Function export of idb (on a copy) into out_dir."""
     code = export_mod.main(["--idb-dir", str(idb.parent), "--game", idb.stem, "--out-dir", str(out_dir),
                             "--work-root", str(OUT / "work"), "--log-dir", str(out_dir / "logs")])
     if code != 0:
@@ -174,7 +173,7 @@ def export(idb: Path, out_dir: Path) -> Path:
 
 
 def run_idc(idb: Path, idc_text: str, step_dir: Path) -> Path:
-    """The IDC on a copy of idb; returns the packed renamed copy. Powered by Claude."""
+    """The IDC on a copy of idb; returns the packed renamed copy."""
     step_dir.mkdir(parents=True, exist_ok=True)
     script = step_dir / f"{idb.stem}.release-names.idc"
     script.write_text(idc_text, encoding="ascii")
@@ -207,7 +206,7 @@ def write_reports(target: Path, release: str, checked: plan.Verify, source: List
                   changed: List[int], reference_fns: Dict[int, plan.Function],
                   result_fns: Dict[int, plan.Function], placed: "Placement") -> None:
     """<EXE>.release-names.txt, <EXE>.changed-vs-131.tsv (from the IDC's own check) and <EXE>.address-map-vs-131.tsv
-    next to the IDB. Addresses are the release's, with 1.31's beside them. Powered by Claude."""
+    next to the IDB. Addresses are the release's, with 1.31's beside them."""
     old_of = placed.old_of
     by_start = {f.start: f for f in placed.functions}
     names = target.with_name(target.stem + ".release-names.txt")
@@ -219,7 +218,7 @@ def write_reports(target: Path, release: str, checked: plan.Verify, source: List
                             for a, b in amap.resized()))
 
     def old(a):
-        """1.31 address of a release start. Powered by Claude."""
+        """1.31 address of a release start."""
         return f"{old_of.get(a, a):X}"
 
     if placed.counts:
@@ -280,7 +279,7 @@ def file_changes(placed: "Placement", source: List[plan.Function], reference_fns
                  old: ExeLayout, new: ExeLayout) -> Dict[int, str]:
     """release start -> "code" / "relocations" for each placed function whose code in the release's EXE file differs
     from 1.31's (over 1.31's ranges for the function; the matched release function's ranges in a resized segment).
-    Also fills placed.kinds for the reports. Powered by Claude."""
+    Also fills placed.kinds for the reports."""
     by_old = {f.start: f for f in source}
     marked: Dict[int, str] = {}
     for g in placed.functions:
@@ -309,7 +308,7 @@ def file_changes(placed: "Placement", source: List[plan.Function], reference_fns
 
 
 class Placement:
-    """The source functions at the release's addresses. Powered by Claude."""
+    """The source functions at the release's addresses."""
 
     method = "by segment and offset"
     unplaced_reason = "its segment changed size and no release function matches it: rewritten, review by hand"
@@ -328,7 +327,7 @@ class Placement:
 
     @classmethod
     def by_code(cls, source: List[plan.Function], cm: "code_match.CodeMatch") -> "Placement":
-        """Group 2: the source names on the release functions their 1.31 code matched. Powered by Claude."""
+        """Group 2: the source names on the release functions their 1.31 code matched."""
         self = cls.__new__(cls)
         self.amap, self.kinds, self.calls = None, {}, {}
         self.method = "by code (release_name_sync/code_match.py)"
@@ -358,7 +357,7 @@ class Placement:
 
 
 def sync_one(release: str, exe: str, swap: bool, redo: bool, allow_missing: Sequence[str] = ()) -> plan.Verify:
-    """One release database. Powered by Claude."""
+    """One release database."""
     folder = DASM_ROOT / release
     target, fresh = folder / f"{exe}.idb", folder / f"{exe}.fresh.idb"
     if fresh.exists() and not redo:
@@ -483,14 +482,14 @@ HOW_RANK = {"unique": 6, "in-gap": 5, "stub-target": 4, "call-target": 3, "found
 def demo_candidates(cms: Dict[str, "code_match.CodeMatch"], names: Dict[str, Dict[int, str]]):
     """demo start -> the chosen (program, Match, name), and the losing claims. The better match wins (HOW_RANK, then
     similarity); on a tie the WIZARDS name. A name already given to a better-ranked demo function is not used again.
-    Powered by Claude."""
+    """
     claims: Dict[int, list] = {}
     for exe, cm in cms.items():
         for o, m in cm.matches.items():
             claims.setdefault(m.rel.start, []).append((exe, m, names[exe].get(o, m.ref.name)))
 
     def rank(c):
-        """Sort key, best first. Powered by Claude."""
+        """Sort key, best first."""
         exe, m, _ = c
         return (-HOW_RANK.get(m.how, 0), -m.similarity, 0 if exe == "WIZARDS" else 1)
 
@@ -510,7 +509,7 @@ def demo_candidates(cms: Dict[str, "code_match.CodeMatch"], names: Dict[str, Dic
 
 
 def sync_demo(swap: bool, redo: bool) -> plan.Verify:
-    """The MoM demo: one combined program (MAGIC.EXE) with code from both 1.31 programs. Powered by Claude."""
+    """The MoM demo: one combined program (MAGIC.EXE) with code from both 1.31 programs."""
     return sync_combined(DEMO_RELEASE, "MAGIC", swap, redo, {}, "demo")
 
 
@@ -520,7 +519,7 @@ MIN_CHANGED_OTHER = 0.85      # ... and a non-unique match with changed code at 
 
 def itemmake_library(release: str) -> Dict[int, str]:
     """IDA start -> Part 0 name of every library address in this release's ITEMMAKE (the lib-match table of the
-    target whose EXE built it, run_lib_match.py): the code match leaves them alone. Powered by Claude."""
+    target whose EXE built it, run_lib_match.py): the code match leaves them alone."""
     import run_lib_match
     for t in run_lib_match.TARGETS:
         if any(idb.parent.name == release for idb in run_lib_match.databases(t)):
@@ -533,7 +532,7 @@ def sync_combined(release: str, program: str, swap: bool, redo: bool, keep: Dict
     """One program with code from both 1.31 programs (the demo's MAGIC.EXE; ITEMMAKE.EXE, which shares the game
     libraries): matched by code against 1.31 WIZARDS and 1.31 MAGIC; each function takes the name of its better
     match. keep: starts that keep their name (Part 0's library names); no other function is given a library name.
-    Powered by Claude."""
+    """
     folder = DASM_ROOT / release
     target, fresh = folder / f"{program}.idb", folder / f"{program}.fresh.idb"
     if fresh.exists() and not redo:
@@ -631,7 +630,7 @@ def write_demo_reports(target: Path, chosen, lost, cms, sources, checked: plan.V
                        release: str = DEMO_RELEASE, tag: str = "demo") -> None:
     """<EXE>.release-names.txt, <EXE>.<tag>-map-vs-131.tsv (every function and the 1.31 function it came from)
     and <EXE>.not-in-<tag>.tsv (1.31 functions nothing matched) next to the IDB (tag: demo, itemmake).
-    Powered by Claude."""
+    """
     program = target.stem
     by_program = {e: sum(1 for c in chosen.values() if c[0] == e) for e in EXES}
     hows: Dict[str, int] = {}
@@ -669,7 +668,7 @@ def write_demo_reports(target: Path, chosen, lost, cms, sources, checked: plan.V
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
-    """CLI. Powered by Claude."""
+    """CLI."""
     pre = argparse.ArgumentParser(add_help=False)
     pre.add_argument("--game", choices=("mom", "moo1"), default="mom")
     use_game(pre.parse_known_args(argv)[0].game)
@@ -690,7 +689,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run the releases in order; 1.31 first when it is listed. Powered by Claude."""
+    """Run the releases in order; 1.31 first when it is listed."""
     args = parse_args(argv)
     releases = sorted(args.release, key=lambda r: r != BASE_RELEASE)
     for release in releases:

@@ -31,7 +31,7 @@ Entry = Tuple[str, Tuple[str, str], List[Dict]]
 
 
 def skipped_ids(reconcile: Path) -> set:
-    """Ids with a reconcile 'skip' entry. Powered by Claude."""
+    """Ids with a reconcile 'skip' entry."""
     if not reconcile.is_file():
         return set()
     entries = json.loads(reconcile.read_text(encoding="utf-8")).get("entries", {})
@@ -40,7 +40,7 @@ def skipped_ids(reconcile: Path) -> set:
 
 def gaps(rows: List[Dict], skip: set) -> Dict[str, List[Entry]]:
     """{'no-code': [...], 'no-remom': [...]}, one entry (where, (file, line), rows) per function with no ReMoM
-    function; where is WZD-only, MGC-only or shared. Powered by Claude."""
+    function; where is WZD-only, MGC-only or shared."""
     groups: Dict[Tuple[str, str], List[Dict]] = {}
     for r in rows:
         if r["id"] and r["mom131_function"]:
@@ -56,7 +56,7 @@ def gaps(rows: List[Dict], skip: set) -> Dict[str, List[Entry]]:
 
 
 def item(key: Tuple[str, str], g: List[Dict], comment: bool) -> str:
-    """One checklist line: our (IDA) name first; the mom131 name only for reference. Powered by Claude."""
+    """One checklist line: our (IDA) name first; the mom131 name only for reference."""
     g = sorted(g, key=lambda r: r["exe"], reverse=True)
     ids = " · ".join(f'`{r["id"]}` {r["ida_address"]}' for r in g)
     ours = " / ".join(dict.fromkeys(r["ida_name"] for r in g if r["ida_name"])) or "(unnamed in IDA)"
@@ -68,7 +68,7 @@ def item(key: Tuple[str, str], g: List[Dict], comment: bool) -> str:
 
 
 def section(entries: List[Entry], comment: bool) -> List[str]:
-    """Items grouped by mom131 file, in source order. Powered by Claude."""
+    """Items grouped by mom131 file, in source order."""
     out: List[str] = []
     by_file: Dict[str, List[Entry]] = {}
     for e in sorted(entries, key=lambda e: (e[1][0], int(e[1][1]))):
@@ -80,13 +80,13 @@ def section(entries: List[Entry], comment: bool) -> List[str]:
 
 
 def counts(entries: List[Entry]) -> str:
-    """'WZD-only n, shared n, MGC-only n'. Powered by Claude."""
+    """'WZD-only n, shared n, MGC-only n'."""
     c = Counter(w for w, _, _ in entries)
     return ", ".join(f"{k} {c[k]}" for k in ("WZD-only", "shared", "MGC-only") if c[k])
 
 
 def render(rows: List[Dict], skip: set, malformed: List[str] = ()) -> Tuple[str, Dict[str, int]]:
-    """The markdown and the part sizes. Powered by Claude."""
+    """The markdown and the part sizes."""
     cats = gaps(rows, skip)
     ail = [e for e in cats["no-remom"] if e[1][0] == AIL_FILE]
     no_id = [e for e in cats["no-remom"] if e[1][0] != AIL_FILE]
@@ -118,7 +118,7 @@ def render(rows: List[Dict], skip: set, malformed: List[str] = ()) -> Tuple[str,
 
 
 def malformed_ids(index_manifest: Path) -> List[str]:
-    """Mistyped ReMoM id comments the index scan found, as 'file:line `text`'. Powered by Claude."""
+    """Mistyped ReMoM id comments the index scan found, as 'file:line `text`'."""
     if not index_manifest.is_file():
         return []
     data = json.loads(index_manifest.read_text(encoding="utf-8"))
@@ -128,7 +128,7 @@ def malformed_ids(index_manifest: Path) -> List[str]:
 
 
 def write_todo(map_path: Path, reconcile: Path, out: Path, index_manifest: Path = None) -> Dict[str, int]:
-    """Read the name map, write the checklist; returns the part sizes. Powered by Claude."""
+    """Read the name map, write the checklist; returns the part sizes."""
     with map_path.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     index_manifest = index_manifest or map_path.parent / "remom" / "remom_index.tsv.manifest.json"
@@ -138,7 +138,7 @@ def write_todo(map_path: Path, reconcile: Path, out: Path, index_manifest: Path 
 
 
 def main(argv=None) -> int:
-    """CLI. Powered by Claude."""
+    """CLI."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--map", type=Path, default=DEFAULT_MAP)
     p.add_argument("--reconcile", type=Path, default=DEFAULT_RECONCILE)

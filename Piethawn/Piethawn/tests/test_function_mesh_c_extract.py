@@ -1,5 +1,4 @@
-"""Tests for the P2 source parsers and the vote (function_mesh/c_extract.py, clang_extract.py, p2_extract.py).
-Powered by Claude."""
+"""Tests for the P2 source parsers and the vote (function_mesh/c_extract.py, clang_extract.py, p2_extract.py)."""
 
 from __future__ import annotations
 
@@ -48,16 +47,16 @@ NAMES = {"foo", "signal", "Bar", "Handler", "Dead", "Alive"}
 
 
 class ShimTest(unittest.TestCase):
-    """shim() keeps lengths and lines while removing what tree-sitter cannot read. Powered by Claude."""
+    """shim() keeps lengths and lines while removing what tree-sitter cannot read."""
 
     def test_same_shape(self):
-        """Same byte length and line breaks. Powered by Claude."""
+        """Same byte length and line breaks."""
         out = cx.shim(BORLAND_C)
         self.assertEqual(len(out), len(BORLAND_C))
         self.assertEqual(out.count(b"\n"), BORLAND_C.count(b"\n"))
 
     def test_blanks(self):
-        """asm lines and blocks, DOS keywords, __based(...) and the C++ guard go; C stays. Powered by Claude."""
+        """asm lines and blocks, DOS keywords, __based(...) and the C++ guard go; C stays."""
         out = cx.shim(BORLAND_C)
         self.assertNotIn(b"3D00h", out)
         self.assertNotIn(b"cli", out)
@@ -73,25 +72,25 @@ class ShimTest(unittest.TestCase):
         self.assertEqual(g.split(b"\n")[5].strip(), b"")
 
     def test_brace_outside_cplusplus_kept(self):
-        """A lone } outside #ifdef __cplusplus is code and stays. Powered by Claude."""
+        """A lone } outside #ifdef __cplusplus is code and stays."""
         self.assertIn(b"}", cx.shim(b"void f(void)\n{\n}\n"))
 
 
 class If0Test(unittest.TestCase):
-    """#if 0 regions, nesting and #else. Powered by Claude."""
+    """#if 0 regions, nesting and #else."""
 
     def test_regions(self):
-        """Dead inside #if 0, live after #else, nested #if inside dead stays dead. Powered by Claude."""
+        """Dead inside #if 0, live after #else, nested #if inside dead stays dead."""
         src = b"a\n#if 0\nb\n#ifdef X\nc\n#endif\n#else\nd\n#endif\ne\n"
         self.assertEqual(cx.if0_lines(src), {3, 5})
         self.assertEqual(cx.if0_lines(BORLAND_C), {24})
 
 
 class ProjectFixture(unittest.TestCase):
-    """A temp project holding BORLAND_C as GAME.C and a header. Powered by Claude."""
+    """A temp project holding BORLAND_C as GAME.C and a header."""
 
     def setUp(self):
-        """Write the files. Powered by Claude."""
+        """Write the files."""
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
         (root / "src").mkdir()
@@ -101,26 +100,26 @@ class ProjectFixture(unittest.TestCase):
         self.paths = self.project.files()
 
     def tearDown(self):
-        """Remove the files. Powered by Claude."""
+        """Remove the files."""
         self.tmp.cleanup()
 
 
 class ExtractorTest(ProjectFixture):
-    """Each parser on hard C. Powered by Claude."""
+    """Each parser on hard C."""
 
     def test_files(self):
-        """Upper-case extensions count. Powered by Claude."""
+        """Upper-case extensions count."""
         self.assertEqual([p.name for p in self.paths], ["GAME.C", "GAME.H"])
 
     def test_rx_brace_misses_kr(self):
-        """The brace scanner's known K&R miss: the reason there are several voters. Powered by Claude."""
+        """The brace scanner's known K&R miss: the reason there are several voters."""
         names = {d.name for d in cx.rx_brace(self.project, self.paths[0])}
         self.assertNotIn("foo", names)
         self.assertIn("Bar", names)
 
     @unittest.skipUnless(HAS_TS, "tree-sitter not installed")
     def test_tree_sitter(self):
-        """tree-sitter finds all six, at the name's line, with end lines. Powered by Claude."""
+        """tree-sitter finds all six, at the name's line, with end lines."""
         defs = {d.name: d for d in cx.tree_sitter_defs(self.project, self.paths[0])}
         self.assertEqual(set(defs), NAMES)
         self.assertEqual((defs["foo"].line, defs["foo"].end), (2, 8))
@@ -129,13 +128,13 @@ class ExtractorTest(ProjectFixture):
 
     @unittest.skipUnless(HAS_CTAGS, "ctags not on PATH")
     def test_ctags(self):
-        """ctags finds all but the #if 0 one (it skips dead code by design). Powered by Claude."""
+        """ctags finds all but the #if 0 one (it skips dead code by design)."""
         names = {d.name for d in cx.ctags_all(self.project, self.paths)}
         self.assertEqual(names, NAMES - {"Dead"})
 
     @unittest.skipUnless(HAS_CLANG, "libclang not installed")
     def test_libclang(self):
-        """libclang sees through the shim and evaluates #if 0. Powered by Claude."""
+        """libclang sees through the shim and evaluates #if 0."""
         from function_mesh import clang_extract
         report = {}
         names = {d.name for d in clang_extract.extract(self.project, self.paths, report)}
@@ -144,14 +143,14 @@ class ExtractorTest(ProjectFixture):
 
 
 class VoteTest(unittest.TestCase):
-    """Merging parsers' lists. Powered by Claude."""
+    """Merging parsers' lists."""
 
     def d(self, name, line, file="a.c", end=None):
-        """A Def. Powered by Claude."""
+        """A Def."""
         return cx.Def(file, name, line, end, "c-def")
 
     def test_slack_and_verdicts(self):
-        """Lines within LINE_SLACK merge; verdicts follow who found it. Powered by Claude."""
+        """Lines within LINE_SLACK merge; verdicts follow who found it."""
         found = {"rx_brace": [self.d("F", 10)], "rx_line": [self.d("F", 11)], "ctags": [self.d("F", 10, end=20)],
                  "tree_sitter": [self.d("F", 10, end=20), self.d("G", 30)]}
         rows = {r["name"]: r for r in p2.vote(found, ["rx_brace", "rx_line", "ctags", "tree_sitter"])}
@@ -162,7 +161,7 @@ class VoteTest(unittest.TestCase):
         self.assertEqual(rows["G"]["missing"], "rx_brace,rx_line,ctags")
 
     def test_defined_twice_and_if0(self):
-        """Two far-apart definitions stay two rows; ctags is not expected inside #if 0. Powered by Claude."""
+        """Two far-apart definitions stay two rows; ctags is not expected inside #if 0."""
         found = {"rx_brace": [self.d("R", 5), self.d("R", 50)], "ctags": [self.d("R", 50)]}
         rows = p2.vote(found, ["rx_brace", "ctags"], dead={"a.c": {5}})
         self.assertEqual(len(rows), 2)
@@ -173,7 +172,7 @@ class VoteTest(unittest.TestCase):
         self.assertEqual(first["ctags"], "-")
 
     def test_asm_applicability(self):
-        """Only rx_brace and ctags apply to assembly. Powered by Claude."""
+        """Only rx_brace and ctags apply to assembly."""
         self.assertEqual(p2.applicable("x/FONT.ASM", list(cx.EXTRACTORS)), ["rx_brace", "ctags"])
 
 

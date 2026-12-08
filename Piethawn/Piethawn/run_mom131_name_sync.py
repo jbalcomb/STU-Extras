@@ -69,12 +69,12 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 
 def build_command(args: argparse.Namespace) -> List[str]:
-    """build/build.py of the checkout. Powered by Claude."""
+    """build/build.py of the checkout."""
     return [args.python, str(args.source / "build" / "build.py"), "--bc", args.bc, "--dosbox", args.dosbox]
 
 
 def build(args: argparse.Namespace) -> None:
-    """Build the checkout; require both EXEs identical to v1.31 (build.py exits 0 only then). Powered by Claude."""
+    """Build the checkout; require both EXEs identical to v1.31 (build.py exits 0 only then)."""
     print(f"Building {args.source} (about 4 minutes) ...", flush=True)
     result = subprocess.run(build_command(args), cwd=args.source, capture_output=True, text=True, timeout=BUILD_TIMEOUT_SECONDS)
     tail = [line for line in result.stdout.splitlines() if "EXE" in line or "compiled" in line]
@@ -86,7 +86,7 @@ def build(args: argparse.Namespace) -> None:
 
 
 def snapshot_and_compare(args: argparse.Namespace) -> dict:
-    """Steps 1-4. Powered by Claude."""
+    """Steps 1-4."""
     m_path, r_path = REPO_ROOT / mom131_functions.DEFAULT_OUT, REPO_ROOT / remom_functions.DEFAULT_OUT
     rows, manifest = mom131_functions.take_snapshot(args.source, m_path, REPO_ROOT)
     for exe, info in manifest["programs"].items():

@@ -1,5 +1,5 @@
 """The library functions Part 0 named (in/library-names/<EXE>.library-names.tsv): the later name syncs (ReMoM ->
-WIZARDS, WIZARDS -> MAGIC, the releases) must not rename them. Powered by Claude."""
+WIZARDS, WIZARDS -> MAGIC, the releases) must not rename them."""
 
 from __future__ import annotations
 
@@ -10,12 +10,12 @@ TABLES = Path(__file__).resolve().parent.parent / "in" / "library-names"
 
 
 def table_path(exe: str) -> Path:
-    """in/library-names/<EXE>.library-names.tsv. Powered by Claude."""
+    """in/library-names/<EXE>.library-names.tsv."""
     return TABLES / f"{exe.upper()}.library-names.tsv"
 
 
 def protected(exe: str) -> Dict[int, str]:
-    """IDA linear start -> the library name there, for one EXE (empty when Part 0 has not run). Powered by Claude."""
+    """IDA linear start -> the library name there, for one EXE (empty when Part 0 has not run)."""
     p = table_path(exe)
     if not p.is_file():
         return {}
@@ -30,7 +30,7 @@ def protected(exe: str) -> Dict[int, str]:
 
 
 def protected_names(exe: str) -> set:
-    """The library names of one EXE. Powered by Claude."""
+    """The library names of one EXE."""
     return set(protected(exe).values())
 
 
@@ -41,7 +41,7 @@ def moo2_protected(exe: str) -> Dict[int, str]:
     """IDA linear start -> the MoO2 debug-symbol name there (name rule 2), from the MATCH rows of
     in/moo2-names/<EXE>.moo2-names.tsv (the function-mesh session's table; `same` and `rename` rows alike: once
     applied, both are names the later syncs must keep). Empty when there is no table or the addresses are not linear
-    (MoO1's seg:off). Powered by Claude."""
+    (MoO1's seg:off)."""
     p = MOO2_TABLES / f"{exe.upper()}.moo2-names.tsv"
     if not p.is_file():
         return {}
@@ -60,5 +60,5 @@ def moo2_protected(exe: str) -> Dict[int, str]:
 
 
 def moo2_protected_names(exe: str) -> set:
-    """The MoO2 debug-symbol names of one EXE. Powered by Claude."""
+    """The MoO2 debug-symbol names of one EXE."""
     return set(moo2_protected(exe).values())

@@ -23,7 +23,6 @@ Output: in/project-name-maps/<project>.<EXE>.name-map.tsv and README.md (counts)
   project_file, project_line   where the project defines it
   level          the mesh level of the function
   evidence       how the mesh tied the project definition to the bytes
-Powered by Claude.
 """
 
 from __future__ import annotations
@@ -49,13 +48,13 @@ TARGETS = (("moo1", "ORI", "ORION"), ("moo1", "STM", "STARMAP"), ("moo2", "OR2",
 
 
 def read_tsv(path: Path) -> List[Dict[str, str]]:
-    """Rows of a TSV with a header. Powered by Claude."""
+    """Rows of a TSV with a header."""
     with path.open(encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
 def same_name(ida: str, project: str) -> bool:
-    """The names agree, allowing Watcom's trailing `_` and Borland's leading `_`. Powered by Claude."""
+    """The names agree, allowing Watcom's trailing `_` and Borland's leading `_`."""
     if not ida or not project:
         return False
     # a shared static's module suffix (Update_Fields___COLBLDG) or IDA's own prefix (COLBOMB__Add_Fields_)
@@ -65,7 +64,7 @@ def same_name(ida: str, project: str) -> bool:
 
 
 def build(mesh_dir: Path) -> Dict[str, Dict]:
-    """Write the maps; returns counts per map. Powered by Claude."""
+    """Write the maps; returns counts per map."""
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))["binaries"]
     nodes = {r["key"]: r for r in read_tsv(mesh_dir / "nodes.tsv")}
     edges = defaultdict(list)
@@ -100,7 +99,7 @@ def build(mesh_dir: Path) -> Dict[str, Dict]:
 
 
 def write_readme(counts: Dict[str, Dict], mesh_dir: Path) -> None:
-    """in/project-name-maps/README.md. Powered by Claude."""
+    """in/project-name-maps/README.md."""
     lines = ["# Project name maps", "",
              f"Built by Piethawn `run_project_name_maps.py` on {datetime.now():%Y-%m-%d %H:%M} from "
              f"`{mesh_dir.relative_to(REPO_ROOT).as_posix()}` and the current IDB dumps. See the script's docstring "
@@ -114,7 +113,7 @@ def write_readme(counts: Dict[str, Dict], mesh_dir: Path) -> None:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """CLI. Powered by Claude."""
+    """CLI."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--mesh", type=Path, default=REPO_ROOT / "out" / "function-mesh" / "mesh")
     args = p.parse_args(argv)

@@ -6,7 +6,7 @@ The evidence-based name-sync chain historically consumed a dedicated
 `ida55_dump_functions.idc` function-data dump the pipeline already produces:
 both emit name/segment/start_ea/end_ea/size per function via the same
 GetFunctionAttr calls. This adapter derives the same ProcedureInventory from the
-function dump so the evidence chain needs no separate IDA export. Powered by Claude.
+function dump so the evidence chain needs no separate IDA export.
 """
 
 from __future__ import annotations
@@ -25,18 +25,18 @@ from piethawn_sync.models import ProcedureInventory, ProcedureRecord
 
 
 def build_inventory_from_functions_text(text: str, database: str, source_path: Path) -> ProcedureInventory:
-    """Convert function-dump text into the same inventory shape as the snapshot path. Powered by Claude."""
+    """Convert function-dump text into the same inventory shape as the snapshot path."""
     meta, sections = parse_snapshot_text(text)
     return build_inventory_from_functions(meta, sections.get("function", []), database, source_path)
 
 
 def build_inventory_from_function_dump_json(payload: dict, database: str, source_path: Path) -> ProcedureInventory:
-    """Convert a function-dump .json payload (meta, segments, functions) into the inventory shape. Powered by Claude."""
+    """Convert a function-dump .json payload (meta, segments, functions) into the inventory shape."""
     return build_inventory_from_functions(payload.get("meta", {}), payload.get("functions", []), database, source_path)
 
 
 def build_inventory_from_functions(meta: dict, functions: list, database: str, source_path: Path) -> ProcedureInventory:
-    """Order functions by segment and address and number them within each segment. Powered by Claude."""
+    """Order functions by segment and address and number them within each segment."""
     by_segment: dict[str, list[dict[str, str]]] = {}
     for function in functions:
         by_segment.setdefault(function.get("segment", ""), []).append(function)

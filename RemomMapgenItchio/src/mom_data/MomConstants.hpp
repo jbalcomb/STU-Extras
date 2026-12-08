@@ -1,6 +1,5 @@
 #pragma once
 // MoM game constants mirrored from ReMoM MOM_DEF.H for binary compatibility.
-// Powered by Claude.
 
 #include <cstdint>
 #include <string>
@@ -8,7 +7,6 @@
 namespace mom {
 
 // Editor version embedded in .GAM exports (UU_TBL signature).
-// Powered by Claude.
 constexpr const char* EDITOR_VERSION = "0.7.0";
 
 // World dimensions
@@ -132,7 +130,7 @@ enum MapSquareFlag : uint8_t {
 
 // -- Editor-only types (NOT part of packed game structs) --
 
-// Map generation roughness level. Powered by Claude.
+// Map generation roughness level.
 enum Roughness : uint8_t {
     ROUGHNESS_SMOOTH = 0,
     ROUGHNESS_MEDIUM = 1,
@@ -140,7 +138,6 @@ enum Roughness : uint8_t {
 };
 
 // Parameters for procedural map generation. Editor-only, not serialized to .GAM.
-// Powered by Claude.
 struct MapGenParams {
     float    land_proportion  = 0.4f;   // [0.05, 0.95]
     Roughness roughness      = ROUGHNESS_MEDIUM;
@@ -149,13 +146,13 @@ struct MapGenParams {
     bool     mirror_planes   = false;   // copy Arcanus to Myrror
 };
 
-// Smoothing violation severity. Powered by Claude.
+// Smoothing violation severity.
 enum ViolationSeverity : uint8_t {
     SEVERITY_WARNING = 0,   // advisory, may render oddly in-game
     SEVERITY_ERROR   = 1    // will definitely cause rendering artifacts
 };
 
-// Smoothing validation rule identifiers. Powered by Claude.
+// Smoothing validation rule identifiers.
 enum ViolationRule : uint8_t {
     RULE_SHORE_NO_WATER     = 0,  // shore tile has no adjacent ocean/lake
     RULE_RIVER_ISOLATED     = 1,  // river tile has no adjacent river/shore/ocean/lake
@@ -165,7 +162,6 @@ enum ViolationRule : uint8_t {
 };
 
 // A single smoothing rule violation. Transient, not serialized.
-// Powered by Claude.
 struct SmoothingViolation {
     int              plane    = 0;
     int              x        = 0;

@@ -11,7 +11,7 @@ headers, function-pointer returns), so each parser here is one voter and disagre
   libclang     the compiler front end (function_mesh/clang_extract.py, per-project configuration)
 
 Each returns Def(file, name, line, end, kind): file relative to the project root with "/", line = the line of the
-function's name, end = its closing line when the parser knows it, kind "c-def" or "asm-proc". Powered by Claude."""
+function's name, end = its closing line when the parser knows it, kind "c-def" or "asm-proc"."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ ASM_EXT = {".asm"}
 
 @dataclass(frozen=True)
 class Def:
-    """One function definition as one parser saw it. Powered by Claude."""
+    """One function definition as one parser saw it."""
     file: str
     name: str
     line: int
@@ -44,14 +44,14 @@ class Def:
 
 @dataclass
 class Project:
-    """Where a project's source is and which files count. Powered by Claude."""
+    """Where a project's source is and which files count."""
     name: str
     root: Path
     folders: List[str]
     exclude: List[str]
 
     def files(self) -> List[Path]:
-        """C, header and assembly files under the folders, minus excluded path parts, sorted. Powered by Claude."""
+        """C, header and assembly files under the folders, minus excluded path parts, sorted."""
         out = []
         for folder in self.folders:
             for dirpath, dirnames, filenames in os.walk(self.root / folder):
@@ -62,7 +62,7 @@ class Project:
         return out
 
     def rel(self, path: Path) -> str:
-        """Project-relative path with forward slashes. Powered by Claude."""
+        """Project-relative path with forward slashes."""
         return os.path.relpath(path, self.root).replace(os.sep, "/")
 
 
@@ -75,19 +75,19 @@ PROJECTS = {
 
 
 def is_asm(path: Path) -> bool:
-    """Assembly source by extension. Powered by Claude."""
+    """Assembly source by extension."""
     return path.suffix.lower() in ASM_EXT
 
 
 def read_bytes(path: Path) -> bytes:
-    """File bytes (sources are DOS-era latin-1 or UTF-8; parsers get bytes). Powered by Claude."""
+    """File bytes (sources are DOS-era latin-1 or UTF-8; parsers get bytes)."""
     return path.read_bytes()
 
 
 # ---------------------------------------------------------------- regex voters (the existing extractors, unchanged)
 
 def rx_brace(project: Project, path: Path) -> List[Def]:
-    """mom131's brace scanner for C, its PROC regex for assembly. Powered by Claude."""
+    """mom131's brace scanner for C, its PROC regex for assembly."""
     text = read_bytes(path).decode("latin-1")
     rel = project.rel(path)
     if is_asm(path):
@@ -96,7 +96,7 @@ def rx_brace(project: Project, path: Path) -> List[Def]:
 
 
 def rx_line(project: Project, path: Path) -> List[Def]:
-    """ReMoM's line-based signature matcher, as scan_remom() drives it (no assembly). Powered by Claude."""
+    """ReMoM's line-based signature matcher, as scan_remom() drives it (no assembly)."""
     if is_asm(path):
         return []
     lines = read_bytes(path).decode("utf-8", errors="replace").splitlines()
@@ -123,7 +123,7 @@ PROC_LINE = re.compile(r"^/\^\s*[A-Za-z_@$?][\w@$?]*\s+proc\b", re.IGNORECASE)
 
 
 def ctags_exe() -> str:
-    """The ctags executable; raises if Universal Ctags is not on PATH. Powered by Claude."""
+    """The ctags executable; raises if Universal Ctags is not on PATH."""
     exe = shutil.which("ctags")
     if not exe:
         raise FileNotFoundError("Universal Ctags (ctags) is not on PATH")
@@ -131,13 +131,13 @@ def ctags_exe() -> str:
 
 
 def ctags_version() -> str:
-    """First line of `ctags --version`. Powered by Claude."""
+    """First line of `ctags --version`."""
     out = subprocess.run([ctags_exe(), "--version"], capture_output=True, text=True, check=True).stdout
     return out.splitlines()[0]
 
 
 def ctags_all(project: Project, paths: List[Path]) -> List[Def]:
-    """One ctags run over all files: C function definitions, and assembly labels whose line is a PROC. Powered by Claude."""
+    """One ctags run over all files: C function definitions, and assembly labels whose line is a PROC."""
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as fl:
         fl.write("\n".join(str(p) for p in paths))
     try:
@@ -175,13 +175,13 @@ PP_IF0 = re.compile(rb"^[ \t]*#[ \t]*if[ \t]+0\b")
 
 
 def _blank(chunk: bytes) -> bytes:
-    """Spaces for every byte but newlines. Powered by Claude."""
+    """Spaces for every byte but newlines."""
     return re.sub(rb"[^\n]", b" ", chunk)
 
 
 def shim(source: bytes) -> bytes:
     """Standard C for tree-sitter: inline asm lines / blocks, DOS-compiler keywords and the C++ `extern "C" {` / `}`
-    guard lines inside `#ifdef __cplusplus` blanked, same length and line breaks. Powered by Claude."""
+    guard lines inside `#ifdef __cplusplus` blanked, same length and line breaks."""
     out, in_block, in_cpp = [], False, False
     for line in source.split(b"\n"):
         if CPLUSPLUS_IF.match(line):
@@ -208,7 +208,7 @@ def shim(source: bytes) -> bytes:
 
 def if0_lines(source: bytes) -> set:
     """Line numbers (1-based) inside a `#if 0` branch, nesting-aware; an `#else` / `#elif` ends the dead branch.
-    Such code is in no build. Powered by Claude."""
+    Such code is in no build."""
     dead, stack = set(), []                     # stack of "is this #if group's current branch dead"
     for number, line in enumerate(source.split(b"\n"), 1):
         if PP_IF.match(line):
@@ -230,7 +230,7 @@ _TS_PARSER = None
 
 
 def ts_parser():
-    """The tree-sitter C parser, made once. Powered by Claude."""
+    """The tree-sitter C parser, made once."""
     global _TS_PARSER
     if _TS_PARSER is None:
         import tree_sitter_c
@@ -240,7 +240,7 @@ def ts_parser():
 
 
 def _declared_name(node):
-    """The identifier a declarator declares, through pointer / parenthesized / function declarators. Powered by Claude."""
+    """The identifier a declarator declares, through pointer / parenthesized / function declarators."""
     if node is None:
         return None
     if node.type in ("identifier", "field_identifier"):
@@ -257,7 +257,7 @@ def _declared_name(node):
 
 
 def tree_sitter_defs(project: Project, path: Path) -> List[Def]:
-    """function_definition nodes anywhere in the tree (inside #if blocks too); parse errors in .errors. Powered by Claude."""
+    """function_definition nodes anywhere in the tree (inside #if blocks too); parse errors in .errors."""
     if is_asm(path):
         return []
     tree = ts_parser().parse(shim(read_bytes(path)))
@@ -277,7 +277,7 @@ def tree_sitter_defs(project: Project, path: Path) -> List[Def]:
 
 
 def tree_sitter_errors(path: Path) -> List[int]:
-    """Lines of ERROR / missing nodes tree-sitter reports for a file (after shim). Powered by Claude."""
+    """Lines of ERROR / missing nodes tree-sitter reports for a file (after shim)."""
     if is_asm(path):
         return []
     tree = ts_parser().parse(shim(read_bytes(path)))
@@ -296,7 +296,7 @@ EXTRACTORS = ("rx_brace", "rx_line", "ctags", "tree_sitter", "libclang")
 
 
 def run_extractors(project: Project, paths: Iterable[Path], names: Iterable[str]) -> Dict[str, List[Def]]:
-    """{extractor: defs} for the named extractors (libclang is run by clang_extract). Powered by Claude."""
+    """{extractor: defs} for the named extractors (libclang is run by clang_extract)."""
     paths = list(paths)
     result: Dict[str, List[Def]] = {}
     for name in names:

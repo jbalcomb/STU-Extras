@@ -1,5 +1,4 @@
 // Left-side tool palette rendering and interaction.
-// Powered by Claude.
 
 #include "ui/ToolPanel.hpp"
 #include "renderer/UIRenderer.hpp"
@@ -9,7 +8,6 @@
 namespace mom {
 
 // Tool name lookup table.
-// Powered by Claude.
 static const char* tool_name(EditorTool t) {
     switch (t) {
         case EditorTool::SELECT:         return "Select";
@@ -30,7 +28,6 @@ static const char* tool_name(EditorTool t) {
 }
 
 // Terrain type name lookup.
-// Powered by Claude.
 static const char* terrain_name(BaseTerrain t) {
     switch (t) {
         case TERRAIN_OCEAN:     return "Ocean";
@@ -50,7 +47,6 @@ static const char* terrain_name(BaseTerrain t) {
 }
 
 // Terrain special name lookup.
-// Powered by Claude.
 static const char* special_name(TerrainSpecial s) {
     switch (s) {
         case TS_NONE:            return "None";
@@ -70,7 +66,6 @@ static const char* special_name(TerrainSpecial s) {
 }
 
 // Flag name lookup.
-// Powered by Claude.
 static const char* flag_name(uint8_t flag) {
     if (flag == MSF_ROAD)       return "Road";
     if (flag == MSF_ENC_ROAD)   return "Ench. Road";
@@ -88,7 +83,6 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     int pad = 4;
 
     // Tool mode buttons with text labels.
-    // Powered by Claude.
     EditorTool tools[] = {
         EditorTool::SELECT, EditorTool::PAINT_TERRAIN, EditorTool::PAINT_SPECIAL,
         EditorTool::PAINT_FLAGS,
@@ -109,10 +103,8 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     y += pad * 2;
 
     // Terrain type palette (only when terrain tool is active).
-    // Powered by Claude.
     if (state.tool == EditorTool::PAINT_TERRAIN) {
         // Show selected terrain name above palette.
-        // Powered by Claude.
         UIRenderer::draw_label(renderer, 8, y, terrain_name(state.paint_terrain),
                                120, 200, 120);
         y += 16;
@@ -144,7 +136,6 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     y += pad * 2;
 
     // Land proportion bar with text label.
-    // Powered by Claude.
     {
         int bar_w = btn_w;
         int bar_h = 16;
@@ -157,7 +148,6 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     }
 
     // Roughness selector with text labels.
-    // Powered by Claude.
     {
         int block_w = (btn_w - 4) / 3;
         int block_h = 16;
@@ -174,7 +164,6 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     }
 
     // Continent count with text label.
-    // Powered by Claude.
     {
         int dot_h = 16;
         int cnt = state.map_gen_params.continent_count;
@@ -183,7 +172,6 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     }
 
     // Generate button with text label.
-    // Powered by Claude.
     {
         int gen_h = 24;
         renderer.draw_rect(8, y, btn_w, gen_h, 60, 120, 200);
@@ -193,7 +181,6 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     }
 
     // Generate Wizards button — populates all 6 wizard slots with preset data.
-    // Powered by Claude.
     {
         int gen_h = 24;
         renderer.draw_rect(8, y, btn_w, gen_h, 120, 60, 200);
@@ -203,7 +190,6 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     }
 
     // Export .GAM button — saves scenario as binary .GAM file.
-    // Powered by Claude.
     {
         int gen_h = 24;
         renderer.draw_rect(8, y, btn_w, gen_h, 60, 140, 80);
@@ -215,10 +201,8 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     y += pad;
 
     // Flag swatch palette (only when flag tool is active).
-    // Powered by Claude.
     if (state.tool == EditorTool::PAINT_FLAGS) {
         // Show selected flag name above palette.
-        // Powered by Claude.
         UIRenderer::draw_label(renderer, 8, y, flag_name(state.paint_flag),
                                200, 180, 120);
         y += 16;
@@ -246,10 +230,8 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     }
 
     // Terrain special palette (only when special tool is active).
-    // Powered by Claude.
     if (state.tool == EditorTool::PAINT_SPECIAL) {
         // Show selected special name above palette.
-        // Powered by Claude.
         UIRenderer::draw_label(renderer, 8, y, special_name(state.paint_special),
                                200, 200, 120);
         y += 16;
@@ -281,7 +263,6 @@ void ToolPanel::render(Renderer& renderer, const EditorState& state, int window_
     }
 
     // Node type palette (only when node tool is active).
-    // Powered by Claude.
     if (state.tool == EditorTool::PLACE_NODE) {
         static const char* node_names[] = {"Sorcery", "Nature", "Chaos"};
         UIRenderer::draw_label(renderer, 8, y, node_names[state.place_node_type],
@@ -328,7 +309,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     for (auto t : tools) {
         if (my >= y && my < y + btn_h) {
             // Toggle off: clicking the active tool deselects back to SELECT.
-            // Powered by Claude.
             state.tool = (state.tool == t) ? EditorTool::SELECT : t;
             return true;
         }
@@ -336,13 +316,11 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     }
 
     // After tool buttons: separator gap (matches render).
-    // Powered by Claude.
     y += pad;           // y += pad before separator
     // separator drawn at y
     y += pad * 2;       // y += pad * 2 after separator
 
     // Terrain type swatches (with label offset matching render).
-    // Powered by Claude.
     if (state.tool == EditorTool::PAINT_TERRAIN) {
         y += 16; // label above palette
         int swatch_sz = 22;
@@ -358,7 +336,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
             }
         }
         // Advance y past the palette rows.
-        // Powered by Claude.
         int total_rows = (BASE_TERRAIN_COUNT + cols - 1) / cols;
         int last_row_count = BASE_TERRAIN_COUNT % cols;
         if (last_row_count > 0) {
@@ -370,13 +347,11 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
 
     // --- Map Generation Controls (same layout as render) ---
     // Separator between palette and map gen.
-    // Powered by Claude.
     y += pad;           // y += pad before separator
     // separator drawn at y
     y += pad * 2;       // y += pad * 2 after separator
 
     // Land proportion bar — click to cycle 20/40/60/80%.
-    // Powered by Claude.
     {
         int btn_w_local = WIDTH - 16;
         int bar_h = 16;
@@ -394,7 +369,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     }
 
     // Roughness selector — click to cycle.
-    // Powered by Claude.
     {
         int btn_w_local = WIDTH - 16;
         int block_w = (btn_w_local - 4) / 3;
@@ -412,7 +386,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     }
 
     // Continent count — click to cycle 1-6.
-    // Powered by Claude.
     {
         int dot_h = 16;
         if (my >= y && my < y + dot_h) {
@@ -424,7 +397,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     }
 
     // Generate button — set generate_requested flag.
-    // Powered by Claude.
     {
         int gen_h = 24;
         int btn_w_local = WIDTH - 16;
@@ -436,7 +408,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     }
 
     // Generate Wizards button — set generate_wizards_requested flag.
-    // Powered by Claude.
     {
         int gen_h = 24;
         int btn_w_local = WIDTH - 16;
@@ -448,7 +419,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     }
 
     // Export .GAM button — set export_gam_requested flag.
-    // Powered by Claude.
     {
         int gen_h = 24;
         int btn_w_local = WIDTH - 16;
@@ -462,7 +432,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     y += pad; // extra pad after generate (matches render)
 
     // Flag swatches click handling (after map gen, matching render order).
-    // Powered by Claude.
     if (state.tool == EditorTool::PAINT_FLAGS) {
         y += 16; // label above palette
         uint8_t flag_values[] = {MSF_ROAD, MSF_ENC_ROAD, MSF_CORRUPTION};
@@ -478,7 +447,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     }
 
     // Special swatches (after map gen, matching render order).
-    // Powered by Claude.
     if (state.tool == EditorTool::PAINT_SPECIAL) {
         y += 16; // label above palette
         TerrainSpecial specials[] = {
@@ -502,7 +470,6 @@ bool ToolPanel::handle_click(int mx, int my, EditorState& state, int window_h) {
     }
 
     // Node type swatches (matching render order).
-    // Powered by Claude.
     if (state.tool == EditorTool::PLACE_NODE) {
         y += 16; // label above palette
         int8_t node_types[] = {NODE_SORCERY, NODE_NATURE, NODE_CHAOS};

@@ -78,7 +78,7 @@ def load_reconcile(path: Optional[Path]) -> Dict:
     """{'entries': {id: {'action': 'skip'|'name', 'name'?}}, 'mentions': [{file, name, near, program}]}; raises
     ValueError on a malformed file. A mention entry says which program a doc mention of a name the two programs
     rename differently refers to (apply_mom131_renames.py): the mention of 'name' in 'file' with the text 'near'
-    within 120 characters of it; program WZD, MGC, or keep (leave the name). Powered by Claude."""
+    within 120 characters of it; program WZD, MGC, or keep (leave the name)."""
     if path is None or not path.is_file():
         return {"entries": {}, "mentions": []}
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -101,7 +101,7 @@ def load_reconcile(path: Optional[Path]) -> Dict:
 
 
 def classify(mom131_rows: List[Dict], remom_rows: List[Dict], reconcile: Dict, scope: "SourceScope") -> List[Dict]:
-    """One record per mom131 procedure that has an id. Powered by Claude."""
+    """One record per mom131 procedure that has an id."""
     words = scope.words
     remom: Dict[str, List[Dict]] = defaultdict(list)
     for row in remom_rows:
@@ -158,7 +158,7 @@ def mark_twins(records: List[Dict]) -> None:
       twin            the twin is named (rename / same): renamed with it (new_name, remom_name from the twin)
       twin-no-code    the twin's id has only a ReMoM comment
       twin-no-remom   neither id is in ReMoM (the MGC side of the pair)
-    Powered by Claude."""
+    """
     by_def: Dict[tuple, List[Dict]] = defaultdict(list)
     for r in records:
         if r.get("line"):
@@ -181,7 +181,7 @@ def mark_twins(records: List[Dict]) -> None:
 class SourceScope:
     """Identifiers of a checkout by program. words[exe]: code identifiers in the program's files; own_words[exe]: in
     the files only that program links; shared_words: in files both link; module_programs: file -> {programs}.
-    Powered by Claude."""
+    """
 
     def __init__(self, words: Dict[str, Counter], own_words: Dict[str, Counter], shared_words: Counter,
                  module_programs: Dict[str, set], reserved: Optional[set] = None):
@@ -190,13 +190,13 @@ class SourceScope:
 
     def applies_to(self, record: Dict) -> tuple:
         """The programs a rename of this procedure changes: both for a function defined in a shared module, else
-        its own program. Powered by Claude."""
+        its own program."""
         programs = self.module_programs.get(record["module"], set())
         return tuple(sorted(programs)) if len(programs) > 1 else (record["exe"],)
 
 
 def check_targets(records: List[Dict], scope: SourceScope) -> None:
-    """Mark conflicting-targets, duplicate-target, collision and significance-clash. Powered by Claude."""
+    """Mark conflicting-targets, duplicate-target, collision and significance-clash."""
     opinions: Dict[tuple, set] = defaultdict(set)  # (program, mom131 name) -> the names ids want ('same' keeps it)
     for r in records:
         if r["class"] in ("rename", "same"):
@@ -210,7 +210,7 @@ def check_targets(records: List[Dict], scope: SourceScope) -> None:
                 r["conflict"] = ", ".join(sorted(wanted))
 
     def mappings_now() -> Dict[str, Dict[str, str]]:
-        """{program: {old: new}} of the records still classed rename. Powered by Claude."""
+        """{program: {old: new}} of the records still classed rename."""
         m: Dict[str, Dict[str, str]] = {exe: {} for exe in scope.words}
         for r in records:
             if r["class"] == "rename":
@@ -258,8 +258,7 @@ def check_targets(records: List[Dict], scope: SourceScope) -> None:
 
 
 def plan(records: List[Dict], scope: SourceScope) -> List[Dict]:
-    """The rename plan: one step per mom131 function, with the programs it changes and the ids that ask for it.
-    Powered by Claude."""
+    """The rename plan: one step per mom131 function, with the programs it changes and the ids that ask for it."""
     steps: Dict[tuple, Dict] = {}
     for r in records:
         if r["class"] == "rename":
@@ -271,7 +270,7 @@ def plan(records: List[Dict], scope: SourceScope) -> List[Dict]:
 
 
 def mappings_from_plan(steps: List[Dict]) -> Dict[str, Dict[str, str]]:
-    """{program: {old: new}} from plan steps. Powered by Claude."""
+    """{program: {old: new}} from plan steps."""
     m: Dict[str, Dict[str, str]] = defaultdict(dict)
     for step in steps:
         for program in step["programs"]:
@@ -280,18 +279,18 @@ def mappings_from_plan(steps: List[Dict]) -> Dict[str, Dict[str, str]]:
 
 
 def problems_of(records: List[Dict]) -> List[Dict]:
-    """Records whose class is a problem kind. Powered by Claude."""
+    """Records whose class is a problem kind."""
     return [r for r in records if r["class"] in PROBLEM_HELP]
 
 
 def stale_reconcile_entries(records: List[Dict], reconcile: Dict) -> List[str]:
-    """Reconcile entries for ids no mom131 procedure has. Powered by Claude."""
+    """Reconcile entries for ids no mom131 procedure has."""
     ids = {r["id"] for r in records}
     return sorted(k for k in reconcile["entries"] if k not in ids)
 
 
 def reconcile_template(problems: List[Dict]) -> Dict:
-    """A reconcile.json skeleton with one entry per problem ("action": "?"). Powered by Claude."""
+    """A reconcile.json skeleton with one entry per problem ("action": "?")."""
     return {"entries": {
         p["id"]: {"action": "?", "problem": p["class"], "mom131": p["mom131_name"], "remom": p["remom_name"],
                   "where": p["remom_where"], **({"conflict": p["conflict"]} if p.get("conflict") else {})}
@@ -300,7 +299,7 @@ def reconcile_template(problems: List[Dict]) -> Dict:
 
 
 def write_markdown(path: Path, counts: Counter, steps: List[Dict], problems: List[Dict], stale: List[str]) -> None:
-    """Human-readable report. Powered by Claude."""
+    """Human-readable report."""
     lines = ["# mom131-source-map vs ReMoM (ReMoM wins)", "", "| Class | Count |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in sorted(counts.items())]
     lines += ["", "One row per procedure id. A function in a file both programs link has a WZD and an MGC id; the twin-* "
@@ -321,7 +320,7 @@ SYSTEM_INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.MULTILINE)
 
 def included_headers(source: Path, include_dir: Path) -> List[Path]:
     """The Borland headers the checkout's sources include (#include <...>), with the headers those include, found in
-    include_dir (case-insensitive). Powered by Claude."""
+    include_dir (case-insensitive)."""
     by_name = {p.relative_to(include_dir).as_posix().upper(): p for p in include_dir.rglob("*") if p.is_file()}
     todo = []
     for path in (source / "src").rglob("*"):
@@ -340,7 +339,7 @@ def included_headers(source: Path, include_dir: Path) -> List[Path]:
 def borland_names(include_dir: Optional[Path], source: Optional[Path] = None) -> set:
     """The identifiers in the code (not comments or strings) of the Borland C++ headers the source includes -- all
     headers when source is None; empty when the folder is missing. A name only in a comment, or only in a header no
-    module includes (DIR in DIRENT.H), cannot break the build. Powered by Claude."""
+    module includes (DIR in DIRENT.H), cannot break the build."""
     names: set = set()
     if not (include_dir and include_dir.is_dir()):
         return names
@@ -353,7 +352,7 @@ def borland_names(include_dir: Optional[Path], source: Optional[Path] = None) ->
 
 
 def source_scope(source: Path, borland_include: Optional[Path] = DEFAULT_BORLAND_INCLUDE) -> SourceScope:
-    """Scan a checkout's identifiers by program. Powered by Claude."""
+    """Scan a checkout's identifiers by program."""
     from mom131_name_sync.programs import file_programs, program_files
     from mom131_name_sync.source_words import code_words
     files = program_files(source)
@@ -370,7 +369,7 @@ def source_scope(source: Path, borland_include: Optional[Path] = DEFAULT_BORLAND
 def moo2_overrides(reconcile: Dict) -> List[str]:
     """Name rule 2: a mom131 procedure tied to MoO2's code (in/moo2-names/{WIZARDS,MAGIC}.moo2-names.tsv, MATCH rows
     with a ReMoM id) takes the MoO2 debug-symbol name, not ReMoM's: added as reconcile entries {"action": "name"}
-    unless reconcile.json already has an entry for the id. Returns the ids added. Powered by Claude."""
+    unless reconcile.json already has an entry for the id. Returns the ids added."""
     import csv
     tables = Path(__file__).resolve().parent.parent / "in" / "moo2-names"
     added = []
@@ -391,7 +390,7 @@ def moo2_overrides(reconcile: Dict) -> List[str]:
 
 def compare(mom131_functions: Path, remom_index: Path, reconcile_path: Optional[Path], out_dir: Path, source: Path,
             borland_include: Optional[Path] = DEFAULT_BORLAND_INCLUDE) -> Dict:
-    """Run the comparison and write the report, the plan and the problem template. Powered by Claude."""
+    """Run the comparison and write the report, the plan and the problem template."""
     scope = source_scope(source, borland_include)
     reconcile = load_reconcile(reconcile_path)
     moo2 = set(moo2_overrides(reconcile))
@@ -416,7 +415,7 @@ def compare(mom131_functions: Path, remom_index: Path, reconcile_path: Optional[
 
 
 def print_summary(result: Dict) -> None:
-    """Counts, then every problem with its options. Powered by Claude."""
+    """Counts, then every problem with its options."""
     print("mom131 vs ReMoM: " + ", ".join(f"{k}={v}" for k, v in sorted(result["counts"].items())))
     print(f"Rename plan: {len(result['plan'])} function(s)")
     for s in result["stale"]:
@@ -437,7 +436,7 @@ def print_summary(result: Dict) -> None:
 
 
 def main(argv=None) -> int:
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     from mom131_name_sync.mom131_names import DEFAULT_SOURCE
     repo_root = Path(__file__).resolve().parent.parent
     p = argparse.ArgumentParser(description="Compare mom131-source-map names with ReMoM's and plan the renames.")

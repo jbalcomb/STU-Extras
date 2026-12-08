@@ -1,6 +1,5 @@
 #!/bin/bash
 # Build the MoM Scenario Editor for WebAssembly using Emscripten.
-# Powered by Claude.
 #
 # Prerequisites:
 #   - Emscripten SDK installed and activated (source emsdk_env.sh)
@@ -21,7 +20,7 @@ if ! command -v emcmake &>/dev/null; then
     exit 1
 fi
 
-# Parse arguments. Powered by Claude.
+# Parse arguments.
 BUILD_TYPE="Release"
 DO_SERVE=0
 for arg in "$@"; do
@@ -59,7 +58,7 @@ ls -lh "$BUILD_DIR"/RemomMapgenItchio.html \
 echo ""
 echo "Total WASM size: $(du -sh "$BUILD_DIR"/RemomMapgenItchio.wasm 2>/dev/null | cut -f1)"
 
-# Stage to dist/ with index.html so local serve matches itch.io. Powered by Claude.
+# Stage to dist/ with index.html so local serve matches itch.io.
 DIST_DIR="$BUILD_DIR/dist"
 rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR"
@@ -72,7 +71,6 @@ done
 echo "  Staged to $DIST_DIR/"
 
 # Serve locally if requested.
-# Powered by Claude.
 if [ "$DO_SERVE" -eq 1 ]; then
     echo ""
     echo "=== Serving at http://localhost:8080 ==="

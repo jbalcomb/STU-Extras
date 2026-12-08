@@ -20,7 +20,7 @@ Evidence:
            review rows carried through moo1_130's MoO1 <-> MoM pairs.
 Flags: library-name (in/library-names: compiler names win), name-in-use (the MoO2 name is another function's name in
 the same IDB), moo2-static (the C name is a static in several MoO2 modules: the tie name name__MODULE is given).
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -59,13 +59,13 @@ MOO1_SIMTEX = re.compile(r"Simtex name\s+([A-Za-z_]\w*)\s+\(MoO2 symbols, module
 
 
 def norm_id(exe: str, letter: str, seg, proc) -> str:
-    """A ReMoM procedure id without zero padding: "WZD s30p01" and "WZD s030p01" are one id. Powered by Claude."""
+    """A ReMoM procedure id without zero padding: "WZD s30p01" and "WZD s030p01" are one id."""
     return f"{exe} {letter}{int(seg)}p{int(proc):02d}"
 
 
 def resolve_symbol(syms: List[Dict], name: str, module: str) -> List[Dict]:
     """MoO2 routines called `name` (C or linker spelling) in the module whose file stem is `module`; if none there,
-    every routine of that name. Powered by Claude."""
+    every routine of that name."""
     want = name.rstrip("_")
     bare = want.lstrip("_")
     hits = [s for s in syms if s["cname"] == name or s["symbol"].rstrip("_") == want or s["cname"] == want
@@ -81,7 +81,7 @@ GUESS = " (ReMoM's guess: ¿ ?)"
 
 
 def read_fwv(path: Path) -> List[Dict[str, str]]:
-    """A fixed-width table: each row sliced at the start positions of the header's names. Powered by Claude."""
+    """A fixed-width table: each row sliced at the start positions of the header's names."""
     lines = path.read_text(encoding="utf-8").splitlines()
     head = lines[0]
     cols = [(m.group(0), m.start()) for m in re.finditer(r"\S+", head)]
@@ -103,7 +103,7 @@ def remom_counterparts(root: Path, edges: Path, syms: List[Dict]) -> List[Tuple[
       - every ReMoM function whose own name is a MoO2 code routine and whose procedure id has no table row: it is its
         own counterpart. The module is the routine's, when exactly one WLIBS module has it; the id is the one the MoM
         mesh's marker edge gives that ReMoM definition (file + name).
-    Powered by Claude."""
+    """
     out, seen, tabled = [], set(), set()
     for row in read_fwv(root / REMOM_COUNTERPARTS):
         rid, name, c = row["id"], row["moo2_name"], row["comment"]
@@ -151,7 +151,7 @@ def remom_counterparts(root: Path, edges: Path, syms: List[Dict]) -> List[Tuple[
 
 def moo1_comments(root: Path, defs: List[Dict]) -> List[Tuple[str, str, str, str, str]]:
     """moo1_130's "Simtex name X (MoO2 symbols, module m)" comments, each tied to the next definition in its file
-    (within 10 lines): (file, definition name, MoO2 name, MoO2 module, file:line). Powered by Claude."""
+    (within 10 lines): (file, definition name, MoO2 name, MoO2 module, file:line)."""
     by_file = defaultdict(list)
     for d in defs:
         by_file[d["file"]].append((int(d["line"]), d["name"]))
@@ -176,7 +176,7 @@ WL_DIRS: Set[str] = set()                     # WLIBS library folders (animate, 
 
 def is_wlibs(module: str) -> bool:
     """A SimTex shared-library module: a C module under ...\\WLIBS\\, or an assembly module the debug info names
-    relative to a WLIBS library folder (animate\\shear.asm, timer\\timer.asm, net\\dshells.msm). Powered by Claude."""
+    relative to a WLIBS library folder (animate\\shear.asm, timer\\timer.asm, net\\dshells.msm)."""
     if "\\WLIBS\\" in module.upper():
         return True
     parts = module.split("\\")
@@ -184,7 +184,7 @@ def is_wlibs(module: str) -> bool:
 
 
 def set_wlibs_dirs(syms: List[Dict]) -> None:
-    """Fill WL_DIRS from the WLIBS C modules (F:\\WLIBS\\animate\\animate.c -> animate). Powered by Claude."""
+    """Fill WL_DIRS from the WLIBS C modules (F:\\WLIBS\\animate\\animate.c -> animate)."""
     for s in syms:
         m = re.search(r"\\WLIBS\\([^\\]+)\\", s["module"], re.I)
         if m:
@@ -192,7 +192,7 @@ def set_wlibs_dirs(syms: List[Dict]) -> None:
 
 
 def call_graph(asm: Path, proc: re.Pattern) -> Dict[str, Set[str]]:
-    """{function name: names it calls} from an IDA .asm export. Powered by Claude."""
+    """{function name: names it calls} from an IDA .asm export."""
     calls: Dict[str, Set[str]] = defaultdict(set)
     cur = None
     for line in asm.read_text(encoding="latin-1").splitlines():
@@ -211,7 +211,7 @@ def call_graph(asm: Path, proc: re.Pattern) -> Dict[str, Set[str]]:
 
 
 def ida_index(code: str, entry: Dict) -> Tuple[Dict[int, Dict], Counter]:
-    """{file offset: IDA dump function (with "linear")}, and how many functions carry each name. Powered by Claude."""
+    """{file offset: IDA dump function (with "linear")}, and how many functions carry each name."""
     exe = resolve(entry["path"])
     layout = load_layout(exe)
     dump = json.loads(resolve(entry["ida_dump"]).read_text(encoding="utf-8"))
@@ -228,7 +228,7 @@ def ida_index(code: str, entry: Dict) -> Tuple[Dict[int, Dict], Counter]:
 
 
 def library_names(exe: str) -> Tuple[Set[str], Set[str]]:
-    """(ida_start values, names) of in/library-names/<EXE>.library-names.tsv. Powered by Claude."""
+    """(ida_start values, names) of in/library-names/<EXE>.library-names.tsv."""
     p = ROOT / "in" / "library-names" / f"{exe}.library-names.tsv"
     if not p.is_file():
         return set(), set()
@@ -238,7 +238,7 @@ def library_names(exe: str) -> Tuple[Set[str], Set[str]]:
 
 
 def remom_ids(edges: Path) -> Dict[str, str]:
-    """{mesh key: ReMoM procedure id} from the MoM mesh's marker edges. Powered by Claude."""
+    """{mesh key: ReMoM procedure id} from the MoM mesh's marker edges."""
     out = {}
     for r in mesh.read_tsv(edges):
         if r["project"] == "remom" and r["kind"] == "marker":
@@ -247,8 +247,7 @@ def remom_ids(edges: Path) -> Dict[str, str]:
 
 
 def moo2_symbols(registry: Dict) -> Tuple[List[Dict], Dict]:
-    """Every ORION2 code routine from the debug symbols, by mesh node, with the name P6 gives it; and the OR2 build.
-    Powered by Claude."""
+    """Every ORION2 code routine from the debug symbols, by mesh node, with the name P6 gives it; and the OR2 build."""
     entry = registry["binaries"]["OR2"]
     res = mesh.build_binary("OR2", entry, registry, ROOT / "in" / "name-snapshots", None)
     cnames = {}
@@ -273,13 +272,13 @@ def moo2_symbols(registry: Dict) -> Tuple[List[Dict], Dict]:
 
 
 def write(rows: List[Dict], path: Path) -> None:
-    """Rows to TSV, sorted by address. Powered by Claude."""
+    """Rows to TSV, sorted by address."""
     rows.sort(key=lambda r: (mesh.addr.parse_key(r["key"])[1] if r.get("key") else 1 << 40, r["moo2_name"]))
     mesh.write_tsv(rows, COLUMNS, path)
 
 
 def orion2_rows(syms: List[Dict], res: Dict, registry: Dict) -> Tuple[List[Dict], List[Dict]]:
-    """ORION2: one row per routine. Powered by Claude."""
+    """ORION2: one row per routine."""
     by_off, used = ida_index("OR2", registry["binaries"]["OR2"])
     main, review = [], []
     for s in syms:
@@ -313,7 +312,7 @@ def orion2_rows(syms: List[Dict], res: Dict, registry: Dict) -> Tuple[List[Dict]
 def mom_rows(code: str, registry: Dict, wl: List[Dict], m2calls: Dict[str, Set[str]], or2_name_to_sym: Dict[str, Dict],
              gold: List[Dict], edges: Path, syms: List[Dict], comments: List[Tuple],
              carry: Dict[Tuple[str, str], Dict]) -> Tuple[List[Dict], List[Dict]]:
-    """WIZARDS / MAGIC against the WLIBS routines. Powered by Claude."""
+    """WIZARDS / MAGIC against the WLIBS routines."""
     exe = EXES[code]
     entry = registry["binaries"][code]
     res = mesh.build_binary(code, entry, registry, ROOT / "in" / "name-snapshots", None)
@@ -538,7 +537,7 @@ def moo1_rows(code: str, registry: Dict, wl: List[Dict], gold: List[Dict], mom_m
               wl_all: List[Dict], comments: List[Tuple],
               mom_lineage: Dict[str, Dict]) -> Tuple[List[Dict], List[Dict], List[Dict]]:
     """ORION / STARMAP: the moo1 source name (what P6 put in the IDB) against the WLIBS routines, and moo1_130's
-    MoO1 <-> MoM pairs carried to MoM's MATCH rows (review) and LINEAGE rows (LINEAGE). Powered by Claude."""
+    MoO1 <-> MoM pairs carried to MoM's MATCH rows (review) and LINEAGE rows (LINEAGE)."""
     entry = registry["binaries"][code]
     res = mesh.build_binary(code, entry, registry, ROOT / "in" / "name-snapshots", None)
     by_off, _ = ida_index(code, entry)
@@ -682,7 +681,7 @@ def one_to_one(main: List[Dict], review: List[Dict]) -> Tuple[List[Dict], List[D
     """A MATCH row must be one-to-one: one function per MoO2 routine (when several claim it, only one already called
     by its name stays) and a name no other function in the IDB has. The rest go to review. ReMoM points variants at
     the routine they were copied from (Clipped_Fill, City_Screen_Allocate_First_Block -> Fill, Allocate_First_Block):
-    a lineage, not a name. Powered by Claude."""
+    a lineage, not a name."""
     groups = defaultdict(list)
     for r in main:
         r["flags"] = " ".join(f for f in r["flags"].split() if f != "moo2-routine-twice")
@@ -708,7 +707,7 @@ def apply_accepted(exe: str, lin: List[Dict], accepted: List[Dict], applied: Set
     the main table: applied like MATCH rows. A pair is found by its exe, the function's name (before or after the
     rename: `functions` maps a current IDA name to (key, ida_start)) and the MoO2 name. The LINEAGE row becomes
     "LINEAGE accepted"; a pair the tests did not propose is applied all the same (the person's review is the
-    authority), flagged lineage-not-proposed. Powered by Claude."""
+    authority), flagged lineage-not-proposed."""
     out = []
     for a in accepted:
         if a["exe"] != exe or a["status"] != "accepted":
@@ -741,7 +740,7 @@ def apply_accepted(exe: str, lin: List[Dict], accepted: List[Dict], applied: Set
 
 
 def read_gold() -> List[Dict]:
-    """moo1_130's cross-game answer key (comment lines skipped). Powered by Claude."""
+    """moo1_130's cross-game answer key (comment lines skipped)."""
     if not GOLD.is_file():
         return []
     lines = [l for l in GOLD.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
@@ -749,7 +748,7 @@ def read_gold() -> List[Dict]:
 
 
 def main() -> int:
-    """Build all five tables. Powered by Claude."""
+    """Build all five tables."""
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     syms, or2 = moo2_symbols(registry)

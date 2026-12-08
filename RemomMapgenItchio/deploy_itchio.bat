@@ -1,6 +1,5 @@
 @echo off
 REM Deploy the MoM Scenario Editor WASM build to itch.io using Butler.
-REM Powered by Claude.
 REM
 REM Prerequisites:
 REM   - Butler CLI installed and on PATH
@@ -41,7 +40,6 @@ if not exist "%CONF_FILE%" (
 )
 
 REM Parse key=value pairs from deploy.conf.
-REM Powered by Claude.
 for /f "usebackq tokens=1,* delims==" %%A in ("%CONF_FILE%") do (
     set "LINE=%%A"
     if not "!LINE:~0,1!"=="#" (
@@ -128,7 +126,6 @@ if "%MISSING%"=="1" (
 REM --- Stage deployment files ---
 REM Copy only required files to a clean dist directory and rename
 REM RemomMapgenItchio.html to index.html (required by itch.io).
-REM Powered by Claude.
 set "DIST_DIR=%BUILD_PATH%\dist"
 if exist "%DIST_DIR%" rd /s /q "%DIST_DIR%"
 mkdir "%DIST_DIR%"

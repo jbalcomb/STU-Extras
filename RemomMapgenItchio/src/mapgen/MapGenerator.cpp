@@ -1,5 +1,4 @@
 // Procedural world map generator using simplex noise.
-// Powered by Claude.
 
 #include "mapgen/MapGenerator.hpp"
 #include "mapgen/SimplexNoise.hpp"
@@ -11,12 +10,10 @@
 namespace mom {
 
 // Construct with generation parameters.
-// Powered by Claude.
 MapGenerator::MapGenerator(const MapGenParams& params)
     : params_(params) {}
 
 // Map roughness enum to octave count.
-// Powered by Claude.
 int MapGenerator::octave_count() const {
     switch (params_.roughness) {
         case ROUGHNESS_SMOOTH: return 2;
@@ -27,23 +24,19 @@ int MapGenerator::octave_count() const {
 }
 
 // Wrap x-coordinate for cylindrical world.
-// Powered by Claude.
 int MapGenerator::wrap_x(int x) {
     return ((x % WORLD_WIDTH) + WORLD_WIDTH) % WORLD_WIDTH;
 }
 
 // Check if terrain type is land (not ocean, not shore).
-// Powered by Claude.
 bool MapGenerator::is_land(uint16_t terrain) {
     return terrain != TERRAIN_OCEAN && terrain != TERRAIN_SHORE;
 }
 
 // Fill both planes with procedurally generated terrain.
 // Clamps extreme parameters before generating to prevent degenerate maps.
-// Powered by Claude.
 void MapGenerator::generate(MomWorld& world) {
     // Clamp generation parameters to safe ranges.
-    // Powered by Claude.
     params_.land_proportion = std::clamp(params_.land_proportion, 0.05f, 0.95f);
     params_.continent_count = std::clamp(params_.continent_count, 1, 6);
 
@@ -70,7 +63,6 @@ void MapGenerator::generate(MomWorld& world) {
 }
 
 // Generate terrain for one plane using simplex noise heightmap.
-// Powered by Claude.
 void MapGenerator::generate_plane(MomWorld& world, int plane) {
     // Use different noise seeds per plane so they differ.
     uint32_t seed = params_.seed;
@@ -89,7 +81,6 @@ void MapGenerator::generate_plane(MomWorld& world, int plane) {
 
     // Place continent seed points spread across the map.
     // Uses a simple LCG seeded from plane_seed for deterministic placement.
-    // Powered by Claude.
     int num_continents = std::clamp(params_.continent_count, 1, 6);
     struct ContinentSeed { float cx, cy; };
     std::vector<ContinentSeed> seeds(num_continents);
@@ -101,7 +92,6 @@ void MapGenerator::generate_plane(MomWorld& world, int plane) {
         };
         for (int i = 0; i < num_continents; ++i) {
             // Spread seeds evenly across x, jitter within their segment.
-            // Powered by Claude.
             float segment = static_cast<float>(WORLD_WIDTH) / num_continents;
             seeds[i].cx = segment * i + segment * (0.2f + 0.6f * next_rng());
             seeds[i].cy = WORLD_HEIGHT * (0.2f + 0.6f * next_rng());
@@ -126,7 +116,6 @@ void MapGenerator::generate_plane(MomWorld& world, int plane) {
 
             // Continent proximity boost: find distance to nearest seed,
             // using wrapping distance on x. Closer = higher elevation.
-            // Powered by Claude.
             float min_dist_sq = 1e9f;
             for (const auto& s : seeds) {
                 float dx = static_cast<float>(x) - s.cx;
@@ -139,7 +128,6 @@ void MapGenerator::generate_plane(MomWorld& world, int plane) {
             }
             // Normalize distance relative to a continent radius based on count.
             // Fewer continents = larger radius.
-            // Powered by Claude.
             float avg_radius = static_cast<float>(WORLD_WIDTH) / (num_continents * 2.0f);
             float norm_dist = std::sqrt(min_dist_sq) / avg_radius;
             float continent_boost = 1.0f - std::clamp(norm_dist, 0.0f, 2.0f) * 0.5f;
@@ -225,10 +213,8 @@ void MapGenerator::generate_plane(MomWorld& world, int plane) {
 // Place shore squares between ocean and land.
 // An ocean square with any land neighbor (cardinal or diagonal) becomes shore.
 // Matches MoM's NEWG_CreateShores which checks all 8 neighbors.
-// Powered by Claude.
 void MapGenerator::place_shores(MomWorld& world, int plane) {
     // 8-direction neighbor offsets: NW, N, NE, E, SE, S, SW, W.
-    // Powered by Claude.
     static const int dx8[] = {-1,  0,  1, 1, 1, 0, -1, -1};
     static const int dy8[] = {-1, -1, -1, 0, 1, 1,  1,  0};
 
@@ -263,7 +249,6 @@ void MapGenerator::place_shores(MomWorld& world, int plane) {
 
 // Place river tiles starting from high-elevation land tiles flowing toward coast.
 // Uses 8-directional movement and avoids placing rivers too close together.
-// Powered by Claude.
 void MapGenerator::place_rivers(MomWorld& world, int plane,
                                  const float* height_map) {
     // 8-directional neighbors (cardinal + diagonal).
@@ -271,7 +256,6 @@ void MapGenerator::place_rivers(MomWorld& world, int plane,
     static const int dy8[] = {-1, 1, 0, 0, -1, -1, 1, 1};
 
     // Collect hill/mountain tiles as river source candidates.
-    // Powered by Claude.
     struct HeightTile {
         float h;
         int x, y;
@@ -291,7 +275,6 @@ void MapGenerator::place_rivers(MomWorld& world, int plane,
     std::sort(candidates.rbegin(), candidates.rend());
 
     // Track tiles near existing rivers to space them out.
-    // Powered by Claude.
     std::vector<bool> river_nearby(WORLD_SIZE, false);
     auto mark_nearby = [&](int rx, int ry) {
         for (int dy = -3; dy <= 3; ++dy) {
@@ -306,7 +289,6 @@ void MapGenerator::place_rivers(MomWorld& world, int plane,
     };
 
     // Place up to 6 rivers per plane, skipping sources near existing rivers.
-    // Powered by Claude.
     int rivers_placed = 0;
     int max_rivers = 6;
 
@@ -337,7 +319,6 @@ void MapGenerator::place_rivers(MomWorld& world, int plane,
             }
 
             // Flow toward the lowest 8-directional neighbor.
-            // Powered by Claude.
             float lowest_h = height_map[cy * WORLD_WIDTH + cx];
             int best_x = -1, best_y = -1;
 
@@ -364,7 +345,6 @@ void MapGenerator::place_rivers(MomWorld& world, int plane,
 }
 
 // Flood-fill landmass IDs for contiguous land regions.
-// Powered by Claude.
 void MapGenerator::compute_landmasses(MomWorld& world, int plane) {
     static const int dx[] = {0, 0, -1, 1};
     static const int dy[] = {-1, 1, 0, 0};

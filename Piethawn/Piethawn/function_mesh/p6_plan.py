@@ -13,7 +13,7 @@ Rename authority (registry "rename_authority"): moo1 = the moo1 source name on a
 the existing ReMoM -> WZD -> MGC name sync (NAME_SYNC_PROCESS.md), so WZD / MGC get creates only.
 
   .venv\\Scripts\\python.exe -I function_mesh\\p6_plan.py [--binaries STM ORI WZD MGC]
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ PLAN_COLUMNS = ["action", "key", "ida_address", "level", "old_name", "new_name",
 
 def ida_expr(address: str) -> str:
     """An IDC expression for an IDA address string: "name:off" through the segment's selector, "SSSS:OOOO" direct,
-    and an LE "cseg01:00010018" as its linear address (flat selectors). Powered by Claude."""
+    and an LE "cseg01:00010018" as its linear address (flat selectors)."""
     seg, off = address.split(":")
     if len(off) == 8:
         return f"0x{off}"
@@ -52,7 +52,7 @@ def ida_expr(address: str) -> str:
 
 
 def check_bytes(layout, relocs: set, off: int) -> List[tuple]:
-    """(delta, byte) of the first CHECK_BYTES non-relocated bytes at a file offset. Powered by Claude."""
+    """(delta, byte) of the first CHECK_BYTES non-relocated bytes at a file offset."""
     out, i = [], 0
     while len(out) < CHECK_BYTES and i < 16:
         if off + i not in relocs:
@@ -62,8 +62,7 @@ def check_bytes(layout, relocs: set, off: int) -> List[tuple]:
 
 
 def render_create_idc(rows: List[Dict], batch: bool, label: str) -> str:
-    """The create IDC: resolve, check bytes, refuse if a function already starts there, MakeFunction, name it.
-    Powered by Claude."""
+    """The create IDC: resolve, check bytes, refuse if a function already starts there, MakeFunction, name it."""
     lines = ["#include <idc.idc>", "",
              "static create_fn(ea, name, b0, b1, b2, b3, d1, d2, d3)",
              "{",
@@ -103,7 +102,7 @@ def render_create_idc(rows: List[Dict], batch: bool, label: str) -> str:
 
 
 def plan_binary(code: str, entry: Dict, registry: Dict, result: Dict) -> List[Dict]:
-    """The plan rows of one binary from its mesh result. Powered by Claude."""
+    """The plan rows of one binary from its mesh result."""
     exe_path = resolve(entry["path"])
     layout = load_layout(exe_path)
     dump = json.loads(resolve(entry["ida_dump"]).read_text(encoding="utf-8"))
@@ -152,7 +151,7 @@ def plan_binary(code: str, entry: Dict, registry: Dict, result: Dict) -> List[Di
 
 
 def module_stem(module: str) -> str:
-    """COLBLDG from D:\\MOX\\COLBLDG.C: the suffix a shared static name gets. Powered by Claude."""
+    """COLBLDG from D:\\MOX\\COLBLDG.C: the suffix a shared static name gets."""
     return re.split(r"[\\/]", module)[-1].split(".")[0].upper() or "MOD"
 
 
@@ -160,7 +159,7 @@ def plan_from_symbols(entry: Dict, layout, conv, result: Dict, ida_names: set) -
     """Plan rows when the original debug symbols are the authority (MoO2): every game routine they list that IDA
     lacks is a create (a split when it starts inside an IDA function), and every IDA name that differs from the
     symbol's linker name is a rename. Check bytes come from the relocated flat image (IDA holds relocated bytes; the
-    LE pages do not). Powered by Claude."""
+    LE pages do not)."""
     flat_path = resolve(entry.get("flat_image"))
     flat = flat_path.read_bytes() if flat_path and flat_path.is_file() else b""
     base = layout.objects[0].base
@@ -201,7 +200,7 @@ def plan_from_symbols(entry: Dict, layout, conv, result: Dict, ida_names: set) -
 
 
 def main(argv=None) -> int:
-    """Build the mesh for the binaries, write plans and IDCs. Powered by Claude."""
+    """Build the mesh for the binaries, write plans and IDCs."""
     ap = argparse.ArgumentParser(description="P6: IDA change plans and IDCs from the function mesh.")
     ap.add_argument("--binaries", nargs="*", default=["WZD", "MGC", "STM", "ORI"])
     ap.add_argument("--out", type=Path, default=ROOT / "out" / "function-mesh" / "p6")

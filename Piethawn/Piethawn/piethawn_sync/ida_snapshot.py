@@ -25,7 +25,7 @@ def ea_sort_key(value: object) -> int:
 
 
 def split_indexed_key(key: str) -> List[Tuple[str, int]] | None:
-    """Split "a[0].b[1].c" into [("a", 0), ("b", 1)] plus field "c"; None for a plain meta key. Powered by Claude."""
+    """Split "a[0].b[1].c" into [("a", 0), ("b", 1)] plus field "c"; None for a plain meta key."""
     parts = key.split(".")
     if len(parts) < 2:
         return None
@@ -42,7 +42,7 @@ def split_indexed_key(key: str) -> List[Tuple[str, int]] | None:
 
 
 def finalize_records(records: Dict[int, Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Turn {index: record} maps into index-ordered lists, recursing into nested sections. Powered by Claude."""
+    """Turn {index: record} maps into index-ordered lists, recursing into nested sections."""
     ordered: List[Dict[str, Any]] = []
     for index in sorted(records):
         record = records[index]
@@ -93,7 +93,7 @@ def convert_int_fields(
     sections: Dict[str, List[Dict[str, Any]]],
     int_fields: Mapping[str, Set[str]],
 ) -> None:
-    """Convert the listed fields to int in place; keys are "" for meta, else dotted section paths ("function.chunk"). Powered by Claude."""
+    """Convert the listed fields to int in place; keys are "" for meta, else dotted section paths ("function.chunk")."""
     for field in int_fields.get("", set()):
         if field in meta:
             meta[field] = to_int(meta[field], field)

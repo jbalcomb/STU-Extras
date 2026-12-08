@@ -10,7 +10,7 @@ of its own) and every plan row is checked against the dump.
 
   .venv\\Scripts\\python.exe -I function_mesh\\p6_apply.py [--binaries STM ORI OR2] [--dry-run]
 Output: out/function-mesh/p6/apply/<BIN>-<stamp>/{1-create,2-rename-auto,3-rename-named}/<idb>, logs, verify.md.
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ PACKED_SUFFIX = "-p6.idb"
 def with_marker(idc: str, label: str) -> str:
     """The batch IDC, extended after its SaveBase: SaveBase("") only flushes the unpacked parts (the packed .idb
     stays 0 bytes until IDA closes, and IDA does not close cleanly from this shell), so save again under a new name,
-    which writes a complete packed IDB (<name>-p6.idb), then write GetIdbPath() + MARKER. Powered by Claude."""
+    which writes a complete packed IDB (<name>-p6.idb), then write GetIdbPath() + MARKER."""
     saved = f'    Message("{label}-saved\\n");'
     if saved not in idc or "    auto ok, attempted;" not in idc:
         raise ValueError(f"{label}: batch IDC has no save line to hook")
@@ -58,12 +58,12 @@ def with_marker(idc: str, label: str) -> str:
 
 
 def plan_rows(path: Path) -> List[Dict[str, str]]:
-    """The plan TSV. Powered by Claude."""
+    """The plan TSV."""
     return mesh.read_tsv(path) if path.is_file() else []
 
 
 def run_step(idb: Path, idc_text: str, step_dir: Path, label: str, dry_run: bool, timeout: int) -> Path:
-    """One IDC on a fresh copy of idb in step_dir; returns the saved copy. Powered by Claude."""
+    """One IDC on a fresh copy of idb in step_dir; returns the saved copy."""
     step_dir.mkdir(parents=True, exist_ok=True)
     script = step_dir.parent / f"{label}.batch.idc"
     script.write_text(idc_text, encoding="ascii", errors="replace")
@@ -88,7 +88,7 @@ def run_step(idb: Path, idc_text: str, step_dir: Path, label: str, dry_run: bool
 
 
 def dump(idb: Path, out_dir: Path, dry_run: bool) -> Path:
-    """The function dump of an IDB copy through the exporter (which itself works on a copy). Powered by Claude."""
+    """The function dump of an IDB copy through the exporter (which itself works on a copy)."""
     cmd = [sys.executable, "-B", str(ROOT / "ida_proc_data_export" / "ida55_export_function_data.py"),
            "--idb-dir", str(idb.parent), "--game", idb.stem, "--out-dir", str(out_dir),
            "--work-root", str(out_dir / "work"), "--log-dir", str(out_dir / "logs")]
@@ -99,7 +99,7 @@ def dump(idb: Path, out_dir: Path, dry_run: bool) -> Path:
 
 
 def verify(code: str, entry: Dict, dump_path: Path, rows: List[Dict[str, str]], path: Path) -> Dict:
-    """Every applied plan row against the dump of the final copy. Powered by Claude."""
+    """Every applied plan row against the dump of the final copy."""
     exe_path = resolve(entry["path"])
     layout = load_layout(exe_path)
     d = json.loads(dump_path.read_text(encoding="utf-8"))
@@ -129,7 +129,7 @@ def verify(code: str, entry: Dict, dump_path: Path, rows: List[Dict[str, str]], 
 
 
 def main(argv=None) -> int:
-    """Apply each binary's plan to copies, then verify. Powered by Claude."""
+    """Apply each binary's plan to copies, then verify."""
     ap = argparse.ArgumentParser(description="Apply P6 IDCs to work copies of IDBs and verify the result.")
     ap.add_argument("--binaries", nargs="*", default=["STM", "ORI", "OR2"])
     ap.add_argument("--plans", type=Path, default=ROOT / "out" / "function-mesh" / "p6")

@@ -34,14 +34,13 @@ SPECIAL = {"patched_missing_function": "needs-review", "absorbed_function": "abs
 
 
 def segments(path: Path) -> List[Tuple[int, int, str]]:
-    """(start_linear, end_linear, name) of each segment in a functions export. Powered by Claude."""
+    """(start_linear, end_linear, name) of each segment in a functions export."""
     data = json.loads(path.read_text(encoding="utf-8"))
     return sorted((int(s["start_linear"], 16), int(s["end_linear"], 16), s["name"]) for s in data["segments"])
 
 
 def seg_address(linear: int, segs: List[Tuple[int, int, str]]) -> Tuple[str, str]:
-    """IDA segment name and paragraph:offset (IDA loads the EXE at 1000:0000) for a linear address.
-    Powered by Claude."""
+    """IDA segment name and paragraph:offset (IDA loads the EXE at 1000:0000) for a linear address."""
     for start, end, name in segs:
         if start <= linear < end:
             para = start >> 4
@@ -50,7 +49,7 @@ def seg_address(linear: int, segs: List[Tuple[int, int, str]]) -> Tuple[str, str
 
 
 def tsv(path: Path) -> List[Dict[str, str]]:
-    """Rows of a tab-separated file with a header line. Powered by Claude."""
+    """Rows of a tab-separated file with a header line."""
     lines = path.read_text(encoding="utf-8").splitlines()
     head = lines[0].split("\t")
     return [dict(zip(head, line.split("\t"))) for line in lines[1:] if line]
@@ -58,7 +57,7 @@ def tsv(path: Path) -> List[Dict[str, str]]:
 
 def release_view(release: str, exe: str) -> Tuple[Dict[int, int], Dict[int, str], Dict[int, Tuple[str, str]]]:
     """({1.31 start: release start}, {1.31 start: status}, {1.31 start: (how matched, calls agreeing)}) for one
-    release, from the reports next to its IDB. Powered by Claude."""
+    release, from the reports next to its IDB."""
     folder = DASM_ROOT / release
     where: Dict[int, int] = {}
     status: Dict[int, str] = {}
@@ -81,17 +80,17 @@ def release_view(release: str, exe: str) -> Tuple[Dict[int, int], Dict[int, str]
 
 
 def short(release: str) -> str:
-    """IDA55_MOM16000 -> MOM16000. Powered by Claude."""
+    """IDA55_MOM16000 -> MOM16000."""
     return release.replace("IDA55_", "")
 
 
 def fmt(v) -> str:
-    """Hex, or empty for None. Powered by Claude."""
+    """Hex, or empty for None."""
     return "" if v is None else f"{v:X}"
 
 
 def build(exe: str) -> None:
-    """The tables for one EXE. Powered by Claude."""
+    """The tables for one EXE."""
     source = plan.load_functions(REPO_ROOT / "in" / f"{exe}.idb.ida55-functions.json")
     views: Dict[str, tuple] = {}
     ends: Dict[str, Dict[int, int]] = {}
@@ -244,7 +243,7 @@ Status for 1.00-1.30 (each is "what 1.31 has compared with this release"):
 
 
 def main() -> int:
-    """Build the maps. Powered by Claude."""
+    """Build the maps."""
     argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     for exe in EXES:

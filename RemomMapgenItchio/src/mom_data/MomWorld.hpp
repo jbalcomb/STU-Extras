@@ -1,6 +1,5 @@
 #pragma once
 // World terrain grid for both planes (Arcanus and Myrror).
-// Powered by Claude.
 
 #include "mom_data/MomConstants.hpp"
 #include <array>
@@ -9,7 +8,6 @@
 namespace mom {
 
 // Represents the 60x40x2 world terrain data.
-// Powered by Claude.
 struct MomWorld {
     // Terrain type per tile (2 bytes each in .GAM, stored as uint16_t)
     uint16_t terrain[NUM_PLANES][WORLD_SIZE]{};
@@ -27,7 +25,6 @@ struct MomWorld {
     uint8_t explored[NUM_PLANES][WORLD_SIZE]{};
 
     // Get/set terrain at world coordinates.
-    // Powered by Claude.
     uint16_t get_terrain(int x, int y, int plane) const {
         if (x < 0 || x >= WORLD_WIDTH || y < 0 || y >= WORLD_HEIGHT || plane < 0 || plane >= NUM_PLANES)
             return 0;
@@ -41,7 +38,6 @@ struct MomWorld {
     }
 
     // Get/set terrain special at world coordinates.
-    // Powered by Claude.
     int8_t get_special(int x, int y, int plane) const {
         if (x < 0 || x >= WORLD_WIDTH || y < 0 || y >= WORLD_HEIGHT || plane < 0 || plane >= NUM_PLANES)
             return 0;
@@ -55,7 +51,6 @@ struct MomWorld {
     }
 
     // Get/set map square flags at world coordinates.
-    // Powered by Claude.
     uint8_t get_flags(int x, int y, int plane) const {
         if (x < 0 || x >= WORLD_WIDTH || y < 0 || y >= WORLD_HEIGHT || plane < 0 || plane >= NUM_PLANES)
             return 0;
@@ -69,7 +64,6 @@ struct MomWorld {
     }
 
     // Get/set landmass ID at world coordinates.
-    // Powered by Claude.
     uint8_t get_landmass(int plane, int x, int y) const {
         if (x < 0 || x >= WORLD_WIDTH || y < 0 || y >= WORLD_HEIGHT || plane < 0 || plane >= NUM_PLANES)
             return 0;
@@ -83,7 +77,6 @@ struct MomWorld {
     }
 
     // Reset all terrain to ocean.
-    // Powered by Claude.
     void clear() {
         std::memset(terrain,    0, sizeof(terrain));
         std::memset(specials,   0, sizeof(specials));
@@ -93,7 +86,6 @@ struct MomWorld {
     }
 
     // Set all tiles as fully explored.
-    // Powered by Claude.
     void set_all_explored() {
         std::memset(explored, 0x0F, sizeof(explored));
     }

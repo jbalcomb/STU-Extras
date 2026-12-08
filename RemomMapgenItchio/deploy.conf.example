@@ -3,7 +3,6 @@
 #   cp deploy.conf.example deploy.conf
 #
 # deploy.conf is gitignored — your credentials stay local.
-# Powered by Claude.
 
 # Your itch.io username or organization
 ITCHIO_USER=your-username

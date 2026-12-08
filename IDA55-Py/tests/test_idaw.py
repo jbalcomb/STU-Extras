@@ -16,17 +16,17 @@ IDA_GUI_RUNNING = '"idag.exe","16028","Console","1","69,744 K"'
 
 
 class WorkCopyTests(unittest.TestCase):
-    """--work-dir: IDA runs on a copy; the real IDB is never modified. Powered by Claude."""
+    """--work-dir: IDA runs on a copy; the real IDB is never modified."""
 
     def make_idb(self, root: Path) -> Path:
-        """Create a fake packed IDB under root/ida. Powered by Claude."""
+        """Create a fake packed IDB under root/ida."""
         idb = root / "ida" / "MAGIC.idb"
         idb.parent.mkdir()
         idb.write_bytes(b"IDA1real-idb-data")
         return idb
 
     def run_main(self, argv: list[str], fake_ida=None) -> tuple[object, str]:
-        """Run idaw.main with no IDA process running and an optional fake IDA. Powered by Claude."""
+        """Run idaw.main with no IDA process running and an optional fake IDA."""
         output = StringIO()
         with redirect_stdout(output), patch.object(idaw, "probe_process_list", return_value=NO_IDA_RUNNING):
             if fake_ida is None:
@@ -110,7 +110,7 @@ class WorkCopyTests(unittest.TestCase):
             self.assertFalse(idaw.find_unpacked_parts(idb))
 
     def fake_ida_renaming_copy(self, exit_code: int = 0):
-        """A fake IDA that changes the work copy's bytes, as a saving rename script would. Powered by Claude."""
+        """A fake IDA that changes the work copy's bytes, as a saving rename script would."""
         def fake(command, *args, **kwargs):
             Path(command[-1]).write_bytes(b"renamed-idb-data")
             return idaw.subprocess.CompletedProcess(command, exit_code)
@@ -175,7 +175,7 @@ class WorkCopyTests(unittest.TestCase):
 
     def test_work_copy_runs_while_the_idb_is_open_in_ida(self) -> None:
         """IDA open on the real IDB (process running, .id0/.id1 beside it): a read-only work copy only warns, and IDA
-        runs on the packed .idb as last saved; the open session's files are not touched. Powered by Claude."""
+        runs on the packed .idb as last saved; the open session's files are not touched."""
         with tempfile.TemporaryDirectory() as temp_dir:
             idb = self.make_idb(Path(temp_dir))
             idb.with_suffix(".id0").write_bytes(b"open-session")
@@ -192,7 +192,6 @@ class WorkCopyTests(unittest.TestCase):
             self.assertEqual(idb.with_suffix(".id0").read_bytes(), b"open-session")
 
     def test_write_back_still_refuses_while_ida_is_running_counterexample(self) -> None:
-        """Powered by Claude."""
         with tempfile.TemporaryDirectory() as temp_dir:
             idb = self.make_idb(Path(temp_dir))
             with redirect_stdout(StringIO()), patch.object(idaw, "probe_process_list", return_value=IDA_GUI_RUNNING):
@@ -200,7 +199,6 @@ class WorkCopyTests(unittest.TestCase):
                     idaw.main(["--work-dir", str(Path(temp_dir) / "w"), "--write-back", "--", "-A", str(idb)])
 
     def test_work_copy_retries_when_ida_saves_during_the_copy(self) -> None:
-        """Powered by Claude."""
         with tempfile.TemporaryDirectory() as temp_dir:
             idb = self.make_idb(Path(temp_dir))
             real_copy = idaw.shutil.copy2
@@ -218,7 +216,6 @@ class WorkCopyTests(unittest.TestCase):
             self.assertEqual(copy.read_bytes(), b"IDA1saved-meanwhile-data")
 
     def test_work_copy_gives_up_when_the_idb_keeps_changing_counterexample(self) -> None:
-        """Powered by Claude."""
         with tempfile.TemporaryDirectory() as temp_dir:
             idb = self.make_idb(Path(temp_dir))
             real_copy = idaw.shutil.copy2
@@ -234,7 +231,6 @@ class WorkCopyTests(unittest.TestCase):
                     idaw.prepare_work_copy(idb, Path(temp_dir) / "work")
 
     def test_work_copy_rejects_a_file_without_the_ida_header_counterexample(self) -> None:
-        """Powered by Claude."""
         with tempfile.TemporaryDirectory() as temp_dir:
             idb = self.make_idb(Path(temp_dir))
             idb.write_bytes(b"not-an-idb")

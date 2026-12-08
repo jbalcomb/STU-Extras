@@ -1,6 +1,5 @@
 #pragma once
 // Top-level scenario container holding all game data for a .mom_scenario file.
-// Powered by Claude.
 
 #include "mom_data/MomConstants.hpp"
 #include "mom_data/MomEntities.hpp"
@@ -12,7 +11,6 @@
 namespace mom {
 
 // Scenario types.
-// Powered by Claude.
 enum class ScenarioType {
     SANDBOX,    // Map + starting setup, player takes it from there
     MISSION,    // Scripted mission with objectives and triggers
@@ -20,7 +18,6 @@ enum class ScenarioType {
 };
 
 // Scenario metadata.
-// Powered by Claude.
 struct ScenarioMeta {
     std::string title{"Untitled Scenario"};
     std::string author;
@@ -30,7 +27,6 @@ struct ScenarioMeta {
 };
 
 // Top-level scenario container.
-// Powered by Claude.
 struct Scenario {
     static constexpr int FORMAT_VERSION = 1;
 
@@ -60,7 +56,6 @@ struct Scenario {
     char hero_names[NUM_HERO_TYPES][LEN_HERO_NAME]{};
 
     // Reset to a blank scenario.
-    // Powered by Claude.
     void clear() {
         type = ScenarioType::SANDBOX;
         meta = ScenarioMeta{};
@@ -79,7 +74,6 @@ struct Scenario {
         // Set all entity positions to (1,1,1) so nothing appears at (0,0).
         // Mark units/towers inactive with owner_idx=-1.
         // City slot 0 is required by ReMoM so leave owner_idx=0.
-        // Powered by Claude.
         for (auto& c : cities)     { c.wx = 1; c.wy = 1; c.wp = 1; }
         for (auto& u : units)      { u.wx = 1; u.wy = 1; u.wp = 1; u.owner_idx = -1; }
         for (auto& t : towers)     { t.wx = 1; t.wy = 1; t.owner_idx = -1; }
@@ -90,7 +84,6 @@ struct Scenario {
     }
 
     // Count active cities.
-    // Powered by Claude.
     int count_active_cities() const {
         int count = 0;
         for (auto& c : cities) if (c.is_active()) ++count;
@@ -98,7 +91,6 @@ struct Scenario {
     }
 
     // Count active units.
-    // Powered by Claude.
     int count_active_units() const {
         int count = 0;
         for (auto& u : units) if (u.is_active()) ++count;

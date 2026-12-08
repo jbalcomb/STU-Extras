@@ -5,7 +5,7 @@ INCLUDE headers). Turns a linker symbol back into the name written in the code:
   - pascal function: the compiler upper-cases it: `__DOSCMD` -> `__DOScmd` (case from the source);
   - assembly routine: the symbol is the name; of several names on one address (`SCOPY@` and `F_SCOPY@`) the one
     declared first in the source file is the code's name.
-Powered by Claude."""
+"""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ PASCAL_DECL = re.compile(r"\bpascal\s+(?:near\s+|far\s+)?\**\s*([A-Za-z_$][A-Za-
 
 
 class SourceIndex:
-    """Every identifier in the runtime sources and headers, and the order of assembly labels. Powered by Claude."""
+    """Every identifier in the runtime sources and headers, and the order of assembly labels."""
 
     def __init__(self, roots: Iterable[Path]):
         self.idents: Set[str] = set()
@@ -57,7 +57,7 @@ class SourceIndex:
 
     def source_name(self, symbol: str) -> Tuple[str, str]:
         """(name in the code, rule) for a linker symbol. rule: cdecl / pascal / asm / symbol (not found in the
-        sources: the symbol is kept). Powered by Claude."""
+        sources: the symbol is kept)."""
         if "@" in symbol or "$" in symbol:
             return symbol, "asm"
         if symbol.startswith("_") and symbol[1:] in self.idents and symbol[1:] != "":
@@ -78,7 +78,7 @@ class SourceIndex:
     def is_function(self, symbol: str) -> bool:
         """Whether a library symbol in a code segment names code, not a variable or label: an assembly PROC, a name
         the C sources call or declare as name(, or a symbol the sources do not have at all (OVERLAY.LIB has no
-        source here; a public in a code segment is code unless a source says otherwise). Powered by Claude."""
+        source here; a public in a code segment is code unless a source says otherwise)."""
         name, rule = self.source_name(symbol)
         if symbol in self.asm_procs or name in self.callables or symbol == self.entry:
             return True
@@ -90,7 +90,7 @@ class SourceIndex:
 
     def primary(self, symbols: Sequence[str]) -> str:
         """Of several symbols on one address, the one declared first in the source (an assembly label order); else
-        the one without an F_ / N_ prefix; else the first. Powered by Claude."""
+        the one without an F_ / N_ prefix; else the first."""
         known = [s for s in symbols if s in self.asm_order]
         if len(known) > 1 and len({self.asm_order[s][0] for s in known}) == 1:
             return min(known, key=lambda s: self.asm_order[s][1])

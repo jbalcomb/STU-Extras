@@ -6,20 +6,19 @@ from release_name_sync import plan
 
 
 def fn(start, end, name, data="", tails=()):
-    """A Function with one main chunk of data plus tails [(start, end, data)]. Powered by Claude."""
+    """A Function with one main chunk of data plus tails [(start, end, data)]."""
     return plan.Function(start, end, name, ((start, end, data),) + tuple(tails))
 
 
 class ReleaseNameSyncTests(unittest.TestCase):
-    """Copying functions and names by address from the named 1.31 database. Powered by Claude."""
+    """Copying functions and names by address from the named 1.31 database."""
 
     def test_linear_reads_both_ida_address_forms(self) -> None:
-        """Powered by Claude."""
         self.assertEqual(plan.linear("1000:1BD3"), 0x11BD3)
         self.assertEqual(plan.linear("0:00013F21"), 0x13F21)
 
     def test_checksum_matches_the_idc_formula(self) -> None:
-        """acc = (acc * 31 + byte) & 0x7FFFFFFF, also past 32 bits. Powered by Claude."""
+        """acc = (acc * 31 + byte) & 0x7FFFFFFF, also past 32 bits."""
         acc = 0
         for b in bytes.fromhex("FFFFFFFFFFFFFFFF"):
             acc = (acc * 31 + b) & 0x7FFFFFFF
@@ -27,14 +26,12 @@ class ReleaseNameSyncTests(unittest.TestCase):
         self.assertEqual(plan.checksum("0102", plan.checksum("AB")), plan.checksum("AB0102"))
 
     def test_auto_names_are_not_copied(self) -> None:
-        """Powered by Claude."""
         self.assertFalse(plan.copies_name("sub_1A2B0"))
         self.assertTrue(plan.copies_name("Apply_City_Changes"))
         self.assertTrue(plan.copies_name("j_o52p14_empty_function"))
         self.assertFalse(plan.copies_name('bad"name'))
 
     def test_idc_clears_creates_names_and_compares_in_that_order(self) -> None:
-        """Powered by Claude."""
         src = [fn(0x10000, 0x10010, "Main_Menu", "90" * 16, [(0x10100, 0x10108, "C3" * 8)]),
                fn(0x10010, 0x10020, "sub_10010", "90" * 16)]
         idc = plan.render_idc(src, plan.reference_checksums(src), "MOM16000", "test")
@@ -50,7 +47,6 @@ class ReleaseNameSyncTests(unittest.TestCase):
         self.assertNotIn('SaveBase("", 0)', idc)
 
     def test_verify_finds_missing_misnamed_and_changed(self) -> None:
-        """Powered by Claude."""
         src = [fn(0x100, 0x110, "A", "90"), fn(0x110, 0x120, "B", "90"), fn(0x120, 0x130, "C", "90")]
         ref = plan.reference_checksums(src)
         result = [fn(0x100, 0x110, "A", "90"), fn(0x110, 0x120, "B_old", "90"), fn(0x140, 0x150, "Extra", "90")]
@@ -70,11 +66,10 @@ class ReleaseNameSyncTests(unittest.TestCase):
 
 
 class AddressMapTests(unittest.TestCase):
-    """1.31 addresses -> release addresses, per segment. Powered by Claude."""
+    """1.31 addresses -> release addresses, per segment."""
 
     def test_moved_and_resized_segments(self) -> None:
-        """ovrA grows by 0x10, so ovrB starts 0x10 later; in ovrA functions are matched by order and bytes.
-        Powered by Claude."""
+        """ovrA grows by 0x10, so ovrB starts 0x10 later; in ovrA functions are matched by order and bytes."""
         S = plan.Segment
         ref_segs = [S("seg000", 0x100, 0x200), S("ovrA", 0x200, 0x240), S("ovrB", 0x240, 0x280)]
         rel_segs = [S("seg000", 0x100, 0x200), S("ovrA", 0x200, 0x250), S("ovrB", 0x250, 0x290)]
@@ -97,19 +92,18 @@ class AddressMapTests(unittest.TestCase):
         self.assertEqual([f.name for f in unplaced], ["Gone"])
 
     def test_segments_must_match_by_name(self) -> None:
-        """Powered by Claude."""
         S = plan.Segment
         with self.assertRaises(ValueError):
             plan.AddressMap([S("seg000", 0, 16)], [S("seg001", 0, 16)], [], [])
 
 
 class ExeLayoutTests(unittest.TestCase):
-    """File offsets and relocations for the load image and VROOMM overlays. Powered by Claude."""
+    """File offsets and relocations for the load image and VROOMM overlays."""
 
     @staticmethod
     def exe(code_byte: int, relocs, fixups) -> bytes:
         """MZ: 0x20-byte header, load image = seg000 (0x10 bytes) + stub050 (0x20-byte header), then FBOV and
-        ovr050 (0x10 bytes of code, then its fixup words). Powered by Claude."""
+        ovr050 (0x10 bytes of code, then its fixup words)."""
         header = 0x20 + 4 * len(relocs)
         header += (-header) % 16
         image = bytearray(b"\x90" * 0x10)
@@ -133,7 +127,6 @@ class ExeLayoutTests(unittest.TestCase):
         return bytes(mz + image) + b"FBOV" + bytes(12) + ovr
 
     def test_offsets_and_compare(self) -> None:
-        """Powered by Claude."""
         import tempfile
         from pathlib import Path
         from release_name_sync.exe_layout import ExeLayout, compare
@@ -159,10 +152,9 @@ class ExeLayoutTests(unittest.TestCase):
 
 
 class CodeMatchTests(unittest.TestCase):
-    """Group 2 signatures and ordering. Powered by Claude."""
+    """Group 2 signatures and ordering."""
 
     def test_masks(self) -> None:
-        """Powered by Claude."""
         from release_name_sync.code_match import signatures, MASK
         M = MASK
         cases = [
@@ -181,7 +173,6 @@ class CodeMatchTests(unittest.TestCase):
         self.assertEqual(list(s.strict), [0xB8, M, M])
 
     def test_order_and_unique(self) -> None:
-        """Powered by Claude."""
         from release_name_sync.code_match import _lis, _unique_pairs, Sig
         self.assertEqual(_lis([(0, 0), (1, 5), (2, 1), (3, 2), (4, 3)]), [(0, 0), (2, 1), (3, 2), (4, 3)])
         sig = lambda *b: Sig(tuple(b), tuple(b))
@@ -191,10 +182,9 @@ class CodeMatchTests(unittest.TestCase):
 
 
 class DemoMergeTests(unittest.TestCase):
-    """The demo takes each function's name from its better 1.31 match. Powered by Claude."""
+    """The demo takes each function's name from its better 1.31 match."""
 
     def test_better_match_then_wizards_and_no_name_twice(self) -> None:
-        """Powered by Claude."""
         import run_release_name_sync as r
         from release_name_sync.code_match import CodeMatch, Match
         d = lambda s: fn(s, s + 8, f"sub_{s:X}")
@@ -214,10 +204,9 @@ class DemoMergeTests(unittest.TestCase):
 
 
 class LayoutCheckTests(unittest.TestCase):
-    """Group 1 needs 1.31's file size and MZ header; only the relocation count may differ. Powered by Claude."""
+    """Group 1 needs 1.31's file size and MZ header; only the relocation count may differ."""
 
     def test_relocation_count_may_differ_but_nothing_else(self) -> None:
-        """Powered by Claude."""
         import contextlib, io, tempfile
         from pathlib import Path
         import run_release_name_sync as r
@@ -237,10 +226,9 @@ class LayoutCheckTests(unittest.TestCase):
 
 
 class ClassifyTests(unittest.TestCase):
-    """Kinds of change in a release patched in place. Powered by Claude."""
+    """Kinds of change in a release patched in place."""
 
     def test_kinds(self) -> None:
-        """Powered by Claude."""
         old = bytes.fromhex("558BEC83EC06568B7606C746FC0100E99B008B5EFC")
         self.assertEqual(plan.classify(old, bytes([0x90]) * len(old))[0], "replaced")                 # NOP fill
         self.assertEqual(plan.classify(old, bytes.fromhex("9A43008735") + bytes([0x90]) * 16)[0], "replaced")

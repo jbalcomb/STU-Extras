@@ -1,6 +1,5 @@
 // Tests for WizardPresets: verify preset data matches original game
 // and apply_preset() correctly populates Wizard structs.
-// Powered by Claude.
 
 #include <gtest/gtest.h>
 #include "mom_data/WizardPresets.hpp"
@@ -13,12 +12,12 @@ using namespace mom;
 // ---- Preset data correctness (from research.md, verified against NewGame.c:469-485) ----
 
 TEST(WizardPresets, PresetCount) {
-    // 14 presets total. Powered by Claude.
+    // 14 presets total.
     EXPECT_EQ(NUM_WIZARD_PRESETS, 14);
 }
 
 TEST(WizardPresets, Merlin_Slot0) {
-    // Merlin: Life 5, Nature 5, Sage Master, High Men. Powered by Claude.
+    // Merlin: Life 5, Nature 5, Sage Master, High Men.
     const auto& p = WIZARD_PRESETS[0];
     EXPECT_STREQ(p.name, "Merlin");
     EXPECT_EQ(p.life, 5);
@@ -31,7 +30,7 @@ TEST(WizardPresets, Merlin_Slot0) {
 }
 
 TEST(WizardPresets, Raven_Slot1) {
-    // Raven: Sorcery 6, Nature 5, no retort, High Men. Powered by Claude.
+    // Raven: Sorcery 6, Nature 5, no retort, High Men.
     const auto& p = WIZARD_PRESETS[1];
     EXPECT_STREQ(p.name, "Raven");
     EXPECT_EQ(p.life, 0);
@@ -44,7 +43,7 @@ TEST(WizardPresets, Raven_Slot1) {
 }
 
 TEST(WizardPresets, Sharee_Slot2) {
-    // Sharee: Death 5, Chaos 5, Conjurer, High Men. Powered by Claude.
+    // Sharee: Death 5, Chaos 5, Conjurer, High Men.
     const auto& p = WIZARD_PRESETS[2];
     EXPECT_STREQ(p.name, "Sharee");
     EXPECT_EQ(p.life, 0);
@@ -57,7 +56,7 @@ TEST(WizardPresets, Sharee_Slot2) {
 }
 
 TEST(WizardPresets, LoPan_Slot3) {
-    // Lo Pan: Sorcery 5, Chaos 5, Channeler, High Men. Powered by Claude.
+    // Lo Pan: Sorcery 5, Chaos 5, Channeler, High Men.
     const auto& p = WIZARD_PRESETS[3];
     EXPECT_STREQ(p.name, "Lo Pan");
     EXPECT_EQ(p.life, 0);
@@ -70,7 +69,7 @@ TEST(WizardPresets, LoPan_Slot3) {
 }
 
 TEST(WizardPresets, Jafar_Slot4) {
-    // Jafar: Sorcery 10, Alchemy, High Men. Powered by Claude.
+    // Jafar: Sorcery 10, Alchemy, High Men.
     const auto& p = WIZARD_PRESETS[4];
     EXPECT_STREQ(p.name, "Jafar");
     EXPECT_EQ(p.life, 0);
@@ -83,7 +82,7 @@ TEST(WizardPresets, Jafar_Slot4) {
 }
 
 TEST(WizardPresets, Oberic_Slot5) {
-    // Oberic: Nature 5, Chaos 5, Mana Focusing, High Men. Powered by Claude.
+    // Oberic: Nature 5, Chaos 5, Mana Focusing, High Men.
     const auto& p = WIZARD_PRESETS[5];
     EXPECT_STREQ(p.name, "Oberic");
     EXPECT_EQ(p.life, 0);
@@ -96,7 +95,7 @@ TEST(WizardPresets, Oberic_Slot5) {
 }
 
 TEST(WizardPresets, Ssra_Slot7_MyrranRace) {
-    // Sss'ra: Life 4, Chaos 4, Myrran, Dark Elf. Powered by Claude.
+    // Sss'ra: Life 4, Chaos 4, Myrran, Dark Elf.
     const auto& p = WIZARD_PRESETS[7];
     EXPECT_STREQ(p.name, "Sss'ra");
     EXPECT_EQ(p.life, 4);
@@ -108,14 +107,14 @@ TEST(WizardPresets, Ssra_Slot7_MyrranRace) {
 // ---- apply_preset() correctness ----
 
 TEST(WizardPresets, ApplyPreset_Name) {
-    // apply_preset() sets the wizard name correctly. Powered by Claude.
+    // apply_preset() sets the wizard name correctly.
     Wizard wiz{};
     apply_preset(wiz, 0, WIZARD_PRESETS[0]);
     EXPECT_STREQ(wiz.name, "Merlin");
 }
 
 TEST(WizardPresets, ApplyPreset_Identity) {
-    // apply_preset() sets wizard_id and banner_id to slot index. Powered by Claude.
+    // apply_preset() sets wizard_id and banner_id to slot index.
     Wizard wiz{};
     apply_preset(wiz, 3, WIZARD_PRESETS[3]);
     EXPECT_EQ(wiz.wizard_id, 3);
@@ -123,7 +122,7 @@ TEST(WizardPresets, ApplyPreset_Identity) {
 }
 
 TEST(WizardPresets, ApplyPreset_Race) {
-    // apply_preset() sets capital_race from preset. Powered by Claude.
+    // apply_preset() sets capital_race from preset.
     Wizard wiz{};
     apply_preset(wiz, 0, WIZARD_PRESETS[0]);
     EXPECT_EQ(wiz.capital_race, RACE_HIGH_MAN);
@@ -132,7 +131,6 @@ TEST(WizardPresets, ApplyPreset_Race) {
 TEST(WizardPresets, ApplyPreset_SpellBookMapping) {
     // Verify spell book field mapping: preset → spellranks.
     // spellranks[0]=Nature, [1]=Sorcery, [2]=Chaos, [3]=Life, [4]=Death
-    // Powered by Claude.
     Wizard wiz{};
     // Merlin: Life 5, Nature 5
     apply_preset(wiz, 0, WIZARD_PRESETS[0]);
@@ -144,7 +142,7 @@ TEST(WizardPresets, ApplyPreset_SpellBookMapping) {
 }
 
 TEST(WizardPresets, ApplyPreset_SpellBookMapping_LoPan) {
-    // Lo Pan: Sorcery 5, Chaos 5 — tests different book combination. Powered by Claude.
+    // Lo Pan: Sorcery 5, Chaos 5 — tests different book combination.
     Wizard wiz{};
     apply_preset(wiz, 3, WIZARD_PRESETS[3]);
     EXPECT_EQ(wiz.spellranks[0], 0);  // Nature
@@ -155,7 +153,7 @@ TEST(WizardPresets, ApplyPreset_SpellBookMapping_LoPan) {
 }
 
 TEST(WizardPresets, ApplyPreset_SpellBookMapping_Sharee) {
-    // Sharee: Death 5, Chaos 5 — tests death + chaos. Powered by Claude.
+    // Sharee: Death 5, Chaos 5 — tests death + chaos.
     Wizard wiz{};
     apply_preset(wiz, 2, WIZARD_PRESETS[2]);
     EXPECT_EQ(wiz.spellranks[0], 0);  // Nature
@@ -167,7 +165,6 @@ TEST(WizardPresets, ApplyPreset_SpellBookMapping_Sharee) {
 
 TEST(WizardPresets, ApplyPreset_Retort_SageMaster) {
     // Merlin has Sage Master retort — exactly that retort set, all others cleared.
-    // Powered by Claude.
     Wizard wiz{};
     // Pre-set a different retort to verify clearing
     wiz.alchemy = 1;
@@ -197,7 +194,7 @@ TEST(WizardPresets, ApplyPreset_Retort_SageMaster) {
 }
 
 TEST(WizardPresets, ApplyPreset_Retort_None) {
-    // Raven has no retort — all retort booleans should be 0. Powered by Claude.
+    // Raven has no retort — all retort booleans should be 0.
     Wizard wiz{};
     wiz.sage_master = 1; // Pre-set to verify clearing
 
@@ -224,7 +221,7 @@ TEST(WizardPresets, ApplyPreset_Retort_None) {
 }
 
 TEST(WizardPresets, ApplyPreset_Retort_Conjurer) {
-    // Sharee has Conjurer retort. Powered by Claude.
+    // Sharee has Conjurer retort.
     Wizard wiz{};
     apply_preset(wiz, 2, WIZARD_PRESETS[2]);
     EXPECT_EQ(wiz.conjurer, 1);
@@ -233,7 +230,7 @@ TEST(WizardPresets, ApplyPreset_Retort_Conjurer) {
 }
 
 TEST(WizardPresets, ApplyPreset_WizardIsActive) {
-    // After apply_preset(), wizard should be active (name[0] != '\0'). Powered by Claude.
+    // After apply_preset(), wizard should be active (name[0] != '\0').
     Wizard wiz{};
     EXPECT_FALSE(wiz.is_active());
     apply_preset(wiz, 0, WIZARD_PRESETS[0]);
@@ -241,7 +238,7 @@ TEST(WizardPresets, ApplyPreset_WizardIsActive) {
 }
 
 TEST(WizardPresets, ApplyPreset_AllSixSlots) {
-    // Apply all 6 presets and verify basic correctness. Powered by Claude.
+    // Apply all 6 presets and verify basic correctness.
     const char* expected_names[] = {"Merlin", "Raven", "Sharee", "Lo Pan", "Jafar", "Oberic"};
     Wizard wizards[NUM_PLAYERS]{};
 
@@ -261,7 +258,7 @@ TEST(WizardPresets, ApplyPreset_AllSixSlots) {
 // ---- get_retort() ----
 
 TEST(WizardPresets, GetRetort_ReadsCorrectField) {
-    // get_retort() returns the correct retort boolean by index. Powered by Claude.
+    // get_retort() returns the correct retort boolean by index.
     Wizard wiz{};
     wiz.myrran = 1;
     wiz.warlord = 1;
@@ -276,7 +273,6 @@ TEST(WizardPresets, GetRetort_ReadsCorrectField) {
 TEST(WizardPresets, RetortCost_OnePick) {
     // 1-pick retorts: Alchemy, Chaos/Nature/Sorcery Mastery, Sage Master, Archmage,
     // Mana Focusing, Node Mastery, Runemaster, Conjurer, Charismatic, Artificer.
-    // Powered by Claude.
     EXPECT_EQ(retort_cost(RETORT_ALCHEMY), 1);
     EXPECT_EQ(retort_cost(RETORT_CHAOS_MASTERY), 1);
     EXPECT_EQ(retort_cost(RETORT_NATURE_MASTERY), 1);
@@ -293,7 +289,6 @@ TEST(WizardPresets, RetortCost_OnePick) {
 
 TEST(WizardPresets, RetortCost_TwoPick) {
     // 2-pick retorts: Warlord, Infernal Power, Divine Power, Channeler, Famous.
-    // Powered by Claude.
     EXPECT_EQ(retort_cost(RETORT_WARLORD), 2);
     EXPECT_EQ(retort_cost(RETORT_INFERNAL_POWER), 2);
     EXPECT_EQ(retort_cost(RETORT_DIVINE_POWER), 2);
@@ -302,14 +297,14 @@ TEST(WizardPresets, RetortCost_TwoPick) {
 }
 
 TEST(WizardPresets, RetortCost_ThreePick) {
-    // 3-pick retort: Myrran only. Powered by Claude.
+    // 3-pick retort: Myrran only.
     EXPECT_EQ(retort_cost(RETORT_MYRRAN), 3);
 }
 
 // ---- calc_picks_used() / calc_picks_remaining() ----
 
 TEST(WizardPresets, CalcPicksUsed_Merlin) {
-    // Merlin: Life 5 + Nature 5 + Sage Master (1) = 11 picks. Powered by Claude.
+    // Merlin: Life 5 + Nature 5 + Sage Master (1) = 11 picks.
     Wizard wiz{};
     apply_preset(wiz, 0, WIZARD_PRESETS[0]);
     EXPECT_EQ(calc_picks_used(wiz), 11);
@@ -317,7 +312,7 @@ TEST(WizardPresets, CalcPicksUsed_Merlin) {
 }
 
 TEST(WizardPresets, CalcPicksUsed_Raven) {
-    // Raven: Sorcery 6 + Nature 5 + no retort = 11 picks. Powered by Claude.
+    // Raven: Sorcery 6 + Nature 5 + no retort = 11 picks.
     Wizard wiz{};
     apply_preset(wiz, 1, WIZARD_PRESETS[1]);
     EXPECT_EQ(calc_picks_used(wiz), 11);
@@ -325,7 +320,7 @@ TEST(WizardPresets, CalcPicksUsed_Raven) {
 }
 
 TEST(WizardPresets, CalcPicksUsed_LoPan) {
-    // Lo Pan: Sorcery 5 + Chaos 5 + Channeler (2) = 12 picks (!). Powered by Claude.
+    // Lo Pan: Sorcery 5 + Chaos 5 + Channeler (2) = 12 picks (!).
     // Note: Lo Pan exceeds the 11-pick budget in the original game data.
     Wizard wiz{};
     apply_preset(wiz, 3, WIZARD_PRESETS[3]);
@@ -334,7 +329,7 @@ TEST(WizardPresets, CalcPicksUsed_LoPan) {
 }
 
 TEST(WizardPresets, CalcPicksUsed_Sharee) {
-    // Sharee: Death 5 + Chaos 5 + Conjurer (1) = 11 picks. Powered by Claude.
+    // Sharee: Death 5 + Chaos 5 + Conjurer (1) = 11 picks.
     Wizard wiz{};
     apply_preset(wiz, 2, WIZARD_PRESETS[2]);
     EXPECT_EQ(calc_picks_used(wiz), 11);
@@ -342,7 +337,7 @@ TEST(WizardPresets, CalcPicksUsed_Sharee) {
 }
 
 TEST(WizardPresets, CalcPicksUsed_Jafar) {
-    // Jafar: Sorcery 10 + Alchemy (1) = 11 picks. Powered by Claude.
+    // Jafar: Sorcery 10 + Alchemy (1) = 11 picks.
     Wizard wiz{};
     apply_preset(wiz, 4, WIZARD_PRESETS[4]);
     EXPECT_EQ(calc_picks_used(wiz), 11);
@@ -350,14 +345,14 @@ TEST(WizardPresets, CalcPicksUsed_Jafar) {
 }
 
 TEST(WizardPresets, CalcPicksUsed_EmptyWizard) {
-    // Empty wizard: 0 books, 0 retorts = 0 picks used, 11 remaining. Powered by Claude.
+    // Empty wizard: 0 books, 0 retorts = 0 picks used, 11 remaining.
     Wizard wiz{};
     EXPECT_EQ(calc_picks_used(wiz), 0);
     EXPECT_EQ(calc_picks_remaining(wiz), 11);
 }
 
 TEST(WizardPresets, CalcPicksUsed_Ssra) {
-    // Sss'ra: Life 4 + Chaos 4 + Myrran (3) = 11 picks. Powered by Claude.
+    // Sss'ra: Life 4 + Chaos 4 + Myrran (3) = 11 picks.
     Wizard wiz{};
     apply_preset(wiz, 7, WIZARD_PRESETS[7]);
     EXPECT_EQ(calc_picks_used(wiz), 11);

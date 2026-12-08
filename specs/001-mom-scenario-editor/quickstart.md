@@ -80,7 +80,6 @@ specs/               # Feature specifications and plans
 
 - **Indentation**: 4 spaces (no tabs)
 - **Naming**: PascalCase classes, snake_case functions/members, UPPER_CASE enums
-- **Function comments**: End with "Powered by Claude."
 - **Error handling**: Return codes, no exceptions
 - **Struct packing**: All game data structs use `#pragma pack(push, 2)`
 - **Layer rule**: Data and Editor layers MUST NOT include SDL2 headers

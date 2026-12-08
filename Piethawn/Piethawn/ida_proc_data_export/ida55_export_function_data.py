@@ -95,7 +95,7 @@ def resolve_repo_root() -> Path:
 
 
 def resolve_idaw_wrapper(repo_root: Path) -> Path:
-    """Locate the shared IDA55-Py idaw.py launcher relative to the Piethawn repo root. Powered by Claude."""
+    """Locate the shared IDA55-Py idaw.py launcher relative to the Piethawn repo root."""
     wrapper = (repo_root / DEFAULT_IDAW_WRAPPER).resolve()
     if not wrapper.is_file():
         raise FileNotFoundError(f"IDAW wrapper not found: {wrapper}")
@@ -111,12 +111,12 @@ def expected_dump_for_idb(idb_path: Path) -> Path:
 
 
 def json_output_path(out_dir: Path, idb_path: Path) -> Path:
-    """Return <out_dir>/<GAME>.idb.ida55-functions.json for an IDB. Powered by Claude."""
+    """Return <out_dir>/<GAME>.idb.ida55-functions.json for an IDB."""
     return out_dir / (idb_path.name + JSON_SUFFIX)
 
 
 def work_dir_for_job(work_root: Path, game: str, stamp: str) -> Path:
-    """Return the per-run work folder <work_root>/<GAME>-<stamp>. Powered by Claude."""
+    """Return the per-run work folder <work_root>/<GAME>-<stamp>."""
     return work_root / f"{game}-{stamp}"
 
 
@@ -131,7 +131,7 @@ def build_ida_command(
     backup_dir: Optional[Path] = None,
     work_dir: Optional[Path] = None,
 ) -> List[str]:
-    """Build the idaw.py command line; idaw.py options go before '--', IDA's after. Powered by Claude."""
+    """Build the idaw.py command line; idaw.py options go before '--', IDA's after."""
     command = [python, "-B", str(idaw_wrapper)]
     if ida_exe is not None:
         command.extend(["--ida-exe", str(ida_exe)])
@@ -147,7 +147,7 @@ def build_ida_command(
 
 
 def terminate_process_tree(process: subprocess.Popen) -> None:
-    """Kill a child process plus any grandchildren, so a wedged idaw.exe cannot survive. Powered by Claude."""
+    """Kill a child process plus any grandchildren, so a wedged idaw.exe cannot survive."""
     if os.name == "nt":
         subprocess.run(
             ["taskkill", "/T", "/F", "/PID", str(process.pid)],
@@ -163,8 +163,7 @@ def terminate_process_tree(process: subprocess.Popen) -> None:
 
 
 def dump_complete(dump_path: Path) -> bool:
-    """True when the IDC has finished the dump: its last line is function_count=N (written just before fclose).
-    Powered by Claude."""
+    """True when the IDC has finished the dump: its last line is function_count=N (written just before fclose)."""
     try:
         with dump_path.open("rb") as handle:
             handle.seek(max(0, dump_path.stat().st_size - 200))
@@ -178,7 +177,7 @@ def dump_complete(dump_path: Path) -> bool:
 def run_command(command: Sequence[str], cwd: Path, dry_run: bool, timeout_seconds: int,
                 done: Optional[Callable[[], bool]] = None, poll_seconds: float = 5.0) -> int:
     """Run the idaw.py command. IDA 5.5 can hang on exit after the script has finished: when done() reports the
-    output complete, IDA is killed and the run counts as a success. Powered by Claude."""
+    output complete, IDA is killed and the run counts as a success."""
     print("+", " ".join(command))
     if dry_run:
         return 0
@@ -219,7 +218,7 @@ def verify_file(path: Path, label: str) -> None:
 
 def write_dump_json(dump_path: Path, json_path: Path, source_idb: Path) -> None:
     """Convert the raw dump to JSON, recording the real IDB as idb_path and the copy as work_idb_path.
-    Writes to a temporary file first so a failed run never leaves a half-written .json. Powered by Claude."""
+    Writes to a temporary file first so a failed run never leaves a half-written .json."""
     payload = read_function_dump(dump_path)
     meta = payload.setdefault("meta", {})
     meta["work_idb_path"] = meta.get("idb_path")

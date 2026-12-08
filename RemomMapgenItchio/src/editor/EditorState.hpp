@@ -1,6 +1,5 @@
 #pragma once
 // Editor state: current tool, cursor, selection, and active plane.
-// Powered by Claude.
 
 #include "mom_data/MomConstants.hpp"
 #include <cstdint>
@@ -10,7 +9,6 @@
 namespace mom {
 
 // Available editor tools.
-// Powered by Claude.
 enum class EditorTool {
     SELECT,
     PAINT_TERRAIN,
@@ -28,7 +26,6 @@ enum class EditorTool {
 };
 
 // Editor state shared between UI, input handling, and rendering.
-// Powered by Claude.
 struct EditorState {
     // Current tool
     EditorTool tool{EditorTool::PAINT_TERRAIN};
@@ -38,7 +35,6 @@ struct EditorState {
     TerrainSpecial paint_special{TS_NONE};
 
     // Flag painting (default = MSF_ROAD).
-    // Powered by Claude.
     uint8_t paint_flag{0x08};
 
     // Entity placement defaults
@@ -63,7 +59,6 @@ struct EditorState {
     int selected_fortress{-1};
 
     // Status message bar for slot limit feedback and notifications.
-    // Powered by Claude.
     std::string status_message;
     float status_timer{0.0f}; // seconds remaining
 
@@ -82,35 +77,28 @@ struct EditorState {
     int wizard_tab{0};
 
     // Wizard generation: per-wizard dirty flag (session-only, resets on save/load).
-    // Powered by Claude.
     bool wizard_dirty[NUM_PLAYERS]{};
 
     // Wizard generation: modal confirmation dialog state.
-    // Powered by Claude.
     bool wizard_gen_confirm_open{};
     bool wizard_gen_confirm_global{};
     int  wizard_gen_confirm_idx{0};
 
     // Wizard generation: request flag (set by ToolPanel, consumed by main loop).
-    // Powered by Claude.
     bool generate_wizards_requested{false};
 
     // Wizard generation: confirmed flag (set by modal dialog, consumed by main loop).
-    // Powered by Claude.
     bool wizard_gen_confirmed{false};
 
     // .GAM export: request flag (set by ToolPanel button, consumed by main loop).
-    // Powered by Claude.
     bool export_gam_requested{false};
 
     // Toggle active plane.
-    // Powered by Claude.
     void toggle_plane() {
         current_plane = (current_plane == PLANE_ARCANUS) ? PLANE_MYRROR : PLANE_ARCANUS;
     }
 
     // Clear selection.
-    // Powered by Claude.
     void deselect() {
         selected_city = -1;
         selected_unit = -1;
@@ -121,7 +109,6 @@ struct EditorState {
     }
 
     // Set a temporary status message with a display duration.
-    // Powered by Claude.
     void set_status(const std::string& msg, float duration = 3.0f) {
         status_message = msg;
         status_timer = duration;

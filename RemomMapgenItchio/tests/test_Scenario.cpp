@@ -1,5 +1,4 @@
 // Tests for .mom_scenario JSON serialization round-trip.
-// Powered by Claude.
 
 #include <gtest/gtest.h>
 #include "scenario/Scenario.hpp"
@@ -310,7 +309,6 @@ TEST_F(ScenarioIOTest, LoadInvalidJsonFails) {
 }
 
 // Verify MapGenParams survive JSON round-trip with non-default values.
-// Powered by Claude.
 TEST_F(ScenarioIOTest, RoundTripMapGenParams) {
     Scenario sc1;
     sc1.clear();

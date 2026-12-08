@@ -1,7 +1,6 @@
 // Platform file dialog implementation.
 // Desktop: Windows common dialogs (GetSaveFileNameA / GetOpenFileNameA).
 // WASM: Emscripten EM_ASM blob download; load_file deferred to T036.
-// Powered by Claude.
 
 #include "platform/FileDialog.hpp"
 
@@ -22,7 +21,6 @@
 // Pending file buffer for asynchronous browser file uploads.
 // The JS FileReader callback writes into this buffer; the main loop polls
 // has_pending_file() and consumes via take_pending_file().
-// Powered by Claude.
 // --------------------------------------------------------------------------
 static std::vector<uint8_t> g_pending_file_data;
 static bool g_pending_file_ready = false;
@@ -31,7 +29,6 @@ static bool g_pending_file_ready = false;
 extern "C" {
 // C callback invoked by JavaScript FileReader.onload.
 // Copies |len| bytes from |ptr| into the pending buffer.
-// Powered by Claude.
 EMSCRIPTEN_KEEPALIVE
 void mom_file_upload_callback(const uint8_t* ptr, int len) {
     g_pending_file_data.assign(ptr, ptr + len);
@@ -46,7 +43,6 @@ namespace mom::platform {
 // Helper: build a double-null-terminated filter string for OPENFILENAMEA.
 // Format: "GAM Files\0*.GAM\0All Files\0*.*\0\0"
 // std::string can hold embedded NULs when sized explicitly.
-// Powered by Claude.
 // --------------------------------------------------------------------------
 #ifndef __EMSCRIPTEN__
 static std::string build_filter_string(const std::string& desc,
@@ -70,7 +66,6 @@ static std::string build_filter_string(const std::string& desc,
 
 // --------------------------------------------------------------------------
 // save_file — show a save dialog and write bytes to the chosen path.
-// Powered by Claude.
 // --------------------------------------------------------------------------
 bool save_file(const std::string& default_name,
                const std::string& filter_desc,
@@ -118,7 +113,6 @@ bool save_file(const std::string& default_name,
 
 // --------------------------------------------------------------------------
 // load_file — show an open dialog and read the selected file into out_data.
-// Powered by Claude.
 // --------------------------------------------------------------------------
 bool load_file(const std::string& filter_desc,
                const std::string& filter_ext,
@@ -130,7 +124,6 @@ bool load_file(const std::string& filter_desc,
     // handler that reads the file via FileReader, and calls the C callback
     // mom_file_upload_callback to deliver bytes. Returns false immediately;
     // caller must poll has_pending_file() on subsequent frames.
-    // Powered by Claude.
     (void)filter_desc;
     (void)out_data;
     g_pending_file_ready = false;
@@ -198,7 +191,6 @@ bool load_file(const std::string& filter_desc,
 // --------------------------------------------------------------------------
 // download_blob — trigger a file download in the browser, or write directly
 // to disk on desktop (no dialog).
-// Powered by Claude.
 // --------------------------------------------------------------------------
 void download_blob(const std::string& filename,
                    const std::vector<uint8_t>& data)
@@ -231,7 +223,6 @@ void download_blob(const std::string& filename,
 
 // --------------------------------------------------------------------------
 // has_pending_file — check if the async browser file picker has delivered data.
-// Powered by Claude.
 // --------------------------------------------------------------------------
 bool has_pending_file() {
     return g_pending_file_ready;
@@ -239,7 +230,6 @@ bool has_pending_file() {
 
 // --------------------------------------------------------------------------
 // take_pending_file — consume the pending file buffer and clear the flag.
-// Powered by Claude.
 // --------------------------------------------------------------------------
 std::vector<uint8_t> take_pending_file() {
     g_pending_file_ready = false;

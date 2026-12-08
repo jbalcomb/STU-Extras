@@ -2,7 +2,7 @@
 
 Source files (.C .H .ASM .INC .MAC) are split into code, comments and string/char literals: identifiers are counted in
 code only, and renames apply to code and comments but never inside literals (a literal's bytes are in the EXE). Other
-text files (docs, .TXT, .MD, .PY, .TSV, .HTML) are renamed everywhere. Powered by Claude."""
+text files (docs, .TXT, .MD, .PY, .TSV, .HTML) are renamed everywhere."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ SIGNIFICANT = 32  # Borland C++ 3.1 default identifier significance (-i32)
 
 
 def split_c(text: str) -> Iterator[Tuple[str, str]]:
-    """Split C text into ('code'|'comment'|'string', chunk) pieces. Powered by Claude."""
+    """Split C text into ('code'|'comment'|'string', chunk) pieces."""
     i, n, start = 0, len(text), 0
     while i < n:
         two = text[i:i + 2]
@@ -48,7 +48,7 @@ def split_c(text: str) -> Iterator[Tuple[str, str]]:
 
 
 def split_asm(text: str) -> Iterator[Tuple[str, str]]:
-    """Split assembly text into ('code'|'comment'|'string', chunk) pieces (';' comments, '...' / "..." literals). Powered by Claude."""
+    """Split assembly text into ('code'|'comment'|'string', chunk) pieces (';' comments, '...' / "..." literals)."""
     for line in text.splitlines(keepends=True):
         i, start, n = 0, 0, len(line)
         while i < n:
@@ -73,13 +73,13 @@ def split_asm(text: str) -> Iterator[Tuple[str, str]]:
 
 
 def kind_of(path: Path) -> str:
-    """'c', 'asm' or 'text' by extension. Powered by Claude."""
+    """'c', 'asm' or 'text' by extension."""
     ext = path.suffix.upper()
     return "c" if ext in SOURCE_EXT else "asm" if ext in ASM_EXT else "text"
 
 
 def pieces(path: Path, text: str) -> Iterator[Tuple[str, str]]:
-    """The file's pieces; a text file is one 'comment' piece (renamed, not counted as code). Powered by Claude."""
+    """The file's pieces; a text file is one 'comment' piece (renamed, not counted as code)."""
     kind = kind_of(path)
     if kind == "c":
         return split_c(text)
@@ -89,7 +89,7 @@ def pieces(path: Path, text: str) -> Iterator[Tuple[str, str]]:
 
 
 def tracked_text_files(root: Path) -> List[Path]:
-    """git-tracked files of the checkout that are text (no NUL byte). Powered by Claude."""
+    """git-tracked files of the checkout that are text (no NUL byte)."""
     out = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, check=True).stdout
     files = []
     for rel in out.decode("utf-8").split("\0"):
@@ -102,13 +102,13 @@ def tracked_text_files(root: Path) -> List[Path]:
 
 
 def read_text(path: Path) -> str:
-    """Bytes as latin-1 so every byte round-trips unchanged. Powered by Claude."""
+    """Bytes as latin-1 so every byte round-trips unchanged."""
     return path.read_bytes().decode("latin-1")
 
 
 def code_words(root: Path, files: List[Path] | None = None) -> Counter:
     """How often each identifier occurs in code (not comments or literals) of the source files under src/. Assembly
-    '_Name' counts as 'Name' too. Powered by Claude."""
+    '_Name' counts as 'Name' too."""
     counts: Counter = Counter()
     for path in files if files is not None else tracked_text_files(root):
         if kind_of(path) == "text" or "src" not in path.relative_to(root).parts[:1]:
@@ -123,7 +123,7 @@ def code_words(root: Path, files: List[Path] | None = None) -> Counter:
 
 
 def rename_word(word: str, mapping: Dict[str, str]) -> str:
-    """The renamed identifier: a direct hit, or '_' + a hit for an assembly/linker '_Name'. Powered by Claude."""
+    """The renamed identifier: a direct hit, or '_' + a hit for an assembly/linker '_Name'."""
     if word in mapping:
         return mapping[word]
     if word.startswith("_") and word[1:] in mapping:
@@ -132,7 +132,7 @@ def rename_word(word: str, mapping: Dict[str, str]) -> str:
 
 
 def rename_text(path: Path, text: str, mapping: Dict[str, str]) -> Tuple[str, int]:
-    """All renames applied at once (so swaps need no temporary names), never inside literals; returns (text, count). Powered by Claude."""
+    """All renames applied at once (so swaps need no temporary names), never inside literals; returns (text, count)."""
     out, count = [], 0
 
     def sub(m):

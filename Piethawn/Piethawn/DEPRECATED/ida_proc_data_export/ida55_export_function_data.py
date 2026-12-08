@@ -96,7 +96,7 @@ def build_ida_command(python: str, idaw_wrapper: Path, script_path: Path, idb_pa
 
 
 def terminate_process_tree(process: subprocess.Popen) -> None:
-    """Kill a child process plus any grandchildren, so a wedged idaw.exe cannot survive. Powered by Claude."""
+    """Kill a child process plus any grandchildren, so a wedged idaw.exe cannot survive."""
     if os.name == "nt":
         subprocess.run(
             ["taskkill", "/T", "/F", "/PID", str(process.pid)],

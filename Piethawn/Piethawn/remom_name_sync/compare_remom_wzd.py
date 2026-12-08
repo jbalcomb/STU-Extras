@@ -72,7 +72,7 @@ TEMP_SUFFIX = "__rnsync_tmp"
 
 
 def load_reconcile(path: Optional[Path]) -> Dict:
-    """Load and validate reconcile.json; a missing file means no aliases and no entries. Powered by Claude."""
+    """Load and validate reconcile.json; a missing file means no aliases and no entries."""
     if path is None or not path.exists():
         return {"segment_aliases": {}, "entries": {}}
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -94,7 +94,7 @@ def load_reconcile(path: Optional[Path]) -> Dict:
 
 
 def ida_procedures(functions_payload: Dict, aliases: Dict[str, str]) -> Dict[Tuple[str, int, int], Dict]:
-    """{(letter, segment number, proc ordinal): {name, segment, start_ea}} for segNNN/ovrNNN/aliased segments. Powered by Claude."""
+    """{(letter, segment number, proc ordinal): {name, segment, start_ea}} for segNNN/ovrNNN/aliased segments."""
     inventory = build_inventory_from_function_dump_json(functions_payload, EXE, Path("functions.json"))
     out = {}
     for proc in inventory.procedures:
@@ -111,7 +111,7 @@ def ida_procedures(functions_payload: Dict, aliases: Dict[str, str]) -> Dict[Tup
 
 
 def classify(index_rows: List[Dict], ida: Dict, reconcile: Dict) -> List[Dict]:
-    """One record per WZD id: class, ReMoM and IDA names, target name, source location. Powered by Claude."""
+    """One record per WZD id: class, ReMoM and IDA names, target name, source location."""
     by_id: Dict[str, List[Dict]] = defaultdict(list)
     for row in index_rows:
         if row["exe"] == EXE:
@@ -166,7 +166,7 @@ def classify(index_rows: List[Dict], ida: Dict, reconcile: Dict) -> List[Dict]:
 
 
 def check_targets(records: List[Dict], ida: Dict) -> None:
-    """Mark duplicate targets, collisions with names that stay, and rename cycles. Powered by Claude."""
+    """Mark duplicate targets, collisions with names that stay, and rename cycles."""
     renames = [r for r in records if r["class"] == "rename"]
     by_target = defaultdict(list)
     for r in renames:
@@ -190,7 +190,7 @@ def check_targets(records: List[Dict], ida: Dict) -> None:
 def order_renames(records: List[Dict], ida: Dict) -> List[Dict]:
     """Rename steps in a safe order: a procedure that frees a name is renamed before the one that takes it. A cycle
     (names swapped) is broken by first moving one member to <old>__rnsync_tmp; if that name already exists the member
-    is marked temp-name-taken instead. Returns steps {id, old_name, new_name}. Powered by Claude."""
+    is marked temp-name-taken instead. Returns steps {id, old_name, new_name}."""
     existing = {p["name"] for p in ida.values()}
     while True:
         renames = [r for r in records if r["class"] == "rename"]
@@ -229,7 +229,7 @@ def order_renames(records: List[Dict], ida: Dict) -> List[Dict]:
 
 
 def only_in_ida(records: List[Dict], ida: Dict) -> List[Dict]:
-    """IDA procedures that no ReMoM WZD id points at. Powered by Claude."""
+    """IDA procedures that no ReMoM WZD id points at."""
     claimed = {(r["ida_segment"], r["ida_name"]) for r in records if r["ida_segment"]}
     return [
         {"segment": p["segment"], "name": p["name"], "start_ea": p["start_ea"], "id": key_text((EXE,) + k)}
@@ -239,13 +239,13 @@ def only_in_ida(records: List[Dict], ida: Dict) -> List[Dict]:
 
 
 def stale_reconcile_entries(records: List[Dict], reconcile: Dict) -> List[str]:
-    """reconcile.json entries for ids that no longer exist in the ReMoM snapshot. Powered by Claude."""
+    """reconcile.json entries for ids that no longer exist in the ReMoM snapshot."""
     ids = {r["id"] for r in records}
     return sorted(k for k in reconcile["entries"] if k not in ids)
 
 
 def reconcile_template(problems: List[Dict]) -> Dict:
-    """A reconcile.json "entries" skeleton for the problems, for the user to fill in. Powered by Claude."""
+    """A reconcile.json "entries" skeleton for the problems, for the user to fill in."""
     return {
         "entries": {
             p["id"]: {
@@ -262,7 +262,7 @@ def reconcile_template(problems: List[Dict]) -> Dict:
 
 
 def write_markdown(path: Path, counts: Counter, records: List[Dict], plan: List[Dict], problems: List[Dict], stale: List[str]) -> None:
-    """Human-readable report. Powered by Claude."""
+    """Human-readable report."""
     lines = ["# ReMoM vs WIZARDS.idb procedure names", "", "| Class | Count |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in sorted(counts.items())]
     if problems:
@@ -279,7 +279,7 @@ def protect_library(records: List[Dict]) -> None:
     """A record on a library function Part 0 named (in/library-names/WIZARDS.library-names.tsv) is not renamed:
     class "library". Library functions keep the compiler's names, whatever ReMoM calls them. A record on a function
     with a MoO2 debug-symbol name (in/moo2-names/WIZARDS.moo2-names.tsv, MATCH rows) is not renamed either: class
-    "moo2"; ReMoM is to adopt that name. Powered by Claude."""
+    "moo2"; ReMoM is to adopt that name."""
     from library_names.protect import moo2_protected, protected
     lib = protected("WIZARDS")
     moo2 = moo2_protected("WIZARDS")                # name rule 2: MoO2 debug-symbol names outrank ReMoM
@@ -299,7 +299,7 @@ def protect_library(records: List[Dict]) -> None:
 
 
 def compare(index_path: Path, functions_path: Path, reconcile_path: Optional[Path], out_dir: Path) -> Dict:
-    """Run the comparison, write the report, plan and (if needed) reconcile template; return a summary. Powered by Claude."""
+    """Run the comparison, write the report, plan and (if needed) reconcile template; return a summary."""
     reconcile = load_reconcile(reconcile_path)
     ida = ida_procedures(json.loads(functions_path.read_text(encoding="utf-8")), reconcile["segment_aliases"])
     records = classify(read_index(index_path), ida, reconcile)
@@ -328,7 +328,7 @@ def compare(index_path: Path, functions_path: Path, reconcile_path: Optional[Pat
 
 
 def print_summary(result: Dict) -> None:
-    """Console summary, with each problem and its reconcile options. Powered by Claude."""
+    """Console summary, with each problem and its reconcile options."""
     print("ReMoM vs WIZARDS.idb: " + ", ".join(f"{k}={v}" for k, v in sorted(result["counts"].items())))
     for stale in result["stale"]:
         print(f"WARNING: reconcile.json entry for an id no longer in ReMoM: {stale}")
@@ -344,7 +344,7 @@ def print_summary(result: Dict) -> None:
 
 
 def main(argv=None) -> int:
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     p = argparse.ArgumentParser(description="Compare ReMoM names with WIZARDS.idb and plan the WZD renames.")
     p.add_argument("--index", type=Path, default=DEFAULT_INDEX)
     p.add_argument("--functions", type=Path, default=DEFAULT_FUNCTIONS)

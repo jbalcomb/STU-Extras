@@ -1,6 +1,5 @@
 #!/bin/bash
 # Build WASM and stage to dist. Used by /build skill.
-# Powered by Claude.
 set -e
 
 cd "$(dirname "$0")"

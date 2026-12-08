@@ -46,12 +46,12 @@ ROUTINE_ADDR_RE = re.compile(
 
 
 def split_row(line):
-    """Split a markdown table row into stripped cells. Powered by Claude."""
+    """Split a markdown table row into stripped cells."""
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
 def c_name(symbol):
-    """Strip Watcom decoration: trailing '_' = register call, leading '_' = cdecl. Powered by Claude."""
+    """Strip Watcom decoration: trailing '_' = register call, leading '_' = cdecl."""
     if symbol.endswith("_") and not symbol.endswith("__") and len(symbol) > 1:
         return symbol[:-1]
     if symbol.startswith("_") and not symbol.startswith("__") and len(symbol) > 1:
@@ -60,7 +60,7 @@ def c_name(symbol):
 
 
 def parse_extract(path):
-    """Parse module table, global symbol table, and per-module routine details. Powered by Claude."""
+    """Parse module table, global symbol table, and per-module routine details."""
     modules = {}        # module path -> (number, [(seg, start, end)])
     symbols = []        # dicts for code symbols
     routines = {}       # (seg, offset, name.lower()) -> [name, size, type]
@@ -129,7 +129,7 @@ def parse_extract(path):
 
 
 def build_rows(modules, symbols, routines):
-    """Assign module ordinals and sizes to each code symbol. Powered by Claude."""
+    """Assign module ordinals and sizes to each code symbol."""
     symbols.sort(key=lambda s: (s["seg"], s["off"]))
 
     # Unique code start addresses (aliases share an address) for size estimates.
@@ -207,13 +207,13 @@ COLUMNS = [
 
 
 def func_key(mod_num, ordinal, alias=1):
-    """Build the m<module>f<ordinal>[_<alias>] function key. Powered by Claude."""
+    """Build the m<module>f<ordinal>[_<alias>] function key."""
     mod = f"{mod_num:03d}" if mod_num >= 0 else "???"
     return f"m{mod}f{ordinal:03d}" + (f"_{alias}" if alias > 1 else "")
 
 
 def fwv_lines(columns, rows):
-    """Render rows (dicts) as fixed-width lines: header, then rows; empty cells become '-'. Powered by Claude."""
+    """Render rows (dicts) as fixed-width lines: header, then rows; empty cells become '-'."""
     def cell(v):
         s = " ".join(str(v).split())
         return s if s else "-"
@@ -226,19 +226,19 @@ def fwv_lines(columns, rows):
 
 
 def write_text_crlf(out_path, lines):
-    """Write lines with CRLF endings, matching the repo's existing .fwv files. Powered by Claude."""
+    """Write lines with CRLF endings, matching the repo's existing .fwv files."""
     with open(out_path, "w", encoding="utf-8", newline="\r\n") as fh:
         fh.write("\n".join(lines) + "\n")
 
 
 def write_fwv(rows, out_path, src_path):
-    """Write the function index as a single fixed-width table. Powered by Claude."""
+    """Write the function index as a single fixed-width table."""
     write_text_crlf(out_path, fwv_lines(COLUMNS, rows))
     print(f"{len(rows)} functions -> {out_path} (from {src_path})")
 
 
 def main():
-    """Command-line entry point. Powered by Claude."""
+    """Command-line entry point."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[1])
     ap.add_argument("extract", nargs="?", type=Path, default=DEFAULT_IN)
     ap.add_argument("-o", "--output", type=Path)

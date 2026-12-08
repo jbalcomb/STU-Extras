@@ -36,7 +36,6 @@ endif()
 
 # SDL2_ttf — font rendering for UI text labels.
 # Native: manual setup from local install. Emscripten: port system.
-# Powered by Claude.
 if(NOT EMSCRIPTEN)
     set(SDL2_TTF_BASE "C:/devellib/SDL2_ttf-2.22.0")
     set(SDL2_TTF_INCLUDE_DIRS "${SDL2_TTF_BASE}/include")
@@ -57,7 +56,6 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(json)
 
 # GoogleTest — disable install so cmake --install only includes our files.
-# Powered by Claude.
 FetchContent_Declare(
     googletest
     GIT_REPOSITORY https://github.com/google/googletest.git
@@ -120,11 +118,10 @@ target_include_directories(RemomMapgenItchio PRIVATE
 )
 target_link_libraries(RemomMapgenItchio PRIVATE MomData ${SDL2_LIBRARIES} ${SDL2_TTF_LIBRARIES})
 
-# Emscripten-specific compile and linker flags. Powered by Claude.
+# Emscripten-specific compile and linker flags.
 if(EMSCRIPTEN)
     # USE_SDL=2 and USE_SDL_TTF=2 must be compile options too so Emscripten
     # provides the real headers instead of the fakesdl error stubs.
-    # Powered by Claude.
     target_compile_options(RemomMapgenItchio PRIVATE -sUSE_SDL=2 -sUSE_SDL_TTF=2)
     target_link_options(RemomMapgenItchio PRIVATE
         -sUSE_SDL=2
@@ -137,7 +134,6 @@ if(EMSCRIPTEN)
     )
 
     # Debug build: DWARF debug info, source maps, and runtime assertions.
-    # Powered by Claude.
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
         target_compile_options(RemomMapgenItchio PRIVATE -g -gsource-map)
         target_link_options(RemomMapgenItchio PRIVATE
@@ -163,14 +159,12 @@ if(EMSCRIPTEN)
     # Install target: copies only deployment files to a clean directory.
     # itch.io requires index.html, so rename the HTML output.
     # Usage: cmake --install build_wasm --prefix build_wasm/dist
-    # Powered by Claude.
     install(FILES ${CMAKE_BINARY_DIR}/RemomMapgenItchio.html DESTINATION . RENAME index.html COMPONENT deploy)
     install(FILES ${CMAKE_BINARY_DIR}/RemomMapgenItchio.js DESTINATION . COMPONENT deploy)
     install(FILES ${CMAKE_BINARY_DIR}/RemomMapgenItchio.wasm DESTINATION . COMPONENT deploy)
 endif()
 
 # Copy SDL2_ttf.dll to build output for native builds.
-# Powered by Claude.
 if(NOT EMSCRIPTEN)
     add_custom_command(TARGET RemomMapgenItchio POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -192,7 +186,6 @@ target_include_directories(RemomTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(RemomTests PRIVATE MomData GTest::gtest_main)
 if(EMSCRIPTEN)
     # Tests copy full Scenario objects — need more stack and growable memory.
-    # Powered by Claude.
     target_link_options(RemomTests PRIVATE
         -sALLOW_MEMORY_GROWTH=1
         -sSTACK_SIZE=1048576
