@@ -93,6 +93,24 @@ class LineageTest(unittest.TestCase):
                 ln.read_accepted(p)
             self.assertEqual(ln.read_accepted(Path(d) / "missing.tsv"), [])
 
+    def test_accepted_pairs_are_tested_and_displace(self):
+        """An accepted pair becomes a LINEAGE candidate (found by its name before or after the rename), and a MATCH
+        row giving that function another routine moves to review."""
+        wl = [{"cname": "Draw_Glassed_Animated_Sprite", "module": r"F:\WLIBS\animate\animate.c", "symbol": "DGAS_"},
+              {"cname": "Remap_Draw", "module": r"F:\WLIBS\animate\animate.c", "symbol": "Remap_Draw_"}]
+        accepted = [{"exe": "WIZARDS", "ida_name_before": "Remap_Draw", "moo2_name": "Draw_Glassed_Animated_Sprite",
+                     "moo2_module": r"F:\WLIBS\animate\animate.c", "status": "accepted", "reviewed": "Jim"},
+                    {"exe": "WIZARDS", "ida_name_before": "X", "moo2_name": "Y", "status": "rejected"}]
+        functions = {"Remap_Draw": ("WZD@1", "2016A")}
+        self.assertEqual(mn.accepted_candidates("WIZARDS", accepted, functions, wl),
+                         [("Remap_Draw", "DGAS_", "accepted list (Jim)")])
+        self.assertEqual(mn.accepted_candidates("MAGIC", accepted, functions, wl), [])
+        m = [{"key": "WZD@1", "moo2_symbol": "Remap_Draw_", "evidence": "same name"},
+             {"key": "WZD@2", "moo2_symbol": "Other_", "evidence": "same name"}]
+        m, r = mn.displace_by_accepted("WIZARDS", m, [], accepted, functions, wl)
+        self.assertEqual([x["key"] for x in m], ["WZD@2"])
+        self.assertEqual(r[0]["confidence"], "review: replaced by accepted")
+
 
 if __name__ == "__main__":
     unittest.main()

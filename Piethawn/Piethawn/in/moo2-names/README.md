@@ -24,17 +24,19 @@ The goal is one name for a routine through the games that carry it, MoO1 to MoM 
 - `<EXE>.moo2-names.review.tsv`: the rest, for review. Not applied.
 - `lineage-accepted.tsv`: the reviewed descendant pairs, kept by the name-sync session (one row per exe, IDA name
   before the rename, MoO2 name; `status` `accepted` or `proposed`). The build reads it: an `accepted` row's pair is
-  applied like a MATCH row. A pair the LINEAGE tests did not propose is applied too, flagged `lineage-not-proposed`.
+  applied like a MATCH row, and any MATCH row that gives the same function another routine moves to review. The
+  LINEAGE tests run on accepted pairs too; one they don't pass is applied all the same, flagged
+  `lineage-not-proposed`, with the tests' results in its evidence.
 
 | EXE | MATCH rows (same + rename) | LINEAGE rows (accepted) | review rows |
 |---|---|---|---|
 | ORION2 | 5421 (5035 + 386) | - | 34 |
-| WIZARDS | 235 (218 + 17) | 10 (2) | 196 |
+| WIZARDS | 236 (217 + 19) | 11 (4) | 198 |
 | MAGIC | 237 (222 + 15) | 6 (0) | 38 |
 | ORION | 160 (151 + 9) | 2 (2) | 11 |
 | STARMAP | 160 (151 + 9) | 2 (2) | 11 |
 
-The MATCH counts include the 2 accepted LINEAGE rows in WIZARDS, ORION and STARMAP. Built 2026-12-07 while ReMoM's
+The MATCH counts include the accepted LINEAGE rows (WIZARDS 4, ORION 2, STARMAP 2). Built 2026-12-08 while ReMoM's
 working tree held another session's uncommitted edits (the mesh reads ReMoM's tree as it is); rebuild once they are
 committed.
 
@@ -95,17 +97,23 @@ library routine. `function_mesh/moo2_lineage.py` proposes a pair from the code a
 - **Candidates**:
   - review rows that point at a WLIBS routine: a same name that fails the MATCH checks, ReMoM's counterparts rows
     (its `¿ ?` guesses included, as supporting evidence), call-graph proposals, moo1_130 gold pairs;
+  - the pairs in `lineage-accepted.tsv`, and for MoO1 the pairs carried through MoM (below): tested like the rest,
+    so the evidence says whether the tests agree with the person;
   - call position: when a paired function and its MoO2 partner each have exactly one callee not yet paired (compiler
     runtime left out), those two callees are a candidate.
 - **All three tests must hold**:
   1. **Library**: the MoO2 routine is WLIBS code; the function's definition is library code (MoM: its ReMoM file is
-     under `MoX/`; MoO1: its moo1_130 file is under `src/engine/`); and that file's MATCH rows point into the
-     routine's module, or the file has none yet.
+     under `MoX/`; MoO1: its moo1_130 file is under `src/engine/`). The evidence also says whether that file's
+     MATCH rows point into the routine's module (`none in ANIMATE`). Until 2026-12-08 that was a condition. It isn't
+     now, because a library file's routines can land in different modules of the later game: moo1_130's
+     `PALUPLD.ASM` is one assembled module in MoO1 and MoM, but its `Palette_Tint_Upload` is MoO2's `Tint_Palette` in
+     `palstore.asm` and its `Pic_Load_Palette` is MoO2's `Set_Animation_Palette` in `animate.c`. Dropping it changed
+     no WIZARDS or MAGIC result at the time.
   2. **Calls**: callers and callees of both, mapped through the pairs, share at least one routine at Jaccard ≥ 0.5.
      Other candidates count as provisional pairs; a candidate that fails drops out and the rest are re-tested until
      nothing changes, since descendants support each other.
-  3. **Shape**, from the two disassemblies (`in/<EXE>.asm` or `in/moo1/<EXE>.asm`, and `ORION2.asm`): both have a loop or neither, both test
-     something or neither, and they make a comparable number of calls (both none, or within one or half).
+  3. **Shape**, from the two disassemblies (`in/<EXE>.asm` or `in/moo1/<EXE>.asm`, and `ORION2.asm`): both have
+     a loop or neither, both test something or neither, and they make a comparable number of calls (both none, or within one or half).
 - **One-to-one**: a function or routine in two passing candidates leaves both in review.
 
 The evidence column gives each test's result and where the candidate came from. Example (WIZARDS):
@@ -115,10 +123,12 @@ the call position under `Load_Palette_From_Animation` → `Draw_Palette`).
 
 - **MoO1** runs the same tests on `in/moo1/ORION.asm` / `STARMAP.asm` (IDA exports of the named 1.3 IDBs,
   2026-12-07). Besides, a MoO1 engine function (`src/engine/`) that moo1_130's gold pairs (SAME) with a MoM function
-  in a LINEAGE pair gets that pair as LINEAGE too. So far the tests propose nothing for MoO1: its review rows are all
-  analogues, and the two accepted palette pairs fail. `Pic_Load_Palette` → `Set_Animation_Palette` fails the library
-  test, because `src/engine/PALUPLD.ASM` pairs only with MoO2's palstore module (MoO2 split that file). Then
-  `Pic_Apply_Palette` → `Draw_Palette` fails the calls test, because its one shared neighbour is that palette pair.
+  in a LINEAGE pair gets that pair as LINEAGE too. MoO1's review rows are all analogues, so its candidates so far
+  are the accepted pairs: `Pic_Load_Palette` → `Set_Animation_Palette` (calls 1/2 through `Draw_Palette`) and
+  `Pic_Apply_Palette` → `Draw_Palette` (calls 1/1 through `Set_Animation_Palette`) pass all three tests, in ORION
+  and STARMAP. The tests can't find these on their own yet: none of MoO1's routines that call `Pic_Load_Palette`
+  (`Draw_Pic_Frame`, `Draw_Pic_Clipped`, `Anim_EMS_Next_Frame`) is paired, and MoO2's `Draw_Picture_To_Bitmap` no
+  longer calls the palette loader.
 
 ## Review reasons
 
@@ -133,6 +143,8 @@ the call position under `Load_Palette_From_Animation` → `Draw_Palette`).
   candidate for LINEAGE.
 - A review row that was a LINEAGE candidate and failed a test says which in its evidence (`lineage test failed
   (shape): ...`).
+- `replaced by accepted`: a MATCH row for a function that `lineage-accepted.tsv` pairs with another routine (WIZARDS
+  `Remap_Draw`: the same-name MATCH to MoO2 `Remap_Draw` gave way to the accepted `Draw_Glassed_Animated_Sprite`).
 - `check failed`: the name matches, but the mesh level, `calls_agree` or a library-name collision says no.
 - `not one-to-one`: several functions point at one routine, or the name is taken. ReMoM points variants at the routine
   they were copied from (`Clipped_Fill` → `Fill`, `City_Screen_Allocate_First_Block` → `Allocate_First_Block`). That
@@ -151,8 +163,8 @@ the call position under `Load_Palette_From_Animation` → `Draw_Palette`).
 - `moo2-routine-twice`: several functions point at the routine.
 - `compiler-runtime` (ORION2): Watcom runtime.
 - `p6-create` (MoO1): see above.
-- `lineage-not-proposed`: an accepted pair the LINEAGE tests did not propose (for MoO1, every one so far; see
-  "What LINEAGE means").
+- `lineage-not-proposed`: an accepted pair the LINEAGE tests did not pass; its evidence says which test failed
+  (WIZARDS `FLIC_Draw_Frame` and `Remap_Draw`: calls 0/0 and 0/1, the frame drawers' neighbours are not paired).
 
 ## MoM.moo2-verified-c.tsv
 

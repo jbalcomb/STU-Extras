@@ -120,7 +120,8 @@ WIZARDS	WZD@012778	1FD78	Set_Page_On	MATCH	WZD s028p01	MoX/src/Video.c	653	F:\WL
 WIZARDS	WZD@01278A	1FD8A	Set_Page_Off	MATCH	WZD s028p02	MoX/src/Video.c	670	F:\WLIBS\video\video.c	Set_Page_Off	recovered	8c13d5d	src/WLIBS/video/video.c	282
 WIZARDS	WZD@01291A	1FF1A	Copy_Off_To_Back	MATCH	WZD s028p08	MoX/src/Video.c	843	F:\WLIBS\video\video.c	Copy_Off_To_Back	recovered	8c13d5d	src/WLIBS/video/video.c	314
 WIZARDS	WZD@01295D	1FF5D	Copy_Back_To_Off	MATCH	WZD s028p09	MoX/src/Video.c	862	F:\WLIBS\video\video.c	Copy_Back_To_Off	recovered	8c13d5d	src/WLIBS/video/video.c	323
-WIZARDS	WZD@012B6A	2016A	Remap_Draw	MATCH	WZD s029p02	MoX/src/FLIC_Draw.c	292	F:\WLIBS\animate\animate.c	Remap_Draw	recovered	8c13d5d	src/WLIBS/animate/animate.c	1142
+WIZARDS	WZD@012A6A	2006A	FLIC_Draw_Frame	LINEAGE accepted	WZD s029p01	MoX/src/FLIC_Draw.c	155	F:\WLIBS\animate\animate.c	Draw_No_Glassed_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/animate.c	460
+WIZARDS	WZD@012B6A	2016A	Remap_Draw	LINEAGE accepted	WZD s029p02	MoX/src/FLIC_Draw.c	292	F:\WLIBS\animate\animate.c	Draw_Glassed_Animated_Sprite	recovered	8c13d5d	src/WLIBS/animate/animate.c	548
 WIZARDS	WZD@01312F	2072F	Copy_Bitmap_To_Bitmap	MATCH	WZD s030p01	MoX/src/FLIC_Draw.c	425	F:\WLIBS\animate\bitmap.c	Copy_Bitmap_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	387
 WIZARDS	WZD@0131FA	207FA	Shear_Bitmap_Y	MATCH	WZD s030p03	MoX/src/FLIC_Draw.c	511	F:\WLIBS\animate\bitmap.c	Shear_Bitmap_Y	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	154
 WIZARDS	WZD@0133FD	209FD	Shear_Array_Bitmap_Y	MATCH	WZD s030p04	MoX/src/FLIC_Draw.c	661	F:\WLIBS\animate\bitmap.c	Shear_Array_Bitmap_Y	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	204
@@ -235,7 +236,6 @@ WIZARDS	WZD@024A57	32057	Stop_All_Sounds__STUB	MATCH	WZD s038p06	MoX/src/SOUND.c
 WIZARDS	WZD@024AEF	320EF	Stop_Music__STUB	MATCH	WZD s038p08	MoX/src/SOUND.c	1030	F:\WLIBS\sound\sound.c	Stop_Music	recovered	8c13d5d	src/WLIBS/sound/sound.c	842
 WIZARDS	WZD@024B6C	3216C	Audio_Uninit__STUB	MATCH	WZD s038p09	MoX/src/SOUND.c	1086	F:\WLIBS\sound\sound.c	Audio_Uninit	recovered	8c13d5d	src/WLIBS/sound/sound.c	381
 WIZARDS	WZD@00D80A	1AE0A	Get_Current_Normal_Color	LINEAGE	WZD s017p54	MoX/src/Fonts.c	1713	E:\WLIBS\fonts\fonts.c	Get_Current_Font_Color	recovered	8c13d5d	src/WLIBS/fonts/fonts.c	1029
-WIZARDS	WZD@015C35	23235	Draw_File_Animation	LINEAGE	WZD s030p36	MoX/src/FLIC_Draw.c	2787	F:\WLIBS\animate\file_ani.c	Draw_File_Animation	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	141
 WIZARDS	WZD@017494	24A94	Mask_Bitmap_Pixels_Inverse	LINEAGE	WZD s033p11	MoX/src/FLIC_Draw.c	4203	animate\shear.asm	Mask_Bitmap_Pixels_Inverse	none			
 WIZARDS	WZD@018E4F	2644F	Draw_Mouse_Off_Page_	LINEAGE	WZD s035p40	MoX/src/Mouse.c	860	mouse\mouse2.asm	Draw_Mouse_Off_Page_Buffer	none			
 WIZARDS	WZD@01C3FF	299FF	Input_Box_Popup	LINEAGE	WZD s036p31	MoX/src/Input.c	2939	F:\WLIBS\fields\fields.c	Input_String	recovered	8c13d5d	src/WLIBS/fields/fields.c	1945
@@ -273,6 +273,7 @@ WIZARDS	WZD@00F733	1CD33	NX_VGA_CreateHues	review: check failed	WZD s020p14	MoX/
 WIZARDS	WZD@00FFA8	1D5A8	Random	review: check failed	WZD s022p08	MoX/src/random.c	328	F:\WLIBS\special\random.c	Random	recovered	8c13d5d	src/WLIBS/special/random.c	54
 WIZARDS	WZD@0102E1	1D8E1	Swap_Short	review: sources disagree	WZD s022p20	MoX/src/Util.c	554	F:\WLIBS\memory\strings.c	Swap	recovered	8c13d5d	src/WLIBS/memory/strings.c	69
 WIZARDS	WZD@011317	1E917	Screen_Picture_Capture	review: check failed	WZD s024p07	MoX/src/capture.c	339	F:\WLIBS\flicplay\capture.c	Screen_Flic_Capture	recovered	8c13d5d	src/WLIBS/flicplay/capture.c	361
+WIZARDS	WZD@012B6A	2016A	Remap_Draw	review: replaced by accepted	WZD s029p02	MoX/src/FLIC_Draw.c	292	F:\WLIBS\animate\animate.c	Remap_Draw	recovered	8c13d5d	src/WLIBS/animate/animate.c	1142
 WIZARDS	WZD@013913	20F13	Draw	review: check failed	WZD s030p11	MoX/src/FLIC_Draw.c	969	F:\WLIBS\animate\animate.c	Draw	recovered	8c13d5d	src/WLIBS/animate/animate.c	210
 WIZARDS	WZD@013BBB	211BB	Draw_Picture_To_Bitmap	review: check failed	WZD s030p13	MoX/src/FLIC_Draw.c	1188	F:\WLIBS\animate\bitmap.c	Draw_Picture_To_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1388
 WIZARDS	WZD@013D2C	2132C	Set_Animation_Frame	review: sources disagree	WZD s030p14	MoX/src/FLIC_Draw.c	1266	F:\WLIBS\animate\animate.c	Set_Animation_Frame	recovered	8c13d5d	src/WLIBS/animate/animate.c	1035
@@ -284,6 +285,7 @@ WIZARDS	WZD@015438	22A38	Clipped_Copy_Bitmap	review: sources disagree	WZD s030p2
 WIZARDS	WZD@015438	22A38	Clipped_Copy_Bitmap	review: block comment	WZD s030p26	MoX/src/FLIC_Draw.c	2261	animate\draw.asm	Draw_Bitmap_Sprite	none			
 WIZARDS	WZD@015438	22A38	Clipped_Copy_Bitmap	review: sources disagree	WZD s030p26	MoX/src/FLIC_Draw.c	2261	F:\WLIBS\animate\bitmap.c	Mask_Out_Bitmap_With_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1089
 WIZARDS	WZD@015708	22D08	Transparent_Color_Range	review: ReMoM guess	WZD s030p28	MoX/src/FLIC_Draw.c	2512	F:\WLIBS\animate\bitmap.c	Mask_Out_Colors	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	1278
+WIZARDS	WZD@015C35	23235	Draw_File_Animation	review: check failed	WZD s030p36	MoX/src/FLIC_Draw.c	2787	F:\WLIBS\animate\file_ani.c	Draw_File_Animation	recovered	8c13d5d	src/WLIBS/animate/file_ani.c	141
 WIZARDS	WZD@015FEC	235EC	Outline_Bitmap_Pixels	review: sources disagree	WZD s030p42	MoX/src/FLIC_Draw.c	2964	F:\WLIBS\animate\bitmap.c	Outline_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	624
 WIZARDS	WZD@015FEC	235EC	Outline_Bitmap_Pixels	review: sources disagree	WZD s030p42	MoX/src/FLIC_Draw.c	2964	animate\shear.asm	Outline_Bitmap_Pixels	none			
 WIZARDS	WZD@0160C6	236C6	Outline_Bitmap_Pixels_No_Glass	review: sources disagree	WZD s030p43	MoX/src/FLIC_Draw.c	3066	F:\WLIBS\animate\bitmap.c	Outline_Bitmap	recovered	8c13d5d	src/WLIBS/animate/bitmap.c	624

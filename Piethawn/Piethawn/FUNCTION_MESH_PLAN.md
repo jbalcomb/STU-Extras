@@ -654,3 +654,21 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
   ida55_clean_export.py now refuses an output whose name differs only in case from a file already there.
 - J:\STU_DASM\IDA55_MOO2131\ORION2.idb is now the P6 database from C: (sha256 55a3f8a4...); the older one is kept
   beside it as ORION2-pre-p6.idb.
+
+## LINEAGE: library test and accepted pairs (2026-12-08)
+
+- Library test: the module agreement (the function's file's MATCH rows point into R's module) is now evidence, not a
+  condition. moo1_130's PALUPLD.ASM is one assembled module in MoO1 and MoM (its routines share 22 code-segment
+  words), but its Palette_Tint_Upload is MoO2's Tint_Palette (palstore.asm) and its Pic_Load_Palette is MoO2's
+  Set_Animation_Palette (animate.c). Tried on a scratch run first: no WIZARDS or MAGIC result changed.
+- The accepted list (and, for MoO1, the pairs carried through MoM) are LINEAGE candidates now, so the tests run on
+  them; a failing accepted pair is still applied, flagged lineage-not-proposed, with the failed test in its evidence.
+  A MATCH row that an accepted pair gives another routine moves to review ("review: replaced by accepted").
+- Results: ORION / STARMAP Pic_Load_Palette -> Set_Animation_Palette (calls 1/2) and Pic_Apply_Palette ->
+  Draw_Palette (1/1) pass all three tests. The name-sync session's two new WIZARDS pairs fail the calls test
+  (FLIC_Draw_Frame -> Draw_No_Glassed_Animated_Sprite 0/0, Remap_Draw -> Draw_Glassed_Animated_Sprite 0/1). With
+  Remap_Draw provisionally on Draw_Glassed_Animated_Sprite, WIZARDS Draw_File_Animation -> Draw_File_Animation drops
+  from LINEAGE to review (calls 1/3): MoO2's Draw_File_Animation calls the glassed drawer directly, MoM's reaches
+  Remap_Draw through Draw_File_Animation_Frame_ASM, which is unpaired.
+- MoO1 still proposes nothing on its own: the MoO1 callers of Pic_Load_Palette (Draw_Pic_Frame, Draw_Pic_Clipped,
+  Anim_EMS_Next_Frame) are unpaired. Pairing MoO1's frame drawers is the next step for MoO1 proposals.
