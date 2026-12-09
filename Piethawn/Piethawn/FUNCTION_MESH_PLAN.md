@@ -534,7 +534,7 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
 ## ReMoM's MoO2 comments become a table (2026-11-29)
 
 - ReMoM is removing its `// MoO2  Module:` source comments: same-name ones are dropped, the rest move to
-  ReMoM doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv (function, moo2_module, remom_file, comment). moo2_names.py
+  ReMoM doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv (since 2026-12-08: STU-Extras\SimTex_Styles\doc\) (function, moo2_module, remom_file, comment). moo2_names.py
   now reads that table (`remom_counterparts`, `read_fwv`) plus every ReMoM function whose own name is a MoO2 code
   routine; the procedure id comes from the mesh's ReMoM marker edge (file + name). The source-comment reader is gone.
 - A table row whose comment came from a `/* */` block is review only (`review: block comment`): Clipped_Copy_Bitmap's

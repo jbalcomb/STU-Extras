@@ -75,7 +75,9 @@ def resolve_symbol(syms: List[Dict], name: str, module: str) -> List[Dict]:
 
 
 
-REMOM_COUNTERPARTS = Path("doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv")
+# moved out of ReMoM (doc/@SimTex_Style/) into STU-Extras\SimTex_Styles, 2026-12-08; remom_file stays relative to
+# the ReMoM root
+REMOM_COUNTERPARTS = ROOT.parents[1] / "SimTex_Styles" / "doc" / "SimTex-MoO2-Counterparts.fwv"
 BLOCK_COMMENT = " (from a block comment)"
 GUESS = " (ReMoM's guess: ¿ ?)"
 
@@ -96,7 +98,7 @@ def read_fwv(path: Path) -> List[Dict[str, str]]:
 
 def remom_counterparts(root: Path, edges: Path, syms: List[Dict]) -> List[Tuple[str, str, str, str]]:
     """ReMoM's own MoO2 identifications: (procedure id, MoO2 name, MoO2 module, where) for
-      - every row of ReMoM's doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv, one per original
+      - every row of SimTex_Styles' doc/SimTex-MoO2-Counterparts.fwv, one per original
         "// MoO2  Module: <m>  <Name>()" comment line, keyed by procedure id (the table's id, moo2_name and
         moo2_module columns; rows with id or name "-" are skipped, a "?" after the name marks a guess, which is
         skipped, and the same (id, name) from a .c and a .h copy is kept once), and
@@ -105,7 +107,7 @@ def remom_counterparts(root: Path, edges: Path, syms: List[Dict]) -> List[Tuple[
         mesh's marker edge gives that ReMoM definition (file + name).
     """
     out, seen, tabled = [], set(), set()
-    for row in read_fwv(root / REMOM_COUNTERPARTS):
+    for row in read_fwv(REMOM_COUNTERPARTS):
         rid, name, c = row["id"], row["moo2_name"], row["comment"]
         if rid == "-" or name == "-":
             continue

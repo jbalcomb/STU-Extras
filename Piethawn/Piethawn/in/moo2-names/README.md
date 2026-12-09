@@ -77,7 +77,7 @@ committed.
   - the mesh puts the MoM function at MATCH: its mom131 source compiles to exactly these bytes;
   - it is tied to exactly one WLIBS routine, in one of two ways:
     - its name is that routine's C name, or
-    - ReMoM names it: a row of ReMoM's `doc/@SimTex_Style/SimTex-MoO2-Counterparts.fwv` (one row per
+    - ReMoM names it: a row of `SimTex_Styles/doc/SimTex-MoO2-Counterparts.fwv` (in ReMoM's `doc/@SimTex_Style/` until 2026-12-08) (one row per
       `// MoO2  Module:` comment line ReMoM removed from its source, keyed by procedure id), or, for an id with no
       table row, the ReMoM function's own name is the MoO2 routine's (id from the mesh's ReMoM definition);
   - at least half of `calls_agree` holds;
