@@ -1,0 +1,250 @@
+# Name ledger: schema
+
+The agreed schema, 2026-12-10. Written by the Piethawn name-sync session (MoO2_Debug) from SimTex_Styles' draft
+(`doc/Ledger-Schema-Proposal.md`, 2026-12-09), checked against Piethawn's code and the IDA folders. Changes from the
+draft are listed at the end.
+
+The ledger is the one record of what every routine in Master of Orion 1, Master of Magic and Master of Orion 2 is
+called, and why. At the cutover it replaces ReMoM as the source of names for SimTex's routines: the apply step
+writes its names into every target, and the drift check reports any target that disagrees. Until the cutover,
+nothing reads it, and ReMoM's names stay canonical (ReMoM's rule of 2026-11-26).
+
+ReMoM is not frozen. Only the names of SimTex's routines come from the ledger. ReMoM's own code (platform layer,
+helpers, anything not in the original EXEs) is outside it.
+
+## Name authority
+
+Highest first:
+
+1. **Compiler runtime library**: the name in the compiler's own code (Borland C++ 3.1 for MoM and MoO1, Watcom for
+   MoO2). Piethawn Part 0 (`run_library_names.py`, `run_lib_match.py`).
+2. **MoO2 debug symbols**: ORION2's own routines, and every MoM / MoO1 routine joined to one by an accepted `same`
+   or `descendant` pair.
+3. **SimTex_Styles' decision**: everything else.
+
+ReMoM's names, drake178's IDA labels and other projects' names carry no authority. A tier 3 name that happens to
+equal an old name is still SimTex_Styles' decision; nobody records or credits the coincidence.
+
+## Files
+
+All in `C:\STU\devel\STU-Extras\SimTex_Styles\ledger\`.
+
+| File | One row per | Written by |
+|---|---|---|
+| `routines.tsv` | routine | Piethawn (generated) |
+| `releases.tsv` | routine in a release | Piethawn (generated) |
+| `pairs.tsv` | pair of routines | Piethawn proposes; Jim and SimTex_Styles review |
+| `names.tsv` | name given to a routine | tiers 1-2: Piethawn (generated); tier 3: SimTex_Styles (by hand) |
+
+### Format
+
+- Tab-separated, UTF-8 without a BOM, header row first, no comment lines.
+- LF line ends in the repository (`.gitattributes`: `SimTex_Styles/ledger/*.tsv text eol=lf`). Readers accept
+  CRLF too.
+- A cell never holds a tab or a line break. An empty cell means "none" (no `-`).
+- Rows are sorted by their key columns, so a rebuild gives a small diff.
+- Dates are `YYYY-MM-DD`, the day the row was decided. Never a file's modification time.
+- Hex addresses are uppercase, without `0x`, zero-padded to 6 digits (`014B30`).
+
+### Keys
+
+- **Game**: `MOO1`, `MOM`, `MOO2`, in release order. Star Lords is left out until it has a database.
+- **EXE**: the file name without `.EXE`, uppercase: `ORION`, `STARMAP` (MoO1); `WIZARDS`, `MAGIC`, `ITEMMAKE`
+  (MoM); `ORION2` (MoO2).
+- **Routine**: `<GAME>.<EXE>.<ref_addr>`, e.g. `MOM.WIZARDS.012B6A`. `ref_addr` is the routine's start in its
+  game's reference database, as that database's linear address:
+
+  | Game | Reference database | Address |
+  |---|---|---|
+  | MOM | official 1.31: `J:\STU_DASM\IDA55_MOM131\{WIZARDS,MAGIC,ITEMMAKE}.idb` (WIZARDS.EXE md5 `4123a5e1...`, MAGIC.EXE `aabf5c93...`) | IDA linear, load image at `10000`. The named `C:\STU_DASM\IDA55_MOM131` databases have the same addresses (their WIZARDS.EXE has a 4-byte gameplay patch). |
+  | MOO1 | official 1.3: `J:\STU_DASM\IDA55_MOO1130_official\{ORION,STARMAP}.idb` | IDA linear, load image at `10000`. The named `IDA55_MOO1130` databases (C: and J:) loaded at paragraph 0: their addresses are `+10000` here. Part E halts if any segment moves by anything else. Piethawn's `in/moo2-names/{ORION,STARMAP}*` tables still use paragraph-0 addresses; the ledger build converts them. |
+  | MOO2 | 1.31: `C:\STU_DASM\IDA55_MOO2131\ORION2.idb`, the database P6 named (swapped in 2026-12-02; export `Piethawn/in/moo2/ORION2.idb.ida55-functions.json`) | LE linear. `J:\STU_DASM\IDA55_MOO2131\ORION2.idb` is an older, pre-P6 database: not used. |
+
+  A routine never changes its key. If its start was wrong (IDA split or joined functions), the old row is withdrawn
+  (`status` in routines.tsv) and a new routine is added; rows elsewhere that name the old key are moved by hand.
+- **Release**: the database folder name. For `IDA55_MOO2131` that is the C: folder (above); every other release is
+  in `J:\STU_DASM`.
+
+  | Game | Releases (oldest first) | Origin |
+  |---|---|---|
+  | MOO1 | `IDA55_MOO1_1993-09-10`, `IDA55_MOO1_1993-09-27`, `IDA55_MOO1_1993-10-08`, `IDA55_MOO1120`, `IDA55_MOO1130_official` | SimTex |
+  | MOM | `IDA55_MOMDEM`, `IDA55_MOM100`, `IDA55_MOM101`, `IDA55_MOM110`, `IDA55_MOM120`, `IDA55_MOM130`, `IDA55_MOM131` | SimTex |
+  | MOM | `IDA55_MOM140n`, `IDA55_MOM15000`, `IDA55_MOM15100`, `IDA55_MOM15203`, `IDA55_MOM16000` | community patches (not SimTex code changes) |
+  | MOO2 | `IDA55_MOO2110`, `IDA55_MOO2120`, `IDA55_MOO2130`, `IDA55_MOO2131`, `IDA55_MOO2131D` | SimTex |
+
+Only routines (functions) are in the ledger. Labels (Borland heap labels, MoO2 symbols inside a function: assembly
+labels, `___begtext`, constant tables in code) and data are left out for now.
+
+### routines.tsv
+
+Generated from the reference databases' exports. Piethawn rebuilds it; nobody edits it by hand.
+
+| Column | Contents |
+|---|---|
+| `routine` | key |
+| `game`, `exe` | as in the key |
+| `ref_addr`, `ref_end` | start and end (exclusive) in the reference database |
+| `segment` | the IDA segment there (`seg000`, `ovr087`; ORION2: the LE object) |
+| `file_offset` | where the routine's code starts in the reference EXE |
+| `kind` | `code`, or `library` (compiler runtime, Part 0) |
+| `symbol` | MOO2 only: the Watcom linker symbol from the debug info (`main_`, `Update_Fields_`). The apply step renders ORION2 names from it. |
+| `moo2_module` | MOO2 only: the module the debug info gives (`F:\WLIBS\animate\animate.c`) |
+| `remom_id` | MOM only: the ReMoM procedure id, normalized like the counterparts table (`WZD o140p03`, `MGC s14p01`). A cross-reference that lets the apply step find the routine in ReMoM's C; never a key. |
+| `mesh_key` | the function mesh's key (`WZD@007530`) |
+| `status` | `active` or `withdrawn` |
+| `note` | why a routine was withdrawn, and which routine replaced it |
+
+### releases.tsv
+
+Where each routine is in each release. Generated from Piethawn's release maps (`out/release-maps/`: Part D for MoM,
+Part E for MoO1) and, for MoO2, from each version's own debug symbols (Part F: the same symbol in the same module is
+the same routine; no matching). The reference release has a row too.
+
+| Column | Contents |
+|---|---|
+| `routine` | key |
+| `release` | release folder |
+| `exe` | the EXE in that release (the MoM demo has only `MAGIC`, holding code from both 1.31 programs) |
+| `addr` | start in that release's database |
+| `how` | `reference`; MoM / MoO1: the release map's match (`address`, `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`); MoO2: `symbol` |
+| `code` | compared with the reference: `same`, `operands-differ`, `relocations`, `changed` |
+| `similarity` | for `changed`, as the release map gives it |
+
+A routine with no row for a release is not placed there (new later, or rewritten).
+
+### pairs.tsv (final)
+
+Two routines that are one routine in different EXEs or games. A name given to one goes to the other through an
+accepted `same` or `descendant` pair.
+
+| Column | Contents |
+|---|---|
+| `a`, `b` | the two routines. `a` is the earlier: by game (MOO1, MOM, MOO2), then by EXE in the order above, then by address. |
+| `kind` | `same`: the same code, apart from the compiler. `descendant`: the same SimTex library routine, changed in the later game (same job, same place in the call graph; module agreement is evidence, not a condition). `analogue`: written separately for the same job; a cross-reference only, never carries a name. |
+| `status` | `proposed`, `accepted` or `rejected` |
+| `source` | where the pair came from: `mesh MATCH`, `moo2_lineage`, `counterparts <id>` (the counterparts table), `orion_mom_match` (MoO1-MoM byte matches), `same definition` (one mom131 definition linked into several MoM EXEs; ORION/STARMAP likewise), `hand` |
+| `evidence` | why: the tests' results, the code facts. A `¿ ... ?` from the counterparts table is quoted word for word. |
+| `reviewer` | `Jim`, `SimTex_Styles`, or `rule`; empty while `proposed` |
+| `date` | the day of the review; while `proposed`, the day it was proposed |
+
+Rules:
+- A `same` pair proven by code (mesh MATCH, MoO1-MoM byte match, one definition linked into several EXEs) is
+  `accepted`, reviewer `rule`.
+- A `descendant` pair is applied only once a person accepts it.
+- Piethawn's rebuild never rewrites a reviewed row (one whose `reviewer` is set): its `status`, `reviewer`, `date`
+  and `evidence` stay as they are. It only adds new proposals and refreshes the `evidence` of rows still `proposed`.
+- A rejected pair stays in the file, so it is not proposed again.
+- An `analogue` pair is recorded for reference; its status says whether a person agrees it is an analogue.
+
+### names.tsv (final)
+
+| Column | Contents |
+|---|---|
+| `routine` | key |
+| `name` | the name as C (or assembly) source writes it: `Set_Animation_Palette`, `isascii`, `main`. Not a linker form: no Watcom `_` suffix, no Borland `_` prefix, no `__MODULE`. The apply step renders those per target. |
+| `tier` | `1`, `2` or `3` |
+| `source` | tier 1: `<library> <module>` (`CM.LIB ABS`, `C0M.OBJ c0.ASM`). Tier 2: `ORION2 symbol <linker symbol>`. Tier 3: `SimTex_Styles`. |
+| `reason` | why this name. Tier 3: required (the routine's job, the evidence for SimTex's style, the counterparts weighed). Tiers 1-2: may be empty; the source says it. |
+| `date` | the day it was decided |
+
+- Tier 2 rows are only on MOO2 routines. A MoM or MoO1 routine gets a MoO2 name through its group (below), not
+  through a row of its own.
+- At most one row per routine. Git is the history: a changed name replaces its row.
+- Piethawn's rebuild rewrites the tier 1 and tier 2 rows and never touches tier 3 rows. SimTex_Styles writes only
+  tier 3 rows.
+
+## How a routine's name is resolved
+
+1. The routine's **group**: the routine and every routine joined to it through accepted `same` and `descendant`
+   pairs (followed transitively).
+2. The group's name is the name of its highest tier (1 before 2 before 3) among the rows on its routines.
+3. A routine whose group has no name has no ledger name. The apply step leaves it as it is in each target, and the
+   drift check lists it: that list is SimTex_Styles' work list.
+
+A tier 3 row may sit on any routine of a group (usually the MoM one); it names every member. Name it once per group.
+
+## Ledger check
+
+Run before every commit to `ledger/`, and by the apply step. Errors stop the apply.
+
+Errors:
+- a file breaks the format (wrong header, wrong column count, unsorted, duplicate key);
+- a row names a routine not in routines.tsv, or a withdrawn one;
+- a pair whose `a` is not earlier than `b`, or with an unknown kind, status or reviewer;
+- a group with two routines in one EXE (MoM variants copied from one routine, `Clipped_Fill` from `Fill`, are not
+  pairs);
+- two names of the same tier in one group;
+- a tier 3 row with an empty reason;
+- one rendered name on two routines of one EXE.
+
+Warnings:
+- a tier 3 row in a group that also has a tier 1 or 2 name (usually a pair accepted after the tier 3 decision). The
+  higher tier wins; SimTex_Styles removes the row.
+- a `proposed` pair older than 30 days;
+- a MoM routine with no `remom_id` (the apply step can't reach it in ReMoM's C).
+
+## Apply step and drift check (Piethawn)
+
+Neither exists yet; Piethawn writes both. The apply step resolves every name and writes it into each target in that
+target's form, through the existing parts' machinery where there is one (work copy, export and check, swap):
+
+| Target | Form | Machinery today |
+|---|---|---|
+| ReMoM C (`MoM/`, `MoX/`), by `remom_id` | C name | new |
+| MoM: named 1.31 (C:), official 1.31 + every release + demo (J:), ITEMMAKE | C name | Parts A, B (input replaced), D |
+| mom131-bridge, mom131-source-map | C name | Part C |
+| MoO1: named 1.3 (C: and J:), official 1.3, older releases | C name | Part E |
+| ORION2: 1.31 (P6) and every release | the Watcom symbol from `routines.symbol` | Part F, P6 |
+| moo1_130, moo2-source | rename lists for their owners; nothing written there | project name maps |
+| the function mesh's name inputs | C name | |
+
+A C name that several MoO2 modules define (a static) is rendered with its module, as Piethawn does now:
+- ORION2 databases: `<symbol>__<MODULE>`, P6's form (`Update_Fields___COLBLDG`); where IDA already has its own
+  disambiguated name, that name is kept.
+- Borland databases and C: `<name>__<module stem>`, on every routine whose group carries that MoO2 name.
+
+The drift check compares every target with the resolved names, writes nothing, and lists:
+- every difference;
+- every routine with no ledger name.
+
+A difference in ReMoM is not reverted. Piethawn keeps the names it last applied to each target, so it can tell a
+stale name (the ledger changed) from a ReMoM edit (ReMoM changed). A ReMoM edit is reported as a proposed name
+change: it is accepted into the ledger (and then applied everywhere) or rejected.
+
+## Moving in what exists
+
+| Now | Into the ledger |
+|---|---|
+| `Piethawn/in/library-names/*.library-names.tsv`, `*.lib-match.tsv` | tier 1 rows |
+| ORION2's debug symbols (`in/moo2/ORION2.debug-names.tsv`, the P6 export) | MOO2 routines with `symbol`, tier 2 rows |
+| `Piethawn/in/moo2-names/<EXE>.moo2-names.tsv` MATCH rows | `same` pairs, accepted by `rule` |
+| `Piethawn/in/moo2-names/lineage-accepted.tsv` | `descendant` pairs with its status, reviewer, date and evidence, word for word. Retired once pairs.tsv holds them. |
+| `<EXE>.moo2-names.lineage.tsv` rows still `LINEAGE` | `descendant` pairs, `proposed` |
+| `<EXE>.moo2-names.review.tsv` `analogue` rows | `analogue` pairs, `proposed` |
+| `SimTex_Styles/doc/SimTex-MoO2-Counterparts.fwv` | proposed pairs only, source `counterparts <id>`, its `¿ ?` text word for word. The table stays hand-kept in `doc/`. Known error: WZD s029p02 is `Draw_Glassed_Animated_Sprite`, not `Remap_Draw` (already the accepted pair). |
+| moo1_130 `re/orion_mom_match.tsv` (`C:\STU\devel\moo1_130`; MoO1-MoM byte matches, used as code facts only) | `same` pairs, accepted by `rule` |
+| `SimTex_Styles/doc/SimTex-Name-Renames-Proposed.fwv`, `SimTex-Name-Change-List.md` | nothing directly: input for SimTex_Styles' tier 3 decisions |
+| ReMoM's and drake178's names | nothing. Archived outside the live repos. |
+
+## Order of work
+
+1. Piethawn: routines.tsv and releases.tsv, the tier 1-2 rows of names.tsv, pairs.tsv; the ledger check.
+2. SimTex_Styles: review the proposed pairs; write tier 3 rows.
+3. Piethawn: the drift check against every target, nothing written; Jim reviews the differences.
+4. Cutover (Jim decides when): the apply step replaces Part B's direction (ReMoM → IDA).
+
+## Changes from the draft
+
+- The six open decisions are taken as drafted, except:
+  - a tier 3 row in a group with a tier 1-2 name is a **warning**, not an error (the higher tier wins). Pairs get
+    accepted after tier 3 decisions, and that shouldn't block the apply.
+  - `same` by rule also covers MoO1 ORION/STARMAP and the MoO1-MoM byte matches.
+- MoO2 reference: C:'s P6 `ORION2.idb`. J:'s `IDA55_MOO2131\ORION2.idb` is pre-P6.
+- `routines.tsv` gets `symbol` (MOO2), which the ORION2 apply renders from.
+- Tier 2 rows only on MOO2 routines; the `pair <a> <b>` source is gone (the group carries the name).
+- `__MODULE` forms differ by target: `<symbol>__<MODULE>` in ORION2 databases, `<name>__<module stem>` elsewhere.
+- A pair's `reviewer` is empty while it's proposed; the rebuild leaves every row with a reviewer as it is. That rule is
+  new: today `lineage-accepted.tsv` is hand-kept and nothing rewrites it.
+- The release table, with the community patches (1.40n-1.60.00) marked as not SimTex's.
+- LF line endings need a `.gitattributes` line (this repository has `core.autocrlf true`).
+- ReMoM drift is reported as a proposal, not reverted (Jim, 2026-12-08).
