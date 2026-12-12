@@ -115,4 +115,18 @@ OPEN ITEMS
 3. The 385 proposals in SimTex-Name-Renames-Proposed.fwv and SimTex-Name-Change-List.md predate the ledger plan; they
    are input for tier-3 decisions, not decisions themselves. SimTex-Name-Change-List.md reports 40 bottom-group names
    "missing a row".
+4. Tier-3 work (2026-12-11). Work list: tools/simtex_tier3_worklist.py -> doc/SimTex-Tier3-Worklist.{fwv,md}, every
+   routine of MoO1/MoM/MoO2 without a tier-1/2 name. Decisions go in doc/SimTex-Tier3-Decisions.tsv (until ledger/
+   exists), notes in doc/SimTex-Tier3-Notes.tsv. Method per batch: read the asm; decode each part of Jim's IDB name
+   and keep what it says; age/authorship (MoO1 match, Starlords = the May 1993 Microsoft C build in C:\STU_DASM\_SL,
+   release presence); closest SimTex family in the MoO2 debug symbols; weigh alternatives; small batches, shown to Jim.
+   Done: the file layer and LBX loader (12 decisions): gf* -> f<op>_global_file (stdio stand-ins on one global handle,
+   SimTex's NETMOX.C split), lbx_* kept (SimTex's own asm DOS layer, in Starlords; checked against Microsoft C 6.0's
+   run-time, Duncan's Advanced MS-DOS Programming and the MS-DOS Encyclopedia: not modelled on any),
+   LBX_Get_Entry_Data -> Open_Farload_Entry. seg010 loader = farload.c descendants (18 pairs accepted by us in
+   Piethawn in/moo2-names/lineage-accepted.tsv). Next: EMS seg012-013, ovr093.
+5. Empty routines: no invented names, a note each. tools/simtex_empty_routines.py -> doc/SimTex-Empty-Routines.tsv;
+   tools/simtex_empty_routines_doc.py -> notes + STU-Extras/doc/EMPTY_ROUTINES.md (shared). SimTex releases only:
+   Insecticide (1.40n) and the community patches (1.50-1.60) say nothing about an empty routine. Per-game docs
+   handed to ReMoM, moo1_130, moo2-source.
 ```
