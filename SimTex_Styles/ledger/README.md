@@ -175,7 +175,8 @@ Errors:
   pairs);
 - two names of the same tier in one group;
 - a tier 3 row with an empty reason;
-- one rendered name on two routines of one EXE.
+- one rendered name on two routines of one namespace, after rendering. A namespace is one EXE, except ReMoM's C,
+  where WIZARDS and MAGIC are one (see "ReMoM's C: one namespace" below).
 
 Warnings:
 - a tier 3 row in a group that also has a tier 1 or 2 name (usually a pair accepted after the tier 3 decision). The
@@ -202,6 +203,19 @@ A C name that several MoO2 modules define (a static) is rendered with its module
 - ORION2 databases: `<symbol>__<MODULE>`, P6's form (`Update_Fields___COLBLDG`); where IDA already has its own
   disambiguated name, that name is kept.
 - Borland databases and C: `<name>__<module stem>`, on every routine whose group carries that MoO2 name.
+
+**ReMoM's C: one namespace.** ReMoM links WIZARDS and MAGIC into one program, so a name can be used only once
+across both. In the ledger the two EXEs stay separate, and each routine keeps its plain name (SimTex's name). The
+`_MGC` suffix is a ReMoM rendering, never part of a ledger name. The apply step renders ReMoM names like this:
+- A WIZARDS routine and a MAGIC routine in one group are one C function: the plain name.
+- A WIZARDS routine and a MAGIC routine in different groups that resolve to the same name: the WIZARDS one keeps the
+  plain name, the MAGIC one gets `<name>_MGC` (ReMoM's convention today, e.g. `Play_Standard_Click_MGC`, MGC s1p02;
+  `Add_Comma_Or_And_MGC`, MGC o50p35).
+- A name used in MAGIC only: the plain name.
+- `__MODULE` goes first, then `_MGC`: `<name>__<module stem>_MGC`.
+
+The IDBs, mom131-bridge and mom131-source-map build each EXE on its own, so they use the plain name in both.
+SimTex_Styles writes plain names in names.tsv and never `_MGC`.
 
 The drift check compares every target with the resolved names, writes nothing, and lists:
 - every difference;
