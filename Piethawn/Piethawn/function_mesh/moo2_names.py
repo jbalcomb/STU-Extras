@@ -44,6 +44,11 @@ from function_mesh.p6_plan import module_stem  # noqa: E402
 OUT = ROOT / "in" / "moo2-names"
 CONVS: Dict = {}                                 # binary code -> its IDA address converter (ida_index)
 GOLD = Path("C:/STU/devel/moo1_130/re/xmatch/gold.tsv")
+# moo1_130's ORION <-> MoM byte matches, by address (2026-12-11): gold.tsv pairs by name and misses a pair whose
+# names differ, or that it never lists (ORION LBX_Load)
+ORION_MOM_MATCH = Path("C:/STU/devel/moo1_130/re/orion_mom_match.tsv")
+ORION_MOM_HOW = ("exact", "fuzzy", "callgraph")       # "position" and "unmatched" are not evidence enough
+_ORION_MOM_PAIRS: List[Dict] = []                     # built on the ORION pass, reused for STARMAP (same names)
 OR2_ASM = Path("C:/STU_DASM/IDA55_MOO2131/ORION2.asm")
 COLUMNS = ["ida_start", "current_name", "moo2_name", "moo2_module", "evidence", "confidence",
            "action", "moo2_symbol", "remom_id", "calls_agree", "flags", "key"]
@@ -622,6 +627,9 @@ def moo1_rows(code: str, registry: Dict, wl: List[Dict], gold: List[Dict], mom_m
     main = list(main_by_key.values())
 
     # MoO1 <-> MoM (moo1_130 binary / hand pairs) whose MoM side is a MATCH row with another name
+    if code == "ORI":
+        _ORION_MOM_PAIRS[:] = orion_mom_pairs(current, by_off)
+    gold = gold + _ORION_MOM_PAIRS
     game = "moo1"
     names_here = {cur: off for off, (cur, _) in current.items()}
     for g in gold:
@@ -778,6 +786,37 @@ def apply_accepted(exe: str, lin: List[Dict], accepted: List[Dict], applied: Set
         lin.append(row)
         out.append(dict(row))
         applied.add(k)
+    return out
+
+
+def orion_mom_pairs(current: Dict, by_off: Dict) -> List[Dict]:
+    """moo1_130's ORION <-> MoM byte matches (re/orion_mom_match.tsv: `orion` seg:off in the 0x1000-based frame,
+    `mom` "WIZARDS 1584:000a"), as gold.tsv-style SAME rows by name: the moo1 source name at the ORION address, the
+    MoM IDB name at the MoM address."""
+    if not ORION_MOM_MATCH.is_file():
+        return []
+    m1_at = {}
+    for off, (cur, _) in current.items():
+        fn = by_off.get(off)
+        if fn and fn.get("linear"):
+            m1_at[int(fn["linear"], 16)] = cur
+    mom_at = {}
+    for exe in ("WIZARDS", "MAGIC"):
+        d = json.loads((ROOT / "in" / f"{exe}.idb.ida55-functions.json").read_text(encoding="utf-8"))
+        mom_at[exe] = {int(f["start_linear"], 16): f["name"] for f in d["functions"] if f.get("start_linear")}
+    out = []
+    for row in mesh.read_tsv(ORION_MOM_MATCH):
+        if row.get("how") not in ORION_MOM_HOW or not row.get("mom"):
+            continue
+        seg, o = (int(v, 16) for v in row["orion"].split(":"))
+        exe, mseg_off = row["mom"].split()
+        mseg, mo = (int(v, 16) for v in mseg_off.split(":"))
+        m1 = m1_at.get(seg * 16 + o - 0x10000)            # the named 1.3 IDB is at paragraph 0
+        mm = mom_at.get(exe, {}).get(mseg * 16 + mo)
+        if m1 and mm:
+            out.append({"game_a": "moo1", "name_a": m1, "game_b": "mom", "name_b": mm, "verdict": "SAME",
+                        "source": f"orion_mom_match {row['how']} {row.get('ratio', '')} (ORION {row['orion']})",
+                        "note": ""})
     return out
 
 
