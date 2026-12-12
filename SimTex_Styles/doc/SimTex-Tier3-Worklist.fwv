@@ -11,6 +11,9 @@ decided  MOM.WIZARDS.016A18   gfread                                            
 decided  MOM.WIZARDS.016A47   gfwrite                                                       WZD_s11p03   GFile_Write                                        fwrite_global_file               fwrite_global_file                                                                                                                                                                                                                                                                                                                                                                                                                                                   The asm: fwrite(ptr, size, n, fp) with fp unused: writes size*n bytes from a far buffer with 40h to the global handle. All five work on one global DOS handle (dseg word_45088) and none takes a handle: the g in the IDB names gfopen..gfclose is 'global'. Stdio stand-ins: stdio's argument lists, DOS's raw result, no error handling or policy. Callers: Load_SAVE_GAM/Save_SAVE_GAM, Combat_Cache_Read/Write, Play_Sound, the click files, load_global_timbre (MAGIC the same less the combat cache), so the qualifier is the global handle, not one file. In MoO1 1.3 ORION at 15e2 (moo1_130 re/orion_mom_match.tsv: open, seek, close exact; read callgraph, write position), so older than the MoM team; SimTex code by its use in SimTex's save code (Jim, 2026-12-11; the AIL check skipped). MoO2's SimTex LBX loader (F:\WLIBS\lbx\farload.c) does the same with one global FILE* named farload_fptr and the open file's name in farload_file_name (lower case), calling Watcom's fopen_/fread_/fseek_/fclose_ on it: SimTex's own record of a loader-wide global file pointer. Name: SimTex's own split in MoO2 NETMOX.C: stdio stand-ins are the stdio name + _<file> in lower case (fseek_modem_file, fgetc_modem_file, fread_modem_file, fwrite_modem_file: stdio arguments, dispatch to stdio or a memory buffer, no error handling), while game-level operations with policy are Verb_Noun (Open_Modem_File, Close_Modem_File, Write_Modem_File: set up the one global _secret_modem_file, call Mox_Update, exit with _modem_disk_error). These are the first kind; _global_file keeps the shared handle. Weighed: Verb_File after WLIBS dos\dos.c (Open_File etc., the first draft) loses the global and is the policy-level form; ReMoM's GFile_* (CamelCase, §3.2). Caveat: NETMOX.C is MoO2-era, these go back to MoO1. Origin: in every SimTex release of MoO1 (1993-09-10 on) and MoM (1.00-1.31; WIZARDS, MAGIC and ITEMMAKE), but not in the May 1993 Starlords preview, the Microsoft C build: written for the move to Borland C++, after the lbx_ file layer. Their argument lists are ANSI stdio's (fopen/fread/fwrite/fseek/fclose), common to Microsoft C and Borland; they are not modelled on Microsoft C's own DOS layer (_dos_open etc.: handle first, through a pointer, 0 or a DOS error code; pcjs.org mspl13 clibref). Not from the period books either: Ray Duncan's Advanced MS-DOS Programming (pcjs.org mspl13 advdos; ch. 8 and the INT 21h reference read in full) and The MS-DOS Encyclopedia (section II art. 7) give only inline assembly and one non-C-callable seek helper (setptr), no C-callable file wrappers; nothing there passes the handle last, returns -1 for success, reads to segment:0 or parses a mode string. The shared idioms are DOS's own: 3D00h read-only open, the 4202h seek-to-end for a file's length (Duncan's 42h entry), and a single global handle (Duncan's DUMP.ASM fhandle).
 decided  MOM.WIZARDS.016A76   gfseek                                                        WZD_s11p04   GFile_Seek                                         fseek_global_file                fseek_global_file                                                                                                                                                                                                                                                                                                                                                                                                                                                    The asm: fseek(fp, offset, whence) with fp unused: 42h on the global handle. All five work on one global DOS handle (dseg word_45088) and none takes a handle: the g in the IDB names gfopen..gfclose is 'global'. Stdio stand-ins: stdio's argument lists, DOS's raw result, no error handling or policy. Callers: Load_SAVE_GAM/Save_SAVE_GAM, Combat_Cache_Read/Write, Play_Sound, the click files, load_global_timbre (MAGIC the same less the combat cache), so the qualifier is the global handle, not one file. In MoO1 1.3 ORION at 15e2 (moo1_130 re/orion_mom_match.tsv: open, seek, close exact; read callgraph, write position), so older than the MoM team; SimTex code by its use in SimTex's save code (Jim, 2026-12-11; the AIL check skipped). MoO2's SimTex LBX loader (F:\WLIBS\lbx\farload.c) does the same with one global FILE* named farload_fptr and the open file's name in farload_file_name (lower case), calling Watcom's fopen_/fread_/fseek_/fclose_ on it: SimTex's own record of a loader-wide global file pointer. Name: SimTex's own split in MoO2 NETMOX.C: stdio stand-ins are the stdio name + _<file> in lower case (fseek_modem_file, fgetc_modem_file, fread_modem_file, fwrite_modem_file: stdio arguments, dispatch to stdio or a memory buffer, no error handling), while game-level operations with policy are Verb_Noun (Open_Modem_File, Close_Modem_File, Write_Modem_File: set up the one global _secret_modem_file, call Mox_Update, exit with _modem_disk_error). These are the first kind; _global_file keeps the shared handle. Weighed: Verb_File after WLIBS dos\dos.c (Open_File etc., the first draft) loses the global and is the policy-level form; ReMoM's GFile_* (CamelCase, §3.2). Caveat: NETMOX.C is MoO2-era, these go back to MoO1. Origin: in every SimTex release of MoO1 (1993-09-10 on) and MoM (1.00-1.31; WIZARDS, MAGIC and ITEMMAKE), but not in the May 1993 Starlords preview, the Microsoft C build: written for the move to Borland C++, after the lbx_ file layer. Their argument lists are ANSI stdio's (fopen/fread/fwrite/fseek/fclose), common to Microsoft C and Borland; they are not modelled on Microsoft C's own DOS layer (_dos_open etc.: handle first, through a pointer, 0 or a DOS error code; pcjs.org mspl13 clibref). Not from the period books either: Ray Duncan's Advanced MS-DOS Programming (pcjs.org mspl13 advdos; ch. 8 and the INT 21h reference read in full) and The MS-DOS Encyclopedia (section II art. 7) give only inline assembly and one non-C-callable seek helper (setptr), no C-callable file wrappers; nothing there passes the handle last, returns -1 for success, reads to segment:0 or parses a mode string. The shared idioms are DOS's own: 3D00h read-only open, the 4202h seek-to-end for a file's length (Duncan's 42h entry), and a single global handle (Duncan's DUMP.ASM fhandle).
 decided  MOM.WIZARDS.016A8C   gfclose                                                       WZD_s11p05   GFile_Close                                        fclose_global_file               fclose_global_file                                                                                                                                                                                                                                                                                                                                                                                                                                                   The asm: fclose(fp) with fp unused: 3Eh on the global handle. All five work on one global DOS handle (dseg word_45088) and none takes a handle: the g in the IDB names gfopen..gfclose is 'global'. Stdio stand-ins: stdio's argument lists, DOS's raw result, no error handling or policy. Callers: Load_SAVE_GAM/Save_SAVE_GAM, Combat_Cache_Read/Write, Play_Sound, the click files, load_global_timbre (MAGIC the same less the combat cache), so the qualifier is the global handle, not one file. In MoO1 1.3 ORION at 15e2 (moo1_130 re/orion_mom_match.tsv: open, seek, close exact; read callgraph, write position), so older than the MoM team; SimTex code by its use in SimTex's save code (Jim, 2026-12-11; the AIL check skipped). MoO2's SimTex LBX loader (F:\WLIBS\lbx\farload.c) does the same with one global FILE* named farload_fptr and the open file's name in farload_file_name (lower case), calling Watcom's fopen_/fread_/fseek_/fclose_ on it: SimTex's own record of a loader-wide global file pointer. Name: SimTex's own split in MoO2 NETMOX.C: stdio stand-ins are the stdio name + _<file> in lower case (fseek_modem_file, fgetc_modem_file, fread_modem_file, fwrite_modem_file: stdio arguments, dispatch to stdio or a memory buffer, no error handling), while game-level operations with policy are Verb_Noun (Open_Modem_File, Close_Modem_File, Write_Modem_File: set up the one global _secret_modem_file, call Mox_Update, exit with _modem_disk_error). These are the first kind; _global_file keeps the shared handle. Weighed: Verb_File after WLIBS dos\dos.c (Open_File etc., the first draft) loses the global and is the policy-level form; ReMoM's GFile_* (CamelCase, §3.2). Caveat: NETMOX.C is MoO2-era, these go back to MoO1. Origin: in every SimTex release of MoO1 (1993-09-10 on) and MoM (1.00-1.31; WIZARDS, MAGIC and ITEMMAKE), but not in the May 1993 Starlords preview, the Microsoft C build: written for the move to Borland C++, after the lbx_ file layer. Their argument lists are ANSI stdio's (fopen/fread/fwrite/fseek/fclose), common to Microsoft C and Borland; they are not modelled on Microsoft C's own DOS layer (_dos_open etc.: handle first, through a pointer, 0 or a DOS error code; pcjs.org mspl13 clibref). Not from the period books either: Ray Duncan's Advanced MS-DOS Programming (pcjs.org mspl13 advdos; ch. 8 and the INT 21h reference read in full) and The MS-DOS Encyclopedia (section II art. 7) give only inline assembly and one non-C-callable seek helper (setptr), no C-callable file wrappers; nothing there passes the handle last, returns -1 for success, reads to segment:0 or parses a mode string. The shared idioms are DOS's own: 3D00h read-only open, the 4202h seek-to-end for a file's length (Duncan's 42h entry), and a single global handle (Duncan's DUMP.ASM fhandle).
+decided  MOM.WIZARDS.0D6D0D   Selection_Box                                                 WZD_o149p07  Selection_Box                                      Selection_Box                    Selection_Box                                                                                                                                                                                                                                                                                                                                                                                                                                                        The asm: (item_count, list, multi_page, title): saves the screen, loads the box pictures, calls Selection_Box_Dimensions, clears the fields and adds a button field per item (plus hidden fields for the paging arrows when multi_page), assigns Selection_Box_Draw as the auto function, runs Get_Input until an item is chosen, restores the screen and returns the chosen item's index. A pick-one-from-a-list box; callers Advisor_Screen, Cast_Raise_Dead, Cast_Animate_Dead, Cast_Spell_Ward, Combat_Cast_Spell_With_Caster, Select_Hero_To_Ressurect, TaxCollector_Window. Kept the IDB name: it is already SimTex's form for a routine that runs a box and returns the answer, <What>_Box (MoO2 Generic_Replacement_Box, Message_Box, Confirmation_Box, Warning_Box, Text_Box, Weapons_Replacement_Box), and Selection is SimTex's word for choosing (MoO2 Colony_Selection_Popup, Race_Selection_Screen, Draw_Current_Selection). SimTex's own family shape is MoO2 DESBOX.C: Generic_Replacement_Box (runs the box: calls Generic_Replacement_Box_Dimensions, Clear_Fields, adds its fields, Assign_Auto_Function(Draw_Generic_Replacement_Box), Get_Input), Draw_Generic_Replacement_Box (its auto function) and Generic_Replacement_Box_Dimensions; MoM's three routines have the same parts in the same roles (Selection_Box_Dimensions decided the same day). Age: WIZARDS ovr149 only; not in MoO1; no MoO2 counterpart. Weighed: ..._Popup (MoO2 uses Popup for the MAINPUPS map popups; Box is its word for these modal list/message boxes); MAGIC's UU_GUI_ListSelect_Dlg (another project's name and marker). MAGIC 04DB4D is the same routine (1252 bytes; differences at data/call offsets): a same-pair for Piethawn.
+decided  MOM.WIZARDS.0D71F1   Selection_Box_Draw                                            WZD_o149p08  Selection_Box_Draw                                 Draw_Selection_Box               Draw_Selection_Box                                                                                                                                                                                                                                                                                                                                                                                                                                                   The asm: no arguments; Selection_Box's auto function: draws the frame and item pictures (Clipped_Draw, Set_Animation_Frame) at the corners Selection_Box_Dimensions stored, prints the title (Print_Centered) and the items (Print), with the item under the mouse highlighted (Scan_Input), in windows (Set_Window/Reset_Window). Name: Draw_ + the box's name, as MoO2's Draw_Generic_Replacement_Box for Generic_Replacement_Box (also Draw_Weapons_Replacement_Box, Draw_Special_Systems_Replacement_Box, GENDRAW Draw_Confirm_Box): verb first (§3.3). SimTex's own family shape is MoO2 DESBOX.C: Generic_Replacement_Box (runs the box: calls Generic_Replacement_Box_Dimensions, Clear_Fields, adds its fields, Assign_Auto_Function(Draw_Generic_Replacement_Box), Get_Input), Draw_Generic_Replacement_Box (its auto function) and Generic_Replacement_Box_Dimensions; MoM's three routines have the same parts in the same roles (Selection_Box_Dimensions decided the same day). Weighed: keeping the IDB's Selection_Box_Draw (keeps the family stem but puts the verb last, which SimTex's box draw routines do not); MAGIC's UU_GUI_DrawListSelector. MAGIC 04E031 is the same routine (1824 bytes; differences at data/call offsets): a same-pair for Piethawn.
+decided  MOM.WIZARDS.0D7911   Selection_Box_Coords                                          WZD_o149p09  Selection_Box_Coords                               Selection_Box_Dimensions         Selection_Box_Dimensions                                                                                                                                                                                                                                                                                                                                                                                                                                             The asm: (rows, list, title): counts the list's strings (to the empty one), takes the widest item (plus the marker picture's width when the box has one) or the title if wider, adds the frame pictures' widths and heights (rows * the item picture's height + top + bottom), and centres the box on the 320x200 screen, storing left, top, right and bottom in four globals; it draws nothing. Only caller: Selection_Box (once, before it builds the fields; Selection_Box_Draw is its auto function), which seven routines use (Advisor_Screen, Cast_Raise_Dead, Cast_Animate_Dead, Cast_Spell_Ward, Combat_Cast_Spell_With_Caster, Select_Hero_To_Ressurect, TaxCollector_Window). Kept: the IDB name's family stem Selection_Box and that it is that box's geometry. Age: WIZARDS ovr149, not in MoO1 (no orion_mom_match row) and with no MoO2 counterpart (Piethawn's Print_String_Fields pair rejected 2026-12-11: that prints fields). Name: SimTex's own word for exactly this job is _Dimensions after the box's name: MoO2 DESBOX.C has the family Generic_Replacement_Box / Generic_Replacement_Box_Choices / Generic_Replacement_Box_Dimensions, and Generic_Replacement_Box_Dimensions sets the box's size and centres it on the 640-wide screen into globals, as this does on 320; also Moveable_Box_Dimensions (left, top, right, bottom), Special_System_Replacement_Box_Dimensions, Get_Planet_Info_Box_Dimensions. No Set_ or Get_: the global-setting DESBOX one has none. Weighed: keeping _Coords (Coords in MoO2 names is a point's x/y: Get_Star_Draw_Coords, Get_Multiple_Missile_Coords, Convert_Coords); Set_Selection_Box_Dimensions (Set_Fleet_Movement_Box_Dimensions has it, but the closer DESBOX family does not); MAGIC's UU_GUI_SetListSelBounds (another project's name and marker). MAGIC 04E751 is the same routine (275 bytes, differences only at data offsets): a same-pair for Piethawn.
 noted    MOM.MAGIC.01363A     Play_Standard_Click_MGC                                       MGC_s1p02    Play_Standard_Click_MGC                            Play_Standard_Click                                                                           note: MAGIC's Play_Standard_Click: empty in MAGIC (no click sound there); not matched (the release name sync placed no routine of that name) in demo; empty in 100-131; called by Load_Screen, Warning_Message; see ReMoM/doc/MoM-Empty-Routines.md; STU-Extras/doc/EMPTY_ROUTINES.md
 noted    MOM.MAGIC.013E94     Load_TERRSTAT                                                 MGC_s1p07                                                                                                                                                     note: the TERRSTAT loader; empty in demo; has code in 100-131; called by _main; see ReMoM/doc/MoM-Empty-Routines.md; STU-Extras/doc/EMPTY_ROUTINES.md
 noted    MOM.MAGIC.043568     CRP_Empty_Dialog_Fn2                                          MGC_o50p36   MGC_s001p12_empty_function                                                                                                                       note: not matched (the release name sync placed no routine of that name) in demo; empty in 100-131; no reference in code (perhaps a callback stored in data); see ReMoM/doc/MoM-Empty-Routines.md; STU-Extras/doc/EMPTY_ROUTINES.md
@@ -179,18 +182,9 @@ todo     MOM.MAGIC.014E6F     lbx_lof
 todo     MOM.MAGIC.014E98     lbx_read_sgmt
 todo     MOM.MAGIC.014EC5     lbx_read_ofst
 todo     MOM.MAGIC.014EED     String_Copy_Far
-todo     MOM.MAGIC.014F26     LBX_Load                                                      MGC_s10p01   LBX_Load                                           LBX_Load
-todo     MOM.MAGIC.014F42     LBX_Reload                                                    MGC_s10p02   LBX_Reload
-todo     MOM.MAGIC.014F5F     LBX_Reload_Next                                               MGC_s10p03   LBX_Reload_Next
-todo     MOM.MAGIC.014F7C     LBX_Load_Data
-todo     MOM.MAGIC.014F9E     LBX_Reload_Data
-todo     MOM.MAGIC.014FC1     LBX_Reload_Next_Data
 todo     MOM.MAGIC.014FE4     UU_LBXE_LoadSingle2
 todo     MOM.MAGIC.015001     UU_LBXE_LoadReplace2
 todo     MOM.MAGIC.01501F     UU_LBXE_LoadAppend2
-todo     MOM.MAGIC.01503D     LBX_Load_Entry                                                MGC_s10p10   LBX_Load_Entry
-todo     MOM.MAGIC.015453     LBX_Load_Library_Data
-todo     MOM.MAGIC.01591B     LBX_Load_Data_Static
 todo     MOM.MAGIC.015C4A     LBX_Get_Entry_Data
 todo     MOM.MAGIC.016035     File_Name_Base
 todo     MOM.MAGIC.016072     RAM_Set_Minimum
@@ -275,10 +269,8 @@ todo     MOM.MAGIC.0198AE     Clipped_Print_Integer_Right
 todo     MOM.MAGIC.0198E4     Clipped_Print_Long_Right
 todo     MOM.MAGIC.019D78     Set_Color_Set
 todo     MOM.MAGIC.019E6E     DBG_Disp_PSTR
-todo     MOM.MAGIC.019ECC     ST_PSTR
 todo     MOM.MAGIC.01A0DC     Clipped_Print
 todo     MOM.MAGIC.01A3AF     Clipped_Print_Character
-todo     MOM.MAGIC.01A4E6     Get_Current_Normal_Color
 todo     MOM.MAGIC.01A525     String_Copy_Far_To_Near
 todo     MOM.MAGIC.01AA40     Print_To_Bitmap_Far
 todo     MOM.MAGIC.01AA6E     UU_Print_Right_To_Bitmap_Far
@@ -388,7 +380,6 @@ todo     MOM.MAGIC.0248CB     Restore_Mouse_On_Page
 todo     MOM.MAGIC.0249EF     UU_VGA_RestoreToFrame3
 todo     MOM.MAGIC.024A74     Draw_Mouse_On_Page
 todo     MOM.MAGIC.024AC0     Draw_Mouse_On_Page_
-todo     MOM.MAGIC.024B91     Draw_Mouse_Off_Page_
 todo     MOM.MAGIC.024C66     UU_GUI_ClearClickBuffer
 todo     MOM.MAGIC.024C84     UU_GUI_ClickBuffReset
 todo     MOM.MAGIC.024C8B     UU_GUI_SetClickBuffVar1
@@ -413,9 +404,6 @@ todo     MOM.MAGIC.026B67     Get_Next_Field_In_Direction                       
 todo     MOM.MAGIC.027913     Center_Emulated_Pointer_On_Field                              MGC_s34p24   Center_Emulated_Pointer_On_Field
 todo     MOM.MAGIC.027C6D     Read_Character
 todo     MOM.MAGIC.027E4B     Process_Direction_Key                                         MGC_s34p30   Process_Direction_Key
-todo     MOM.MAGIC.028141     Input_Box_Popup
-todo     MOM.MAGIC.028583     Setup_Input_Box_Popup
-todo     MOM.MAGIC.028963     Draw_Input_Box_Popup
 todo     MOM.MAGIC.028F19     Add_Continuous_String_Input_Field
 todo     MOM.MAGIC.02907C     Decrement_Field_Height__NIU
 todo     MOM.MAGIC.029409     Add_Picture_Field
@@ -931,18 +919,9 @@ todo     MOM.WIZARDS.015543   UU_combine_32                                     
 todo     MOM.WIZARDS.015572   UU_LBX_Alloc_Free                                             WZD_s8p18
 todo     MOM.WIZARDS.015593   Allocation_Error                                              WZD_s8p19    Allocation_Error
 todo     MOM.WIZARDS.015811   String_Copy_Far                                               WZD_s9p07    String_Copy_Far
-todo     MOM.WIZARDS.01584A   LBX_Load                                                      WZD_s10p01
-todo     MOM.WIZARDS.015866   LBX_Reload                                                    WZD_s10p02
-todo     MOM.WIZARDS.015883   LBX_Reload_Next                                               WZD_s10p03
-todo     MOM.WIZARDS.0158A0   LBX_Load_Data                                                 WZD_s10p04   LBX_Load_Data
-todo     MOM.WIZARDS.0158C2   LBX_Reload_Data                                               WZD_s10p05   LBX_Reload_Data
-todo     MOM.WIZARDS.0158E5   LBX_Reload_Next_Data                                          WZD_s10p06   LBX_Reload_Next_Data
 todo     MOM.WIZARDS.015908   UU_LBXE_LoadSingle2
 todo     MOM.WIZARDS.015925   UU_LBXE_LoadReplace2
 todo     MOM.WIZARDS.015943   UU_LBXE_LoadAppend2
-todo     MOM.WIZARDS.015961   LBX_Load_Entry                                                WZD_s10p10
-todo     MOM.WIZARDS.015D77   LBX_Load_Library_Data                                         WZD_s10p11   LBX_Load_Library_Data
-todo     MOM.WIZARDS.01623F   LBX_Load_Data_Static                                          WZD_s10p12   LBX_Load_Data_Static
 todo     MOM.WIZARDS.016959   File_Name_Base                                                WZD_s10p16   File_Name_Base
 todo     MOM.WIZARDS.016996   RAM_Set_Minimum                                               WZD_s10p17   RAM_Set_Minimum                                    RAM_Set_Minimum
 todo     MOM.WIZARDS.016A9C   EMM_DetectDevice                                              WZD_s12p01   EMM_DetectDevice                                   EMM_Detect_Device
@@ -1021,10 +1000,8 @@ todo     MOM.WIZARDS.01A1D2   Clipped_Print_Integer_Right                       
 todo     MOM.WIZARDS.01A208   Clipped_Print_Long_Right                                      WZD_s17p33   Clipped_Print_Long_Right
 todo     MOM.WIZARDS.01A69C   Set_Color_Set                                                 WZD_s17p42   Set_Color_Set
 todo     MOM.WIZARDS.01A792   DBG_Disp_PSTR                                                 WZD_s17p44   DBG_Disp_PSTR
-todo     MOM.WIZARDS.01A7F0   ST_PSTR                                                       WZD_s17p46   ST_PSTR
 todo     MOM.WIZARDS.01AA00   Clipped_Print                                                 WZD_s17p50   Clipped_Print                                      Clipped_Print
 todo     MOM.WIZARDS.01ACD3   Clipped_Print_Character                                       WZD_s17p52   Clipped_Print_Character
-todo     MOM.WIZARDS.01AE0A   Get_Current_Normal_Color                                      WZD_s17p54   Get_Current_Normal_Color
 todo     MOM.WIZARDS.01AE49   String_Copy_Far_To_Near                                       WZD_s17p57   String_Copy_Far_To_Near
 todo     MOM.WIZARDS.01B364   Print_To_Bitmap_Far                                           WZD_s17p66   Print_To_Bitmap_Far
 todo     MOM.WIZARDS.01B392   UU_Print_Right_To_Bitmap_Far                                  WZD_s17p67   Print_Right_To_Bitmap_Far
@@ -1140,7 +1117,6 @@ todo     MOM.WIZARDS.0247B8   EMM_MapNextIMGPages2                              
 todo     MOM.WIZARDS.0247E3   Draw_Picture_ASM                                              WZD_s33p05   Draw_Picture_ASM
 todo     MOM.WIZARDS.02489F   Remap_Draw_Picture_ASM                                        WZD_s33p06   Remap_Draw_Picture_ASM
 todo     MOM.WIZARDS.024A1E   UU_LBX_IMG_GetIntensity                                       WZD_s33p10   Get_Picture_Color_Intensities                      Get_Picture_Color_Intensities
-todo     MOM.WIZARDS.024A94   Mask_Bitmap_Pixels_Inverse                                    WZD_s33p11   Mask_Bitmap_Pixels_Inverse
 todo     MOM.WIZARDS.024ADF   Clear_Memory_Far                                              WZD_s33p12   Clear_Memory_Far
 todo     MOM.WIZARDS.024E67   Inverse_Gray_Scale_Bitmap                                     WZD_s33p17   Inverse_Gray_Scale_Bitmap
 todo     MOM.WIZARDS.024EED   DUPE_Inverse_Gray_Scale_Bitmap                                WZD_s33p18   DUPE_Inverse_Gray_Scale_Bitmap                     Inverse_Gray_Scale_Bitmap2
@@ -1157,7 +1133,6 @@ todo     MOM.WIZARDS.026189   Restore_Mouse_On_Page                             
 todo     MOM.WIZARDS.0262AD   UU_VGA_RestoreToFrame3                                        WZD_s35p36   Restore_Mouse_Back_Page                            Restore_Mouse_Back_Page
 todo     MOM.WIZARDS.026332   Draw_Mouse_On_Page                                            WZD_s35p37   Draw_Mouse_On_Page
 todo     MOM.WIZARDS.02637E   Draw_Mouse_On_Page_                                           WZD_s35p39   Draw_Mouse_On_Page_
-todo     MOM.WIZARDS.02644F   Draw_Mouse_Off_Page_                                          WZD_s35p40   Draw_Mouse_Off_Page_
 todo     MOM.WIZARDS.026524   UU_GUI_ClearClickBuffer                                       WZD_s35p41
 todo     MOM.WIZARDS.026542   UU_GUI_ClickBuffReset                                         WZD_s35p42   Rewind_Click_Playback
 todo     MOM.WIZARDS.026549   UU_GUI_SetClickBuffVar1                                       WZD_s35p43   Activate_Click_Buffer
@@ -1182,9 +1157,6 @@ todo     MOM.WIZARDS.028425   Get_Next_Field_In_Direction                       
 todo     MOM.WIZARDS.0291D1   Center_Emulated_Pointer_On_Field                              WZD_s36p24
 todo     MOM.WIZARDS.02952B   Read_Character                                                WZD_s36p27   Read_Character
 todo     MOM.WIZARDS.029709   Process_Direction_Key                                         WZD_s36p30
-todo     MOM.WIZARDS.0299FF   Input_Box_Popup                                               WZD_s36p31   Input_Box_Popup
-todo     MOM.WIZARDS.029E41   Setup_Input_Box_Popup                                         WZD_s36p32   Setup_Input_Box_Popup
-todo     MOM.WIZARDS.02A221   Draw_Input_Box_Popup                                          WZD_s36p33   Draw_Input_Box_Popup
 todo     MOM.WIZARDS.02A7D7   Add_Continuous_String_Input_Field                             WZD_s36p35   Add_Continuous_String_Input_Field
 todo     MOM.WIZARDS.02A93A   Decrement_Field_Height__NIU                                   WZD_s36p36   Decrement_Field_Height
 todo     MOM.WIZARDS.02ACC7   Add_Picture_Field                                             WZD_s36p39   Add_Picture_Field
@@ -2825,9 +2797,6 @@ todo     MOM.WIZARDS.0D6A92   Warn1                                             
 todo     MOM.WIZARDS.0D6AA6   Warn0                                                         WZD_o149p04  Warn0                                              Warning_Box0
 todo     MOM.WIZARDS.0D6ABA   Warn                                                          WZD_o149p05  Warn
 todo     MOM.WIZARDS.0D6BC2   Warn_Draw                                                     WZD_o149p06  Warn_Draw                                          Draw_Warning_Box
-todo     MOM.WIZARDS.0D6D0D   Selection_Box                                                 WZD_o149p07  Selection_Box
-todo     MOM.WIZARDS.0D71F1   Selection_Box_Draw                                            WZD_o149p08  Selection_Box_Draw
-todo     MOM.WIZARDS.0D7911   Selection_Box_Coords                                          WZD_o149p09  Selection_Box_Coords
 todo     MOM.WIZARDS.0D7A24   Notify_Load                                                   WZD_o149p10  Notify_Load                                        Load_Notification_Pictures
 todo     MOM.WIZARDS.0D7BB4   Notify1                                                       WZD_o149p11  Notify1                                            Notification_Box1
 todo     MOM.WIZARDS.0D7DD7   Notify1_Draw                                                  WZD_o149p12  Notify1_Draw                                       Draw_Notification_Box1
@@ -3206,18 +3175,11 @@ todo     MOO1.ORION.014D9F    DOS_File_Length
 todo     MOO1.ORION.014DC8    DOS_Read_To_Segment
 todo     MOO1.ORION.014DF5    DOS_Read_Near
 todo     MOO1.ORION.014E1D    far_strcpy
-todo     MOO1.ORION.014E56    LBX_Load
-todo     MOO1.ORION.014E72    LBX_Reload
-todo     MOO1.ORION.014E8F    LBX_Reload_Next
-todo     MOO1.ORION.014EAC    LBX_Load_Records
 todo     MOO1.ORION.014ECE    LBX_Reload_Records
 todo     MOO1.ORION.014EF1    LBX_Reload_Next_Records
 todo     MOO1.ORION.014F14    LBX_Load_Alt_Header
 todo     MOO1.ORION.014F31    LBX_Reload_Alt_Header
 todo     MOO1.ORION.014F4F    LBX_Reload_Next_Alt_Header
-todo     MOO1.ORION.014F6D    LBX_Load_Core
-todo     MOO1.ORION.01533C    LBX_Load_Records_Core
-todo     MOO1.ORION.0157A4    LBX_Load_Records_Near
 todo     MOO1.ORION.015A8B    LBX_Entry_Locate
 todo     MOO1.ORION.015DEE    LBX_Normalize_Name
 todo     MOO1.ORION.015E2B    DOS_File_Open
@@ -3286,7 +3248,6 @@ todo     MOO1.ORION.018AF2    Print_Far_Text_Clipped
 todo     MOO1.ORION.018B1E    Print_Far_Text_Clipped_Centered
 todo     MOO1.ORION.018B4A    Print_Far_Text_Clipped_Right
 todo     MOO1.ORION.018BAD    Print_Long
-todo     MOO1.ORION.018C1C    Print_Text_Centered
 todo     MOO1.ORION.018C8D    Print_Long_Right
 todo     MOO1.ORION.018CC6    Print_Number_Clipped
 todo     MOO1.ORION.018CFD    Print_Long_Clipped
@@ -3300,22 +3261,16 @@ todo     MOO1.ORION.0192D0    Debug_Print
 todo     MOO1.ORION.0192E6    Debug_Print_Number
 todo     MOO1.ORION.0194CC    Print_Text_Clipped
 todo     MOO1.ORION.0197A0    Print_Char_Clipped
-todo     MOO1.ORION.0198D7    Font_Get_Color1
 todo     MOO1.ORION.019916    Text_Buffer_Load_Far
-todo     MOO1.ORION.01A2CE    Paragraph_Print
 todo     MOO1.ORION.01A462    Paragraph_Print_Clipped
 todo     MOO1.ORION.01A562    Paragraph_Add_Hotkey_Regions
 todo     MOO1.ORION.01A875    Paragraph_Layout_Lines
 todo     MOO1.ORION.01AC26    Paragraph_Height
-todo     MOO1.ORION.01AC79    Paragraph_Used_Width
 todo     MOO1.ORION.01ADF6    Paragraph_Exclude_Pic
-todo     MOO1.ORION.01AE6A    Paragraph_Restore_Spaces
 todo     MOO1.ORION.01AEB1    Font_Max_Width
-todo     MOO1.ORION.01AEFC    Paragraph_Print_To_Pic
 todo     MOO1.ORION.01B19C    Remap_Build_All
 todo     MOO1.ORION.01B23D    Palette_Unmark_Range
 todo     MOO1.ORION.01B294    Palette_Save
-todo     MOO1.ORION.01B2B3    Palette_Restore
 todo     MOO1.ORION.01B2DF    Palette_Set_Range
 todo     MOO1.ORION.01B354    Palette_Upload
 todo     MOO1.ORION.01B3B4    Palette_Darken_Percent
@@ -3342,7 +3297,6 @@ todo     MOO1.ORION.01BF26    Dev_Choice_Box_Style
 todo     MOO1.ORION.01BF43    Dev_Choice_Box
 todo     MOO1.ORION.01C19B    Screen_Transition_Zoom
 todo     MOO1.ORION.01C323    Screen_Transition_Grab
-todo     MOO1.ORION.01C36C    Step_Toward
 todo     MOO1.ORION.01C694    Map_Line_Path
 todo     MOO1.ORION.01C886    Debug_Screenshot_FLI
 todo     MOO1.ORION.01CC89    VGA_Read_DAC_Block
@@ -3375,8 +3329,6 @@ todo     MOO1.ORION.01DBA9    VGA_Copy_Front_With_Cursor
 todo     MOO1.ORION.01DC6F    VGA_Copy_Front
 todo     MOO1.ORION.01DD44    Screen_Save_AC00
 todo     MOO1.ORION.01DD87    Screen_Restore_AC00
-todo     MOO1.ORION.01DDCA    Pic_Blit_Planar_Rows
-todo     MOO1.ORION.01DECA    Pic_Blit_Planar_Rows_Remap
 todo     MOO1.ORION.01E0BC    Pic_Draw_EMS_Frame
 todo     MOO1.ORION.01E282    Pic_EMS_Map_Next
 todo     MOO1.ORION.01E2B1    Pic_Draw_EMS_Frame_Remap
@@ -3392,9 +3344,7 @@ todo     MOO1.ORION.01EC6D    Pic_Frame_Count
 todo     MOO1.ORION.01EC82    Pic_Width
 todo     MOO1.ORION.01EC96    Pic_Height
 todo     MOO1.ORION.01ECAB    Pic_Draw_Rotated
-todo     MOO1.ORION.01ED2C    Pic_Draw_Warped_Core
 todo     MOO1.ORION.01FDE7    Pic_Draw_Along_Line
-todo     MOO1.ORION.01FF22    Pic_Rotate_Corners
 todo     MOO1.ORION.020181    Draw_Bitmap
 todo     MOO1.ORION.0201BA    Draw_Bitmap_Clipped
 todo     MOO1.ORION.0202E7    Pic_Draw_Into_Pic
@@ -3417,12 +3367,12 @@ todo     MOO1.ORION.021AC0    Pic_EMS_Next_Pages
 todo     MOO1.ORION.021AF5    Pic_Blit_Planar
 todo     MOO1.ORION.021BB1    Pic_Blit_Planar_Inner
 todo     MOO1.ORION.021D30    Pic_Brightness_Table
+todo     MOO1.ORION.021DA6    Pic_Cut_To_Mask_Core
 todo     MOO1.ORION.021DF1    Pic_Mem_Clear_Far
 todo     MOO1.ORION.022087    Pic_Dissolve
 todo     MOO1.ORION.0222E7    Atan2_Deg
 todo     MOO1.ORION.022340    Atan_Deg_Core
 todo     MOO1.ORION.0223ED    Cos_Mul
-todo     MOO1.ORION.02247B    Sin_Mul
 todo     MOO1.ORION.022525    Pic_Warp_Span
 todo     MOO1.ORION.0226A1    Pic_Warp_Span2
 todo     MOO1.ORION.022A7E    Mouse_Enable
@@ -3436,9 +3386,7 @@ todo     MOO1.ORION.023251    Mouse_Restore_Under
 todo     MOO1.ORION.0232E1    Mouse_Restore_Under_Back
 todo     MOO1.ORION.023375    Mouse_Restore_Under_Alt
 todo     MOO1.ORION.0233FA    Mouse_Draw_Pointer
-todo     MOO1.ORION.023420    Mouse_Draw_Pointer_Back
 todo     MOO1.ORION.023446    Mouse_Pointer_Blit
-todo     MOO1.ORION.023517    Mouse_Pointer_Blit_Back
 todo     MOO1.ORION.023EE2    UI_Get_Pressed_Control
 todo     MOO1.ORION.024392    UI_Handle_Nav_Key
 todo     MOO1.ORION.0247DA    UI_Find_Control_In_Direction
@@ -3459,9 +3407,6 @@ todo     MOO1.ORION.02755A    UI_Add_Value_Region
 todo     MOO1.ORION.027694    UI_Add_Grid_Control
 todo     MOO1.ORION.0277F0    UI_Add_Slider_Near
 todo     MOO1.ORION.027821    UI_Add_Slider
-todo     MOO1.ORION.0279FE    Slider_Set_From_Mouse
-todo     MOO1.ORION.027C7B    Slider_Step_Up
-todo     MOO1.ORION.027DAD    Slider_Step_Down
 todo     MOO1.ORION.027EF5    UI_Set_Style
 todo     MOO1.ORION.027F12    UI_Text_List_Select_Scrolling
 todo     MOO1.ORION.028C22    UI_List_Hit_Disable
@@ -3876,18 +3821,11 @@ todo     MOO1.STARMAP.027905  DOS_File_Length
 todo     MOO1.STARMAP.02792E  DOS_Read_To_Segment
 todo     MOO1.STARMAP.02795B  DOS_Read_Near
 todo     MOO1.STARMAP.027983  far_strcpy
-todo     MOO1.STARMAP.0279BC  LBX_Load
-todo     MOO1.STARMAP.0279D8  LBX_Reload
-todo     MOO1.STARMAP.0279F5  LBX_Reload_Next
-todo     MOO1.STARMAP.027A12  LBX_Load_Records
 todo     MOO1.STARMAP.027A34  LBX_Reload_Records
 todo     MOO1.STARMAP.027A57  LBX_Reload_Next_Records
 todo     MOO1.STARMAP.027A7A  LBX_Load_Alt_Header
 todo     MOO1.STARMAP.027A97  LBX_Reload_Alt_Header
 todo     MOO1.STARMAP.027AB5  LBX_Reload_Next_Alt_Header
-todo     MOO1.STARMAP.027AD3  LBX_Load_Core
-todo     MOO1.STARMAP.027EA2  LBX_Load_Records_Core
-todo     MOO1.STARMAP.02830A  LBX_Load_Records_Near
 todo     MOO1.STARMAP.0285F1  LBX_Entry_Locate
 todo     MOO1.STARMAP.028954  LBX_Normalize_Name
 todo     MOO1.STARMAP.028991  DOS_File_Open
@@ -3956,7 +3894,6 @@ todo     MOO1.STARMAP.02B658  Print_Far_Text_Clipped
 todo     MOO1.STARMAP.02B684  Print_Far_Text_Clipped_Centered
 todo     MOO1.STARMAP.02B6B0  Print_Far_Text_Clipped_Right
 todo     MOO1.STARMAP.02B713  Print_Long
-todo     MOO1.STARMAP.02B782  Print_Text_Centered
 todo     MOO1.STARMAP.02B7F3  Print_Long_Right
 todo     MOO1.STARMAP.02B82C  Print_Number_Clipped
 todo     MOO1.STARMAP.02B863  Print_Long_Clipped
@@ -3970,22 +3907,16 @@ todo     MOO1.STARMAP.02BE36  Debug_Print
 todo     MOO1.STARMAP.02BE4C  Debug_Print_Number
 todo     MOO1.STARMAP.02C032  Print_Text_Clipped
 todo     MOO1.STARMAP.02C306  Print_Char_Clipped
-todo     MOO1.STARMAP.02C43D  Font_Get_Color1
 todo     MOO1.STARMAP.02C47C  Text_Buffer_Load_Far
-todo     MOO1.STARMAP.02CE34  Paragraph_Print
 todo     MOO1.STARMAP.02CFC8  Paragraph_Print_Clipped
 todo     MOO1.STARMAP.02D0C8  Paragraph_Add_Hotkey_Regions
 todo     MOO1.STARMAP.02D3DB  Paragraph_Layout_Lines
 todo     MOO1.STARMAP.02D78C  Paragraph_Height
-todo     MOO1.STARMAP.02D7DF  Paragraph_Used_Width
 todo     MOO1.STARMAP.02D95C  Paragraph_Exclude_Pic
-todo     MOO1.STARMAP.02D9D0  Paragraph_Restore_Spaces
 todo     MOO1.STARMAP.02DA17  Font_Max_Width
-todo     MOO1.STARMAP.02DA62  Paragraph_Print_To_Pic
 todo     MOO1.STARMAP.02DD02  Remap_Build_All
 todo     MOO1.STARMAP.02DDA3  Palette_Unmark_Range
 todo     MOO1.STARMAP.02DDFA  Palette_Save
-todo     MOO1.STARMAP.02DE19  Palette_Restore
 todo     MOO1.STARMAP.02DE45  Palette_Set_Range
 todo     MOO1.STARMAP.02DEBA  Palette_Upload
 todo     MOO1.STARMAP.02DF1A  Palette_Darken_Percent
@@ -4012,7 +3943,6 @@ todo     MOO1.STARMAP.02EA8C  Dev_Choice_Box_Style
 todo     MOO1.STARMAP.02EAA9  Dev_Choice_Box
 todo     MOO1.STARMAP.02ED01  Screen_Transition_Zoom
 todo     MOO1.STARMAP.02EE89  Screen_Transition_Grab
-todo     MOO1.STARMAP.02EED2  Step_Toward
 todo     MOO1.STARMAP.02F1FA  Map_Line_Path
 todo     MOO1.STARMAP.02F3EC  Debug_Screenshot_FLI
 todo     MOO1.STARMAP.02F7EF  VGA_Read_DAC_Block
@@ -4045,8 +3975,6 @@ todo     MOO1.STARMAP.03070F  VGA_Copy_Front_With_Cursor
 todo     MOO1.STARMAP.0307D5  VGA_Copy_Front
 todo     MOO1.STARMAP.0308AA  Screen_Save_AC00
 todo     MOO1.STARMAP.0308ED  Screen_Restore_AC00
-todo     MOO1.STARMAP.030930  Pic_Blit_Planar_Rows
-todo     MOO1.STARMAP.030A30  Pic_Blit_Planar_Rows_Remap
 todo     MOO1.STARMAP.030C22  Pic_Draw_EMS_Frame
 todo     MOO1.STARMAP.030DE8  Pic_EMS_Map_Next
 todo     MOO1.STARMAP.030E17  Pic_Draw_EMS_Frame_Remap
@@ -4062,9 +3990,7 @@ todo     MOO1.STARMAP.0317D3  Pic_Frame_Count
 todo     MOO1.STARMAP.0317E8  Pic_Width
 todo     MOO1.STARMAP.0317FC  Pic_Height
 todo     MOO1.STARMAP.031811  Pic_Draw_Rotated
-todo     MOO1.STARMAP.031892  Pic_Draw_Warped_Core
 todo     MOO1.STARMAP.03294D  Pic_Draw_Along_Line
-todo     MOO1.STARMAP.032A88  Pic_Rotate_Corners
 todo     MOO1.STARMAP.032CE7  Draw_Bitmap
 todo     MOO1.STARMAP.032D20  Draw_Bitmap_Clipped
 todo     MOO1.STARMAP.032E4D  Pic_Draw_Into_Pic
@@ -4087,12 +4013,12 @@ todo     MOO1.STARMAP.034626  Pic_EMS_Next_Pages
 todo     MOO1.STARMAP.03465B  Pic_Blit_Planar
 todo     MOO1.STARMAP.034717  Pic_Blit_Planar_Inner
 todo     MOO1.STARMAP.034896  Pic_Brightness_Table
+todo     MOO1.STARMAP.03490C  Pic_Cut_To_Mask_Core
 todo     MOO1.STARMAP.034957  Pic_Mem_Clear_Far
 todo     MOO1.STARMAP.034BED  Pic_Dissolve
 todo     MOO1.STARMAP.034E4D  Atan2_Deg
 todo     MOO1.STARMAP.034EA6  Atan_Deg_Core
 todo     MOO1.STARMAP.034F53  Cos_Mul
-todo     MOO1.STARMAP.034FE1  Sin_Mul
 todo     MOO1.STARMAP.03508B  Pic_Warp_Span
 todo     MOO1.STARMAP.035207  Pic_Warp_Span2
 todo     MOO1.STARMAP.0355E4  Mouse_Enable
@@ -4106,9 +4032,7 @@ todo     MOO1.STARMAP.035DB7  Mouse_Restore_Under
 todo     MOO1.STARMAP.035E47  Mouse_Restore_Under_Back
 todo     MOO1.STARMAP.035EDB  Mouse_Restore_Under_Alt
 todo     MOO1.STARMAP.035F60  Mouse_Draw_Pointer
-todo     MOO1.STARMAP.035F86  Mouse_Draw_Pointer_Back
 todo     MOO1.STARMAP.035FAC  Mouse_Pointer_Blit
-todo     MOO1.STARMAP.03607D  Mouse_Pointer_Blit_Back
 todo     MOO1.STARMAP.036A48  UI_Get_Pressed_Control
 todo     MOO1.STARMAP.036EF8  UI_Handle_Nav_Key
 todo     MOO1.STARMAP.037340  UI_Find_Control_In_Direction
@@ -4129,9 +4053,6 @@ todo     MOO1.STARMAP.03A0C0  UI_Add_Value_Region
 todo     MOO1.STARMAP.03A1FA  UI_Add_Grid_Control
 todo     MOO1.STARMAP.03A356  UI_Add_Slider_Near
 todo     MOO1.STARMAP.03A387  UI_Add_Slider
-todo     MOO1.STARMAP.03A564  Slider_Set_From_Mouse
-todo     MOO1.STARMAP.03A7E1  Slider_Step_Up
-todo     MOO1.STARMAP.03A913  Slider_Step_Down
 todo     MOO1.STARMAP.03AA5B  UI_Set_Style
 todo     MOO1.STARMAP.03AA78  UI_Text_List_Select_Scrolling
 todo     MOO1.STARMAP.03B788  UI_List_Hit_Disable
@@ -4949,6 +4870,15 @@ tier2    MOM.MAGIC.01463A     Dos_Free                                          
 tier2    MOM.MAGIC.01486B     Allocate_Space                                                                                                                                                 Allocate_Space
 tier2    MOM.MAGIC.01499E     Mark_Block                                                                                                                                                     Mark_Block
 tier2    MOM.MAGIC.0149CC     Release_Block                                                                                                                                                  Release_Block
+tier2    MOM.MAGIC.014F26     LBX_Load                                                      MGC_s10p01   LBX_Load                                           LBX_Load                         Farload
+tier2    MOM.MAGIC.014F42     LBX_Reload                                                    MGC_s10p02   LBX_Reload                                                                          Far_Reload
+tier2    MOM.MAGIC.014F5F     LBX_Reload_Next                                               MGC_s10p03   LBX_Reload_Next                                                                     Far_Reload_Next
+tier2    MOM.MAGIC.014F7C     LBX_Load_Data                                                                                                                                                  Farload_Data
+tier2    MOM.MAGIC.014F9E     LBX_Reload_Data                                                                                                                                                Far_Reload_Data
+tier2    MOM.MAGIC.014FC1     LBX_Reload_Next_Data                                                                                                                                           Far_Reload_Next_Data
+tier2    MOM.MAGIC.01503D     LBX_Load_Entry                                                MGC_s10p10   LBX_Load_Entry                                                                      Farload_Library
+tier2    MOM.MAGIC.015453     LBX_Load_Library_Data                                                                                                                                          Farload_Library_Data
+tier2    MOM.MAGIC.01591B     LBX_Load_Data_Static                                                                                                                                           Farload_Data_Static
 tier2    MOM.MAGIC.015E63     Set_Alternate_Path                                                                                                                                             Set_Alternate_Path
 tier2    MOM.MAGIC.015E76     Error_Handler                                                                                                                                                  Error_Handler
 tier2    MOM.MAGIC.017E64     Load_Font_File                                                                                                                                                 Load_Font_File
@@ -4992,11 +4922,13 @@ tier2    MOM.MAGIC.019D2A     Set_Highlight_Colors_On                           
 tier2    MOM.MAGIC.019D51     Set_Special_Colors_On                                                                                                                                          Set_Special_Colors_On
 tier2    MOM.MAGIC.019DD1     PSTRM                                                                                                                                                          PSTRM
 tier2    MOM.MAGIC.019E92     PSTRS                                                                                                                                                          PSTRS
+tier2    MOM.MAGIC.019ECC     ST_PSTR                                                                                                                                                        PSTR
 tier2    MOM.MAGIC.019F09     PSTRL                                                                                                                                                          PSTRL
 tier2    MOM.MAGIC.019F49     PSTRU                                                                                                                                                          PSTRU
 tier2    MOM.MAGIC.019F94     Disp_PSTR                                                                                                                                                      Disp_PSTR
 tier2    MOM.MAGIC.01A296     Clipped_Print_String                                                                                                                                           Clipped_Print_String
 tier2    MOM.MAGIC.01A4D1     Get_Current_Font_Style                                                                                                                                         Get_Current_Font_Style
+tier2    MOM.MAGIC.01A4E6     Get_Current_Normal_Color                                                                                                                                       Get_Current_Font_Color
 tier2    MOM.MAGIC.01A4FB     Get_Current_Highlight_Color                                                                                                                                    Get_Current_Highlight_Color
 tier2    MOM.MAGIC.01A510     Get_Current_Special_Color                                                                                                                                      Get_Current_Special_Color
 tier2    MOM.MAGIC.01A542     Get_Font_Vertical_Spacing                                                                                                                                      Get_Font_Vertical_Spacing
@@ -5127,6 +5059,7 @@ tier2    MOM.MAGIC.02460E     Check_Mouse_Buffer                                
 tier2    MOM.MAGIC.02471B     Save_Mouse_Off_Page                                                                                                                                            Save_Mouse_Off_Page
 tier2    MOM.MAGIC.02495B     Restore_Mouse_Off_Page                                                                                                                                         Restore_Mouse_Off_Page
 tier2    MOM.MAGIC.024A9A     Draw_Mouse_Off_Page                                                                                                                                            Draw_Mouse_Off_Page
+tier2    MOM.MAGIC.024B91     Draw_Mouse_Off_Page_                                                                                                                                           Draw_Mouse_Off_Page_Buffer
 tier2    MOM.MAGIC.024DAE     Interpret_Mouse_Input                                         MGC_s34p01   Interpret_Mouse_Input                                                               Interpret_Mouse_Input
 tier2    MOM.MAGIC.025E46     Enable_Cancel                                                                                                                                                  Enable_Cancel
 tier2    MOM.MAGIC.025E51     Disable_Cancel                                                                                                                                                 Disable_Cancel
@@ -5141,6 +5074,9 @@ tier2    MOM.MAGIC.027A2B     Scan_Field                                        
 tier2    MOM.MAGIC.027AFB     Scan_Input                                                                                                                                                     Scan_Input
 tier2    MOM.MAGIC.027C84     Reset_Wait_For_Input                                                                                                                                           Reset_Wait_For_Input
 tier2    MOM.MAGIC.027CC0     Wait_For_Input                                                                                                                                                 Wait_For_Input
+tier2    MOM.MAGIC.028141     Input_Box_Popup                                                                                                                                                Input_String
+tier2    MOM.MAGIC.028583     Setup_Input_Box_Popup                                                                                                                                          Get_Input_String
+tier2    MOM.MAGIC.028963     Draw_Input_Box_Popup                                                                                                                                           Display_Input_Field
 tier2    MOM.MAGIC.028D4A     Add_Input_Field                                                                                                                                                Add_Input_Field
 tier2    MOM.MAGIC.0290A9     Add_String_List_Field                                                                                                                                          Add_String_List_Field
 tier2    MOM.MAGIC.0292B9     Add_Multi_Hot_Key_Field                                                                                                                                        Add_Multi_Hot_Key_Field
@@ -5186,6 +5122,15 @@ tier2    MOM.WIZARDS.014F5E   Dos_Free                                          
 tier2    MOM.WIZARDS.01518F   Allocate_Space                                                WZD_s8p07    Allocate_Space                                                                      Allocate_Space
 tier2    MOM.WIZARDS.0152C2   Mark_Block                                                    WZD_s8p10    Mark_Block                                                                          Mark_Block
 tier2    MOM.WIZARDS.0152F0   Release_Block                                                 WZD_s8p11    Release_Block                                                                       Release_Block
+tier2    MOM.WIZARDS.01584A   LBX_Load                                                      WZD_s10p01                                                                                       Farload
+tier2    MOM.WIZARDS.015866   LBX_Reload                                                    WZD_s10p02                                                                                       Far_Reload
+tier2    MOM.WIZARDS.015883   LBX_Reload_Next                                               WZD_s10p03                                                                                       Far_Reload_Next
+tier2    MOM.WIZARDS.0158A0   LBX_Load_Data                                                 WZD_s10p04   LBX_Load_Data                                                                       Farload_Data
+tier2    MOM.WIZARDS.0158C2   LBX_Reload_Data                                               WZD_s10p05   LBX_Reload_Data                                                                     Far_Reload_Data
+tier2    MOM.WIZARDS.0158E5   LBX_Reload_Next_Data                                          WZD_s10p06   LBX_Reload_Next_Data                                                                Far_Reload_Next_Data
+tier2    MOM.WIZARDS.015961   LBX_Load_Entry                                                WZD_s10p10                                                                                       Farload_Library
+tier2    MOM.WIZARDS.015D77   LBX_Load_Library_Data                                         WZD_s10p11   LBX_Load_Library_Data                                                               Farload_Library_Data
+tier2    MOM.WIZARDS.01623F   LBX_Load_Data_Static                                          WZD_s10p12   LBX_Load_Data_Static                                                                Farload_Data_Static
 tier2    MOM.WIZARDS.016787   Set_Alternate_Path                                            WZD_s10p14   Set_Alternate_Path                                                                  Set_Alternate_Path
 tier2    MOM.WIZARDS.01679A   Error_Handler                                                 WZD_s10p15   Error_Handler                                                                       Error_Handler
 tier2    MOM.WIZARDS.018788   Load_Font_File                                                WZD_s14p03   Load_Font_File                                                                      Load_Font_File
@@ -5229,11 +5174,13 @@ tier2    MOM.WIZARDS.01A64E   Set_Highlight_Colors_On                           
 tier2    MOM.WIZARDS.01A675   Set_Special_Colors_On                                         WZD_s17p41   Set_Special_Colors_On                                                               Set_Special_Colors_On
 tier2    MOM.WIZARDS.01A6F5   PSTRM                                                         WZD_s17p43   PSTRM                                                                               PSTRM
 tier2    MOM.WIZARDS.01A7B6   PSTRS                                                         WZD_s17p45   PSTRS                                                                               PSTRS
+tier2    MOM.WIZARDS.01A7F0   ST_PSTR                                                       WZD_s17p46   ST_PSTR                                                                             PSTR
 tier2    MOM.WIZARDS.01A82D   PSTRL                                                         WZD_s17p47   PSTRL                                                                               PSTRL
 tier2    MOM.WIZARDS.01A86D   PSTRU                                                         WZD_s17p48   PSTRU                                                                               PSTRU
 tier2    MOM.WIZARDS.01A8B8   Disp_PSTR                                                     WZD_s17p49   Disp_PSTR                                                                           Disp_PSTR
 tier2    MOM.WIZARDS.01ABBA   Clipped_Print_String                                          WZD_s17p51   Clipped_Print_String                                                                Clipped_Print_String
 tier2    MOM.WIZARDS.01ADF5   Get_Current_Font_Style                                        WZD_s17p53   Get_Current_Font_Style                                                              Get_Current_Font_Style
+tier2    MOM.WIZARDS.01AE0A   Get_Current_Normal_Color                                      WZD_s17p54   Get_Current_Normal_Color                                                            Get_Current_Font_Color
 tier2    MOM.WIZARDS.01AE1F   Get_Current_Highlight_Color                                   WZD_s17p55   Get_Current_Highlight_Color                                                         Get_Current_Highlight_Color
 tier2    MOM.WIZARDS.01AE34   Get_Current_Special_Color                                     WZD_s17p56   Get_Current_Special_Color                                                           Get_Current_Special_Color
 tier2    MOM.WIZARDS.01AE66   Get_Font_Vertical_Spacing                                     WZD_s17p58   Get_Font_Vertical_Spacing                                                           Get_Font_Vertical_Spacing
@@ -5326,6 +5273,7 @@ tier2    MOM.WIZARDS.0245DA   Add_Picture_To_Bitmap                             
 tier2    MOM.WIZARDS.02495A   Mask_Bitmap_Pixels                                            WZD_s33p07   Mask_Bitmap_Pixels                                                                  Mask_Bitmap_Pixels
 tier2    MOM.WIZARDS.0249A5   Flip_Bitmap                                                   WZD_s33p08   Flip_Bitmap                                                                         Flip_Bitmap
 tier2    MOM.WIZARDS.0249E7   Replace_Color                                                 WZD_s33p09   Replace_Color                                                                       Replace_Color
+tier2    MOM.WIZARDS.024A94   Mask_Bitmap_Pixels_Inverse                                    WZD_s33p11   Mask_Bitmap_Pixels_Inverse                                                          Mask_Bitmap_Pixels_Inverse
 tier2    MOM.WIZARDS.024B01   Reduce_Bitmap                                                 WZD_s33p13   Reduce_Bitmap                                                                       Reduce_Bitmap
 tier2    MOM.WIZARDS.024BAB   Enlarge_Bitmap                                                WZD_s33p14   Enlarge_Bitmap                                                                      Enlarge_Bitmap
 tier2    MOM.WIZARDS.024D75   Vanish_Bitmap                                                 WZD_s33p15   Vanish_Bitmap                                                                       Vanish_Bitmap
@@ -5363,6 +5311,7 @@ tier2    MOM.WIZARDS.025ECC   Check_Mouse_Buffer                                
 tier2    MOM.WIZARDS.025FD9   Save_Mouse_Off_Page                                           WZD_s35p31   Save_Mouse_Off_Page                                                                 Save_Mouse_Off_Page
 tier2    MOM.WIZARDS.026219   Restore_Mouse_Off_Page                                        WZD_s35p35   Restore_Mouse_Off_Page                                                              Restore_Mouse_Off_Page
 tier2    MOM.WIZARDS.026358   Draw_Mouse_Off_Page                                           WZD_s35p38   Draw_Mouse_Off_Page                                                                 Draw_Mouse_Off_Page
+tier2    MOM.WIZARDS.02644F   Draw_Mouse_Off_Page_                                          WZD_s35p40   Draw_Mouse_Off_Page_                                                                Draw_Mouse_Off_Page_Buffer
 tier2    MOM.WIZARDS.02666C   Interpret_Mouse_Input                                         WZD_s36p01                                                                                       Interpret_Mouse_Input
 tier2    MOM.WIZARDS.027704   Enable_Cancel                                                 WZD_s36p08   Enable_Cancel                                                                       Enable_Cancel
 tier2    MOM.WIZARDS.02770F   Disable_Cancel                                                WZD_s36p09   Disable_Cancel                                                                      Disable_Cancel
@@ -5377,6 +5326,9 @@ tier2    MOM.WIZARDS.0292E9   Scan_Field                                        
 tier2    MOM.WIZARDS.0293B9   Scan_Input                                                    WZD_s36p26   Scan_Input                                                                          Scan_Input
 tier2    MOM.WIZARDS.029542   Reset_Wait_For_Input                                          WZD_s36p28   Reset_Wait_For_Input                                                                Reset_Wait_For_Input
 tier2    MOM.WIZARDS.02957E   Wait_For_Input                                                WZD_s36p29   Wait_For_Input                                                                      Wait_For_Input
+tier2    MOM.WIZARDS.0299FF   Input_Box_Popup                                               WZD_s36p31   Input_Box_Popup                                                                     Input_String
+tier2    MOM.WIZARDS.029E41   Setup_Input_Box_Popup                                         WZD_s36p32   Setup_Input_Box_Popup                                                               Get_Input_String
+tier2    MOM.WIZARDS.02A221   Draw_Input_Box_Popup                                          WZD_s36p33   Draw_Input_Box_Popup                                                                Display_Input_Field
 tier2    MOM.WIZARDS.02A608   Add_Input_Field                                               WZD_s36p34   Add_Input_Field                                                                     Add_Input_Field
 tier2    MOM.WIZARDS.02A967   Add_String_List_Field                                         WZD_s36p37   Add_String_List_Field                                                               Add_String_List_Field
 tier2    MOM.WIZARDS.02AB77   Add_Multi_Hot_Key_Field                                       WZD_s36p38   Add_Multi_Hot_Key_Field                                                             Add_Multi_Hot_Key_Field
@@ -5423,6 +5375,13 @@ tier2    MOO1.ORION.0149DD    Release_Block                                     
 tier2    MOO1.ORION.014A0B    Allocate_First_Block                                                                                                                                           Allocate_First_Block
 tier2    MOO1.ORION.014AD4    Allocate_Next_Block                                                                                                                                            Allocate_Next_Block
 tier2    MOO1.ORION.014C4B    Allocation_Error                                                                                                                                               Allocation_Error
+tier2    MOO1.ORION.014E56    LBX_Load                                                                                                                                                       Farload
+tier2    MOO1.ORION.014E72    LBX_Reload                                                                                                                                                     Far_Reload
+tier2    MOO1.ORION.014E8F    LBX_Reload_Next                                                                                                                                                Far_Reload_Next
+tier2    MOO1.ORION.014EAC    LBX_Load_Records                                                                                                                                               Farload_Data
+tier2    MOO1.ORION.014F6D    LBX_Load_Core                                                                                                                                                  Farload_Library
+tier2    MOO1.ORION.01533C    LBX_Load_Records_Core                                                                                                                                          Farload_Library_Data
+tier2    MOO1.ORION.0157A4    LBX_Load_Records_Near                                                                                                                                          Farload_Data_Static
 tier2    MOO1.ORION.015C5D    Error_Handler                                                                                                                                                  Error_Handler
 tier2    MOO1.ORION.01775B    Init_Drivers                                                                                                                                                   Init_Drivers
 tier2    MOO1.ORION.017915    Set_Window                                                                                                                                                     Set_Window
@@ -5443,6 +5402,7 @@ tier2    MOO1.ORION.0189A3    Set_Font_LF                                       
 tier2    MOO1.ORION.0189CB    Set_Font_Spacing_Width                                                                                                                                         Set_Font_Spacing_Width
 tier2    MOO1.ORION.018B76    Print_Integer                                                                                                                                                  Print_Integer
 tier2    MOO1.ORION.018BE7    Print_Right                                                                                                                                                    Print_Right
+tier2    MOO1.ORION.018C1C    Print_Text_Centered                                                                                                                                            Print_Centered
 tier2    MOO1.ORION.018C57    Print_Integer_Right                                                                                                                                            Print_Integer_Right
 tier2    MOO1.ORION.018E16    Print_Full                                                                                                                                                     Print_Full
 tier2    MOO1.ORION.018E38    Print                                                                                                                                                          Print
@@ -5456,6 +5416,7 @@ tier2    MOO1.ORION.019347    PSTRU                                             
 tier2    MOO1.ORION.019384    Disp_PSTR                                                                                                                                                      Disp_PSTR
 tier2    MOO1.ORION.019686    Clipped_Print_String                                                                                                                                           Clipped_Print_String
 tier2    MOO1.ORION.0198C2    Get_Current_Font_Style                                                                                                                                         Get_Current_Font_Style
+tier2    MOO1.ORION.0198D7    Font_Get_Color1                                                                                                                                                Get_Current_Font_Color
 tier2    MOO1.ORION.0198EC    Get_Current_Highlight_Color                                                                                                                                    Get_Current_Highlight_Color
 tier2    MOO1.ORION.019901    Get_Current_Special_Color                                                                                                                                      Get_Current_Special_Color
 tier2    MOO1.ORION.019933    Get_Font_Vertical_Spacing                                                                                                                                      Get_Font_Vertical_Spacing
@@ -5473,12 +5434,17 @@ tier2    MOO1.ORION.01A0E9    Font_Glyph_Blit                                   
 tier2    MOO1.ORION.01A167    Get_String_Width                                                                                                                                               Get_String_Width
 tier2    MOO1.ORION.01A1BC    Print_Clipped_Character                                                                                                                                        Print_Clipped_Character
 tier2    MOO1.ORION.01A210    Print_Clipped_Letter                                                                                                                                           Print_Clipped_Letter
+tier2    MOO1.ORION.01A2CE    Paragraph_Print                                                                                                                                                Print_Paragraph
+tier2    MOO1.ORION.01AC79    Paragraph_Used_Width                                                                                                                                           Get_Paragraph_Max_Width
 tier2    MOO1.ORION.01ADA7    Reset_Paragraph_Exclusions                                                                                                                                     Reset_Paragraph_Exclusions
 tier2    MOO1.ORION.01ADB2    Set_Paragraph_Exclusion_Area                                                                                                                                   Set_Paragraph_Exclusion_Area
+tier2    MOO1.ORION.01AE6A    Paragraph_Restore_Spaces                                                                                                                                       Remove_Paragraph_Marks
 tier2    MOO1.ORION.01AE90    Get_Font_Height                                                                                                                                                Get_Font_Height
+tier2    MOO1.ORION.01AEFC    Paragraph_Print_To_Pic                                                                                                                                         Print_Paragraph_To_Bitmap
 tier2    MOO1.ORION.01B0D6    Load_Palette                                                                                                                                                   Load_Palette
 tier2    MOO1.ORION.01B21A    Set_Palette_Changes                                                                                                                                            Set_Palette_Changes
 tier2    MOO1.ORION.01B25F    Clear_Palette_Changes                                                                                                                                          Clear_Palette_Changes
+tier2    MOO1.ORION.01B2B3    Palette_Restore                                                                                                                                                Restore_Palette
 tier2    MOO1.ORION.01B498    Palette_Tint_Upload                                                                                                                                            Tint_Palette
 tier2    MOO1.ORION.01B928    Pic_Load_Palette                                                                                                                                               Set_Animation_Palette
 tier2    MOO1.ORION.01BA62    Set_Random_Seed                                                                                                                                                Set_Random_Seed
@@ -5490,6 +5456,7 @@ tier2    MOO1.ORION.01BB8D    String_To_Lower                                   
 tier2    MOO1.ORION.01BCE1    Delete_Structure                                                                                                                                               Delete_Structure
 tier2    MOO1.ORION.01BDC8    Mem_Fill_Far                                                                                                                                                   Set_Memory
 tier2    MOO1.ORION.01BE00    Swap_Short                                                                                                                                                     Swap_Short
+tier2    MOO1.ORION.01C36C    Step_Toward                                                                                                                                                    Interpolate_Line
 tier2    MOO1.ORION.01C467    Range                                                                                                                                                          Range
 tier2    MOO1.ORION.01C4B2    Delta_XY_With_Wrap                                                                                                                                             Delta_XY_With_Wrap
 tier2    MOO1.ORION.01C513    Path                                                                                                                                                           Path
@@ -5499,11 +5466,15 @@ tier2    MOO1.ORION.01DB1C    Set_Page_On                                       
 tier2    MOO1.ORION.01DB2E    Set_Page_Off                                                                                                                                                   Set_Page_Off
 tier2    MOO1.ORION.01DCBE    Copy_Off_To_Back                                                                                                                                               Copy_Off_To_Back
 tier2    MOO1.ORION.01DD01    Copy_Back_To_Off                                                                                                                                               Copy_Back_To_Off
+tier2    MOO1.ORION.01DDCA    Pic_Blit_Planar_Rows                                                                                                                                           Draw_No_Glassed_Animated_Sprite
+tier2    MOO1.ORION.01DECA    Pic_Blit_Planar_Rows_Remap                                                                                                                                     Draw_Glassed_Animated_Sprite
 tier2    MOO1.ORION.01E49A    Copy_Bitmap_To_Bitmap                                                                                                                                          Copy_Bitmap_To_Bitmap
 tier2    MOO1.ORION.01E78B    Pic_Apply_Palette                                                                                                                                              Draw_Palette
 tier2    MOO1.ORION.01EA6A    Draw_Picture_To_Bitmap                                                                                                                                         Draw_Picture_To_Bitmap
 tier2    MOO1.ORION.01EBDB    Set_Animation_Frame                                                                                                                                            Set_Animation_Frame
 tier2    MOO1.ORION.01EC41    Reset_Animation_Frame                                                                                                                                          Reset_Animation_Frame
+tier2    MOO1.ORION.01ED2C    Pic_Draw_Warped_Core                                                                                                                                           Draw_Bitmap_Animation_Block
+tier2    MOO1.ORION.01FF22    Pic_Rotate_Corners                                                                                                                                             Get_Rotated_Pixels
 tier2    MOO1.ORION.02084A    Scale_Bitmap                                                                                                                                                   Scale_Bitmap
 tier2    MOO1.ORION.020C79    Get_File_Animation_Frame                                                                                                                                       Get_File_Animation_Frame
 tier2    MOO1.ORION.020C8F    Set_File_Animation_Frame                                                                                                                                       Set_File_Animation_Frame
@@ -5513,9 +5484,9 @@ tier2    MOO1.ORION.0218DA    Add_Picture_To_Bitmap                             
 tier2    MOO1.ORION.021C6C    Pic_Copy_Into_Pic_Core                                                                                                                                         Mask_Bitmap_Pixels
 tier2    MOO1.ORION.021CB7    Flip_Bitmap                                                                                                                                                    Flip_Bitmap
 tier2    MOO1.ORION.021CF9    Replace_Color                                                                                                                                                  Replace_Color
-tier2    MOO1.ORION.021DA6    Pic_Cut_To_Mask_Core                                                                                                                                           Mask_Bitmap_Pixels_Inverse
 tier2    MOO1.ORION.021E13    Pic_Shrink                                                                                                                                                     Reduce_Bitmap
 tier2    MOO1.ORION.021EBD    Pic_Enlarge                                                                                                                                                    Enlarge_Bitmap
+tier2    MOO1.ORION.02247B    Sin_Mul                                                                                                                                                        Sin
 tier2    MOO1.ORION.0228EE    Set_Mouse_List                                                                                                                                                 Set_Mouse_List
 tier2    MOO1.ORION.022932    Check_Mouse_Shape                                                                                                                                              Check_Mouse_Shape
 tier2    MOO1.ORION.02298C    Get_Pointer_Image_Number                                                                                                                                       Get_Pointer_Image_Number
@@ -5541,6 +5512,8 @@ tier2    MOO1.ORION.022F54    Mouse_Buffer                                      
 tier2    MOO1.ORION.022F65    Mouse_Buffer2                                                                                                                                                  Mouse_Buffer2
 tier2    MOO1.ORION.022F76    Set_Buffer_2                                                                                                                                                   Set_Buffer_2
 tier2    MOO1.ORION.022F94    Check_Mouse_Buffer                                                                                                                                             Check_Mouse_Buffer
+tier2    MOO1.ORION.023420    Mouse_Draw_Pointer_Back                                                                                                                                        Draw_Mouse_Off_Page
+tier2    MOO1.ORION.023517    Mouse_Pointer_Blit_Back                                                                                                                                        Draw_Mouse_Off_Page_Buffer
 tier2    MOO1.ORION.0235EC    Interpret_Mouse_Input                                                                                                                                          Interpret_Mouse_Input
 tier2    MOO1.ORION.023EB6    Disable_Cancel                                                                                                                                                 Disable_Cancel
 tier2    MOO1.ORION.023EC1    Enable_Cancel                                                                                                                                                  Enable_Cancel
@@ -5559,6 +5532,9 @@ tier2    MOO1.ORION.026EEB    Set_Button_Down_Offsets                           
 tier2    MOO1.ORION.026EFC    Add_Button_Info                                                                                                                                                Add_Button_Info
 tier2    MOO1.ORION.027086    Add_Button_Field                                                                                                                                               Add_Button_Field
 tier2    MOO1.ORION.0271D6    Add_Hidden_Field                                                                                                                                               Add_Hidden_Field
+tier2    MOO1.ORION.0279FE    Slider_Set_From_Mouse                                                                                                                                          Find_Bar_Position
+tier2    MOO1.ORION.027C7B    Slider_Step_Up                                                                                                                                                 Increment_Scroll_Bar
+tier2    MOO1.ORION.027DAD    Slider_Step_Down                                                                                                                                               Decrement_Scroll_Bar
 tier2    MOO1.ORION.027EDE    Clear_Fields                                                                                                                                                   Clear_Fields
 tier2    MOO1.ORION.0289B6    Get_List_Field                                                                                                                                                 Get_List_Field
 tier2    MOO1.ORION.029052    Clear_Fields_Above                                                                                                                                             Clear_Fields_Above
@@ -5583,6 +5559,13 @@ tier2    MOO1.STARMAP.027543  Release_Block                                     
 tier2    MOO1.STARMAP.027571  Allocate_First_Block                                                                                                                                           Allocate_First_Block
 tier2    MOO1.STARMAP.02763A  Allocate_Next_Block                                                                                                                                            Allocate_Next_Block
 tier2    MOO1.STARMAP.0277B1  Allocation_Error                                                                                                                                               Allocation_Error
+tier2    MOO1.STARMAP.0279BC  LBX_Load                                                                                                                                                       Farload
+tier2    MOO1.STARMAP.0279D8  LBX_Reload                                                                                                                                                     Far_Reload
+tier2    MOO1.STARMAP.0279F5  LBX_Reload_Next                                                                                                                                                Far_Reload_Next
+tier2    MOO1.STARMAP.027A12  LBX_Load_Records                                                                                                                                               Farload_Data
+tier2    MOO1.STARMAP.027AD3  LBX_Load_Core                                                                                                                                                  Farload_Library
+tier2    MOO1.STARMAP.027EA2  LBX_Load_Records_Core                                                                                                                                          Farload_Library_Data
+tier2    MOO1.STARMAP.02830A  LBX_Load_Records_Near                                                                                                                                          Farload_Data_Static
 tier2    MOO1.STARMAP.0287C3  Error_Handler                                                                                                                                                  Error_Handler
 tier2    MOO1.STARMAP.02A2C1  Init_Drivers                                                                                                                                                   Init_Drivers
 tier2    MOO1.STARMAP.02A47B  Set_Window                                                                                                                                                     Set_Window
@@ -5603,6 +5586,7 @@ tier2    MOO1.STARMAP.02B509  Set_Font_LF                                       
 tier2    MOO1.STARMAP.02B531  Set_Font_Spacing_Width                                                                                                                                         Set_Font_Spacing_Width
 tier2    MOO1.STARMAP.02B6DC  Print_Integer                                                                                                                                                  Print_Integer
 tier2    MOO1.STARMAP.02B74D  Print_Right                                                                                                                                                    Print_Right
+tier2    MOO1.STARMAP.02B782  Print_Text_Centered                                                                                                                                            Print_Centered
 tier2    MOO1.STARMAP.02B7BD  Print_Integer_Right                                                                                                                                            Print_Integer_Right
 tier2    MOO1.STARMAP.02B97C  Print_Full                                                                                                                                                     Print_Full
 tier2    MOO1.STARMAP.02B99E  Print                                                                                                                                                          Print
@@ -5616,6 +5600,7 @@ tier2    MOO1.STARMAP.02BEAD  PSTRU                                             
 tier2    MOO1.STARMAP.02BEEA  Disp_PSTR                                                                                                                                                      Disp_PSTR
 tier2    MOO1.STARMAP.02C1EC  Clipped_Print_String                                                                                                                                           Clipped_Print_String
 tier2    MOO1.STARMAP.02C428  Get_Current_Font_Style                                                                                                                                         Get_Current_Font_Style
+tier2    MOO1.STARMAP.02C43D  Font_Get_Color1                                                                                                                                                Get_Current_Font_Color
 tier2    MOO1.STARMAP.02C452  Get_Current_Highlight_Color                                                                                                                                    Get_Current_Highlight_Color
 tier2    MOO1.STARMAP.02C467  Get_Current_Special_Color                                                                                                                                      Get_Current_Special_Color
 tier2    MOO1.STARMAP.02C499  Get_Font_Vertical_Spacing                                                                                                                                      Get_Font_Vertical_Spacing
@@ -5633,12 +5618,17 @@ tier2    MOO1.STARMAP.02CC4F  Font_Glyph_Blit                                   
 tier2    MOO1.STARMAP.02CCCD  Get_String_Width                                                                                                                                               Get_String_Width
 tier2    MOO1.STARMAP.02CD22  Print_Clipped_Character                                                                                                                                        Print_Clipped_Character
 tier2    MOO1.STARMAP.02CD76  Print_Clipped_Letter                                                                                                                                           Print_Clipped_Letter
+tier2    MOO1.STARMAP.02CE34  Paragraph_Print                                                                                                                                                Print_Paragraph
+tier2    MOO1.STARMAP.02D7DF  Paragraph_Used_Width                                                                                                                                           Get_Paragraph_Max_Width
 tier2    MOO1.STARMAP.02D90D  Reset_Paragraph_Exclusions                                                                                                                                     Reset_Paragraph_Exclusions
 tier2    MOO1.STARMAP.02D918  Set_Paragraph_Exclusion_Area                                                                                                                                   Set_Paragraph_Exclusion_Area
+tier2    MOO1.STARMAP.02D9D0  Paragraph_Restore_Spaces                                                                                                                                       Remove_Paragraph_Marks
 tier2    MOO1.STARMAP.02D9F6  Get_Font_Height                                                                                                                                                Get_Font_Height
+tier2    MOO1.STARMAP.02DA62  Paragraph_Print_To_Pic                                                                                                                                         Print_Paragraph_To_Bitmap
 tier2    MOO1.STARMAP.02DC3C  Load_Palette                                                                                                                                                   Load_Palette
 tier2    MOO1.STARMAP.02DD80  Set_Palette_Changes                                                                                                                                            Set_Palette_Changes
 tier2    MOO1.STARMAP.02DDC5  Clear_Palette_Changes                                                                                                                                          Clear_Palette_Changes
+tier2    MOO1.STARMAP.02DE19  Palette_Restore                                                                                                                                                Restore_Palette
 tier2    MOO1.STARMAP.02DFFE  Palette_Tint_Upload                                                                                                                                            Tint_Palette
 tier2    MOO1.STARMAP.02E48E  Pic_Load_Palette                                                                                                                                               Set_Animation_Palette
 tier2    MOO1.STARMAP.02E5C8  Set_Random_Seed                                                                                                                                                Set_Random_Seed
@@ -5650,6 +5640,7 @@ tier2    MOO1.STARMAP.02E6F3  String_To_Lower                                   
 tier2    MOO1.STARMAP.02E847  Delete_Structure                                                                                                                                               Delete_Structure
 tier2    MOO1.STARMAP.02E92E  Mem_Fill_Far                                                                                                                                                   Set_Memory
 tier2    MOO1.STARMAP.02E966  Swap_Short                                                                                                                                                     Swap_Short
+tier2    MOO1.STARMAP.02EED2  Step_Toward                                                                                                                                                    Interpolate_Line
 tier2    MOO1.STARMAP.02EFCD  Range                                                                                                                                                          Range
 tier2    MOO1.STARMAP.02F018  Delta_XY_With_Wrap                                                                                                                                             Delta_XY_With_Wrap
 tier2    MOO1.STARMAP.02F079  Path                                                                                                                                                           Path
@@ -5659,11 +5650,15 @@ tier2    MOO1.STARMAP.030682  Set_Page_On                                       
 tier2    MOO1.STARMAP.030694  Set_Page_Off                                                                                                                                                   Set_Page_Off
 tier2    MOO1.STARMAP.030824  Copy_Off_To_Back                                                                                                                                               Copy_Off_To_Back
 tier2    MOO1.STARMAP.030867  Copy_Back_To_Off                                                                                                                                               Copy_Back_To_Off
+tier2    MOO1.STARMAP.030930  Pic_Blit_Planar_Rows                                                                                                                                           Draw_No_Glassed_Animated_Sprite
+tier2    MOO1.STARMAP.030A30  Pic_Blit_Planar_Rows_Remap                                                                                                                                     Draw_Glassed_Animated_Sprite
 tier2    MOO1.STARMAP.031000  Copy_Bitmap_To_Bitmap                                                                                                                                          Copy_Bitmap_To_Bitmap
 tier2    MOO1.STARMAP.0312F1  Pic_Apply_Palette                                                                                                                                              Draw_Palette
 tier2    MOO1.STARMAP.0315D0  Draw_Picture_To_Bitmap                                                                                                                                         Draw_Picture_To_Bitmap
 tier2    MOO1.STARMAP.031741  Set_Animation_Frame                                                                                                                                            Set_Animation_Frame
 tier2    MOO1.STARMAP.0317A7  Reset_Animation_Frame                                                                                                                                          Reset_Animation_Frame
+tier2    MOO1.STARMAP.031892  Pic_Draw_Warped_Core                                                                                                                                           Draw_Bitmap_Animation_Block
+tier2    MOO1.STARMAP.032A88  Pic_Rotate_Corners                                                                                                                                             Get_Rotated_Pixels
 tier2    MOO1.STARMAP.0333B0  Scale_Bitmap                                                                                                                                                   Scale_Bitmap
 tier2    MOO1.STARMAP.0337DF  Get_File_Animation_Frame                                                                                                                                       Get_File_Animation_Frame
 tier2    MOO1.STARMAP.0337F5  Set_File_Animation_Frame                                                                                                                                       Set_File_Animation_Frame
@@ -5673,9 +5668,9 @@ tier2    MOO1.STARMAP.034440  Add_Picture_To_Bitmap                             
 tier2    MOO1.STARMAP.0347D2  Pic_Copy_Into_Pic_Core                                                                                                                                         Mask_Bitmap_Pixels
 tier2    MOO1.STARMAP.03481D  Flip_Bitmap                                                                                                                                                    Flip_Bitmap
 tier2    MOO1.STARMAP.03485F  Replace_Color                                                                                                                                                  Replace_Color
-tier2    MOO1.STARMAP.03490C  Pic_Cut_To_Mask_Core                                                                                                                                           Mask_Bitmap_Pixels_Inverse
 tier2    MOO1.STARMAP.034979  Pic_Shrink                                                                                                                                                     Reduce_Bitmap
 tier2    MOO1.STARMAP.034A23  Pic_Enlarge                                                                                                                                                    Enlarge_Bitmap
+tier2    MOO1.STARMAP.034FE1  Sin_Mul                                                                                                                                                        Sin
 tier2    MOO1.STARMAP.035454  Set_Mouse_List                                                                                                                                                 Set_Mouse_List
 tier2    MOO1.STARMAP.035498  Check_Mouse_Shape                                                                                                                                              Check_Mouse_Shape
 tier2    MOO1.STARMAP.0354F2  Get_Pointer_Image_Number                                                                                                                                       Get_Pointer_Image_Number
@@ -5701,6 +5696,8 @@ tier2    MOO1.STARMAP.035ABA  Mouse_Buffer                                      
 tier2    MOO1.STARMAP.035ACB  Mouse_Buffer2                                                                                                                                                  Mouse_Buffer2
 tier2    MOO1.STARMAP.035ADC  Set_Buffer_2                                                                                                                                                   Set_Buffer_2
 tier2    MOO1.STARMAP.035AFA  Check_Mouse_Buffer                                                                                                                                             Check_Mouse_Buffer
+tier2    MOO1.STARMAP.035F86  Mouse_Draw_Pointer_Back                                                                                                                                        Draw_Mouse_Off_Page
+tier2    MOO1.STARMAP.03607D  Mouse_Pointer_Blit_Back                                                                                                                                        Draw_Mouse_Off_Page_Buffer
 tier2    MOO1.STARMAP.036152  Interpret_Mouse_Input                                                                                                                                          Interpret_Mouse_Input
 tier2    MOO1.STARMAP.036A1C  Disable_Cancel                                                                                                                                                 Disable_Cancel
 tier2    MOO1.STARMAP.036A27  Enable_Cancel                                                                                                                                                  Enable_Cancel
@@ -5719,6 +5716,9 @@ tier2    MOO1.STARMAP.039A51  Set_Button_Down_Offsets                           
 tier2    MOO1.STARMAP.039A62  Add_Button_Info                                                                                                                                                Add_Button_Info
 tier2    MOO1.STARMAP.039BEC  Add_Button_Field                                                                                                                                               Add_Button_Field
 tier2    MOO1.STARMAP.039D3C  Add_Hidden_Field                                                                                                                                               Add_Hidden_Field
+tier2    MOO1.STARMAP.03A564  Slider_Set_From_Mouse                                                                                                                                          Find_Bar_Position
+tier2    MOO1.STARMAP.03A7E1  Slider_Step_Up                                                                                                                                                 Increment_Scroll_Bar
+tier2    MOO1.STARMAP.03A913  Slider_Step_Down                                                                                                                                               Decrement_Scroll_Bar
 tier2    MOO1.STARMAP.03AA44  Clear_Fields                                                                                                                                                   Clear_Fields
 tier2    MOO1.STARMAP.03B51C  Get_List_Field                                                                                                                                                 Get_List_Field
 tier2    MOO1.STARMAP.03BBB8  Clear_Fields_Above                                                                                                                                             Clear_Fields_Above
