@@ -426,3 +426,5 @@ LBX_Get_Entry_Data                                 rename  Open_Farload_Entry   
 Selection_Box_Coords                               rename  Selection_Box_Dimensions         the selection box's size and screen-centred corners; SimTex's <Box>_Dimensions (MoO2 DESBOX.C Generic_Replacement_Box_Dimensions); tier-3 decision in SimTex-Tier3-Decisions.tsv
 Selection_Box                                      keep    Selection_Box                    runs the pick-from-a-list box; SimTex's <What>_Box (MoO2 Generic_Replacement_Box); tier-3 decision
 Selection_Box_Draw                                 rename  Draw_Selection_Box               Selection_Box's auto function; as MoO2 Draw_Generic_Replacement_Box; tier-3 decision
+Calc_Unit_Level                                    keep    Calc_Unit_Level                  the unit's level with Heroism, Warlord and Crusade; as MoO2 Calc_Ship_Level; tier-3 decision
+Unit_Base_Level                                    keep    Unit_Base_Level                  the level from XP alone (1.31, for Kill_Unit); as MoO2 Get_Officer_Base_Level; tier-3 decision
