@@ -124,7 +124,13 @@ OPEN ITEMS
    SimTex's NETMOX.C split), lbx_* kept (SimTex's own asm DOS layer, in Starlords; checked against Microsoft C 6.0's
    run-time, Duncan's Advanced MS-DOS Programming and the MS-DOS Encyclopedia: not modelled on any),
    LBX_Get_Entry_Data -> Open_Farload_Entry. seg010 loader = farload.c descendants (18 pairs accepted by us in
-   Piethawn in/moo2-names/lineage-accepted.tsv). Next: EMS seg012-013, ovr093.
+   Piethawn in/moo2-names/lineage-accepted.tsv). Selection_Box family (3; DESBOX.C an analogue), unit level pair (2).
+   EMS driver seg012 (12, 2026-12-12): EMM_ + Proper_Snake (SimTex's own "EMM" in its messages; acronym prefixes in
+   capitals as makelbx.c); names from SimTex's use, not drake178's CamelCase (which follows the LIM spec's function
+   titles); EMM_Present checked against LIM EMS 4.0 Appendix B (open handle technique; Lo-tech transcription; the J:
+   copy MPL LIM4.DB is encoded, POCEMS/LIM4/LIM4.TXT is MSJ Jan 1988 code, the other detection method). MAGIC seg012
+   is the same 12: same-pairs pending at Piethawn. ReMoM declares EMM_MapFourPages (first, handle); the asm is
+   (handle, first) - for Jim, not edited here. Next: EMS seg013 (32), then ovr093.
 5. Empty routines: no invented names, a note each. tools/simtex_empty_routines.py -> doc/SimTex-Empty-Routines.tsv;
    tools/simtex_empty_routines_doc.py -> notes + STU-Extras/doc/EMPTY_ROUTINES.md (shared). SimTex releases only:
    Insecticide (1.40n) and the community patches (1.50-1.60) say nothing about an empty routine. Per-game docs
