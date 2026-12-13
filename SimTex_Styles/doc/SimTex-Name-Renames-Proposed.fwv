@@ -428,3 +428,15 @@ Selection_Box                                      keep    Selection_Box        
 Selection_Box_Draw                                 rename  Draw_Selection_Box               Selection_Box's auto function; as MoO2 Draw_Generic_Replacement_Box; tier-3 decision
 Calc_Unit_Level                                    keep    Calc_Unit_Level                  the unit's level with Heroism, Warlord and Crusade; as MoO2 Calc_Ship_Level; tier-3 decision
 Unit_Base_Level                                    keep    Unit_Base_Level                  the level from XP alone (1.31, for Kill_Unit); as MoO2 Get_Officer_Base_Level; tier-3 decision
+EMM_DetectDevice                                   rename  EMM_Present                      tests for the EMM (LIM Appendix B open handle) + 4.0 + page frame; tier-3 decision
+EMM_GetHandleCount                                 rename  EMM_Open_Handles                 4Bh: handles in use; tier-3 decision
+EMM_GetFreePageCnt                                 rename  EMM_Pages_Free                   42h: unallocated pages; tier-3 decision
+EMM_GetPageCount                                   rename  EMM_Pages_Owned                  4Ch: pages a handle holds; tier-3 decision
+EMM_MakeNamedHandle                                rename  EMM_Allocate                     43h + 5301h: allocate and name; tier-3 decision
+EMM_GetHandleName                                  rename  EMM_Handle_Name                  5300h; tier-3 decision
+EMM_ReleaseHandle                                  rename  EMM_Release                      45h; SimTex's own verb ('released'); tier-3 decision
+EMM_MapnRead                                       rename  EMM_Read                         maps the frame and copies out; handle last like lbx_read_*; tier-3 decision
+EMM_MapnWrite                                      rename  EMM_Write                        maps the frame and copies in; tier-3 decision
+EMM_GetPageFrame                                   rename  EMM_Frame_Segment                returns the stored page frame segment; tier-3 decision
+EMM_MapFourPages                                   rename  EMM_Map_Frame                    4 x 44h: fills the 64K frame; tier-3 decision
+EMM_MapMulti4                                      rename  EMM_Fast_Map_Frame               one 50h call, saves registers; MoO2 Fast_ prefix; tier-3 decision
