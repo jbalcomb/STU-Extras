@@ -154,9 +154,9 @@ WIZ_MatchManaUpkeep                                rename  Match_Mana_Upkeep    
 Next_Idle_Stack                                    keep    Next_Idle_Stack                           MoO2 Next_ (Next_File_Name / Next_List_Page)
 WIZ_RollSpellReward                                rename  Pick_Random_Spell_Reward                  MoO2 Pick_Random_* for random choices
 WIZ_AddSpellRank                                   rename  Add_Spell_Rank                            verb-first; stands against ReMoM's later name WIZ_AddSpellRank
-WIZ_GlobalSpellAnim                                rename  Play_Global_Spell_Anim                    MoO2 Play_*_Flic; Anim is attested
-OVL_DrawGlobalAnim                                 rename  Draw_Global_Spell_Anim                    Draw_ + Anim (pairs with Play_Global_Spell_Anim)
-OVL_LoadGlobalAnim                                 rename  Load_Global_Spell_Anim                    Load_ + Anim
+WIZ_GlobalSpellAnim                                rename  Play_Global_Spell_Flic                    ovr137 spell sequences; tier-3 decision
+OVL_DrawGlobalAnim                                 rename  Draw_Global_Spell_Flic                    ovr137 spell sequences; tier-3 decision
+OVL_LoadGlobalAnim                                 rename  Load_Global_Spell_Flic                    ovr137 spell sequences; tier-3 decision
 OVL_GetRoadPath                                    rename  Get_Road_Path                             verb-first
 Square_Terrain_Cost                                keep    Square_Terrain_Cost                       the movement cost of a square's terrain; noun-first accessor (§3.3: Star_Owner, Planet_Type)
 UV_Set_Specials_Help_Fields                        rename  Set_Unit_Specials_Help                    UV_ is drake178's label; MoO2 Set_<X>_Help
@@ -497,3 +497,12 @@ Spell_Of_Mastery_Lose                              rename  Play_Mastery_Lose_Fli
 Undead_Animation                                   rename  Play_Undead_Flic                          ovr138 raised-undead message; tier-3 decision
 Undead_Animation_Load                              rename  Load_Undead_Flic                          ovr138 raised-undead message; tier-3 decision
 Undead_Animation_Draw                              rename  Draw_Undead_Flic                          ovr138 raised-undead message; tier-3 decision
+Summon_Animation                                   rename  Play_Summon_Flic                          ovr137 spell sequences; tier-3 decision
+Summon_Animation_Load                              rename  Load_Summon_Flic                          ovr137 spell sequences; tier-3 decision
+Summon_Animation_Draw                              rename  Draw_Summon_Flic                          ovr137 spell sequences; tier-3 decision
+City_Enchantment_Anim_1__WIP                       rename  Play_City_Spell_Flic                      ovr137 spell sequences; tier-3 decision
+City_Enchantment_Anim_2__WIP                       rename  Show_Off_City_Spell                       ovr137 spell sequences; tier-3 decision
+Load_City_Enchantment_Anim                         rename  Load_City_Spell_Flic                      ovr137 spell sequences; tier-3 decision
+Draw_City_Enchantment_Anim                         rename  Draw_City_Spell_Flic                      ovr137 spell sequences; tier-3 decision
+Target_Wizard_Screen_Load                          rename  Load_Target_Wizard_Screen                 ovr137 spell sequences; tier-3 decision
+Target_Wizard_Screen_Draw                          rename  Draw_Target_Wizard_Screen                 ovr137 spell sequences; tier-3 decision

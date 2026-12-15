@@ -147,6 +147,9 @@ OPEN ITEMS
    SimTex's MUSIC.LBX 'Spell Mastery Started'; the lose trio new in 1.20); the raised-undead message as
    Play/Load/Draw_Undead_Flic (same panel and text code as Play_Return_Flic); Find_Undead_Creator_Type kept (ovr123).
    Delete_Structure is in MoO1 (byte-identical in 1.3), not in Starlords; Delete_Dead_Units is MoM-only (demo on).
+   ovr137 (13 decisions, 2026-12-15; WIZARDS only, from 1.00): Play/Load/Draw_Summon_Flic, Play/Load/Draw_Global_Spell_Flic,
+   Play/Load/Draw_City_Spell_Flic (City_Spell: Earthquake and Move Fortress are callers) with the after-the-spell part
+   as Show_Off_City_Spell (MoO2 Show_Off_*; not a numbered _2), Target_Wizard_Screen kept + Load_/Draw_ after Hi_Score.
 5. Empty routines: no invented names, a note each. tools/simtex_empty_routines.py -> doc/SimTex-Empty-Routines.tsv;
    tools/simtex_empty_routines_doc.py -> notes + STU-Extras/doc/EMPTY_ROUTINES.md (shared). SimTex releases only:
    Insecticide (1.40n) and the community patches (1.50-1.60) say nothing about an empty routine. Per-game docs
