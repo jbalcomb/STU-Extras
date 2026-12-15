@@ -125,12 +125,18 @@ OPEN ITEMS
    run-time, Duncan's Advanced MS-DOS Programming and the MS-DOS Encyclopedia: not modelled on any),
    LBX_Get_Entry_Data -> Open_Farload_Entry. seg010 loader = farload.c descendants (18 pairs accepted by us in
    Piethawn in/moo2-names/lineage-accepted.tsv). Selection_Box family (3; DESBOX.C an analogue), unit level pair (2).
-   EMS driver seg012 (12, 2026-12-12): EMM_ + Proper_Snake (SimTex's own "EMM" in its messages; acronym prefixes in
-   capitals as makelbx.c); names from SimTex's use, not drake178's CamelCase (which follows the LIM spec's function
-   titles); EMM_Present checked against LIM EMS 4.0 Appendix B (open handle technique; Lo-tech transcription; the J:
-   copy MPL LIM4.DB is encoded, POCEMS/LIM4/LIM4.TXT is MSJ Jan 1988 code, the other detection method). MAGIC seg012
-   is the same 12: same-pairs pending at Piethawn. ReMoM declares EMM_MapFourPages (first, handle); the asm is
-   (handle, first) - Jim handed it to the ReMoM-Bugs session (2026-12-12). Next: EMS seg013 (32), then ovr093.
+   EMS family done (70 WIZARDS decisions in all, 2026-12-12..14): seg012 driver (12), seg013 handle table (9), LBX
+   loaders (14), EMMDATAH/VGAFILEH (9), EMM draw layer s29/s32/s33/o159 (9). Rule (Jim 2026-12-14): the most SimTex-like
+   name only; never keep his IDB groupings, ReMoM words or drake178 markers for their own sake. So verb first as
+   SimTex's WLIBS (Init_EMM, Allocate_EMM_Space, Copy_EMM_To_Far, Map_EMM_Frame, Load_LBX_Into_EMM, Farload_EMM_Library,
+   Draw_EMM_Animated_Sprite); the first EMM_-prefixed seg012/seg013 names were re-audited to that form. Test_For_EMM
+   checked against LIM EMS 4.0 Appendix B (open handle technique; the J: MPL LIM4.DB is encoded, POCEMS/LIM4/LIM4.TXT
+   is MSJ Jan 1988 code). MAGIC copies are same-pairs, handed to MoO2_Debug (2026-12-14). Bugs: ReMoM declares
+   EMM_MapFourPages (first, handle), asm is (handle, first) - with ReMoM-Bugs (2026-12-12); SimTex's own:
+   Load_LBX_Record_Into_EMM reads remaining mod 10h for the tail (also MoO1); Release_All_EMM_Handles releases the
+   OVERXYZ handle again at exit from 1.20. Open: MAGIC's EMM_Sandbox2VGAFILEH / EMM_VGAFILEH2Sandbox (need a SimTex
+   word for the 64K scratch arena, dseg 37EBE); whether the s32/s33 page-step copies (+3, map, +1) skip a block on
+   pictures over 96K (unverified). Next: ovr093.
 5. Empty routines: no invented names, a note each. tools/simtex_empty_routines.py -> doc/SimTex-Empty-Routines.tsv;
    tools/simtex_empty_routines_doc.py -> notes + STU-Extras/doc/EMPTY_ROUTINES.md (shared). SimTex releases only:
    Insecticide (1.40n) and the community patches (1.50-1.60) say nothing about an empty routine. Per-game docs

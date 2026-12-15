@@ -1,465 +1,483 @@
-function                                           kind    proposed                         why
-Diplomacy_Message_Draw                             rename  Draw_Diplomacy_Message           draws the diplomacy message screen; verb-first (§3.3)
-Diplomacy_Proposal_Response                        none                                     address placeholder (handles diplomacy actions 45-49); needs the asm
-Human_Treaty_Or_Exchange                           none                                     address placeholder (header guesses IDK_Dipl_Npc_Demand); needs the asm
-Nearest_Human_Unit_Distance                        keep    Nearest_Human_Unit_Distance      the distance to the nearest human player's unit; noun-first accessor
-Nearest_Landmass_Square                            keep    Nearest_Landmass_Square          the nearest square of a landmass; noun-first accessor
-o060p03_empty_function                             none                                     empty OG function: the segment address is the only identity it has
-o142p03_empty_function                             none                                     empty OG function
-o148p01_empty_function                             none                                     empty OG function
-o153p22_empty_function                             none                                     empty OG function
-o153p24_empty_function                             none                                     empty OG function
-o051p54_empty_function                             none                                     empty OG function
-o052p14_empty_function                             none                                     empty OG function
-o052p26_empty_function                             none                                     empty OG function
-o052p04_empty_function                             none                                     empty OG function
-o058p03_empty_function                             none                                     empty OG function
-o059p10_empty_function                             none                                     empty OG function
-o062p01_empty_function                             none                                     empty OG function
-s001p11_empty_function                             none                                     empty OG function
-s001p12_empty_function                             none                                     empty OG function
-s001p16_empty_function                             none                                     empty OG function
-o146p01_empty_function                             none                                     empty OG function
-o146p02_empty_function                             none                                     empty OG function
-o146p03_empty_function                             none                                     empty OG function
-o146p04_empty_function                             none                                     empty OG function
-o146p05_empty_function                             none                                     empty OG function
-o146p06_empty_function                             none                                     empty OG function
-o088p04_empty_function                             none                                     empty OG function
-DBG_Disp_PSTR                                      none                                     MoO2 WLIBS fonts.c has Disp_PSTR: a pair candidate for the name-sync session
-Copy_On_To_Off_NM                                  none                                     meaning of NM unverified; sibling _YM maps to MoO2 Copy_Off_To_On_Mode_Y
-Copy_On_To_Off_YM                                  rename  Copy_On_To_Off_Mode_Y            MoO2 Copy_Off_To_On_Mode_Y (MoM is VGA Mode Y)
-BigBook_Draw                                       rename  Draw_Big_Spellbook               verb-first; no CamelCase
-SmlBook_Draw                                       rename  Draw_Small_Spellbook             verb-first; Sml is not attested
-LBX_Load                                           keep    LBX_Load                         LBX_ module prefix + verb is the WLIBS pattern (LBX_Open_File / LBX_Add_File)
-Clipped_Draw                                       keep    Clipped_Draw                     Clipped_ family is MoO2 WLIBS (Clipped_Dot / Clipped_Print_String / Clipped_Draw_Bitmap_Sprite)
-Clipped_Fill                                       keep    Clipped_Fill                     Clipped_ family is MoO2 WLIBS
-Clipped_Print                                      keep    Clipped_Print                    Clipped_ family is MoO2 WLIBS
-AI_Spell_Select                                    keep    AI_Spell_Select                  same shape as MoO2 AI_Tech_Select
-AI_Spell_Research_Select                           keep    AI_Spell_Research_Select         same shape as MoO2 AI_Tech_Select
-AI_Retreat_Check                                   keep    AI_Retreat_Check                 same shape as MoO2 Ai_Stasis_Check / Ai_Self_Destruct_Check
-AI_Unit_Army_Do_Move                               keep    AI_Unit_Army_Do_Move             Do_ is the verb; family AI_Unit_Army_Do_Settle/Ferry/Meld/Road
-Terrain_Init                                       keep    Terrain_Init                     <Noun>_Init is MoO2 (Audio_Init / Diplomacy_Mouse_Init)
-Pool_Init                                          keep    Pool_Init                        <Noun>_Init is MoO2 (Audio_Init / Diplomacy_Mouse_Init)
-Copy_Page4_To_Off                                  keep    Copy_Page4_To_Off                matches MoO2 Copy_Off_To_On / Copy_Back_To_Off; the digit names a VGA page
-Army_Moves2                                        keep    Army_Moves2                      '2' is the half-move unit of the moves2 field, not a version digit; rename only with the field
-Unit_Moves2                                        keep    Unit_Moves2                      '2' is the half-move unit of the moves2 field
-Road_Build_Moves2_Max                              keep    Road_Build_Moves2_Max            '2' is the half-move unit of the moves2 field
-Set_Newgame_Screen_0_Help_List                     keep    Set_Newgame_Screen_0_Help_List   already MoO2 Set_<X>_Help_List; flagged only for the screen number
-Set_Newgame_Screen_1_Help_List                     keep    Set_Newgame_Screen_1_Help_List   already MoO2 Set_<X>_Help_List
-Set_Newgame_Screen_2_Help_List                     keep    Set_Newgame_Screen_2_Help_List   already MoO2 Set_<X>_Help_List
-Set_Newgame_Screen_4_Help_List                     keep    Set_Newgame_Screen_4_Help_List   already MoO2 Set_<X>_Help_List
-Set_Newgame_Screen_6_Help_List                     keep    Set_Newgame_Screen_6_Help_List   already MoO2 Set_<X>_Help_List
-Set_Newgame_Screen_7_Help_List                     keep    Set_Newgame_Screen_7_Help_List   already MoO2 Set_<X>_Help_List
-Newgame_Screen_5_Spell_Fields                      keep    Newgame_Screen_5_Spell_Fields    <X>_Fields suffix is MoO2; flagged only for the screen number
-EMM_Data_Mark                                      keep    EMM_Data_Mark                    EMM_ module prefix + Proper_Snake (see EMM_ family)
-EMM_Data_Undo                                      keep    EMM_Data_Undo                    EMM_ module prefix + Proper_Snake
-EMM_Startup                                        keep    EMM_Startup                      EMM_ module prefix + Proper_Snake
-EMM_Set_Minimum                                    keep    EMM_Set_Minimum                  EMM_ module prefix + Proper_Snake
-DBG_Disp_PSTR_Known_Spells                         rename  Dump_Known_Spells                Dump_ debug vocabulary
-DBG_Open_ERROR_LOG                                 rename  Open_Error_Log                   verb-first; drop the drake178 DBG_ prefix; stands against ReMoM's later name DBG_Open_ERROR_LOG
-DBG_Close_ERROR_LOG                                rename  Close_Error_Log                  verb-first; stands against ReMoM's later name DBG_Close_ERROR_LOG
-Combat_Screen_TST_001                              rename  Combat_Screen_Test1              MoO2 test names: Ken_Test / Diplomacy_Test; digit version suffix as Random_Skill2
+function                                           kind    proposed                                  why
+Diplomacy_Message_Draw                             rename  Draw_Diplomacy_Message                    draws the diplomacy message screen; verb-first (§3.3)
+Diplomacy_Proposal_Response                        none                                              address placeholder (handles diplomacy actions 45-49); needs the asm
+Human_Treaty_Or_Exchange                           none                                              address placeholder (header guesses IDK_Dipl_Npc_Demand); needs the asm
+Nearest_Human_Unit_Distance                        keep    Nearest_Human_Unit_Distance               the distance to the nearest human player's unit; noun-first accessor
+Nearest_Landmass_Square                            keep    Nearest_Landmass_Square                   the nearest square of a landmass; noun-first accessor
+o060p03_empty_function                             none                                              empty OG function: the segment address is the only identity it has
+o142p03_empty_function                             none                                              empty OG function
+o148p01_empty_function                             none                                              empty OG function
+o153p22_empty_function                             none                                              empty OG function
+o153p24_empty_function                             none                                              empty OG function
+o051p54_empty_function                             none                                              empty OG function
+o052p14_empty_function                             none                                              empty OG function
+o052p26_empty_function                             none                                              empty OG function
+o052p04_empty_function                             none                                              empty OG function
+o058p03_empty_function                             none                                              empty OG function
+o059p10_empty_function                             none                                              empty OG function
+o062p01_empty_function                             none                                              empty OG function
+s001p11_empty_function                             none                                              empty OG function
+s001p12_empty_function                             none                                              empty OG function
+s001p16_empty_function                             none                                              empty OG function
+o146p01_empty_function                             none                                              empty OG function
+o146p02_empty_function                             none                                              empty OG function
+o146p03_empty_function                             none                                              empty OG function
+o146p04_empty_function                             none                                              empty OG function
+o146p05_empty_function                             none                                              empty OG function
+o146p06_empty_function                             none                                              empty OG function
+o088p04_empty_function                             none                                              empty OG function
+DBG_Disp_PSTR                                      none                                              MoO2 WLIBS fonts.c has Disp_PSTR: a pair candidate for the name-sync session
+Copy_On_To_Off_NM                                  none                                              meaning of NM unverified; sibling _YM maps to MoO2 Copy_Off_To_On_Mode_Y
+Copy_On_To_Off_YM                                  rename  Copy_On_To_Off_Mode_Y                     MoO2 Copy_Off_To_On_Mode_Y (MoM is VGA Mode Y)
+BigBook_Draw                                       rename  Draw_Big_Spellbook                        verb-first; no CamelCase
+SmlBook_Draw                                       rename  Draw_Small_Spellbook                      verb-first; Sml is not attested
+LBX_Load                                           keep    LBX_Load                                  LBX_ module prefix + verb is the WLIBS pattern (LBX_Open_File / LBX_Add_File)
+Clipped_Draw                                       keep    Clipped_Draw                              Clipped_ family is MoO2 WLIBS (Clipped_Dot / Clipped_Print_String / Clipped_Draw_Bitmap_Sprite)
+Clipped_Fill                                       keep    Clipped_Fill                              Clipped_ family is MoO2 WLIBS
+Clipped_Print                                      keep    Clipped_Print                             Clipped_ family is MoO2 WLIBS
+AI_Spell_Select                                    keep    AI_Spell_Select                           same shape as MoO2 AI_Tech_Select
+AI_Spell_Research_Select                           keep    AI_Spell_Research_Select                  same shape as MoO2 AI_Tech_Select
+AI_Retreat_Check                                   keep    AI_Retreat_Check                          same shape as MoO2 Ai_Stasis_Check / Ai_Self_Destruct_Check
+AI_Unit_Army_Do_Move                               keep    AI_Unit_Army_Do_Move                      Do_ is the verb; family AI_Unit_Army_Do_Settle/Ferry/Meld/Road
+Terrain_Init                                       keep    Terrain_Init                              <Noun>_Init is MoO2 (Audio_Init / Diplomacy_Mouse_Init)
+Pool_Init                                          keep    Pool_Init                                 <Noun>_Init is MoO2 (Audio_Init / Diplomacy_Mouse_Init)
+Copy_Page4_To_Off                                  keep    Copy_Page4_To_Off                         matches MoO2 Copy_Off_To_On / Copy_Back_To_Off; the digit names a VGA page
+Army_Moves2                                        keep    Army_Moves2                               '2' is the half-move unit of the moves2 field, not a version digit; rename only with the field
+Unit_Moves2                                        keep    Unit_Moves2                               '2' is the half-move unit of the moves2 field
+Road_Build_Moves2_Max                              keep    Road_Build_Moves2_Max                     '2' is the half-move unit of the moves2 field
+Set_Newgame_Screen_0_Help_List                     keep    Set_Newgame_Screen_0_Help_List            already MoO2 Set_<X>_Help_List; flagged only for the screen number
+Set_Newgame_Screen_1_Help_List                     keep    Set_Newgame_Screen_1_Help_List            already MoO2 Set_<X>_Help_List
+Set_Newgame_Screen_2_Help_List                     keep    Set_Newgame_Screen_2_Help_List            already MoO2 Set_<X>_Help_List
+Set_Newgame_Screen_4_Help_List                     keep    Set_Newgame_Screen_4_Help_List            already MoO2 Set_<X>_Help_List
+Set_Newgame_Screen_6_Help_List                     keep    Set_Newgame_Screen_6_Help_List            already MoO2 Set_<X>_Help_List
+Set_Newgame_Screen_7_Help_List                     keep    Set_Newgame_Screen_7_Help_List            already MoO2 Set_<X>_Help_List
+Newgame_Screen_5_Spell_Fields                      keep    Newgame_Screen_5_Spell_Fields             <X>_Fields suffix is MoO2; flagged only for the screen number
+EMM_Data_Mark                                      keep    EMM_Data_Mark                             EMM_ module prefix + Proper_Snake (see EMM_ family)
+EMM_Data_Undo                                      keep    EMM_Data_Undo                             EMM_ module prefix + Proper_Snake
+EMM_Startup                                        keep    EMM_Startup                               EMM_ module prefix + Proper_Snake
+EMM_Set_Minimum                                    keep    EMM_Set_Minimum                           EMM_ module prefix + Proper_Snake
+DBG_Disp_PSTR_Known_Spells                         rename  Dump_Known_Spells                         Dump_ debug vocabulary
+DBG_Open_ERROR_LOG                                 rename  Open_Error_Log                            verb-first; drop the drake178 DBG_ prefix; stands against ReMoM's later name DBG_Open_ERROR_LOG
+DBG_Close_ERROR_LOG                                rename  Close_Error_Log                           verb-first; stands against ReMoM's later name DBG_Close_ERROR_LOG
+Combat_Screen_TST_001                              rename  Combat_Screen_Test1                       MoO2 test names: Ken_Test / Diplomacy_Test; digit version suffix as Random_Skill2
 Combat_Screen_TST_002                              rename  Combat_Screen_Test2
 Combat_Screen_TST_003                              rename  Combat_Screen_Test3
 Combat_Screen_TST_004                              rename  Combat_Screen_Test4
-Combat_Screen_TST_001_Draw                         rename  Draw_Combat_Screen_Test1         Draw_<X>_Screen
+Combat_Screen_TST_001_Draw                         rename  Draw_Combat_Screen_Test1                  Draw_<X>_Screen
 Combat_Screen_TST_002_Draw                         rename  Draw_Combat_Screen_Test2
 Combat_Screen_TST_003_Draw                         rename  Draw_Combat_Screen_Test3
 Combat_Screen_TST_004_Draw                         rename  Draw_Combat_Screen_Test4
-TST_Prepare_All_Battle_Units                       rename  Prepare_Test_Battle_Units        verb-first
-EMM_Map_VGAFILEH                                   keep    EMM_Map_VGAFILEH                 EMM_Map_<handle> family (EMS handle names VGAFILEH / EMMDATAH / CONTXXX stay upper case like LBX names)
-EMMDATAH_Map                                       rename  EMM_Map_EMMDATAH                 EMM_Map_<handle> family
-CONTXXX_Map                                        rename  EMM_Map_CONTXXX                  maps the CONTXXX EMS handle (EMM_MapMulti4 + AI landmass arrays); EMM_Map_<handle> family
-EMM_MapMulti4                                      rename  EMM_Map_Multi_Four               EMM_ prefix + Proper_Snake (WLIBS LBX_ precedent); maps logical pages first..first+3
-EMM_MapFourPages                                   rename  EMM_Map_Four_Pages               EMM_ prefix + Proper_Snake
-EMM_GetHandle                                      rename  EMM_Get_Handle                   EMM_ prefix + Proper_Snake
-EMM_MapnRead                                       rename  EMM_Map_And_Read                 EMM_ prefix + Proper_Snake
-EMM_MapnWrite                                      rename  EMM_Map_And_Write                EMM_ prefix + Proper_Snake
-EMM_ReleaseAll                                     rename  EMM_Release_All                  EMM_ prefix + Proper_Snake; stands against ReMoM's later name EMM_ReleaseAll
-EMM_DetectDevice                                   rename  EMM_Detect_Device                EMM_ prefix + Proper_Snake
-EMM_GetFreePageCnt                                 rename  EMM_Get_Free_Page_Count          EMM_ prefix + Proper_Snake; Cnt is not an attested abbreviation
-EMM_GetHandleCount                                 rename  EMM_Get_Handle_Count             EMM_ prefix + Proper_Snake
-EMM_GetHandleName                                  rename  EMM_Get_Handle_Name              EMM_ prefix + Proper_Snake
-EMM_GetLowString                                   rename  EMM_Get_Low_String               EMM_ prefix + Proper_Snake
-EMM_GetPageCount                                   rename  EMM_Get_Page_Count               EMM_ prefix + Proper_Snake
-EMM_GetPageFrame                                   rename  EMM_Get_Page_Frame               EMM_ prefix + Proper_Snake
-EMM_MakeNamedHandle                                rename  EMM_Make_Named_Handle            EMM_ prefix + Proper_Snake
-EMM_ReleaseHandle                                  rename  EMM_Release_Handle               EMM_ prefix + Proper_Snake; marker typo SUTB -> STUB; stands against ReMoM's later name EMM_ReleaseHandle
-EMM_EMMDATAH_AllocFirst                            rename  EMM_Allocate_First_Data          MoO2 Allocate_First_Block / Allocate_Next_Block
-EMM_EMMDATAH_AllocNext                             rename  EMM_Allocate_Next_Data           MoO2 Allocate_First_Block / Allocate_Next_Block
-EMS_FindHandle                                     rename  EMS_Find_Handle                  EMS_ prefix + Proper_Snake
-EMS_FreeHandle                                     rename  EMS_Free_Handle                  EMS_ prefix + Proper_Snake
-EMS_AllocHandle                                    rename  EMS_Allocate_Handle              EMS_ prefix + Proper_Snake
-EMS_GetTotalPages                                  rename  EMS_Get_Total_Pages              EMS_ prefix + Proper_Snake
-EMS_StrICmp                                        rename  EMS_Compare_No_Case              case-insensitive compare of handle names; no CamelCase
-Draw_No_Glassed_Animated_Sprite                    rename  Draw_Animation_Frame             Animation vocabulary (MoO2 Set_Animation_Frame)
-Set_Animation_Palette                              rename  Load_Animation_Palette           the name its own header comment already proposes (FLIC_Draw.c)
-FLIC_Get_Width                                     rename  Get_Animation_Width              Animation vocabulary
-FLIC_Get_Height                                    family  Get_Animation_Height             family member outside the bottom group
-FLIC_Get_CurrentFrame                              rename  Get_Animation_Frame              MoO2 Set_Animation_Frame / Reset_Animation_Frame (both already in ReMoM verbatim)
-FLIC_Get_FrameCount                                rename  Get_Animation_Total_Frames       MoO2 Get_File_Animation_Total_Frames
-FLIC_Set_LoopFrame_1                               rename  Set_Animation_Loop_Frame         Animation vocabulary; no CamelCase
-AITP_HolyWord                                      rename  AI_Pick_Holy_Word_Target         AITP_ is drake178's label; MoO2 Pick_Target / Pick_Random_* and AI_ prefix
-AITP_WarpWood                                      rename  AI_Pick_Warp_Wood_Target         AI_Pick_<Spell>_Target family
-AITP_CracksCall                                    rename  AI_Pick_Cracks_Call_Target       AI_Pick_<Spell>_Target family
-AITP_DarknessLight                                 rename  AI_Pick_Darkness_Light_Target    AI_Pick_<Spell>_Target family (Darkness / True Light)
-AITP_DispelMagic                                   rename  AI_Pick_Dispel_Magic_Target      AI_Pick_<Spell>_Target family
-AITP_EarthToMud                                    rename  AI_Pick_Earth_To_Mud_Target      AI_Pick_<Spell>_Target family
-AITP_RecallHero                                    rename  AI_Pick_Recall_Hero_Target       AI_Pick_<Spell>_Target family
-AITP_WarpCreature                                  rename  AI_Pick_Warp_Creature_Target     AI_Pick_<Spell>_Target family
-AITP_Disrupt                                       rename  AI_Pick_Disrupt_Target           AI_Pick_<Spell>_Target family
-AITP_Healing                                       rename  AI_Pick_Healing_Target           AI_Pick_<Spell>_Target family
-AITP_Node                                          rename  AI_Pick_Node_Target              AI_Pick_<Spell>_Target family
-AITP_Transmute                                     rename  AI_Pick_Transmute_Target         AI_Pick_<Spell>_Target family
-AITP_Consecration                                  rename  AI_Pick_Consecration_Target      AI_Pick_<Spell>_Target family
-AITP_Corruption                                    rename  AI_Pick_Corruption_Target        AI_Pick_<Spell>_Target family
-AITP_Disenchant                                    rename  AI_Pick_Disenchant_Target        AI_Pick_<Spell>_Target family
-AITP_Disintegrate                                  rename  AI_Pick_Disintegrate_Target      AI_Pick_<Spell>_Target family
-AITP_Disjunction                                   rename  AI_Pick_Disjunction_Target       AI_Pick_<Spell>_Target family
-AITP_Inspirations                                  rename  AI_Pick_Inspirations_Target      AI_Pick_<Spell>_Target family
-AITP_Prosperity                                    rename  AI_Pick_Prosperity_Target        AI_Pick_<Spell>_Target family
-AITP_Spell_Ward_Wrapper                            rename  AI_Pick_Spell_Ward_Target2       second form of AITP_Spell_Ward; MoO2 marks a second version with a digit (Init_Homeworld_Colony2)
-AITP_Wall_Of_Darkness                              rename  AI_Pick_Wall_Of_Darkness_Target  AI_Pick_<Spell>_Target family (31 chars)
-AITP_Altar_Of_Battle                               rename  AI_Pick_Altar_Of_Battle_Target   AI_Pick_<Spell>_Target family
-AITP_Cloud_Of_Shadow                               rename  AI_Pick_Cloud_Of_Shadow_Target   AI_Pick_<Spell>_Target family
-AITP_Stream_Of_Life                                rename  AI_Pick_Stream_Of_Life_Target    AI_Pick_<Spell>_Target family
-AITP_Wall_Of_Fire                                  rename  AI_Pick_Wall_Of_Fire_Target      AI_Pick_<Spell>_Target family
-AITP_Wall_Of_Stone                                 rename  AI_Pick_Wall_Of_Stone_Target     AI_Pick_<Spell>_Target family
-AITP_Word_Of_Recall                                rename  AI_Pick_Word_Of_Recall_Target    AI_Pick_<Spell>_Target family
-AITP_City_Enchantment                              family  AI_Pick_City_Enchant_Target      family member outside the bottom group; 'Enchantment' shortened to fit 31
-AITP_Summoning_Circle                              family  AI_Pick_Summon_Circle_Target     family member outside the bottom group; shortened to fit 31
-AITP_Unit_Enchantment                              family  AI_Pick_Unit_Enchant_Target      family member outside the bottom group; shortened to fit 31
-AITP_Astral_Gate                                   family  AI_Pick_Astral_Gate_Target       family member outside the bottom group
-AITP_Attack_Stack                                  family  AI_Pick_Attack_Stack_Target      family member outside the bottom group
-AITP_Attack_Terrain                                family  AI_Pick_Attack_Terrain_Target    family member outside the bottom group
-AITP_Attack_Wizard                                 family  AI_Pick_Attack_Wizard_Target     family member outside the bottom group
-AITP_Change_Terrain                                family  AI_Pick_Change_Terrain_Target    family member outside the bottom group
-AITP_Combat_Spell                                  family  AI_Pick_Combat_Spell_Target      family member outside the bottom group
-AITP_Dark_Rituals                                  family  AI_Pick_Dark_Rituals_Target      family member outside the bottom group
-AITP_Earth_Gate                                    family  AI_Pick_Earth_Gate_Target        family member outside the bottom group
-AITP_Enchant_Road                                  family  AI_Pick_Enchant_Road_Target      family member outside the bottom group
-AITP_Floating_Island                               family  AI_Pick_Floating_Island_Target   family member outside the bottom group
-AITP_Flying_Fortress                               family  AI_Pick_Flying_Fortress_Target   family member outside the bottom group
-AITP_Gaias_Blessing                                family  AI_Pick_Gaias_Blessing_Target    family member outside the bottom group
-AITP_Heavenly_Light                                family  AI_Pick_Heavenly_Light_Target    family member outside the bottom group
-AITP_Move_Fortress                                 family  AI_Pick_Move_Fortress_Target     family member outside the bottom group
-AITP_Natures_Cures                                 family  AI_Pick_Natures_Cures_Target     family member outside the bottom group
-AITP_Plane_Shift                                   family  AI_Pick_Plane_Shift_Target       family member outside the bottom group
-AITP_Spell_Ward                                    family  AI_Pick_Spell_Ward_Target        family member outside the bottom group
-WIZ_DisbandSummons                                 rename  Disband_Summons                  verb-first; drop drake178 WIZ_
-WIZ_MatchGoldUpkeep                                rename  Match_Gold_Upkeep                verb-first
-WIZ_MatchFoodUpkeep                                rename  Match_Food_Upkeep                verb-first; stands against ReMoM's later name WIZ_MatchFoodUpkeep
-WIZ_MatchManaUpkeep                                rename  Match_Mana_Upkeep                verb-first; stands against ReMoM's later name WIZ_MatchManaUpkeep
-Next_Idle_Stack                                    keep    Next_Idle_Stack                  MoO2 Next_ (Next_File_Name / Next_List_Page)
-WIZ_RollSpellReward                                rename  Pick_Random_Spell_Reward         MoO2 Pick_Random_* for random choices
-WIZ_AddSpellRank                                   rename  Add_Spell_Rank                   verb-first; stands against ReMoM's later name WIZ_AddSpellRank
-WIZ_GlobalSpellAnim                                rename  Play_Global_Spell_Anim           MoO2 Play_*_Flic; Anim is attested
-OVL_DrawGlobalAnim                                 rename  Draw_Global_Spell_Anim           Draw_ + Anim (pairs with Play_Global_Spell_Anim)
-OVL_LoadGlobalAnim                                 rename  Load_Global_Spell_Anim           Load_ + Anim
-OVL_GetRoadPath                                    rename  Get_Road_Path                    verb-first
-Square_Terrain_Cost                                keep    Square_Terrain_Cost              the movement cost of a square's terrain; noun-first accessor (§3.3: Star_Owner, Planet_Type)
-UV_Set_Specials_Help_Fields                        rename  Set_Unit_Specials_Help           UV_ is drake178's label; MoO2 Set_<X>_Help
-UV_Add_Specials_Fields                             rename  Add_Unit_Specials_Fields         MoO2 Add_<X>_Fields
-UV_Clear_Specials_Fields                           rename  Clear_Unit_Specials_Fields       MoO2 Clear_<X>_Fields
-UV_Handle_Arrow_Buttons                            rename  Handle_Unit_View_Arrows          verb-first
-UV_Remove_Unit_Enchantment                         rename  Unit_View_Remove_Enchant         keeps the unit-view scope; Remove_Unit_Enchantment would read as the general-purpose call
-UV_Draw_Hits_Icons                                 rename  Draw_Unit_Hits_Icons             Draw_ + subject
-UV_Draw_Stat_Icons                                 rename  Draw_Unit_Stat_Icons             Draw_ + subject
-UV_Draw_Upkeep_Icons                               family  Draw_Unit_Upkeep_Icons           family member outside the bottom group
-UV_Add_UpDn_Buttons                                rename  Add_Unit_View_Arrow_Buttons      UpDn is not attested
-UV_Setup_HireScr                                   rename  Setup_Unit_View_Hire             MoO2 Setup verb; HireScr is CamelCase
-UV_Setup_ProdScr                                   rename  Setup_Unit_View_Prod             Prod is attested (First_Prod_Colony_Queue_Slot)
-USW_DrawListPage                                   rename  Draw_Specials_List_Page          MoO2 Display_List_Page / Next_List_Page
-USW_Build_Effect_List                              rename  Build_Unit_Effect_List           MoO2 Build_<X>_List
-NPC_Get_Off_My_Lawn                                keep    NPC_Get_Off_My_Lawn              NPC_ diplomacy family is MoO2 (NPC_Threats / NPC_Sneak_Attacks); no CamelCase
-Human_War_Or_Peace                                 keep    Human_War_Or_Peace               MoO2 Human_ first token
-Load_Diplomacy_Pictures                            keep    Load_Diplomacy_Pictures          MoO2 Load_<X>_Pictures
-G_DIPL_SuperiorityWar                              rename  NPC_Superiority_War              NPC_ diplomacy family
-G_DIPL_NeedForWar                                  rename  NPC_Need_For_War                 NPC_ diplomacy family
-G_DIPL_PickSides                                   rename  NPC_Pick_Sides                   NPC_ diplomacy family
-GUI_SetFullHelp                                    rename  Set_Full_Help_List               MoO2 Set_Help_List family
-Clear_Fields_Set_Input_Delay                       keep    Clear_Fields_Set_Input_Delay     clears the fields and sets the input delay; says both jobs, verb-first (§3.3) (Clear_Click_Thru_Fields)
-Debug_Select_Dialog                                keep    Debug_Select_Dialog              drop DBG_; Debug token only (MoO2 has no Dbg)
-Debug_Set_Select                                   keep    Debug_Set_Select                 drop DBG_
-GAME_NextHumanStack                                rename  Next_Human_Stack                 MoO2 Next_
-GAME_WizardsLaunch                                 rename  Launch_Wizards                   verb-first (loads a save and runs WIZARDS.EXE); stands against ReMoM's later name GAME_WizardsLaunch
-ITEM_GetPowerNames                                 rename  Get_Item_Power_Names             verb-first
-ITEM_ResetViewGrow                                 rename  Reset_Item_View_Grow             verb-first
-UNIT_GetDependants                                 rename  Get_Unit_Dependants              verb-first; stands against ReMoM's later name UNIT_GetDependants
-Is_Chaos_Suppressed                                keep    Is_Chaos_Suppressed              MoO2 Is_ predicate; Chs is not attested
-Is_Death_Suppressed                                keep    Is_Death_Suppressed              MoO2 Is_ predicate
-Is_Life_Suppressed                                 keep    Is_Life_Suppressed               MoO2 Is_ predicate; spelling Supressed -> Suppressed
-Is_Nature_Suppressed                               keep    Is_Nature_Suppressed             CRP_ is drake178's Can-Repurpose label (always rename)
-IDK_Drown_Units                                    rename  Drown_Units                      header says Not In-Use: UU_ is the project's marker for that
-Player_Spell_Turns_To_Cast                         rename  N_Turns_To_Cast                  the number of turns a player needs to cast a spell from mana income and skill (no caller in 1.31); counts take N_ (N_Planets_In_System)
-Surveyor_IDK_Print_Terrain_And_Effect              rename  Print_Surveyor_Terrain_Effect    verb-first; 29 chars
-Surveyor_Set_Heading_Font                          rename  Set_Surveyor_Heading_Font        sets the surveyor window's heading font; verb-first (§3.3) (Set_Font_Style)
-Surveyor_Set_Body_Font                             rename  Set_Surveyor_Body_Font           sets the surveyor window's body font; verb-first (§3.3)
-EZ_SpecialTreasure                                 rename  Add_Special_Treasure             awards wizard special abilities from a lair; MoO2 Add_ verb
-Mouse_Usable                                       keep    Mouse_Usable                     Mouse_ noun family is MoO2 (Mouse_Wait / Mouse_Setup)
-GFX_Swap_AppendUView                               rename  Append_Unit_View_Graphics        low confidence: body is empty (push bp / pop bp)
-Load_Main_Menu_Help                                keep    Load_Main_Menu_Help              verb-first
-NOOP_Current_Player_All_City_Areas                 rename  NOOP_Refresh_City_Areas          keep the NOOP_ marker; 34 -> 23 chars
-DUPE_Inverse_Gray_Scale_Bitmap                     rename  Inverse_Gray_Scale_Bitmap2       byte-identical second copy; MoO2 digit = second version
-Clear_Bit_Field_Near                               keep    Clear_Bit_Field_Near             MoO2 Clear_Bit_Field (already verbatim in ReMoM) + _Near variant
-Get_Picture_Color_Intensities                      keep    Get_Picture_Color_Intensities    returns a picture's colour intensities; Get_ is the most common first token
-Restore_Mouse_Back_Page                            keep    Restore_Mouse_Back_Page          restores the area under the mouse on the back page; MoO2 Restore_Mouse_Off_Page / Copy_Back_To_Off name the pages Off and Back
-Copy_Back_To_Off_Shifted_Clear_Edges               rename  Copy_Back_To_Off_Shift_Clear     Copy_Back_To_Off_Shifted that clears the uncovered edges; 36 chars is over the 31 limit
-Copy_Back_To_Off_Shifted                           keep    Copy_Back_To_Off_Shifted         copies the back page to the off page shifted; extends MoO2's Copy_Back_To_Off
-Double_Box                                         rename  Draw_Double_Box                  draws a double-lined box; verb-first (§3.3) (Draw_Reduced_Map_Box, Draw_Weapons_Arc_Box)
-Draw_Window_Transformed                            keep    Draw_Window_Transformed          no CamelCase
-VGA_GetDACBlock                                    rename  Get_Palette_Block                body copies 64 entries of current_palette
-VGA_ReadScreenLine                                 rename  Read_Screen_Line                 verb-first
-F11_Key                                            none                                     MoO2 has F11_Key (same name): a pair candidate for the name-sync session
-ST_PSTR                                            none                                     MoO2 WLIBS fonts.c has PSTR: a pair candidate for the name-sync session
-LBX_Read_Segment                                   rename  lbx_read_sgmt                    see lbx_seek
-LBX_Seek                                           rename  lbx_seek                         the LBX loader's DOS seek on a caller handle; lower-case bottom layer as SimTex's NETMOX.C split and WLIBS\lbx globals; tier-3 decision in SimTex-Tier3-Decisions.tsv
-GFile_Open                                         rename  fopen_global_file                stdio stand-in on the one global DOS handle (the g is global); SimTex's MoO2 NETMOX.C names stdio stand-ins <stdio>_<file> (fread_modem_file) and policy-level ops Verb_Noun (Open_Modem_File); tier-3 decision in SimTex-Tier3-Decisions.tsv
-GFile_Close                                        rename  fclose_global_file               see fopen_global_file
-GFile_Read                                         rename  fread_global_file                see fopen_global_file
-GFile_Seek                                         rename  fseek_global_file                see fopen_global_file
-GFile_Write                                        rename  fwrite_global_file               see fopen_global_file
-Notify1                                            rename  Notification_Box1                MoO2 Warning_Box / Confirmation_Box; digit = variant
+TST_Prepare_All_Battle_Units                       rename  Prepare_Test_Battle_Units                 verb-first
+EMM_Map_VGAFILEH                                   keep    EMM_Map_VGAFILEH                          EMM_Map_<handle> family (EMS handle names VGAFILEH / EMMDATAH / CONTXXX stay upper case like LBX names)
+EMMDATAH_Map                                       rename  EMM_Map_EMMDATAH                          EMM_Map_<handle> family
+CONTXXX_Map                                        rename  EMM_Map_CONTXXX                           maps the CONTXXX EMS handle (EMM_MapMulti4 + AI landmass arrays); EMM_Map_<handle> family
+EMM_MapMulti4                                      rename  EMM_Map_Multi_Four                        EMM_ prefix + Proper_Snake (WLIBS LBX_ precedent); maps logical pages first..first+3
+EMM_MapFourPages                                   rename  EMM_Map_Four_Pages                        EMM_ prefix + Proper_Snake
+EMM_GetHandle                                      rename  EMM_Get_Handle                            EMM_ prefix + Proper_Snake
+EMM_MapnRead                                       rename  EMM_Map_And_Read                          EMM_ prefix + Proper_Snake
+EMM_MapnWrite                                      rename  EMM_Map_And_Write                         EMM_ prefix + Proper_Snake
+EMM_ReleaseAll                                     rename  EMM_Release_All                           EMM_ prefix + Proper_Snake; stands against ReMoM's later name EMM_ReleaseAll
+EMM_DetectDevice                                   rename  EMM_Detect_Device                         EMM_ prefix + Proper_Snake
+EMM_GetFreePageCnt                                 rename  EMM_Get_Free_Page_Count                   EMM_ prefix + Proper_Snake; Cnt is not an attested abbreviation
+EMM_GetHandleCount                                 rename  EMM_Get_Handle_Count                      EMM_ prefix + Proper_Snake
+EMM_GetHandleName                                  rename  EMM_Get_Handle_Name                       EMM_ prefix + Proper_Snake
+EMM_GetLowString                                   rename  EMM_Get_Low_String                        EMM_ prefix + Proper_Snake
+EMM_GetPageCount                                   rename  EMM_Get_Page_Count                        EMM_ prefix + Proper_Snake
+EMM_GetPageFrame                                   rename  EMM_Get_Page_Frame                        EMM_ prefix + Proper_Snake
+EMM_MakeNamedHandle                                rename  EMM_Make_Named_Handle                     EMM_ prefix + Proper_Snake
+EMM_ReleaseHandle                                  rename  EMM_Release_Handle                        EMM_ prefix + Proper_Snake; marker typo SUTB -> STUB; stands against ReMoM's later name EMM_ReleaseHandle
+EMM_EMMDATAH_AllocFirst                            rename  EMM_Allocate_First_Data                   MoO2 Allocate_First_Block / Allocate_Next_Block
+EMM_EMMDATAH_AllocNext                             rename  EMM_Allocate_Next_Data                    MoO2 Allocate_First_Block / Allocate_Next_Block
+EMS_FindHandle                                     rename  EMS_Find_Handle                           EMS_ prefix + Proper_Snake
+EMS_FreeHandle                                     rename  EMS_Free_Handle                           EMS_ prefix + Proper_Snake
+EMS_AllocHandle                                    rename  EMS_Allocate_Handle                       EMS_ prefix + Proper_Snake
+EMS_GetTotalPages                                  rename  EMS_Get_Total_Pages                       EMS_ prefix + Proper_Snake
+EMS_StrICmp                                        rename  EMS_Compare_No_Case                       case-insensitive compare of handle names; no CamelCase
+Draw_No_Glassed_Animated_Sprite                    rename  Draw_Animation_Frame                      Animation vocabulary (MoO2 Set_Animation_Frame)
+Set_Animation_Palette                              rename  Load_Animation_Palette                    the name its own header comment already proposes (FLIC_Draw.c)
+FLIC_Get_Width                                     rename  Get_Animation_Width                       Animation vocabulary
+FLIC_Get_Height                                    family  Get_Animation_Height                      family member outside the bottom group
+FLIC_Get_CurrentFrame                              rename  Get_Animation_Frame                       MoO2 Set_Animation_Frame / Reset_Animation_Frame (both already in ReMoM verbatim)
+FLIC_Get_FrameCount                                rename  Get_Animation_Total_Frames                MoO2 Get_File_Animation_Total_Frames
+FLIC_Set_LoopFrame_1                               rename  Set_Animation_Loop_Frame                  Animation vocabulary; no CamelCase
+AITP_HolyWord                                      rename  AI_Pick_Holy_Word_Target                  AITP_ is drake178's label; MoO2 Pick_Target / Pick_Random_* and AI_ prefix
+AITP_WarpWood                                      rename  AI_Pick_Warp_Wood_Target                  AI_Pick_<Spell>_Target family
+AITP_CracksCall                                    rename  AI_Pick_Cracks_Call_Target                AI_Pick_<Spell>_Target family
+AITP_DarknessLight                                 rename  AI_Pick_Darkness_Light_Target             AI_Pick_<Spell>_Target family (Darkness / True Light)
+AITP_DispelMagic                                   rename  AI_Pick_Dispel_Magic_Target               AI_Pick_<Spell>_Target family
+AITP_EarthToMud                                    rename  AI_Pick_Earth_To_Mud_Target               AI_Pick_<Spell>_Target family
+AITP_RecallHero                                    rename  AI_Pick_Recall_Hero_Target                AI_Pick_<Spell>_Target family
+AITP_WarpCreature                                  rename  AI_Pick_Warp_Creature_Target              AI_Pick_<Spell>_Target family
+AITP_Disrupt                                       rename  AI_Pick_Disrupt_Target                    AI_Pick_<Spell>_Target family
+AITP_Healing                                       rename  AI_Pick_Healing_Target                    AI_Pick_<Spell>_Target family
+AITP_Node                                          rename  AI_Pick_Node_Target                       AI_Pick_<Spell>_Target family
+AITP_Transmute                                     rename  AI_Pick_Transmute_Target                  AI_Pick_<Spell>_Target family
+AITP_Consecration                                  rename  AI_Pick_Consecration_Target               AI_Pick_<Spell>_Target family
+AITP_Corruption                                    rename  AI_Pick_Corruption_Target                 AI_Pick_<Spell>_Target family
+AITP_Disenchant                                    rename  AI_Pick_Disenchant_Target                 AI_Pick_<Spell>_Target family
+AITP_Disintegrate                                  rename  AI_Pick_Disintegrate_Target               AI_Pick_<Spell>_Target family
+AITP_Disjunction                                   rename  AI_Pick_Disjunction_Target                AI_Pick_<Spell>_Target family
+AITP_Inspirations                                  rename  AI_Pick_Inspirations_Target               AI_Pick_<Spell>_Target family
+AITP_Prosperity                                    rename  AI_Pick_Prosperity_Target                 AI_Pick_<Spell>_Target family
+AITP_Spell_Ward_Wrapper                            rename  AI_Pick_Spell_Ward_Target2                second form of AITP_Spell_Ward; MoO2 marks a second version with a digit (Init_Homeworld_Colony2)
+AITP_Wall_Of_Darkness                              rename  AI_Pick_Wall_Of_Darkness_Target           AI_Pick_<Spell>_Target family (31 chars)
+AITP_Altar_Of_Battle                               rename  AI_Pick_Altar_Of_Battle_Target            AI_Pick_<Spell>_Target family
+AITP_Cloud_Of_Shadow                               rename  AI_Pick_Cloud_Of_Shadow_Target            AI_Pick_<Spell>_Target family
+AITP_Stream_Of_Life                                rename  AI_Pick_Stream_Of_Life_Target             AI_Pick_<Spell>_Target family
+AITP_Wall_Of_Fire                                  rename  AI_Pick_Wall_Of_Fire_Target               AI_Pick_<Spell>_Target family
+AITP_Wall_Of_Stone                                 rename  AI_Pick_Wall_Of_Stone_Target              AI_Pick_<Spell>_Target family
+AITP_Word_Of_Recall                                rename  AI_Pick_Word_Of_Recall_Target             AI_Pick_<Spell>_Target family
+AITP_City_Enchantment                              family  AI_Pick_City_Enchant_Target               family member outside the bottom group; 'Enchantment' shortened to fit 31
+AITP_Summoning_Circle                              family  AI_Pick_Summon_Circle_Target              family member outside the bottom group; shortened to fit 31
+AITP_Unit_Enchantment                              family  AI_Pick_Unit_Enchant_Target               family member outside the bottom group; shortened to fit 31
+AITP_Astral_Gate                                   family  AI_Pick_Astral_Gate_Target                family member outside the bottom group
+AITP_Attack_Stack                                  family  AI_Pick_Attack_Stack_Target               family member outside the bottom group
+AITP_Attack_Terrain                                family  AI_Pick_Attack_Terrain_Target             family member outside the bottom group
+AITP_Attack_Wizard                                 family  AI_Pick_Attack_Wizard_Target              family member outside the bottom group
+AITP_Change_Terrain                                family  AI_Pick_Change_Terrain_Target             family member outside the bottom group
+AITP_Combat_Spell                                  family  AI_Pick_Combat_Spell_Target               family member outside the bottom group
+AITP_Dark_Rituals                                  family  AI_Pick_Dark_Rituals_Target               family member outside the bottom group
+AITP_Earth_Gate                                    family  AI_Pick_Earth_Gate_Target                 family member outside the bottom group
+AITP_Enchant_Road                                  family  AI_Pick_Enchant_Road_Target               family member outside the bottom group
+AITP_Floating_Island                               family  AI_Pick_Floating_Island_Target            family member outside the bottom group
+AITP_Flying_Fortress                               family  AI_Pick_Flying_Fortress_Target            family member outside the bottom group
+AITP_Gaias_Blessing                                family  AI_Pick_Gaias_Blessing_Target             family member outside the bottom group
+AITP_Heavenly_Light                                family  AI_Pick_Heavenly_Light_Target             family member outside the bottom group
+AITP_Move_Fortress                                 family  AI_Pick_Move_Fortress_Target              family member outside the bottom group
+AITP_Natures_Cures                                 family  AI_Pick_Natures_Cures_Target              family member outside the bottom group
+AITP_Plane_Shift                                   family  AI_Pick_Plane_Shift_Target                family member outside the bottom group
+AITP_Spell_Ward                                    family  AI_Pick_Spell_Ward_Target                 family member outside the bottom group
+WIZ_DisbandSummons                                 rename  Disband_Summons                           verb-first; drop drake178 WIZ_
+WIZ_MatchGoldUpkeep                                rename  Match_Gold_Upkeep                         verb-first
+WIZ_MatchFoodUpkeep                                rename  Match_Food_Upkeep                         verb-first; stands against ReMoM's later name WIZ_MatchFoodUpkeep
+WIZ_MatchManaUpkeep                                rename  Match_Mana_Upkeep                         verb-first; stands against ReMoM's later name WIZ_MatchManaUpkeep
+Next_Idle_Stack                                    keep    Next_Idle_Stack                           MoO2 Next_ (Next_File_Name / Next_List_Page)
+WIZ_RollSpellReward                                rename  Pick_Random_Spell_Reward                  MoO2 Pick_Random_* for random choices
+WIZ_AddSpellRank                                   rename  Add_Spell_Rank                            verb-first; stands against ReMoM's later name WIZ_AddSpellRank
+WIZ_GlobalSpellAnim                                rename  Play_Global_Spell_Anim                    MoO2 Play_*_Flic; Anim is attested
+OVL_DrawGlobalAnim                                 rename  Draw_Global_Spell_Anim                    Draw_ + Anim (pairs with Play_Global_Spell_Anim)
+OVL_LoadGlobalAnim                                 rename  Load_Global_Spell_Anim                    Load_ + Anim
+OVL_GetRoadPath                                    rename  Get_Road_Path                             verb-first
+Square_Terrain_Cost                                keep    Square_Terrain_Cost                       the movement cost of a square's terrain; noun-first accessor (§3.3: Star_Owner, Planet_Type)
+UV_Set_Specials_Help_Fields                        rename  Set_Unit_Specials_Help                    UV_ is drake178's label; MoO2 Set_<X>_Help
+UV_Add_Specials_Fields                             rename  Add_Unit_Specials_Fields                  MoO2 Add_<X>_Fields
+UV_Clear_Specials_Fields                           rename  Clear_Unit_Specials_Fields                MoO2 Clear_<X>_Fields
+UV_Handle_Arrow_Buttons                            rename  Handle_Unit_View_Arrows                   verb-first
+UV_Remove_Unit_Enchantment                         rename  Unit_View_Remove_Enchant                  keeps the unit-view scope; Remove_Unit_Enchantment would read as the general-purpose call
+UV_Draw_Hits_Icons                                 rename  Draw_Unit_Hits_Icons                      Draw_ + subject
+UV_Draw_Stat_Icons                                 rename  Draw_Unit_Stat_Icons                      Draw_ + subject
+UV_Draw_Upkeep_Icons                               family  Draw_Unit_Upkeep_Icons                    family member outside the bottom group
+UV_Add_UpDn_Buttons                                rename  Add_Unit_View_Arrow_Buttons               UpDn is not attested
+UV_Setup_HireScr                                   rename  Setup_Unit_View_Hire                      MoO2 Setup verb; HireScr is CamelCase
+UV_Setup_ProdScr                                   rename  Setup_Unit_View_Prod                      Prod is attested (First_Prod_Colony_Queue_Slot)
+USW_DrawListPage                                   rename  Draw_Specials_List_Page                   MoO2 Display_List_Page / Next_List_Page
+USW_Build_Effect_List                              rename  Build_Unit_Effect_List                    MoO2 Build_<X>_List
+NPC_Get_Off_My_Lawn                                keep    NPC_Get_Off_My_Lawn                       NPC_ diplomacy family is MoO2 (NPC_Threats / NPC_Sneak_Attacks); no CamelCase
+Human_War_Or_Peace                                 keep    Human_War_Or_Peace                        MoO2 Human_ first token
+Load_Diplomacy_Pictures                            keep    Load_Diplomacy_Pictures                   MoO2 Load_<X>_Pictures
+G_DIPL_SuperiorityWar                              rename  NPC_Superiority_War                       NPC_ diplomacy family
+G_DIPL_NeedForWar                                  rename  NPC_Need_For_War                          NPC_ diplomacy family
+G_DIPL_PickSides                                   rename  NPC_Pick_Sides                            NPC_ diplomacy family
+GUI_SetFullHelp                                    rename  Set_Full_Help_List                        MoO2 Set_Help_List family
+Clear_Fields_Set_Input_Delay                       keep    Clear_Fields_Set_Input_Delay              clears the fields and sets the input delay; says both jobs, verb-first (§3.3) (Clear_Click_Thru_Fields)
+Debug_Select_Dialog                                keep    Debug_Select_Dialog                       drop DBG_; Debug token only (MoO2 has no Dbg)
+Debug_Set_Select                                   keep    Debug_Set_Select                          drop DBG_
+GAME_NextHumanStack                                rename  Next_Human_Stack                          MoO2 Next_
+GAME_WizardsLaunch                                 rename  Launch_Wizards                            verb-first (loads a save and runs WIZARDS.EXE); stands against ReMoM's later name GAME_WizardsLaunch
+ITEM_GetPowerNames                                 rename  Get_Item_Power_Names                      verb-first
+ITEM_ResetViewGrow                                 rename  Reset_Item_View_Grow                      verb-first
+UNIT_GetDependants                                 rename  Get_Unit_Dependants                       verb-first; stands against ReMoM's later name UNIT_GetDependants
+Is_Chaos_Suppressed                                keep    Is_Chaos_Suppressed                       MoO2 Is_ predicate; Chs is not attested
+Is_Death_Suppressed                                keep    Is_Death_Suppressed                       MoO2 Is_ predicate
+Is_Life_Suppressed                                 keep    Is_Life_Suppressed                        MoO2 Is_ predicate; spelling Supressed -> Suppressed
+Is_Nature_Suppressed                               keep    Is_Nature_Suppressed                      CRP_ is drake178's Can-Repurpose label (always rename)
+IDK_Drown_Units                                    rename  Drown_Units                               header says Not In-Use: UU_ is the project's marker for that
+Player_Spell_Turns_To_Cast                         rename  N_Turns_To_Cast                           the number of turns a player needs to cast a spell from mana income and skill (no caller in 1.31); counts take N_ (N_Planets_In_System)
+Surveyor_IDK_Print_Terrain_And_Effect              rename  Print_Surveyor_Terrain_Effect             verb-first; 29 chars
+Surveyor_Set_Heading_Font                          rename  Set_Surveyor_Heading_Font                 sets the surveyor window's heading font; verb-first (§3.3) (Set_Font_Style)
+Surveyor_Set_Body_Font                             rename  Set_Surveyor_Body_Font                    sets the surveyor window's body font; verb-first (§3.3)
+EZ_SpecialTreasure                                 rename  Add_Special_Treasure                      awards wizard special abilities from a lair; MoO2 Add_ verb
+Mouse_Usable                                       keep    Mouse_Usable                              Mouse_ noun family is MoO2 (Mouse_Wait / Mouse_Setup)
+GFX_Swap_AppendUView                               rename  Append_Unit_View_Graphics                 low confidence: body is empty (push bp / pop bp)
+Load_Main_Menu_Help                                keep    Load_Main_Menu_Help                       verb-first
+NOOP_Current_Player_All_City_Areas                 rename  NOOP_Refresh_City_Areas                   keep the NOOP_ marker; 34 -> 23 chars
+DUPE_Inverse_Gray_Scale_Bitmap                     rename  Inverse_Gray_Scale_Bitmap2                byte-identical second copy; MoO2 digit = second version
+Clear_Bit_Field_Near                               keep    Clear_Bit_Field_Near                      MoO2 Clear_Bit_Field (already verbatim in ReMoM) + _Near variant
+Get_Picture_Color_Intensities                      keep    Get_Picture_Color_Intensities             returns a picture's colour intensities; Get_ is the most common first token
+Restore_Mouse_Back_Page                            keep    Restore_Mouse_Back_Page                   restores the area under the mouse on the back page; MoO2 Restore_Mouse_Off_Page / Copy_Back_To_Off name the pages Off and Back
+Copy_Back_To_Off_Shifted_Clear_Edges               rename  Copy_Back_To_Off_Shift_Clear              Copy_Back_To_Off_Shifted that clears the uncovered edges; 36 chars is over the 31 limit
+Copy_Back_To_Off_Shifted                           keep    Copy_Back_To_Off_Shifted                  copies the back page to the off page shifted; extends MoO2's Copy_Back_To_Off
+Double_Box                                         rename  Draw_Double_Box                           draws a double-lined box; verb-first (§3.3) (Draw_Reduced_Map_Box, Draw_Weapons_Arc_Box)
+Draw_Window_Transformed                            keep    Draw_Window_Transformed                   no CamelCase
+VGA_GetDACBlock                                    rename  Get_Palette_Block                         body copies 64 entries of current_palette
+VGA_ReadScreenLine                                 rename  Read_Screen_Line                          verb-first
+F11_Key                                            none                                              MoO2 has F11_Key (same name): a pair candidate for the name-sync session
+ST_PSTR                                            none                                              MoO2 WLIBS fonts.c has PSTR: a pair candidate for the name-sync session
+LBX_Read_Segment                                   rename  lbx_read_sgmt                             see lbx_seek
+LBX_Seek                                           rename  lbx_seek                                  the LBX loader's DOS seek on a caller handle; lower-case bottom layer as SimTex's NETMOX.C split and WLIBS\lbx globals; tier-3 decision in SimTex-Tier3-Decisions.tsv
+GFile_Open                                         rename  fopen_global_file                         stdio stand-in on the one global DOS handle (the g is global); SimTex's MoO2 NETMOX.C names stdio stand-ins <stdio>_<file> (fread_modem_file) and policy-level ops Verb_Noun (Open_Modem_File); tier-3 decision in SimTex-Tier3-Decisions.tsv
+GFile_Close                                        rename  fclose_global_file                        see fopen_global_file
+GFile_Read                                         rename  fread_global_file                         see fopen_global_file
+GFile_Seek                                         rename  fseek_global_file                         see fopen_global_file
+GFile_Write                                        rename  fwrite_global_file                        see fopen_global_file
+Notify1                                            rename  Notification_Box1                         MoO2 Warning_Box / Confirmation_Box; digit = variant
 Notify2                                            rename  Notification_Box2
-Notify1_Draw                                       rename  Draw_Notification_Box1           Draw_<X>_Box
+Notify1_Draw                                       rename  Draw_Notification_Box1                    Draw_<X>_Box
 Notify2_Draw                                       rename  Draw_Notification_Box2
-Notify_Load                                        rename  Load_Notification_Pictures       MoO2 Load_<X>_Pictures
-Warn0                                              rename  Warning_Box0                     MoO2 Warning_Box
+Notify_Load                                        rename  Load_Notification_Pictures                MoO2 Load_<X>_Pictures
+Warn0                                              rename  Warning_Box0                              MoO2 Warning_Box
 Warn1                                              rename  Warning_Box1
-Warn_Draw                                          rename  Draw_Warning_Box                 Draw_<X>_Box
-Warn                                               none                                     MoO2 GENDRAW.C has Warning_Box: a pair or analogue for the name-sync session to rule on
-Newgame_Screen_0_Draw                              family  Draw_New_Game_Screen             draws New_Game_Screen; Draw_<X>_Screen
-Newgame_Screen_1_2_Draw                            family  Draw_Select_Wizard_Screen        draws the Select Wizard screen, also used by Select Picture; Draw_<X>_Screen
-Newgame_Screen_3_Draw                              family  Draw_Wizard_Name_Screen          draws Wizard_Name_Screen; Draw_<X>_Screen
-Newgame_Screen_4_Draw                              family  Draw_Custom_Wizard_Screen        draws Custom_Wizard_Screen; Draw_<X>_Screen
-Newgame_Screen_5_Draw                              family  Draw_Select_Spells_Screen        draws Select_Spells_Screen; Draw_<X>_Screen
-Newgame_Screen_6_Draw                              family  Draw_Select_Race_Screen          draws Select_Race_Screen; Draw_<X>_Screen (MoO2 Draw_Race_Selection_Screen)
-Newgame_Screen_7_Draw                              family  Draw_Select_Banner_Screen        draws Select_Banner_Screen; Draw_<X>_Screen (MoO2 Draw_Flag_Screen)
+Warn_Draw                                          rename  Draw_Warning_Box                          Draw_<X>_Box
+Warn                                               none                                              MoO2 GENDRAW.C has Warning_Box: a pair or analogue for the name-sync session to rule on
+Newgame_Screen_0_Draw                              family  Draw_New_Game_Screen                      draws New_Game_Screen; Draw_<X>_Screen
+Newgame_Screen_1_2_Draw                            family  Draw_Select_Wizard_Screen                 draws the Select Wizard screen, also used by Select Picture; Draw_<X>_Screen
+Newgame_Screen_3_Draw                              family  Draw_Wizard_Name_Screen                   draws Wizard_Name_Screen; Draw_<X>_Screen
+Newgame_Screen_4_Draw                              family  Draw_Custom_Wizard_Screen                 draws Custom_Wizard_Screen; Draw_<X>_Screen
+Newgame_Screen_5_Draw                              family  Draw_Select_Spells_Screen                 draws Select_Spells_Screen; Draw_<X>_Screen
+Newgame_Screen_6_Draw                              family  Draw_Select_Race_Screen                   draws Select_Race_Screen; Draw_<X>_Screen (MoO2 Draw_Race_Selection_Screen)
+Newgame_Screen_7_Draw                              family  Draw_Select_Banner_Screen                 draws Select_Banner_Screen; Draw_<X>_Screen (MoO2 Draw_Flag_Screen)
 Newgame_Screen_5_Draw_Spells                       rename  Draw_Newgame_Screen_5_Spells
-Draw_Default_Bookshelf                             keep    Draw_Default_Bookshelf           draws the preset wizard's spellbook shelf
-ArmyList_Screen_Draw                               rename  Draw_Army_List_Screen            Draw_<X>_Screen
-ArmyList_Screen_Load                               rename  Load_Army_List_Screen            Load_<X>_Screen
-CityList_Screen_Draw                               rename  Draw_City_List_Screen            Draw_<X>_Screen
-CityList_Screen_Load                               rename  Load_City_List_Screen            Load_<X>_Screen
-ArmyList_Set_List_Item_Count                       rename  Set_Army_List_Item_Count         verb-first
-CityList_Set_List_Item_Count                       rename  Set_City_List_Item_Count         verb-first
-ArmyList_Screen                                    family  Army_List_Screen                 family member outside the bottom group
-CityList_Screen                                    family  City_List_Screen                 family member outside the bottom group
-ArmyList_Add_List_Fields                           family  Add_Army_List_Fields             family member outside the bottom group
-CityList_Add_List_Fields                           family  Add_City_List_Fields             family member outside the bottom group
-ArmyList_Draw_Reduced_Map                          family  Draw_Army_List_Reduced_Map       family member outside the bottom group
-CityList_Draw_Reduced_Map                          family  Draw_City_List_Reduced_Map       family member outside the bottom group
-ArmyList_Hero_Portrait_Coords                      family  Army_List_Portrait_Coords        family member outside the bottom group
-ArmyList_UnitFigure_Coordinates                    family  Army_List_Figure_Coords          family member outside the bottom group
-Square_Food_X2                                     rename  Square_Food_Doubled              a square's food in half units (twice the food), 0 for ocean; X2 is an unattested all-caps token; noun-first accessor
-Square_Food2_NewGame                               rename  Square_Food_Newgame              header: returns food not food2; _Newgame as MoO2 Newgame_Screen
-Random_City_Name_By_Race_NewGame                   rename  Random_Race_City_Name_Newgame    _Newgame spelling; 32 -> 29 chars
-Square_Is_River_Mouth_NewGame                      rename  Square_Is_River_Mouth_Newgame    _Newgame spelling (MoO2 Newgame_Screen / Reload_Newgame_Screen)
-Get_Useable_City_Area_NewGame                      rename  Get_Useable_City_Area_Newgame    _Newgame spelling
-Square_Is_Grassland_NewGame                        family  Square_Is_Grassland_Newgame      _Newgame spelling
-City_Maximum_Size_NewGame                          family  City_Maximum_Size_Newgame        _Newgame spelling
-Square_Has_Tower_NewGame                           family  Square_Has_Tower_Newgame         _Newgame spelling
-Square_Is_Desert_NewGame                           family  Square_Is_Desert_Newgame         _Newgame spelling
-Square_Is_Forest_NewGame                           family  Square_Is_Forest_Newgame         _Newgame spelling
-Square_Is_Hills_NewGame                            family  Square_Is_Hills_Newgame          _Newgame spelling
-Square_Is_Mountain_NewGame                         family  Square_Is_Mountain_Newgame       _Newgame spelling
-Square_Is_Node_NewGame                             family  Square_Is_Node_Newgame           _Newgame spelling
-Square_Is_Ocean_NewGame                            family  Square_Is_Ocean_Newgame          _Newgame spelling
-Square_Is_River_NewGame                            family  Square_Is_River_Newgame          _Newgame spelling
-Square_Is_Shore_NewGame                            family  Square_Is_Shore_Newgame          _Newgame spelling
-Square_Is_Swamp_NewGame                            family  Square_Is_Swamp_Newgame          _Newgame spelling
-Create_Unit_NewGame                                family  Create_Unit_Newgame              _Newgame spelling
-Square_Has_MSF_UNKNOWN_40H                         none                                     tests _map_square_flags bit 0x40, whose meaning is unknown; not the terrain-special bit ts_Wild_Game 0x40 (a different array)
-Record_Unknown_40H_Squares                         none                                     same unknown _map_square_flags bit 0x40
-Update_Units_MvsSts                                rename  Update_Units_Moves_Status        updates Finished / Status / moves2; MvsSts is not attested
-Draw_Stat_Icons_10_And_1                           rename  Draw_Tens_And_Ones_Icons         draws a row of tens icons then ones icons
-Hero_LevelUp_Popup_Draw                            rename  Draw_Hero_Level_Up_Popup         Draw_<X>_Popup (MoO2 Draw_Naming_Popup)
-AI_Update_Gold_Income_And_Food_Income              rename  AI_Update_Gold_And_Food_Income   37 -> 30 chars
-Combat_Spell_Counter_Message_Box_Draw              rename  Draw_Spell_Counter_Message       verb-first; 37 -> 26 chars
-DOS_PrintString                                    rename  DOS_Print_String                 no CamelCase (DOS is attested); stands against ReMoM's later name DOS_PrintString
-Combat_Spellbook_Add_Spells_From_Magic_Realm       rename  Add_Realm_Combat_Spells          verb-first; 44 -> 23 chars
-Itam_Make_Screen_Build_Weapon_Powers_List          rename  Build_Item_Weapon_Powers_List    MoO2 Build_<X>_List; fixes Itam typo; 41 -> 29 chars
-Main_Screen_Draw_Unit_Action_Locked_Buttons        rename  Draw_Locked_Action_Buttons       verb-first; 43 -> 26 chars
-AI_Stacks_Do_RoadBuild                             rename  AI_Stacks_Do_Road_Build          no CamelCase
-AI_Stacks_Order_RoadBuild                          rename  AI_Stacks_Order_Road_Build       no CamelCase
-AI_Stacks_Order_Attack_Target_Or_Goto_Destination  rename  AI_Stacks_Attack_Or_Goto         49 -> 24 chars
-AI_Stacks_Wartime_Ocean_Movement_And_Cleanup       rename  AI_Stacks_Wartime_Ocean_Moves    44 -> 29 chars
-AI_Stacks_Move_Out_NonMilitary_Garrisoned          rename  AI_Stacks_Move_Out_Nonmilitary   no CamelCase; 41 -> 30 chars
-AI_Build_Castable_Combat_Spell_List                rename  AI_Build_Combat_Spell_List       35 -> 26 chars
-AI_Build_Unit_Realm_Threat_Percentages             rename  AI_Build_Realm_Threat_Pcts       Pct is attested; 38 -> 26 chars
-AI_Find_Tower_To_Settle_Elsewhere                  rename  AI_Find_Resettle_Tower           33 -> 22 chars
-AI_Kill_Excess_Settlers_And_Engineers              rename  AI_Kill_Excess_Worker_Units      37 -> 27 chars (settlers + engineers)
-AI_Select_Spell_Group_City_Enchantment             rename  AI_Select_City_Enchantments      38 -> 27 chars; AI_Select_<group> family
-AI_Select_Spell_Group_Unit_Enchantment             rename  AI_Select_Unit_Enchantments      AI_Select_<group> family
-AI_Select_Spell_Group_Disenchant                   rename  AI_Select_Disenchant_Spells      AI_Select_<group> family
-AI_Select_Spell_Group_Disjunction                  rename  AI_Select_Disjunction_Spells     AI_Select_<group> family
-AI_Select_Spell_Group_Suppression                  rename  AI_Select_Suppression_Spells     AI_Select_<group> family
-AI_Select_Spell_Group_Attack                       family  AI_Select_Attack_Spells          AI_Select_<group> family
-AI_Select_Spell_Group_Global                       family  AI_Select_Global_Spells          AI_Select_<group> family
-AI_Select_Spell_Group_Summon                       family  AI_Select_Summon_Spells          AI_Select_<group> family
-AI_Stacks_Init_Build_Target_Order                  rename  AI_Init_Build_Target_Order       33 -> 26 chars
-AI_Stacks_Roamers_Target_Or_Deploy                 rename  AI_Target_Or_Deploy_Roamers      34 -> 27 chars
-AI_Stacks_Target_Nearest_Hostile_Stack             rename  AI_Target_Nearest_Enemy_Stack    38 -> 29 chars
-AI_Update_Gold_And_Mana_Reserves                   rename  AI_Update_Gold_Mana_Reserves     32 -> 28 chars
-AI_Evaluate_Magic_Power_Strategy                   rename  AI_Evaluate_Magic_Strategy       32 -> 26 chars
-AI_Landmass_Values_And_Strengths                   rename  AI_Landmass_Value_Strength       32 -> 26 chars
-AI_Player_Calculate_Target_Values                  rename  AI_Calculate_Target_Values       33 -> 26 chars
-AI_Sanity_Check_Overland_Enchantments              rename  AI_Check_Overland_Enchants       37 -> 26 chars
-AI_Stacks_Reorder_Settle_Elsewhere                 rename  AI_Stacks_Reorder_Resettle       34 -> 26 chars
-AI_Stacks_Stage_Expedition_Forces                  rename  AI_Stage_Expedition_Forces       33 -> 26 chars; pairs with AI_Survey_Expedition_Forces
-AI_Stacks_Order_To_War_Landmass                    rename  AI_Stacks_Order_War_Landmass     31 -> 28 chars
-All_AI_Refresh_Units_Movement                      rename  Refresh_All_AI_Unit_Moves        verb-first
-Glass_Draw_File_Animation_Frame_ASM                rename  Draw_Glassed_Animation_Frame     draws a file animation frame with glass (blend); MoO2's word is Glassed (Draw_Glassed_Animated_Sprite, Draw_Glassed_Screen_Background_On); 35 chars is over the limit; the old proposal said Remap, which is substitution, not glass
-Init_Summoning_Circle_And_Spell_Of_Mastery         rename  Init_Circle_And_Mastery          42 -> 23 chars
-Set_Square_Explored_Flags_Bottom_Right_Corner      rename  Set_Explored_Flags_Lower_Right   45 -> 30 chars
-Combat_Spellbook_Mana_Adder_Draw                   rename  Draw_Spellbook_Mana_Adder        verb-first; 32 -> 25 chars
-Combat_Spellbook_Mana_Adder_Load                   rename  Load_Spellbook_Mana_Adder        verb-first; 32 -> 25 chars
-MainScr_Create_Reduced_Map_Picture                 rename  Create_Reduced_Map_Picture2      Create_Reduced_Map_Picture already exists (MainScr_Maps.c); MoO2 digit = second version
-EarthGateTeleport                                  rename  Earth_Gate_Teleport              no CamelCase; stands against ReMoM's later name EarthGateTeleport
-IsPassableTower                                    rename  Tower_Is_Passable                MoO2 Star_Is_Orion predicate shape
-City_Screen_Garrison_Window_Picture_Coords         rename  City_Garrison_Picture_Coords     42 -> 28 chars
-Diplomacy_Screen_Draw_Portrait_Mouth_Animation     rename  Draw_Diplomacy_Mouth_Anim        verb-first; 46 -> 25 chars
-Player_Armies_And_Enchantments_Mana_Upkeep         rename  Player_Total_Mana_Upkeep         42 -> 24 chars
-Translate_Heightmap_To_Base_Terrain_Types          rename  Heightmap_To_Base_Terrain        MoO2 converter shape <A>_To_<B>; 41 -> 25 chars
-Change_City_Name_Popup_Draw                        rename  Draw_Change_City_Name_Popup      MoO2 Change_Star_Name_Popup + Draw_<X>_Popup
-Combat_Spell_Target_Screen_Draw                    rename  Draw_Combat_Target_Screen        Draw_<X>_Screen
-Set_TaxCollector_Window_Help_List                  rename  Set_Tax_Collector_Help_List      no CamelCase; MoO2 Set_Tax_Rate_Popup_Help_List
-Unit_Statistics_Popup_Do_Draw                      rename  Draw_Unit_Statistics_Popup       Draw_<X>_Popup
-Update_Move_Map_City_Perimeter_Restrictions        rename  Update_City_Perimeter_Moves      43 -> 27 chars
-Load_BUILDDAT                                      rename  Load_Building_Data               heuristic 7: no 8.3 file names in code names
-Load_SPELLDAT                                      rename  Load_Spell_Data                  heuristic 7
-Load_TERRSTAT                                      rename  Load_Terrain_Stats               heuristic 7
-CP_Is_Dead                                         rename  All_Computer_Players_Dead        true when no non-human player has a fortress or a city
-Player_Colony_Autobuild_CP                         rename  Autobuild_Computer_Colony        verb-first; CP = computer player
-Player_Colony_Autobuild_HP                         rename  Autobuild_Human_Colony           verb-first; HP = human player
-Player_Colony_Autobuild_NP                         rename  Autobuild_Neutral_Colony         verb-first; NP = neutral player
-Chancellor_Screen_Scroll_Draw                      rename  Draw_Chancellor_Scroll           verb-first; stands against ReMoM's later name Chancellor_Screen_Scroll_Draw
-Combat_Information_Window_Draw                     rename  Draw_Combat_Info_Window          Info is attested
-Combat_Spellbook_Screen_Draw                       rename  Draw_Combat_Spellbook_Screen     Draw_<X>_Screen
-Diplomacy_Display_Response_Draw                    rename  Draw_Diplomacy_Response          MoO2 Diplomacy_Display_Response is the non-draw sibling
-Spell_Casting_Screen_Allocate                      rename  Allocate_Spell_Casting_Screen    verb-first
-Claim_EMS_Page_For_Figure_Set                      rename  Claim_Figure_Set_Page            'Set' read as a verb by the scorer; shorter
-Map_Tile_EMS_Page_As_Sandbox                       rename  Map_Tile_EMS_Sandbox             shorter
-Lair_Clear                                         rename  Clear_Lair                       MoO2 Clear_ verb-first
-Set_Spell_Casting_Map_Draw_WX_1                    keep    Set_Spell_Casting_Map_Draw_WX_1  renamed in the previous round; WX = world x is the ReMoM coordinate token
-Set_Spell_Casting_Map_Draw_WX_2                    keep    Set_Spell_Casting_Map_Draw_WX_2  renamed in the previous round
-Set_Spell_Casting_Map_Draw_WX_3                    keep    Set_Spell_Casting_Map_Draw_WX_3  renamed in the previous round
-Set_Spell_Casting_Map_Draw_WX_4                    keep    Set_Spell_Casting_Map_Draw_WX_4  renamed in the previous round
-Hero_Slot_Types_MGC                                rename  Hero_Slot_Types_Newgame          MAGIC.EXE twin of Hero_Slot_Types; same _Newgame suffix as the other MAGIC.EXE twins
-MGC_s001p11_empty_function                         none                                     MAGIC.EXE twin of s01p11_empty_function: empty OG function, the segment address is its only identity
-MGC_s001p12_empty_function                         none                                     MAGIC.EXE twin of s01p12_empty_function: empty OG function
-Load_MAGIC_SET                                     rename  Load_Magic_Settings              heuristic 7: no 8.3 file names in code names (MAGIC.SET); pairs with Test_Magic_Settings / Dump_Magic_Settings
-Main_Screen_Draw_Do_Draw                           rename  Draw_Main_Screen_At              verb-first; draws the whole main screen at a given map position (MoO2 Draw_Main_Screen)
-Hall_Of_Fame_Screen_Draw                           rename  Draw_Hall_Of_Fame_Screen         Draw_<X>_Screen (MoO2 Hall_Of_Fame_Screen)
-Spell_Of_Mastery_Lose_Load                         rename  Load_Spell_Of_Mastery_Lose       verb-first
-Spell_Of_Mastery_Lose_Draw                         rename  Draw_Spell_Of_Mastery_Lose       verb-first
-Read_MAGIC_SET                                     rename  Read_Magic_Settings              heuristic 7: no 8.3 file names in code names (MAGIC.SET); pairs with Load_Magic_Settings (MoO2 Write_Game_Settings)
-Write_MAGIC_SET                                    family  Write_Magic_Settings             pairs with Read_Magic_Settings
-Save_SAVE_GAM                                      rename  Save_Game                        MoO2 Save_Game
-Load_SAVE_GAM                                      rename  Load_Game                        MoO2 Load_Game
-Read_SAVE_GAM                                      rename  Read_Save_Test_File              heuristic 7: no 8.3 file names in code names; reads SAVETEST.GAM
-Write_SAVE_GAM                                     rename  Write_Save_Test_File             heuristic 7: no 8.3 file names in code names; writes SAVETEST.GAM
-BigBook_Load_Spell_Descriptions                    rename  Load_Spell_Descriptions          verb-first; no CamelCase; loads the spell descriptions for the two open pages
-AI_Player_City_Buy_Production                      rename  AI_City_Buy_Outright             a computer player buys its city's current product outright (City_Cost_To_Buy_Product x Random(4)+1); MoO2 says Buy_Outright (Colony_Buy_Outright, Tested_Colony_Buys_Outright), MoM's city = MoO2's colony
-AI_Disband_To_Balance_Budget                       keep    AI_Disband_To_Balance_Budget     disbands the lowest-value units while gold, food or mana run a deficit; AI_ + verb-first, 28 chars
-AI_Find_Opportunity_City_Target                    keep    AI_Find_Opportunity_City_Target  looks for a weakly defended city near a stack as a target; AI_ + verb-first; 31 chars, inside Borland's limit
-AI_Stack_Set_Engineers_Goto                        keep    AI_Stack_Set_Engineers_Goto      gives a stack's engineers a goto order; AI_Stack_Set_<who>_Goto family
-AI_Stack_Set_Goto_Fill                             rename  AI_Stack_Set_Fill_Goto           sets goto for up to 9 units of a stack (room = 9); AI_Stack_Set_<who>_Goto family order, verb no longer last
-AI_Stack_Set_Non_Settlers_Goto                     keep    AI_Stack_Set_Non_Settlers_Goto   gives a stack's non-settler units a goto order; AI_Stack_Set_<who>_Goto family; 30 chars
-AI_Stack_Set_Non_Transports_Goto                   rename  AI_Stack_Set_Nontransport_Goto   gives a stack's units that are not transports a goto order; 32 chars is over Borland's 31 significant characters; Non joined like Nonmilitary
-AI_Stacks_Ferry_Add_Location                       rename  AI_Add_Ferry_Location            adds a ferry pickup square to the AI ferry list unless it is already there; AI_ + verb-first (§3.3)
-AI_Stacks_Ocean_Landmass_Orders                    keep    AI_Stacks_Ocean_Landmass_Orders  orders stacks between landmasses over the ocean (transports, ferries); 31 chars, inside the limit
-Army_At_Square_1                                   keep    Army_At_Square_1                 collects the units at a square into troops[]; one of four versions (_1.._4 differ in filters); digit versions are attested (Set_Buffer_2, Mouse_Buffer2, main2)
-Army_At_Square_2                                   keep    Army_At_Square_2                 collects up to MAX_STACK units at a square; digit version, see Army_At_Square_1
-Army_At_Square_3                                   keep    Army_At_Square_3                 collects the units at a square; digit version, see Army_At_Square_1
-Army_At_Square_4                                   keep    Army_At_Square_4                 collects the units at a square (no caller in 1.31); digit version, see Army_At_Square_1
-Cityscape_Roads_1                                  keep    Cityscape_Roads_1                one of the five cityscape road-drawing steps; digit versions attested (Set_Buffer_2); a descriptive name needs each step read
-Cityscape_Roads_2                                  keep    Cityscape_Roads_2                cityscape road step: calls Cityscape_Roads_3 / _4 per road cell of the building array; see Cityscape_Roads_1
-Cityscape_Roads_3                                  keep    Cityscape_Roads_3                cityscape road step: draws one road piece into the cityscape picture; see Cityscape_Roads_1
-Cityscape_Roads_5                                  keep    Cityscape_Roads_5                cityscape road step: draws one road piece into the cityscape picture; see Cityscape_Roads_1
-City_Screen_Draw2                                  family  Draw_City_Screen2                second draw function of the city screen; Draw_<X>_Screen like MoO2's Draw_Main_Council_Screen; renamed with City_Screen_Draw
-City_Screen_Draw                                   family  Draw_City_Screen                 draws the city screen; Draw_<X>_Screen like MoO2's Draw_Main_Council_Screen, Draw_Event_Screen
-Draw_NameStartingCity_Background                   rename  Draw_City_Name_Background        draws the background box (outpost_name_background_seg) where the player names the starting city; CamelCase token removed, 32 -> 25 chars
-AI_Prepare_Combat_Realm_Threats                    keep    AI_Prepare_Combat_Realm_Threats  records which realms' combat spells the attacker can cast, for the AI; 31 chars, inside the limit
-Auto_Cast_Spell_And_Do_Combat_Turn                 rename  Auto_Cast_And_Do_Combat_Turn     the computer-controlled side's combat turn: a spell, then Auto_Do_Combat_Turn; 34 chars is over the 31 limit
-Battle_Unit_Moves2                                 keep    Battle_Unit_Moves2               a battle unit's movement allowance (second version, with items and enchantments); digit version attested (main2, Mouse_Buffer2)
-Combat                                             keep    Combat                           the combat screen loop between two players' troops; one-word names are attested (main, Print)
-Screen_To_Combat_Grid_Cell_X_And_Offset            rename  Screen_To_Combat_Grid_X          converts a screen point to the combat grid column and the offset inside it; converter <A>_To_<B> (§3.3); 39 chars is over the 31 limit
-Screen_To_Combat_Grid_Cell_Y_And_Offset            rename  Screen_To_Combat_Grid_Y          converts a screen point to the combat grid row and the offset inside it; converter <A>_To_<B> (§3.3); 39 chars is over the 31 limit
-Diplomacy_Proposal_Response_Draw                   rename  Draw_Proposal_Response           draws the diplomacy proposal-response screen of Diplomacy_Proposal_Response; verb-first (§3.3); 32 chars is over the limit
-Intro_Fade_Out_2                                   keep    Intro_Fade_Out_2                 intro palette fade-out in 2 steps (50, 100); the digit is the step count, like Out_10 / Out_20; MoO2 names fades Fade (Logo_Fade_Out)
-Intro_Fade_Out_10                                  keep    Intro_Fade_Out_10                intro palette fade-out in 10 steps; see Intro_Fade_Out_2
-Intro_Fade_Out_20                                  keep    Intro_Fade_Out_20                intro palette fade-out in 20 steps; see Intro_Fade_Out_2
-Intro_Fade_In_2                                    keep    Intro_Fade_In_2                  intro palette fade-in in 2 steps (100, 50, 0); see Intro_Fade_Out_2
-Intro_Fade_In_50                                   rename  Intro_Fade_In_5                  intro palette fade-in from 10% in 5 steps of 2; the old 50 matched neither its steps nor its range; the digit is the step count, as in the other four
-Square_Is_Sailable2                                keep    Square_Is_Sailable2              predicate: can a ship sail this square (second version); <Noun>_Is_<X> predicate shape (Star_Is_Orion); digit version attested
-AI_Calculate_Average_Unit_Cost                     keep    AI_Calculate_Average_Unit_Cost   averages each player's unit costs for the AI; AI_ + verb-first (§3.3), 30 chars
-Add_Comma_Or_And_MGC                               rename  Add_Comma_Or_And                 appends ", " or " and " while building a list string; MAGIC's copy: the ledger names per EXE, so the _MGC tag is not needed; MoO2 has Get_Comma_String
-Newgame_Screen_0                                   family  New_Game_Screen                  the new-game options screen (difficulty, opponents, land size, magic); MoO2: Set_New_Game_Screen_Help_List; <X>_Screen
-Newgame_Screen_1                                   family  Select_Wizard_Screen             the "Select Wizard" screen (its on-screen title); <X>_Screen
-Newgame_Screen_2                                   family  Select_Picture_Screen            the "Select Picture" screen of a custom wizard (its on-screen title); <X>_Screen
-Newgame_Screen_3                                   family  Wizard_Name_Screen               the "Wizard's Name" screen (its on-screen title); <X>_Screen
-Newgame_Screen_4                                   family  Custom_Wizard_Screen             the custom wizard screen (spell books and special abilities; the "Custom" choice); <X>_Screen
-Newgame_Screen_5                                   family  Select_Spells_Screen             the "Select Spells" screen (its on-screen title, "Select Spells Help"); <X>_Screen
-Newgame_Screen_6                                   family  Select_Race_Screen               the "Select Race" screen (its on-screen title); <X>_Screen; MoO2's analogue is Race_Selection_Screen
-Newgame_Screen_7                                   family  Select_Banner_Screen             the "Select Banner" screen (its on-screen title); <X>_Screen; MoO2's analogue is Flag_Screen
-City_Enchantment_Anim_2                            keep    City_Enchantment_Anim_2          plays a city enchantment's animation (second version, with _1); _Anim suffix attested (24 _Anims / 16 _Anim); digit version attested
-Add_Picture_To_Bitmap_EMM                          keep    Add_Picture_To_Bitmap_EMM        Add_Picture_To_Bitmap for a picture held in EMS; EMM is the DOS expanded-memory manager's own name; MoO2 (32-bit) has no EMS to compare
-Add_Picture_To_Bitmap_EMM_Map_Next_Pages           rename  Add_Picture_EMM_Next_Pages       maps the next EMS pages while Add_Picture_To_Bitmap_EMM reads a frame; 40 chars is over the 31 limit
-Clipped_Draw_EMM                                   keep    Clipped_Draw_EMM                 Clipped_Draw for a picture held in EMS; see Add_Picture_To_Bitmap_EMM
-Clipped_Draw_EMM_Map_Next_Pages                    rename  Clipped_Draw_EMM_Next_Pages      maps the next EMS pages while Clipped_Draw_EMM reads a frame; pairs with Add_Picture_EMM_Next_Pages
-Clipped_Remap_Draw_Frame_EMM                       keep    Clipped_Remap_Draw_Frame_EMM     clipped remap (colour substitution) draw of a frame held in EMS; Clipped_ / _EMM variants of the frame drawer
-RAM_Set_Minimum                                    keep    RAM_Set_Minimum                  stores the minimum free RAM (KB) the game needs; sibling of EMM_Set_Minimum
-PageFlip_FX                                        rename  Page_Flip_Effect                 runs the page-flip effect chosen in _page_flip_effect (wipe, fade); CamelCase and the unattested FX removed
-Play_Standard_Click_MGC                            rename  Play_Standard_Click              MAGIC's copy (an empty body there); the ledger names per EXE, so the _MGC tag is not needed
-Wait_30_Ticks                                      keep    Wait_30_Ticks                    waits 30 timer ticks (Mark_Time, Release_Time(30)); no caller in 1.31; a number in a name is attested (New09_Handler, Mode_X240)
-Conquest_Animation_Draw                            family  Draw_Conquest_Animation          draws the conquest animation's current stage; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_Conquerors_Approach        rename  Draw_Conquerors_Approach         draws the conquering wizard approaching, by m_conquest_anim_stage; 43 chars is over the 31 limit; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_Setup_Zap_Scene            family  Draw_Conquest_Zap_Scene          sets up and draws the zap scene; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_Zapped_Wizard              family  Draw_Zapped_Wizard               draws the defeated wizard being zapped; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_Zap_Strike                 family  Draw_Zap_Strike                  draws the zap strike; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_End_Pose                   family  Draw_Conquest_End_Pose           draws the closing pose; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Draw_File_Animation_Frame_ASM                      rename  Draw_File_Animation_Frame        draws one frame of a file animation (the asm core); extends MoO2's Draw_File_Animation; _ASM says how ReMoM builds it, not what it does
-Picture_EMM_Handle                                 keep    Picture_EMM_Handle               the EMS handle a picture is held in; noun-first accessor (§3.3); Handle is the noun, not a verb
-LBX_Get_Entry_Data                                 rename  Open_Farload_Entry               opens the loader's LBX file and returns the handle with the entry's start and length, for streaming loaders; farload.c vocabulary; tier-3 decision in SimTex-Tier3-Decisions.tsv
-Selection_Box_Coords                               rename  Selection_Box_Dimensions         the selection box's size and screen-centred corners; SimTex's <Box>_Dimensions (MoO2 DESBOX.C Generic_Replacement_Box_Dimensions); tier-3 decision in SimTex-Tier3-Decisions.tsv
-Selection_Box                                      keep    Selection_Box                    runs the pick-from-a-list box; SimTex's <What>_Box (MoO2 Generic_Replacement_Box); tier-3 decision
-Selection_Box_Draw                                 rename  Draw_Selection_Box               Selection_Box's auto function; as MoO2 Draw_Generic_Replacement_Box; tier-3 decision
-Calc_Unit_Level                                    keep    Calc_Unit_Level                  the unit's level with Heroism, Warlord and Crusade; as MoO2 Calc_Ship_Level; tier-3 decision
-Unit_Base_Level                                    keep    Unit_Base_Level                  the level from XP alone (1.31, for Kill_Unit); as MoO2 Get_Officer_Base_Level; tier-3 decision
-EMM_DetectDevice                                   rename  Test_For_EMM                     tests for the EMM (LIM Appendix B open handle) + 4.0 + page frame; tier-3 decision
-EMM_GetHandleCount                                 rename  Get_Open_EMM_Handle_Count        4Bh: handles in use; tier-3 decision
-EMM_GetFreePageCnt                                 rename  Get_Remaining_EMM_Blocks         42h: unallocated blocks (SimTex's word); tier-3 decision
-EMM_GetPageCount                                   rename  Get_EMM_Handle_Blocks            4Ch: blocks a handle holds; tier-3 decision
-EMM_MakeNamedHandle                                rename  Allocate_EMM_Space               43h + 5301h: allocate and name; tier-3 decision
-EMM_GetHandleName                                  rename  Get_EMM_Handle_Name              5300h; tier-3 decision
-EMM_ReleaseHandle                                  rename  Release_EMM_Handle               45h; SimTex's own verb ('released'); tier-3 decision
-EMM_MapnRead                                       rename  Copy_EMM_To_Far                  maps the frame and copies out; handle last like lbx_read_*; tier-3 decision
-EMM_MapnWrite                                      rename  Copy_Far_To_EMM                  maps the frame and copies in; tier-3 decision
-EMM_GetPageFrame                                   rename  Get_EMM_Frame_Seg                returns the stored page frame segment; tier-3 decision
-EMM_MapFourPages                                   rename  Map_EMM_Frame                    4 x 44h: fills the 64K frame; tier-3 decision
-EMM_MapMulti4                                      rename  Fast_Map_EMM_Frame               one 50h call, saves registers; MoO2 Fast_ prefix; tier-3 decision
-EMM_Startup                                        rename  Init_EMM                         EMS table startup; Init_Keyboard, Init_Mouse_Driver; tier-3 decision
-EMM_ReleaseAll                                     rename  Release_All_EMM_Handles          releases all at exit; not a stub; Stop_All_Sounds; tier-3 decision
-EMM_Release_Resd                                   rename  Release_Reserved_EMM             reserved handles only, for GAME_EXE_Swap; tier-3 decision
-EMM_GetHandle                                      rename  Open_EMM_Handle                  find or allocate a named handle; file-open semantics; tier-3 decision
-EMM_CheckHandleOpen                                rename  Is_EMM_Handle_Open               name -> handle or 0; tier-3 decision
-UU_EMM_ReleaseHnd                                  rename  Release_LBX_From_EMM             release an LBX file's handle and table entry; unused; tier-3 decision
-UU_EMM_Available                                   rename  EMM_Active                       returns the flag Init_EMM sets; Mouse_Active; unused; tier-3 decision
-EMM_Set_Minimum                                    rename  Set_EMM_Minimum                  Set_Music_Volume; tier-3 decision
-EMM_GetLowString                                   rename  EMM_Minimum_Message              "You must have at least nK of expanded memory."; tier-3 decision
-EMM_Load_LBX_File                                  rename  Load_LBX_Into_EMM                whole LBX file into EMM; worker; tier-3 decision
-EMM_Load_LBX_File_0                                rename  Cache_Load_LBX                   non-reserved: MoO2 Cache_Load_*; tier-3 decision
-EMM_Load_LBX_File_1                                rename  Load_LBX_Into_Reserved_EMM       "loaded into reserved EMM"; tier-3 decision
-UU_EMM_LoadLBX_Fail                                rename  Load_LBX_Record_Into_EMM         one entry; tail bug; tier-3 decision
-RP_EMM_LoadLBX2Hnd                                 rename  Load_Record_Into_EMM             flag 0 wrapper; tier-3 decision
-RP_EMM_LoadLBX2Hnd2                                rename  Load_Record_Into_EMM_2           flag 1 wrapper; tier-3 decision
-UU_EMM_CustomLBXLoad                               rename  Load_Partial_LBX_Record_Into_EMM range of an entry; LBX_readPartialRecord; tier-3 decision
-UU_EMM_CustLoadLBX                                 rename  Load_Partial_Record_Into_EMM     flag 0 wrapper; tier-3 decision
-UU_EMM_CustLoadLBX2                                rename  Load_Partial_Record_Into_EMM_2   flag 1 wrapper; tier-3 decision
-EMM_LBX_EntryLoader                                rename  Farload_EMM_Library              as Farload_Buffer_Library; tier-3 decision
-EMM_LBX_Load_Picture_Header                        rename  Load_Picture_Header_From_EMM     reserved picture header; tier-3 decision
-EMM_LBX_RecLoader                                  rename  Farload_EMM_Library_Data         as Farload_Buffer_Library; tier-3 decision
-EMM_LBXR_DirectLoad                                rename  Farload_EMM_Data_Static          as Farload_Buffer_Library; tier-3 decision
-UU_EMM_LBX_Load2Hnd                                rename  Load_LBX_Into_EMM_Handle         into a caller's handle; likely dev/test; tier-3 decision
+Draw_Default_Bookshelf                             keep    Draw_Default_Bookshelf                    draws the preset wizard's spellbook shelf
+ArmyList_Screen_Draw                               rename  Draw_Army_List_Screen                     Draw_<X>_Screen
+ArmyList_Screen_Load                               rename  Load_Army_List_Screen                     Load_<X>_Screen
+CityList_Screen_Draw                               rename  Draw_City_List_Screen                     Draw_<X>_Screen
+CityList_Screen_Load                               rename  Load_City_List_Screen                     Load_<X>_Screen
+ArmyList_Set_List_Item_Count                       rename  Set_Army_List_Item_Count                  verb-first
+CityList_Set_List_Item_Count                       rename  Set_City_List_Item_Count                  verb-first
+ArmyList_Screen                                    family  Army_List_Screen                          family member outside the bottom group
+CityList_Screen                                    family  City_List_Screen                          family member outside the bottom group
+ArmyList_Add_List_Fields                           family  Add_Army_List_Fields                      family member outside the bottom group
+CityList_Add_List_Fields                           family  Add_City_List_Fields                      family member outside the bottom group
+ArmyList_Draw_Reduced_Map                          family  Draw_Army_List_Reduced_Map                family member outside the bottom group
+CityList_Draw_Reduced_Map                          family  Draw_City_List_Reduced_Map                family member outside the bottom group
+ArmyList_Hero_Portrait_Coords                      family  Army_List_Portrait_Coords                 family member outside the bottom group
+ArmyList_UnitFigure_Coordinates                    family  Army_List_Figure_Coords                   family member outside the bottom group
+Square_Food_X2                                     rename  Square_Food_Doubled                       a square's food in half units (twice the food), 0 for ocean; X2 is an unattested all-caps token; noun-first accessor
+Square_Food2_NewGame                               rename  Square_Food_Newgame                       header: returns food not food2; _Newgame as MoO2 Newgame_Screen
+Random_City_Name_By_Race_NewGame                   rename  Random_Race_City_Name_Newgame             _Newgame spelling; 32 -> 29 chars
+Square_Is_River_Mouth_NewGame                      rename  Square_Is_River_Mouth_Newgame             _Newgame spelling (MoO2 Newgame_Screen / Reload_Newgame_Screen)
+Get_Useable_City_Area_NewGame                      rename  Get_Useable_City_Area_Newgame             _Newgame spelling
+Square_Is_Grassland_NewGame                        family  Square_Is_Grassland_Newgame               _Newgame spelling
+City_Maximum_Size_NewGame                          family  City_Maximum_Size_Newgame                 _Newgame spelling
+Square_Has_Tower_NewGame                           family  Square_Has_Tower_Newgame                  _Newgame spelling
+Square_Is_Desert_NewGame                           family  Square_Is_Desert_Newgame                  _Newgame spelling
+Square_Is_Forest_NewGame                           family  Square_Is_Forest_Newgame                  _Newgame spelling
+Square_Is_Hills_NewGame                            family  Square_Is_Hills_Newgame                   _Newgame spelling
+Square_Is_Mountain_NewGame                         family  Square_Is_Mountain_Newgame                _Newgame spelling
+Square_Is_Node_NewGame                             family  Square_Is_Node_Newgame                    _Newgame spelling
+Square_Is_Ocean_NewGame                            family  Square_Is_Ocean_Newgame                   _Newgame spelling
+Square_Is_River_NewGame                            family  Square_Is_River_Newgame                   _Newgame spelling
+Square_Is_Shore_NewGame                            family  Square_Is_Shore_Newgame                   _Newgame spelling
+Square_Is_Swamp_NewGame                            family  Square_Is_Swamp_Newgame                   _Newgame spelling
+Create_Unit_NewGame                                family  Create_Unit_Newgame                       _Newgame spelling
+Square_Has_MSF_UNKNOWN_40H                         none                                              tests _map_square_flags bit 0x40, whose meaning is unknown; not the terrain-special bit ts_Wild_Game 0x40 (a different array)
+Record_Unknown_40H_Squares                         none                                              same unknown _map_square_flags bit 0x40
+Update_Units_MvsSts                                rename  Update_Units_Moves_Status                 updates Finished / Status / moves2; MvsSts is not attested
+Draw_Stat_Icons_10_And_1                           rename  Draw_Tens_And_Ones_Icons                  draws a row of tens icons then ones icons
+Hero_LevelUp_Popup_Draw                            rename  Draw_Hero_Level_Up_Popup                  Draw_<X>_Popup (MoO2 Draw_Naming_Popup)
+AI_Update_Gold_Income_And_Food_Income              rename  AI_Update_Gold_And_Food_Income            37 -> 30 chars
+Combat_Spell_Counter_Message_Box_Draw              rename  Draw_Spell_Counter_Message                verb-first; 37 -> 26 chars
+DOS_PrintString                                    rename  DOS_Print_String                          no CamelCase (DOS is attested); stands against ReMoM's later name DOS_PrintString
+Combat_Spellbook_Add_Spells_From_Magic_Realm       rename  Add_Realm_Combat_Spells                   verb-first; 44 -> 23 chars
+Itam_Make_Screen_Build_Weapon_Powers_List          rename  Build_Item_Weapon_Powers_List             MoO2 Build_<X>_List; fixes Itam typo; 41 -> 29 chars
+Main_Screen_Draw_Unit_Action_Locked_Buttons        rename  Draw_Locked_Action_Buttons                verb-first; 43 -> 26 chars
+AI_Stacks_Do_RoadBuild                             rename  AI_Stacks_Do_Road_Build                   no CamelCase
+AI_Stacks_Order_RoadBuild                          rename  AI_Stacks_Order_Road_Build                no CamelCase
+AI_Stacks_Order_Attack_Target_Or_Goto_Destination  rename  AI_Stacks_Attack_Or_Goto                  49 -> 24 chars
+AI_Stacks_Wartime_Ocean_Movement_And_Cleanup       rename  AI_Stacks_Wartime_Ocean_Moves             44 -> 29 chars
+AI_Stacks_Move_Out_NonMilitary_Garrisoned          rename  AI_Stacks_Move_Out_Nonmilitary            no CamelCase; 41 -> 30 chars
+AI_Build_Castable_Combat_Spell_List                rename  AI_Build_Combat_Spell_List                35 -> 26 chars
+AI_Build_Unit_Realm_Threat_Percentages             rename  AI_Build_Realm_Threat_Pcts                Pct is attested; 38 -> 26 chars
+AI_Find_Tower_To_Settle_Elsewhere                  rename  AI_Find_Resettle_Tower                    33 -> 22 chars
+AI_Kill_Excess_Settlers_And_Engineers              rename  AI_Kill_Excess_Worker_Units               37 -> 27 chars (settlers + engineers)
+AI_Select_Spell_Group_City_Enchantment             rename  AI_Select_City_Enchantments               38 -> 27 chars; AI_Select_<group> family
+AI_Select_Spell_Group_Unit_Enchantment             rename  AI_Select_Unit_Enchantments               AI_Select_<group> family
+AI_Select_Spell_Group_Disenchant                   rename  AI_Select_Disenchant_Spells               AI_Select_<group> family
+AI_Select_Spell_Group_Disjunction                  rename  AI_Select_Disjunction_Spells              AI_Select_<group> family
+AI_Select_Spell_Group_Suppression                  rename  AI_Select_Suppression_Spells              AI_Select_<group> family
+AI_Select_Spell_Group_Attack                       family  AI_Select_Attack_Spells                   AI_Select_<group> family
+AI_Select_Spell_Group_Global                       family  AI_Select_Global_Spells                   AI_Select_<group> family
+AI_Select_Spell_Group_Summon                       family  AI_Select_Summon_Spells                   AI_Select_<group> family
+AI_Stacks_Init_Build_Target_Order                  rename  AI_Init_Build_Target_Order                33 -> 26 chars
+AI_Stacks_Roamers_Target_Or_Deploy                 rename  AI_Target_Or_Deploy_Roamers               34 -> 27 chars
+AI_Stacks_Target_Nearest_Hostile_Stack             rename  AI_Target_Nearest_Enemy_Stack             38 -> 29 chars
+AI_Update_Gold_And_Mana_Reserves                   rename  AI_Update_Gold_Mana_Reserves              32 -> 28 chars
+AI_Evaluate_Magic_Power_Strategy                   rename  AI_Evaluate_Magic_Strategy                32 -> 26 chars
+AI_Landmass_Values_And_Strengths                   rename  AI_Landmass_Value_Strength                32 -> 26 chars
+AI_Player_Calculate_Target_Values                  rename  AI_Calculate_Target_Values                33 -> 26 chars
+AI_Sanity_Check_Overland_Enchantments              rename  AI_Check_Overland_Enchants                37 -> 26 chars
+AI_Stacks_Reorder_Settle_Elsewhere                 rename  AI_Stacks_Reorder_Resettle                34 -> 26 chars
+AI_Stacks_Stage_Expedition_Forces                  rename  AI_Stage_Expedition_Forces                33 -> 26 chars; pairs with AI_Survey_Expedition_Forces
+AI_Stacks_Order_To_War_Landmass                    rename  AI_Stacks_Order_War_Landmass              31 -> 28 chars
+All_AI_Refresh_Units_Movement                      rename  Refresh_All_AI_Unit_Moves                 verb-first
+Glass_Draw_File_Animation_Frame_ASM                rename  Draw_Glassed_Animation_Frame              draws a file animation frame with glass (blend); MoO2's word is Glassed (Draw_Glassed_Animated_Sprite, Draw_Glassed_Screen_Background_On); 35 chars is over the limit; the old proposal said Remap, which is substitution, not glass
+Init_Summoning_Circle_And_Spell_Of_Mastery         rename  Init_Circle_And_Mastery                   42 -> 23 chars
+Set_Square_Explored_Flags_Bottom_Right_Corner      rename  Set_Explored_Flags_Lower_Right            45 -> 30 chars
+Combat_Spellbook_Mana_Adder_Draw                   rename  Draw_Spellbook_Mana_Adder                 verb-first; 32 -> 25 chars
+Combat_Spellbook_Mana_Adder_Load                   rename  Load_Spellbook_Mana_Adder                 verb-first; 32 -> 25 chars
+MainScr_Create_Reduced_Map_Picture                 rename  Create_Reduced_Map_Picture2               Create_Reduced_Map_Picture already exists (MainScr_Maps.c); MoO2 digit = second version
+EarthGateTeleport                                  rename  Earth_Gate_Teleport                       no CamelCase; stands against ReMoM's later name EarthGateTeleport
+IsPassableTower                                    rename  Tower_Is_Passable                         MoO2 Star_Is_Orion predicate shape
+City_Screen_Garrison_Window_Picture_Coords         rename  City_Garrison_Picture_Coords              42 -> 28 chars
+Diplomacy_Screen_Draw_Portrait_Mouth_Animation     rename  Draw_Diplomacy_Mouth_Anim                 verb-first; 46 -> 25 chars
+Player_Armies_And_Enchantments_Mana_Upkeep         rename  Player_Total_Mana_Upkeep                  42 -> 24 chars
+Translate_Heightmap_To_Base_Terrain_Types          rename  Heightmap_To_Base_Terrain                 MoO2 converter shape <A>_To_<B>; 41 -> 25 chars
+Change_City_Name_Popup_Draw                        rename  Draw_Change_City_Name_Popup               MoO2 Change_Star_Name_Popup + Draw_<X>_Popup
+Combat_Spell_Target_Screen_Draw                    rename  Draw_Combat_Target_Screen                 Draw_<X>_Screen
+Set_TaxCollector_Window_Help_List                  rename  Set_Tax_Collector_Help_List               no CamelCase; MoO2 Set_Tax_Rate_Popup_Help_List
+Unit_Statistics_Popup_Do_Draw                      rename  Draw_Unit_Statistics_Popup                Draw_<X>_Popup
+Update_Move_Map_City_Perimeter_Restrictions        rename  Update_City_Perimeter_Moves               43 -> 27 chars
+Load_BUILDDAT                                      rename  Load_Building_Data                        heuristic 7: no 8.3 file names in code names
+Load_SPELLDAT                                      rename  Load_Spell_Data                           heuristic 7
+Load_TERRSTAT                                      rename  Load_Terrain_Stats                        heuristic 7
+CP_Is_Dead                                         rename  All_Computer_Players_Dead                 true when no non-human player has a fortress or a city
+Player_Colony_Autobuild_CP                         rename  Autobuild_Computer_Colony                 verb-first; CP = computer player
+Player_Colony_Autobuild_HP                         rename  Autobuild_Human_Colony                    verb-first; HP = human player
+Player_Colony_Autobuild_NP                         rename  Autobuild_Neutral_Colony                  verb-first; NP = neutral player
+Chancellor_Screen_Scroll_Draw                      rename  Draw_Chancellor_Scroll                    verb-first; stands against ReMoM's later name Chancellor_Screen_Scroll_Draw
+Combat_Information_Window_Draw                     rename  Draw_Combat_Info_Window                   Info is attested
+Combat_Spellbook_Screen_Draw                       rename  Draw_Combat_Spellbook_Screen              Draw_<X>_Screen
+Diplomacy_Display_Response_Draw                    rename  Draw_Diplomacy_Response                   MoO2 Diplomacy_Display_Response is the non-draw sibling
+Spell_Casting_Screen_Allocate                      rename  Allocate_Spell_Casting_Screen             verb-first
+Claim_EMS_Page_For_Figure_Set                      rename  Claim_Figure_Set_Page                     'Set' read as a verb by the scorer; shorter
+Map_Tile_EMS_Page_As_Sandbox                       rename  Map_Tile_EMS_Sandbox                      shorter
+Lair_Clear                                         rename  Clear_Lair                                MoO2 Clear_ verb-first
+Set_Spell_Casting_Map_Draw_WX_1                    keep    Set_Spell_Casting_Map_Draw_WX_1           renamed in the previous round; WX = world x is the ReMoM coordinate token
+Set_Spell_Casting_Map_Draw_WX_2                    keep    Set_Spell_Casting_Map_Draw_WX_2           renamed in the previous round
+Set_Spell_Casting_Map_Draw_WX_3                    keep    Set_Spell_Casting_Map_Draw_WX_3           renamed in the previous round
+Set_Spell_Casting_Map_Draw_WX_4                    keep    Set_Spell_Casting_Map_Draw_WX_4           renamed in the previous round
+Hero_Slot_Types_MGC                                rename  Hero_Slot_Types_Newgame                   MAGIC.EXE twin of Hero_Slot_Types; same _Newgame suffix as the other MAGIC.EXE twins
+MGC_s001p11_empty_function                         none                                              MAGIC.EXE twin of s01p11_empty_function: empty OG function, the segment address is its only identity
+MGC_s001p12_empty_function                         none                                              MAGIC.EXE twin of s01p12_empty_function: empty OG function
+Load_MAGIC_SET                                     rename  Load_Magic_Settings                       heuristic 7: no 8.3 file names in code names (MAGIC.SET); pairs with Test_Magic_Settings / Dump_Magic_Settings
+Main_Screen_Draw_Do_Draw                           rename  Draw_Main_Screen_At                       verb-first; draws the whole main screen at a given map position (MoO2 Draw_Main_Screen)
+Hall_Of_Fame_Screen_Draw                           rename  Draw_Hall_Of_Fame_Screen                  Draw_<X>_Screen (MoO2 Hall_Of_Fame_Screen)
+Spell_Of_Mastery_Lose_Load                         rename  Load_Spell_Of_Mastery_Lose                verb-first
+Spell_Of_Mastery_Lose_Draw                         rename  Draw_Spell_Of_Mastery_Lose                verb-first
+Read_MAGIC_SET                                     rename  Read_Magic_Settings                       heuristic 7: no 8.3 file names in code names (MAGIC.SET); pairs with Load_Magic_Settings (MoO2 Write_Game_Settings)
+Write_MAGIC_SET                                    family  Write_Magic_Settings                      pairs with Read_Magic_Settings
+Save_SAVE_GAM                                      rename  Save_Game                                 MoO2 Save_Game
+Load_SAVE_GAM                                      rename  Load_Game                                 MoO2 Load_Game
+Read_SAVE_GAM                                      rename  Read_Save_Test_File                       heuristic 7: no 8.3 file names in code names; reads SAVETEST.GAM
+Write_SAVE_GAM                                     rename  Write_Save_Test_File                      heuristic 7: no 8.3 file names in code names; writes SAVETEST.GAM
+BigBook_Load_Spell_Descriptions                    rename  Load_Spell_Descriptions                   verb-first; no CamelCase; loads the spell descriptions for the two open pages
+AI_Player_City_Buy_Production                      rename  AI_City_Buy_Outright                      a computer player buys its city's current product outright (City_Cost_To_Buy_Product x Random(4)+1); MoO2 says Buy_Outright (Colony_Buy_Outright, Tested_Colony_Buys_Outright), MoM's city = MoO2's colony
+AI_Disband_To_Balance_Budget                       keep    AI_Disband_To_Balance_Budget              disbands the lowest-value units while gold, food or mana run a deficit; AI_ + verb-first, 28 chars
+AI_Find_Opportunity_City_Target                    keep    AI_Find_Opportunity_City_Target           looks for a weakly defended city near a stack as a target; AI_ + verb-first; 31 chars, inside Borland's limit
+AI_Stack_Set_Engineers_Goto                        keep    AI_Stack_Set_Engineers_Goto               gives a stack's engineers a goto order; AI_Stack_Set_<who>_Goto family
+AI_Stack_Set_Goto_Fill                             rename  AI_Stack_Set_Fill_Goto                    sets goto for up to 9 units of a stack (room = 9); AI_Stack_Set_<who>_Goto family order, verb no longer last
+AI_Stack_Set_Non_Settlers_Goto                     keep    AI_Stack_Set_Non_Settlers_Goto            gives a stack's non-settler units a goto order; AI_Stack_Set_<who>_Goto family; 30 chars
+AI_Stack_Set_Non_Transports_Goto                   rename  AI_Stack_Set_Nontransport_Goto            gives a stack's units that are not transports a goto order; 32 chars is over Borland's 31 significant characters; Non joined like Nonmilitary
+AI_Stacks_Ferry_Add_Location                       rename  AI_Add_Ferry_Location                     adds a ferry pickup square to the AI ferry list unless it is already there; AI_ + verb-first (§3.3)
+AI_Stacks_Ocean_Landmass_Orders                    keep    AI_Stacks_Ocean_Landmass_Orders           orders stacks between landmasses over the ocean (transports, ferries); 31 chars, inside the limit
+Army_At_Square_1                                   keep    Army_At_Square_1                          collects the units at a square into troops[]; one of four versions (_1.._4 differ in filters); digit versions are attested (Set_Buffer_2, Mouse_Buffer2, main2)
+Army_At_Square_2                                   keep    Army_At_Square_2                          collects up to MAX_STACK units at a square; digit version, see Army_At_Square_1
+Army_At_Square_3                                   keep    Army_At_Square_3                          collects the units at a square; digit version, see Army_At_Square_1
+Army_At_Square_4                                   keep    Army_At_Square_4                          collects the units at a square (no caller in 1.31); digit version, see Army_At_Square_1
+Cityscape_Roads_1                                  keep    Cityscape_Roads_1                         one of the five cityscape road-drawing steps; digit versions attested (Set_Buffer_2); a descriptive name needs each step read
+Cityscape_Roads_2                                  keep    Cityscape_Roads_2                         cityscape road step: calls Cityscape_Roads_3 / _4 per road cell of the building array; see Cityscape_Roads_1
+Cityscape_Roads_3                                  keep    Cityscape_Roads_3                         cityscape road step: draws one road piece into the cityscape picture; see Cityscape_Roads_1
+Cityscape_Roads_5                                  keep    Cityscape_Roads_5                         cityscape road step: draws one road piece into the cityscape picture; see Cityscape_Roads_1
+City_Screen_Draw2                                  family  Draw_City_Screen2                         second draw function of the city screen; Draw_<X>_Screen like MoO2's Draw_Main_Council_Screen; renamed with City_Screen_Draw
+City_Screen_Draw                                   family  Draw_City_Screen                          draws the city screen; Draw_<X>_Screen like MoO2's Draw_Main_Council_Screen, Draw_Event_Screen
+Draw_NameStartingCity_Background                   rename  Draw_City_Name_Background                 draws the background box (outpost_name_background_seg) where the player names the starting city; CamelCase token removed, 32 -> 25 chars
+AI_Prepare_Combat_Realm_Threats                    keep    AI_Prepare_Combat_Realm_Threats           records which realms' combat spells the attacker can cast, for the AI; 31 chars, inside the limit
+Auto_Cast_Spell_And_Do_Combat_Turn                 rename  Auto_Cast_And_Do_Combat_Turn              the computer-controlled side's combat turn: a spell, then Auto_Do_Combat_Turn; 34 chars is over the 31 limit
+Battle_Unit_Moves2                                 keep    Battle_Unit_Moves2                        a battle unit's movement allowance (second version, with items and enchantments); digit version attested (main2, Mouse_Buffer2)
+Combat                                             keep    Combat                                    the combat screen loop between two players' troops; one-word names are attested (main, Print)
+Screen_To_Combat_Grid_Cell_X_And_Offset            rename  Screen_To_Combat_Grid_X                   converts a screen point to the combat grid column and the offset inside it; converter <A>_To_<B> (§3.3); 39 chars is over the 31 limit
+Screen_To_Combat_Grid_Cell_Y_And_Offset            rename  Screen_To_Combat_Grid_Y                   converts a screen point to the combat grid row and the offset inside it; converter <A>_To_<B> (§3.3); 39 chars is over the 31 limit
+Diplomacy_Proposal_Response_Draw                   rename  Draw_Proposal_Response                    draws the diplomacy proposal-response screen of Diplomacy_Proposal_Response; verb-first (§3.3); 32 chars is over the limit
+Intro_Fade_Out_2                                   keep    Intro_Fade_Out_2                          intro palette fade-out in 2 steps (50, 100); the digit is the step count, like Out_10 / Out_20; MoO2 names fades Fade (Logo_Fade_Out)
+Intro_Fade_Out_10                                  keep    Intro_Fade_Out_10                         intro palette fade-out in 10 steps; see Intro_Fade_Out_2
+Intro_Fade_Out_20                                  keep    Intro_Fade_Out_20                         intro palette fade-out in 20 steps; see Intro_Fade_Out_2
+Intro_Fade_In_2                                    keep    Intro_Fade_In_2                           intro palette fade-in in 2 steps (100, 50, 0); see Intro_Fade_Out_2
+Intro_Fade_In_50                                   rename  Intro_Fade_In_5                           intro palette fade-in from 10% in 5 steps of 2; the old 50 matched neither its steps nor its range; the digit is the step count, as in the other four
+Square_Is_Sailable2                                keep    Square_Is_Sailable2                       predicate: can a ship sail this square (second version); <Noun>_Is_<X> predicate shape (Star_Is_Orion); digit version attested
+AI_Calculate_Average_Unit_Cost                     keep    AI_Calculate_Average_Unit_Cost            averages each player's unit costs for the AI; AI_ + verb-first (§3.3), 30 chars
+Add_Comma_Or_And_MGC                               rename  Add_Comma_Or_And                          appends ", " or " and " while building a list string; MAGIC's copy: the ledger names per EXE, so the _MGC tag is not needed; MoO2 has Get_Comma_String
+Newgame_Screen_0                                   family  New_Game_Screen                           the new-game options screen (difficulty, opponents, land size, magic); MoO2: Set_New_Game_Screen_Help_List; <X>_Screen
+Newgame_Screen_1                                   family  Select_Wizard_Screen                      the "Select Wizard" screen (its on-screen title); <X>_Screen
+Newgame_Screen_2                                   family  Select_Picture_Screen                     the "Select Picture" screen of a custom wizard (its on-screen title); <X>_Screen
+Newgame_Screen_3                                   family  Wizard_Name_Screen                        the "Wizard's Name" screen (its on-screen title); <X>_Screen
+Newgame_Screen_4                                   family  Custom_Wizard_Screen                      the custom wizard screen (spell books and special abilities; the "Custom" choice); <X>_Screen
+Newgame_Screen_5                                   family  Select_Spells_Screen                      the "Select Spells" screen (its on-screen title, "Select Spells Help"); <X>_Screen
+Newgame_Screen_6                                   family  Select_Race_Screen                        the "Select Race" screen (its on-screen title); <X>_Screen; MoO2's analogue is Race_Selection_Screen
+Newgame_Screen_7                                   family  Select_Banner_Screen                      the "Select Banner" screen (its on-screen title); <X>_Screen; MoO2's analogue is Flag_Screen
+City_Enchantment_Anim_2                            keep    City_Enchantment_Anim_2                   plays a city enchantment's animation (second version, with _1); _Anim suffix attested (24 _Anims / 16 _Anim); digit version attested
+Add_Picture_To_Bitmap_EMM                          keep    Add_Picture_To_Bitmap_EMM                 Add_Picture_To_Bitmap for a picture held in EMS; EMM is the DOS expanded-memory manager's own name; MoO2 (32-bit) has no EMS to compare
+Add_Picture_To_Bitmap_EMM_Map_Next_Pages           rename  Add_Picture_EMM_Next_Pages                maps the next EMS pages while Add_Picture_To_Bitmap_EMM reads a frame; 40 chars is over the 31 limit
+Clipped_Draw_EMM                                   keep    Clipped_Draw_EMM                          Clipped_Draw for a picture held in EMS; see Add_Picture_To_Bitmap_EMM
+Clipped_Draw_EMM_Map_Next_Pages                    rename  Clipped_Draw_EMM_Next_Pages               maps the next EMS pages while Clipped_Draw_EMM reads a frame; pairs with Add_Picture_EMM_Next_Pages
+Clipped_Remap_Draw_Frame_EMM                       keep    Clipped_Remap_Draw_Frame_EMM              clipped remap (colour substitution) draw of a frame held in EMS; Clipped_ / _EMM variants of the frame drawer
+RAM_Set_Minimum                                    keep    RAM_Set_Minimum                           stores the minimum free RAM (KB) the game needs; sibling of EMM_Set_Minimum
+PageFlip_FX                                        rename  Page_Flip_Effect                          runs the page-flip effect chosen in _page_flip_effect (wipe, fade); CamelCase and the unattested FX removed
+Play_Standard_Click_MGC                            rename  Play_Standard_Click                       MAGIC's copy (an empty body there); the ledger names per EXE, so the _MGC tag is not needed
+Wait_30_Ticks                                      keep    Wait_30_Ticks                             waits 30 timer ticks (Mark_Time, Release_Time(30)); no caller in 1.31; a number in a name is attested (New09_Handler, Mode_X240)
+Conquest_Animation_Draw                            family  Draw_Conquest_Animation                   draws the conquest animation's current stage; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
+Conquest_Animation_Draw_Conquerors_Approach        rename  Draw_Conquerors_Approach                  draws the conquering wizard approaching, by m_conquest_anim_stage; 43 chars is over the 31 limit; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
+Conquest_Animation_Draw_Setup_Zap_Scene            family  Draw_Conquest_Zap_Scene                   sets up and draws the zap scene; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
+Conquest_Animation_Draw_Zapped_Wizard              family  Draw_Zapped_Wizard                        draws the defeated wizard being zapped; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
+Conquest_Animation_Draw_Zap_Strike                 family  Draw_Zap_Strike                           draws the zap strike; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
+Conquest_Animation_Draw_End_Pose                   family  Draw_Conquest_End_Pose                    draws the closing pose; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
+Draw_File_Animation_Frame_ASM                      rename  Draw_File_Animation_Frame                 draws one frame of a file animation (the asm core); extends MoO2's Draw_File_Animation; _ASM says how ReMoM builds it, not what it does
+Picture_EMM_Handle                                 keep    Picture_EMM_Handle                        the EMS handle a picture is held in; noun-first accessor (§3.3); Handle is the noun, not a verb
+LBX_Get_Entry_Data                                 rename  Open_Farload_Entry                        opens the loader's LBX file and returns the handle with the entry's start and length, for streaming loaders; farload.c vocabulary; tier-3 decision in SimTex-Tier3-Decisions.tsv
+Selection_Box_Coords                               rename  Selection_Box_Dimensions                  the selection box's size and screen-centred corners; SimTex's <Box>_Dimensions (MoO2 DESBOX.C Generic_Replacement_Box_Dimensions); tier-3 decision in SimTex-Tier3-Decisions.tsv
+Selection_Box                                      keep    Selection_Box                             runs the pick-from-a-list box; SimTex's <What>_Box (MoO2 Generic_Replacement_Box); tier-3 decision
+Selection_Box_Draw                                 rename  Draw_Selection_Box                        Selection_Box's auto function; as MoO2 Draw_Generic_Replacement_Box; tier-3 decision
+Calc_Unit_Level                                    keep    Calc_Unit_Level                           the unit's level with Heroism, Warlord and Crusade; as MoO2 Calc_Ship_Level; tier-3 decision
+Unit_Base_Level                                    keep    Unit_Base_Level                           the level from XP alone (1.31, for Kill_Unit); as MoO2 Get_Officer_Base_Level; tier-3 decision
+EMM_DetectDevice                                   rename  Test_For_EMM                              tests for the EMM (LIM Appendix B open handle) + 4.0 + page frame; tier-3 decision
+EMM_GetHandleCount                                 rename  Get_Open_EMM_Handle_Count                 4Bh: handles in use; tier-3 decision
+EMM_GetFreePageCnt                                 rename  Get_Remaining_EMM_Blocks                  42h: unallocated blocks (SimTex's word); tier-3 decision
+EMM_GetPageCount                                   rename  Get_EMM_Handle_Blocks                     4Ch: blocks a handle holds; tier-3 decision
+EMM_MakeNamedHandle                                rename  Allocate_EMM_Space                        43h + 5301h: allocate and name; tier-3 decision
+EMM_GetHandleName                                  rename  Get_EMM_Handle_Name                       5300h; tier-3 decision
+EMM_ReleaseHandle                                  rename  Release_EMM_Handle                        45h; SimTex's own verb ('released'); tier-3 decision
+EMM_MapnRead                                       rename  Copy_EMM_To_Far                           maps the frame and copies out; handle last like lbx_read_*; tier-3 decision
+EMM_MapnWrite                                      rename  Copy_Far_To_EMM                           maps the frame and copies in; tier-3 decision
+EMM_GetPageFrame                                   rename  Get_EMM_Frame_Seg                         returns the stored page frame segment; tier-3 decision
+EMM_MapFourPages                                   rename  Map_EMM_Frame                             4 x 44h: fills the 64K frame; tier-3 decision
+EMM_MapMulti4                                      rename  Fast_Map_EMM_Frame                        one 50h call, saves registers; MoO2 Fast_ prefix; tier-3 decision
+EMM_Startup                                        rename  Init_EMM                                  EMS table startup; Init_Keyboard, Init_Mouse_Driver; tier-3 decision
+EMM_ReleaseAll                                     rename  Release_All_EMM_Handles                   releases all at exit; not a stub; Stop_All_Sounds; tier-3 decision
+EMM_Release_Resd                                   rename  Release_Reserved_EMM                      reserved handles only, for GAME_EXE_Swap; tier-3 decision
+EMM_GetHandle                                      rename  Open_EMM_Handle                           find or allocate a named handle; file-open semantics; tier-3 decision
+EMM_CheckHandleOpen                                rename  Is_EMM_Handle_Open                        name -> handle or 0; tier-3 decision
+UU_EMM_ReleaseHnd                                  rename  Release_LBX_From_EMM                      release an LBX file's handle and table entry; unused; tier-3 decision
+UU_EMM_Available                                   rename  EMM_Active                                returns the flag Init_EMM sets; Mouse_Active; unused; tier-3 decision
+EMM_Set_Minimum                                    rename  Set_EMM_Minimum                           Set_Music_Volume; tier-3 decision
+EMM_GetLowString                                   rename  EMM_Minimum_Message                       "You must have at least nK of expanded memory."; tier-3 decision
+EMM_Load_LBX_File                                  rename  Load_LBX_Into_EMM                         whole LBX file into EMM; worker; tier-3 decision
+EMM_Load_LBX_File_0                                rename  Cache_Load_LBX                            non-reserved: MoO2 Cache_Load_*; tier-3 decision
+EMM_Load_LBX_File_1                                rename  Load_LBX_Into_Reserved_EMM                "loaded into reserved EMM"; tier-3 decision
+UU_EMM_LoadLBX_Fail                                rename  Load_LBX_Record_Into_EMM                  one entry; tail bug; tier-3 decision
+RP_EMM_LoadLBX2Hnd                                 rename  Load_Record_Into_EMM                      flag 0 wrapper; tier-3 decision
+RP_EMM_LoadLBX2Hnd2                                rename  Load_Record_Into_EMM_2                    flag 1 wrapper; tier-3 decision
+UU_EMM_CustomLBXLoad                               rename  Load_Partial_LBX_Record_Into_EMM          range of an entry; LBX_readPartialRecord; tier-3 decision
+UU_EMM_CustLoadLBX                                 rename  Load_Partial_Record_Into_EMM              flag 0 wrapper; tier-3 decision
+UU_EMM_CustLoadLBX2                                rename  Load_Partial_Record_Into_EMM_2            flag 1 wrapper; tier-3 decision
+EMM_LBX_EntryLoader                                rename  Farload_EMM_Library                       as Farload_Buffer_Library; tier-3 decision
+EMM_LBX_Load_Picture_Header                        rename  Load_Picture_Header_From_EMM              reserved picture header; tier-3 decision
+EMM_LBX_RecLoader                                  rename  Farload_EMM_Library_Data                  as Farload_Buffer_Library; tier-3 decision
+EMM_LBXR_DirectLoad                                rename  Farload_EMM_Data_Static                   as Farload_Buffer_Library; tier-3 decision
+UU_EMM_LBX_Load2Hnd                                rename  Load_LBX_Into_EMM_Handle                  into a caller's handle; likely dev/test; tier-3 decision
+RP_EMM_VGAWrite_fP5                                rename  Save_Block_To_EMM                         16K far into VGAFILEH 5th block; Save_Block_To_Drive; tier-3 decision
+RP_EMM_VGARead_fP5                                 rename  Restore_Block_From_EMM                    reverse; Restore_Block_From_Drive; tier-3 decision
+RP_EMM_VGAWrite_P5                                 rename  Save_Near_Block_To_EMM                    DS data into VGAFILEH 5th block; tier-3 decision
+RP_EMM_VGARead_P5                                  rename  Restore_Near_Block_From_EMM               reverse; tier-3 decision
+EMMDATAH_Map                                       rename  Map_EMM_Data                              maps EMMDATAH; tier-3 decision
+EMM_EMMDATAH_AllocFirst                            rename  Allocate_First_EMM_Data_Block             Allocate_First_Block in EMMDATAH; tier-3 decision
+EMM_EMMDATAH_AllocNext                             rename  Allocate_Next_EMM_Data_Block              Allocate_Next_Block in EMMDATAH; tier-3 decision
+UU_EMM_Data_Mark                                   rename  Mark_EMM_Data_Block                       Mark_Block for EMMDATAH; unused; tier-3 decision
+UU_EMM_Data_Undo                                   rename  Release_EMM_Data_Block                    Release_Block for EMMDATAH; unused; tier-3 decision
+EMM_Draw_Frame_ASM                                 rename  Draw_EMM_Animated_Sprite                  EMM twin of the frame draw; tier-3 decision
+EMM_Remap_Draw_Frame_ASM                           rename  Draw_Glassed_EMM_Animated_Sprite          Draw_Glassed_Animated_Sprite from EMM; tier-3 decision
+Map_Frame_ASM                                      rename  Map_Next_EMM_Frame                        page step helper; tier-3 decision
+EMS_Clipped_Draw                                   rename  Clipped_Draw_EMM_Animated_Sprite          Clipped_Draw_Animated_Sprite from EMM; tier-3 decision
+EMS_Clipped_Remap_Draw                             rename  Clipped_Draw_Glassed_EMM_Animated_Sprite  Clipped_Draw_Glassed_Animated_Sprite from EMM; tier-3 decision
+EMS_Clipped_Draw_Map4Pages                         rename  Clipped_Map_Next_EMM_Frame                clipped.c page step copy; tier-3 decision
+Add_Picture_To_Bitmap_EMM                          rename  Add_EMM_Picture_To_Bitmap                 Add_Picture_To_Bitmap from EMM; tier-3 decision
+EMM_MapNextIMGPages2                               rename  Map_Next_EMM_Frame_2                      bitmap.c page step copy; tier-3 decision
+EMM_Map4Pages_VGAFILEH1234                         rename  Map_VGA_File                              VGAFILEH blocks 1-4; tier-3 decision
