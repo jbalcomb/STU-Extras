@@ -457,3 +457,6 @@ STU-DOSBox/experiments/rl/*/ppo_iter*.pt
 !STU-DOSBox/experiments/rl/*/ppo_iter040.pt
 STU-DOSBox/experiments/rl/traces*/
 STU-DOSBox/luac.out
+
+# training logs of the RL runs are results, not noise (2026-12-15)   /* CLAUDE */
+!STU-DOSBox/experiments/rl/*/train.log

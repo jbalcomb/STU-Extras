@@ -5,7 +5,7 @@ tried, what happened, verdict. Numbers come from `STU-DOSBox/experiments/rl/eval
 labels as given; rows are append-only, take the latest of a label) and `eval-save96.tsv` (starts from the human player's saves).
 Full narrative: `STU-DOSBox/lua-examples/README-og-autopilot.md`; literature and reasoning:
 `STU-DOSBox/experiments/knowledge/reward-design-notes.md`; the human game the goals come from:
-`STU-DOSBox/experiments/human/20261208-114622/goals.md`. Dates 2026-12-08 to 2026-12-14.
+`STU-DOSBox/experiments/human/20261208-114622/goals.md`. Dates 2026-12-08 to 2026-12-15.
 
 Verdicts: **works** = moved the scored behaviour in the intended direction; **inert** = correct but changed nothing measurable;
 **harmful** = moved it the wrong way; **pending** = built, not yet scored.
@@ -40,7 +40,9 @@ Verdicts: **works** = moved the scored behaviour in the intended direction; **in
 | Road pay | +0.5 per road bit; DeMoM worlds carry junk road bits, a founded city adds more | paid 31 for no roads | **set to 0** |
 | Garrison, fixed floor (ppo17) | -1/1500 per decision per unit below 2 (3 after turn 60) | -66 paid, losses unchanged | inert |
 | Garrison, visible threat (ppo18) | requirement max(1, min(4, enemy units within 2 squares)) | almost never unmet (-9 to -15) while capitals fell: attackers strike from beyond 2 squares, or the garrison had walked out | inert by scale (an empty capital cost 0.07 per 100 decisions) |
-| Garrison x20 (ppo21) | 1/75 | pending | pending |
+| Garrison x20 (ppo21) | 1/75 per decision per unit the capital is short of | training: defeats 97 -> 69, foundings 22 -> 40, the penalty fell from -100 to -34 per 50 iterations; scored new worlds: 1 capital lost in 8 games (ppo20: 2), but greedy play idles from turn 15-30 with the units still out (-19 to -25 paid per game); saves unchanged (turn 88 founds, turn 80 does not) | **works** on losses in training; in new worlds the penalty is paid, not avoided; greedy pace worse |
+| Settler chain as one potential (ppo22) | Phi = 1.0 x Settlers production progress + 2.0 x [a Settlers exists] + 2.0 x (1 - dist/dist0) toward a target fixed at the first walk order + 4.0 x cities founded; paid as gamma_turn^dturn x Phi' - Phi, so idle Settlers cost 0.02-0.04 a turn and a repeat Settlers raises nothing (binaryalgorithm's suggestion; replaces the separate Settlers and sent pays) | pending | pending |
+| Discount per game turn (ppo22) | gamma 0.99 and lambda 0.9 applied only across turn changes, none inside a turn; ten turns keep 90% whatever the decision count (binaryalgorithm) | pending | pending |
 | Settlers produced (ppo19, the human's goal one) | +2 per Settlers; lateness from turn 96 | Settlers ordered in 3 of 4 new games (1 of 4 before); the full order -> found chain from the turn-88 save at the human's turns | **works** |
 | Founding bonus by site score (ppo19, goal two) | 0 at score 150 to +2 at 300, on top of +3; the best visible site's score is an input | paid on 15 of 22 training foundings; untestable in new worlds until one founds | pending |
 | Settlers sent (ppo20) | +1 per Settlers leaving an own city; lateness from 100 | 63 sent in training; the human's opening reproduced from turn 88 | works on saves |
@@ -65,10 +67,12 @@ Verdicts: **works** = moved the scored behaviour in the intended direction; **in
 - The stuck limit (400 decisions without a turn change) truncates save-start episodes before their first turn at T=1.3: 1,200.
 - One lethal world can supply 90% of the defeats and a quarter of the data.
 - `pkill -f` kills the shell that typed it.
+- Production carries over when the product changes (ReMoM zeroes it only at founding, ownership change, one event and completion), and a city repeats a unit after completion with no new decision: a per-unit pay rewards repeats and idle units (binaryalgorithm, 2026-12-14).
 
 ## 5. Open problems, in order
 
 1. Exploration in new worlds (no visible site -> no settling): a scout macro or a far larger explore weight once losses are priced.
-2. Losses: the garrison term at scale (ppo21), then walls and units as the human built them.
+2. Losses: the garrison term at scale (ppo21) cut training defeats by 29% but is paid rather than avoided in new worlds; next walls and units as the human built them, or a mask (the last garrison unit may not leave).
 3. Greedy play orders no Settlers; sampled play does.
 4. The city-name prompt after Build is not registered as a text field (the city founds anyway).
+5. Settlers sent from the turn-80 save vanish the turn after the walk order (5 of 5 in one scoring, one combat seen): a lair on the path, or a gold or food disband; unverified.

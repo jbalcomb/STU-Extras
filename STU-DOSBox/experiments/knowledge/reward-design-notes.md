@@ -173,3 +173,11 @@ the two scales must be comparable; a potential at the wrong scale is invisible. 
 capital's sight in 3,000 decisions (21 -> 24-47 squares), so no site is ever visible and settling cannot start; the exploration
 goal at 0.02/square (0.1-0.5 per game) did not move the clone's habits. Candidates: a bigger explore weight with the garrison
 term now scaled, or a scout macro (one unit, "explore toward the nearest unexplored squares" as the autopilot does).
+
+### Outcome: ppo21 (garrison x20, 2026-12-15 00:20)
+
+GARRISON_W 1/1500 -> 1/75. Training: defeats 97 -> 69, foundings 22 -> 40, the penalty paid per 50 iterations fell from -100 to -34.
+New worlds: one capital lost in eight scored games (two under ppo20) but greedy play idles at turn 15-30 with the units still out,
+paying -19 to -25 per game: at this scale the penalty is felt in training and paid in scoring, which is the classic shaping
+failure mode (Ng 1999: a potential changes the optimal policy not at all, so an unlearned avoidance stays unlearned; the term only
+re-ranks what the policy already samples). Next: a mask on the last garrison unit (a constraint, not a pay), or more data.

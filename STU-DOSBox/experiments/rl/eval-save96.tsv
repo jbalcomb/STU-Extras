@@ -15,3 +15,7 @@ ppo20-sent-300-save80	0	2000	96	1	10	5.092	0	16	1	10	10	30	1	17	building=2.0 exp
 ppo20-sent-300-save80	1	861	88	1	10	0.539	0	25	39	10	8	20	1	17	explore=0.2 late=-0.3 prog=0.4 spell=1.0
 ppo20-sent-300-save88	0	1500	107	2	9	19.041	0	35	25	9	11	22	2	18	building=3.0 city=3.0 late=-0.9 pop=1.0 prod=1.5 prog=0.1 sent=4.0 settlers=6.0 site=2.0 spell=1.0
 ppo20-sent-300-save88	1	565	94	1	11	2.181	0	7	30	11	9	35	2	17	building=1.0 food_neg=-0.5 late=-0.2 pop=1.0 prod=1.5 prog=0.0
+ppo21-garrison-300-save80	0	2000	90	1	11	1.733	0	28	24	11	9	30	1	17	building=1.0 explore=0.4 late=-0.7 pop=1.0 prod=1.0 prog=0.0 spell=1.0
+ppo21-garrison-300-save80	1	2000	121	1	8	12.190	0	40	60	8	11	7	0	17	building=3.0 chain=0.3 explore=0.2 late=-2.2 pop=1.0 prod=1.0 prog=0.0 settlers=10.0 spell=1.0
+ppo21-garrison-300-save88	0	1500	105	2	10	20.289	0	37	53	10	11	27	2	17	building=3.0 chain=8.8 city=3.0 late=-1.1 pop=1.0 prod=1.5 prog=0.0 settlers=4.0 site=2.0
+ppo21-garrison-300-save88	1	1500	103	1	93	4.131	0	55	12	12	11	25	2	17	building=3.0 late=-1.2 pop=2.0 prod=1.5 prog=0.4
