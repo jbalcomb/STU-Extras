@@ -1,0 +1,74 @@
+# Approaches ledger: rewards, penalties, goals, decisions, and what each did
+
+For anyone making an RL model play Master of Magic (OG 1.31 in STU-DOSBox). One line per approach: what it is, where it was
+tried, what happened, verdict. Numbers come from `STU-DOSBox/experiments/rl/eval-goals.tsv` (worlds 600-603, 3,000 decisions,
+labels as given; rows are append-only, take the latest of a label) and `eval-save96.tsv` (starts from the human player's saves).
+Full narrative: `STU-DOSBox/lua-examples/README-og-autopilot.md`; literature and reasoning:
+`STU-DOSBox/experiments/knowledge/reward-design-notes.md`; the human game the goals come from:
+`STU-DOSBox/experiments/human/20261208-114622/goals.md`. Dates 2026-12-08 to 2026-12-14.
+
+Verdicts: **works** = moved the scored behaviour in the intended direction; **inert** = correct but changed nothing measurable;
+**harmful** = moved it the wrong way; **pending** = built, not yet scored.
+
+## 1. What the model sees and does
+
+| approach | mechanism | result | verdict |
+|---|---|---|---|
+| Field-table observation | the game's registered input fields (x1,y1,x2,y2,type,hotkey,payload) + numbers a player sees (turn, gold, food, cities...) + map cells + action history; 2,178 inputs, 2,179 since the site score was added | a clone of the human + a scripted turtle trains on it; PPO fine-tunes | works (the base of everything) |
+| Primitive actions | noop, press field k, right-press, keys, map cells: 384 | the clone presses Next Turn / Done / Patrol and loops in menus; never completes Change -> row -> OK | works for passing turns, not for choices |
+| Behaviour-cloning start + KL-to-clone penalty | PPO starts from the clone, pays 0.1 x KL(policy, clone) | keeps the policy on screens it can exit; also keeps it from new behaviour | works, with a cost |
+| Production macro: one decision = one product (ppo14) | 37 actions `prod:*`; the env presses Cities -> row -> Change -> row -> OK -> OK and restores the garrison's Patrol | buildings completed per game 0 -> 12-14 sampled | **works** (the single largest gain) |
+| Offered-products mask (ppo14) | after the popup is seen, only products it offered until the capital's building set changes | refused macros fell from 3 of 4 to ~10% | works |
+| One product at a time (ppo15) | no production change while a building the city lacks or a unit with progress is in production (the human changed production 90 of 139 times right after a completion) | changes per game 75-97 -> 8-16, same build pace, far fewer macro ticks | **works** |
+| Settle macro (ppo16) | when a Settlers is in the presented stack: deselect others, left-press the surveyed site, or Build when standing on it; site = best visible square by the human player's survey weights (pop 10, prod 2, gold 0.2, minerals 5, distance -2, unexplored -3) | correct (founded the human's own squares from his saves); never sampled in 307k new-game decisions | correct, needs a prior and a visible site |
+| Macro head with a group prior (ppo14) | zero-initialised head; macro group gets 10% of the clone's mass | sampled play uses it; greedy never picks a macro until the horizon change | works for sampling only |
+| Settle action prior 0.5 (ppo17) | the settle slot has even odds against everything else when open | settles twice from the turn-96 save (ppo16: once, slower) | works where a Settlers is presented |
+| Greedy vs sampled | argmax never picked a macro until gamma 0.998; after it, greedy builds 6-10 per game | | see horizon |
+
+## 2. Rewards and penalties
+
+| approach | mechanism and weight | result | verdict |
+|---|---|---|---|
+| Pay turns (ppo10, 2026-12-09) | +0.05 per Next Turn | the model pressed the clock and nothing else | **harmful** (reward hacking) |
+| Goal reward: new highs (ppo12) | per city: pop +1, building +1, production +0.1; wizard: hero +3, fame +2, city +3, spell +1; baseline at first sight | all pay was passive (growth, research, Hire); 0 buildings chosen; the signal is right but reaches no decision | works as a score, inert as a teacher |
+| "Pay the choice" (never built) | pay the production change at the OK press | rejected before building: an action reward is farmed regardless of outcome (Randlov & Alstrom 1998; Ng, Harada & Russell 1999) | **do not** |
+| Lateness potential (ppo13) | -1/3000 per decision per unmet milestone from the turn the human had it (Granary 8 ... Fighters Guild 112; 2/3/4 cities by 104/108/112; Settlers 96; Settlers sent 100), refunded when met | with primitive actions: lowered the sit-and-pass score, nothing else; with macros: the order the model builds in is not the human's | inert alone; mild with macros |
+| Progress potential (ppo13) | 0.5 x accumulated production / cost toward a building the city lacks or Settlers | credits the OK press at the next turn tick once macros exist | works with macros, inert without |
+| Horizon: gamma 0.998, lambda 0.97 (ppo17) | half-life 346 decisions (~17 turns) instead of 138 | greedy play started using macros (60 uses, 6-10 buildings) | **works** |
+| Food negative (all runs) | -0.5 per turn with food < 0 | paid 10-100 per run; no visible behaviour change | inert |
+| City lost / defeat (all runs) | -5 / -20 | dominates later runs (-1,940 in ppo20 = 97 games) as units leave the capital | the right sign; by itself it arrives 20-60 turns late |
+| Road pay | +0.5 per road bit; DeMoM worlds carry junk road bits, a founded city adds more | paid 31 for no roads | **set to 0** |
+| Garrison, fixed floor (ppo17) | -1/1500 per decision per unit below 2 (3 after turn 60) | -66 paid, losses unchanged | inert |
+| Garrison, visible threat (ppo18) | requirement max(1, min(4, enemy units within 2 squares)) | almost never unmet (-9 to -15) while capitals fell: attackers strike from beyond 2 squares, or the garrison had walked out | inert by scale (an empty capital cost 0.07 per 100 decisions) |
+| Garrison x20 (ppo21) | 1/75 | pending | pending |
+| Settlers produced (ppo19, the human's goal one) | +2 per Settlers; lateness from turn 96 | Settlers ordered in 3 of 4 new games (1 of 4 before); the full order -> found chain from the turn-88 save at the human's turns | **works** |
+| Founding bonus by site score (ppo19, goal two) | 0 at score 150 to +2 at 300, on top of +3; the best visible site's score is an input | paid on 15 of 22 training foundings; untestable in new worlds until one founds | pending |
+| Settlers sent (ppo20) | +1 per Settlers leaving an own city; lateness from 100 | 63 sent in training; the human's opening reproduced from turn 88 | works on saves |
+| Explored squares (ppo20) | +0.02 per newly explored square on the capital's plane | 1,950 squares in training, nearly all on the human's already-explored maps; new worlds 21 -> 24-47 squares | inert at this weight |
+
+## 3. Curriculum and exploration
+
+| approach | mechanism | result | verdict |
+|---|---|---|---|
+| Temperature 1.3 sampling | rollouts sample at T=1.3 | finds macros in training; greedy and sampled policies differ | works, costs stalls |
+| Backplay from the human's saves (ppo17) | episodes start from turn_096 / turn_104 and respawn there | 3-4 cities every save-start episode; settles on the human's squares | **works** as a training ground |
+| Backplay slid back to turn 80 / 88 (ppo18) | start before Settlers are ordered | no chain formed in 300 iterations | inert (start lands before the chain) |
+| Backplay 80/88 + Settlers goal (ppo19-20) | | the chain forms from 88 (order 96, found 103) | works with the goal |
+| New worlds | the model never explores past the capital's sight in 3,000 decisions, so no valid site is ever visible and the settle macro never opens | | **the open blocker for settling in new games** |
+| World 612 / 614 / 616 | capitals fall at turn 20-64 to neutral raiders (one Halberdiers beat Spearmen+Swordsmen inside at turn 24) or because the garrison walked out | | the open blocker for survival |
+
+## 4. Engineering lessons (each cost a run)
+
+- A macro's inner ticks overwrite the per-step reward log: log differences of episode totals.
+- Restoring a save-started game with load_state never advanced a turn: respawn a fresh load per episode instead.
+- The city table reads junk counts on the first ticks after a load (93 population, 0 cities): plausibility bounds, settled ticks only.
+- The stuck limit (400 decisions without a turn change) truncates save-start episodes before their first turn at T=1.3: 1,200.
+- One lethal world can supply 90% of the defeats and a quarter of the data.
+- `pkill -f` kills the shell that typed it.
+
+## 5. Open problems, in order
+
+1. Exploration in new worlds (no visible site -> no settling): a scout macro or a far larger explore weight once losses are priced.
+2. Losses: the garrison term at scale (ppo21), then walls and units as the human built them.
+3. Greedy play orders no Settlers; sampled play does.
+4. The city-name prompt after Build is not registered as a text field (the city founds anyway).
