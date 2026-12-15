@@ -2403,3 +2403,48 @@ founding). The founding was on a poor square because the chain's found stage and
 and the site bonus (0 at score 150 and below) does not weigh against them: Boss's doctrine is population first. The per-turn
 discount: pending, confounded; a run with the discount alone (settlers 2.0 back, chain off) would settle it. Next: the +2 per
 Settlers back beside the chain, the found stage scaled by the site score (or Build masked below a floor), then the discount alone.
+
+### 2026-12-15 (07:15): ppo23 (Boss: "go ahead"): the +2 per Settlers back, the found stage by the site score
+
+Two changes in mom_field_env.py: `GOAL_W["settlers"]` 2.0 again (0 in ppo22 produced no Settlers in any scored game), and the
+chain's found stage is `CHAIN_W["found"] x score/300` per founding (`best["found_phi"]`, accumulated where the site bonus is paid;
+a founding without a macro score counts half) instead of 4 per city. Unit test (Settlers appears, walks 3 squares, founds, idles
+a turn): score 21 pays settlers 2.0, chain +1.94 at the Settlers, -3.72 at the founding (alive and walk end, found 0.28 begins),
+city 3.0, site 0; score 297 pays the same up to the founding, then chain -0.08, city 3.0, site 1.96. A poor founding is worth
+5.2, a great one 8.7; holding the Settlers costs 0.04 a turn. `ppo23-site`: ppo22's setup otherwise (per-turn discount 0.99 /
+0.9, the same six games), launched 07:13, expected 50-110 min.
+
+**ppo23-site result (launched 07:13, done 08:02, 49 min).** 300 iterations, 460,800 decisions. Paid: settlers 106 = 53 produced
+(ppo21 173), chain 108, city 36 = 12 founded (ppo22 13, ppo21 40), site 22, building 194 (270, 358), pop 238 (363, 485), garrison
+-549, defeat -440 = 22 games (48, 69, 97), city_lost -5. Episodes 228, mean episode turn 45 (57, 64, 79), mean unstick 64 (50, 38,
+28): each run with the per-turn discount is slower than the one before. Second cities seen only from turn_088 (33 sightings), in
+no new world.
+
+Scored (MOM_STUCK_LIMIT=1200):
+- From turn_088 (1,500 decisions): game 1 ordered Settlers at turn 90, walked at 92 and founded (36,18), score 297, at turn 97,
+  the earliest of any run (ppo20 103, ppo21 105, Boss 104; chain 6.2, site 2.0, settlers 4.0), then ordered a second Settlers at
+  98 and walked it at 100 toward (26,15), score 198. Game 0 ordered none (10 buildings, turn 102).
+- From turn_080 (2,000 decisions): no Settlers; turns 84 (unstick 134) and 103, 8 and 10 buildings.
+- New worlds sampled (3,000 decisions): no capital lost, no Settlers, 3 / 4 / 3 / 6 buildings, turns 24 / 71 / 31 / 71, and HALF of
+  all decisions on screen 12, the Spellbook (ppo21 sampled 7%, ppo22 9%, ppo20 13%): world 600 spent 1,966 of 3,000 decisions
+  flipping its pages (fields hk66 / hk70, the same two the ppo19 world-603 loop pressed).
+- New worlds greedy: fast Done-pressing (turns 103 / 140 / 91 / 133, unstick 0), 3 / 3 / 1 / 3 buildings, 0-1 production macro
+  per game, no Settlers; world 602 shows no own city at turn 91 (capital lost or a junk read; no defeat flag). ppo22 greedy had
+  5-8 buildings and the one founding.
+
+| run (new worlds, sampled) | Settlers ordered | lost | buildings | Spellbook share |
+|---|---|---|---|---|
+| ppo21 (per-decision discount) | 3 of 4 | 1 | 4 2 4 10 | 7% |
+| ppo22 (per-turn discount, chain only) | 0 of 4 | 1 | 7 2 3 4 | 9% |
+| ppo23 (per-turn discount, chain + settlers 2 + found x score) | 0 of 4 | 0 | 3 4 3 6 | 50% |
+
+Verdicts. The found stage by site score: untestable in new worlds (no founding), and on the turn-88 save the one founding took
+the 297 square at the earliest turn yet; pending. The +2 per Settlers back: did not restore ppo21's new-world ordering (0 of 4 in
+both modes) while the discount stayed per turn; it worked on the save. The per-turn discount, two runs in: no Settlers in new
+worlds in either, episodes slower each run, and now the Spellbook loop. The reading is mechanical: with no discount inside a
+turn and a step cost of 0.001, a decision that does not advance the turn costs nothing, so dawdling (page flips, noops) is free
+and the Done press that ends the turn brings the discounted future one turn closer for no gain the critic can see. Under the
+per-decision discount every wasted decision delayed all future reward. Verdict: harmful at 0.99 / 0.9 with no in-turn component.
+The falling defeat counts (97 -> 69 -> 48 -> 22) are confounded by pace: fewer turns per episode means fewer raids. Next (ppo24):
+the per-decision discount back (gamma 0.998, lambda 0.97) with the chain, the +2 per Settlers and the found stage by site score
+kept, so the chain is scored on its own against ppo21.

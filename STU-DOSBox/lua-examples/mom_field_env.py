@@ -304,7 +304,7 @@ def mom_field_reward(prev, cur, best=None):
 # first sight of each building in each city (a replaced Granary stays paid), cities on a new high of the own-city count.
 # Per turn advanced: a penalty while total food is negative; a city lost (own count below the last turn's count) and defeat.
 GOAL_W = {"pop": 1.0, "building": 1.0, "prod": 0.1, "hero": 3.0, "fame": 2.0, "city": 3.0, "spell": 1.0, "road": 0.0,
-          "settlers": 0.0, "site": 2.0,     # /* CLAUDE 2026-12-14 */ Boss's two Settlers goals: a Settlers produced (2.0 until ppo21; 0 since ppo22: folded into "chain"); founding on a great site (score-scaled)
+          "settlers": 2.0, "site": 2.0,     # /* CLAUDE 2026-12-14 */ Boss's two Settlers goals: a Settlers produced (2.0 until ppo21; 0 in ppo22, folded into "chain": no Settlers were ordered; back at 2.0 beside the chain since ppo23); founding on a great site (score-scaled)
           "sent": 0.0, "explore": 0.02,     # /* CLAUDE 2026-12-14 evening */ a Settlers sent out of the city; each newly explored square (Boss, Auto-MoM.md: "more visible world map squares")
           "chain": 1.0,                      # /* CLAUDE 2026-12-14 night */ the settler chain as ONE potential (binaryalgorithm's suggestion, agreed by Boss): see CHAIN_W;
                                              # "settlers" and "sent" are folded into it (weights 0 below keep the keys for older logs)   # road 0.5 -> 0 (2026-12-11 evening): a founded city adds junk road bits in DeMoM worlds (ppo17 paid road 31 for no roads)
@@ -399,8 +399,9 @@ def chain_potential(cur, prev, cities, best, pay):
     while a Settlers is in production + CHAIN_W.alive x [a Settlers exists] + CHAIN_W.walk x (1 - dist/dist0) as the Settlers
     approaches the target fixed at its first walk order (best["chain_target"], set by the settle macro; finding better land later
     never lowers the score). Paid as GAMMA_TURN^dturn x Phi(cur) - Phi(prev): idle Settlers cost (1 - gamma) x Phi per turn.
-    A repeat Settlers raises nothing (alive is a flag). The +3 city pay and the site bonus remain the last stage. Powered by Claude."""
-    phi = CHAIN_W["found"] * max(0, best.get("city", 0) - best.get("city0", best.get("city", 0)))
+    A repeat Settlers raises nothing (alive is a flag). The found stage is CHAIN_W.found x site score/300 per founding (2026-12-15);
+    the +3 city pay and the site bonus remain the last stage. Powered by Claude."""
+    phi = best.get("found_phi", 0.0)                                     # /* CLAUDE 2026-12-15 */ CHAIN_W.found x score/300 per founding (was x1 per city)
     cap = cities.get(best.get("capital")) if cities else None
     if cap is None and cities:
         cap = next(iter(cities.values()))
@@ -536,6 +537,11 @@ def mom_goals_reward(prev, cur, best):
                 sc = best.pop("build_score", None)
                 if sc is not None:
                     pay("site", GOAL_W["site"] * min(1.0, max(0.0, (sc - SITE_SCORE_FLOOR) / (SITE_SCORE_FULL - SITE_SCORE_FLOOR))))
+                # /* CLAUDE 2026-12-15 */ the chain's "found" stage weighs the square: CHAIN_W.found x score/300 per city founded
+                # (ppo22 founded on a score-21 square one step out because found 4 + city 3 paid the same anywhere); a founding
+                # without a macro score (primitive actions) counts half
+                found_scale = min(1.0, max(0.0, sc / SITE_SCORE_FULL)) if sc is not None else 0.5
+                best["found_phi"] = best.get("found_phi", 0.0) + CHAIN_W["found"] * found_scale * (v - best[k])
             best[k] = v
     dt = _num(cur.get("turn", 0)) - _num(prev.get("turn", 0))
     if 0 < dt < 50:

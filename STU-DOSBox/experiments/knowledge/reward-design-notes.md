@@ -192,3 +192,14 @@ potential spread over stages pays less at the decision that matters (the product
 the discount eats the rest: the ordering behaviour was not re-learned; (2) a found stage that is the same on any square plus a
 city pay of 3 outweighs a site bonus that is 0 below score 150: the shaping chose the square; (3) two changes in one run cannot be
 split. Next: +2 per Settlers back beside the chain; found stage x site score; the discount alone.
+
+### Outcome: ppo23 (found stage x site score, +2 Settlers back, per-turn discount kept; 2026-12-15 08:10)
+
+Training 22 defeats, 12 foundings, 53 Settlers, mean episode turn 45 (ppo20: 79). From turn 88 one game founded the 297 square at
+turn 97, the earliest yet, and sent a second Settlers toward a 198 square; new worlds ordered no Settlers in either mode and the
+sampled games spent half their decisions flipping the Spellbook. Reading: the per-turn discount (Sutton & Barto's gamma, applied
+per game turn as binaryalgorithm suggested) removes the only pressure against in-turn dawdling: nothing inside a turn is
+discounted and the step cost is 0.001, so page flips are free and the Done press gains nothing the critic can see. Two runs with
+it, two runs without new-world Settlers; the falling defeats are a pace artefact (fewer turns, fewer raids). Verdict: harmful
+without an in-turn component. Next: per-decision gamma 0.998 / lambda 0.97 back with the chain, the +2 and the found stage by
+site score kept (ppo24), which scores the chain alone against ppo21.
