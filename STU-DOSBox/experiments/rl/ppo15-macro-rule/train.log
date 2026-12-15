@@ -1,0 +1,177 @@
+ppo: 4 envs, 256 decisions/env/iter, obs dim 2178, actions 421
+/home/jbalcomb/STU/devel/STU-Extras/STU-DOSBox/lua-examples/mom_ppo.py:232: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats.append((float(pg), float(vl), float(ent), float(kl)))
+iter 1 | 1024 decisions (155.4/s) | reward/step -0.0016 | pg -0.010 vf 0.233 ent 0.80 kl 0.002 | paid food_neg -2.0 late -0.2 prod 0.6 prog 0.1 spell 1.0 | now turn [13, 16, 13, 13] cities [1, 1, 1, 1] cap_pop [4, 4, 4, 4]
+iter 2 | 2048 decisions (131.8/s) | reward/step 0.0017 | pg -0.004 vf 0.291 ent 0.20 kl 0.005 | paid late -0.3 pop 1.0 prog 0.1 spell 2.0 | now turn [14, 29, 15, 16] cities [1, 1, 1, 1] cap_pop [4, 5, 4, 4]
+iter 3 | 3072 decisions (98.8/s) | reward/step 0.0032 | pg -0.003 vf 0.370 ent 0.18 kl 0.010 | paid food_neg -0.5 hero 3.0 late -0.4 pop 2.0 prog 0.2 | now turn [15, 40, 18, 23] cities [1, 1, 1, 1] cap_pop [4, 6, 4, 5]
+iter 4 | 4096 decisions (87.7/s) | reward/step 0.0007 | pg -0.002 vf 0.115 ent 0.27 kl 0.013 | paid late -0.4 pop 2.0 prog 0.2 | now turn [17, 40, 20, 29] cities [1, 1, 1, 1] cap_pop [5, 6, 5, 5]
+iter 5 | 5120 decisions (132.7/s) | reward/step -0.0012 | pg -0.002 vf 0.405 ent 0.26 kl 0.019 | episodes 1: mean ret 0.60, turn 40.0, cities 1.0, unstick 30.0 | paid late -0.3 prog 0.1 | now turn [18, 5, 22, 31] cities [1, 1, 1, 0] cap_pop [5, 4, 5, -1]
+iter 6 | 6144 decisions (116.7/s) | reward/step -0.0011 | pg -0.003 vf 0.087 ent 0.33 kl 0.012 | paid late -0.3 prog 0.2 | now turn [19, 8, 25, 36] cities [1, 1, 1, 1] cap_pop [5, 4, 5, 5]
+iter 7 | 7168 decisions (119.5/s) | reward/step 0.0010 | pg -0.002 vf 0.168 ent 0.34 kl 0.007 | paid late -0.4 pop 1.0 prod 0.1 prog 0.4 spell 1.0 | now turn [25, 10, 28, 46] cities [1, 1, 1, 1] cap_pop [5, 4, 5, 6]
+iter 8 | 8192 decisions (144.0/s) | reward/step -0.0007 | pg -0.004 vf 0.080 ent 0.17 kl 0.007 | paid building 1.0 late -0.5 prod 0.2 prog -0.3 | now turn [28, 13, 30, 49] cities [1, 1, 1, 1] cap_pop [5, 4, 5, 6]
+iter 9 | 9216 decisions (171.8/s) | reward/step -0.0014 | pg -0.003 vf 0.051 ent 0.11 kl 0.012 | paid late -0.5 prog 0.1 | now turn [31, 15, 32, 51] cities [1, 1, 1, 1] cap_pop [5, 4, 5, 6]
+iter 10 | 10240 decisions (142.7/s) | reward/step -0.0014 | pg -0.003 vf 0.027 ent 0.11 kl 0.013 | paid late -0.5 prog 0.1 | now turn [33, 18, 34, 51] cities [1, 1, 1, 1] cap_pop [5, 4, 5, 93]
+iter 11 | 11264 decisions (136.7/s) | reward/step 0.0006 | pg -0.002 vf 0.042 ent 0.09 kl 0.023 | paid late -0.5 pop 2.0 prog 0.1 | now turn [35, 21, 36, 51] cities [1, 1, 1, 1] cap_pop [6, 5, 5, 6]
+iter 12 | 12288 decisions (139.8/s) | reward/step -0.0014 | pg -0.004 vf 0.036 ent 0.13 kl 0.033 | paid late -0.6 prog 0.2 | now turn [38, 24, 38, 51] cities [1, 1, 1, 1] cap_pop [6, 5, 5, 6]
+iter 13 | 13312 decisions (114.8/s) | reward/step 0.0028 | pg -0.001 vf 0.194 ent 0.20 kl 0.035 | paid building 1.0 food_neg -1.0 hero 3.0 late -0.7 pop 1.0 prod 0.1 prog -0.4 spell 1.0 | now turn [40, 25, 47, 51] cities [1, 1, 1, 1] cap_pop [6, 4, 6, 6]
+iter 14 | 14336 decisions (152.8/s) | reward/step 0.0010 | pg -0.002 vf 0.468 ent 0.16 kl 0.039 | paid building 1.0 late 0.4 prog -0.4 spell 1.0 | now turn [43, 27, 50, 51] cities [1, 1, 1, 1] cap_pop [6, 4, 6, 6]
+iter 15 | 15360 decisions (157.7/s) | reward/step -0.0016 | pg 0.008 vf 0.207 ent 0.16 kl 0.057 | episodes 1: mean ret 1.48, turn 27.0, cities 1.0, unstick 61.0 | paid late -0.7 prog 0.1 | now turn [45, 2, 52, 51] cities [1, 1, 1, 1] cap_pop [6, 4, 6, 6]
+iter 16 | 16384 decisions (155.1/s) | reward/step 0.0013 | pg -0.003 vf 0.093 ent 0.43 kl 0.035 | paid building 2.0 late 0.5 prod 0.3 prog -0.4 | now turn [50, 18, 55, 51] cities [1, 1, 1, 1] cap_pop [6, 4, 6, 6]
+iter 17 | 17408 decisions (186.0/s) | reward/step 0.0005 | pg -0.001 vf 0.139 ent 0.27 kl 0.022 | paid late -0.8 pop 1.0 prog 0.3 spell 1.0 | now turn [52, 27, 56, 51] cities [1, 1, 1, 1] cap_pop [6, 5, 6, 6]
+iter 18 | 18432 decisions (142.3/s) | reward/step -0.0012 | pg -0.005 vf 0.213 ent 0.21 kl 0.020 | paid food_neg -0.5 late -0.8 pop 1.0 prod 0.2 prog -0.0 | now turn [54, 32, 58, 51] cities [1, 1, 1, 1] cap_pop [7, 5, 6, 6]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 19 | 19456 decisions (128.1/s) | reward/step -0.0176 | pg -0.000 vf 4.451 ent 0.36 kl 0.020 | episodes 1: mean ret -23.12, turn -1.0, cities 0.0, unstick 101.0 | paid defeat -20.0 food_neg -0.5 hero 3.0 late -0.7 prog 0.2 spell 1.0 | now turn [57, 36, 2, 51] cities [1, 1, 1, 1] cap_pop [7, 5, 4, 6]
+iter 20 | 20480 decisions (102.4/s) | reward/step -0.0003 | pg -0.003 vf 0.110 ent 0.21 kl 0.028 | paid late -0.6 prog 0.3 spell 1.0 | now turn [59, 36, 8, 51] cities [1, 1, 1, 1] cap_pop [7, 5, 4, 6]
+iter 21 | 21504 decisions (93.4/s) | reward/step -0.0001 | pg -0.005 vf 0.188 ent 0.37 kl 0.032 | episodes 1: mean ret 0.10, turn 36.0, cities 1.0, unstick 33.0 | paid building 1.0 late -0.6 pop 1.0 prog -0.3 | now turn [59, 7, 21, 51] cities [1, 1, 1, 1] cap_pop [7, 4, 5, 6]
+iter 22 | 22528 decisions (135.9/s) | reward/step -0.0015 | pg -0.004 vf 0.451 ent 0.23 kl 0.021 | paid late -0.6 prog 0.2 | now turn [61, 10, 21, 51] cities [1, 1, 1, 1] cap_pop [7, 4, 93, 6]
+iter 23 | 23552 decisions (89.6/s) | reward/step -0.0010 | pg -0.002 vf 1.483 ent 0.25 kl 0.016 | paid building 1.0 late -0.7 prog -0.3 | now turn [62, 17, 22, 51] cities [1, 1, 1, 1] cap_pop [7, 4, 5, 6]
+iter 24 | 24576 decisions (143.4/s) | reward/step 0.0008 | pg -0.002 vf 0.268 ent 0.28 kl 0.018 | episodes 2: mean ret -0.05, turn 56.5, cities 1.0, unstick 91.5 | paid late -0.4 pop 1.0 prog 0.2 spell 1.0 | now turn [6, 21, 24, 5] cities [1, 1, 1, 1] cap_pop [4, 5, 5, 4]
+iter 25 | 25600 decisions (118.7/s) | reward/step 0.0019 | pg -0.006 vf 0.082 ent 0.35 kl 0.014 | paid late -0.3 pop 1.0 prog 0.3 spell 2.0 | now turn [20, 24, 26, 10] cities [1, 1, 1, 1] cap_pop [5, 5, 5, 93]
+iter 26 | 26624 decisions (133.5/s) | reward/step 0.0103 | pg -0.003 vf 0.487 ent 0.31 kl 0.011 | paid building 3.0 hero 6.0 late 0.2 pop 1.0 prog -0.6 spell 2.0 | now turn [38, 28, 27, 13] cities [1, 1, 1, 1] cap_pop [6, 5, 5, 93]
+iter 27 | 27648 decisions (154.2/s) | reward/step 0.0042 | pg -0.005 vf 0.307 ent 0.42 kl 0.014 | paid building 1.0 late -0.3 pop 2.0 prod 0.2 prog 0.4 spell 2.0 | now turn [57, 30, 29, 34] cities [1, 1, 1, 1] cap_pop [7, 5, 5, 5]
+iter 28 | 28672 decisions (155.9/s) | reward/step 0.0004 | pg -0.004 vf 0.179 ent 0.20 kl 0.013 | paid building 1.0 late -0.4 pop 1.0 prod 0.2 prog -0.4 | now turn [68, 30, 32, 37] cities [1, 1, 1, 1] cap_pop [8, 5, 5, 5]
+iter 29 | 29696 decisions (144.0/s) | reward/step -0.0002 | pg -0.003 vf 0.137 ent 0.18 kl 0.019 | episodes 1: mean ret 0.91, turn 30.0, cities 1.0, unstick 48.0 | paid late -0.5 pop 1.0 prod 0.2 prog 0.2 | now turn [70, 6, 33, 38] cities [1, 1, 1, 1] cap_pop [9, 4, 5, 5]
+iter 30 | 30720 decisions (143.3/s) | reward/step -0.0004 | pg -0.000 vf 0.270 ent 0.14 kl 0.028 | paid late -0.5 pop 1.0 prog 0.1 | now turn [71, 9, 34, 40] cities [1, 1, 0, 1] cap_pop [9, 4, -1, 93]
+iter 31 | 31744 decisions (168.6/s) | reward/step -0.0006 | pg -0.004 vf 0.091 ent 0.12 kl 0.031 | paid building 1.0 late -0.7 prog 0.1 | now turn [73, 11, 34, 55] cities [1, 1, 0, 1] cap_pop [9, 4, -1, 6]
+iter 32 | 32768 decisions (131.0/s) | reward/step -0.0200 | pg 0.000 vf 2.460 ent 0.19 kl 0.057 | episodes 1: mean ret -21.10, turn -1.0, cities 0.0, unstick 63.0 | paid defeat -20.0 late -0.8 prog 0.3 spell 1.0 | now turn [74, 13, 6, 57] cities [1, 1, 1, 1] cap_pop [9, 4, 4, 6]
+iter 33 | 33792 decisions (99.6/s) | reward/step -0.0006 | pg -0.001 vf 0.220 ent 0.24 kl 0.026 | paid late -0.9 pop 1.0 prod 0.3 prog 0.1 | now turn [75, 14, 14, 72] cities [1, 1, 1, 1] cap_pop [9, 4, 4, 7]
+iter 34 | 34816 decisions (132.3/s) | reward/step -0.0005 | pg -0.004 vf 0.188 ent 0.27 kl 0.049 | paid building 1.0 late -1.1 pop 1.0 prod 0.1 prog -0.3 | now turn [76, 15, 21, 75] cities [1, 1, 0, 1] cap_pop [9, 4, -1, 7]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 35 | 35840 decisions (137.4/s) | reward/step -0.0215 | pg -0.001 vf 3.572 ent 0.17 kl 0.011 | episodes 2: mean ret -9.89, turn 7.0, cities 0.5, unstick 28.0 | paid defeat -20.0 late -1.1 prog 0.2 | now turn [78, 2, 1, 77] cities [1, 1, 1, 1] cap_pop [9, 4, 4, 7]
+iter 36 | 36864 decisions (125.9/s) | reward/step -0.0005 | pg -0.004 vf 0.096 ent 0.36 kl 0.088 | paid food_neg -1.0 late -1.0 pop 1.0 prog 0.5 spell 1.0 | now turn [78, 7, 20, 79] cities [1, 1, 1, 1] cap_pop [9, 4, 5, 7]
+iter 37 | 37888 decisions (111.8/s) | reward/step -0.0007 | pg -0.003 vf 0.091 ent 0.23 kl 0.079 | episodes 1: mean ret 9.47, turn 78.0, cities 1.0, unstick 126.0 | paid late -0.9 prog 0.2 spell 1.0 | now turn [11, 8, 21, 80] cities [1, 1, 1, 1] cap_pop [4, 4, 93, 7]
+iter 38 | 38912 decisions (142.5/s) | reward/step 0.0009 | pg -0.001 vf 0.135 ent 0.24 kl 0.024 | paid building 1.0 late -0.8 pop 1.0 prog -0.2 spell 1.0 | now turn [24, 11, 22, 82] cities [1, 1, 1, 1] cap_pop [5, 4, 5, 7]
+iter 39 | 39936 decisions (79.3/s) | reward/step -0.0017 | pg -0.003 vf 0.018 ent 0.19 kl 0.174 | paid late -0.8 prog 0.1 | now turn [24, 12, 24, 82] cities [1, 1, 1, 1] cap_pop [5, 4, 5, 7]
+iter 40 | 40960 decisions (115.0/s) | reward/step 0.0034 | pg -0.007 vf 0.152 ent 0.29 kl 0.029 | episodes 2: mean ret 1.35, turn 53.0, cities 1.0, unstick 65.5 | paid food_neg -0.5 hero 3.0 late -0.4 prog 0.4 spell 2.0 | now turn [7, 13, 26, 9] cities [1, 1, 1, 1] cap_pop [4, 4, 5, 4]
+iter 41 | 41984 decisions (108.7/s) | reward/step 0.0029 | pg -0.008 vf 0.100 ent 0.41 kl 0.018 | paid building 2.0 late -0.2 pop 1.0 prog -0.7 spell 2.0 | now turn [14, 15, 34, 25] cities [1, 1, 1, 1] cap_pop [4, 4, 93, 5]
+iter 42 | 43008 decisions (144.2/s) | reward/step 0.0028 | pg -0.003 vf 0.156 ent 0.22 kl 0.024 | paid late -0.3 pop 2.0 prog 0.2 spell 2.0 | now turn [23, 17, 34, 27] cities [1, 0, 0, 1] cap_pop [5, -1, -1, 5]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 43 | 44032 decisions (142.3/s) | reward/step -0.0207 | pg -0.001 vf 3.541 ent 0.14 kl 0.031 | episodes 1: mean ret -19.24, turn -1.0, cities 0.0, unstick 24.0 | paid defeat -20.0 late -0.3 prog 0.0 | now turn [24, 17, 0, 30] cities [1, 1, 1, 1] cap_pop [5, 5, 4, 5]
+iter 44 | 45056 decisions (114.0/s) | reward/step -0.0010 | pg -0.001 vf 0.226 ent 0.16 kl 0.069 | paid late -0.2 prog 0.2 | now turn [25, 19, 5, 32] cities [1, 1, 1, 1] cap_pop [5, 5, 4, 5]
+iter 45 | 46080 decisions (97.6/s) | reward/step 0.0001 | pg -0.002 vf 0.105 ent 0.13 kl 0.030 | episodes 1: mean ret 4.35, turn 25.0, cities 1.0, unstick 51.0 | paid late -0.1 prog 0.3 spell 1.0 | now turn [11, 21, 6, 34] cities [1, 1, 1, 1] cap_pop [4, 5, 4, 5]
+iter 46 | 47104 decisions (138.6/s) | reward/step -0.0014 | pg -0.003 vf 0.268 ent 0.23 kl 0.048 | paid late -0.2 prog -0.2 | now turn [16, 23, 7, 36] cities [1, 1, 1, 1] cap_pop [4, 5, 4, 5]
+iter 47 | 48128 decisions (147.3/s) | reward/step -0.0002 | pg -0.004 vf 0.107 ent 0.15 kl 0.027 | paid late -0.2 pop 1.0 prog 0.1 | now turn [17, 24, 8, 38] cities [1, 1, 1, 1] cap_pop [5, 5, 4, 5]
+iter 48 | 49152 decisions (112.7/s) | reward/step 0.0028 | pg -0.000 vf 0.294 ent 0.22 kl 0.060 | paid hero 3.0 late -0.3 pop 1.0 prod 0.1 prog 0.0 | now turn [18, 25, 8, 40] cities [1, 1, 1, 1] cap_pop [5, 5, 4, 6]
+iter 49 | 50176 decisions (98.3/s) | reward/step -0.0002 | pg 0.001 vf 0.128 ent 0.17 kl 0.033 | episodes 1: mean ret -0.20, turn 8.0, cities 1.0, unstick 88.0 | paid late -0.3 prog 0.0 spell 1.0 | now turn [18, 26, 1, 42] cities [1, 1, 1, 1] cap_pop [5, 5, 4, 6]
+iter 50 | 51200 decisions (131.4/s) | reward/step 0.0001 | pg -0.001 vf 0.134 ent 0.27 kl 0.038 | episodes 1: mean ret -0.53, turn 18.0, cities 1.0, unstick 61.0 | paid late -0.2 prog 0.4 spell 1.0 | now turn [7, 27, 14, 44] cities [1, 1, 1, 1] cap_pop [4, 5, 4, 6]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 51 | 52224 decisions (136.1/s) | reward/step -0.0194 | pg -0.001 vf 2.565 ent 0.19 kl 0.027 | episodes 1: mean ret -19.36, turn -1.0, cities 0.0, unstick 10.0 | paid defeat -20.0 late -0.3 prog 0.5 spell 1.0 | now turn [9, 28, 14, 47] cities [1, 1, 1, 1] cap_pop [4, 5, 4, 6]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 52 | 53248 decisions (113.5/s) | reward/step -0.0177 | pg 0.000 vf 2.431 ent 0.20 kl 0.037 | episodes 1: mean ret -18.88, turn -1.0, cities 0.0, unstick 5.0 | paid defeat -20.0 hero 3.0 late -0.4 prog 0.3 | now turn [11, 29, 4, 49] cities [1, 1, 1, 1] cap_pop [4, 5, 4, 6]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 53 | 54272 decisions (140.0/s) | reward/step -0.0184 | pg 0.000 vf 3.659 ent 0.17 kl 0.029 | episodes 1: mean ret -18.83, turn -1.0, cities 0.0, unstick 0.0 | paid defeat -20.0 late -0.4 pop 1.0 prog 0.6 spell 1.0 | now turn [13, 31, 7, 50] cities [1, 1, 1, 1] cap_pop [4, 6, 4, 6]
+iter 54 | 55296 decisions (138.4/s) | reward/step -0.0001 | pg -0.003 vf 0.283 ent 0.17 kl 0.046 | paid late -0.4 prog 0.4 spell 1.0 | now turn [14, 38, 17, 51] cities [1, 1, 1, 1] cap_pop [4, 6, 4, 6]
+iter 55 | 56320 decisions (132.4/s) | reward/step 0.0002 | pg -0.002 vf 0.192 ent 0.17 kl 0.048 | paid building 1.0 late -0.5 pop 1.0 prog -0.2 | now turn [16, 40, 30, 52] cities [1, 1, 1, 1] cap_pop [4, 6, 5, 6]
+iter 56 | 57344 decisions (162.7/s) | reward/step -0.0003 | pg -0.002 vf 0.088 ent 0.11 kl 0.069 | paid late -0.6 pop 1.0 prog 0.3 | now turn [18, 43, 43, 54] cities [1, 1, 1, 1] cap_pop [5, 6, 5, 6]
+iter 57 | 58368 decisions (145.5/s) | reward/step 0.0015 | pg -0.005 vf 0.095 ent 0.08 kl 0.073 | paid building 2.0 late -0.8 pop 2.0 prod 0.1 prog -0.8 | now turn [20, 46, 45, 55] cities [1, 1, 1, 1] cap_pop [5, 7, 6, 6]
+iter 58 | 59392 decisions (154.7/s) | reward/step 0.0025 | pg -0.002 vf 0.131 ent 0.33 kl 0.072 | episodes 1: mean ret 1.92, turn 45.0, cities 1.0, unstick 34.0 | paid building 1.0 late -0.7 pop 1.0 prod 0.2 prog 0.2 spell 2.0 | now turn [45, 48, 2, 56] cities [1, 1, 1, 1] cap_pop [6, 7, 4, 6]
+iter 59 | 60416 decisions (132.4/s) | reward/step 0.0076 | pg -0.003 vf 0.191 ent 0.34 kl 0.032 | episodes 1: mean ret 2.57, turn 48.0, cities 1.0, unstick 250.0 | paid building 1.0 hero 3.0 late -0.6 pop 2.0 prod 0.3 prog 0.2 spell 3.0 | now turn [57, 25, 7, 57] cities [1, 1, 1, 1] cap_pop [7, 5, 4, 6]
+iter 60 | 61440 decisions (117.5/s) | reward/step 0.0028 | pg -0.004 vf 0.116 ent 0.50 kl 0.027 | paid building 3.0 food_neg -1.0 late -0.9 pop 1.0 prod 0.3 prog -0.4 spell 2.0 | now turn [74, 46, 16, 60] cities [1, 1, 1, 1] cap_pop [7, 6, 4, 6]
+iter 61 | 62464 decisions (146.2/s) | reward/step 0.0045 | pg -0.002 vf 0.356 ent 0.30 kl 0.086 | paid building 3.0 late -1.1 pop 3.0 prod 0.1 prog -0.1 spell 1.0 | now turn [80, 74, 21, 66] cities [1, 1, 1, 1] cap_pop [7, 7, 93, 6]
+iter 62 | 63488 decisions (99.3/s) | reward/step 0.0009 | pg -0.004 vf 0.230 ent 0.31 kl 0.092 | paid building 1.0 late -1.4 pop 1.0 prod 0.3 prog 0.1 spell 1.0 | now turn [81, 87, 21, 75] cities [1, 1, 0, 1] cap_pop [7, 8, -1, 6]
+iter 63 | 64512 decisions (99.9/s) | reward/step -0.0172 | pg 0.000 vf 3.001 ent 0.41 kl 0.073 | episodes 3: mean ret -4.22, turn 62.333333333333336, cities 0.6666666666666666, unstick 93.7 | paid building 2.0 defeat -20.0 late -1.6 pop 1.0 prog 0.1 spell 2.0 | now turn [11, 106, 5, 2] cities [1, 1, 1, 1] cap_pop [4, 9, 4, 4]
+iter 64 | 65536 decisions (141.2/s) | reward/step 0.0055 | pg -0.005 vf 0.134 ent 0.25 kl 0.033 | paid building 1.0 late -0.9 pop 2.0 prog 0.6 spell 4.0 | now turn [17, 108, 10, 33] cities [1, 1, 1, 1] cap_pop [5, 9, 4, 5]
+iter 65 | 66560 decisions (115.2/s) | reward/step 0.0007 | pg -0.004 vf 0.156 ent 0.25 kl 0.025 | paid building 1.0 late -1.1 pop 1.0 prog -0.1 spell 1.0 | now turn [19, 112, 17, 46] cities [1, 1, 1, 1] cap_pop [5, 9, 4, 93]
+iter 66 | 67584 decisions (146.2/s) | reward/step -0.0012 | pg -0.005 vf 0.430 ent 0.23 kl 0.036 | paid late -1.3 pop 1.0 prog 0.1 | now turn [24, 114, 21, 59] cities [1, 1, 1, 1] cap_pop [5, 9, 93, 6]
+iter 67 | 68608 decisions (141.1/s) | reward/step 0.0023 | pg -0.002 vf 0.361 ent 0.11 kl 0.045 | paid building 1.0 hero 3.0 late -1.4 pop 1.0 prog -0.3 | now turn [30, 116, 21, 62] cities [1, 1, 0, 1] cap_pop [5, 10, -1, 6]
+iter 68 | 69632 decisions (161.2/s) | reward/step -0.0193 | pg -0.002 vf 2.730 ent 0.14 kl 0.030 | episodes 1: mean ret -19.62, turn -1.0, cities 0.0, unstick 18.0 | paid defeat -20.0 late -1.3 pop 1.0 prod 0.1 prog 0.5 spell 1.0 | now turn [30, 118, 18, 65] cities [1, 1, 1, 1] cap_pop [5, 10, 4, 7]
+iter 69 | 70656 decisions (157.1/s) | reward/step 0.0028 | pg -0.003 vf 0.204 ent 0.16 kl 0.017 | paid building 3.0 late -1.0 pop 2.0 prod 0.2 prog -0.3 | now turn [46, 120, 21, 68] cities [1, 1, 1, 1] cap_pop [6, 10, 93, 7]
+iter 70 | 71680 decisions (125.0/s) | reward/step -0.0002 | pg -0.004 vf 0.189 ent 0.19 kl 0.027 | paid building 1.0 late -1.6 pop 1.0 prod 0.5 prog 0.0 | now turn [54, 122, 21, 78] cities [1, 1, 0, 1] cap_pop [7, 10, -1, 7]
+iter 71 | 72704 decisions (129.6/s) | reward/step -0.0174 | pg 0.000 vf 2.656 ent 0.27 kl 0.220 | episodes 1: mean ret -17.90, turn -1.0, cities 0.0, unstick 0.0 | paid building 3.0 defeat -20.0 late -1.0 pop 1.0 prod 0.2 prog 0.0 | now turn [56, 123, 39, 89] cities [1, 0, 1, 1] cap_pop [7, -1, 5, 7]
+iter 72 | 73728 decisions (91.1/s) | reward/step 0.0035 | pg -0.007 vf 0.113 ent 0.31 kl 0.044 | paid building 2.0 food_neg -0.5 late -1.6 pop 4.0 prod 0.9 prog -0.1 | now turn [63, 123, 58, 90] cities [1, 0, 0, 1] cap_pop [8, -1, -1, 8]
+iter 73 | 74752 decisions (80.4/s) | reward/step -0.0026 | pg -0.010 vf 0.104 ent 0.10 kl 0.031 | paid late -1.6 | now turn [63, 123, 58, 90] cities [1, 0, 0, 0] cap_pop [8, -1, -1, -1]
+iter 74 | 75776 decisions (88.3/s) | reward/step -0.0201 | pg 0.001 vf 2.388 ent 0.25 kl 0.072 | episodes 1: mean ret -14.65, turn -1.0, cities 0.0, unstick 0.0 | paid building 1.0 defeat -20.0 late -1.6 prog 0.0 spell 1.0 | now turn [64, 123, 16, 90] cities [1, 0, 1, 0] cap_pop [8, -1, 4, -1]
+iter 75 | 76800 decisions (89.7/s) | reward/step 0.0027 | pg -0.001 vf 0.242 ent 0.36 kl 0.054 | paid building 2.0 late -1.8 pop 3.0 prod 0.3 prog 0.4 | now turn [78, 123, 58, 90] cities [1, 0, 0, 0] cap_pop [9, -1, -1, -1]
+iter 76 | 77824 decisions (99.9/s) | reward/step -0.0029 | pg 0.005 vf 0.036 ent 0.21 kl 0.027 | paid late -2.0 prog 0.1 | now turn [81, 123, 58, 90] cities [1, 0, 0, 0] cap_pop [9, -1, -1, -1]
+iter 77 | 78848 decisions (125.6/s) | reward/step -0.0211 | pg 0.001 vf 2.115 ent 0.29 kl 0.049 | episodes 1: mean ret -16.94, turn -1.0, cities 0.0, unstick 0.0 | paid defeat -20.0 late -1.9 prog 0.3 spell 1.0 | now turn [83, 123, 11, 90] cities [1, 0, 1, 0] cap_pop [9, -1, 4, -1]
+iter 78 | 79872 decisions (102.5/s) | reward/step -0.0015 | pg -0.004 vf 0.097 ent 0.33 kl 0.037 | paid late -1.7 pop 1.0 prog 0.2 | now turn [83, 123, 21, 90] cities [0, 0, 1, 0] cap_pop [-1, -1, 93, -1]
+iter 79 | 80896 decisions (71.6/s) | reward/step -0.0027 | pg -0.002 vf 0.262 ent 0.13 kl 0.005 | paid late -1.7 | now turn [83, 123, 21, 90] cities [0, 0, 0, 0] cap_pop [-1, -1, -1, -1]
+iter 80 | 81920 decisions (72.3/s) | reward/step -0.0027 | pg -0.000 vf 0.045 ent 0.12 kl 0.002 | paid late -1.7 | now turn [83, 123, 21, 90] cities [0, 0, 0, 0] cap_pop [-1, -1, -1, -1]
+iter 81 | 82944 decisions (72.0/s) | reward/step -0.0192 | pg -0.001 vf 0.442 ent 0.21 kl 0.019 | episodes 1: mean ret -18.65, turn -1.0, cities 0.0, unstick 0.0 | paid building 1.0 defeat -20.0 late -1.7 pop 1.0 prog 0.1 spell 1.0 | now turn [83, 123, 21, 90] cities [0, 0, 1, 0] cap_pop [-1, -1, 93, -1]
+iter 82 | 83968 decisions (72.8/s) | reward/step -0.0003 | pg -0.002 vf 0.060 ent 0.16 kl 0.017 | episodes 1: mean ret -4.45, turn 123.0, cities 0.0, unstick 46.0 | paid building 1.0 late -1.3 prog 0.0 spell 1.0 | now turn [83, 16, 21, 90] cities [0, 1, 0, 0] cap_pop [-1, 4, -1, -1]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 83 | 84992 decisions (72.6/s) | reward/step -0.0195 | pg 0.001 vf 1.838 ent 0.13 kl 0.039 | episodes 1: mean ret -17.87, turn -1.0, cities 0.0, unstick 0.0 | paid defeat -20.0 late -0.9 pop 1.0 prog 0.1 spell 1.0 | now turn [83, 20, 5, 90] cities [0, 1, 1, 0] cap_pop [-1, 5, 4, -1]
+iter 84 | 86016 decisions (72.7/s) | reward/step -0.0005 | pg -0.003 vf 0.086 ent 0.11 kl 0.032 | paid late -0.9 pop 1.0 prog 0.4 | now turn [83, 22, 21, 90] cities [0, 1, 1, 0] cap_pop [-1, 5, 93, -1]
+iter 85 | 87040 decisions (72.4/s) | reward/step -0.0019 | pg -0.001 vf 0.333 ent 0.05 kl 0.025 | paid late -0.9 prog 0.0 | now turn [83, 24, 21, 90] cities [0, 1, 0, 0] cap_pop [-1, 5, -1, -1]
+iter 86 | 88064 decisions (71.9/s) | reward/step -0.0204 | pg -0.000 vf 1.649 ent 0.11 kl 0.026 | episodes 1: mean ret -18.42, turn -1.0, cities 0.0, unstick 0.0 | paid defeat -20.0 late -0.9 prog 0.1 spell 1.0 | now turn [83, 24, 17, 90] cities [0, 1, 1, 0] cap_pop [-1, 5, 4, -1]
+iter 87 | 89088 decisions (106.1/s) | reward/step 0.0072 | pg -0.003 vf 0.794 ent 0.22 kl 0.040 | episodes 2: mean ret 1.02, turn 86.5, cities 0.0, unstick 59.0 | paid building 2.0 food_neg -0.5 hero 3.0 late -0.4 pop 2.0 prog 0.4 spell 2.0 | now turn [25, 25, 21, 14] cities [1, 1, 1, 1] cap_pop [5, 5, 93, 4]
+iter 88 | 90112 decisions (89.8/s) | reward/step 0.0056 | pg -0.000 vf 0.747 ent 0.28 kl 0.031 | episodes 1: mean ret 0.83, turn 25.0, cities 1.0, unstick 77.0 | paid building 2.0 late -0.3 pop 3.0 prod 0.4 prog -0.3 spell 2.0 | now turn [41, 0, 30, 27] cities [1, 1, 1, 1] cap_pop [7, 4, 4, 5]
+iter 89 | 91136 decisions (149.5/s) | reward/step 0.0174 | pg -0.001 vf 0.566 ent 0.40 kl 0.054 | paid building 5.0 hero 6.0 late -0.4 pop 3.0 prod 0.3 prog -0.1 spell 5.0 | now turn [54, 27, 34, 60] cities [1, 1, 0, 1] cap_pop [8, 5, -1, 6]
+iter 90 | 92160 decisions (139.4/s) | reward/step 0.0066 | pg -0.006 vf 0.205 ent 0.47 kl 0.083 | paid building 1.0 food_neg -0.5 hero 3.0 late -0.8 pop 4.0 prod 0.7 prog 0.6 | now turn [69, 44, 34, 84] cities [1, 1, 0, 1] cap_pop [9, 7, -1, 7]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 91 | 93184 decisions (160.8/s) | reward/step -0.0118 | pg -0.001 vf 2.026 ent 0.47 kl 0.074 | episodes 1: mean ret -15.59, turn -1.0, cities 0.0, unstick 2.0 | paid building 4.0 defeat -20.0 food_neg -1.0 late -1.0 pop 5.0 prod 0.5 prog -0.4 spell 2.0 | now turn [85, 62, 21, 95] cities [1, 1, 1, 1] cap_pop [11, 8, 93, 8]
+iter 92 | 94208 decisions (154.0/s) | reward/step 0.0038 | pg -0.005 vf 0.317 ent 0.37 kl 0.172 | paid food_neg -0.5 hero 3.0 late -1.5 pop 2.0 prod 0.3 prog 0.8 spell 1.0 | now turn [102, 69, 21, 117] cities [1, 1, 0, 1] cap_pop [13, 8, -1, 8]
+iter 93 | 95232 decisions (163.3/s) | reward/step 0.0038 | pg -0.007 vf 0.190 ent 0.32 kl 0.054 | paid building 2.0 late -2.0 pop 2.0 prog -0.0 spell 3.0 | now turn [117, 72, 21, 132] cities [1, 1, 0, 1] cap_pop [14, 8, -1, 9]
+iter 94 | 96256 decisions (119.0/s) | reward/step -0.0168 | pg -0.001 vf 1.305 ent 0.27 kl 0.063 | episodes 1: mean ret -17.92, turn -1.0, cities 0.0, unstick 0.0 | paid building 3.0 defeat -20.0 late -1.4 pop 2.0 prod 0.6 prog -0.3 | now turn [132, 76, 17, 133] cities [1, 1, 1, 1] cap_pop [15, 9, 3, 93]
+iter 95 | 97280 decisions (85.3/s) | reward/step 0.0009 | pg -0.002 vf 0.311 ent 0.30 kl 0.052 | paid building 1.0 food_neg -0.5 late -2.0 pop 1.0 prog 0.6 spell 2.0 | now turn [142, 77, 22, 145] cities [1, 1, 1, 1] cap_pop [16, 9, 4, 9]
+iter 96 | 98304 decisions (95.9/s) | reward/step 0.0013 | pg -0.005 vf 0.226 ent 0.30 kl 0.060 | episodes 1: mean ret 12.85, turn 77.0, cities 1.0, unstick 39.0 | paid building 2.0 late -1.5 prod 0.7 prog -0.7 spell 2.0 | now turn [147, 8, 36, 153] cities [1, 1, 1, 1] cap_pop [16, 4, 3, 8]
+iter 97 | 99328 decisions (199.6/s) | reward/step 0.0094 | pg -0.008 vf 0.620 ent 0.40 kl 0.057 | paid food_neg -0.5 hero 3.0 late -1.7 pop 3.0 prod 0.7 prog 1.2 spell 5.0 | now turn [158, 29, 52, 164] cities [1, 1, 1, 1] cap_pop [17, 6, 4, 9]
+iter 98 | 100352 decisions (277.1/s) | reward/step 0.0039 | pg -0.000 vf 0.567 ent 0.38 kl 0.084 | paid building 3.0 late -1.8 pop 2.0 prod 0.3 prog -0.2 spell 2.0 | now turn [168, 39, 67, 174] cities [1, 1, 1, 1] cap_pop [18, 6, 5, 9]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 99 | 101376 decisions (142.0/s) | reward/step -0.0169 | pg -0.001 vf 2.107 ent 0.37 kl 0.079 | episodes 1: mean ret -19.86, turn -1.0, cities 0.0, unstick 20.0 | paid building 2.0 defeat -20.0 food_neg -0.5 late -1.6 pop 2.0 prod 0.3 prog -0.2 spell 2.0 | now turn [176, 49, 25, 181] cities [1, 1, 1, 1] cap_pop [18, 7, 5, 8]
+iter 100 | 102400 decisions (176.2/s) | reward/step 0.0034 | pg -0.001 vf 0.419 ent 0.39 kl 0.074 | paid building 1.0 food_neg -1.0 late -0.9 pop 3.0 prod 0.9 prog 0.6 spell 1.0 | now turn [184, 58, 58, 191] cities [1, 1, 0, 1] cap_pop [19, 8, -1, 8]
+iter 101 | 103424 decisions (218.9/s) | reward/step 0.0010 | pg -0.001 vf 0.907 ent 0.25 kl 0.056 | paid building 2.0 late -0.9 prog -0.0 spell 1.0 | now turn [192, 67, 58, 201] cities [1, 1, 0, 1] cap_pop [19, 93, -1, 9]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 102 | 104448 decisions (180.7/s) | reward/step -0.0131 | pg -0.001 vf 0.687 ent 0.25 kl 0.034 | episodes 1: mean ret -20.69, turn -1.0, cities 0.0, unstick 0.0 | paid building 4.0 defeat -20.0 food_neg -1.5 late -0.8 pop 2.0 prod 4.1 prog 0.2 | now turn [200, 80, 15, 211] cities [1, 1, 1, 1] cap_pop [20, 9, 4, 9]
+iter 103 | 105472 decisions (168.9/s) | reward/step 0.0017 | pg -0.003 vf 0.542 ent 0.25 kl 0.050 | paid building 2.0 food_neg -0.5 late -1.6 pop 2.0 prog 0.0 spell 1.0 | now turn [208, 92, 21, 220] cities [1, 1, 1, 1] cap_pop [20, 10, 5, 9]
+iter 104 | 106496 decisions (105.2/s) | reward/step 0.0004 | pg -0.002 vf 0.161 ent 0.17 kl 0.047 | paid building 2.0 food_neg -0.5 late -1.6 pop 2.0 prog -0.3 | now turn [215, 95, 22, 230] cities [1, 1, 1, 1] cap_pop [21, 10, 5, 10]
+iter 105 | 107520 decisions (109.6/s) | reward/step -0.0006 | pg -0.003 vf 0.068 ent 0.19 kl 0.035 | paid building 2.0 food_neg -0.5 late -1.7 prod 0.5 prog 0.3 | now turn [222, 101, 23, 239] cities [1, 1, 1, 1] cap_pop [21, 10, 5, 10]
+iter 106 | 108544 decisions (157.1/s) | reward/step 0.0035 | pg -0.001 vf 0.059 ent 0.22 kl 0.043 | paid building 3.0 late -0.1 prog -0.2 spell 2.0 | now turn [228, 111, 24, 248] cities [1, 1, 1, 1] cap_pop [21, 10, 5, 10]
+iter 107 | 109568 decisions (91.4/s) | reward/step 0.0031 | pg -0.001 vf 0.196 ent 0.20 kl 0.040 | paid building 1.0 late -1.9 pop 3.0 prod 0.7 prog 0.5 spell 1.0 | now turn [234, 133, 25, 257] cities [1, 1, 1, 1] cap_pop [21, 12, 5, 11]
+iter 108 | 110592 decisions (156.4/s) | reward/step 0.0002 | pg -0.003 vf 0.115 ent 0.19 kl 0.040 | paid building 3.0 food_neg -0.5 late -1.7 prog -0.4 spell 1.0 | now turn [242, 137, 26, 265] cities [1, 0, 1, 1] cap_pop [21, -1, 5, 11]
+iter 109 | 111616 decisions (145.9/s) | reward/step -0.0004 | pg -0.001 vf 0.081 ent 0.16 kl 0.024 | paid building 1.0 food_neg -0.5 late -0.1 prog 0.4 | now turn [249, 140, 28, 273] cities [1, 1, 1, 1] cap_pop [21, 10, 5, 11]
+iter 110 | 112640 decisions (150.8/s) | reward/step 0.0043 | pg -0.001 vf 0.096 ent 0.22 kl 0.030 | episodes 2: mean ret 29.22, turn 266.5, cities 1.0, unstick 3.0 | paid building 3.0 late -0.3 pop 1.0 prog -0.1 spell 2.0 | now turn [13, 152, 30, 5] cities [1, 0, 1, 1] cap_pop [4, -1, 5, 4]
+iter 111 | 113664 decisions (164.6/s) | reward/step 0.0071 | pg -0.003 vf 0.192 ent 0.21 kl 0.039 | paid building 1.0 hero 3.0 late -0.8 pop 1.0 prog 0.1 spell 4.0 | now turn [33, 152, 32, 16] cities [1, 1, 1, 0] cap_pop [5, 11, 5, -1]
+iter 112 | 114688 decisions (156.1/s) | reward/step 0.0032 | pg -0.003 vf 0.163 ent 0.26 kl 0.066 | paid building 1.0 late -0.9 pop 3.0 prod 0.1 prog 0.1 spell 1.0 | now turn [55, 152, 34, 25] cities [1, 0, 1, 1] cap_pop [7, -1, 5, 5]
+iter 113 | 115712 decisions (128.0/s) | reward/step -0.0116 | pg -0.001 vf 1.737 ent 0.31 kl 0.049 | episodes 1: mean ret 0.70, turn -1.0, cities 0.0, unstick 13.0 | paid building 2.0 defeat -20.0 hero 3.0 late -0.6 pop 2.0 prod 0.3 prog 0.5 spell 2.0 | now turn [81, 24, 36, 30] cities [1, 1, 1, 1] cap_pop [8, 5, 5, 5]
+iter 114 | 116736 decisions (148.3/s) | reward/step 0.0093 | pg -0.003 vf 0.206 ent 0.26 kl 0.053 | paid building 4.0 hero 3.0 late -0.2 pop 2.0 prod 0.3 prog -0.5 spell 2.0 | now turn [102, 52, 38, 35] cities [1, 1, 1, 1] cap_pop [9, 6, 5, 5]
+iter 115 | 117760 decisions (149.2/s) | reward/step 0.0052 | pg -0.007 vf 0.183 ent 0.19 kl 0.028 | paid hero 3.0 late -1.2 pop 3.0 prod 0.1 prog 0.5 spell 1.0 | now turn [120, 59, 40, 42] cities [1, 1, 1, 1] cap_pop [11, 6, 5, 6]
+iter 116 | 118784 decisions (135.1/s) | reward/step 0.0013 | pg -0.003 vf 0.050 ent 0.20 kl 0.045 | paid building 2.0 late -1.3 pop 1.0 prog -0.2 spell 1.0 | now turn [135, 64, 42, 51] cities [1, 1, 1, 1] cap_pop [12, 6, 5, 6]
+iter 117 | 119808 decisions (130.3/s) | reward/step 0.0053 | pg -0.005 vf 0.147 ent 0.29 kl 0.049 | paid building 2.0 late -1.0 pop 4.0 prod 0.9 prog 0.7 | now turn [144, 70, 44, 82] cities [1, 1, 1, 1] cap_pop [13, 7, 5, 8]
+iter 118 | 120832 decisions (123.0/s) | reward/step 0.0104 | pg -0.001 vf 0.300 ent 0.27 kl 0.052 | paid building 7.0 late -0.3 pop 4.0 prod 1.5 prog -1.1 spell 1.0 | now turn [154, 90, 45, 102] cities [1, 1, 1, 1] cap_pop [14, 8, 6, 9]
+iter 119 | 121856 decisions (148.4/s) | reward/step 0.0046 | pg -0.004 vf 0.130 ent 0.27 kl 0.056 | paid building 3.0 food_neg -0.5 late -0.9 pop 2.0 prod 1.1 prog 0.3 spell 1.0 | now turn [164, 96, 46, 119] cities [1, 1, 1, 1] cap_pop [15, 8, 6, 10]
+iter 120 | 122880 decisions (153.8/s) | reward/step 0.0084 | pg -0.004 vf 0.114 ent 0.29 kl 0.052 | paid building 5.0 late -0.2 pop 3.0 prod 0.4 prog 0.7 spell 1.0 | now turn [172, 112, 48, 152] cities [1, 1, 1, 1] cap_pop [16, 9, 6, 11]
+env 1 (port 8691): reset failed ([Errno 104] Connection reset by peer); reconnecting
+iter 121 | 123904 decisions (126.1/s) | reward/step -0.0162 | pg 0.001 vf 2.300 ent 0.26 kl 0.055 | episodes 1: mean ret -2.53, turn -1.0, cities 0.0, unstick 0.0 | paid building 5.0 defeat -20.0 late -1.2 pop 1.0 prod 0.6 prog -0.8 | now turn [180, 1, 49, 176] cities [1, 1, 1, 1] cap_pop [16, 4, 6, 12]
+iter 122 | 124928 decisions (157.0/s) | reward/step 0.0085 | pg -0.002 vf 0.202 ent 0.26 kl 0.048 | paid building 2.0 food_neg -1.0 hero 3.0 late -0.4 pop 3.0 prod 1.1 prog 0.2 spell 2.0 | now turn [189, 26, 50, 186] cities [1, 1, 1, 1] cap_pop [17, 5, 6, 13]
+iter 123 | 125952 decisions (122.1/s) | reward/step 0.0008 | pg 0.001 vf 0.195 ent 0.21 kl 0.062 | paid building 2.0 late -1.2 pop 1.0 prod 0.3 prog -0.2 | now turn [192, 41, 51, 199] cities [1, 1, 1, 1] cap_pop [17, 6, 6, 13]
+iter 124 | 126976 decisions (155.6/s) | reward/step 0.0082 | pg -0.001 vf 0.072 ent 0.24 kl 0.045 | paid building 4.0 late -0.6 pop 3.0 prod 1.1 prog 0.1 spell 2.0 | now turn [199, 69, 53, 208] cities [1, 1, 1, 1] cap_pop [18, 7, 6, 14]
+iter 125 | 128000 decisions (153.3/s) | reward/step 0.0062 | pg -0.005 vf 0.085 ent 0.22 kl 0.052 | paid building 5.0 late -0.5 pop 1.0 prod 1.1 prog 0.0 spell 1.0 | now turn [207, 99, 55, 216] cities [1, 1, 1, 1] cap_pop [18, 8, 6, 14]
+iter 126 | 129024 decisions (177.4/s) | reward/step 0.0093 | pg -0.003 vf 0.776 ent 0.31 kl 0.062 | episodes 1: mean ret -3.97, turn 55.0, cities 1.0, unstick 249.0 | paid building 5.0 hero 3.0 late -0.9 pop 2.0 prod 1.0 prog -0.3 spell 1.0 | now turn [216, 117, 32, 225] cities [1, 1, 1, 1] cap_pop [19, 8, 5, 14]
+iter 127 | 130048 decisions (239.3/s) | reward/step 0.0075 | pg -0.002 vf 0.194 ent 0.32 kl 0.062 | paid building 4.0 food_neg -0.5 late -1.3 pop 3.0 prod 0.5 prog 0.3 spell 3.0 | now turn [223, 134, 58, 234] cities [1, 1, 1, 1] cap_pop [18, 9, 6, 15]
+iter 128 | 131072 decisions (314.8/s) | reward/step 0.0007 | pg -0.004 vf 0.127 ent 0.20 kl 0.060 | paid building 1.0 food_neg -0.5 late -1.6 pop 1.0 prod 0.5 prog 0.6 spell 1.0 | now turn [230, 143, 58, 242] cities [1, 1, 0, 1] cap_pop [19, 10, -1, 15]
+env 2 (port 8692): reset failed ([Errno 104] Connection reset by peer); reconnecting
+env 2 (port 8692): reset failed (could not connect to DOSBox bridge at 127.0.0.1:8692 ([Errno 111] Connection refused)); reconnecting
+env 2 (port 8692): reset failed (could not connect to DOSBox bridge at 127.0.0.1:8692 ([Errno 111] Connection refused)); reconnecting
+Traceback (most recent call last):
+  File "/home/jbalcomb/STU/devel/STU-Extras/STU-DOSBox/lua-examples/mom_ppo.py", line 256, in <module>
+    if __name__ == "__main__":
+        ^^^^^^
+  File "/home/jbalcomb/STU/devel/STU-Extras/STU-DOSBox/lua-examples/mom_ppo.py", line 205, in main
+    torch.set_num_threads(1)                                      # /* CLAUDE 2026-12-09 */ N env threads run tiny forwards: no intra-op pool
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jbalcomb/STU/devel/STU-Extras/STU-DOSBox/lua-examples/mom_ppo.py", line 114, in collect
+    res = list(self.pool.map(lambda i: self._collect_one(i, T, model, norm, temp), range(len(self.envs))))
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/jbalcomb/STU/devel/STU-Extras/STU-DOSBox/lua-examples/mom_ppo.py", line 114, in <lambda>
+    res = list(self.pool.map(lambda i: self._collect_one(i, T, model, norm, temp), range(len(self.envs))))
+                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jbalcomb/STU/devel/STU-Extras/STU-DOSBox/lua-examples/mom_ppo.py", line 105, in _collect_one
+    o, r, d, info = self._step_env(i, int(act))
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/jbalcomb/STU/devel/STU-Extras/STU-DOSBox/lua-examples/mom_ppo.py", line 92, in _step_env
+    raise RuntimeError("env %d: reset failed 3 times" % i)
+RuntimeError: env 2: reset failed 3 times

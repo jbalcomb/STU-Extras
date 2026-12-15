@@ -140,7 +140,7 @@ local function record_extra(dg)
 		end
 	end
 	-- /* CLAUDE 2026-12-14 */ g_settlers: the human's Settlers units (Boss's goal one: a Settlers produced is a milestone of its own)
-	local settlers, settlers_out, explored_n = 0, 0, 0
+	local settlers, settlers_out, explored_n, spos = 0, 0, 0, "-"                 -- spos: a Settlers' position (one out of a city first)   /* CLAUDE 2026-12-14 */
 	do
 		local useg, uoff = read_far(dg, 0x9EC2)
 		local nu = dosbox.readw(dg, 0xBD92)
@@ -156,7 +156,9 @@ local function record_extra(dg)
 				local u = uoff + i * 32
 				if dosbox.readb(useg, u + 3) == 0 and SETTLER_TYPES[dosbox.readb(useg, u + 5)] then
 					settlers = settlers + 1
-					if not own[string.format("%d,%d,%d", dosbox.readb(useg, u), dosbox.readb(useg, u + 1), dosbox.readb(useg, u + 2))] then settlers_out = settlers_out + 1 end   -- /* CLAUDE 2026-12-14 */ a Settlers sent
+					local key = string.format("%d,%d,%d", dosbox.readb(useg, u), dosbox.readb(useg, u + 1), dosbox.readb(useg, u + 2))
+					if not own[key] then settlers_out = settlers_out + 1; spos = key                       -- /* CLAUDE 2026-12-14 */ a Settlers sent
+					elseif spos == "-" then spos = key end
 				end
 			end
 		end
@@ -168,10 +170,10 @@ local function record_extra(dg)
 	local heroes, spells = 0, 0
 	for k = 0, 5 do if s16(dosbox.readw(dg, HUMAN_BASE + 0x76 + k * 0x1C)) >= 0 then heroes = heroes + 1 end end
 	for i = 0, 239 do if dosbox.readb(dg, HUMAN_BASE + 0x264 + i) == 2 then spells = spells + 1 end end
-	return string.format(" h_cities=%d h_units=%d cap_garrison=%d cap_cons=%d cap_pop=%d cap_food=%d food=%d stack_n=%d aum=%d nfields=%d tax=%d defeated=%d g_heroes=%d g_spells=%d g_roads=%d g_fame=%d cap_threat=%d g_settlers=%d g_settlers_out=%d g_explored=%d gc=%s",
+	return string.format(" h_cities=%d h_units=%d cap_garrison=%d cap_cons=%d cap_pop=%d cap_food=%d food=%d stack_n=%d aum=%d nfields=%d tax=%d defeated=%d g_heroes=%d g_spells=%d g_roads=%d g_fame=%d cap_threat=%d g_settlers=%d g_settlers_out=%d g_explored=%d settler=%s view=%d,%d gc=%s",
 		hc, hu, cx and g or -1, cons, pop, cfood, food, dosbox.readw(dg, 0x999C), dosbox.readw(dg, 0x9444), dosbox.readw(dg, 0xE8A2),
 		dosbox.readw(dg, HUMAN_BASE + 0x58), dosbox.readw(dg, HUMAN_BASE + 0x354), heroes, spells, roads, dosbox.readw(dg, HUMAN_BASE + 0x24),
-		threat, settlers, settlers_out, explored_n, #gc > 0 and table.concat(gc, ";") or "-")
+		threat, settlers, settlers_out, explored_n, spos, s16(dosbox.readw(dg, 0xBD8A)), s16(dosbox.readw(dg, 0xBD88)), #gc > 0 and table.concat(gc, ";") or "-")
 end
 
 -- The overland map view as 12 x 10 cells (og-autopilot.lua MAP: origin _map_x BD8A / _map_y BD88, tiles 20 x 18 px at (0,20),

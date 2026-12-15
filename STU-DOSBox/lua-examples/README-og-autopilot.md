@@ -2323,3 +2323,52 @@ maps Boss had explored), and no valid site was ever visible in any of the eight 
 In the save-start games the same model played Boss's opening to the turn (above). The training run's 97 defeats (units leaving
 the capital, now paid to leave) are the likely cause of the greedy collapse. `ppo21-garrison`: ppo20's setup with GARRISON_W
 1/75, launched 22:16, expected 52 min. Evaluations should run with MOM_STUCK_LIMIT=1200 from now on.
+
+### 2026-12-14 (22:50): binaryalgorithm's suggestions, built for ppo22
+
+A community member (binaryalgorithm) read the ledger: production carries over on a change (confirmed; the "unverified" is
+closed), a city repeats a unit after completion with no new decision (so the Settlers pay rewarded repeats and idle Settlers),
+discount per game turn rather than per decision, score the settler chain as one rising potential paid as gamma x Phi(s') - Phi(s)
+so idle Settlers cost a little every turn, fix the site when the Settlers appear so better land never lowers the score. Boss:
+"go ahead". Built:
+- `mom_ppo.py --gamma-turn 0.99 --lam-turn 0.9`: no discount inside a turn, gamma_turn^dturn across turn changes (the rollout
+  records the game turn per decision).
+- `chain_potential()` in mom_field_env.py: Phi = 1.0 x Settlers production progress + 2.0 x [a Settlers exists] + 2.0 x (1 -
+  dist/dist0) toward the target fixed at the first walk order + 4.0 x cities founded this episode (so Phi does not fall at Build);
+  paid as GAMMA_TURN^dturn x Phi(cur) - Phi(prev) (MOM_GAMMA_TURN 0.99): idle Settlers cost 0.02-0.04 a turn. A repeat Settlers
+  raises nothing. The gym sends `settler=wx,wy,wp` and `view=gx,gy`; the settle macro walks to the fixed target while it is on
+  screen (`best["chain_target"]`), else to the survey's square. The separate "settlers" and "sent" pays are off (weights 0);
+  Settlers progress left the generic progress potential. Unit test: production 0.12, produced +1.27, idle -0.02, 2 of 5 squares
+  +0.75, arrival +1.12, founding: chain -0.04 (Phi stays 4 through the found stage), city +3, site +1.96.
+
+### 2026-12-15 (00:20): ppo21 scored (garrison x20); ppo22 launched
+
+**ppo21-garrison result (launched 22:16, done 00:07, 111 min; ppo20 took 52 min, the ppo20 scorings ran alongside the first
+iterations).** 300 iterations, 460,800 decisions. Paid: settlers 346 = 173 produced (13 / 13 / 34 / 49 / 27 / 37 per 50
+iterations), sent 135 (11 / 10 / 23 / 41 / 19 / 31), city 120 = 40 founded (3 / 3 / 6 / 10 / 6 / 12), site 40, explore 54 = 2,720
+squares, building 358, pop 485, garrison -546 (-100 / -83 / -79 / -188 / -62 / -34), defeat -1,380 = 69 games (7 / 13 / 11 / 13
+/ 17 / 8), city_lost -30 = 6. Against ppo20: defeats 97 -> 69, foundings 22 -> 40, Settlers 145 -> 173, sent 63 -> 135. A second
+city was seen in every environment, the new worlds 613-616 included (14 / 8 / 3 / 12 sightings). The garrison penalty fell
+through the run and the last 50 iterations had the fewest defeats.
+
+Scored, all with MOM_STUCK_LIMIT=1200 (the reward column now includes the chain term; the sampled and save rows were scored
+before the "settlers" weight went to 0, the greedy rows after):
+- From turn_088 (1,500 decisions): game 0 produced a Settlers, walked it and founded the second city by turn 105 (chain 8.8, city
+  3, site 2; 11 buildings); game 1 stayed at one city, 11 buildings, turn 103.
+- From turn_080 (2,000 decisions): game 0 reached turn 90 with 9 buildings; game 1 produced FIVE Settlers (turns 97, 100, 104,
+  112, 117: the city repeats the product), the settle macro ordered each to (36,18) at distance 5, and each was gone the next
+  turn: one through a combat at turn 102 (screen 204), the other four with no combat screen. Population 10 -> 8, no founding.
+  Cause unverified (the scoring run keeps no autosaves): a lair on the path, or a gold or food disband.
+- New worlds sampled (3,000 decisions): 600 defeated at turn 106 (Settlers from turn 45, 4 buildings); 601 cut at turn 37 by the
+  stuck limit (garrison -17.6; a site was visible for 9 decisions; 48 squares explored); 602 cut at turn 21; 603 ran to turn 148
+  with 10 buildings (garrison -8.4, Settlers in hand, no site).
+- New worlds greedy: no defeat in four games (ppo20 greedy: one defeat, one capital lost) but idle: turns 15 / 22 / 84 / 30 before
+  the stuck limit, 3 buildings each, garrison -19.7 / -18.7 / -2.9 / -24.6, a Settlers in hand in all four, two settle presses in
+  603 (site visible for 10 decisions).
+
+Verdict: the term at 1/75 is felt in training (defeats -29%, foundings +80%, the penalty shrinking through the run) and the eight
+scored new-world games lost one capital where ppo20's lost two, but in new worlds the penalty is paid, not avoided: the units
+stay out of the capital while the model idles, and greedy play now stalls at turn 15-30. The save-start games are unchanged in
+kind (turn 88 founds, turn 80 does not). `ppo22-chain`: the same six games with `--gamma-turn 0.99 --lam-turn 0.9` and the
+settler chain potential, "settlers" weight 0 (it was still 2.0 when ppo21 trained; set to 0 at 00:09), launched 00:11, expected
+60-110 min (done between 01:15 and 02:05).

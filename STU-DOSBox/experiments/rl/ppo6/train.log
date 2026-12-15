@@ -1,0 +1,4 @@
+ppo: 4 envs, 256 decisions/env/iter, obs dim 2178, actions 384
+iter 1 | 1024 decisions (7.0/s) | reward/step 0.0002 | pg -0.003 vf 0.824 ent 0.35 kl 0.002
+iter 2 | 2048 decisions (5.9/s) | reward/step -0.0002 | pg -0.005 vf 0.422 ent 0.31 kl 0.005 | episodes 2: mean ret -0.32, turn 2.5, cities 1.0
+iter 3 | 3072 decisions (5.6/s) | reward/step -0.0002 | pg -0.006 vf 0.806 ent 0.41 kl 0.010 | episodes 1: mean ret -0.28, turn 5.0, cities 1.0

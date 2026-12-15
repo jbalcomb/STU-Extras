@@ -1,0 +1,7 @@
+ppo: 16 envs, 256 decisions/env/iter, obs dim 2178, actions 384
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats.append((float(pg), float(vl), float(ent), float(kl)))
+iter 1 | 4096 decisions (343.5/s) | reward/step 0.0005 | pg -0.004 vf 0.559 ent 0.38 kl 0.004
+iter 2 | 8192 decisions (364.3/s) | reward/step -0.0003 | pg -0.005 vf 0.261 ent 0.26 kl 0.007 | episodes 1: mean ret -0.30, turn 3.0, cities 1.0, unstick 30.0
+iter 3 | 12288 decisions (368.0/s) | reward/step 0.0000 | pg -0.006 vf 0.097 ent 0.28 kl 0.028
+done: 12288 decisions in 34 s

@@ -304,8 +304,10 @@ def mom_field_reward(prev, cur, best=None):
 # first sight of each building in each city (a replaced Granary stays paid), cities on a new high of the own-city count.
 # Per turn advanced: a penalty while total food is negative; a city lost (own count below the last turn's count) and defeat.
 GOAL_W = {"pop": 1.0, "building": 1.0, "prod": 0.1, "hero": 3.0, "fame": 2.0, "city": 3.0, "spell": 1.0, "road": 0.0,
-          "settlers": 2.0, "site": 2.0,     # /* CLAUDE 2026-12-14 */ Boss's two Settlers goals: a Settlers produced; founding on a great site (score-scaled)
-          "sent": 1.0, "explore": 0.02,     # /* CLAUDE 2026-12-14 evening */ a Settlers sent out of the city; each newly explored square (Boss, Auto-MoM.md: "more visible world map squares")   # road 0.5 -> 0 (2026-12-11 evening): a founded city adds junk road bits in DeMoM worlds (ppo17 paid road 31 for no roads)
+          "settlers": 0.0, "site": 2.0,     # /* CLAUDE 2026-12-14 */ Boss's two Settlers goals: a Settlers produced (2.0 until ppo21; 0 since ppo22: folded into "chain"); founding on a great site (score-scaled)
+          "sent": 0.0, "explore": 0.02,     # /* CLAUDE 2026-12-14 evening */ a Settlers sent out of the city; each newly explored square (Boss, Auto-MoM.md: "more visible world map squares")
+          "chain": 1.0,                      # /* CLAUDE 2026-12-14 night */ the settler chain as ONE potential (binaryalgorithm's suggestion, agreed by Boss): see CHAIN_W;
+                                             # "settlers" and "sent" are folded into it (weights 0 below keep the keys for older logs)   # road 0.5 -> 0 (2026-12-11 evening): a founded city adds junk road bits in DeMoM worlds (ppo17 paid road 31 for no roads)
           "food_neg": -0.5, "city_lost": -5.0, "defeat": -20.0, "step": -STEP_COST}
 REWARD_MODE = os.environ.get("MOM_REWARD", "goals")               # goals (default) | turns (the 2026-12-08 reward above)
 
@@ -344,6 +346,10 @@ MILESTONES = (("Granary", 29, 8), ("Sawmill", 15, 36), ("Marketplace", 26, 44), 
 CITY_MILESTONES = ((2, 104), (3, 108), (4, 112))                         # (own cities, Boss's turn: Bremen 104, Eastway 108, Oxford 112)
 SETTLERS_TURN = 96                                                       # /* CLAUDE 2026-12-14 */ goal one: a Settlers produced by Boss's turn 96 (he switched Banbury to Settlers at 93-96)
 SITE_SCORE_FLOOR, SITE_SCORE_FULL = 150.0, 300.0                          # goal two: the founding bonus runs from 0 at 150 to GOAL_W["site"] at 300 (Boss's sites: 297, 287, 201, 192)
+CHAIN_W = {"prog": 1.0, "alive": 2.0, "walk": 2.0, "found": 4.0}          # /* CLAUDE 2026-12-14 night */ Phi_chain = prog x accu/60 while Settlers are in production
+                                                                          # + found x cities founded this episode (so Phi does not fall at the Build press)
+                                                                          # + alive x [a Settlers exists] + walk x (1 - dist/dist0) toward the FIXED target; paid as
+GAMMA_TURN = float(os.environ.get("MOM_GAMMA_TURN", "0.99"))              # gamma^dturn x Phi(s') - Phi(s): standing still at a high value costs (1 - gamma) x Phi a turn
 LATE_W = 1.0 / 3000                                                      # per decision per unmet late milestone: a whole episode late = 1.0
 GARRISON_W = float(os.environ.get("MOM_GARRISON_W", "%g" % (1.0 / 75)))  # /* CLAUDE 2026-12-14 evening */ per decision per unit the capital is short of; was 1/1500
                                                                          # (inert: an empty capital cost 0.07 per 100 decisions while capitals fell, ppo17-20); x20
@@ -369,11 +375,52 @@ def city_progress(c):
         cost = BUILDING_COST.get(cons, 0)
         if cost <= 0 or (c["bmask"] >> cons) & 1:
             return 0.0
-    elif cons >= 100 and (cons - 100) in SETTLER_TYPES:
-        cost = SETTLERS_COST
     else:
-        return 0.0
+        return 0.0                                                     # units, Settlers included (the chain potential pays Settlers progress)
     return PROG_W * min(1.0, accu / float(cost))
+
+
+def parse_pos(s):
+    """"wx,wy,wp" -> (wx, wy, wp) or None. Powered by Claude."""
+    try:
+        wx, wy, wp = (int(v) for v in s.split(","))
+        return wx, wy, wp
+    except (ValueError, AttributeError):
+        return None
+
+
+def cheb(ax, ay, bx, by):
+    dx = abs(ax - bx); dx = min(dx, 60 - dx)
+    return max(dx, abs(ay - by))
+
+
+def chain_potential(cur, prev, cities, best, pay):
+    """/* CLAUDE 2026-12-14 night */ The settler chain as one rising potential (binaryalgorithm): Phi = CHAIN_W.prog x accu/60
+    while a Settlers is in production + CHAIN_W.alive x [a Settlers exists] + CHAIN_W.walk x (1 - dist/dist0) as the Settlers
+    approaches the target fixed at its first walk order (best["chain_target"], set by the settle macro; finding better land later
+    never lowers the score). Paid as GAMMA_TURN^dturn x Phi(cur) - Phi(prev): idle Settlers cost (1 - gamma) x Phi per turn.
+    A repeat Settlers raises nothing (alive is a flag). The +3 city pay and the site bonus remain the last stage. Powered by Claude."""
+    phi = CHAIN_W["found"] * max(0, best.get("city", 0) - best.get("city0", best.get("city", 0)))
+    cap = cities.get(best.get("capital")) if cities else None
+    if cap is None and cities:
+        cap = next(iter(cities.values()))
+    if cap is not None and cap["cons"] >= 100 and (cap["cons"] - 100) in SETTLER_TYPES:
+        phi += CHAIN_W["prog"] * min(1.0, max(0, cap["accu"]) / float(SETTLERS_COST))
+    sv = _num(cur.get("g_settlers", 0))
+    if 1 <= sv <= 20:
+        phi += CHAIN_W["alive"]
+        tgt = best.get("chain_target")
+        pos = parse_pos(cur.get("settler", "-"))
+        if tgt and pos and pos[2] == tgt[2]:
+            d0 = max(1, tgt[3])
+            phi += CHAIN_W["walk"] * max(0.0, 1.0 - cheb(pos[0], pos[1], tgt[0], tgt[1]) / float(d0))
+    elif sv == 0:
+        best.pop("chain_target", None)                                    # founded or lost: the next Settlers gets its own target
+    dturn = _num(cur.get("turn", 0)) - _num(prev.get("turn", 0))
+    g = GAMMA_TURN ** dturn if 0 < dturn < 50 else 1.0
+    prev_phi = best.get("chain_phi", phi)                                 # first sight: no pay
+    pay("chain", GOAL_W["chain"] * (g * phi - prev_phi))
+    best["chain_phi"] = phi
 
 
 def potentials(cur, cities, best, pay):
@@ -453,7 +500,7 @@ def mom_goals_reward(prev, cur, best):
         sv = _num(cur.get("g_settlers", 0))
         if 0 <= sv <= 20:
             prev_s = best.get("settlers_prev")
-            if prev_s is not None and sv > prev_s:
+            if prev_s is not None and sv > prev_s and GOAL_W["settlers"]:
                 pay("settlers", GOAL_W["settlers"] * (sv - prev_s))
             if sv >= 1:
                 best["settlers_seen"] = True
@@ -462,7 +509,8 @@ def mom_goals_reward(prev, cur, best):
         if 0 <= so <= 20:
             prev_o = best.get("sent_prev")
             if prev_o is not None and so > prev_o:
-                pay("sent", GOAL_W["sent"] * (so - prev_o)); best["settlers_sent"] = True
+                if GOAL_W["sent"]: pay("sent", GOAL_W["sent"] * (so - prev_o))
+                best["settlers_sent"] = True
             best["sent_prev"] = so
     if settled and "g_explored" in cur:                                            # explored squares on the capital's plane: new highs pay
         ex = _num(cur.get("g_explored", 0))
@@ -481,6 +529,7 @@ def mom_goals_reward(prev, cur, best):
             continue
         if k not in best:
             best[k] = v                                                           # baseline at first sight
+            if k == "city": best["city0"] = v                                     # /* CLAUDE 2026-12-14 night */ for the chain's "found" stage
         elif v > best[k]:
             pay(k, GOAL_W[k] * (v - best[k]))
             if k == "city":                                                       # /* CLAUDE 2026-12-14 */ goal two: the founding bonus by the site's survey score
@@ -499,6 +548,8 @@ def mom_goals_reward(prev, cur, best):
         if "turn_cities" in best and hc < best["turn_cities"]:
             pay("city_lost", GOAL_W["city_lost"] * (best["turn_cities"] - hc))
         best["turn_cities"] = hc
+    if settled and "g_settlers" in cur:
+        chain_potential(cur, prev, cities, best, pay)                     # /* CLAUDE 2026-12-14 night */ the chain as one potential, after the city count moved
     potentials(cur, cities, best, pay)                                    # /* CLAUDE 2026-12-11 */ lateness + progress potentials
     pay("step", GOAL_W["step"])
     if _num(cur.get("defeated", 0)) and not _num(prev.get("defeated", 0)):
@@ -692,6 +743,15 @@ class MomFieldEnv(DosBoxEnv):
                 st["log"].append("no site"); tick("noop")
             else:
                 vx, vy, wx, wy, dist, score, act, sett = site
+                tgt = self.best.get("chain_target")                        # /* CLAUDE 2026-12-14 night */ a fixed target per Settlers
+                view = parse_pos((self.last_info.get("raw", {}).get("view", "0,0") + ",0"))
+                pos = parse_pos(self.last_info.get("raw", {}).get("settler", "-"))
+                if tgt and view and pos and pos[2] == tgt[2]:
+                    tvx, tvy = (tgt[0] - view[0]) % 60, tgt[1] - view[1]
+                    if 0 <= tvx < 12 and 0 <= tvy < 10:                       # the fixed target is on screen: walk to it, not to a new survey
+                        vx, vy, wx, wy, dist, score = tvx, tvy, tgt[0], tgt[1], cheb(pos[0], pos[1], tgt[0], tgt[1]), tgt[4]
+                if not tgt:
+                    self.best["chain_target"] = (wx, wy, pos[2] if pos else 0, max(1, dist), score)   # (wx, wy, wp, dist0, score)
                 for _pass in range(2):                                  # leave only the Settlers active (mom_play.py only()): press the
                     pressed = 0                                         # icons whose active flag disagrees with the settler flag, re-read
                     for k, (a_, s_) in enumerate(zip(act, sett)):

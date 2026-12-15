@@ -83,3 +83,11 @@ ppo20-sent-300	0	3000	159	1	11	15.964	0	29	0	11	5	15	2	19	building=3.0 hero=6.0 
 ppo20-sent-300	1	3000	145	1	10	4.934	0	27	0	10	3	10	1	15	building=1.0 food_neg=-0.5 hero=3.0 late=-7.4 pop=6.0 prod=0.9 prog=0.0 spell=5.0
 ppo20-sent-300	2	2693	-1	0	0	-30.505	1	22	0	8	2	9	0	0	building=1.0 defeat=-20.0 garrison=-11.1 late=-5.3 pop=4.0 prod=0.6 prog=0.0 spell=3.0
 ppo20-sent-300	3	3000	128	0	-1	2.923	0	24	0	11	3	13	1	13	building=1.0 hero=3.0 late=-8.9 pop=7.0 prod=0.8 prog=0.0 spell=3.0
+ppo21-garrison-300-sample	0	1911	-1	0	0	-5.703	1	32	3	8	4	9	0	0	building=3.0 chain=1.4 defeat=-20.0 explore=0.1 hero=3.0 late=-2.9 pop=4.0 prod=0.4 prog=0.3 settlers=4.0 spell=3.0
+ppo21-garrison-300-sample	1	2315	37	1	4	-13.641	0	82	129	4	2	2	0	10	chain=3.9 explore=0.5 garrison=-17.6 late=-1.1 pop=1.0 prog=0.0 settlers=2.0
+ppo21-garrison-300-sample	2	1565	21	1	5	4.537	0	55	110	5	4	3	1	11	building=1.0 hero=3.0 late=0.0 pop=1.0 prog=0.1 spell=1.0
+ppo21-garrison-300-sample	3	3000	148	1	13	16.124	0	48	5	13	10	36	0	16	building=10.0 chain=-0.4 explore=0.0 food_neg=-1.0 garrison=-8.4 late=-3.0 pop=9.0 prod=3.1 prog=0.0 settlers=4.0 spell=6.0
+ppo21-garrison-300	0	1689	15	1	3	-19.003	0	72	128	3	3	2	0	11	chain=2.0 garrison=-19.7 late=-0.5 spell=1.0
+ppo21-garrison-300	1	2301	22	1	4	-21.880	0	92	148	4	3	4	0	10	chain=0.2 explore=0.2 food_neg=-0.5 garrison=-18.7 late=-0.7
+ppo21-garrison-300	2	3000	84	1	93	-1.906	0	88	49	5	3	2	0	13	building=1.0 chain=1.3 explore=0.2 garrison=-2.9 late=-3.5 pop=2.0 prog=0.0 spell=3.0
+ppo21-garrison-300	3	2560	30	1	4	-27.898	0	81	175	4	3	5	0	11	chain=0.0 explore=0.2 food_neg=-1.0 garrison=-24.6 late=-0.8 spell=1.0

@@ -54,6 +54,15 @@ class ActorCritic(nn.Module):
         return logits, self.critic(h).squeeze(-1)
 
 
+def _turn_of(info):
+    """The game turn in an env's last info (-1 on the terminal line -> 0 so the clamp gives no discount). Powered by Claude."""
+    try:
+        t = float(info.get("raw", {}).get("turn", 0) or 0)
+    except (TypeError, ValueError):
+        t = 0.0
+    return max(0.0, t)
+
+
 def masked_dist(logits, mask):
     return torch.distributions.Categorical(logits=logits.masked_fill(~mask, -1e9))
 
@@ -102,16 +111,18 @@ class Runner(object):
 
     def _collect_one(self, i, T, model, norm, temp):
         """T decisions of env i at its own pace: observe, forward, sample, step. Powered by Claude."""
-        O, A, LP, V, R, D, M = [], [], [], [], [], [], []
+        O, A, LP, V, R, D, M, TU = [], [], [], [], [], [], [], []
         for t in range(T):
             x = norm(self.obs[i]); m = torch.as_tensor(self.masks[i])
+            TU.append(float(_turn_of(self.infos[i])))                          # /* CLAUDE 2026-12-14 night */ the game turn the decision is taken on
             with torch.no_grad():
                 logits, v = model(x.unsqueeze(0)); logits, v = logits[0], v[0]
                 act = masked_dist(logits / temp, m).sample(); lp = masked_dist(logits, m).log_prob(act)
             o, r, d, info = self._step_env(i, int(act))
             self.obs[i], self.masks[i], self.infos[i] = o, info["action_mask"], info
             O.append(x); A.append(act); LP.append(lp); V.append(v); R.append(float(r)); D.append(float(d)); M.append(m)
-        return O, A, LP, V, R, D, M
+        TU.append(float(_turn_of(self.infos[i])))                              # the turn after the last decision (T+1 entries)
+        return O, A, LP, V, R, D, M, TU
 
     def collect(self, T, model, norm, temp):
         """T decisions in every environment concurrently, each at its own pace (/* CLAUDE 2026-12-09 */; the lockstep step()
@@ -126,7 +137,8 @@ class Runner(object):
         R = [torch.tensor([res[i][4][t] for i in range(N)], dtype=torch.float32) for t in range(T)]
         D = [torch.tensor([res[i][5][t] for i in range(N)], dtype=torch.float32) for t in range(T)]
         M = [torch.stack([res[i][6][t] for i in range(N)]) for t in range(T)]
-        return O, A, LP, V, R, D, M
+        TU = [torch.tensor([res[i][7][t] for i in range(N)], dtype=torch.float32) for t in range(T + 1)]   # /* CLAUDE 2026-12-14 night */
+        return O, A, LP, V, R, D, M, TU
 
     def step(self, actions):   # lockstep stepping (kept for reference; collect() replaced it on 2026-12-09)
         def one(i):
@@ -173,6 +185,8 @@ def main():
     ap.add_argument("--max-steps", type=int, default=3000, help="episode truncation (decisions)")
     ap.add_argument("--epochs", type=int, default=4); ap.add_argument("--minibatch", type=int, default=512)
     ap.add_argument("--lr", type=float, default=3e-5); ap.add_argument("--gamma", type=float, default=0.995); ap.add_argument("--lam", type=float, default=0.95)
+    ap.add_argument("--gamma-turn", type=float, default=None, help="discount per game turn instead of per decision (0.99: ten turns keep 90%%)")   # /* CLAUDE 2026-12-14 night */
+    ap.add_argument("--lam-turn", type=float, default=0.9, help="GAE lambda per game turn when --gamma-turn is set")
     ap.add_argument("--clip", type=float, default=0.2); ap.add_argument("--ent", type=float, default=0.005); ap.add_argument("--vf", type=float, default=0.5)
     ap.add_argument("--kl-bc", type=float, default=0.1, help="penalty weight of KL(policy || clone)")
     ap.add_argument("--temp", type=float, default=1.0, help="rollout sampling temperature (>1 explores more than the clone would)")
@@ -211,7 +225,7 @@ def main():
         #     r, d = run.step(act.numpy())
         #     O.append(x); A.append(act); LP.append(lp); V.append(v); R.append(torch.as_tensor(r)); D.append(torch.as_tensor(d)); M.append(m)
         torch.set_num_threads(1)                                      # /* CLAUDE 2026-12-09 */ N env threads run tiny forwards: no intra-op pool
-        O, A, LP, V, R, D, M = run.collect(a.steps, model, norm, a.temp)
+        O, A, LP, V, R, D, M, TU = run.collect(a.steps, model, norm, a.temp)
         torch.set_num_threads(a.torch_threads)
         with torch.no_grad():
             _, v_last = model(norm(np.stack(run.obs)))
@@ -219,8 +233,13 @@ def main():
         adv = torch.zeros(T, N); last = torch.zeros(N)
         for t in reversed(range(T)):
             nv = v_last if t == T - 1 else V[t + 1]
-            delta = R[t] + a.gamma * nv * (1 - D[t]) - V[t]
-            last = delta + a.gamma * a.lam * (1 - D[t]) * last; adv[t] = last
+            if a.gamma_turn is not None:                                   # /* CLAUDE 2026-12-14 night */ discount per GAME TURN (binaryalgorithm; the options
+                dturn = torch.clamp(TU[t + 1] - TU[t], 0.0, 5.0)           # framework's rule): no discount inside a turn, gamma_turn^dturn across turn changes;
+                g_t = a.gamma_turn ** dturn; l_t = a.lam_turn ** dturn     # a turn costs 20-125 decisions, so per-decision gamma made credit depend on dawdling
+            else:
+                g_t, l_t = a.gamma, a.lam
+            delta = R[t] + g_t * nv * (1 - D[t]) - V[t]
+            last = delta + g_t * l_t * (1 - D[t]) * last; adv[t] = last
         ret = adv + torch.stack(V)
         O = torch.cat(O); A = torch.cat(A); LP = torch.cat(LP); M = torch.cat(M); adv = adv.flatten(); ret = ret.flatten()
         adv = (adv - adv.mean()) / (adv.std() + 1e-8)

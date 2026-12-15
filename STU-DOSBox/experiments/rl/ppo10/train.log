@@ -1,0 +1,45 @@
+ppo: 4 envs, 256 decisions/env/iter, obs dim 2178, actions 384
+/home/jbalcomb/STU/devel/STU-Extras/STU-DOSBox/lua-examples/mom_ppo.py:151: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats.append((float(pg), float(vl), float(ent), float(kl)))
+iter 1 | 1024 decisions (6.8/s) | reward/step 0.0010 | pg -0.008 vf 0.840 ent 0.49 kl 0.003
+iter 2 | 2048 decisions (6.5/s) | reward/step 0.0003 | pg -0.001 vf 0.419 ent 0.18 kl 0.007
+iter 3 | 3072 decisions (6.2/s) | reward/step -0.0006 | pg -0.004 vf 0.213 ent 0.08 kl 0.003
+iter 4 | 4096 decisions (6.4/s) | reward/step -0.0008 | pg -0.002 vf 0.405 ent 0.11 kl 0.005 | episodes 1: mean ret -0.12, turn 15.0, cities 1.0, unstick 41.0
+iter 5 | 5120 decisions (6.5/s) | reward/step -0.0006 | pg -0.006 vf 0.107 ent 0.09 kl 0.008
+iter 6 | 6144 decisions (6.6/s) | reward/step -0.0007 | pg -0.001 vf 0.115 ent 0.09 kl 0.014 | episodes 1: mean ret 0.59, turn 42.0, cities 1.0, unstick 41.0
+iter 7 | 7168 decisions (7.3/s) | reward/step -0.0005 | pg -0.004 vf 0.273 ent 0.20 kl 0.015
+iter 8 | 8192 decisions (6.7/s) | reward/step -0.0006 | pg -0.003 vf 0.590 ent 0.11 kl 0.010
+iter 9 | 9216 decisions (7.0/s) | reward/step -0.0007 | pg -0.005 vf 0.077 ent 0.13 kl 0.006 | episodes 2: mean ret -0.86, turn 13.0, cities 1.0, unstick 59.5
+iter 10 | 10240 decisions (6.6/s) | reward/step 0.0002 | pg -0.004 vf 0.336 ent 0.40 kl 0.034
+iter 11 | 11264 decisions (7.0/s) | reward/step -0.0006 | pg -0.004 vf 0.228 ent 0.14 kl 0.021
+iter 12 | 12288 decisions (6.4/s) | reward/step -0.0003 | pg -0.003 vf 0.046 ent 0.20 kl 0.013 | episodes 2: mean ret -0.81, turn 21.0, cities 1.0, unstick 50.0
+iter 13 | 13312 decisions (7.2/s) | reward/step 0.0009 | pg -0.005 vf 0.250 ent 0.23 kl 0.038
+iter 14 | 14336 decisions (6.4/s) | reward/step -0.0006 | pg -0.003 vf 0.056 ent 0.11 kl 0.020
+iter 15 | 15360 decisions (6.5/s) | reward/step -0.0006 | pg -0.004 vf 0.047 ent 0.12 kl 0.034
+iter 16 | 16384 decisions (7.7/s) | reward/step -0.0000 | pg -0.002 vf 0.218 ent 0.24 kl 0.025 | episodes 2: mean ret -1.03, turn 27.0, cities 1.0, unstick 55.5
+iter 17 | 17408 decisions (7.4/s) | reward/step -0.0001 | pg -0.004 vf 0.246 ent 0.42 kl 0.039
+iter 18 | 18432 decisions (7.2/s) | reward/step -0.0004 | pg -0.004 vf 0.374 ent 0.25 kl 0.037
+iter 19 | 19456 decisions (7.5/s) | reward/step -0.0004 | pg -0.004 vf 0.191 ent 0.22 kl 0.032 | episodes 1: mean ret -0.21, turn 15.0, cities 1.0, unstick 35.0
+iter 20 | 20480 decisions (6.9/s) | reward/step 0.0001 | pg -0.009 vf 0.472 ent 0.23 kl 0.055 | episodes 1: mean ret 0.20, turn 20.0, cities 1.0, unstick 30.0
+iter 21 | 21504 decisions (7.0/s) | reward/step -0.0005 | pg -0.004 vf 0.362 ent 0.14 kl 0.024
+iter 22 | 22528 decisions (6.9/s) | reward/step -0.0005 | pg -0.002 vf 0.076 ent 0.14 kl 0.015
+iter 23 | 23552 decisions (6.6/s) | reward/step -0.0004 | pg -0.004 vf 0.047 ent 0.15 kl 0.021
+iter 24 | 24576 decisions (8.1/s) | reward/step 0.0009 | pg -0.003 vf 0.112 ent 0.26 kl 0.024 | episodes 2: mean ret -0.32, turn 44.5, cities 1.0, unstick 83.0
+iter 25 | 25600 decisions (7.8/s) | reward/step 0.0007 | pg -0.005 vf 0.082 ent 0.42 kl 0.024
+iter 26 | 26624 decisions (7.4/s) | reward/step 0.0006 | pg -0.005 vf 0.062 ent 0.37 kl 0.027
+iter 27 | 27648 decisions (6.7/s) | reward/step -0.0002 | pg -0.002 vf 0.097 ent 0.20 kl 0.028 | episodes 1: mean ret -1.35, turn 12.0, cities 1.0, unstick 82.0
+iter 28 | 28672 decisions (7.3/s) | reward/step 0.0006 | pg -0.004 vf 0.094 ent 0.23 kl 0.020 | episodes 1: mean ret 0.90, turn 38.0, cities 1.0, unstick 30.0
+iter 29 | 29696 decisions (7.9/s) | reward/step 0.0014 | pg -0.003 vf 0.119 ent 0.28 kl 0.045
+iter 30 | 30720 decisions (6.5/s) | reward/step 0.0007 | pg -0.006 vf 0.139 ent 0.21 kl 0.024
+iter 31 | 31744 decisions (7.5/s) | reward/step 0.0029 | pg -0.003 vf 0.239 ent 0.18 kl 0.020 | episodes 1: mean ret -1.03, turn 39.0, cities 1.0, unstick 64.0
+iter 32 | 32768 decisions (7.7/s) | reward/step 0.0019 | pg -0.003 vf 0.055 ent 0.23 kl 0.096
+iter 33 | 33792 decisions (8.3/s) | reward/step 0.0015 | pg -0.001 vf 0.142 ent 0.08 kl 0.014
+iter 34 | 34816 decisions (8.8/s) | reward/step -0.0071 | pg -0.004 vf 1.066 ent 0.25 kl 0.029 | episodes 1: mean ret -1.17, turn -1.0, cities 0.0, unstick 43.0
+iter 35 | 35840 decisions (7.4/s) | reward/step 0.0008 | pg -0.003 vf 0.223 ent 0.32 kl 0.100 | episodes 1: mean ret 1.04, turn 37.0, cities 1.0, unstick 58.0
+iter 36 | 36864 decisions (8.2/s) | reward/step 0.0008 | pg -0.003 vf 0.244 ent 0.27 kl 0.058
+iter 37 | 37888 decisions (7.4/s) | reward/step -0.0006 | pg 0.000 vf 0.054 ent 0.20 kl 0.037
+iter 38 | 38912 decisions (6.6/s) | reward/step -0.0007 | pg -0.001 vf 0.039 ent 0.21 kl 0.048 | episodes 1: mean ret -0.36, turn 11.0, cities 1.0, unstick 44.0
+iter 39 | 39936 decisions (7.4/s) | reward/step 0.0009 | pg -0.002 vf 0.136 ent 0.37 kl 0.044 | episodes 2: mean ret 2.55, turn 82.0, cities 1.0, unstick 32.0
+iter 40 | 40960 decisions (7.4/s) | reward/step -0.0001 | pg -0.004 vf 0.209 ent 0.30 kl 0.030
+done: 40960 decisions in 5776 s

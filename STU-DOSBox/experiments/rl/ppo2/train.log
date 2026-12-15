@@ -1,0 +1,4 @@
+ppo: 4 envs, 256 decisions/env/iter, obs dim 2168, actions 384
+iter 1 | 1024 decisions (9.5/s) | reward/step 0.0000 | pg -0.006 vf 1.219 ent 0.09 kl 0.001
+iter 2 | 2048 decisions (9.1/s) | reward/step 0.0000 | pg 0.000 vf 0.233 ent 0.07 kl 0.000
+iter 3 | 3072 decisions (8.8/s) | reward/step 0.0000 | pg -0.000 vf 0.232 ent 0.11 kl 0.000
