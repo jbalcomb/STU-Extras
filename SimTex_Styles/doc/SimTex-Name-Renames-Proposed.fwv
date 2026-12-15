@@ -330,7 +330,7 @@ Update_Move_Map_City_Perimeter_Restrictions        rename  Update_City_Perimeter
 Load_BUILDDAT                                      rename  Load_Building_Data                        heuristic 7: no 8.3 file names in code names
 Load_SPELLDAT                                      rename  Load_Spell_Data                           heuristic 7
 Load_TERRSTAT                                      rename  Load_Terrain_Stats                        heuristic 7
-CP_Is_Dead                                         rename  All_Computer_Players_Dead                 true when no non-human player has a fortress or a city
+CP_Is_Dead                                         rename  No_AI_Players_Alive                       ovr093 end-of-wizard sequence; tier-3 decision
 Player_Colony_Autobuild_CP                         rename  Autobuild_Computer_Colony                 verb-first; CP = computer player
 Player_Colony_Autobuild_HP                         rename  Autobuild_Human_Colony                    verb-first; HP = human player
 Player_Colony_Autobuild_NP                         rename  Autobuild_Neutral_Colony                  verb-first; NP = neutral player
@@ -414,12 +414,12 @@ RAM_Set_Minimum                                    keep    RAM_Set_Minimum      
 PageFlip_FX                                        rename  Page_Flip_Effect                          runs the page-flip effect chosen in _page_flip_effect (wipe, fade); CamelCase and the unattested FX removed
 Play_Standard_Click_MGC                            rename  Play_Standard_Click                       MAGIC's copy (an empty body there); the ledger names per EXE, so the _MGC tag is not needed
 Wait_30_Ticks                                      keep    Wait_30_Ticks                             waits 30 timer ticks (Mark_Time, Release_Time(30)); no caller in 1.31; a number in a name is attested (New09_Handler, Mode_X240)
-Conquest_Animation_Draw                            family  Draw_Conquest_Animation                   draws the conquest animation's current stage; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_Conquerors_Approach        rename  Draw_Conquerors_Approach                  draws the conquering wizard approaching, by m_conquest_anim_stage; 43 chars is over the 31 limit; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_Setup_Zap_Scene            family  Draw_Conquest_Zap_Scene                   sets up and draws the zap scene; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_Zapped_Wizard              family  Draw_Zapped_Wizard                        draws the defeated wizard being zapped; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_Zap_Strike                 family  Draw_Zap_Strike                           draws the zap strike; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
-Conquest_Animation_Draw_End_Pose                   family  Draw_Conquest_End_Pose                    draws the closing pose; the conquest animation's draw steps (CONQUEST.c); Draw_<X> verb-first (§3.3), renamed as a family
+Conquest_Animation_Draw                            rename  Draw_Conquest_Flic                        ovr093 end-of-wizard sequence; tier-3 decision
+Conquest_Animation_Draw_Conquerors_Approach        rename  Draw_Conquest_Approach                    ovr093 end-of-wizard sequence; tier-3 decision
+Conquest_Animation_Draw_Setup_Zap_Scene            rename  Load_Conquest_Zap_Anims                   ovr093 end-of-wizard sequence; tier-3 decision
+Conquest_Animation_Draw_Zapped_Wizard              rename  Draw_Zapped_Wizard                        ovr093 end-of-wizard sequence; tier-3 decision
+Conquest_Animation_Draw_Zap_Strike                 rename  Draw_Zap_Strike                           ovr093 end-of-wizard sequence; tier-3 decision
+Conquest_Animation_Draw_End_Pose                   rename  Draw_Conquest_End_Pose                    ovr093 end-of-wizard sequence; tier-3 decision
 Draw_File_Animation_Frame_ASM                      rename  Draw_File_Animation_Frame                 draws one frame of a file animation (the asm core); extends MoO2's Draw_File_Animation; _ASM says how ReMoM builds it, not what it does
 Picture_EMM_Handle                                 keep    Picture_EMM_Handle                        the EMS handle a picture is held in; noun-first accessor (§3.3); Handle is the noun, not a verb
 LBX_Get_Entry_Data                                 rename  Open_Farload_Entry                        opens the loader's LBX file and returns the handle with the entry's start and length, for streaming loaders; farload.c vocabulary; tier-3 decision in SimTex-Tier3-Decisions.tsv
@@ -481,3 +481,10 @@ EMS_Clipped_Draw_Map4Pages                         rename  Clipped_Map_Next_EMM_
 Add_Picture_To_Bitmap_EMM                          rename  Add_EMM_Picture_To_Bitmap                 Add_Picture_To_Bitmap from EMM; tier-3 decision
 EMM_MapNextIMGPages2                               rename  Map_Next_EMM_Frame_2                      bitmap.c page step copy; tier-3 decision
 EMM_Map4Pages_VGAFILEH1234                         rename  Map_VGA_File                              VGAFILEH blocks 1-4; tier-3 decision
+Conquest_Animation                                 rename  Play_Conquest_Flic                        ovr093 end-of-wizard sequence; tier-3 decision
+Win_Animation                                      rename  Play_Normal_Win_Flic                      ovr093 end-of-wizard sequence; tier-3 decision
+Win_Animation_Draw                                 rename  Draw_Normal_Win_Flic                      ovr093 end-of-wizard sequence; tier-3 decision
+Lose_Animation                                     rename  Play_Lose_Flic                            ovr093 end-of-wizard sequence; tier-3 decision
+Lose_Animation_Draw                                rename  Draw_Lose_Flic                            ovr093 end-of-wizard sequence; tier-3 decision
+Return_Animation                                   rename  Play_Return_Flic                          ovr093 end-of-wizard sequence; tier-3 decision
+Return_Animation_Draw                              rename  Draw_Return_Flic                          ovr093 end-of-wizard sequence; tier-3 decision

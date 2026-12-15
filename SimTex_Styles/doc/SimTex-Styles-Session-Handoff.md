@@ -136,7 +136,13 @@ OPEN ITEMS
    Load_LBX_Record_Into_EMM reads remaining mod 10h for the tail (also MoO1); Release_All_EMM_Handles releases the
    OVERXYZ handle again at exit from 1.20. Open: MAGIC's EMM_Sandbox2VGAFILEH / EMM_VGAFILEH2Sandbox (need a SimTex
    word for the 64K scratch arena, dseg 37EBE); whether the s32/s33 page-step copies (+3, map, +1) skip a block on
-   pictures over 96K (unverified). Next: ovr093.
+   pictures over 96K (unverified).
+   ovr093, the end of a wizard (16 WIZARDS decisions, 2026-12-15; WIZARDS only, from 1.00, the banish/Return path from
+   1.01): Resolve_Wizard_Conquest and Banish_Wizard kept; the sequences take MoO2 ERIC.C's Play_<X>_Flic form
+   (Play_Conquest_Flic, Play_Normal_Win_Flic, Play_Lose_Flic, Play_Return_Flic) with Draw_<X>_Flic callbacks. Flic is the
+   FLI/FLC format: MoO2 plays Smacker there and kept the FLIC-era names (Jim 2026-12-15); MoM's play LBX animations.
+   SimTex's own spelling Play_Loose_Flic not kept (a typo). CP_Is_Dead -> No_AI_Players_Alive. Next: GAME_PlayVictoryAnim
+   (the Spell of Mastery win; Play_Mastery_Win_Flic would match) and the Spell_Of_Mastery family.
 5. Empty routines: no invented names, a note each. tools/simtex_empty_routines.py -> doc/SimTex-Empty-Routines.tsv;
    tools/simtex_empty_routines_doc.py -> notes + STU-Extras/doc/EMPTY_ROUTINES.md (shared). SimTex releases only:
    Insecticide (1.40n) and the community patches (1.50-1.60) say nothing about an empty routine. Per-game docs
