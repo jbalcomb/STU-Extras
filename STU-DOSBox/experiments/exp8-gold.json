@@ -1,0 +1,7 @@
+{
+  "_comment": "Experiment 8 (2026-12-03): exp7 showed the no-battle settler losses happen at 0-2 gold with 3 units vanishing in the turn (upkeep disbanding, inferred). Control = walls-strong-g5-e1 + food gate. market-early moves Marketplace ahead of BuildersHall/Smithy/Barracks/Settlers; gold-gate = OG_STYLE_GOLD_MIN=30 (no Unit/Settlers while gold < 30 or falling).",
+  "control":      {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1"},
+  "market-early": {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,BuildersHall,Smithy,Barracks,Unit,Settlers,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1"},
+  "gold-gate":    {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_GOLD_MIN": "30"},
+  "both":         {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,BuildersHall,Smithy,Barracks,Unit,Settlers,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_GOLD_MIN": "30"}
+}

@@ -1,0 +1,238 @@
+# OG autopilot actions (og-autopilot.lua); replay: DeMoM --continue --scenario actions.hms --alias-points aliases.fwv
+wait 10f
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+enter
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+wait_field OG.f25_25_135_58 3s
+click OG.f25_25_135_58
+wait 4f
+wait_field OG.f25_25_135_58 3s
+click OG.f25_25_135_58
+wait_turn 1 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 2 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 3 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 4 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 5 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+enter
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+enter
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+enter
+wait 4f
+wait_field OG.f25_25_135_58 3s
+click OG.f25_25_135_58
+wait 4f
+wait_field OG.f25_25_135_58 3s
+click OG.f25_25_135_58
+wait_turn 6 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 7 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 8 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 9 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 10 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 11 120s
+wait 4f
+quicksave
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+wait_field OG.f246_176_278_184 3s
+key d
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait 4f
+next_turn
+wait_turn 12 120s
+quit

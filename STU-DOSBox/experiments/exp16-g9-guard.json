@@ -1,0 +1,55 @@
+{
+  "_comment": "Experiment 16 (2026-12-03): base = exp15 g9 with the settler arrow-key guard (no arrow key unless the presented stack is the settler's tile with <= 1+escort active). floor4 = garrison floor 4; escort0 = settlers travel alone (all 9 stay home); buy100 = buy reserve 100.",
+  "control": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "floor4": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "4",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "escort0": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "0",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "buy100": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "100"
+  }
+}

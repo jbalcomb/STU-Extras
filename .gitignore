@@ -443,3 +443,17 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+.venv/
+
+# OG autopilot experiment run outputs (bulky; results CSVs live in experiments/)
+STU-DOSBox/experiments/runs/
+
+# RL training artefacts (2026-12-14): per-iteration PPO checkpoints and per-step traces are bulky and reproducible;
+# the final checkpoint of each run, the clones, eval TSVs, train logs and the knowledge notes are kept
+STU-DOSBox/experiments/rl/*/ppo_iter*.pt
+!STU-DOSBox/experiments/rl/*/ppo_iter300.pt
+!STU-DOSBox/experiments/rl/*/ppo_iter128.pt
+!STU-DOSBox/experiments/rl/*/ppo_iter100.pt
+!STU-DOSBox/experiments/rl/*/ppo_iter040.pt
+STU-DOSBox/experiments/rl/traces*/
+STU-DOSBox/luac.out

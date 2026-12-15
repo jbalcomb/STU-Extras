@@ -1,0 +1,54 @@
+step	turn	screen	command	action	note
+0	0	Overland	shot	shot	
+1	0	Overland	key enter	key:enter	accept the default capital name
+2	0	Overland	noop	noop	
+3	0	Overland	noop	noop	
+4	0	Overland	noop	noop	
+5	0	Overland	shot	shot	
+6	0	Overland	city 6,5	rmcell:6,5	open the capital to see its production and surroundings
+7	0	City	noop	noop	
+8	0	City	noop	noop	
+9	0	City	shot	shot	
+10	0	City	prod Settlers	field:18	expansion first: the capital builds Settlers before Housing
+11	0	Production	noop	noop	
+12	0	Production	prod Settlers	field:4	
+13	0	Production	prod Settlers	field:20	
+14	0	Production	noop	noop	
+15	0	Production	noop	noop	
+16	0	Production	noop	noop	
+17	0	Production	noop	noop	
+18	0	Production	noop	noop	
+19	0	Production	noop	noop	
+20	0	Production	noop	noop	
+21	0	Production	shot	shot	
+22	0	Production	press 19	field:19	close the city screen, then split the stack: Swordsmen patrol as garrison, Spearmen scout
+23	0	Overland	noop	noop	
+24	0	Overland	noop	noop	
+25	0	Overland	noop	noop	
+26	0	Overland	shot	shot	
+27	0	Overland	cell 6,5	mcell:6,5	select the capital stack, deselect the Spearmen, put the Swordsmen on Patrol as the garrison
+28	0	Overland	noop	noop	
+29	0	Overland	noop	noop	
+30	0	Overland	noop	noop	
+31	0	Overland	noop	noop	
+32	0	Overland	noop	noop	
+33	0	Overland	noop	noop	
+34	0	Overland	noop	noop	
+35	0	Overland	city 6,5	rmcell:6,5	the left press on the capital did not select the stack, so pick the units from the city screen's unit box
+36	0	City	noop	noop	
+37	0	City	noop	noop	
+38	0	City	press 2	field:2	pick the Spearmen from the city's unit box to make it the active unit
+39	0	Overland	noop	noop	
+40	0	Overland	noop	noop	
+41	0	Overland	shot	shot	
+42	0	Overland	press Slot2	field:2	deselect the Spearmen in the unit window, then Patrol the Swordsmen as garrison
+43	0	Overland	noop	noop	
+44	0	Overland	noop	noop	
+45	0	Overland	patrol	field:13	
+46	0	Overland	noop	noop	
+47	0	Overland	noop	noop	
+48	0	Overland	noop	noop	
+49	0	Overland	shot	shot	
+50	0	Overland	patrol	field:13	retry Patrol for the Swordsmen
+51	0	Overland	noop	noop	
+52	0	Overland	noop	noop	

@@ -1,0 +1,7 @@
+{
+  "_comment": "Experiment 7 (2026-12-03): on top of the best defensive setup (walls-strong-g5-e1): escorts picked by strength (OG_STYLE_ESCORT_PICK=strong) and no Settlers while total food <= 0 (OG_STYLE_SETTLERS_FOOD=1). Boss: 'go ahead with all three' (the third, walls vs the AI's decision to attack, is an analysis).",
+  "control":        {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1"},
+  "escort-strong":  {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1", "OG_STYLE_ESCORT_PICK": "strong"},
+  "food-gate":      {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1"},
+  "both":           {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1", "OG_STYLE_ESCORT_PICK": "strong", "OG_STYLE_SETTLERS_FOOD": "1"}
+}

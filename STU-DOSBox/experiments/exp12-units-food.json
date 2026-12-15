@@ -1,0 +1,54 @@
+{
+  "_comment": "Experiment 12 (2026-12-03): exp11 buy-g8 garrisons starve (459 units lost to food in 16/16 games, 1356 food boxes answered Y). control = exp11 buy-g8-armory. ufood: OG_STYLE_UNITS_FOOD=1 (no unit built or bought while total food <= 0). ufood-tax3: + tax 1.5 gold (fewer rebels, more farmers). ufood-foodfirst: + Granary, Marketplace, FarmersMarket before BuildersHall/Smithy/Barracks.",
+  "control": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "ufood": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_UNITS_FOOD": "1"
+  },
+  "ufood-tax3": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "3",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_UNITS_FOOD": "1"
+  },
+  "ufood-foodfirst": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_UNITS_FOOD": "1"
+  }
+}

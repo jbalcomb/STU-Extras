@@ -1,0 +1,33 @@
+{
+  "_comment": "Experiment 24 (2026-12-03): first multi-map run. --newgame generates one map per seed (300-323) with the seed-201 settings. turtle vs expand-late6 (exp23's best expansion line). 48 games, ~20 min. og-draw.py regresses outcomes on the start distances.",
+  "turtle": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing"
+  },
+  "expand-late6": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_BUILD": "Unit:3,Barracks,Unit:6,Granary,Settlers,Unit:7,Settlers,CityWalls,Marketplace,FarmersMarket,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing",
+    "OG_STYLE_SITE_D": "3:2:6",
+    "OG_STYLE_SITE_T": "150",
+    "OG_STYLE_ESCORT_RULE": "threat",
+    "OG_STYLE_ESCORT_MAX": "2"
+  }
+}

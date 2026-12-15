@@ -1,0 +1,205 @@
+step	turn	screen	command	action	note
+0	0	Overland	key enter	key:enter	
+1	0	Overland	noop	noop	
+2	0	Overland	noop	noop	
+3	0	Overland	noop	noop	
+4	0	Overland	noop	noop	
+5	0	Overland	noop	noop	
+6	0	Overland	noop	noop	
+7	0	Overland	noop	noop	
+8	0	Overland	noop	noop	
+9	0	Overland	noop	noop	
+10	0	Overland	noop	noop	
+11	0	Overland	noop	noop	
+12	0	Overland	noop	noop	
+13	0	Overland	noop	noop	
+14	0	Overland	noop	noop	
+15	0	Overland	noop	noop	
+16	0	Overland	noop	noop	
+17	0	Overland	noop	noop	
+18	0	Overland	noop	noop	
+19	0	Overland	noop	noop	
+20	0	Overland	noop	noop	
+21	0	Overland	noop	noop	
+22	0	Overland	noop	noop	
+23	0	Overland	noop	noop	
+24	0	Overland	noop	noop	
+25	0	Overland	noop	noop	
+26	0	Overland	noop	noop	
+27	0	Overland	noop	noop	
+28	0	Overland	noop	noop	
+29	0	Overland	noop	noop	
+30	0	Overland	noop	noop	
+31	0	Overland	noop	noop	
+32	0	Overland	noop	noop	
+33	0	Overland	noop	noop	
+34	0	Overland	noop	noop	
+35	0	Overland	noop	noop	
+36	0	Overland	noop	noop	
+37	0	Overland	noop	noop	
+38	0	Overland	noop	noop	
+39	0	Overland	noop	noop	
+40	0	Overland	noop	noop	
+41	0	Overland	noop	noop	
+42	0	Overland	noop	noop	
+43	0	Overland	noop	noop	
+44	0	Overland	noop	noop	
+45	0	Overland	noop	noop	
+46	0	Overland	noop	noop	
+47	0	Overland	noop	noop	
+48	0	Overland	noop	noop	
+49	0	Overland	noop	noop	
+50	0	Overland	noop	noop	
+51	0	Overland	noop	noop	
+52	0	Overland	noop	noop	
+53	0	Overland	noop	noop	
+54	0	Overland	noop	noop	
+55	0	Overland	noop	noop	
+56	0	Overland	noop	noop	
+57	0	Overland	noop	noop	
+58	0	Overland	noop	noop	
+59	0	Overland	noop	noop	
+60	0	Overland	noop	noop	
+61	0	Overland	noop	noop	
+62	0	Overland	noop	noop	
+63	0	Overland	noop	noop	
+64	0	Overland	noop	noop	
+65	0	Overland	noop	noop	
+66	0	Overland	noop	noop	
+67	0	Overland	noop	noop	
+68	0	Overland	noop	noop	
+69	0	Overland	noop	noop	
+70	0	Overland	noop	noop	
+71	0	Overland	noop	noop	
+72	0	Overland	noop	noop	
+73	0	Overland	noop	noop	
+74	0	Overland	noop	noop	
+75	0	Overland	noop	noop	
+76	0	Overland	noop	noop	
+77	0	Overland	noop	noop	
+78	0	Overland	noop	noop	
+79	0	Overland	noop	noop	
+80	0	Overland	noop	noop	
+81	0	Overland	noop	noop	
+82	0	Overland	noop	noop	
+83	0	Overland	noop	noop	
+84	0	Overland	noop	noop	
+85	0	Overland	noop	noop	
+86	0	Overland	noop	noop	
+87	0	Overland	noop	noop	
+88	0	Overland	noop	noop	
+89	0	Overland	noop	noop	
+90	0	Overland	noop	noop	
+91	0	Overland	noop	noop	
+92	0	Overland	noop	noop	
+93	0	Overland	noop	noop	
+94	0	Overland	noop	noop	
+95	0	Overland	noop	noop	
+96	0	Overland	noop	noop	
+97	0	Overland	noop	noop	
+98	0	Overland	noop	noop	
+99	0	Overland	noop	noop	
+100	0	Overland	noop	noop	
+101	0	Overland	noop	noop	
+102	0	Overland	noop	noop	
+103	0	Overland	noop	noop	
+104	0	Overland	press Spells	field:6	
+105	0	Spellbook	key esc	key:esc	
+106	0	Overland	press Spells	field:6	
+107	0	Spellbook	key esc	key:esc	
+108	0	Overland	press Spells	field:6	
+109	0	Spellbook	key esc	key:esc	
+110	0	Overland	press Spells	field:6	
+111	0	Spellbook	key esc	key:esc	
+112	0	Overland	press Spells	field:6	
+113	0	Spellbook	key esc	key:esc	
+114	0	Overland	press Spells	field:6	
+115	0	Spellbook	key esc	key:esc	
+116	0	Overland	press Spells	field:6	
+117	0	Spellbook	key esc	key:esc	
+118	0	Overland	press Spells	field:6	
+119	0	Spellbook	key esc	key:esc	
+120	0	Overland	press Spells	field:6	
+121	0	Spellbook	key esc	key:esc	
+122	0	Overland	press Spells	field:6	
+123	0	Spellbook	key esc	key:esc	
+124	0	Overland	press Spells	field:6	
+125	0	Spellbook	key esc	key:esc	
+126	0	Overland	press Spells	field:6	
+127	0	Spellbook	key esc	key:esc	
+128	0	Overland	press Spells	field:6	
+129	0	Spellbook	key esc	key:esc	
+130	0	Overland	press Spells	field:6	
+131	0	Spellbook	key esc	key:esc	
+132	0	Overland	press Spells	field:6	
+133	0	Spellbook	key esc	key:esc	
+134	0	Overland	press Spells	field:6	
+135	0	Spellbook	key esc	key:esc	
+136	0	Overland	press Spells	field:6	
+137	0	Spellbook	key esc	key:esc	
+138	0	Overland	press Spells	field:6	
+139	0	Spellbook	key esc	key:esc	
+140	0	Overland	press Spells	field:6	
+141	0	Spellbook	key esc	key:esc	
+142	0	Overland	press Spells	field:6	
+143	0	Spellbook	key esc	key:esc	
+144	0	Overland	press 4	field:4	
+145	0	Overland	press 4	field:4	
+146	0	Overland	press 4	field:4	
+147	0	Overland	press 4	field:4	
+148	0	Overland	press 4	field:4	
+149	0	Overland	press 4	field:4	
+150	0	Overland	press 4	field:4	
+151	0	Overland	press 4	field:4	
+152	0	Overland	press 4	field:4	
+153	0	Overland	press 4	field:4	
+154	0	Overland	key kp5	key:kp5	
+155	0	Overland	key kp5	key:kp5	
+156	0	Overland	key kp5	key:kp5	
+157	0	Overland	key kp5	key:kp5	
+158	0	Overland	key kp5	key:kp5	
+159	0	Overland	key kp5	key:kp5	
+160	0	Overland	key kp5	key:kp5	
+161	0	Overland	key kp5	key:kp5	
+162	0	Overland	key kp5	key:kp5	
+163	0	Overland	key kp5	key:kp5	
+164	0	Overland	key kp5	key:kp5	
+165	0	Overland	key kp5	key:kp5	
+166	0	Overland	key kp5	key:kp5	
+167	0	Overland	key kp5	key:kp5	
+168	0	Overland	key kp5	key:kp5	
+169	0	Overland	key kp5	key:kp5	
+170	0	Overland	key kp5	key:kp5	
+171	0	Overland	key kp5	key:kp5	
+172	0	Overland	key kp5	key:kp5	
+173	0	Overland	key kp5	key:kp5	
+174	0	Overland	key kp5	key:kp5	
+175	0	Overland	key kp5	key:kp5	
+176	0	Overland	key kp5	key:kp5	
+177	0	Overland	key kp5	key:kp5	
+178	0	Overland	key kp5	key:kp5	
+179	0	Overland	key kp5	key:kp5	
+180	0	Overland	key kp5	key:kp5	
+181	0	Overland	key kp5	key:kp5	
+182	0	Overland	key kp5	key:kp5	
+183	0	Overland	key kp5	key:kp5	
+184	0	Overland	key kp5	key:kp5	
+185	0	Overland	key kp5	key:kp5	
+186	0	Overland	key kp5	key:kp5	
+187	0	Overland	key kp5	key:kp5	
+188	0	Overland	key kp5	key:kp5	
+189	0	Overland	key kp5	key:kp5	
+190	0	Overland	key kp5	key:kp5	
+191	0	Overland	key kp5	key:kp5	
+192	0	Overland	key kp5	key:kp5	
+193	0	Overland	key kp5	key:kp5	
+194	0	Overland	key kp5	key:kp5	
+195	0	Overland	key kp5	key:kp5	
+196	0	Overland	key kp5	key:kp5	
+197	0	Overland	key kp5	key:kp5	
+198	0	Overland	key kp5	key:kp5	
+199	0	Overland	key kp5	key:kp5	
+200	0	Overland	key kp5	key:kp5	
+201	0	Overland	key kp5	key:kp5	
+202	0	Overland	key kp5	key:kp5	
+203	0	Overland	key kp5	key:kp5	

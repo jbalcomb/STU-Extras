@@ -1,0 +1,5 @@
+label	port	noop_ms	press_ms	esc_ms	timeout_ms	press_ok	esc_ok	reset_ms	reset_ok	press2_ok	esc2_ok	noop_mean	press_mean	timeout_mean	decisions	secs	ignored_key
+dynamic-20	8663	1.2	17.1	16.1	43.4	30/30	30/30	2.7	1	10/10	10/10	1.2	17.2	44.3	152	2.3	z
+dynamic-100	8661	3.4	19.4	18.2	43.5	30/30	30/30	5.0	1	10/10	10/10	3.8	19.1	44.6	152	2.6	z
+normal-20	8662	4.3	179.7	149.7	398.3	30/30	30/30	3.0	1	10/10	10/10	3.9	180.5	396.2	152	21.6	z
+normal-100	8660	17.9	209.4	172.9	428.7	30/30	30/30	14.5	1	10/10	10/10	18.0	204.8	428.9	152	25.0	z

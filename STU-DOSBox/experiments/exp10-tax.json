@@ -1,0 +1,46 @@
+{
+  "_comment": "Experiment 10 (2026-12-03): tax rate. Start save has tax_rate 2 (1 gold/pop, 20% unrest; probe-tax.lua). Ten build/garrison/gate variants left alive-at-200 at 2-7/16 with flat gold income; OG_STYLE_TAX sets the Tax Per Population row once at game start (F7). control = exp9 gate2.",
+  "control": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "5",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2"
+  },
+  "tax3": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "5",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "3"
+  },
+  "tax4": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "5",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4"
+  },
+  "tax5": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "5",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "5"
+  }
+}

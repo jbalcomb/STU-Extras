@@ -2066,6 +2066,7 @@ static inline void og_force_seed_init(void) {
     og_force_seed_inited = 1;
     const char* s = getenv("OG_FORCE_SEED");
     if (s && *s) { og_force_seed = (Bit32u)strtoul(s, NULL, 0); og_force_seed_on = 1; }
+    if (og_force_seed_on) fprintf(stderr, "[SEED-FORCE] armed: OG_FORCE_SEED=0x%08X\n", (unsigned)og_force_seed);  /* CLAUDE */
 }
 
 /* Identify the reseed function from the seed-store IP.  Randomize() and
@@ -5469,6 +5470,146 @@ int         OG_LUA_ScreenTrack_Id(void)   { return og_current_screen_id; }
 const char* OG_LUA_ScreenTrack_Name(void) { return og_current_screen_label; }
 void        OG_LUA_HeavyTrace(int on)     { og_heavy_on = on ? 1 : 0; }
 
+/* CLAUDE: WIZARDS.EXE Randomize() seed forcing on the Lua fast path (Powered by Claude).
+ *  The heavy-path forcing above pins MAGIC.EXE only and is gated off by og_heavy_on
+ *  whenever a Lua script runs.  Autopilot/matchup runs launch WIZARDS.EXE directly, whose
+ *  two startup Randomize() calls seed random_seed (DGROUP 0x7846, 4 bytes) from the clock;
+ *  the human research list etc. draw from it, so two launches differ.  The hook finds
+ *  Randomize() in the loaded WZD function table (seg_ea + ip_offset + base_offset, the same
+ *  mapping the screen tracker uses), scans it for the final seed store `A3 48 78`
+ *  (mov [random_seed+2], ax -- INSTR_CAPTURES), and on the instruction after that store
+ *  overwrites the 32-bit seed with OG_FORCE_SEED: the value DeMoM gets with --seed1/--seed2
+ *  (Init.c layers Set_Random_Seed after each startup Randomize).  Every WZD Randomize is
+ *  forced (the P0 rule of OG-Seed-Forcing-PRD.md). */
+#define OG_WZD_RANDOM_SEED_OFF 0x7846u    /* DGROUP: random_seed (INSTR_CAPTURES, width 4) */
+static Bit32u og_fs_target  = 0;          /* runtime linear of the seed store in Randomize() */
+static int    og_fs_pending = 0;
+/* CLAUDE: block-entry variant for the dynamic core (OG_DynBlockHook below).  The dynamic
+ * core only returns to its dispatch loop at block boundaries (call/ret/indirect jumps), so
+ * the seed is written when the block that starts at Randomize()'s RETURN ADDRESS is
+ * dispatched: by then the store has executed and nothing has consumed the seed. */
+static Bit32u og_fs_entry   = 0;          /* runtime linear of Randomize()'s entry */
+static Bit32u og_fs_ret_lin = 0;          /* return address recorded at that entry */
+static inline void og_fs_find_target(struct og_exe_info* e) {
+    unsigned f, sg;
+    for (f = 0; f < e->func_count; f++) {
+        Bit32u seg_ea = 0xFFFFFFFFu, rt, p;
+        if (strcmp(e->funcs[f].func_name, "Randomize") != 0) continue;
+        for (sg = 0; sg < e->seg_count; sg++)
+            if (e->segs[sg].seg_idx == e->funcs[f].seg_idx) { seg_ea = e->segs[sg].seg_ea; break; }
+        if (seg_ea == 0xFFFFFFFFu) return;
+        rt = (Bit32u)((Bit32s)(seg_ea + e->funcs[f].ip_offset) + e->base_offset);
+        for (p = rt; p < rt + 0x60; p++) {
+            if (mem_readb(p) == 0xA3 &&
+                mem_readb(p + 1) == (Bit8u)((OG_WZD_RANDOM_SEED_OFF + 2) & 0xFF) &&
+                mem_readb(p + 2) == (Bit8u)((OG_WZD_RANDOM_SEED_OFF + 2) >> 8)) {
+                og_fs_target = p;
+                og_fs_entry  = rt;                                              /* CLAUDE */
+                {   /* CLAUDE: callers reach overlay functions through the resident j_ stub, which
+                     * is what starts a dynamic-core block; key the entry on j_Randomize if present */
+                    unsigned g, sg2;
+                    for (g = 0; g < e->func_count; g++) {
+                        Bit32u seg2 = 0xFFFFFFFFu;
+                        if (strcmp(e->funcs[g].func_name, "j_Randomize") != 0) continue;
+                        for (sg2 = 0; sg2 < e->seg_count; sg2++)
+                            if (e->segs[sg2].seg_idx == e->funcs[g].seg_idx) { seg2 = e->segs[sg2].seg_ea; break; }
+                        if (seg2 != 0xFFFFFFFFu) {
+                            og_fs_entry = (Bit32u)((Bit32s)(seg2 + e->funcs[g].ip_offset) + e->base_offset);
+                            fprintf(stderr, "[SEED-FORCE] j_Randomize stub at lin %05X (dyn entry key)\n", (unsigned)og_fs_entry);
+                        }
+                        break;
+                    }
+                }
+                fprintf(stderr, "[SEED-FORCE] WIZARDS Randomize() seed store at lin %05X (entry %05X)\n",
+                        (unsigned)p, (unsigned)rt);
+                return;
+            }
+        }
+        return;
+    }
+}
+static inline void og_force_seed_fast(Bit16u cs_val, Bit16u ip_val) {
+    og_force_seed_init();
+    if (!og_force_seed_on) return;
+    if (og_active_exe_idx != OG_SR_WZD_EXE_IDX) return;
+    struct og_exe_info* e = &og_exes[OG_SR_WZD_EXE_IDX];
+    if (!og_fs_target) { if (e->func_count) og_fs_find_target(e); if (!og_fs_target) return; }
+    if (og_fs_pending) {                       /* the matched store has now executed */
+        Bit32u was = (Bit32u)real_readw(e->runtime_ds, OG_WZD_RANDOM_SEED_OFF) |
+                     ((Bit32u)real_readw(e->runtime_ds, (Bit16u)(OG_WZD_RANDOM_SEED_OFF + 2)) << 16);
+        og_fs_pending = 0;
+        real_writew(e->runtime_ds, OG_WZD_RANDOM_SEED_OFF, (Bit16u)(og_force_seed & 0xFFFFu));
+        real_writew(e->runtime_ds, (Bit16u)(OG_WZD_RANDOM_SEED_OFF + 2), (Bit16u)(og_force_seed >> 16));
+        fprintf(stderr, "[SEED-FORCE] WIZARDS Randomize: was 0x%08X now 0x%08X\n",
+                (unsigned)was, (unsigned)og_force_seed);
+    }
+    if ((((Bit32u)cs_val << 4) + ip_val) == og_fs_target) og_fs_pending = 1;
+}
+/* CLAUDE: called by the dynamic core (core_dyn_x86.cpp) at every block dispatch.
+ * Screen tracking keys on function entries, which are always block starts (a call ends
+ * the calling block); the seed pin keys on Randomize()'s entry and return address.
+ * NON-static: og_sort_trace.h is included by core_normal.cpp only (see the Lua bridge).
+ * Powered by Claude. */
+static Bit16u og_dyn_last_ds = 0xFFFF;
+void OG_DynBlockHook(Bit16u cs_val, Bit16u ip_val) {
+    /* CLAUDE: the dynamic core never dispatched a block at Randomize()'s entry (measured:
+     * no block start within 0x80 bytes of it), so the pin watches the seed word itself:
+     * after WIZARDS.EXE is bound, the first change of random_seed (DS:7846) is Randomize()'s
+     * clock store, and it is overwritten before the next block runs (every consumer is a
+     * far call to random(), i.e. a block boundary).  Powered by Claude. */
+    static Bit16u og_dyn_last_ds = 0xFFFF;
+    static Bit32u og_dyn_seed_seen = 0;
+    static int    og_dyn_seed_init = 0, og_dyn_seed_done = 0;
+    static unsigned long og_dyn_calls = 0;
+    og_dyn_calls++;
+    {
+        Bit16u ds_val = SegValue(ds);
+        if (ds_val != og_dyn_last_ds) {
+            int before = og_active_exe_idx;
+            og_dyn_last_ds = ds_val; og_detect_active_exe(ds_val);
+            if (og_active_exe_idx != before)
+                fprintf(stderr, "[SEED-DBG] exe bound -> %d at hook call %lu, block %05X\n", og_active_exe_idx, og_dyn_calls,
+                        (unsigned)(((Bit32u)cs_val << 4) + ip_val));
+        }
+    }
+    og_screen_track(cs_val, ip_val);
+    og_force_seed_init();
+    if (!og_force_seed_on || og_dyn_seed_done) return;
+    if (og_active_exe_idx != OG_SR_WZD_EXE_IDX) return;
+    {
+        struct og_exe_info* e = &og_exes[OG_SR_WZD_EXE_IDX];
+        Bit32u cur = (Bit32u)real_readw(e->runtime_ds, OG_WZD_RANDOM_SEED_OFF) |
+                     ((Bit32u)real_readw(e->runtime_ds, (Bit16u)(OG_WZD_RANDOM_SEED_OFF + 2)) << 16);
+        if (!og_dyn_seed_init) {
+            og_dyn_seed_seen = cur; og_dyn_seed_init = 1;
+            fprintf(stderr, "[SEED-DBG] first seed observation 0x%08X at hook call %lu, block %05X\n", (unsigned)cur, og_dyn_calls,
+                    (unsigned)(((Bit32u)cs_val << 4) + ip_val));
+            return;
+        }
+        if (cur != og_dyn_seed_seen) {
+            /* CLAUDE: Boss: Init_Drivers calls Randomize() twice; the normal-core pin fires on
+             * every execution of the store, so pin the first OG_DYN_SEED_PINS (default 2)
+             * changes and log the next few to see where random() starts consuming it. */
+            static int pins = -1, changes = 0;
+            if (pins < 0) { const char* v = getenv("OG_DYN_SEED_PINS"); pins = (v && *v) ? atoi(v) : 2; }
+            changes++;
+            if (changes <= pins) {
+                real_writew(e->runtime_ds, OG_WZD_RANDOM_SEED_OFF, (Bit16u)(og_force_seed & 0xFFFFu));
+                real_writew(e->runtime_ds, (Bit16u)(OG_WZD_RANDOM_SEED_OFF + 2), (Bit16u)(og_force_seed >> 16));
+                og_dyn_seed_seen = og_force_seed;
+                fprintf(stderr, "[SEED-FORCE] WIZARDS random_seed change %d pinned (dyn) at hook call %lu block %05X: was 0x%08X now 0x%08X\n",
+                        changes, og_dyn_calls, (unsigned)(((Bit32u)cs_val << 4) + ip_val), (unsigned)cur, (unsigned)og_force_seed);
+                if (changes == pins) og_dyn_seed_done = 0;        /* keep logging a few more */
+            } else {
+                og_dyn_seed_seen = cur;
+                if (changes <= pins + 4)
+                    fprintf(stderr, "[SEED-DBG] seed change %d (not pinned) at hook call %lu block %05X: now 0x%08X\n",
+                            changes, og_dyn_calls, (unsigned)(((Bit32u)cs_val << 4) + ip_val), (unsigned)cur);
+                else og_dyn_seed_done = 1;
+            }
+        }
+    }
+}
 static inline void og_sort_trace_check(void) {
     Bit16u cs_val = SegValue(cs);
     Bit16u ip_val = (Bit16u)(reg_eip & 0xFFFFu);
@@ -5482,6 +5623,7 @@ static inline void og_sort_trace_check(void) {
     /* Lua screen tracker: lightweight and self-gated, and needs only the overlay
      * table + base_offset that og_detect_active_exe set up. Runs on BOTH paths. */
     og_screen_track(cs_val, ip_val);
+    og_force_seed_fast(cs_val, ip_val);   /* CLAUDE: WZD seed pin, before the heavy gate */
 
     /* ML/gameplay fast path.  Everything below is the matchup project's heavy
      * per-instruction instrumentation, which the ML/recording path does not need

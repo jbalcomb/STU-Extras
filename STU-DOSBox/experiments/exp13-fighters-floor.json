@@ -1,0 +1,55 @@
+{
+  "_comment": "Experiment 13 (2026-12-03): base = exp12 ufood-foodfirst. fighters: FightersGuild after Armory (High Men Pikemen, tier 5). floor4: OG_STYLE_GARRISON_FLOOR=4 (units built under 4 defenders regardless of the gold/food gates; exp12 tax3 lost 3 games at turn 18 with 2 defenders). both.",
+  "control": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "fighters": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "floor4": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "4",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "fighters-floor4": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "4",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  }
+}

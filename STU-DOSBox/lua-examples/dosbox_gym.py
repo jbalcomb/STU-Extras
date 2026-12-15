@@ -130,8 +130,11 @@ SCREEN_IDS = {
     "Unknown": -1, "Overland": 5, "City": 0, "Magic": 6, "Production": 8,
     "Items": 9, "Cities": 3, "Armies": 2, "RoadBuild": 7, "Advisor": 14,
     "Diplomacy": 15, "Spellbook": 12,
+    # the tracker's extra entry points (og_sort_trace.h, ids >= 200)   /* CLAUDE 2026-12-08 */
+    "EnemyCity": 200, "Mirror": 201, "Outpost": 202, "NpcDiplomacy": 203, "Combat": 204, "Surveyor": 205,
+    "HallOfFame": 206, "Settings": 207, "ItemMake": 208, "SpellCasting": 209,
 }
-DEFAULT_SCREENS = (-1, 5, 0, 6, 8, 9, 3, 2, 7, 14, 15, 12)
+DEFAULT_SCREENS = (-1, 5, 0, 6, 8, 9, 3, 2, 7, 14, 15, 12, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209)
 _SCREEN_LABEL = {v: k for k, v in SCREEN_IDS.items()}
 
 # Real MoM (WIZARDS.EXE) observation keys -- match mom-record.lua's OBS_WZD field

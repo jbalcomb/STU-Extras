@@ -1,0 +1,17 @@
+{
+  "_comment": "Experiment 36b (2026-12-08): Boss's early economy as a switch set. The exp33/35 turtle (garrison 9 + settlers food gate) averaged 1.04 cities on seeds 540-563 and built no settlers on Boss's map (food -1 by turn 14). Boss kept 2-3 units for 75 turns, tax 1, then expanded. boss-economy: garrison 3 until turn 100 then 9 (OG_STYLE_GARRISON_LATE), floor 2, Boss's tax schedule; boss-economy-all adds the settler wave and Patrol. Baseline exp35 turtle-rec.",
+  "boss-economy": {
+    "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "3", "OG_STYLE_GARRISON_LATE": "100:9", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30", "OG_STYLE_GOLD_FALL": "2x", "OG_STYLE_GARRISON_FLOOR": "2", "OG_STYLE_BUY_MIN": "150", "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1",
+    "OG_STYLE_TAX_SCHEDULE": "1@0,3@60,4@136"
+  },
+  "boss-economy-all": {
+    "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "3", "OG_STYLE_GARRISON_LATE": "100:9", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30", "OG_STYLE_GOLD_FALL": "2x", "OG_STYLE_GARRISON_FLOOR": "2", "OG_STYLE_BUY_MIN": "150", "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1",
+    "OG_STYLE_TAX_SCHEDULE": "1@0,3@60,4@136", "OG_STYLE_SETTLER_WAVE": "3", "OG_STYLE_GARRISON_PATROL": "1"
+  }
+}

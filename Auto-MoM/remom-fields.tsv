@@ -1,0 +1,320 @@
+file	line	kind	var	x_expr	y_expr	x	y	x2	y2	label	hotkey_expr	hk
+AdvsrScr.c	714	Hidden	full_screen_esc_field	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_esc__ovr076	
+AdvsrScr.c	990	Hidden	full_screen_esc_field	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_esc__ovr076	
+AdvsrScr.c	1125	Hidden	hotkey_next	285	180	285	180	314	199		str_hotkey_N__ovr076	78
+AdvsrScr.c	1127	Hidden	hotkey_close	265	143	265	143	299	169		str_hotkey_C__ovr076	67
+AdvsrScr.c	1131	Grid	_main_map_grid_field	MAP_SCREEN_X	MAP_SCREEN_Y							
+AdvsrScr.c	1132	Grid	cartograph_dot_grid	m_cartograph_x	m_cartograph_y							
+ArmyList.c	247	Button	button_armylist_items	273	163	273	163				cnst_HOTKEY_I_2	
+ArmyList.c	249	Button	button_armylist_ok	273	182	273	182				cnst_HOTKEY_O_4	
+ArmyList.c	257	Button	button_armylist_up_right	250	26	250	26				armylist_hotkey_NUL	
+ArmyList.c	258	Button	button_armylist_up_left	60	26	60	26				armylist_hotkey_NUL	
+ArmyList.c	271	Button	button_armylist_down_right	250	139	250	139				armylist_hotkey_NUL	
+ArmyList.c	272	Button	button_armylist_down_left	60	139	60	139				armylist_hotkey_NUL	
+ArmyList.c	809	Hidden	m_armies_list_fields[m_armies_list_field_count]	x1	y1						armylist_hotkey_NUL	
+ArmyList.c	825	Hidden		x1	y1						armylist_hotkey_NUL	
+ArmyList.c	844	Hidden	armylist_hero_portrait_fields[itr_num_hero_portrait]	x1	y1						armylist_hotkey_NUL	
+CMBMAGIC.c	1200	Hidden	spellbook_pages[(itr + 0)]	(x_start + 16)	(y_start + (itr * 22) + 17)	16		137			str_empty_string__ovr112	0
+CMBMAGIC.c	1204	Hidden	spellbook_pages[(itr + 6)]	(x_start + 148)	(y_start + (itr * 22) + 17)	148		268			str_empty_string__ovr112	0
+CMBMAGIC.c	1207	Hidden	hotkey_esc	x_start + 159	y_start + 154	159	154	177	183		\"\"	0
+CMBMAGIC.c	1208	Hidden	hotkey_f	x_start + 259	y_start + 2	259	2	272	15		str_hotkey_F__ovr112	70
+CMBMAGIC.c	1209	Hidden	hotkey_b	x_start + 13	y_start + 2	13	2	26	14		str_hotkey_B__ovr112	66
+CMBMAGIC.c	1389	Hidden	spellbook_pages[(itr + 0)]	(x_start + 16)	(y_start + (itr * 22) + 17)	16		137			str_empty_string__ovr112	0
+CMBMAGIC.c	1393	Hidden	spellbook_pages[(itr + 6)]	(x_start + 148)	(y_start + (itr * 22) + 17)	148		268			str_empty_string__ovr112	0
+CMBMAGIC.c	1396	Hidden	hotkey_esc	x_start + 159	y_start + 154	159	154	177	183		\"\"	0
+CMBMAGIC.c	1397	Hidden	hotkey_f	x_start + 259	y_start + 2	259	2	272	15		str_hotkey_F__ovr112	70
+CMBMAGIC.c	1398	Hidden	hotkey_b	x_start + 13	y_start + 2	13	2	26	14		str_hotkey_B__ovr112	66
+CMBTTST.c	79	Hidden	hotkey_ESC_field	SCREEN_XMIN	SCREEN_YMIN						\"\"	0
+CMBTTST.c	167	Hidden	hotkey_ESC_field	SCREEN_XMIN	SCREEN_YMIN						\"\"	0
+CMBTTST.c	258	Hidden	hotkey_ESC_field	SCREEN_XMIN	SCREEN_YMIN						\"\"	0
+CMBTTST.c	406	Hidden	hotkey_ESC_field	SCREEN_XMIN	SCREEN_YMIN						\"\"	0
+CONQUEST.c	509	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr093	
+CONQUEST.c	905	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr093	
+CONQUEST.c	1034	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__ovr093	0
+CONQUEST.c	1191	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr093	
+CityList.c	185	Button	button_citylist_ok	239	182	239	182				str_citylist_O	
+CityList.c	195	Button	citylist_up_button_left	11	26	11	26				emptystring__ovr065	
+CityList.c	196	Button	citylist_up_button_right	299	26	299	26				emptystring__ovr065	
+CityList.c	212	Button	citylist_down_button_left	11	139	11	139				emptystring__ovr065	
+CityList.c	213	Button	citylist_down_button_right	299	139	299	139				emptystring__ovr065	
+CityList.c	714	Hidden	m_cities_list_fields[m_cities_list_field_count]	x1	y1						emptystring__ovr065	
+CityScr.c	1484	Hidden	g_unit_window_fields[itr_stack]	(x1 - 1)	(y1 - 1)						emptystring__ovr054	
+CityScr.c	1485	Hidden	g_unit_window_fields[itr_stack]	(x1 + 1)	(y1 + 1)						emptystring__ovr054	
+CityScr.c	1525	Hidden		x1	y1						emptystring__ovr054	
+CityScr.c	1540	Button	city_screen_buy_button	214	188	214	188				cnst_HOTKEY_B	
+CityScr.c	1541	Button	city_screen_buy_button	214	188	214	188				\"B\"	66
+CityScr.c	1544	Button	city_sceen_change_button	214	188	214	188				cnst_HOTKEY_C	
+CityScr.c	1545	Button	city_screen_change_button	247	188	247	188				\"C\"	67
+CityScr.c	1547	Button	city_screen_ok_button	214	188	214	188				cnst_HOTKEY_O	
+CityScr.c	1548	Button	city_screen_ok_button	286	188	286	188				\"O\"	79
+City_ovr55.c	264	Hidden	m_troop_fields[itr_troops]	x1	y1						str_empty_string__ovr055	0
+City_ovr55.c	267	Hidden	full_screen_ESC_field	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr055	
+City_ovr55.c	1559	Hidden	city_resources_rows_fields[0]	xstart	(ystart + (itr_resource_types * 8))						str_empty_string__ovr055	0
+City_ovr55.c	1573	Hidden	city_resources_rows_fields[1]	group_two_x1	(ystart + (itr_resource_types * 8))			132			str_empty_string__ovr055	0
+City_ovr55.c	1597	Hidden	city_resources_rows_fields[3]	xstart	(ystart + (itr_resource_types * 8))						str_empty_string__ovr055	0
+City_ovr55.c	1614	Hidden	city_resources_rows_fields[4]	group_two_x1	(ystart + (itr_resource_types * 8))			132			str_empty_string__ovr055	0
+City_ovr55.c	1641	Hidden	city_resources_rows_fields[city_resource_row_field_idx]	xstart	(ystart + (itr_resource_types * 8))			132			cnst_ZeroString_30	0
+City_ovr55.c	1642	Hidden	city_resources_rows_fields[city_resource_row_field_idx]	xstart	(ystart + (itr_resource_types * 8))			132			\"\"	0
+City_ovr55.c	1735	Hidden	city_resources_rows_fields[3]	xstart	(ystart + (itr_resource_types * 8))						str_empty_string__ovr055	0
+City_ovr55.c	2112	Button	city_up_button	(xstart + 62)	(ystart - 1)						str_empty_string__ovr055	0
+City_ovr55.c	2113	Button	city_dn_button	(xstart + 62)	(ystart + 34)						str_empty_string__ovr055	0
+City_ovr55.c	2135	Hidden	city_enchantment_fields[itr]	xstart	(ystart + (itr * 7))						cnst_ZeroString_30	0
+City_ovr55.c	2136	Hidden	city_enchantment_fields[itr]	xstart	(ystart + (itr * 7))						\"\"	0
+City_ovr55.c	2138	Hidden	city_enchantment_fields[itr]	xstart	(ystart + (itr * 7))						str_empty_string__ovr055	0
+City_ovr55.c	2300	Hidden		x1	y1						cnst_ZeroString_30	0
+City_ovr55.c	2301	Hidden	city_population_row_fields[itr_figures]	x1	y1						str_empty_string__ovr055	0
+City_ovr55.c	2757	Hidden	more_field_idx	217	166	217	166	240	175		str_hotkey_M__ovr055	77
+City_ovr55.c	2761	Hidden	escape_field_idx	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr055	
+Combat.c	1608	Hidden	auto_combat_cancel_esc_field	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr090	
+Combat.c	1660	Button	spell_button_field	144	SCREEN_YBOT_CMBT	144					cnst_HOTKEY_S_3	
+Combat.c	1666	Button	wait_button_field	170	SCREEN_YBOT_CMBT	170					cnst_HOTKEY_W_2	
+Combat.c	1667	Button	done_button_field	170	(SCREEN_YBOT_CMBT + 20)	170					cnst_HOTKEY_D_5	
+Combat.c	1670	Button	info_button_field	144	178	144	178				cnst_HOTKEY_U_5	
+Combat.c	1676	Button	auto_button_field	170	(SCREEN_YBOT_CMBT + 10)	170					cnst_HOTKEY_A_4	
+Combat.c	1677	Button	flee_button_field	144	(SCREEN_YBOT_CMBT + 20)	144					cnst_HOTKEY_F	
+Combat.c	1679	Hidden	active_unit_window_field	83	173	83	173	116	198		str_empty_string__ovr090	0
+Combat.c	1681	Hidden	escape_field	0	164	0	164				str_hotkey_ESC__ovr090	
+Combat.c	1682	Grid	combat_grid_field	0	0	0	0					
+Combat.c	4833	Picture	attacker_enchantment_fields[itr]	(start_x + (itr * 17))	179		179				str_empty_string__ovr098	0
+Combat.c	4845	Picture	defender_enchantment_fields[itr]	(start_x + (itr * 17))	179		179				str_empty_string__ovr098	0
+Combat.c	5994	Hidden	full_screen_esc_field	SCREEN_XMIN	SCREEN_YMIN						cnst_HOTKEY_Esc13	
+Combat.c	11428	Grid	combat_grid_field	0	0	0	0					
+Combat.c	11429	Button	cancel_button_field	263	186	263	186				str_hotkey_ESC__ovr113	
+Combat.c	16938	Hidden	full_screen_esc_field	SCREEN_XMIN	SCREEN_YMIN						cnst_HOTKEY_Esc1A	
+Combat.c	16975	Hidden	full_screen_esc_field	SCREEN_XMIN	SCREEN_YMIN						cnst_HOTKEY_Esc1A	
+Combat.c	18675	Button	no_button_fld	(message_box_x + 101)	(message_box_y + message_height + 15)						\"N\"	78
+Combat.c	18676	Button	raze_button_fld	(message_box_x + 18)	(message_box_y + message_height + 15)						\"R\"	82
+Combat.c	18677	Hidden	window_fld	message_box_x	message_box_y						\"\"	0
+Combat.c	18678	Hidden	full_screen_esc_field	SCREEN_XMIN	SCREEN_YMIN						\"\\x1B\"	
+DIPLOMAC.c	800	Hidden	full_screen_field	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__ovr084	0
+DIPLOMAC.c	813	Hidden	full_screen_field	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__ovr084	0
+DIPLOMAC.c	1886	Hidden	full_screen_field	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__ovr084	0
+DIPLOMAC.c	5230	Hidden	full_screen_field	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__ovr086	0
+DIPLOMAC.c	5724	Hidden	full_screen_field	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__ovr086	0
+HIRE.c	268	Button	merchant_buy_button	(merchant_popup_x_start + 252)	(merchant_popup_y_start + 121)						empty_string__ovr127	0
+HIRE.c	271	Button	merchant_reject_button	(merchant_popup_x_start + 252)	(merchant_popup_y_start + 140)						\"\"	0
+HIRE.c	565	Button	hire_button_field	(window_x + 221)	(window_y + 143)						str_hotkey_H__ovr127	72
+HIRE.c	572	Button	hire_button_field	(window_x + 221)	(window_y + 143)						str_hotkey_A__ovr127	65
+HIRE.c	577	Button	reject_button_field	(window_x + 221)	(window_y + 162)						\"\"	0
+HIRE.c	854	Button	hire_button_field	(window_x + 221)	(window_y + 143)						empty_string__ovr127	0
+HIRE.c	857	Button	reject_button_field	(window_x + 221)	(window_y + 162)						\"\"	0
+INTRO.c	153	Hidden	fullscreen_field	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__MGC_ovr058	0
+ItemMake.c	1048	Input	m_itemmake_item_name_field	30	13	30	13				empty_string__ovr115	0
+ItemMake.c	1058	Button	m_itemmake_weapon_fields[itr]	(156 + (33 * (itr % 5)))	(3 + (15 * (itr / 5)))						empty_string__ovr115	0
+ItemMake.c	1065	Button	m_itemmake_weapon_fields[itr]	(156 + (33 * (itr % 5)))	(3 + (15 * (itr / 5)))						empty_string__ovr115	0
+ItemMake.c	1071	Button	m_itemmake_cost_window_ok_button	281	180	281	180				cnst_HOTKEY_Esc18	
+ItemMake.c	1073	Button	m_itemmake_icon_window_left_arrow_button	4	24	4	24				empty_string__ovr115	0
+ItemMake.c	1075	Button	m_itemmake_icon_window_right_arrow_button	17	24	17	24				empty_string__ovr115	0
+ItemMake.c	1133	Hidden	m_itemmake_weapon_power_fields[(FullList_LoopVar + itr)]	x_start	(y_start - 2)			78	7		empty_string__ovr115	0
+ItemMake.c	1141	Hidden	m_itemmake_weapon_power_fields[(FullList_LoopVar + itr)]	x_start	(y_start - 2)			98	7		empty_string__ovr115	0
+ItemMake.c	2123	Hidden	bookmark_field	187	168	187	168	205	199		\"\"	0
+ItemMake.c	2125	Hidden	foreward_field	(x_start + 259)	(y_start + 2)	259	2	272	15		cnst_HOTKEY_F_3	
+ItemMake.c	2127	Hidden	backward_field	(x_start + 13)	(y_start + 2)	13	2	26	14		cnst_HOTKEY_B_4	
+ItemMake.c	2135	Hidden	spell_fields[itr]	(x_start + 28 + ((itr / 14) * 130))	(y_start + 7 + ((itr % 14) * 10))						empty_string__ovr115	0
+ItemMake.c	2229	Button	spell_fields[itr2]	((itr2 * 23) + (158 + x_start) - (leave_screen * 140))	(11 + (itr * 10) + y_start + (leave_screen * 10))						empty_string__ovr115	0
+ItemScrn.c	1129	Hidden	m_item_screen_hero_fields[itr_hero_slots]	portrait_x1	portrait_y1						cnst_ZeroString_27	0
+ItemScrn.c	1133	Hidden		(portrait_x1 + 40 + (itr_hero_items * 29))	(portrait_y1 + 16)						cnst_ZeroString_27	0
+ItemScrn.c	1144	Hidden	m_item_screen_vault_item_fields[itr_vault_items]	vault_slots_start_x	vault_slots_start_y						cnst_ZeroString_27	0
+ItemScrn.c	1152	Button	m_item_screen_alchemy_button_field	(_item_window_start_x + ITEM_SCREEN_ALCHEMY_BUTTON_X)	(_item_window_start_y + ITEM_SCREEN_ALCHEMY_BUTTON_Y)						cnst_HOTKEY_A_3	
+ItemScrn.c	1153	Button	m_item_screen_ok_button_field	(_item_window_start_x + ITEM_SCREEN_OK_BUTTON_X)	(_item_window_start_y + ITEM_SCREEN_OK_BUTTON_Y)						cnst_HOTKEY_O_8	
+ItemScrn.c	1156	Hidden	m_item_screen_anvil_field	(_item_window_start_x + ITEM_SCREEN_ANVIL_X)	(_item_window_start_y + ITEM_SCREEN_ANVIL_Y)						cnst_ZeroString_27	0
+ItemScrn.c	1160	Hidden	m_item_screen_window_field	_item_window_start_x	_item_window_start_y						cnst_ZeroString_27	0
+ItemScrn.c	1163	Hidden	m_item_screen_exit_field	0	0	0	0				cnst_ZeroString_27	0
+ItemView.c	82	Hidden	hotkey_ESC	0	0	0	0				\"\"	0
+ItemView.c	221	Hidden	hotkey_ESC	0	0	0	0				\"\\x1B\"	
+LVLMAKE.c	256	Picture	uv_special_icon_fields[itr]	xmin	ymin						str_empty_string__ovr102	0
+LVLMAKE.c	260	Hidden	uv_special_desc_fields[itr]	(xmin + 19)	(ymin + 5)						str_empty_string__ovr102	0
+LVLMAKE.c	284	Hidden	hotkey_ESC	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr102	
+Lair.c	1106	Button	yes_button	(message_box_x + 100)	(tmp_text_y2 + 5)						cnst_HOTKEY_Y_2	
+Lair.c	1107	Button	yes_button	(message_box_x + 100)	(tmp_text_y2 + 5)						\"Y\"	89
+Lair.c	1109	Button	no_buttom	(message_box_x + 17)	(tmp_text_y2 + 5)						cnst_HOTKEY_N_3	
+Lair.c	1110	Button	no_button	(message_box_x + 17)	(tmp_text_y2 + 5)						\"N\"	78
+Lair.c	1112	Hidden	Label_Ctrl_Index	message_box_x	message_box_y						cnst_ZeroString_0	0
+Lair.c	1113	Hidden	Label_Ctrl_Index	message_box_x	message_box_y						\"\"	0
+Lair.c	1117	Hidden	hotkey_ESC	SCREEN_XMIN	SCREEN_YMIN						cnst_HOTKEY_EscE	
+Lair.c	1118	Hidden	hotkey_ESC	SCREEN_XMIN	SCREEN_YMIN						\"\\x1B\"	
+LoadScr.c	392	Hidden	loadsave_quit_button	x_start	y_start			39	13		str_empty_string__ovr160	0
+LoadScr.c	393	Hidden	loadsave_load_button	(x_start + 40)	y_start	40		78	13		str_empty_string__ovr160	0
+LoadScr.c	394	Hidden	loadsave_save_button	122	y_start	122		159	13		str_empty_string__ovr160	0
+LoadScr.c	395	Hidden	loadsave_ok_button	231	y_start	231		270	13		str_empty_string__ovr160	0
+LoadScr.c	396	Hidden	loadsave_settings_button	172	y_start	172		229	13		str_empty_string__ovr160	0
+LoadScr.c	402	Continuous_String_Input		) stores the next stack word - Load_Screen's saved DI, the caller's DI - as the field's shadow mode, which Draw_Fields() reads as -1 shadow down / 1 shadow up / anything else plain; ReMoM passes ST_NULL (plain) */ save_slot_fields[itr_save_slot_fields] = Add_Continuous_String_Input_Field(x_start	(47 + (itr_save_slot_fields * 15))							
+MagicScr.c	82	Scroll		) for research_stave_pct_pos borrows 'R' as offset [str_PWR+2] ? // WZD dseg:3488 char str_DESTIN[] = \"DESTIN\"; // WZD dseg:348F char cnst_HOTKEY_X_5 = 'X'; // WZD dseg:3491 char cnst_HOTKEY_Esc7[] = \"\\x1B\"; // WZD dseg:3493 char str_WriteItUpGiveMeASaveGame[] = \"Write it up, give me a save game.\"; // WZD dseg:3493 char aDoYouWishToCancelYour[] = \"Do you wish to cancel your \\x02\"; // WZD dseg:34D2 char aSpell_1[] = \"\\x01 spell.\"; // WZD dseg:34DB char aYouMayNotContactOth[] = \"You may not contact other wizards while you are banished.\"; // WZD dseg:3515 char cnst_Space_MP[] = \" MP\"; // WZD dseg:3519 char cnst_NoSpell[] = \"No Spell\"; // WZD dseg:3522 char aRp_0[] = \" RP\"; // WZD dseg:3526 char aSp[] = \" SP\"; // WZD dseg:352A char aCastingSkill[] = \"Casting Skill:\"; // WZD dseg:3539 char cnst_OpeningBrace_2[] = \"(\"; // WZD dseg:353B char cnst_ClosingBrace_2[] = \")\"; // WZD dseg:353D char aMagicReserve[] = \"Magic Reserve:\"; // WZD dseg:354C char aPowerBase[] = \"Power Base:\"; // WZD dseg:3558 char aCasting_0[] = \"Casting:\"; // WZD dseg:3561 char aResearching[] = \"Researching:\"; // WZD dseg:356E char aSummonTo[] = \"Summon To:\"; // WZD dseg:3579 char aNone[] = \"None\"; // WZD dseg:357E char aMore___[] = \"More...\"; // WZD dseg:3586 4D 00 cnst_HOTKEY_M_3 db 'M',0 ; DATA XREF: Magic_Screen_Add_Fields+Cvo // WZD dseg:3588 53 00 cnst_HOTKEY_S_2 db 'S',0 ; DATA XREF: Magic_Screen_Add_Fields+70vo // WZD dseg:358A char cnst_HOTKEY_O_7[] = \"O\"; // WZD dseg:358C char cnst_HOTKEY_A_2[] = \"A\"; // WZD dseg:358E char magic_lbx_file[] = \"MAGIC\"; // WZD dseg:3592 char cnst_HOTKEY_C_5[] = \"C\"; // WZD dseg:3594 char lilwiz_lbx_file[] = \"LILWIZ\"; // WZD dseg:359B char cnst_GP_3[] = \"GP\"; // WZD dseg:359E char cnst_PP[] = \"PP\"; // WZD dseg:35A1 char cnst_HOTKEY_SPACE[] = \" \"; // WZD dseg:35A3 00 align 2 // WZD dseg:35A3 END: ovr073 - Strings // WZD dseg:35A4 BEGIN: ovr074 - Strings // WZD dseg:35A4 char diplo_state[11][9] = { \"Hate\", \"Troubled\", \"Tense\", \"Restless\", \"Unease\", \"Neutral\", \"Relaxed\", \"Calm\", \"Peaceful\", \"Friendly\", \"Harmony\" }; // WZD dseg:35BA char * _treaty_type_names[5] = { aNoTreaty, aWizardPact_1, aAlliance_1, aWar, aFinalWar }; // WZD dseg:35C4 char aHate[] = \"Hate\"; // WZD dseg:35C8 00 mirror_screen_strings_null_terminator db 0 // WZD dseg:35C9 54 72 6F 75 62 6C 65 64 00 aTroubled db 'Troubled',0 // WZD dseg:35D2 54 65 6E 73 65 00 aTense db 'Tense',0 // WZD dseg:35D8 52 65 73 74 6C 65 73 73 00 aRestless db 'Restless',0 // WZD dseg:35E1 55 6E 65 61 73 65 00 aUnease db 'Unease',0 // WZD dseg:35E8 4E 65 75 74 72 61 6C 00 aNeutral db 'Neutral',0 // WZD dseg:35F0 52 65 6C 61 78 65 64 00 aRelaxed db 'Relaxed',0 // WZD dseg:35F8 43 61 6C 6D 00 aCalm db 'Calm',0 // WZD dseg:35FD 50 65 61 63 65 66 75 6C 00 aPeaceful_0 db 'Peaceful',0 // WZD dseg:3606 46 72 69 65 6E 64 6C 79 00 aFriendly db 'Friendly',0 // WZD dseg:360F 48 61 72 6D 6F 6E 79 00 aHarmony db 'Harmony',0 // WZD dseg:3617 BEGIN: _treaty_type_names // WZD dseg:3617 char aNoTreaty[] = \"No Treaty\"; // WZD dseg:3621 char aWizardPact_1[] = \"Wizard Pact\"; // WZD dseg:362D char aAlliance_1[] = \"Alliance\"; // WZD dseg:3636 char aWar[] = \"War\"; // WZD dseg:363A char aFinalWar[] = \"Final War\"; // WZD dseg:363A END: _treaty_type_names // WZD dseg:3644 1B 00 cnst_HOTKEY_Esc8 db 1Bh,0 ; should use dseg:2c56 // WZD dseg:3646 20 00 cnst_HOTKEY_SPACE_2 db ' ',0 ; DATA XREF: Mirror_Screen_Draw+8vo // WZD dseg:3648 52 65 6C 61 74 69 6F 6E 73 3A 00 aRelations db 'Relations:',0 ; DATA XREF: Mirror_Screen_Draw+17Fvo // WZD dseg:3653 54 72 65 61 74 69 65 73 3A 00 aTreaties db 'Treaties:',0 ; DATA XREF: Mirror_Screen_Draw+1F5vo // WZD dseg:365D 50 65 72 73 6F 6E 61 6C 69 74 79 3A 00 aPersonality db 'Personality:',0 ; DATA XREF: Mirror_Screen_Draw+2B3vo // WZD dseg:366A 4F 62 6A 65 63 74 69 76 65 3A 00 aObjective db 'Objective:',0 ; DATA XREF: Mirror_Screen_Draw+342vo // WZD dseg:3675 47 50 00 cnst_GP_4 db 'GP',0 ; DATA XREF: Mirror_Screen_Draw+444vo // WZD dseg:3678 4D 50 00 cnst_MP_3 db 'MP',0 ; DATA XREF: Mirror_Screen_Draw+45Evo // WZD dseg:367B 46 61 6D 65 00 cnst_Fame db 'Fame',0 ; DATA XREF: Mirror_Screen_Draw+520vo // WZD dseg:3680 61 6E 64 00 mirror_screen_abilities_list_and db 'and',0 // WZD dseg:3684 2C 00 mirror_screen_abilities_list_comma db ',',0 // WZD dseg:3686 2E 00 mirror_screen_abilities_list_period db '.',0 // WZD dseg:3688 48 65 72 6F 65 73 00 aHeroes db 'Heroes',0 ; DATA XREF: Mirror_Screen_Draw+759vo // WZD dseg:368F 54 68 65 00 cnst_The_2 db 'The',0 ; DATA XREF: Mirror_Screen_Draw+801vo // WZD dseg:3693 4C 49 4C 57 49 5A 00 mirror_lilwiz_lbx_file db 'LILWIZ',0 ; DATA XREF: Mirror_Screen_Load+5Bvo // WZD dseg:369A 4D 41 47 49 43 00 mirror_magic_lbx_file db 'MAGIC',0 ; DATA XREF: Mirror_Screen_Load+78vo ... // WZD dseg:369A END: ovr074 - Strings // dseg:958E BEGIN: ovr073 - Uninitialized Data // WZD dseg:958E /* ¿ 28 DB, 14 DW, 7 DD ? ¿ gem wiz picts - player 0 always human, always index 0 ? ~ Wizard Picture */ SAMB_ptr lilwiz_gem_segs[5]; // WZD dseg:959A 00 db 0 // WZD dseg:959B 00 db 0 // WZD dseg:959C 00 db 0 // WZD dseg:959D 00 db 0 // WZD dseg:959E 00 db 0 // WZD dseg:959F 00 db 0 // WZD dseg:95A0 00 db 0 // WZD dseg:95A1 00 db 0 // WZD dseg:95A2 00 db 0 // WZD dseg:95A3 00 db 0 // WZD dseg:95A4 00 db 0 // WZD dseg:95A5 00 db 0 // WZD dseg:95A6 00 db 0 // WZD dseg:95A7 00 db 0 // WZD dseg:95A8 00 db 0 // WZD dseg:95A9 00 db 0 // WZD dseg:95AA SAMB_ptr skill_staff_locked_seg; // WZD dseg:95AC SAMB_ptr research_staff_locked_seg; // WZD dseg:95AE SAMB_ptr mana_staff_locked_seg; // WZD dseg:95B0 SAMB_ptr magic_ok_button_seg; // WZD dseg:95B2 SAMB_ptr magic_alchemy_button_seg; // WZD dseg:95B4 SAMB_ptr skill_staff_full_seg; // WZD dseg:95B6 SAMB_ptr skill_staff_empty_seg; // WZD dseg:95B8 SAMB_ptr research_staff_full_seg; // WZD dseg:95BA SAMB_ptr research_staff_empty_seg; // WZD dseg:95BC SAMB_ptr mana_staff_full_seg; // WZD dseg:95BE SAMB_ptr mana_staff_empty_seg; // WZD dseg:95C0 SAMB_ptr grey_gem_seg; // WZD dseg:95C2 SAMB_ptr broken_grey_gem_seg; // WZD dseg:95C4 00 00 dw 0 // WZD dseg:95C6 00 00 dw 0 // WZD dseg:95C8 00 00 dw 0 // WZD dseg:95CA 00 00 dw 0 // WZD dseg:95CC 00 00 dw 0 // WZD dseg:95CE SAMB_ptr magic_background_seg; // dseg:C1EA ¿ BEGIN: ovr073 - Uninitialized Data ? // WZD dseg:C1EA SAMB_ptr magic_dipl_icon_segs[15]; // WZD dseg:C208 int16_t m_alchemy_divisor; // WZD dseg:C20A int16_t human_player_summoning_circle_city_idx; // WZD dseg:C20C int16_t gem_player_nums[4]; // WZD dseg:C214 int16_t gem_count; // WZD dseg:C216 int16_t m_alchemy_popup_exit_field; // WZD dseg:C218 int16_t m_alchemy_popup_window_field; // WZD dseg:C21A int16_t m_alchemy_arrow_button_field; // WZD dseg:C21C int16_t m_alchemy_ok_button_field; // WZD dseg:C21E int16_t m_alchemy_cancel_button_field; // WZD dseg:C220 int16_t m_alchemy_arrowbar_cycle; // WZD dseg:C222 int16_t m_alchemy_arrowbar_pos; // WZD dseg:C224 int16_t m_alchemy_amount; // WZD dseg:C226 int16_t m_alchemy_popup_start_y; // WZD dseg:C228 int16_t m_alchemy_popup_start_x; // WZD dseg:C22A SAMB_ptr m_alchemy_bar_bitm_seg; // WZD dseg:C22C /* multiple definition - MagicScr.c and SPLMASTR.c */ int16_t ovl_ench_list_cnt1; // WZD dseg:C22E int16_t * magic_gem_fields; // WZD dseg:C230 int16_t * magic_ovl_ench_flds; // WZD dseg:C232 int16_t magic_ovl_ench_list_down; // WZD dseg:C234 /* flag - controls creation of field for ovl ench list down */ int16_t magic_ovl_ench_list_scroll_flag; // WZD dseg:C236 int16_t magic_ovl_ench_list_first_item; // WZD dseg:C238 int16_t ovl_ench_cnt; // overland_enchantment_count // WZD dseg:C23A int8_t * ovl_ench_list_players; // WZD dseg:C23C /* spell_idx */ // SAMB_ptr ovl_ench_list_spells; int16_t * ovl_ench_list_spells; // WZD dseg:C23E int16_t button_magic_alchemy; // WZD dseg:C240 int16_t button_magic_ok; // WZD dseg:C242 int16_t mana_stave_pct; // WZD dseg:C244 int16_t research_stave_pct; // WZD dseg:C246 int16_t skill_stave_pct; // WZD dseg:C248 int16_t magic_mana_staff_locked; // WZD dseg:C24A int16_t magic_research_staff_locked; // WZD dseg:C24C int16_t magic_skill_staff_locked; // WZD dseg:C24E int16_t mana_stave_pct_pos; // WZD dseg:C250 int16_t research_stave_pct_pos; // WZD dseg:C252 int16_t skill_stave_pct_pos; // WZD dseg:C252 ¿ END: ovr073 - Uninitialized Data ? // WZD o73p01 void Magic_Screen(void) { int16_t multihotkey_PWR; int16_t multihotkey_RVL; int16_t multihotkey_DESTIN; int16_t hotkey_ESC; int16_t gem_y2; int16_t gem_x2; int16_t gem_y1; int16_t gem_x1; int16_t hotkey_X; int16_t screen_changed; uint8_t * players_globals; int16_t leave_screen_flag; int16_t itr_help; int16_t itr_players; int16_t input_field_idx; int16_t itr; // _SI_ Deactivate_Help_List(								
+MagicScr.c	539	Multi_Hot_Key	multihotkey_RVL	str_RVL							str_RVL	
+MagicScr.c	540	Multi_Hot_Key	multihotkey_PWR	str_PWR							str_PWR	
+MagicScr.c	541	Multi_Hot_Key	multihotkey_DESTIN	str_DESTIN							str_DESTIN	
+MagicScr.c	644	Multi_Hot_Key	multihotkey_RVL	str_RVL							str_RVL	
+MagicScr.c	645	Multi_Hot_Key	multihotkey_PWR	str_PWR							str_PWR	
+MagicScr.c	646	Multi_Hot_Key	multihotkey_DESTIN	str_DESTIN							str_DESTIN	
+MagicScr.c	680	Multi_Hot_Key	multihotkey_RVL	str_RVL							str_RVL	
+MagicScr.c	681	Multi_Hot_Key	multihotkey_PWR	str_PWR							str_PWR	
+MagicScr.c	682	Multi_Hot_Key	multihotkey_DESTIN	str_DESTIN							str_DESTIN	
+MagicScr.c	709	Multi_Hot_Key	multihotkey_RVL	str_RVL							str_RVL	
+MagicScr.c	710	Multi_Hot_Key	multihotkey_PWR	str_PWR							str_PWR	
+MagicScr.c	711	Multi_Hot_Key	multihotkey_DESTIN	str_DESTIN							str_DESTIN	
+MagicScr.c	1411	Scroll		32	102	32	102				\"M\"	77
+MagicScr.c	1412	Scroll		79	102	79	102				\"R\"	82
+MagicScr.c	1413	Scroll		126	102	126	102				\"S\"	83
+MagicScr.c	1415	Button	button_magic_ok	291	181	291	181				\"O\"	79
+MagicScr.c	1416	Button	button_magic_alchemy	232	181	232	181				\"A\"	65
+MagicScr.c	1418	Hidden	magic_mana_staff_locked	28	82	28	82	41	101		\"\"	0
+MagicScr.c	1419	Hidden	magic_research_staff_locked	75	82	75	82	88	101		\"\"	0
+MagicScr.c	1420	Hidden	magic_skill_staff_locked	122	82	122	82	135	101		\"\"	0
+MagicScr.c	1426	Hidden	magic_gem_fields[itr_gem_count]	x1	y1						str_empty_string__ovr073	0
+MagicScr.c	1437	Hidden	magic_ovl_ench_flds[itr_ovl_ench_cnt]	x1	(y1 + (10 * itr_ovl_ench_cnt))						str_empty_string__ovr073	0
+MagicScr.c	1446	Hidden	magic_ovl_ench_flds[itr_ovl_ench_list_cnt]	(x1 + (70 * (itr_ovl_ench_list_cnt % 2)))	(y1 + (9 * (itr_ovl_ench_list_cnt / 2)))						str_empty_string__ovr073	0
+MagicScr.c	1453	Hidden	magic_ovl_ench_list_down	286	163	286	163	307	169		str_empty_string__ovr073	0
+MagicScr.c	1845	Scroll		(m_alchemy_popup_start_x + 50)	(m_alchemy_popup_start_y + 25)						cnst_HOTKEY_A_2	
+MagicScr.c	1847	Button	m_alchemy_cancel_button_field	(m_alchemy_popup_start_x + 13)	(m_alchemy_popup_start_y + 39)						cnst_HOTKEY_C_5	
+MagicScr.c	1849	Button	m_alchemy_ok_button_field	(m_alchemy_popup_start_x + 96)	(m_alchemy_popup_start_y + 39)						cnst_HOTKEY_O_7	
+MagicScr.c	1853	Button	m_alchemy_arrow_button_field	(m_alchemy_popup_start_x + 66)	(m_alchemy_popup_start_y + 39)						cnst_HOTKEY_SPACE	
+MagicScr.c	1857	Button	m_alchemy_arrow_button_field	(m_alchemy_popup_start_x + 66)	(m_alchemy_popup_start_y + 39)						cnst_HOTKEY_SPACE	
+MagicScr.c	1861	Hidden	m_alchemy_popup_window_field	m_alchemy_popup_start_x	m_alchemy_popup_start_y						str_empty_string__ovr073	0
+MagicScr.c	1864	Hidden	m_alchemy_popup_exit_field	0	0	0	0				str_empty_string__ovr073	0
+MainMenu.c	233	Hidden	_continue_button	108	(138 + (12 * 0))	108		211			0	
+MainMenu.c	234	Hidden	_load_button	108	150	108	150	211	161		0	
+MainMenu.c	235	Hidden	_new_button	108	162	108	162	211	173		0	
+MainMenu.c	236	Hidden	_hof_button	108	174	108	174	211	185		0	
+MainMenu.c	237	Hidden	_quit_button	108	186	108	186	211	199		0	
+MainMenu.c	396	Hidden	_load_button	108	150	108	150	211	161		\"\"	0
+MainMenu.c	410	Hidden	_continue_button	108	(138 + (12 * menu_shift))	108		211			\"\"	0
+MainMenu.c	418	Hidden	_new_button	108	162	108	162	211	173		\"\"	0
+MainMenu.c	425	Hidden	_hof_button	108	174	108	174	211	185		\"\"	0
+MainMenu.c	432	Hidden	_quit_button	108	186	108	186	211	199		\"\"	0
+MainScr.c	993	Multi_Hot_Key	hotkey_idx_Alt_T	\"T\"							\"T\"	84
+MainScr.c	994	Multi_Hot_Key	hotkey_idx_Alt_N	hotkey_NextTurn							hotkey_NextTurn	
+MainScr.c	995	Multi_Hot_Key	hotkey_idx_Alt_P	hotkey_PlaneButton							hotkey_PlaneButton	
+MainScr.c	1024	Multi_Hot_Key	hotkey_idx_Alt_K	\"K\"							\"K\"	75
+MainScr.c	1025	Multi_Hot_Key	hotkey_idx_Alt_A	\"A\"							\"A\"	65
+MainScr.c	2271	Hidden	_next_turn_button	248	175	248	175	313	199		\"N\"	78
+MainScr.c	2277	Grid	_main_map_grid_field	MAP_SCREEN_X	MAP_SCREEN_Y							
+MainScr.c	2282	Grid	_minimap_grid_field	REDUCED_MAP_SCREEN_X	REDUCED_MAP_SCREEN_Y							
+MainScr.c	2296	Button	_done_button	246	176	246	176				\"D\"	68
+MainScr.c	2297	Button	_patrol_button	280	176	280	176				\"\"	0
+MainScr.c	2298	Button	_wait_button	246	186	246	186				\"W\"	87
+MainScr.c	2303	Button	_special_button	280	186	280	186				\"\"	0
+MainScr.c	2307	Button	_special_button	280	186	280	186				\"\"	0
+MainScr.c	2311	Button	_special_button	280	186	280	186				\"B\"	66
+MainScr.c	2323	Button	_wait_button	246	186	246	186				\"W\"	87
+MainScr.c	2406	Button	_game_button	7	4	7	4				hotkey_GameButton	
+MainScr.c	2407	Button	_spells_button	47	4	47	4				hotkey_SpellsButton	
+MainScr.c	2408	Button	_armies_button	89	4	89	4				hotkey_ArmiesButton	
+MainScr.c	2409	Button	_cities_button	140	4	140	4				empty_string__ovr057	0
+MainScr.c	2410	Button	_magic_button	184	4	184	4				hotkey_MagicButton	
+MainScr.c	2411	Button	_info_button	226	4	226	4				hotkey_InfoButton	
+MainScr.c	2412	Button	_plane_button	270	4	270	4				hotkey_PlaneButton	
+MainScr.c	2454	Hidden	g_unit_window_fields[itr_stack]	(x1 - 1)	(y1 - 1)						\"\"	0
+NewGame.c	1764	Button	_ok_button	252	179	252	179				empty_string__ovr050	0
+NewGame.c	1765	Button	_quit_button	171	179	171	179				str_ESC__ovr050	
+NewGame.c	1766	Hidden	newgame_difficulty_button_field	250	38	250	38	315	54		empty_string__ovr050	0
+NewGame.c	1767	Hidden	newgame_opponents_button_field	250	65	250	65	315	81		empty_string__ovr050	0
+NewGame.c	1768	Hidden	newgame_landsize_button_field	250	92	250	92	315	108		empty_string__ovr050	0
+NewGame.c	1769	Hidden	newgame_magic_button_field	250	119	250	119	315	135		empty_string__ovr050	0
+NewGame.c	2164	Hidden	m_newgame_fields[itr]	168	(26 + (22 * itr))	168		237			empty_string__ovr050	0
+NewGame.c	2171	Hidden	m_newgame_fields[(WIZARD_COLUMN_ROWS + itr)]	244	(26 + (22 * itr))	244		313			empty_string__ovr050	0
+NewGame.c	2514	Hidden	m_newgame_fields[itr]	168	(26 + (22 * itr))	168		237			empty_string__ovr050	0
+NewGame.c	2519	Hidden	m_newgame_fields[(WIZARD_COLUMN_ROWS + itr)]	244	(26 + (22 * itr))	244		313			empty_string__ovr050	0
+NewGame.c	2798	Hidden	m_newgame_fields[0]	175	21	175	21	313	55		empty_string__ovr050	0
+NewGame.c	2800	Hidden	m_newgame_fields[1]	175	56	175	56	313	93		empty_string__ovr050	0
+NewGame.c	2802	Hidden	m_newgame_fields[2]	175	94	175	94	313	128		empty_string__ovr050	0
+NewGame.c	2804	Hidden	m_newgame_fields[3]	175	129	175	129	313	162		empty_string__ovr050	0
+NewGame.c	2806	Hidden	m_newgame_fields[4]	175	163	175	163	313	199		empty_string__ovr050	0
+NewGame.c	3108	Hidden	m_newgame_fields[itr]	211	(38 + (itr * 10))	211		270			empty_string__ovr050	0
+NewGame.c	3113	Hidden	m_newgame_fields[(NUM_RACES_ARCANUS + itr)]	211	(147 + (itr * 10))	211		270			empty_string__ovr050	0
+NewGame.c	3688	Hidden	_ok_button	251	181	251	181	282	196		empty_string__ovr050	0
+NewGame.c	3704	Scroll	m_newgame_fields[0]	190	47	190	47				empty_string__ovr050	0
+NewGame.c	3705	Scroll	m_newgame_fields[1]	190	73	190	73				empty_string__ovr050	0
+NewGame.c	3706	Scroll	m_newgame_fields[2]	190	99	190	99				empty_string__ovr050	0
+NewGame.c	3707	Scroll	m_newgame_fields[3]	190	125	190	125				empty_string__ovr050	0
+NewGame.c	3708	Scroll	m_newgame_fields[4]	190	151	190	151				empty_string__ovr050	0
+NewGame.c	3712	Hidden	wsa_picklist_fields[( 0 + itr)]	164	(5 + (itr * 7))	164		202			empty_string__ovr050	0
+NewGame.c	3713	Hidden	wsa_picklist_fields[( 6 + itr)]	203	(5 + (itr * 7))	203		252			empty_string__ovr050	0
+NewGame.c	3714	Hidden	wsa_picklist_fields[(12 + itr)]	253	(5 + (itr * 7))	253		319			empty_string__ovr050	0
+NewGame.c	4620	Hidden	_ok_button	251	181	251	181	282	196		empty_string__ovr050	0
+NewGame.c	5014	Hidden	m_newgame_fields[field_idx]	(170 + (74 * itr))	(start_y + (7 * itr2))						empty_string__ovr050	0
+NewGame.c	5032	Hidden	m_newgame_fields[field_idx]	(170 + (74 * itr))	(start_y + (7 * itr2))						empty_string__ovr050	0
+NewGame.c	5050	Hidden	m_newgame_fields[field_idx]	(170 + (74 * itr))	(start_y + (7 * itr2))						empty_string__ovr050	0
+Outpost.c	282	Hidden	g_unit_window_fields[itr]	x1	y1						emptystring__ovr077	
+Outpost.c	288	Hidden	full_screen_ESC_field	SCREEN_XMIN	SCREEN_YMIN						str_ESC__ovr077	
+ProdScr.c	544	Hidden	product_fields[itr]	x1	y1						\"\"	0
+ProdScr.c	576	Button	production_screen_cancel_button	(popup_base_x + 99)	(popup_base_y + 181)	99	181			Cancel	\"C\"	67
+ProdScr.c	580	Button	production_screen_ok_button	(popup_base_x + 172)	(popup_base_y + 181)	172	181			OK	\"O\"	79
+REPORT.c	518	Hidden	hotkey_U	28	9	28	9	288	25		str_hotkey_U__ovr126	85
+REPORT.c	520	Hidden	hotkey_D	28	170	28	170	288	190		str_hotkey_D__ovr126	68
+REPORT.c	532	Hidden	full_screen_ESC_field	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr126	
+Roads.c	289	Grid	_main_map_grid_field	MAP_SCREEN_X	MAP_SCREEN_Y							
+Roads.c	298	Grid	_minimap_grid_field	REDUCED_MAP_SCREEN_X	REDUCED_MAP_SCREEN_Y							
+Roads.c	301	Button	main_cancel_button_field	280	181	280	181				str_hotkey_C__ovr069	67
+Roads.c	303	Button	roadbuild_ok_button_field	246	181	246	181				str_hotkey_O__ovr069	79
+SBookScr.c	224	Hidden	spellbook_pages[(itr_spellbook_page_fields + 0)]	(x_start + 16)	(y_start + (itr_spellbook_page_fields * 22) + 17)	16		137			\"\"	0
+SBookScr.c	228	Hidden	spellbook_pages[(itr_spellbook_page_fields + 6)]	(x_start + 148)	(y_start + (itr_spellbook_page_fields * 22) + 17)	148		268			\"\"	0
+SBookScr.c	231	Hidden	hotkey_esc	x_start + 159	y_start + 154	159	154	177	183		\"\"	0
+SBookScr.c	232	Hidden	hotkey_f	x_start + 259	y_start + 2	259	2	272	15		hotkey_F__ovr134	
+SBookScr.c	233	Hidden	hotkey_b	x_start + 13	y_start + 2	13	2	26	14		hotkey_b__ovr134	
+SBookScr.c	424	Hidden	spellbook_pages[(0 + itr_spellbook_page_fields)]	(x_start + 16)	(y_start + (itr_spellbook_page_fields * 22) + 17)	16		137			\"\"	0
+SBookScr.c	428	Hidden	spellbook_pages[(6 + itr_spellbook_page_fields)]	(x_start + 148)	(y_start + (itr_spellbook_page_fields * 22) + 17)	148		268			\"\"	0
+SBookScr.c	430	Hidden	hotkey_esc	x_start + 159	y_start + 154	159	154	177	183		hotkey_ESC__ovr134	
+SBookScr.c	431	Hidden	hotkey_f	x_start + 259	y_start + 2	259	2	272	15		hotkey_F__ovr134	
+SBookScr.c	432	Hidden	hotkey_b	x_start + 13	y_start + 2	13	2	26	14		hotkey_b__ovr134	
+SCORE.c	291	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr106	
+SCORE.c	509	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr107	
+SCastScr.c	650	Grid	_main_map_grid_field	MAP_SCREEN_X	MAP_SCREEN_Y							
+SCastScr.c	659	Grid	_minimap_grid_field	REDUCED_MAP_SCREEN_X	REDUCED_MAP_SCREEN_Y							
+SCastScr.c	662	Button	_osc_cancel_button_field	263	181	263	181				str_hotkey_C__ovr070	67
+SPLMASTR.c	595	Scroll		(x_start + 12)	(y_start + 22)	12	22				str_empty_string__ovr136	0
+SPLMASTR.c	597	Button	ok_button_field	(x_start + 123)	(y_start + 18)	123	18				str_hotkey_O__ovr136	79
+SPLMASTR.c	788	Scroll		(x_start + 12)	(y_start + 22)	12	22				str_empty_string__ovr136	0
+SPLMASTR.c	789	Button	ok_button_field	(x_start + 123)	(y_start + 18)	123	18				str_hotkey_O__ovr136	79
+SPLMASTR.c	1154	Hidden	fields[itr]	x	y						str_empty_string__ovr136	0
+SPLMASTR.c	1163	Button	top_arrow_fields[itr]	(x_start + 61)	(y_start + 19 + (itr * 46))	61					str_empty_string__ovr136	0
+SPLMASTR.c	1171	Button	bot_arrow_fields[itr]	(x_start + 61)	(y_start + 43 + (itr * 46))	61					str_empty_string__ovr136	0
+SPLMASTR.c	1306	Hidden	fields[0]	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__ovr136	0
+SPLMASTR.c	1858	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr138	
+SPLMASTR.c	1995	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr138	
+SPLMASTR.c	2119	Hidden	fullscreen_ESC_field	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr138	
+Settings.c	300	Hidden	loadsave_ok_button	265	175	265	175	306	189		str_hotkey_O__ovr125	79
+Settings.c	310	Hidden	Option_Control_Indices[itr]	31	Local_Settings_Tops[row]	31		175			str_empty_string__ovr125	0
+Settings.c	314	Hidden	Option_Control_Indices[8]	31	Local_Settings_Tops[11]	31		175			str_empty_string__ovr125	0
+Settings.c	317	Hidden	Option_Control_Indices[9]	31	Local_Settings_Tops[12]	31		175			str_empty_string__ovr125	0
+Settings.c	330	Hidden	Option_Control_Indices[(10 + itr)]	192	Local_Settings_Tops[row]	192		310			str_empty_string__ovr125	0
+Settings.c	334	Hidden	Option_Control_Indices[18]	192	74	192	74	310			str_empty_string__ovr125	0
+Spellbook.c	2309	Hidden	spellbook_page	SCREEN_XMIN	SCREEN_YMIN						str_empty_string__ovr118	0
+Spellbook.c	2422	Hidden	full_screen_esc	SCREEN_XMIN	SCREEN_YMIN						\"\"	0
+Spellbook.c	2695	Hidden	dogear_left_field	15	7	15	7	30	22		str_empty_string__ovr118	0
+Spellbook.c	2696	Hidden	dogear_right_field	290	7	290	7	305	22		str_empty_string__ovr118	0
+Spellbook.c	2697	Hidden	full_window_esc	SCREEN_XMIN	25		25				str_hotkey_ESC__ovr118	
+Spellbook.c	3042	Hidden	Spell_GUI_Controls[itr]	Left_X	Top_Y						str_empty_string__ovr118	0
+Spells129.c	1932	Hidden	some_var	SCREEN_XMIN	SCREEN_YMIN						\"\"	0
+Spells129.c	1933	Hidden	some_var	SCREEN_XMIN	SCREEN_YMIN						\"\"	0
+Spells133.c	1215	Grid	combat_grid_field	0	0	0	0					
+Spells137.c	462	Hidden	full_screen_field	SCREEN_XMIN	SCREEN_YMIN						empty_string__ovr137	0
+Spells137.c	787	Hidden		x1	y1						empty_string__ovr137	0
+Spells137.c	791	Hidden	fullscreen_field	SCREEN_XMIN	SCREEN_YMIN						empty_string__ovr137	0
+Spells137.c	1175	Hidden	fullscreen_ESC_field	SCREEN_XMIN	SCREEN_YMIN						empty_string__ovr137	0
+Spells137.c	1512	Hidden	gem_player_nums[itr]	(x_start + 17 + ((itr % 2) * 77))	(y_start + 27 + ((itr / 2) * 61))						empty_string__ovr137	0
+Spells137.c	1516	Button	G_Cancel_Button_Index	(x_start + 40)	(y_start + 145)	40	145				str_hotkey_ESC__ovr137	
+Spells137.c	1526	Button	G_Cancel_Button_Index	(x_start + 78)	(y_start + 145)	78	145				str_hotkey_ESC__ovr137	
+Spells137.c	1626	Hidden	G_Cancel_Button_Index	SCREEN_XMIN	SCREEN_YMIN						empty_string__ovr137	0
+Surveyor.c	381	Grid	_main_map_grid_field	MAP_SCREEN_X	MAP_SCREEN_Y							
+Surveyor.c	390	Grid	_minimap_grid_field	REDUCED_MAP_SCREEN_X	REDUCED_MAP_SCREEN_Y							
+Surveyor.c	393	Button	main_cancel_button_field	263	181	263	181				str_hotkey_C__ovr094	67
+UnitList.c	631	Hidden	ULW_stack_fields[itr_troops]	x1	y1						str_emptystring__ovr079	0
+UnitList.c	635	Hidden	_ulw_window_field	m_ulw_start_x	m_ulw_start_y						str_emptystring__ovr079	0
+UnitList.c	638	Hidden	_ulw_full_screen_ESC_field	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr079	
+UnitStat.c	443	Button	unitview_ok_button	(UV_x_start + 222)	(UV_y_start + 162)						cnst_HOTKEY_O_6	
+UnitStat.c	444	Button	unitview_ok_button	(UV_x_start + 222)	(UV_y_start + 162)						\"O\"	79
+UnitStat.c	450	Button	unitview_dismiss_button	(UV_x_start + 222)	(UV_y_start + 143)						cnst_HOTKEY_D_4	
+UnitStat.c	451	Button	unitview_dismiss_button	(UV_x_start + 222)	(UV_y_start + 143)						\"D\"	68
+UnitStat.c	454	Hidden	unitview_window	UV_x_start	UV_y_start						cnst_ZeroString_10	0
+UnitStat.c	455	Hidden	unitview_window	UV_x_start	UV_y_start						\"\"	0
+UnitStat.c	460	Hidden	unitview_button_box	(UV_x_start + 213)	(UV_y_start + 133)						cnst_ZeroString_10	0
+UnitStat.c	461	Hidden	unitview_button_box	(UV_x_start + 213)	(UV_y_start + 133)						\"\"	0
+UnitStat.c	464	Hidden	unitview_full_screen	0	0	0	0	319	199		cnst_ZeroString_10	0
+UnitStat.c	465	Hidden	unitview_full_screen	SCREEN_XMIN	SCREEN_YMIN						\"\"	0
+UnitStat.c	2277	Picture	uv_item_icon_fields[display_index]	xpos	ypos						cnst_ZeroString_10	0
+UnitStat.c	2278	Hidden	uv_item_desc_fields[display_index]	(xpos + 19)	(ypos + 5)	19	5	93	13		\"\"	0
+UnitStat.c	2283	Picture	uv_special_icon_fields[itr]	xpos	ypos						cnst_ZeroString_10	0
+UnitStat.c	2284	Hidden	uv_special_desc_fields[itr]	(xpos + 19)	(ypos + 5)	19	5	93	13		\"\"	0
+UnitStat.c	2370	Button	unitview_up_button	xstart	ystart						\"U\"	85
+UnitStat.c	2371	Button	unitview_dn_button	xstart	(ystart + 63)						\"D\"	68
+WIZVIEW.c	221	Hidden	full_screen_ESC_field	SCREEN_XMIN	SCREEN_YMIN						str_hotkey_ESC__ovr074	

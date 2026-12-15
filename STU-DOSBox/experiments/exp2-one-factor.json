@@ -1,0 +1,10 @@
+{
+  "baseline":      {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing"},
+  "settlers-pos4": {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Settlers,Smithy,Barracks,Unit,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing"},
+  "settlers-pos10":{"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Marketplace,FarmersMarket,Sawmill,Settlers,Library,Shrine,CityWalls,Unit,Housing"},
+  "walls-pos3":    {"OG_STYLE_BUILD": "Unit,BuildersHall,CityWalls,Granary,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing"},
+  "garrison-3":    {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing", "OG_STYLE_GARRISON": "3"},
+  "garrison-5":    {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing", "OG_STYLE_GARRISON": "5"},
+  "escort-1":      {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing", "OG_STYLE_ESCORT": "1"},
+  "escort-3":      {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing", "OG_STYLE_ESCORT": "3"}
+}

@@ -1,0 +1,402 @@
+turn	city	capital	wx	wy	pop	farmers	construction	prod_accu	buildings_n	buildings	prod	gold	upkeep	mana	research	food	roads
+4	Banbury	1	31	17	4	3	Granary	18	3	Barracks,Smithy,Builders Hall	6	4	2	10	0	6	
+8	Banbury	1	31	17	4	3	Housing	0	4	Barracks,Smithy,Granary,Builders Hall	6	4	2	10	0	6	
+12	Banbury	1	31	17	4	3	Sawmill	24	4	Barracks,Smithy,Granary,Builders Hall	6	4	3	10	0	8	
+16	Banbury	1	31	17	5	4	Sawmill	48	4	Barracks,Smithy,Granary,Builders Hall	6	4	3	10	0	8	
+20	Banbury	1	31	17	5	4	Sawmill	60	4	Barracks,Smithy,Granary,Builders Hall	3	4	3	10	0	10	
+24	Banbury	1	31	17	5	4	Sawmill	72	4	Barracks,Smithy,Granary,Builders Hall	3	4	3	10	0	10	
+28	Banbury	1	31	17	5	4	Sawmill	84	4	Barracks,Smithy,Granary,Builders Hall	3	4	3	10	0	10	
+32	Banbury	1	31	17	6	4	Sawmill	99	4	Barracks,Smithy,Granary,Builders Hall	6	5	3	10	0	10	
+36	Banbury	1	31	17	6	3	Marketplace	42	5	Barracks,Smithy,Sawmill,Granary,Builders Hall	14	3	5	10	0	8	
+40	Banbury	1	31	17	6	3	Marketplace	98	5	Barracks,Smithy,Sawmill,Granary,Builders Hall	14	3	5	10	0	8	
+44	Banbury	1	31	17	6	3	Farmers Market	42	6	Barracks,Smithy,Sawmill,Marketplace,Granary,Builders Hall	14	4	6	10	0	8	
+48	Banbury	1	31	17	7	4	Farmers Market	98	6	Barracks,Smithy,Sawmill,Marketplace,Granary,Builders Hall	14	4	6	10	0	10	
+52	Banbury	1	31	17	7	4	Foresters Guild	42	6	Barracks,Smithy,Sawmill,Marketplace,Farmers Market,Builders Hall	14	4	8	10	0	13	
+56	Banbury	1	31	17	7	4	Foresters Guild	98	6	Barracks,Smithy,Sawmill,Marketplace,Farmers Market,Builders Hall	14	4	8	10	0	13	
+60	Banbury	1	31	17	8	3	Foresters Guild	161	6	Barracks,Smithy,Sawmill,Marketplace,Farmers Market,Builders Hall	17	15	8	10	0	11	
+64	Banbury	1	31	17	8	3	Armory	20	7	Barracks,Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	20	15	10	10	0	13	
+68	Banbury	1	31	17	9	3	Stable	24	7	Armory,Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	24	18	12	10	0	13	
+72	Banbury	1	31	17	9	3	Cavalry	24	8	Armory,Smithy,Stable,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	24	18	14	10	0	13	
+76	Banbury	1	31	17	9	3	Miners Guild	24	8	Armory,Smithy,Stable,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	24	18	14	10	0	13	
+80	Banbury	1	31	17	10	4	Miners Guild	108	8	Armory,Smithy,Stable,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	20	18	14	10	0	15	
+84	Banbury	1	31	17	10	4	Miners Guild	188	8	Armory,Smithy,Stable,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	20	18	14	10	0	15	
+88	Banbury	1	31	17	10	4	Miners Guild	268	8	Armory,Smithy,Stable,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	20	18	14	10	0	15	
+92	Banbury	1	31	17	11	4	Shrine	70	9	Armory,Smithy,Stable,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	22	17	10	0	15	
+96	Banbury	1	31	17	11	4	Settlers	40	11	Armory,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	40	24	19	11	2	15	
+100	Banbury	1	31	17	10	5	Cavalry	30	11	Armory,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	30	19	19	11	2	15	
+104	Banbury	1	31	17	10	5	Fighters Guild	27	11	Armory,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	27	19	19	11	2	17	
+104	Bremen	0	36	18	0	0	Housing	0	0		0	0	0	0	0	0	
+108	Banbury	1	31	17	10	5	Fighters Guild	135	11	Armory,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	27	19	19	11	2	17	
+108	Eastway	0	21	14	4	2	Sawmill	12	3	Armory,Smithy,Builders Hall	6	6	4	0	0	6	
+108	Bremen	0	36	18	0	0	Housing	0	0		0	0	0	0	0	0	
+112	Banbury	1	31	17	11	5	Pikemen	27	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	27	19	22	11	2	17	
+112	Eastway	0	21	14	4	2	Sawmill	36	3	Armory,Smithy,Builders Hall	6	6	4	0	0	6	
+112	Bremen	0	36	18	1	1	Sawmill	2	0		1	1	0	0	0	2	
+112	Oxford	0	40	20	0	0	Housing	0	0		0	0	0	0	0	0	
+112	Oxford	0	40	20	0	0	Housing	0	0		0	0	0	0	0	0	
+116	Banbury	1	31	17	11	5	Pikemen	64	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	32	22	22	11	2	17	
+116	Eastway	0	21	14	4	2	Sawmill	60	3	Armory,Smithy,Builders Hall	6	6	4	0	0	6	
+116	Bremen	0	36	18	1	1	Sawmill	6	0		1	1	0	0	0	2	
+116	Oxford	0	40	20	0	0	Housing	0	0		0	0	0	0	0	0	
+116	Oxford	0	40	20	0	0	Housing	0	0		0	0	0	0	0	0	
+120	Banbury	1	31	17	11	5	Pikemen	0	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	37	24	22	11	2	17	
+120	Eastway	0	21	14	5	2	Sawmill	87	3	Armory,Smithy,Builders Hall	9	8	4	0	0	6	
+120	Bremen	0	36	18	2	1	Sawmill	12	0		3	3	0	0	0	2	
+120	Oxford	0	40	20	0	0	Housing	0	0		0	0	0	0	0	0	
+124	Banbury	1	31	17	12	6	Pikemen	37	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	37	24	22	11	2	17	
+124	Eastway	0	21	14	5	2	Foresters Guild	20	4	Armory,Smithy,Sawmill,Builders Hall	10	8	6	0	0	6	
+124	Bremen	0	36	18	2	1	Sawmill	24	0		3	3	0	0	0	2	
+124	Oxford	0	40	20	1	0	Sawmill	4	0		2	1	0	0	0	2	
+128	Banbury	1	31	17	12	6	Pikemen	74	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	37	27	22	11	2	18	
+128	Eastway	0	21	14	5	2	Foresters Guild	60	4	Armory,Smithy,Sawmill,Builders Hall	10	8	6	0	0	6	
+128	Bremen	0	36	18	2	1	Sawmill	36	0		3	3	0	0	0	2	
+128	Oxford	0	40	20	1	0	Sawmill	12	0		2	1	0	0	0	2	
+132	Banbury	1	31	17	12	6	Pikemen	0	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	37	27	22	11	2	18	
+132	Eastway	0	21	14	5	2	Foresters Guild	100	4	Armory,Smithy,Sawmill,Builders Hall	10	8	6	0	0	6	
+132	Bremen	0	36	18	3	2	Sawmill	48	0		3	4	0	0	0	4	
+132	Oxford	0	40	20	2	0	Sawmill	22	0		4	3	0	0	0	2	
+136	Banbury	1	31	17	12	9	Temple	17	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	17	30	22	11	2	21	
+136	Eastway	0	21	14	6	2	Foresters Guild	143	4	Armory,Smithy,Sawmill,Builders Hall	10	11	6	0	0	6	
+136	Bremen	0	36	18	3	2	Sawmill	60	0		3	6	0	0	0	4	
+136	Oxford	0	40	20	2	0	Sawmill	38	0		4	4	0	0	0	2	
+140	Banbury	1	31	17	13	11	Temple	83	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	15	33	22	11	2	23	
+140	Eastway	0	21	14	6	2	Foresters Guild	183	4	Armory,Smithy,Sawmill,Builders Hall	10	11	6	0	0	6	
+140	Bremen	0	36	18	4	2	Sawmill	75	0		6	8	0	0	0	4	
+140	Oxford	0	40	20	2	0	Sawmill	54	0		4	4	0	0	0	2	
+144	Banbury	1	31	17	13	11	Temple	143	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	15	33	22	11	2	23	
+144	Eastway	0	21	14	6	2	Granary	24	5	Armory,Smithy,Sawmill,Foresters Guild,Builders Hall	12	11	8	0	0	8	
+144	Bremen	0	36	18	4	2	Sawmill	99	0		6	8	0	0	0	4	
+144	Oxford	0	40	20	3	1	Sawmill	71	0		5	6	0	0	0	4	
+148	Banbury	1	31	17	13	7	Animists Guild	35	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	36	24	13	2	19	
+148	Eastway	0	21	14	7	2	Marketplace	48	6	Armory,Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	16	14	9	0	0	10	
+148	Bremen	0	36	18	4	2	Builders Hall	21	1	Sawmill	7	8	2	0	0	4	
+148	Oxford	0	40	20	3	1	Sawmill	91	0		5	6	0	0	0	4	
+152	Banbury	1	31	17	14	8	Animists Guild	165	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	30	36	24	13	2	20	
+152	Eastway	0	21	14	7	2	Housing	0	7	Armory,Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	16	14	9	0	0	10	
+152	Bremen	0	36	18	5	3	Builders Hall	46	1	Sawmill	6	9	2	0	0	6	
+152	Oxford	0	40	20	3	1	Builders Hall	14	1	Sawmill	7	6	2	0	0	4	
+156	Banbury	1	31	17	14	8	Animists Guild	285	12	Armory,Fighters Guild,Smithy,Stable,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	30	36	24	13	2	20	
+156	Eastway	0	21	14	7	2	Farmers Market	64	7	Armory,Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	16	20	10	0	0	10	
+156	Bremen	0	36	18	5	3	Granary	6	2	Sawmill,Builders Hall	6	9	3	0	0	6	
+156	Oxford	0	40	20	4	1	Builders Hall	42	1	Sawmill	7	6	2	0	0	4	
+160	Banbury	1	31	17	14	8	Engineers	35	13	Armory,Fighters Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	39	29	13	2	24	
+160	Eastway	0	21	14	8	2	Library	16	7	Armory,Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	16	20	12	0	0	13	
+160	Bremen	0	36	18	5	3	Granary	30	2	Sawmill,Builders Hall	6	9	3	0	0	6	
+160	Oxford	0	40	20	4	1	Granary	18	2	Sawmill,Builders Hall	9	8	3	0	0	4	
+164	Banbury	1	31	17	14	8	Engineers	35	13	Armory,Fighters Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	39	29	13	2	24	
+164	Eastway	0	21	14	8	2	Shrine	19	8	Armory,Smithy,Sawmill,Library,Marketplace,Farmers Market,Foresters Guild,Builders Hall	19	23	13	0	2	13	
+164	Bremen	0	36	18	6	3	Foresters Guild	18	3	Sawmill,Granary,Builders Hall	9	11	4	0	0	8	
+164	Oxford	0	40	20	4	1	Foresters Guild	9	3	Sawmill,Granary,Builders Hall	9	8	4	0	0	6	
+168	Banbury	1	31	17	14	8	Settlers	0	13	Armory,Fighters Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	40	42	29	13	2	24	
+168	Eastway	0	21	14	9	2	Shrine	95	8	Armory,Smithy,Sawmill,Library,Marketplace,Farmers Market,Foresters Guild,Builders Hall	19	23	13	0	2	13	
+168	Bremen	0	36	18	6	3	Foresters Guild	54	3	Sawmill,Granary,Builders Hall	9	11	4	0	0	8	
+168	Oxford	0	40	20	5	2	Foresters Guild	43	3	Sawmill,Granary,Builders Hall	7	8	4	0	0	8	
+172	Banbury	1	31	17	12	8	Settlers	0	13	Armory,Fighters Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	39	29	13	2	24	22
+172	Eastway	0	21	14	9	2	Slingers	69	9	Armory,Smithy,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	23	27	14	1	2	13	
+172	Bremen	0	36	18	7	4	Foresters Guild	84	3	Sawmill,Granary,Builders Hall	6	12	4	0	0	10	0
+172	Oxford	0	40	20	5	2	Foresters Guild	71	3	Sawmill,Granary,Builders Hall	7	8	4	0	0	8	
+176	Banbury	1	31	17	12	8	Armorers Guild	120	13	Armory,Fighters Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	30	36	29	13	2	24	22
+176	Eastway	0	21	14	10	2	Slingers	46	9	Armory,Smithy,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	23	27	14	1	2	13	
+176	Bremen	0	36	18	7	4	Foresters Guild	108	3	Sawmill,Granary,Builders Hall	6	12	4	0	0	10	0
+176	Oxford	0	40	20	5	2	Foresters Guild	99	3	Sawmill,Granary,Builders Hall	7	8	4	0	0	8	
+176	Newcastle	0	25	14	0	0	Housing	0	0		0	0	0	0	0	0	
+176	Coventry	0	29	21	0	0	Housing	0	0		0	0	0	0	0	0	
+180	Banbury	1	31	17	13	8	Armorers Guild	245	13	Armory,Fighters Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	40	29	13	2	24	22,23
+180	Eastway	0	21	14	10	2	Miners Guild	30	9	Armory,Smithy,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	30	34	14	1	2	13	
+180	Bremen	0	36	18	8	4	Foresters Guild	132	3	Sawmill,Granary,Builders Hall	6	12	4	0	0	10	0,23
+180	Oxford	0	40	20	6	2	Foresters Guild	133	3	Sawmill,Granary,Builders Hall	9	11	4	0	0	8	0,22
+180	Newcastle	0	25	14	0	0	Housing	0	0		0	0	0	0	0	0	
+180	Coventry	0	29	21	0	0	Housing	0	0		0	0	0	0	0	0	
+184	Banbury	1	31	17	13	8	Sages Guild	35	13	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	40	33	13	2	24	22,23
+184	Eastway	0	21	14	10	2	Miners Guild	150	9	Armory,Smithy,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	30	34	14	1	2	13	
+184	Bremen	0	36	18	8	4	Foresters Guild	168	3	Sawmill,Granary,Builders Hall	9	14	4	0	0	10	0,23
+184	Oxford	0	40	20	6	2	Foresters Guild	169	3	Sawmill,Granary,Builders Hall	9	11	4	0	0	8	0,22
+184	Newcastle	0	25	14	1	0	Housing	0	0		2	4	0	0	0	2	
+184	Coventry	0	29	21	0	0	Housing	0	0		0	0	0	0	0	0	
+184	Birmingham	0	38	25	0	0	Housing	0	0		0	0	0	0	0	0	
+188	Banbury	1	31	17	13	8	Alchemists Guild	35	14	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	40	35	13	5	24	22,23,30
+188	Eastway	0	21	14	11	3	Miners Guild	274	9	Armory,Smithy,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	32	37	14	1	2	16	
+188	Bremen	0	36	18	8	4	Housing	0	4	Sawmill,Granary,Foresters Guild,Builders Hall	9	14	4	0	0	10	0,23,30
+188	Oxford	0	40	20	7	3	Housing	0	4	Sawmill,Granary,Foresters Guild,Builders Hall	8	12	4	0	0	10	0,22,30
+188	Newcastle	0	25	14	1	0	Sawmill	8	0		2	4	0	0	0	2	
+188	Coventry	0	29	21	0	0	Housing	0	0		0	0	0	0	0	0	
+188	Birmingham	0	38	25	0	0	Housing	0	0		0	0	0	0	0	0	0,22,23
+192	Banbury	1	31	17	13	8	Alchemists Guild	175	14	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	35	40	35	13	5	24	22,23,30
+192	Eastway	0	21	14	11	3	Fighters Guild	123	10	Armory,Smithy,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	41	37	17	1	2	16	
+192	Bremen	0	36	18	9	5	Smithy	36	4	Sawmill,Granary,Foresters Guild,Builders Hall	8	15	6	0	0	14	0,23,30
+192	Oxford	0	40	20	7	3	Smithy	36	4	Sawmill,Granary,Foresters Guild,Builders Hall	9	12	6	0	0	12	0,22,30
+192	Newcastle	0	25	14	1	0	Sawmill	16	0		2	4	0	0	0	2	
+192	Coventry	0	29	21	1	1	Sawmill	1	0		1	2	0	0	0	2	
+192	Birmingham	0	38	25	0	0	Housing	0	0		0	0	0	0	0	0	0,22,23
+196	Banbury	1	31	17	14	9	University	32	15	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Sages Guild,Alchemists Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	32	40	38	16	5	25	22,23,30
+196	Eastway	0	21	14	12	3	Sages Guild	82	11	Armory,Fighters Guild,Smithy,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	41	37	20	1	2	16	
+196	Bremen	0	36	18	9	5	Marketplace	24	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	8	15	7	0	0	14	0,23,30
+196	Oxford	0	40	20	7	3	Marketplace	27	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	9	12	7	0	0	12	0,22,30
+196	Newcastle	0	25	14	1	0	Sawmill	24	0		2	4	0	0	0	2	
+196	Coventry	0	29	21	1	1	Sawmill	5	0		1	2	0	0	0	2	
+196	Birmingham	0	38	25	0	0	Housing	0	0		0	0	0	0	0	0	0,22,23
+200	Banbury	1	31	17	14	9	University	160	15	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Sages Guild,Alchemists Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	32	41	38	16	5	25	22,23,29,30
+200	Eastway	0	21	14	12	3	Alchemists Guild	123	12	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	41	37	22	1	5	16	
+200	Bremen	0	36	18	10	5	Marketplace	56	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	8	15	7	0	0	14	0,23,29,30
+200	Oxford	0	40	20	8	3	Marketplace	67	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	13	14	7	0	0	12	0,22,29,30
+200	Newcastle	0	25	14	2	0	Sawmill	41	0		5	6	0	0	0	2	
+200	Coventry	0	29	21	1	1	Sawmill	9	0		1	2	0	0	0	2	0,22,23,30
+200	Birmingham	0	38	25	1	1	Housing	0	0		1	2	0	0	0	2	0,22,23,29
+204	Banbury	1	31	17	14	9	University	288	15	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Sages Guild,Alchemists Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	32	41	38	16	5	25	22,23,29,30
+204	Eastway	0	21	14	12	3	Housing	0	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	41	37	22	1	5	16	
+204	Bremen	0	36	18	10	5	Housing	0	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	12	18	7	0	0	14	0,23,29,30
+204	Oxford	0	40	20	8	3	Farmers Market	13	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	13	20	8	0	0	12	0,22,29,30
+204	Newcastle	0	25	14	2	0	Sawmill	61	0		5	6	0	0	0	2	
+204	Coventry	0	29	21	1	1	Sawmill	13	0		1	2	0	0	0	2	0,22,23,30
+204	Birmingham	0	38	25	1	1	Sawmill	4	0		1	2	0	0	0	2	0,22,23,29
+208	Banbury	1	31	17	14	9	Mechanicians Guild	96	15	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	32	41	41	16	10	25	22,23,29,30
+208	Eastway	0	21	14	13	3	Temple	172	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	45	40	25	4	5	16	
+208	Bremen	0	36	18	10	5	Farmers Market	48	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	12	25	8	0	0	14	0,23,29,30
+208	Oxford	0	40	20	8	3	Farmers Market	65	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	13	20	8	0	0	12	0,22,29,30
+208	Newcastle	0	25	14	2	0	Sawmill	81	0		5	6	0	0	0	2	
+208	Coventry	0	29	21	2	1	Sawmill	21	0		3	4	0	0	0	2	0,22,23,30
+208	Birmingham	0	38	25	1	1	Sawmill	8	0		1	2	0	0	0	2	0,22,23,29
+212	Banbury	1	31	17	15	9	Mechanicians Guild	239	15	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	37	45	41	16	10	25	22,23,28,29,30
+212	Eastway	0	21	14	13	3	Parthenon	150	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	50	44	27	6	5	16	
+212	Bremen	0	36	18	11	6	Farmers Market	96	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	12	29	8	0	0	16	0,23,28,29,30
+212	Oxford	0	40	20	9	4	Shipwrights Guild	9	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	9	20	10	0	0	17	0,22,28,29,30
+212	Newcastle	0	25	14	3	1	Housing	0	1	Sawmill	5	6	0	0	0	2	0,22,23,29,30
+212	Coventry	0	29	21	2	1	Sawmill	33	0		3	4	0	0	0	2	0,22,23,28,30
+212	Birmingham	0	38	25	1	1	Sawmill	12	0		1	2	0	0	0	2	0,22,23,28,29
+216	Banbury	1	31	17	15	9	Mechanicians Guild	387	15	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	37	45	41	16	10	25	22,23,28,29,30
+216	Eastway	0	21	14	14	4	Parthenon	350	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	50	44	27	6	5	16	
+216	Bremen	0	36	18	11	6	Shrine	36	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	12	29	10	0	0	19	0,23,28,29,30
+216	Oxford	0	40	20	9	4	Shipwrights Guild	45	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	9	21	10	0	0	17	0,22,28,29,30
+216	Newcastle	0	25	14	3	1	Foresters Guild	16	1	Sawmill	4	6	2	0	0	4	0,22,23,29,30
+216	Coventry	0	29	21	2	1	Sawmill	45	0		3	4	0	0	0	2	0,22,23,28,30
+216	Birmingham	0	38	25	2	1	Sawmill	18	0		3	4	0	0	0	2	0,22,23,28,29
+220	Banbury	1	31	17	15	9	Mechanicians Guild	535	15	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	37	49	41	16	10	25	8,22,23,28,29,30
+220	Eastway	0	21	14	13	4	Settlers	0	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Parthenon,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	50	53	30	9	5	19	0,22,23,28,29,30
+220	Bremen	0	36	18	12	7	Shrine	82	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	10	29	10	0	0	21	0,8,23,28,29,30
+220	Oxford	0	40	20	10	4	Shipwrights Guild	85	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	13	25	10	0	0	17	0,8,22,28,29,30
+220	Newcastle	0	25	14	3	1	Foresters Guild	32	1	Sawmill	4	6	2	0	0	4	0,8,22,23,29,30
+220	Coventry	0	29	21	2	1	Sawmill	57	0		3	4	0	0	0	2	0,8,22,23,28,30
+220	Birmingham	0	38	25	2	1	Sawmill	30	0		3	4	0	0	0	2	0,8,22,23,28,29
+224	Banbury	1	31	17	15	9	Bank	90	16	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	45	49	46	16	10	25	8,22,23,28,29,30
+224	Eastway	0	21	14	13	4	Cathedral	180	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Parthenon,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	45	49	30	9	5	19	0,22,23,28,29,30
+224	Bremen	0	36	18	12	7	Temple	28	7	Smithy,Sawmill,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	14	33	11	1	0	21	0,8,23,28,29,30
+224	Oxford	0	40	20	10	4	Trireme	26	7	Smithy,Shipwrights Guild,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	13	25	11	0	0	17	0,8,22,28,29,30
+224	Newcastle	0	25	14	3	1	Foresters Guild	48	1	Sawmill	4	6	2	0	0	4	0,8,22,23,29,30
+224	Coventry	0	29	21	2	1	Sawmill	69	0		3	4	0	0	0	2	0,8,22,23,28,30
+224	Birmingham	0	38	25	2	1	Sawmill	42	0		3	4	0	0	0	2	0,8,22,23,28,29
+228	Banbury	1	31	17	16	9	Housing	0	16	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	45	49	46	16	10	25	8,22,23,28,29,30
+228	Eastway	0	21	14	14	5	Cathedral	362	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Parthenon,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	47	53	30	9	5	22	0,22,23,28,29,30
+228	Bremen	0	36	18	13	7	Temple	87	7	Smithy,Sawmill,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	17	37	11	1	0	21	0,8,23,28,29,30
+228	Oxford	0	40	20	11	4	Trireme	13	7	Smithy,Shipwrights Guild,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	13	25	11	0	0	17	0,8,22,28,29,30
+228	Newcastle	0	25	14	3	1	Foresters Guild	64	1	Sawmill	4	5	2	0	0	4	0,8,22,23,29,30
+228	Coventry	0	29	21	3	2	Sawmill	77	0		1	4	0	0	0	4	0,8,22,23,28,30
+228	Birmingham	0	38	25	2	1	Sawmill	54	0		3	4	0	0	0	2	0,8,22,23,28,29
+228	Myrean	0	23	10	0	0	Housing	0	0		0	0	0	0	0	0	
+232	Banbury	1	31	17	16	9	Parthenon	180	16	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	45	64	49	16	10	25	8,22,23,28,29,30,33
+232	Eastway	0	21	14	14	5	Cathedral	550	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Parthenon,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	47	53	30	9	5	22	0,22,23,28,29,30,33
+232	Bremen	0	36	18	13	7	Temple	155	7	Smithy,Sawmill,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	17	37	11	1	0	21	0,8,23,28,29,30,33
+232	Oxford	0	40	20	11	4	Shrine	16	7	Smithy,Shipwrights Guild,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	16	29	11	0	0	17	0,8,22,28,29,30,33
+232	Newcastle	0	25	14	4	1	Foresters Guild	89	1	Sawmill	7	7	2	0	0	4	0,8,22,23,29,30,33
+232	Coventry	0	29	21	3	2	Sawmill	81	0		1	4	0	0	0	4	0,8,22,23,28,30,33
+232	Birmingham	0	38	25	2	1	Sawmill	66	0		3	4	0	0	0	2	0,8,22,23,28,29,33
+232	Myrean	0	23	10	0	0	Housing	0	0		0	0	0	0	0	0	0,8,22,23,28,29,30
+236	Banbury	1	31	17	16	9	Parthenon	360	16	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	45	64	49	16	10	25	8,22,23,28,29,30,33
+236	Eastway	0	21	14	14	5	Cathedral	738	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Parthenon,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	47	53	30	9	5	22	0,22,23,28,29,30,33
+236	Bremen	0	36	18	14	8	Library	17	7	Smithy,Sawmill,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	17	42	13	3	0	23	0,8,23,28,29,30,33
+236	Oxford	0	40	20	11	4	Shrine	80	7	Smithy,Shipwrights Guild,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	16	29	11	0	0	17	0,8,22,28,29,30,33
+236	Newcastle	0	25	14	4	1	Foresters Guild	117	1	Sawmill	7	7	2	0	0	4	0,8,22,23,29,30,33
+236	Coventry	0	29	21	3	2	Sawmill	85	0		1	4	0	0	0	4	0,8,22,23,28,30,33
+236	Birmingham	0	38	25	3	2	Sawmill	76	0		1	4	0	0	0	4	0,8,22,23,28,29,33
+236	Myrean	0	23	10	0	0	Housing	0	0		0	0	0	0	0	0	0,8,22,23,28,29,30
+240	Banbury	1	31	17	16	9	War College	153	16	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Parthenon,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	51	69	52	19	10	25	8,22,23,28,29,30,33
+240	Eastway	0	21	14	15	14	Slingers	35	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	20	58	34	13	5	35	0,22,23,28,29,30,33
+240	Bremen	0	36	18	14	8	Miners Guild	17	8	Smithy,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	17	42	14	3	2	23	0,8,23,28,29,30,33
+240	Oxford	0	40	20	12	5	Housing	0	9	Barracks,Smithy,Shipwrights Guild,Sawmill,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	18	33	12	1	0	19	0,8,22,28,29,30,33
+240	Newcastle	0	25	14	4	1	Foresters Guild	145	1	Sawmill	7	7	2	0	0	4	0,8,22,23,29,30,33
+240	Coventry	0	29	21	3	2	Sawmill	89	0		1	4	0	0	0	4	0,8,22,23,28,30,33
+240	Birmingham	0	38	25	3	2	Sawmill	80	0		1	4	0	0	0	4	0,8,22,23,28,29,33
+240	Myrean	0	23	10	1	1	Housing	0	0		1	3	0	0	0	3	0,8,22,23,28,29,30
+244	Banbury	1	31	17	17	10	War College	357	16	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Parthenon,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	51	74	52	19	10	27	8,22,23,28,29,30,33
+244	Eastway	0	21	14	15	14	Slingers	0	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	20	58	34	13	5	35	0,22,23,28,29,30,33
+244	Bremen	0	36	18	15	8	Miners Guild	85	8	Smithy,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	17	42	14	3	2	23	0,8,23,28,29,30,33
+244	Oxford	0	40	20	12	5	Housing	0	10	Barracks,Smithy,Shipwrights Guild,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	18	33	12	1	0	19	0,8,22,28,29,30,33
+244	Newcastle	0	25	14	4	1	Foresters Guild	173	1	Sawmill	7	7	2	0	0	4	0,8,22,23,29,30,33
+244	Coventry	0	29	21	3	2	Sawmill	93	0		1	4	0	0	0	4	0,8,22,23,28,30,33
+244	Birmingham	0	38	25	3	2	Sawmill	84	0		1	4	0	0	0	4	0,8,22,23,28,29,33
+244	Myrean	0	23	10	1	1	Housing	0	0		1	3	0	0	0	3	0,8,22,23,28,29,30
+248	Banbury	1	31	17	17	10	Oracle	57	16	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Parthenon,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	79	57	19	10	27	8,22,23,28,29,30,33
+248	Eastway	0	21	14	15	14	Slingers	80	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	20	58	34	13	5	35	0,22,23,28,29,30,33
+248	Bremen	0	36	18	15	8	Miners Guild	169	8	Smithy,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	21	46	14	3	2	23	0,8,23,28,29,30,33
+248	Oxford	0	40	20	13	5	Armory	75	10	Barracks,Smithy,Shipwrights Guild,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	21	37	13	1	2	19	0,8,22,28,29,30,33
+248	Newcastle	0	25	14	4	1	Housing	0	2	Sawmill,Foresters Guild	7	7	2	0	0	4	0,8,22,23,29,30,33
+248	Coventry	0	29	21	4	2	Housing	0	1	Sawmill	3	6	0	0	0	4	0,8,22,23,28,30,33
+248	Birmingham	0	38	25	3	2	Sawmill	88	0		1	4	0	0	0	4	0,8,22,23,28,29,33
+248	Myrean	0	23	10	2	1	Housing	0	0		1	3	0	0	0	3	0,8,22,23,28,29,30
+252	Banbury	1	31	17	17	10	Oracle	285	16	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Alchemists Guild,University,Parthenon,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	80	57	19	10	27	8,22,23,28,29,30,33
+252	Eastway	0	21	14	16	14	Slingers	60	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	20	59	34	13	5	35	0,22,23,28,29,30,33
+252	Bremen	0	36	18	15	8	Miners Guild	253	8	Smithy,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	21	46	14	3	2	23	0,8,23,28,29,30,33
+252	Oxford	0	40	20	13	5	Stable	63	10	Armory,Smithy,Shipwrights Guild,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	21	37	15	1	2	19	0,8,22,28,29,30,33
+252	Newcastle	0	25	14	5	1	Builders Hall	32	2	Sawmill,Foresters Guild	8	8	4	0	0	6	0,8,22,23,29,30,33
+252	Coventry	0	29	21	4	2	Builders Hall	16	1	Sawmill	4	6	2	0	0	4	0,8,22,23,28,30,33
+252	Birmingham	0	38	25	3	2	Sawmill	92	0		1	4	0	0	0	4	0,8,22,23,28,29,33
+252	Myrean	0	23	10	2	1	Housing	0	0		3	5	0	0	0	3	0,8,22,23,28,29,30
+256	Banbury	1	31	17	17	10	Housing	0	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Parthenon,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	80	57	19	10	27	8,22,23,28,29,30,33
+256	Eastway	0	21	14	16	14	Slingers	40	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	20	59	34	13	5	35	0,22,23,28,29,30,33
+256	Bremen	0	36	18	16	9	Barracks	25	9	Smithy,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	25	47	17	3	2	25	0,8,23,28,29,30,33
+256	Oxford	0	40	20	13	5	Sages Guild	63	11	Armory,Smithy,Stable,Shipwrights Guild,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	21	37	17	1	2	19	0,8,22,28,29,30,33
+256	Newcastle	0	25	14	5	1	Housing	0	3	Sawmill,Foresters Guild,Builders Hall	8	8	4	0	0	6	0,8,22,23,29,30,33
+256	Coventry	0	29	21	4	2	Builders Hall	32	1	Sawmill	4	6	2	0	0	4	0,8,22,23,28,30,33
+256	Birmingham	0	38	25	4	2	Sawmill	98	0		3	6	0	0	0	4	0,8,22,23,28,29,33
+256	Myrean	0	23	10	2	1	Housing	0	0		3	5	0	0	0	3	0,8,22,23,28,29,30
+260	Banbury	1	31	17	17	10	Cathedral	228	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Parthenon,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	81	61	19	10	27	8,22,23,28,29,30,33
+260	Eastway	0	21	14	16	14	Slingers	20	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	20	59	34	13	5	35	0,22,23,28,29,30,33
+260	Bremen	0	36	18	16	9	Stable	75	10	Barracks,Smithy,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	25	47	17	3	2	25	0,8,23,28,29,30,33
+260	Oxford	0	40	20	14	6	Temple	18	12	Armory,Smithy,Stable,Shipwrights Guild,Sawmill,Library,Sages Guild,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	18	38	19	1	5	21	0,8,22,28,29,30,33
+260	Newcastle	0	25	14	5	1	Granary	32	3	Sawmill,Foresters Guild,Builders Hall	8	8	5	0	0	6	0,8,22,23,29,30,33
+260	Coventry	0	29	21	4	2	Builders Hall	48	1	Sawmill	4	6	2	0	0	4	0,8,22,23,28,30,33
+260	Birmingham	0	38	25	4	2	Builders Hall	12	1	Sawmill	4	6	2	0	0	4	0,8,22,23,28,29,33
+260	Myrean	0	23	10	3	1	Housing	0	0		3	5	0	0	0	3	0,8,22,23,28,29,30
+264	Banbury	1	31	17	17	10	Cathedral	456	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Parthenon,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	81	61	19	10	27	8,22,23,28,29,30,33
+264	Eastway	0	21	14	17	15	Slingers	0	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	20	59	34	13	5	35	0,22,23,28,29,30,33
+264	Bremen	0	36	18	17	9	Animists Guild	79	11	Barracks,Smithy,Stable,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	29	52	19	3	2	25	0,8,23,28,29,30,33
+264	Oxford	0	40	20	14	6	Temple	90	12	Armory,Smithy,Stable,Shipwrights Guild,Sawmill,Library,Sages Guild,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	18	38	19	1	5	21	0,8,22,28,29,30,33
+264	Newcastle	0	25	14	5	1	Smithy	36	4	Sawmill,Granary,Foresters Guild,Builders Hall	12	10	6	0	0	8	0,8,22,23,29,30,33
+264	Coventry	0	29	21	4	2	Granary	4	2	Sawmill,Builders Hall	4	6	3	0	0	4	0,8,22,23,28,30,33
+264	Birmingham	0	38	25	4	2	Builders Hall	28	1	Sawmill	4	6	2	0	0	4	0,8,22,23,28,29,33
+264	Myrean	0	23	10	3	1	Housing	0	0		5	7	0	0	0	3	0,8,22,23,28,29,30
+268	Banbury	1	31	17	17	10	Cathedral	684	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Parthenon,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	82	61	19	10	27	8,22,23,28,29,30,33
+268	Eastway	0	21	14	17	15	Slingers	88	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	64	34	13	5	37	0,22,23,28,29,30,33
+268	Bremen	0	36	18	17	9	Animists Guild	195	11	Barracks,Smithy,Stable,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	29	52	19	3	2	25	0,8,23,28,29,30,33
+268	Oxford	0	40	20	15	6	Temple	165	12	Armory,Smithy,Stable,Shipwrights Guild,Sawmill,Library,Sages Guild,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall	21	42	19	1	5	21	0,8,22,28,29,30,33
+268	Newcastle	0	25	14	6	1	Marketplace	44	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	16	12	7	0	0	8	0,8,22,23,29,30,33
+268	Coventry	0	29	21	4	2	Granary	20	2	Sawmill,Builders Hall	4	6	3	0	0	4	0,8,22,23,28,30,33
+268	Birmingham	0	38	25	4	2	Builders Hall	44	1	Sawmill	4	6	2	0	0	4	0,8,22,23,28,29,33
+268	Myrean	0	23	10	3	1	Housing	0	0		5	7	0	0	0	3	0,8,22,23,28,29,30
+272	Banbury	1	31	17	17	10	Wizards Guild	57	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	82	65	23	10	27	8,22,23,28,29,30,33
+272	Eastway	0	21	14	17	15	Slingers	66	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	64	34	13	5	37	0,22,23,28,29,30,33
+272	Bremen	0	36	18	17	9	Housing	0	12	Barracks,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	29	52	19	3	2	25	0,8,23,28,29,30,33
+272	Oxford	0	40	20	15	6	Animists Guild	48	12	Armory,Smithy,Stable,Shipwrights Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	24	46	21	3	5	21	0,8,22,28,29,30,33
+272	Newcastle	0	25	14	6	1	Housing	0	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	16	12	7	0	0	8	0,8,22,23,29,30,33
+272	Coventry	0	29	21	5	3	Granary	34	2	Sawmill,Builders Hall	2	6	3	0	0	6	0,8,22,23,28,30,33
+272	Birmingham	0	38	25	4	2	Housing	0	2	Sawmill,Builders Hall	4	6	2	0	0	4	0,8,22,23,28,29,33
+272	Myrean	0	23	10	4	2	Housing	0	0		5	7	0	0	0	3	0,8,22,23,28,29,30
+276	Banbury	1	31	17	17	10	Wizards Guild	285	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	82	65	23	10	27	8,22,23,28,29,30,33
+276	Eastway	0	21	14	17	15	Slingers	44	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	64	34	13	5	37	0,22,23,28,29,30,33
+276	Bremen	0	36	18	18	9	Fighters Guild	34	12	Armory,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	34	57	26	3	2	31	0,8,23,28,29,30,33
+276	Oxford	0	40	20	15	6	Animists Guild	144	12	Armory,Smithy,Stable,Shipwrights Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	24	46	21	3	5	21	0,8,22,28,29,30,33
+276	Newcastle	0	25	14	6	1	Farmers Market	64	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	16	18	8	0	0	8	0,8,22,23,29,30,33
+276	Coventry	0	29	21	5	3	Foresters Guild	2	3	Sawmill,Granary,Builders Hall	2	6	4	0	0	8	0,8,22,23,28,30,33
+276	Birmingham	0	38	25	4	2	Granary	16	2	Sawmill,Builders Hall	4	6	3	0	0	4	0,8,22,23,28,29,33
+276	Myrean	0	23	10	4	2	Housing	0	0		5	10	0	0	0	6	0,8,22,23,28,29,30
+280	Banbury	1	31	17	17	10	Wizards Guild	513	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	83	65	23	10	27	8,22,23,28,29,30,33
+280	Eastway	0	21	14	18	15	Slingers	22	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	65	34	13	5	37	0,22,23,28,29,30,33
+280	Bremen	0	36	18	18	9	Fighters Guild	170	12	Armory,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	34	57	26	3	2	31	0,8,23,28,29,30,33
+280	Oxford	0	40	20	16	7	Animists Guild	237	12	Armory,Smithy,Stable,Shipwrights Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	23	47	21	3	5	23	0,8,22,28,29,30,33
+280	Newcastle	0	25	14	7	1	Miners Guild	16	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	16	18	10	0	0	11	0,8,22,23,29,30,33
+280	Coventry	0	29	21	5	3	Foresters Guild	10	3	Sawmill,Granary,Builders Hall	2	6	4	0	0	8	0,8,22,23,28,30,33
+280	Birmingham	0	38	25	5	3	Granary	32	2	Sawmill,Builders Hall	4	6	3	0	0	4	0,8,22,23,28,29,33
+280	Myrean	0	23	10	4	2	Housing	0	0		5	10	0	0	0	6	0,8,22,23,28,29,30
+284	Banbury	1	31	17	17	10	Wizards Guild	741	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	83	65	23	10	27	8,22,23,28,29,30,33
+284	Eastway	0	21	14	18	15	Slingers	0	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	65	34	13	5	37	0,22,23,28,29,30,33
+284	Bremen	0	36	18	19	9	Armorers Guild	106	13	Armory,Fighters Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	38	62	29	3	2	31	0,8,23,28,29,30,33
+284	Oxford	0	40	20	16	7	Ship Yard	26	13	Armory,Smithy,Stable,Animists Guild,Shipwrights Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	26	51	26	3	5	27	0,8,22,28,29,30,33
+284	Newcastle	0	25	14	7	1	Miners Guild	80	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	16	18	10	0	0	11	0,8,22,23,29,30,33
+284	Coventry	0	29	21	5	3	Foresters Guild	18	3	Sawmill,Granary,Builders Hall	2	6	4	0	0	8	0,8,22,23,28,30,33
+284	Birmingham	0	38	25	5	3	Housing	0	3	Sawmill,Granary,Builders Hall	2	6	3	0	0	6	0,8,22,23,28,29,33
+284	Myrean	0	23	10	4	2	Housing	0	0		5	10	0	0	0	6	0,8,22,23,28,29,30
+288	Banbury	1	31	17	17	10	Wizards Guild	969	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,Alchemists Guild,University,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	84	65	23	10	27	8,22,23,28,29,30,33
+288	Eastway	0	21	14	18	15	Slingers	88	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	65	34	13	5	37	0,22,23,28,29,30,33
+288	Bremen	0	36	18	19	9	Armorers Guild	258	13	Armory,Fighters Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	38	62	29	3	2	31	0,8,23,28,29,30,33
+288	Oxford	0	40	20	16	7	Ship Yard	130	13	Armory,Smithy,Stable,Animists Guild,Shipwrights Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	26	51	26	3	5	27	0,8,22,28,29,30,33
+288	Newcastle	0	25	14	7	1	Miners Guild	144	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	16	18	10	0	0	11	0,8,22,23,29,30,33
+288	Coventry	0	29	21	6	3	Foresters Guild	38	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,30,33
+288	Birmingham	0	38	25	5	3	Foresters Guild	8	3	Sawmill,Granary,Builders Hall	2	6	4	0	0	8	0,8,22,23,28,29,33
+288	Myrean	0	23	10	5	2	Housing	0	0		7	12	0	0	0	6	0,8,22,23,28,29,30
+292	Banbury	1	31	17	17	10	Magicians	0	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	84	70	20	18	27	8,22,23,28,29,30,33
+292	Eastway	0	21	14	19	15	Slingers	66	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	65	34	13	5	37	0,22,23,28,29,30,33
+292	Bremen	0	36	18	19	9	Cavalry	0	13	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	38	62	33	3	2	31	0,8,23,28,29,30,33
+292	Oxford	0	40	20	17	7	Maritime Guild	29	13	Armory,Smithy,Stable,Animists Guild,Ship Yard,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	29	56	28	3	5	27	0,8,22,28,29,30,33
+292	Newcastle	0	25	14	8	2	Miners Guild	208	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	16	22	10	0	0	13	0,8,22,23,29,30,33
+292	Coventry	0	29	21	6	3	Foresters Guild	70	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,30,33
+292	Birmingham	0	38	25	5	3	Foresters Guild	16	3	Sawmill,Granary,Builders Hall	2	6	4	0	0	8	0,8,22,23,28,29,33
+292	Myrean	0	23	10	5	2	Housing	0	0		7	12	0	0	0	6	0,8,22,23,28,29,30
+296	Banbury	1	31	17	17	10	Magicians	57	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	85	70	20	18	27	8,22,23,28,29,30,33
+296	Eastway	0	21	14	19	15	Slingers	54	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	27	70	34	13	5	37	0,22,23,28,29,30,33
+296	Bremen	0	36	18	20	10	Cavalry	34	13	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	34	63	33	3	2	32	0,8,23,28,29,30,33
+296	Oxford	0	40	20	17	7	Maritime Guild	145	13	Armory,Smithy,Stable,Animists Guild,Ship Yard,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	29	56	28	3	5	27	0,8,22,28,29,30,33
+296	Newcastle	0	25	14	8	2	Miners Guild	272	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	16	22	10	0	0	13	0,8,22,23,29,30,33
+296	Coventry	0	29	21	6	3	Foresters Guild	102	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,30,33
+296	Birmingham	0	38	25	6	3	Foresters Guild	24	3	Sawmill,Granary,Builders Hall	2	6	4	0	0	8	0,8,22,23,28,29,33
+296	Myrean	0	23	10	5	2	Housing	0	0		7	12	0	0	0	6	0,8,22,23,28,29,30
+300	Banbury	1	31	17	17	10	Magicians	114	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	85	70	20	18	27	8,22,23,28,29,30,33
+300	Eastway	0	21	14	19	15	Slingers	54	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	27	70	34	13	5	37	0,22,23,28,29,30,33
+300	Bremen	0	36	18	20	10	Cavalry	34	13	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	34	63	33	3	2	32	0,8,23,28,29,30,33
+300	Oxford	0	40	20	17	7	Maritime Guild	261	13	Armory,Smithy,Stable,Animists Guild,Ship Yard,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	29	56	28	3	5	27	0,8,22,28,29,30,33
+300	Newcastle	0	25	14	9	2	Shrine	40	7	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	20	22	13	0	0	13	0,8,22,23,29,30,33
+300	Coventry	0	29	21	6	3	Foresters Guild	134	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,30,33
+300	Birmingham	0	38	25	6	3	Foresters Guild	50	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,29,33
+300	Myrean	0	23	10	6	2	Housing	0	0		7	12	0	0	0	6	0,8,22,23,28,29,30
+304	Banbury	1	31	17	17	10	Magicians	0	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	85	70	20	18	27	8,22,23,28,29,30,33
+304	Eastway	0	21	14	19	15	Slingers	54	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	27	70	34	13	5	37	0,22,23,28,29,30,33
+304	Bremen	0	36	18	20	10	Cavalry	34	13	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	34	63	33	3	2	32	0,8,23,28,29,30,33
+304	Oxford	0	40	20	18	7	Maritime Guild	381	13	Armory,Smithy,Stable,Animists Guild,Ship Yard,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	33	61	28	3	5	27	0,8,22,28,29,30,33
+304	Newcastle	0	25	14	9	2	Library	25	8	Smithy,Sawmill,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	25	26	14	1	0	13	0,8,22,23,29,30,33
+304	Coventry	0	29	21	7	4	Foresters Guild	166	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,30,33
+304	Birmingham	0	38	25	6	3	Foresters Guild	82	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,29,33
+304	Myrean	0	23	10	6	2	Housing	0	0		9	15	0	0	0	6	0,8,22,23,28,29,30
+308	Banbury	1	31	17	17	10	Magicians	57	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	85	70	20	18	27	8,22,23,28,29,30,33
+308	Eastway	0	21	14	20	16	Slingers	49	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	71	34	13	5	38	0,22,23,28,29,30,33
+308	Bremen	0	36	18	21	10	Sages Guild	86	13	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	43	72	33	3	2	32	0,8,23,28,29,30,33
+308	Oxford	0	40	20	18	7	University	99	13	Armory,Smithy,Stable,Animists Guild,Maritime Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	33	61	32	3	5	27	0,8,22,28,29,30,33
+308	Newcastle	0	25	14	9	2	Stable	50	9	Smithy,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	25	26	15	1	2	13	0,8,22,23,29,30,33
+308	Coventry	0	29	21	7	4	Foresters Guild	186	3	Sawmill,Granary,Builders Hall	5	12	4	0	0	10	0,8,22,23,28,30,33
+308	Birmingham	0	38	25	6	3	Foresters Guild	114	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,29,33
+308	Myrean	0	23	10	6	2	Housing	0	0		9	15	0	0	0	6	0,8,22,23,28,29,30
+312	Banbury	1	31	17	17	10	Magicians	114	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	57	85	70	20	18	27	8,22,23,28,29,30,33
+312	Eastway	0	21	14	20	16	Slingers	22	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	71	34	13	5	38	0,22,23,28,29,30,33
+312	Bremen	0	36	18	21	10	University	129	14	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	43	72	35	3	5	32	0,8,23,28,29,30,33
+312	Oxford	0	40	20	18	7	University	231	13	Armory,Smithy,Stable,Animists Guild,Maritime Guild,Sawmill,Library,Sages Guild,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	33	61	32	3	5	27	0,8,22,28,29,30,33
+312	Newcastle	0	25	14	10	2	Temple	58	10	Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	29	30	17	1	2	13	0,8,22,23,29,30,33
+312	Coventry	0	29	21	7	4	Smithy	6	4	Sawmill,Granary,Foresters Guild,Builders Hall	6	12	6	0	0	12	0,8,22,23,28,30,33
+312	Birmingham	0	38	25	6	3	Foresters Guild	146	3	Sawmill,Granary,Builders Hall	8	11	4	0	0	8	0,8,22,23,28,29,33
+312	Myrean	0	23	10	6	2	Housing	0	0		9	15	0	0	0	6	0,8,22,23,28,29,30
+316	Banbury	1	31	17	17	17	Trade Goods	0	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	27	98	70	20	18	37	8,22,23,28,29,30,33
+316	Eastway	0	21	14	20	16	Slingers	0	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	71	34	13	5	38	0,22,23,28,29,30,33
+316	Bremen	0	36	18	21	10	Housing	0	14	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	43	72	35	3	5	32	0,8,23,28,29,30,33
+316	Oxford	0	40	20	19	4	Alchemists Guild	84	13	Armory,Smithy,Stable,Animists Guild,Maritime Guild,Sawmill,Sages Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	42	66	35	3	10	21	0,8,22,28,29,30,33
+316	Newcastle	0	25	14	10	1	Temple	189	10	Smithy,Stable,Sawmill,Library,Shrine,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	34	30	17	1	2	11	0,8,22,23,29,30,33
+316	Coventry	0	29	21	7	2	Housing	0	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	11	12	6	0	0	8	0,8,22,23,28,30,33
+316	Birmingham	0	38	25	7	3	Foresters Guild	178	3	Sawmill,Granary,Builders Hall	8	12	4	0	0	8	0,8,22,23,28,29,33
+316	Myrean	0	23	10	6	2	Housing	0	0		9	15	0	0	0	6	0,8,22,23,28,29,30
+320	Banbury	1	31	17	17	17	Trade Goods	0	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	27	98	70	20	18	37	8,22,23,28,29,30,33
+320	Eastway	0	21	14	20	16	Slingers	88	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	71	34	13	5	38	0,22,23,28,29,30,33
+320	Bremen	0	36	18	22	10	Bank	187	14	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	48	77	38	3	10	32	0,8,23,28,29,30,33
+320	Oxford	0	40	20	19	4	Alchemists Guild	246	13	Armory,Smithy,Stable,Animists Guild,Maritime Guild,Sawmill,Sages Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	42	66	35	3	10	21	0,8,22,28,29,30,33
+320	Newcastle	0	25	14	11	1	Animists Guild	114	10	Smithy,Stable,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	38	34	19	3	2	11	0,8,22,23,29,30,33
+320	Coventry	0	29	21	7	2	Marketplace	44	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	11	12	7	0	0	8	0,8,22,23,28,30,33
+320	Birmingham	0	38	25	7	3	Smithy	9	4	Sawmill,Granary,Foresters Guild,Builders Hall	9	12	6	0	0	10	0,8,22,23,28,29,33
+320	Myrean	0	23	10	7	3	Housing	0	0		10	18	0	0	0	9	0,8,22,23,28,29,30
+324	Banbury	1	31	17	17	17	Trade Goods	0	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	27	98	70	20	18	37	8,22,23,28,29,30,33
+324	Eastway	0	21	14	21	16	Slingers	66	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	22	71	34	13	5	38	0,22,23,28,29,30,33
+324	Bremen	0	36	18	22	10	Mechanicians Guild	96	14	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,University,Temple,Bank,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	48	95	41	3	10	32	0,8,23,28,29,30,33
+324	Oxford	0	40	20	19	4	Bank	123	14	Armory,Smithy,Stable,Animists Guild,Maritime Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall	42	66	38	6	10	21	0,8,22,28,29,30,33
+324	Newcastle	0	25	14	11	1	Animists Guild	286	10	Smithy,Stable,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	43	38	19	3	2	11	0,8,22,23,29,30,33
+324	Coventry	0	29	21	8	2	Housing	0	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	15	14	7	0	0	8	0,8,22,23,28,30,33
+324	Birmingham	0	38	25	7	3	Housing	0	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	9	12	6	0	0	10	0,8,22,23,28,29,33
+324	Myrean	0	23	10	7	3	Housing	0	0		10	18	0	0	0	9	0,8,22,23,28,29,30
+328	Banbury	1	31	17	17	17	Trade Goods	0	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	27	98	70	20	18	37	8,22,23,28,29,30,33
+328	Eastway	0	21	14	21	16	Slingers	54	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	27	76	34	13	5	38	0,22,23,28,29,30,33
+328	Bremen	0	36	18	22	10	Mechanicians Guild	288	14	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,University,Temple,Bank,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	48	95	41	3	10	32	0,8,23,28,29,30,33
+328	Oxford	0	40	20	20	4	Housing	0	14	Armory,Smithy,Stable,Animists Guild,Maritime Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Bank,Farmers Market,Foresters Guild,Builders Hall	42	67	38	6	10	21	0,8,22,28,29,30,33
+328	Newcastle	0	25	14	11	1	Housing	0	12	Smithy,Stable,Animists Guild,Shipwrights Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	47	42	24	3	2	12	0,8,22,23,29,30,33
+328	Coventry	0	29	21	8	2	Farmers Market	60	6	Smithy,Sawmill,Marketplace,Granary,Foresters Guild,Builders Hall	15	20	8	0	0	8	0,8,22,23,28,30,33
+328	Birmingham	0	38	25	7	3	Marketplace	36	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	9	12	7	0	0	10	0,8,22,23,28,29,33
+328	Myrean	0	23	10	7	3	Housing	0	0		10	18	0	0	0	9	0,8,22,23,28,29,30
+332	Banbury	1	31	17	17	17	Trade Goods	0	17	Armory,War College,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,Oracle,University,Wizards Guild,Cathedral,Bank,Farmers Market,Foresters Guild,Builders Hall,Mechanicians Guild,Miners Guild	27	98	70	20	18	37	8,21,22,27,28,29,32
+332	Eastway	0	21	14	21	16	Slingers	54	13	Armory,Fighters Guild,Smithy,Sawmill,Library,Sages Guild,Alchemists Guild,Cathedral,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	27	76	34	13	5	38	0,21,22,27,28,29,32
+332	Bremen	0	36	18	23	11	Mechanicians Guild	474	14	Armory,Armorers Guild,Smithy,Stable,Animists Guild,Sawmill,Sages Guild,University,Temple,Bank,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	45	96	41	3	10	34	0,8,22,27,28,29,32
+332	Oxford	0	40	20	20	4	Merchants Guild	168	14	Armory,Smithy,Stable,Animists Guild,Maritime Guild,Sawmill,Sages Guild,Alchemists Guild,University,Temple,Bank,Farmers Market,Foresters Guild,Builders Hall	42	83	41	6	10	21	0,8,21,27,28,29,32
+332	Newcastle	0	25	14	12	1	Ship Yard	188	12	Smithy,Stable,Animists Guild,Shipwrights Guild,Sawmill,Library,Temple,Marketplace,Farmers Market,Foresters Guild,Builders Hall,Miners Guild	47	42	25	3	2	12	0,8,21,22,28,29,32
+332	Coventry	0	29	21	8	2	Miners Guild	15	6	Smithy,Sawmill,Marketplace,Farmers Market,Foresters Guild,Builders Hall	15	20	10	0	0	11	0,8,21,22,27,29,32
+332	Birmingham	0	38	25	8	3	Marketplace	78	5	Smithy,Sawmill,Granary,Foresters Guild,Builders Hall	12	14	7	0	0	10	0,8,21,22,27,28,32
+332	Myrean	0	23	10	7	3	Housing	0	0		6	13	0	0	0	9	0,8,21,22,27,28,29

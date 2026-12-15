@@ -1,0 +1,18 @@
+{
+  "_comment": "Experiment 35 (2026-12-08): exp34 turtle re-recorded with the per-tick field table (fields.tsv + sig= on every line) and Boss's clicks-over-keys conversions (tax via Info -> Tax Collector -> row; raze and results scroll clicked). Same seeds 540-563; the input path changed, so games may diverge from exp34.",
+  "turtle-rec": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1"
+  }
+}

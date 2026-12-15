@@ -1,0 +1,84 @@
+screen	key	field_name	presses
+Overland	n	Next Turn	191
+Overland	kp6		104
+Overland	kp3		95
+Overland	kp9		78
+Overland	kp4		78
+Overland	kp2		65
+Overland	kp7		63
+Overland	kp1		51
+Overland	kpenter		49
+Overland	kp8		43
+Overland	enter		41
+Combat	d		24
+Overland	n		23
+Overland	up		15
+City	esc	Off-screen hotkey field (Esc)	15
+Overland	n	No	12
+Overland	c	Off-screen hotkey field (C)	11
+Overland	w	Wait	11
+Surveyor	esc	Off-screen hotkey field (Esc)	10
+City	c	Change	8
+Overland	left		7
+Overland	f1		7
+Overland	d	Done	7
+Overland	esc	Off-screen hotkey field (Esc)	6
+Overland	esc		6
+Combat	a	Auto	6
+Production	up		5
+Production	left		5
+Overland	esc	Full-screen field	5
+Combat	esc		5
+EnemyCity	esc	Full-screen field	5
+NpcDiplomacy	kpenter		5
+EnemyCity	kp6		5
+Overland	backspace		5
+Production	enter		4
+Production	o		4
+Surveyor	n	No	4
+Surveyor	kp7		4
+Combat	esc	Off-screen hotkey field (Esc)	4
+EnemyCity	n	No	4
+Overland	n	Off-screen hotkey field (N)	4
+Production	down		3
+Overland	f7		3
+Overland	rightshift		3
+Production	right		2
+Surveyor	f1		2
+Advisor	f7		2
+Surveyor	kpenter		2
+Combat	kpenter		2
+Combat	kp9		2
+Overland	i		2
+Overland	m		2
+Overland	minus		2
+Overland	l		2
+Overland	p		2
+Production	space		1
+Overland	f9		1
+Surveyor	kp3		1
+Combat	f1		1
+EnemyCity	w		1
+Combat	w		1
+Surveyor	esc		1
+City	o	OK	1
+Cities	esc		1
+Magic	esc	Off-screen hotkey field (Esc)	1
+Combat	esc	Combat results scroll	1
+Outpost	esc	Full-screen field	1
+Advisor	esc	Full-screen field	1
+EnemyCity	kpenter		1
+City	n		1
+Surveyor	kp8		1
+Advisor	f1		1
+Overland	b		1
+Combat	kpperiod		1
+Overland	y	Yes	1
+Combat	kp6		1
+Combat	kp2		1
+Combat	n	No	1
+EnemyCity	esc		1
+EnemyCity	kp9		1
+EnemyCity	kp3		1
+EnemyCity	enter		1
+Overland	j		1

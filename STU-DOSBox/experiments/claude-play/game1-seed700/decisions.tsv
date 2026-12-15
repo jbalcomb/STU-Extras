@@ -1,0 +1,1319 @@
+step	turn	screen	command	action	note
+0	0	Overland	key enter	key:enter	accept the default capital name Reading
+1	0	Overland	noop	noop	
+2	0	Overland	noop	noop	
+3	0	Overland	noop	noop	
+4	0	Overland	city 6,5	rmcell:6,5	expansion first: the capital builds Settlers before Housing
+5	0	City	noop	noop	
+6	0	City	noop	noop	
+7	0	City	prod Settlers	field:18	
+8	0	Production	noop	noop	
+9	0	Production	prod Settlers	field:4	
+10	0	Production	prod Settlers	field:20	
+11	0	Production	noop	noop	
+12	0	Production	noop	noop	
+13	0	Production	city 6,5	rmcell:6,5	select the stack from the city unit box, deselect the Spearmen, Patrol the Swordsmen as garrison
+14	0	Production	noop	noop	
+15	0	Production	noop	noop	
+16	0	Production	noop	noop	
+17	0	Production	noop	noop	
+18	0	Production	noop	noop	
+19	0	Production	noop	noop	
+20	0	Production	noop	noop	
+21	0	Production	noop	noop	
+22	0	Production	city 6,5	rmcell:6,5	now the Spearmen as scout: pick it from the city unit box
+23	0	Production	noop	noop	
+24	0	Production	noop	noop	
+25	0	Production	press 2	field:2	
+26	0	Overland	noop	noop	
+27	0	Overland	noop	noop	
+28	0	Overland	shot	shot	
+29	0	Overland	press Slot1	field:1	deselect the Swordsmen and move the Spearmen north-east to scout, avoiding the lair east of the capital
+30	0	Overland	noop	noop	
+31	0	Overland	move ne	key:kp9	
+32	0	Overland	noop	noop	
+33	0	Overland	noop	noop	
+34	0	Overland	shot	shot	
+35	0	Overland	noop	noop	
+36	0	Overland	noop	noop	
+37	0	Overland	noop	noop	
+38	0	Overland	patrol	field:12	the Spearmen garrisons on Patrol, the Swordsmen scouts north-east
+39	0	Overland	go 1	field:1	
+40	0	Overland	dismiss	click:0.875,0.325	
+41	0	Overland	move ne	key:kp9	
+42	1	Overland	dismiss	click:0.875,0.325	
+43	1	Overland	shot	shot	
+44	1	Overland	move ne	key:kp9	scout on north-east
+45	1	Overland	go 3	field:1	
+46	1	Overland	dismiss	click:0.875,0.325	
+47	2	Overland	shot	shot	
+48	2	Overland	move e	key:kp6	follow the river east then turn north to reveal the north-east
+49	2	Overland	go 3	field:1	
+50	2	Overland	dismiss	click:0.875,0.325	
+51	3	Overland	move ne	key:kp9	
+52	3	Overland	move n	key:kp8	
+53	3	Overland	go 5	field:1	
+54	3	Overland	dismiss	click:0.875,0.325	
+55	4	Overland	shot	shot	
+56	4	Overland	move n	key:kp8	scout north then curl west to reveal the land north of the capital, a lair sits east at the river mouth
+57	4	Overland	move nw	key:kp7	
+58	4	Overland	go 6	field:1	
+59	4	Overland	dismiss	click:0.875,0.325	
+60	5	Overland	move w	key:kp4	
+61	5	Overland	dismiss	click:0.875,0.325	
+62	5	Overland	shot	shot	
+63	5	Overland	move nw	key:kp7	a lake blocks the west, so go round it north-west then west then south-west to uncover the land north of the capital
+64	5	Overland	go 6	field:1	
+65	5	Overland	dismiss	click:0.875,0.325	
+66	6	Overland	move w	key:kp4	
+67	6	Overland	go 7	field:1	
+68	6	Overland	dismiss	click:0.875,0.325	
+69	7	Overland	move sw	key:kp1	
+70	7	Overland	go 8	field:1	
+71	7	Overland	dismiss	click:0.875,0.325	
+72	8	Overland	shot	shot	
+73	8	Overland	city 6,6	rmcell:6,6	check the capital at turn 8 for a Buy on the Settlers
+74	8	City	noop	noop	
+75	8	City	noop	noop	
+76	8	City	shot	shot	
+77	8	City	ok	field:19	
+78	8	Overland	move n	key:kp8	scout one more tile north, then buy the Settlers: a second city seven turns earlier is worth more than the gold
+79	8	Overland	city 6,6	rmcell:6,6	
+80	8	City	noop	noop	
+81	8	City	noop	noop	
+82	8	City	buy	field:17	
+83	8	City	noop	noop	
+84	8	City	noop	noop	
+85	8	City	shot	shot	
+86	8	City	press 1	field:1	yes: 56 gold for the Settlers now instead of 7 more turns
+87	8	City	noop	noop	
+88	8	City	noop	noop	
+89	8	City	ok	field:18	
+90	8	Overland	dismiss	click:0.875,0.325	
+91	8	Overland	go 9	key:n	
+92	8	Overland	go 9	key:n	
+93	8	Overland	go 9	key:n	
+94	8	Overland	go 9	key:n	
+95	8	Overland	shot	shot	
+96	8	Overland	city 6,6	rmcell:6,6	the city visit cancelled the garrison's patrol: reselect it from the city unit box and patrol again
+97	8	City	noop	noop	
+98	8	City	noop	noop	
+99	8	City	press 1	field:1	
+100	8	Overland	noop	noop	
+101	8	Overland	noop	noop	
+102	8	Overland	patrol	field:12	
+103	8	Overland	move n	key:kp8	scout north if passable, else diagonally
+104	8	Overland	move ne	key:kp9	
+105	8	Overland	move nw	key:kp7	
+106	8	Overland	go 9	field:1	
+107	8	Overland	dismiss	click:0.875,0.325	
+108	9	Overland	shot	shot	
+109	9	Overland	move n	key:kp8	scout keeps going north, then the new Settlers get a destination: the coastal river grassland north-east at cell 9,2
+110	9	Overland	noop	noop	
+111	9	Overland	noop	noop	
+112	9	Overland	cell 9,2	mcell:9,2	
+113	9	Overland	noop	noop	
+114	9	Overland	noop	noop	
+115	9	Overland	noop	noop	
+116	9	Overland	shot	shot	
+117	9	Overland	press Slot1	field:1	the map view scrolled and the garrison is in the active stack: toggle slots until only the Settlers is active
+118	9	Overland	noop	noop	
+119	9	Overland	shot	shot	
+120	9	Overland	key 1	key:1	test: does the 1 key toggle stack slot 1
+121	9	Overland	noop	noop	
+122	9	Overland	shot	shot	
+123	9	Overland	shot	shot	only the Settlers moves: walk to the coastal river grassland at 9,3 and the capital switches to Granary while it regrows
+124	9	Overland	toggle 1 False	field:1	
+125	9	Overland	noop	noop	
+126	9	Overland	shot	shot	
+127	9	Overland	shot	shot	
+128	9	Overland	cell 9,3	mcell:9,3	
+129	9	Overland	noop	noop	
+130	9	Overland	noop	noop	
+131	9	Overland	noop	noop	
+132	9	Overland	city 6,7	rmcell:6,7	map clicks do not move units through the bridge, so the Settlers walk by keypad: north-east three times then north
+133	9	City	noop	noop	
+134	9	City	noop	noop	
+135	9	City	prod Granary	field:18	
+136	9	Production	noop	noop	
+137	9	Production	prod Granary	field:14	
+138	9	Production	prod Granary	field:18	
+139	9	Production	noop	noop	
+140	9	Production	ok	field:19	
+141	9	Overland	noop	noop	
+142	9	Overland	noop	noop	
+143	9	Overland	city 6,7	rmcell:6,7	
+144	9	City	noop	noop	
+145	9	City	noop	noop	
+146	9	City	press 1	field:1	
+147	9	Overland	noop	noop	
+148	9	Overland	noop	noop	
+149	9	Overland	shot	shot	
+150	9	Overland	toggle 1 False	field:1	
+151	9	Overland	noop	noop	
+152	9	Overland	shot	shot	
+153	9	Overland	toggle 1 False	field:1	
+154	9	Overland	noop	noop	
+155	9	Overland	shot	shot	
+156	9	Overland	shot	shot	
+157	9	Overland	toggle 2 True	field:2	
+158	9	Overland	noop	noop	
+159	9	Overland	shot	shot	
+160	9	Overland	move ne	key:kp9	
+161	9	Overland	noop	noop	
+162	9	Overland	noop	noop	
+163	9	Overland	patrol	field:12	
+164	9	Overland	go 10	field:1	
+165	9	Overland	dismiss	click:0.875,0.325	
+166	10	Overland	shot	shot	
+167	10	Overland	move ne if settlers	key:kp9	Settlers north-east toward 9,3 and the scout north, each conditional on who is presented
+168	10	Overland	move n if swordsmen	key:kp8	
+169	10	Overland	go 11	field:1	
+170	10	Overland	dismiss	click:0.875,0.325	
+171	11	Overland	move n if swordsmen	key:kp8	
+172	11	Overland	move ne if settlers	key:kp9	
+173	11	Overland	go 12	field:1	
+174	11	Overland	dismiss	click:0.875,0.325	
+175	11	Overland	dismiss	click:0.875,0.325	
+176	12	Overland	shot	shot	
+177	12	Overland	noop	noop	last step north for the Settlers, scout north
+178	12	Overland	noop	noop	
+179	12	Overland	move n if settlers	key:kp8	
+180	12	Overland	move n if settlers	key:kp8	
+181	12	Overland	shot	shot	
+182	12	Overland	noop	noop	found the city here at 9,6: coast and river adjacent, forest and grassland around
+183	12	Overland	noop	noop	
+184	12	Overland	noop	noop	
+185	12	Overland	noop	noop	
+186	12	Overland	noop	noop	
+187	12	Overland	noop	noop	
+188	12	Overland	noop	noop	
+189	12	Overland	noop	noop	
+190	12	Overland	key up	key:up	
+191	12	Overland	noop	noop	
+192	12	Overland	shot	shot	
+193	12	Overland	move nw if settlers	key:kp7	the tile north is sea: settle at 8,5 instead (grass, lake and sea adjacent, forest and river within two), four rows from the capital
+194	12	Overland	move sw if swordsmen	key:kp1	
+195	12	Overland	go 13	field:1	
+196	12	Overland	dismiss	click:0.875,0.325	
+197	13	Overland	noop	noop	
+198	13	Overland	noop	noop	
+199	13	Overland	shot	shot	
+200	13	Overland	move sw if swordsmen	key:kp1	scout south-west, then the Settlers found the city and the default name is accepted
+201	13	Overland	build	field:14	
+202	13	Overland	noop	noop	
+203	13	Overland	noop	noop	
+204	13	Overland	key enter	key:enter	
+205	13	Overland	shot	shot	
+206	13	Overland	key enter	key:enter	accept the default name for the new city
+207	13	Overland	noop	noop	
+208	13	Overland	noop	noop	
+209	13	Overland	go 14	field:1	
+210	13	Overland	dismiss	click:0.875,0.325	
+211	14	Overland	shot	shot	
+212	14	Overland	move s if swordsmen	key:kp2	scout south along the west coast, then open the new city to set its production
+213	14	Overland	city 8,5	rmcell:8,5	
+214	14	Outpost	noop	noop	
+215	14	Outpost	noop	noop	
+216	14	Outpost	shot	shot	
+217	14	Outpost	press FullScreen	field:1	an outpost has no production to set: dismiss and let it grow, scout south-west along the coast
+218	14	Outpost	noop	noop	
+219	14	Outpost	noop	noop	
+220	14	Outpost	shot	shot	
+221	14	Outpost	go 15	field:1	
+222	14	Outpost	dismiss	click:0.875,0.325	
+223	14	Outpost	dismiss	click:0.875,0.325	
+224	15	Outpost	dismiss	click:0.875,0.325	
+225	15	Overland	dismiss	click:0.875,0.325	
+226	15	Overland	move s if swordsmen	key:kp2	
+227	15	Overland	go 17	field:1	
+228	15	Overland	dismiss	click:0.875,0.325	
+229	16	Overland	shot	shot	
+230	16	Overland	move s if swordsmen	key:kp2	scout south along the west coast for three turns
+231	16	Overland	move s if swordsmen	key:kp2	
+232	16	Overland	move s if swordsmen	key:kp2	
+233	16	Overland	shot	shot	
+234	16	Overland	press 2	field:2	no: a lone Swordsmen does not enter a cave of Giant Spiders, the scout turns east and heads for the outpost to garrison it
+235	16	Overland	noop	noop	
+236	16	Overland	noop	noop	
+237	16	Overland	go 17	field:1	
+238	16	Overland	dismiss	click:0.875,0.325	
+239	17	Overland	move e if swordsmen	key:kp6	
+240	17	Overland	go 18	field:1	
+241	17	Overland	dismiss	click:0.875,0.325	
+242	18	Overland	dismiss	click:0.875,0.325	
+243	18	Overland	dismiss	click:0.875,0.325	
+244	18	Overland	dismiss	click:0.875,0.325	
+245	18	Overland	dismiss	click:0.875,0.325	
+246	18	Overland	dismiss	click:0.875,0.325	
+247	18	Overland	dismiss	click:0.875,0.325	
+248	18	Overland	dismiss	click:0.875,0.325	
+249	18	Overland	dismiss	click:0.875,0.325	
+250	18	Overland	dismiss	click:0.875,0.325	
+251	18	Overland	dismiss	click:0.875,0.325	
+252	18	Overland	dismiss	click:0.875,0.325	
+253	18	Overland	dismiss	click:0.875,0.325	
+254	18	Overland	dismiss	click:0.875,0.325	
+255	18	Overland	dismiss	click:0.875,0.325	
+256	18	Overland	dismiss	click:0.875,0.325	
+257	18	Overland	dismiss	click:0.875,0.325	
+258	18	Overland	dismiss	click:0.875,0.325	
+259	18	Overland	dismiss	click:0.875,0.325	
+260	18	Overland	dismiss	click:0.875,0.325	
+261	18	Overland	dismiss	click:0.875,0.325	
+262	18	Overland	dismiss	click:0.875,0.325	
+263	18	Overland	dismiss	click:0.875,0.325	
+264	18	Overland	dismiss	click:0.875,0.325	
+265	18	Overland	dismiss	click:0.875,0.325	
+266	18	Overland	dismiss	click:0.875,0.325	
+267	18	Overland	dismiss	click:0.875,0.325	
+268	18	Overland	dismiss	click:0.875,0.325	
+269	18	Overland	dismiss	click:0.875,0.325	
+270	18	Overland	dismiss	click:0.875,0.325	
+271	18	Overland	dismiss	click:0.875,0.325	
+272	18	Overland	dismiss	click:0.875,0.325	
+273	18	Overland	dismiss	click:0.875,0.325	
+274	18	Overland	dismiss	click:0.875,0.325	
+275	18	Overland	dismiss	click:0.875,0.325	
+276	18	Overland	dismiss	click:0.875,0.325	
+277	18	Overland	dismiss	click:0.875,0.325	
+278	18	Overland	dismiss	click:0.875,0.325	
+279	18	Overland	dismiss	click:0.875,0.325	
+280	18	Overland	dismiss	click:0.875,0.325	
+281	18	Overland	dismiss	click:0.875,0.325	
+282	18	Overland	dismiss	click:0.875,0.325	
+283	18	Overland	dismiss	click:0.875,0.325	
+284	18	Overland	dismiss	click:0.875,0.325	
+285	18	Overland	dismiss	click:0.875,0.325	
+286	18	Overland	dismiss	click:0.875,0.325	
+287	18	Overland	dismiss	click:0.875,0.325	
+288	18	Overland	dismiss	click:0.875,0.325	
+289	18	Overland	dismiss	click:0.875,0.325	
+290	18	Overland	dismiss	click:0.875,0.325	
+291	18	Overland	dismiss	click:0.875,0.325	
+292	18	Overland	dismiss	click:0.875,0.325	
+293	18	Overland	dismiss	click:0.875,0.325	
+294	18	Overland	dismiss	click:0.875,0.325	
+295	18	Overland	dismiss	click:0.875,0.325	
+296	18	Overland	dismiss	click:0.875,0.325	
+297	18	Overland	dismiss	click:0.875,0.325	
+298	18	Overland	dismiss	click:0.875,0.325	
+299	18	Overland	dismiss	click:0.875,0.325	
+300	18	Overland	dismiss	click:0.875,0.325	
+301	18	Overland	dismiss	click:0.875,0.325	
+302	18	Overland	dismiss	click:0.875,0.325	
+303	18	Overland	dismiss	click:0.875,0.325	
+304	18	Overland	dismiss	click:0.875,0.325	
+305	18	Overland	dismiss	click:0.875,0.325	
+306	18	Overland	dismiss	click:0.875,0.325	
+307	18	Overland	dismiss	click:0.875,0.325	
+308	18	Overland	dismiss	click:0.875,0.325	
+309	18	Overland	dismiss	click:0.875,0.325	
+310	18	Overland	dismiss	click:0.875,0.325	
+311	18	Overland	dismiss	click:0.875,0.325	
+312	18	Overland	dismiss	click:0.875,0.325	
+313	18	Overland	dismiss	click:0.875,0.325	
+314	18	Overland	dismiss	click:0.875,0.325	
+315	18	Overland	dismiss	click:0.875,0.325	
+316	18	Overland	dismiss	click:0.875,0.325	
+317	18	Overland	dismiss	click:0.875,0.325	
+318	18	Overland	dismiss	click:0.875,0.325	
+319	18	Overland	dismiss	click:0.875,0.325	
+320	18	Overland	dismiss	click:0.875,0.325	
+321	18	Overland	dismiss	click:0.875,0.325	
+322	18	Overland	dismiss	click:0.875,0.325	
+323	18	Overland	dismiss	click:0.875,0.325	
+324	18	Overland	dismiss	click:0.875,0.325	
+325	18	Overland	dismiss	click:0.875,0.325	
+326	18	Overland	dismiss	click:0.875,0.325	
+327	18	Overland	dismiss	click:0.875,0.325	
+328	18	Overland	dismiss	click:0.875,0.325	
+329	18	Overland	dismiss	click:0.875,0.325	
+330	18	Overland	dismiss	click:0.875,0.325	
+331	18	Overland	dismiss	click:0.875,0.325	
+332	18	Overland	dismiss	click:0.875,0.325	
+333	18	Overland	dismiss	click:0.875,0.325	
+334	18	Overland	dismiss	click:0.875,0.325	
+335	18	Overland	dismiss	click:0.875,0.325	
+336	18	Overland	dismiss	click:0.875,0.325	
+337	18	Overland	dismiss	click:0.875,0.325	
+338	18	Overland	dismiss	click:0.875,0.325	
+339	18	Overland	dismiss	click:0.875,0.325	
+340	18	Overland	dismiss	click:0.875,0.325	
+341	18	Overland	dismiss	click:0.875,0.325	
+342	18	Overland	dismiss	click:0.875,0.325	
+343	18	Overland	dismiss	click:0.875,0.325	
+344	18	Overland	dismiss	click:0.875,0.325	
+345	18	Overland	dismiss	click:0.875,0.325	
+346	18	Overland	dismiss	click:0.875,0.325	
+347	18	Overland	dismiss	click:0.875,0.325	
+348	18	Overland	dismiss	click:0.875,0.325	
+349	18	Overland	dismiss	click:0.875,0.325	
+350	18	Overland	dismiss	click:0.875,0.325	
+351	18	Overland	dismiss	click:0.875,0.325	
+352	18	Overland	dismiss	click:0.875,0.325	
+353	18	Overland	dismiss	click:0.875,0.325	
+354	18	Overland	dismiss	click:0.875,0.325	
+355	18	Overland	dismiss	click:0.875,0.325	
+356	18	Overland	dismiss	click:0.875,0.325	
+357	18	Overland	dismiss	click:0.875,0.325	
+358	18	Overland	dismiss	click:0.875,0.325	
+359	18	Overland	dismiss	click:0.875,0.325	
+360	18	Overland	dismiss	click:0.875,0.325	
+361	18	Overland	dismiss	click:0.875,0.325	
+362	18	Overland	dismiss	click:0.875,0.325	
+363	18	Overland	dismiss	click:0.875,0.325	
+364	18	Overland	dismiss	click:0.875,0.325	
+365	18	Overland	dismiss	click:0.875,0.325	
+366	18	Overland	dismiss	click:0.875,0.325	
+367	18	Overland	dismiss	click:0.875,0.325	
+368	18	Overland	dismiss	click:0.875,0.325	
+369	18	Overland	dismiss	click:0.875,0.325	
+370	18	Overland	dismiss	click:0.875,0.325	
+371	18	Overland	dismiss	click:0.875,0.325	
+372	18	Overland	dismiss	click:0.875,0.325	
+373	18	Overland	dismiss	click:0.875,0.325	
+374	18	Overland	dismiss	click:0.875,0.325	
+375	18	Overland	dismiss	click:0.875,0.325	
+376	18	Overland	dismiss	click:0.875,0.325	
+377	18	Overland	dismiss	click:0.875,0.325	
+378	18	Overland	dismiss	click:0.875,0.325	
+379	18	Overland	dismiss	click:0.875,0.325	
+380	18	Overland	dismiss	click:0.875,0.325	
+381	18	Overland	dismiss	click:0.875,0.325	
+382	18	Overland	dismiss	click:0.875,0.325	
+383	18	Overland	dismiss	click:0.875,0.325	
+384	18	Overland	dismiss	click:0.875,0.325	
+385	18	Overland	dismiss	click:0.875,0.325	
+386	18	Overland	dismiss	click:0.875,0.325	
+387	18	Overland	dismiss	click:0.875,0.325	
+388	18	Overland	dismiss	click:0.875,0.325	
+389	18	Overland	dismiss	click:0.875,0.325	
+390	18	Overland	dismiss	click:0.875,0.325	
+391	18	Overland	dismiss	click:0.875,0.325	
+392	18	Overland	dismiss	click:0.875,0.325	
+393	18	Overland	dismiss	click:0.875,0.325	
+394	18	Overland	dismiss	click:0.875,0.325	
+395	18	Overland	dismiss	click:0.875,0.325	
+396	18	Overland	dismiss	click:0.875,0.325	
+397	18	Overland	dismiss	click:0.875,0.325	
+398	18	Overland	dismiss	click:0.875,0.325	
+399	18	Overland	dismiss	click:0.875,0.325	
+400	18	Overland	dismiss	click:0.875,0.325	
+401	18	Overland	dismiss	click:0.875,0.325	
+402	18	Overland	dismiss	click:0.875,0.325	
+403	18	Overland	dismiss	click:0.875,0.325	
+404	18	Overland	dismiss	click:0.875,0.325	
+405	18	Overland	dismiss	click:0.875,0.325	
+406	18	Overland	dismiss	click:0.875,0.325	
+407	18	Overland	dismiss	click:0.875,0.325	
+408	18	Overland	dismiss	click:0.875,0.325	
+409	18	Overland	dismiss	click:0.875,0.325	
+410	18	Overland	dismiss	click:0.875,0.325	
+411	18	Overland	dismiss	click:0.875,0.325	
+412	18	Overland	dismiss	click:0.875,0.325	
+413	18	Overland	dismiss	click:0.875,0.325	
+414	18	Overland	dismiss	click:0.875,0.325	
+415	18	Overland	dismiss	click:0.875,0.325	
+416	18	Overland	dismiss	click:0.875,0.325	
+417	18	Overland	dismiss	click:0.875,0.325	
+418	18	Overland	dismiss	click:0.875,0.325	
+419	18	Overland	dismiss	click:0.875,0.325	
+420	18	Overland	dismiss	click:0.875,0.325	
+421	18	Overland	dismiss	click:0.875,0.325	
+422	18	Overland	dismiss	click:0.875,0.325	
+423	18	Overland	dismiss	click:0.875,0.325	
+424	18	Overland	dismiss	click:0.875,0.325	
+425	18	Overland	dismiss	click:0.875,0.325	
+426	18	Overland	dismiss	click:0.875,0.325	
+427	18	Overland	dismiss	click:0.875,0.325	
+428	18	Overland	dismiss	click:0.875,0.325	
+429	18	Overland	dismiss	click:0.875,0.325	
+430	18	Overland	dismiss	click:0.875,0.325	
+431	18	Overland	dismiss	click:0.875,0.325	
+432	18	Overland	dismiss	click:0.875,0.325	
+433	18	Overland	dismiss	click:0.875,0.325	
+434	18	Overland	dismiss	click:0.875,0.325	
+435	18	Overland	dismiss	click:0.875,0.325	
+436	18	Overland	dismiss	click:0.875,0.325	
+437	18	Overland	dismiss	click:0.875,0.325	
+438	18	Overland	dismiss	click:0.875,0.325	
+439	18	Overland	dismiss	click:0.875,0.325	
+440	18	Overland	dismiss	click:0.875,0.325	
+441	18	Overland	dismiss	click:0.875,0.325	
+442	18	Overland	dismiss	click:0.875,0.325	
+443	18	Overland	dismiss	click:0.875,0.325	
+444	18	Overland	dismiss	click:0.875,0.325	
+445	18	Overland	dismiss	click:0.875,0.325	
+446	18	Overland	dismiss	click:0.875,0.325	
+447	18	Overland	dismiss	click:0.875,0.325	
+448	18	Overland	dismiss	click:0.875,0.325	
+449	18	Overland	dismiss	click:0.875,0.325	
+450	18	Overland	dismiss	click:0.875,0.325	
+451	18	Overland	dismiss	click:0.875,0.325	
+452	18	Overland	dismiss	click:0.875,0.325	
+453	18	Overland	dismiss	click:0.875,0.325	
+454	18	Overland	dismiss	click:0.875,0.325	
+455	18	Overland	dismiss	click:0.875,0.325	
+456	18	Overland	dismiss	click:0.875,0.325	
+457	18	Overland	dismiss	click:0.875,0.325	
+458	18	Overland	dismiss	click:0.875,0.325	
+459	18	Overland	dismiss	click:0.875,0.325	
+460	18	Overland	dismiss	click:0.875,0.325	
+461	18	Overland	dismiss	click:0.875,0.325	
+462	18	Overland	dismiss	click:0.875,0.325	
+463	18	Overland	dismiss	click:0.875,0.325	
+464	18	Overland	dismiss	click:0.875,0.325	
+465	18	Overland	dismiss	click:0.875,0.325	
+466	18	Overland	dismiss	click:0.875,0.325	
+467	18	Overland	dismiss	click:0.875,0.325	
+468	18	Overland	dismiss	click:0.875,0.325	
+469	18	Overland	dismiss	click:0.875,0.325	
+470	18	Overland	dismiss	click:0.875,0.325	
+471	18	Overland	dismiss	click:0.875,0.325	
+472	18	Overland	dismiss	click:0.875,0.325	
+473	18	Overland	dismiss	click:0.875,0.325	
+474	18	Overland	dismiss	click:0.875,0.325	
+475	18	Overland	dismiss	click:0.875,0.325	
+476	18	Overland	dismiss	click:0.875,0.325	
+477	18	Overland	dismiss	click:0.875,0.325	
+478	18	Overland	dismiss	click:0.875,0.325	
+479	18	Overland	dismiss	click:0.875,0.325	
+480	18	Overland	dismiss	click:0.875,0.325	
+481	18	Overland	dismiss	click:0.875,0.325	
+482	18	Overland	dismiss	click:0.875,0.325	
+483	18	Overland	dismiss	click:0.875,0.325	
+484	18	Overland	dismiss	click:0.875,0.325	
+485	18	Overland	dismiss	click:0.875,0.325	
+486	18	Overland	dismiss	click:0.875,0.325	
+487	18	Overland	dismiss	click:0.875,0.325	
+488	18	Overland	dismiss	click:0.875,0.325	
+489	18	Overland	dismiss	click:0.875,0.325	
+490	18	Overland	dismiss	click:0.875,0.325	
+491	18	Overland	dismiss	click:0.875,0.325	
+492	18	Overland	dismiss	click:0.875,0.325	
+493	18	Overland	dismiss	click:0.875,0.325	
+494	18	Overland	dismiss	click:0.875,0.325	
+495	18	Overland	dismiss	click:0.875,0.325	
+496	18	Overland	dismiss	click:0.875,0.325	
+497	18	Overland	dismiss	click:0.875,0.325	
+498	18	Overland	dismiss	click:0.875,0.325	
+499	18	Overland	dismiss	click:0.875,0.325	
+500	18	Overland	dismiss	click:0.875,0.325	
+501	18	Overland	dismiss	click:0.875,0.325	
+502	18	Overland	dismiss	click:0.875,0.325	
+503	18	Overland	dismiss	click:0.875,0.325	
+504	18	Overland	dismiss	click:0.875,0.325	
+505	18	Overland	dismiss	click:0.875,0.325	
+506	18	Overland	dismiss	click:0.875,0.325	
+507	18	Overland	dismiss	click:0.875,0.325	
+508	18	Overland	dismiss	click:0.875,0.325	
+509	18	Overland	dismiss	click:0.875,0.325	
+510	18	Overland	dismiss	click:0.875,0.325	
+511	18	Overland	dismiss	click:0.875,0.325	
+512	18	Overland	dismiss	click:0.875,0.325	
+513	18	Overland	dismiss	click:0.875,0.325	
+514	18	Overland	dismiss	click:0.875,0.325	
+515	18	Overland	dismiss	click:0.875,0.325	
+516	18	Overland	dismiss	click:0.875,0.325	
+517	18	Overland	dismiss	click:0.875,0.325	
+518	18	Overland	dismiss	click:0.875,0.325	
+519	18	Overland	dismiss	click:0.875,0.325	
+520	18	Overland	dismiss	click:0.875,0.325	
+521	18	Overland	dismiss	click:0.875,0.325	
+522	18	Overland	dismiss	click:0.875,0.325	
+523	18	Overland	dismiss	click:0.875,0.325	
+524	18	Overland	dismiss	click:0.875,0.325	
+525	18	Overland	dismiss	click:0.875,0.325	
+526	18	Overland	dismiss	click:0.875,0.325	
+527	18	Overland	dismiss	click:0.875,0.325	
+528	18	Overland	dismiss	click:0.875,0.325	
+529	18	Overland	dismiss	click:0.875,0.325	
+530	18	Overland	dismiss	click:0.875,0.325	
+531	18	Overland	dismiss	click:0.875,0.325	
+532	18	Overland	dismiss	click:0.875,0.325	
+533	18	Overland	dismiss	click:0.875,0.325	
+534	18	Overland	dismiss	click:0.875,0.325	
+535	18	Overland	dismiss	click:0.875,0.325	
+536	18	Overland	dismiss	click:0.875,0.325	
+537	18	Overland	dismiss	click:0.875,0.325	
+538	18	Overland	dismiss	click:0.875,0.325	
+539	18	Overland	dismiss	click:0.875,0.325	
+540	18	Overland	dismiss	click:0.875,0.325	
+541	18	Overland	dismiss	click:0.875,0.325	
+542	18	Overland	dismiss	click:0.875,0.325	
+543	18	Overland	dismiss	click:0.875,0.325	
+544	18	Overland	dismiss	click:0.875,0.325	
+545	18	Overland	dismiss	click:0.875,0.325	
+546	18	Overland	dismiss	click:0.875,0.325	
+547	18	Overland	dismiss	click:0.875,0.325	
+548	18	Overland	dismiss	click:0.875,0.325	
+549	18	Overland	dismiss	click:0.875,0.325	
+550	18	Overland	dismiss	click:0.875,0.325	
+551	18	Overland	dismiss	click:0.875,0.325	
+552	18	Overland	dismiss	click:0.875,0.325	
+553	18	Overland	dismiss	click:0.875,0.325	
+554	18	Overland	dismiss	click:0.875,0.325	
+555	18	Overland	dismiss	click:0.875,0.325	
+556	18	Overland	dismiss	click:0.875,0.325	
+557	18	Overland	dismiss	click:0.875,0.325	
+558	18	Overland	dismiss	click:0.875,0.325	
+559	18	Overland	dismiss	click:0.875,0.325	
+560	18	Overland	dismiss	click:0.875,0.325	
+561	18	Overland	dismiss	click:0.875,0.325	
+562	18	Overland	dismiss	click:0.875,0.325	
+563	18	Overland	dismiss	click:0.875,0.325	
+564	18	Overland	dismiss	click:0.875,0.325	
+565	18	Overland	dismiss	click:0.875,0.325	
+566	18	Overland	dismiss	click:0.875,0.325	
+567	18	Overland	dismiss	click:0.875,0.325	
+568	18	Overland	dismiss	click:0.875,0.325	
+569	18	Overland	dismiss	click:0.875,0.325	
+570	18	Overland	dismiss	click:0.875,0.325	
+571	18	Overland	dismiss	click:0.875,0.325	
+572	18	Overland	dismiss	click:0.875,0.325	
+573	18	Overland	dismiss	click:0.875,0.325	
+574	18	Overland	dismiss	click:0.875,0.325	
+575	18	Overland	dismiss	click:0.875,0.325	
+576	18	Overland	dismiss	click:0.875,0.325	
+577	18	Overland	dismiss	click:0.875,0.325	
+578	18	Overland	dismiss	click:0.875,0.325	
+579	18	Overland	dismiss	click:0.875,0.325	
+580	18	Overland	dismiss	click:0.875,0.325	
+581	18	Overland	dismiss	click:0.875,0.325	
+582	18	Overland	dismiss	click:0.875,0.325	
+583	18	Overland	dismiss	click:0.875,0.325	
+584	18	Overland	dismiss	click:0.875,0.325	
+585	18	Overland	dismiss	click:0.875,0.325	
+586	18	Overland	dismiss	click:0.875,0.325	
+587	18	Overland	dismiss	click:0.875,0.325	
+588	18	Overland	dismiss	click:0.875,0.325	
+589	18	Overland	dismiss	click:0.875,0.325	
+590	18	Overland	dismiss	click:0.875,0.325	
+591	18	Overland	dismiss	click:0.875,0.325	
+592	18	Overland	dismiss	click:0.875,0.325	
+593	18	Overland	dismiss	click:0.875,0.325	
+594	18	Overland	dismiss	click:0.875,0.325	
+595	18	Overland	dismiss	click:0.875,0.325	
+596	18	Overland	dismiss	click:0.875,0.325	
+597	18	Overland	dismiss	click:0.875,0.325	
+598	18	Overland	dismiss	click:0.875,0.325	
+599	18	Overland	dismiss	click:0.875,0.325	
+600	18	Overland	dismiss	click:0.875,0.325	
+601	18	Overland	dismiss	click:0.875,0.325	
+602	18	Overland	dismiss	click:0.875,0.325	
+603	18	Overland	dismiss	click:0.875,0.325	
+604	18	Overland	dismiss	click:0.875,0.325	
+605	18	Overland	dismiss	click:0.875,0.325	
+606	18	Overland	dismiss	click:0.875,0.325	
+607	18	Overland	dismiss	click:0.875,0.325	
+608	18	Overland	dismiss	click:0.875,0.325	
+609	18	Overland	dismiss	click:0.875,0.325	
+610	18	Overland	dismiss	click:0.875,0.325	
+611	18	Overland	dismiss	click:0.875,0.325	
+612	18	Overland	dismiss	click:0.875,0.325	
+613	18	Overland	dismiss	click:0.875,0.325	
+614	18	Overland	dismiss	click:0.875,0.325	
+615	18	Overland	dismiss	click:0.875,0.325	
+616	18	Overland	dismiss	click:0.875,0.325	
+617	18	Overland	dismiss	click:0.875,0.325	
+618	18	Overland	dismiss	click:0.875,0.325	
+619	18	Overland	dismiss	click:0.875,0.325	
+620	18	Overland	dismiss	click:0.875,0.325	
+621	18	Overland	dismiss	click:0.875,0.325	
+622	18	Overland	dismiss	click:0.875,0.325	
+623	18	Overland	dismiss	click:0.875,0.325	
+624	18	Overland	dismiss	click:0.875,0.325	
+625	18	Overland	dismiss	click:0.875,0.325	
+626	18	Overland	dismiss	click:0.875,0.325	
+627	18	Overland	dismiss	click:0.875,0.325	
+628	18	Overland	dismiss	click:0.875,0.325	
+629	18	Overland	dismiss	click:0.875,0.325	
+630	18	Overland	dismiss	click:0.875,0.325	
+631	18	Overland	dismiss	click:0.875,0.325	
+632	18	Overland	dismiss	click:0.875,0.325	
+633	18	Overland	dismiss	click:0.875,0.325	
+634	18	Overland	dismiss	click:0.875,0.325	
+635	18	Overland	dismiss	click:0.875,0.325	
+636	18	Overland	dismiss	click:0.875,0.325	
+637	18	Overland	dismiss	click:0.875,0.325	
+638	18	Overland	dismiss	click:0.875,0.325	
+639	18	Overland	dismiss	click:0.875,0.325	
+640	18	Overland	dismiss	click:0.875,0.325	
+641	18	Overland	dismiss	click:0.875,0.325	
+642	18	Overland	dismiss	click:0.875,0.325	
+643	18	Overland	dismiss	click:0.875,0.325	
+644	18	Overland	dismiss	click:0.875,0.325	
+645	18	Overland	dismiss	click:0.875,0.325	
+646	18	Overland	dismiss	click:0.875,0.325	
+647	18	Overland	dismiss	click:0.875,0.325	
+648	18	Overland	dismiss	click:0.875,0.325	
+649	18	Overland	dismiss	click:0.875,0.325	
+650	18	Overland	dismiss	click:0.875,0.325	
+651	18	Overland	dismiss	click:0.875,0.325	
+652	18	Overland	dismiss	click:0.875,0.325	
+653	18	Overland	dismiss	click:0.875,0.325	
+654	18	Overland	dismiss	click:0.875,0.325	
+655	18	Overland	dismiss	click:0.875,0.325	
+656	18	Overland	dismiss	click:0.875,0.325	
+657	18	Overland	dismiss	click:0.875,0.325	
+658	18	Overland	dismiss	click:0.875,0.325	
+659	18	Overland	dismiss	click:0.875,0.325	
+660	18	Overland	dismiss	click:0.875,0.325	
+661	18	Overland	dismiss	click:0.875,0.325	
+662	18	Overland	dismiss	click:0.875,0.325	
+663	18	Overland	dismiss	click:0.875,0.325	
+664	18	Overland	dismiss	click:0.875,0.325	
+665	18	Overland	dismiss	click:0.875,0.325	
+666	18	Overland	dismiss	click:0.875,0.325	
+667	18	Overland	dismiss	click:0.875,0.325	
+668	18	Overland	dismiss	click:0.875,0.325	
+669	18	Overland	dismiss	click:0.875,0.325	
+670	18	Overland	dismiss	click:0.875,0.325	
+671	18	Overland	dismiss	click:0.875,0.325	
+672	18	Overland	dismiss	click:0.875,0.325	
+673	18	Overland	dismiss	click:0.875,0.325	
+674	18	Overland	dismiss	click:0.875,0.325	
+675	18	Overland	dismiss	click:0.875,0.325	
+676	18	Overland	dismiss	click:0.875,0.325	
+677	18	Overland	dismiss	click:0.875,0.325	
+678	18	Overland	dismiss	click:0.875,0.325	
+679	18	Overland	dismiss	click:0.875,0.325	
+680	18	Overland	dismiss	click:0.875,0.325	
+681	18	Overland	dismiss	click:0.875,0.325	
+682	18	Overland	dismiss	click:0.875,0.325	
+683	18	Overland	dismiss	click:0.875,0.325	
+684	18	Overland	dismiss	click:0.875,0.325	
+685	18	Overland	dismiss	click:0.875,0.325	
+686	18	Overland	dismiss	click:0.875,0.325	
+687	18	Overland	dismiss	click:0.875,0.325	
+688	18	Overland	dismiss	click:0.875,0.325	
+689	18	Overland	dismiss	click:0.875,0.325	
+690	18	Overland	dismiss	click:0.875,0.325	
+691	18	Overland	dismiss	click:0.875,0.325	
+692	18	Overland	dismiss	click:0.875,0.325	
+693	18	Overland	dismiss	click:0.875,0.325	
+694	18	Overland	dismiss	click:0.875,0.325	
+695	18	Overland	dismiss	click:0.875,0.325	
+696	18	Overland	dismiss	click:0.875,0.325	
+697	18	Overland	dismiss	click:0.875,0.325	
+698	18	Overland	dismiss	click:0.875,0.325	
+699	18	Overland	dismiss	click:0.875,0.325	
+700	18	Overland	dismiss	click:0.875,0.325	
+701	18	Overland	dismiss	click:0.875,0.325	
+702	18	Overland	dismiss	click:0.875,0.325	
+703	18	Overland	dismiss	click:0.875,0.325	
+704	18	Overland	dismiss	click:0.875,0.325	
+705	18	Overland	dismiss	click:0.875,0.325	
+706	18	Overland	dismiss	click:0.875,0.325	
+707	18	Overland	dismiss	click:0.875,0.325	
+708	18	Overland	dismiss	click:0.875,0.325	
+709	18	Overland	dismiss	click:0.875,0.325	
+710	18	Overland	dismiss	click:0.875,0.325	
+711	18	Overland	dismiss	click:0.875,0.325	
+712	18	Overland	dismiss	click:0.875,0.325	
+713	18	Overland	dismiss	click:0.875,0.325	
+714	18	Overland	dismiss	click:0.875,0.325	
+715	18	Overland	dismiss	click:0.875,0.325	
+716	18	Overland	dismiss	click:0.875,0.325	
+717	18	Overland	dismiss	click:0.875,0.325	
+718	18	Overland	dismiss	click:0.875,0.325	
+719	18	Overland	dismiss	click:0.875,0.325	
+720	18	Overland	dismiss	click:0.875,0.325	
+721	18	Overland	dismiss	click:0.875,0.325	
+722	18	Overland	dismiss	click:0.875,0.325	
+723	18	Overland	dismiss	click:0.875,0.325	
+724	18	Overland	dismiss	click:0.875,0.325	
+725	18	Overland	dismiss	click:0.875,0.325	
+726	18	Overland	dismiss	click:0.875,0.325	
+727	18	Overland	dismiss	click:0.875,0.325	
+728	18	Overland	dismiss	click:0.875,0.325	
+729	18	Overland	dismiss	click:0.875,0.325	
+730	18	Overland	dismiss	click:0.875,0.325	
+731	18	Overland	dismiss	click:0.875,0.325	
+732	18	Overland	dismiss	click:0.875,0.325	
+733	18	Overland	dismiss	click:0.875,0.325	
+734	18	Overland	dismiss	click:0.875,0.325	
+735	18	Overland	dismiss	click:0.875,0.325	
+736	18	Overland	dismiss	click:0.875,0.325	
+737	18	Overland	dismiss	click:0.875,0.325	
+738	18	Overland	dismiss	click:0.875,0.325	
+739	18	Overland	dismiss	click:0.875,0.325	
+740	18	Overland	dismiss	click:0.875,0.325	
+741	18	Overland	dismiss	click:0.875,0.325	
+742	18	Overland	dismiss	click:0.875,0.325	
+743	18	Overland	dismiss	click:0.875,0.325	
+744	18	Overland	dismiss	click:0.875,0.325	
+745	18	Overland	dismiss	click:0.875,0.325	
+746	18	Overland	dismiss	click:0.875,0.325	
+747	18	Overland	dismiss	click:0.875,0.325	
+748	18	Overland	dismiss	click:0.875,0.325	
+749	18	Overland	dismiss	click:0.875,0.325	
+750	18	Overland	dismiss	click:0.875,0.325	
+751	18	Overland	dismiss	click:0.875,0.325	
+752	18	Overland	dismiss	click:0.875,0.325	
+753	18	Overland	dismiss	click:0.875,0.325	
+754	18	Overland	dismiss	click:0.875,0.325	
+755	18	Overland	dismiss	click:0.875,0.325	
+756	18	Overland	dismiss	click:0.875,0.325	
+757	18	Overland	dismiss	click:0.875,0.325	
+758	18	Overland	dismiss	click:0.875,0.325	
+759	18	Overland	dismiss	click:0.875,0.325	
+760	18	Overland	dismiss	click:0.875,0.325	
+761	18	Overland	dismiss	click:0.875,0.325	
+762	18	Overland	dismiss	click:0.875,0.325	
+763	18	Overland	dismiss	click:0.875,0.325	
+764	18	Overland	dismiss	click:0.875,0.325	
+765	18	Overland	dismiss	click:0.875,0.325	
+766	18	Overland	dismiss	click:0.875,0.325	
+767	18	Overland	dismiss	click:0.875,0.325	
+768	18	Overland	dismiss	click:0.875,0.325	
+769	18	Overland	dismiss	click:0.875,0.325	
+770	18	Overland	dismiss	click:0.875,0.325	
+771	18	Overland	dismiss	click:0.875,0.325	
+772	18	Overland	dismiss	click:0.875,0.325	
+773	18	Overland	dismiss	click:0.875,0.325	
+774	18	Overland	dismiss	click:0.875,0.325	
+775	18	Overland	dismiss	click:0.875,0.325	
+776	18	Overland	dismiss	click:0.875,0.325	
+777	18	Overland	dismiss	click:0.875,0.325	
+778	18	Overland	dismiss	click:0.875,0.325	
+779	18	Overland	dismiss	click:0.875,0.325	
+780	18	Overland	dismiss	click:0.875,0.325	
+781	18	Overland	dismiss	click:0.875,0.325	
+782	18	Overland	dismiss	click:0.875,0.325	
+783	18	Overland	dismiss	click:0.875,0.325	
+784	18	Overland	dismiss	click:0.875,0.325	
+785	18	Overland	dismiss	click:0.875,0.325	
+786	18	Overland	dismiss	click:0.875,0.325	
+787	18	Overland	dismiss	click:0.875,0.325	
+788	18	Overland	dismiss	click:0.875,0.325	
+789	18	Overland	dismiss	click:0.875,0.325	
+790	18	Overland	dismiss	click:0.875,0.325	
+791	18	Overland	dismiss	click:0.875,0.325	
+792	18	Overland	dismiss	click:0.875,0.325	
+793	18	Overland	dismiss	click:0.875,0.325	
+794	18	Overland	dismiss	click:0.875,0.325	
+795	18	Overland	dismiss	click:0.875,0.325	
+796	18	Overland	dismiss	click:0.875,0.325	
+797	18	Overland	dismiss	click:0.875,0.325	
+798	18	Overland	dismiss	click:0.875,0.325	
+799	18	Overland	dismiss	click:0.875,0.325	
+800	18	Overland	dismiss	click:0.875,0.325	
+801	18	Overland	dismiss	click:0.875,0.325	
+802	18	Overland	dismiss	click:0.875,0.325	
+803	18	Overland	dismiss	click:0.875,0.325	
+804	18	Overland	dismiss	click:0.875,0.325	
+805	18	Overland	dismiss	click:0.875,0.325	
+806	18	Overland	dismiss	click:0.875,0.325	
+807	18	Overland	dismiss	click:0.875,0.325	
+808	18	Overland	dismiss	click:0.875,0.325	
+809	18	Overland	dismiss	click:0.875,0.325	
+810	18	Overland	dismiss	click:0.875,0.325	
+811	18	Overland	dismiss	click:0.875,0.325	
+812	18	Overland	dismiss	click:0.875,0.325	
+813	18	Overland	dismiss	click:0.875,0.325	
+814	18	Overland	dismiss	click:0.875,0.325	
+815	18	Overland	dismiss	click:0.875,0.325	
+816	18	Overland	dismiss	click:0.875,0.325	
+817	18	Overland	dismiss	click:0.875,0.325	
+818	18	Overland	dismiss	click:0.875,0.325	
+819	18	Overland	dismiss	click:0.875,0.325	
+820	18	Overland	dismiss	click:0.875,0.325	
+821	18	Overland	dismiss	click:0.875,0.325	
+822	18	Overland	dismiss	click:0.875,0.325	
+823	18	Overland	dismiss	click:0.875,0.325	
+824	18	Overland	dismiss	click:0.875,0.325	
+825	18	Overland	dismiss	click:0.875,0.325	
+826	18	Overland	dismiss	click:0.875,0.325	
+827	18	Overland	dismiss	click:0.875,0.325	
+828	18	Overland	dismiss	click:0.875,0.325	
+829	18	Overland	dismiss	click:0.875,0.325	
+830	18	Overland	dismiss	click:0.875,0.325	
+831	18	Overland	dismiss	click:0.875,0.325	
+832	18	Overland	dismiss	click:0.875,0.325	
+833	18	Overland	dismiss	click:0.875,0.325	
+834	18	Overland	dismiss	click:0.875,0.325	
+835	18	Overland	dismiss	click:0.875,0.325	
+836	18	Overland	dismiss	click:0.875,0.325	
+837	18	Overland	dismiss	click:0.875,0.325	
+838	18	Overland	dismiss	click:0.875,0.325	
+839	18	Overland	dismiss	click:0.875,0.325	
+840	18	Overland	dismiss	click:0.875,0.325	
+841	18	Overland	dismiss	click:0.875,0.325	
+842	18	Overland	shot	shot	
+843	18	Overland	noop	noop	
+844	18	Overland	noop	noop	
+845	18	Overland	noop	noop	
+846	18	Overland	noop	noop	
+847	18	Overland	noop	noop	
+848	18	Overland	move ne if swordsmen	key:kp9	scout heads north-east to garrison Newcastle, which builds Spearmen as its own garrison first
+849	18	Overland	city 8,5	rmcell:8,5	
+850	18	City	noop	noop	
+851	18	City	noop	noop	
+852	18	City	prod Spearmen	field:1	
+853	18	City	noop	noop	
+854	18	Production	noop	noop	
+855	18	Production	prod Spearmen	field:1	
+856	18	Production	prod Spearmen	field:11	
+857	18	Production	noop	noop	
+858	18	Production	ok	field:2	
+859	18	Overland	noop	noop	
+860	18	Overland	noop	noop	
+861	18	Overland	go 19	field:1	
+862	18	Overland	dismiss	click:0.875,0.325	
+863	19	Overland	move ne if swordsmen	key:kp9	
+864	19	Overland	go 20	field:1	
+865	19	Overland	dismiss	click:0.875,0.325	
+866	20	Overland	move e if swordsmen	key:kp6	
+867	20	Overland	shot	shot	
+868	20	Overland	press 2	field:2	no: a chaos node with a Hydra is far beyond a Swordsmen, route north-east around it to Newcastle
+869	20	Overland	noop	noop	
+870	20	Overland	noop	noop	
+871	20	Overland	go 21	field:1	
+872	20	Overland	dismiss	click:0.875,0.325	
+873	21	Overland	move ne if swordsmen	key:kp9	
+874	21	Overland	move n if swordsmen	key:kp8	
+875	21	Overland	go 23	field:1	
+876	21	Overland	dismiss	click:0.875,0.325	
+877	22	Overland	shot	shot	
+878	22	Overland	move n if swordsmen	key:kp8	
+879	22	Overland	move ne if swordsmen	key:kp9	
+880	22	Overland	move e if swordsmen	key:kp6	
+881	22	Overland	shot	shot	
+882	22	Overland	press 2	field:2	no again (the same node from the south), go east along the river then north to Newcastle
+883	22	Overland	noop	noop	
+884	22	Overland	noop	noop	
+885	22	Overland	go 23	field:1	
+886	22	Overland	dismiss	click:0.875,0.325	
+887	23	Overland	move ne if swordsmen	key:kp9	
+888	23	Overland	move n if swordsmen	key:kp8	
+889	23	Overland	move n if swordsmen	key:kp8	
+890	23	Overland	shot	shot	
+891	23	Overland	press 2	field:2	no, the scout is among the northern lairs: south-east twice then south twice to Newcastle
+892	23	Overland	noop	noop	
+893	23	Overland	noop	noop	
+894	23	Overland	go 24	field:1	
+895	23	Overland	dismiss	click:0.875,0.325	
+896	24	Overland	move se if swordsmen	key:kp3	
+897	24	Overland	dismiss	click:0.875,0.325	
+898	24	Overland	move s if swordsmen	key:kp2	
+899	24	Overland	go 26	field:1	
+900	24	Overland	dismiss	click:0.875,0.325	
+901	25	Overland	go 26	field:1	
+902	25	Overland	move s if swordsmen	key:kp2	
+903	25	Overland	go 27	field:1	
+904	25	Overland	dismiss	click:0.875,0.325	
+905	25	Overland	go 27	key:esc	
+906	25	Overland	go 27	field:1	
+907	25	Overland	shot	shot	
+908	25	Overland	press 4	field:4	research Endurance: faster settlers and scouts matter most in an expansion game
+909	26	Overland	noop	noop	
+910	26	Overland	noop	noop	
+911	26	Overland	move s if swordsmen	key:kp2	
+912	26	Overland	go 27	field:1	
+913	26	Overland	dismiss	click:0.875,0.325	
+914	27	Overland	shot	shot	
+915	27	Overland	press FullScreen	field:1	dismiss the message, scout east then south-east into Newcastle
+916	27	Overland	noop	noop	
+917	27	Overland	noop	noop	
+918	27	Overland	dismiss	click:0.875,0.325	
+919	27	Overland	go 28	key:esc	
+920	27	City	shot	shot	
+921	27	City	prod Settlers	field:20	the Granary is done: the capital builds Settlers again for a third city (gold will buy the tail), the garrison goes back on patrol
+922	27	Overland	noop	noop	
+923	27	Overland	noop	noop	
+924	27	Overland	noop	noop	
+925	27	Overland	noop	noop	
+926	27	Overland	noop	noop	
+927	27	Overland	noop	noop	
+928	27	Overland	noop	noop	
+929	27	Overland	noop	noop	
+930	27	Overland	noop	noop	
+931	27	Overland	noop	noop	
+932	27	Overland	move e if swordsmen	key:kp6	
+933	27	Overland	go 28	field:1	
+934	27	Overland	dismiss	click:0.875,0.325	
+935	28	Overland	move se if swordsmen	key:kp3	
+936	28	Overland	shot	shot	
+937	28	Overland	patrol	field:13	both units garrison Newcastle on patrol, Newcastle builds Housing to grow, the capital builds Settlers
+938	28	Overland	setprod 8,5 Housing	rmcell:8,5	
+939	28	Overland	noop	noop	
+940	28	Overland	setprod 6,9 Settlers	rmcell:6,9	
+941	28	Overland	noop	noop	
+942	28	Overland	go 29	field:1	
+943	28	Overland	dismiss	click:0.875,0.325	
+944	29	Overland	shot	shot	
+945	29	Overland	press Cities	field:7	
+946	29	Cities	noop	noop	
+947	29	Cities	noop	noop	
+948	29	Cities	shot	shot	
+949	29	Cities	press 1	field:1	reach the capital through the Cities list and set Settlers
+950	29	City	noop	noop	
+951	29	City	noop	noop	
+952	29	City	prod Settlers	field:20	
+953	29	Production	noop	noop	
+954	29	Production	noop	noop	
+955	29	Production	prod Settlers	field:4	
+956	29	Production	prod Settlers	field:19	
+957	29	Production	noop	noop	
+958	29	Production	ok	field:21	
+959	29	Overland	noop	noop	
+960	29	Overland	noop	noop	
+961	29	Overland	shot	shot	
+962	29	Overland	press Cities	field:7	Newcastle builds Housing to grow, garrisons stay on patrol, run to turn 32
+963	29	Cities	noop	noop	
+964	29	Cities	noop	noop	
+965	29	Cities	press 2	field:2	
+966	29	City	noop	noop	
+967	29	City	noop	noop	
+968	29	City	prod Housing	field:4	
+969	29	Production	noop	noop	
+970	29	Production	prod Housing	field:4	
+971	29	Production	prod Housing	field:11	
+972	29	Production	noop	noop	
+973	29	Production	ok	field:4	
+974	29	Overland	noop	noop	
+975	29	Overland	noop	noop	
+976	29	Overland	go 30	field:1	
+977	29	Overland	dismiss	click:0.875,0.325	
+978	30	Overland	dismiss	click:0.875,0.325	
+979	30	Overland	go 31	key:esc	
+980	30	Overland	go 31	field:1	
+981	30	Overland	go 31	key:enter	
+982	31	Overland	go 32	field:1	
+983	31	Overland	dismiss	click:0.875,0.325	
+984	32	Overland	shot	shot	
+985	32	Overland	press Magic	field:8	mana sits unused at 96: look at the Magic screen to shift the split toward research
+986	32	Magic	noop	noop	
+987	32	Magic	noop	noop	
+988	32	Magic	shot	shot	
+989	32	Magic	click 81,104	click:0.253,0.520	
+990	32	Magic	noop	noop	
+991	32	Magic	noop	noop	
+992	32	Magic	shot	shot	
+993	32	Magic	press 4	field:4	
+994	32	Overland	noop	noop	
+995	32	Overland	noop	noop	
+996	32	Overland	go 33	field:1	
+997	32	Overland	dismiss	click:0.875,0.325	
+998	32	Overland	go 33	key:esc	
+999	33	Overland	go 34	field:1	
+1000	33	Overland	dismiss	click:0.875,0.325	
+1001	34	Overland	noop	noop	
+1002	34	Overland	press Cities	field:7	
+1003	34	Cities	noop	noop	
+1004	34	Cities	noop	noop	
+1005	34	Cities	press 1	field:1	
+1006	34	City	noop	noop	
+1007	34	City	noop	noop	
+1008	34	City	noop	noop	
+1009	34	City	noop	noop	
+1010	34	City	noop	noop	
+1011	34	City	noop	noop	
+1012	34	City	noop	noop	
+1013	34	City	noop	noop	
+1014	34	City	noop	noop	
+1015	34	City	noop	noop	
+1016	34	City	noop	noop	
+1017	34	City	noop	noop	
+1018	34	City	noop	noop	
+1019	34	City	noop	noop	
+1020	34	City	noop	noop	
+1021	34	City	noop	noop	
+1022	34	City	noop	noop	
+1023	34	City	noop	noop	
+1024	34	City	ok	field:21	
+1025	34	Overland	noop	noop	
+1026	34	Overland	noop	noop	
+1027	34	Overland	shot	shot	
+1028	34	Overland	go 35	field:1	four quiet turns, garrisons on patrol, then try the Settlers purchase
+1029	34	Overland	dismiss	click:0.875,0.325	
+1030	35	Overland	go 36	field:1	
+1031	35	Overland	dismiss	click:0.875,0.325	
+1032	35	Overland	go 36	field:1	
+1033	35	Overland	dismiss	click:0.875,0.325	
+1034	35	Overland	go 36	field:1	
+1035	35	Overland	noop	noop	
+1036	35	Overland	noop	noop	
+1037	35	Overland	noop	noop	
+1038	35	Overland	noop	noop	
+1039	35	Overland	noop	noop	
+1040	35	Overland	noop	noop	
+1041	35	Overland	noop	noop	
+1042	35	Overland	noop	noop	
+1043	35	Overland	press 1	field:1	
+1044	36	Overland	noop	noop	
+1045	36	Overland	noop	noop	
+1046	36	Overland	noop	noop	
+1047	36	Overland	noop	noop	
+1048	36	Overland	noop	noop	
+1049	36	Overland	noop	noop	
+1050	36	Overland	noop	noop	
+1051	36	Overland	noop	noop	
+1052	36	Overland	noop	noop	
+1053	36	Overland	noop	noop	
+1054	36	Overland	shot	shot	
+1055	36	Overland	press FullScreen	field:1	
+1056	36	Overland	noop	noop	
+1057	36	Overland	noop	noop	
+1058	36	Overland	press Cities	field:7	
+1059	36	Cities	noop	noop	
+1060	36	Cities	noop	noop	
+1061	36	Cities	press 1	field:1	
+1062	36	City	noop	noop	
+1063	36	City	noop	noop	
+1064	36	City	noop	noop	
+1065	36	City	noop	noop	
+1066	36	City	noop	noop	
+1067	36	City	noop	noop	
+1068	36	City	noop	noop	
+1069	36	City	noop	noop	
+1070	36	City	noop	noop	
+1071	36	City	noop	noop	
+1072	36	City	shot	shot	
+1073	36	City	ok	field:21	close the capital and run four quiet turns
+1074	36	Overland	noop	noop	
+1075	36	Overland	noop	noop	
+1076	36	Overland	go 37	field:1	
+1077	36	Overland	dismiss	click:0.875,0.325	
+1078	37	Overland	go 38	field:1	
+1079	37	Overland	dismiss	click:0.875,0.325	
+1080	37	Overland	go 38	key:esc	
+1081	37	Overland	go 38	field:1	
+1082	37	Overland	shot	shot	
+1083	37	Overland	press 3	field:3	research Giant Strength (8 turns): the only offered spell that helps a fight
+1084	38	Overland	noop	noop	
+1085	38	Overland	noop	noop	
+1086	38	Overland	go 39	field:1	
+1087	38	Overland	dismiss	click:0.875,0.325	
+1088	39	Overland	go 40	field:1	
+1089	39	Overland	dismiss	click:0.875,0.325	
+1090	40	Overland	shot	shot	
+1091	40	Overland	press Cities	field:7	buy the Settlers now that the tail is cheap, then put the capital garrison back on patrol
+1092	40	Cities	noop	noop	
+1093	40	Cities	noop	noop	
+1094	40	Cities	press 1	field:1	
+1095	40	City	noop	noop	
+1096	40	City	noop	noop	
+1097	40	City	buy	field:20	
+1098	40	City	noop	noop	
+1099	40	City	noop	noop	
+1100	40	City	press Y	field:1	
+1101	40	City	noop	noop	
+1102	40	City	noop	noop	
+1103	40	City	ok	field:21	
+1104	40	Overland	noop	noop	
+1105	40	Overland	noop	noop	
+1106	40	Overland	press Cities	field:7	
+1107	40	Cities	noop	noop	
+1108	40	Cities	noop	noop	
+1109	40	Cities	press 1	field:1	
+1110	40	City	noop	noop	
+1111	40	City	noop	noop	
+1112	40	City	press 1	field:1	
+1113	40	Overland	noop	noop	
+1114	40	Overland	noop	noop	
+1115	40	Overland	patrol	field:12	
+1116	40	Overland	noop	noop	
+1117	40	Overland	go 41	field:1	
+1118	40	Overland	dismiss	click:0.875,0.325	
+1119	41	Overland	shot	shot	
+1120	41	Overland	shot	shot	the Settlers walk north-west toward the western grassland by the deer and the river, the capital grows with Housing meanwhile
+1121	41	Overland	shot	shot	
+1122	41	Overland	move nw if settlers	key:kp7	
+1123	41	Overland	noop	noop	
+1124	41	Overland	cityprod 1 Housing	field:7	
+1125	41	Cities	noop	noop	
+1126	41	Cities	cityprod 1 Housing	field:1	
+1127	41	City	noop	noop	
+1128	41	City	prod Housing	field:20	
+1129	41	Production	noop	noop	
+1130	41	Production	prod Housing	field:6	
+1131	41	Production	prod Housing	field:17	
+1132	41	Production	cityprod 1 Housing	field:21	
+1133	41	Overland	noop	noop	
+1134	41	Overland	noop	noop	
+1135	41	Overland	cityprod (reselect garrison)	field:7	
+1136	41	Cities	noop	noop	
+1137	41	Cities	cityprod (reselect garrison)	field:1	
+1138	41	City	noop	noop	
+1139	41	City	cityprod (unit box)	field:1	
+1140	41	Overland	noop	noop	
+1141	41	Overland	noop	noop	
+1142	41	Overland	cityprod (patrol)	field:12	
+1143	41	Overland	patrol	field:12	Settlers over the mountain pass north-west then north to the western river grassland, three turns
+1144	41	Overland	go 42	field:1	
+1145	41	Overland	dismiss	click:0.875,0.325	
+1146	42	Overland	go 43	field:1	
+1147	42	Overland	dismiss	click:0.875,0.325	
+1148	42	Overland	move nw if settlers	key:kp7	
+1149	42	Overland	go 44	field:1	
+1150	42	Overland	dismiss	click:0.875,0.325	
+1151	43	Overland	move n if settlers	key:kp8	
+1152	43	Overland	go 45	field:1	
+1153	43	Overland	dismiss	click:0.875,0.325	
+1154	44	Overland	shot	shot	
+1155	44	Overland	move nw if settlers	key:kp7	one more step north-west to the river grassland beside the spider cave, then found the third city
+1156	44	Overland	go 45	field:1	
+1157	44	Overland	dismiss	click:0.875,0.325	
+1158	45	Overland	build	field:14	
+1159	45	Overland	noop	noop	
+1160	45	Overland	noop	noop	
+1161	45	Overland	key enter	key:enter	
+1162	45	Overland	noop	noop	
+1163	45	Overland	noop	noop	
+1164	45	Overland	key enter	key:enter	accept the third city's name, then tax to 1.5 gold per head: no rebels at these city sizes and about four more gold a turn
+1165	45	Overland	noop	noop	
+1166	45	Overland	noop	noop	
+1167	45	Overland	tax 3	key:f7	
+1168	45	Advisor	noop	noop	
+1169	45	Advisor	tax 3	field:4	
+1170	45	Advisor	noop	noop	
+1171	45	Advisor	noop	noop	
+1172	45	Advisor	go 46	field:1	
+1173	45	Advisor	dismiss	click:0.875,0.325	
+1174	45	Advisor	go 46	key:esc	
+1175	45	Advisor	go 46	field:1	
+1176	45	Advisor	shot	shot	
+1177	45	Advisor	press 4	field:4	research Summoning Circle (15 turns): nothing offered helps before turn 60, so take the one that will not interrupt again
+1178	46	Advisor	noop	noop	
+1179	46	Advisor	noop	noop	
+1180	46	Advisor	go 47	field:1	
+1181	46	Overland	dismiss	click:0.875,0.325	
+1182	46	Overland	go 47	field:1	
+1183	46	Overland	go 47	key:esc	
+1184	47	Overland	go 48	field:1	
+1185	47	Overland	dismiss	click:0.875,0.325	
+1186	48	Overland	go 49	field:1	
+1187	48	Overland	dismiss	click:0.875,0.325	
+1188	49	Overland	go 50	field:1	
+1189	49	Overland	dismiss	click:0.875,0.325	
+1190	50	Overland	shot	shot	
+1191	50	Overland	cityprod 1 Settlers	field:7	the capital starts a fourth Settlers to be bought around turn 54, the rest keep growing
+1192	50	Cities	noop	noop	
+1193	50	Cities	cityprod 1 Settlers	field:1	
+1194	50	Cities	noop	noop	
+1195	50	City	prod Settlers	field:2	
+1196	50	City	noop	noop	
+1197	50	Production	noop	noop	
+1198	50	Production	prod Settlers	field:4	
+1199	50	Production	prod Settlers	field:19	
+1200	50	Production	cityprod 1 Settlers	field:21	
+1201	50	Overland	noop	noop	
+1202	50	Overland	noop	noop	
+1203	50	Overland	cityprod (reselect garrison)	field:7	
+1204	50	Cities	noop	noop	
+1205	50	Cities	cityprod (reselect garrison)	field:1	
+1206	50	City	noop	noop	
+1207	50	City	cityprod (unit box)	field:1	
+1208	50	Overland	noop	noop	
+1209	50	Overland	noop	noop	
+1210	50	Overland	cityprod (patrol)	field:12	
+1211	50	Overland	go 51	field:1	
+1212	50	Overland	dismiss	click:0.875,0.325	
+1213	51	Overland	go 52	field:1	
+1214	51	Overland	dismiss	click:0.875,0.325	
+1215	52	Overland	go 53	field:1	
+1216	52	Overland	dismiss	click:0.875,0.325	
+1217	53	Overland	go 54	field:1	
+1218	53	Overland	dismiss	click:0.875,0.325	
+1219	54	Overland	noop	noop	no room left for a fourth city within six turns, so the capital switches to a Sawmill and the gold buys it if the price allows
+1220	54	Overland	noop	noop	
+1221	54	Overland	noop	noop	
+1222	54	Overland	noop	noop	
+1223	54	Overland	noop	noop	
+1224	54	Overland	noop	noop	
+1225	54	Overland	noop	noop	
+1226	54	Overland	noop	noop	
+1227	54	Overland	noop	noop	
+1228	54	Overland	noop	noop	
+1229	54	Overland	noop	noop	
+1230	54	Overland	noop	noop	
+1231	54	Overland	noop	noop	
+1232	54	Overland	noop	noop	
+1233	54	Overland	noop	noop	
+1234	54	Overland	noop	noop	
+1235	54	Overland	noop	noop	
+1236	54	Overland	noop	noop	
+1237	54	Overland	noop	noop	
+1238	54	Overland	noop	noop	
+1239	54	Overland	noop	noop	
+1240	54	Overland	noop	noop	
+1241	54	Overland	noop	noop	
+1242	54	Overland	noop	noop	
+1243	54	Overland	noop	noop	
+1244	54	Overland	shot	shot	
+1245	54	Overland	key enter	key:enter	
+1246	54	Overland	noop	noop	
+1247	54	Overland	noop	noop	
+1248	54	Overland	cityprod 1 Sawmill	field:7	
+1249	54	Cities	noop	noop	
+1250	54	Cities	cityprod 1 Sawmill	field:1	
+1251	54	City	noop	noop	
+1252	54	City	prod Sawmill	field:20	
+1253	54	Production	noop	noop	
+1254	54	Production	prod Sawmill	field:10	
+1255	54	Production	prod Sawmill	field:17	
+1256	54	Production	noop	noop	
+1257	54	Production	cityprod 1 Sawmill	field:21	
+1258	54	Production	noop	noop	
+1259	54	Overland	noop	noop	
+1260	54	Overland	cityprod (reselect garrison)	field:7	
+1261	54	Cities	noop	noop	
+1262	54	Cities	cityprod (reselect garrison)	field:1	
+1263	54	City	noop	noop	
+1264	54	City	cityprod (unit box)	field:1	
+1265	54	City	noop	noop	
+1266	54	Overland	noop	noop	
+1267	54	Overland	cityprod (patrol)	field:12	
+1268	54	Overland	press Cities	field:7	
+1269	54	Cities	noop	noop	
+1270	54	Cities	noop	noop	
+1271	54	Cities	press 1	field:1	
+1272	54	City	noop	noop	
+1273	54	City	noop	noop	
+1274	54	City	noop	noop	
+1275	54	City	noop	noop	
+1276	54	City	noop	noop	
+1277	54	City	noop	noop	
+1278	54	City	noop	noop	
+1279	54	City	noop	noop	
+1280	54	City	noop	noop	
+1281	54	City	noop	noop	
+1282	54	City	shot	shot	
+1283	54	City	ok	field:21	close the capital, restore its patrol, and run the last six turns to 60
+1284	54	Overland	noop	noop	
+1285	54	Overland	noop	noop	
+1286	54	Overland	press Cities	field:7	
+1287	54	Cities	noop	noop	
+1288	54	Cities	noop	noop	
+1289	54	Cities	press 1	field:1	
+1290	54	City	noop	noop	
+1291	54	City	noop	noop	
+1292	54	City	press 1	field:1	
+1293	54	Overland	noop	noop	
+1294	54	Overland	noop	noop	
+1295	54	Overland	patrol	field:12	
+1296	54	Overland	go 55	field:1	
+1297	54	Overland	dismiss	click:0.875,0.325	
+1298	55	Overland	go 56	field:1	
+1299	55	Overland	go 56	field:1	
+1300	55	Overland	dismiss	click:0.875,0.325	
+1301	56	Overland	go 57	field:1	
+1302	56	Overland	dismiss	click:0.875,0.325	
+1303	57	Overland	go 58	field:1	
+1304	57	Overland	dismiss	click:0.875,0.325	
+1305	58	Overland	go 59	field:1	
+1306	58	Overland	dismiss	click:0.875,0.325	
+1307	58	Overland	go 59	field:1	
+1308	58	Overland	go 59	key:esc	
+1309	59	Overland	go 60	field:1	
+1310	59	Overland	dismiss	click:0.875,0.325	
+1311	60	Overland	shot	shot	
+1312	60	Overland	noop	noop	
+1313	60	Overland	noop	noop	
+1314	60	Overland	press Cities	field:7	
+1315	60	Cities	noop	noop	
+1316	60	Cities	noop	noop	
+1317	60	Cities	shot	shot	

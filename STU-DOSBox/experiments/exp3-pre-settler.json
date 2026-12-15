@@ -1,0 +1,11 @@
+{
+  "_comment": "Experiment 3: what the capital builds BEFORE its settler pump. Finding from exp2: Barracks, BuildersHall and Smithy are pre-built in the capital, and Settlers outranks every later entry while cities < OG_STYLE_MAX_CITIES, so only the entries before Settlers (and the garrison/escort knobs) change the capital's behaviour. Tail kept as baseline for new outposts.",
+  "baseline":        {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing"},
+  "no-granary":      {"OG_STYLE_BUILD": "Unit,BuildersHall,Smithy,Barracks,Unit,Settlers,Granary,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing"},
+  "walls-first":     {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing"},
+  "market":          {"OG_STYLE_BUILD": "Unit,Granary,Marketplace,BuildersHall,Smithy,Barracks,Unit,Settlers,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing"},
+  "walls-market":    {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,BuildersHall,Smithy,Barracks,Unit,Settlers,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing"},
+  "shrine":          {"OG_STYLE_BUILD": "Unit,Granary,Shrine,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,CityWalls,Unit,Housing"},
+  "walls-garrison5": {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_GARRISON": "5"},
+  "walls-escort3":   {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_ESCORT": "3"}
+}

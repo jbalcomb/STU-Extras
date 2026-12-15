@@ -1,0 +1,38 @@
+{
+  "_comment": "Experiment 36 (2026-12-08): four hypotheses taken from Boss's recorded play-through, each as a single switch on the exp35 turtle (baseline = exp35 turtle-rec, same seeds 540-563), plus all four together. Boss: his play is not assumed right, best or the only way.",
+  "late-expand": {
+    "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "9", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30", "OG_STYLE_GOLD_FALL": "2x", "OG_STYLE_GARRISON_FLOOR": "6", "OG_STYLE_TAX": "4", "OG_STYLE_BUY_MIN": "150", "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1",
+    "OG_STYLE_SETTLERS_MIN_TURN": "90"
+  },
+  "settler-wave": {
+    "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "9", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30", "OG_STYLE_GOLD_FALL": "2x", "OG_STYLE_GARRISON_FLOOR": "6", "OG_STYLE_TAX": "4", "OG_STYLE_BUY_MIN": "150", "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1",
+    "OG_STYLE_SETTLER_WAVE": "3"
+  },
+  "tax-sched": {
+    "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "9", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30", "OG_STYLE_GOLD_FALL": "2x", "OG_STYLE_GARRISON_FLOOR": "6", "OG_STYLE_BUY_MIN": "150", "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1",
+    "OG_STYLE_TAX_SCHEDULE": "1@0,3@60,4@136"
+  },
+  "patrol": {
+    "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "9", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30", "OG_STYLE_GOLD_FALL": "2x", "OG_STYLE_GARRISON_FLOOR": "6", "OG_STYLE_TAX": "4", "OG_STYLE_BUY_MIN": "150", "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1",
+    "OG_STYLE_GARRISON_PATROL": "1"
+  },
+  "boss-all": {
+    "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "9", "OG_STYLE_ESCORT": "1", "OG_STYLE_SETTLERS_FOOD": "1", "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30", "OG_STYLE_GOLD_FALL": "2x", "OG_STYLE_GARRISON_FLOOR": "6", "OG_STYLE_BUY_MIN": "150", "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1",
+    "OG_STYLE_SETTLERS_MIN_TURN": "90", "OG_STYLE_SETTLER_WAVE": "3", "OG_STYLE_TAX_SCHEDULE": "1@0,3@60,4@136", "OG_STYLE_GARRISON_PATROL": "1"
+  }
+}

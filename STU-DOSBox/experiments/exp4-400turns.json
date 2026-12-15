@@ -1,0 +1,5 @@
+{
+  "_comment": "Experiment 4: work up to 400 turns with the two best-surviving basic setups from exp2 (Boss 2026-12-02: 'work your way up, find some successes, 400 turns').",
+  "baseline":        {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing"},
+  "walls-garrison5": {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_GARRISON": "5"}
+}

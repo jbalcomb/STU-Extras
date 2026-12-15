@@ -50,7 +50,7 @@ def parse_session(path):
                     rec["frame"] = int(v)
                 elif k in ("mdx", "mdy"):
                     rec[k] = float(v)
-                elif k in ("screen", "exe"):
+                elif k in ("screen", "exe", "act"):   # CLAUDE: act= (og-autopilot.lua OG_RECORD) is a text label too
                     rec["fields"][k] = v          # string labels, not numbers
                 else:
                     rec["fields"][k] = _num(v)

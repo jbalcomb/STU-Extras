@@ -1,0 +1,31 @@
+kind	guard	max_units	fights	wins
+Ancient Temple	Angel	5	1	0
+Ancient Temple	Ghouls	9	3	0
+Ancient Temple	Skeletons	1	1	1
+Ancient Temple	Zombies	2	5	2
+Cave	Sprites	5	1	0
+Cave	War Bears	1	1	1
+Chaos Node	Fire Giant	5	1	0
+Chaos Node	Gargoyles	4	3	0
+Chaos Node	Hell Hounds	8	2	0
+Dungeon	Sprites	3	1	1
+Dungeon	Stone Giant	3	1	0
+Fallen Temple	Ghouls	2	1	0
+Fallen Temple	Guardian Spirit	9	2	1
+Fallen Temple	Skeletons	1	2	2
+Fallen Temple	Zombies	2	2	1
+Keep	Stone Giant	7	6	0
+Keep	War Bears	3	2	1
+Monster Lair	War Bears	1	1	1
+Nature Node	Cockatrices	4	1	0
+Nature Node	Giant Spiders	5	5	0
+Nature Node	Sprites	5	4	1
+Nature Node	Stone Giant	1	1	0
+Nature Node	War Bears	1	2	1
+Ruins	Ghouls	8	7	0
+Ruins	Shadow Demons	6	3	0
+Ruins	Skeletons	1	1	1
+Ruins	Zombies	1	3	1
+Sorcery Node	Nagas	3	1	0
+Sorcery Node	Phantom Beast	9	3	0
+Sorcery Node	Phantom Warriors	8	1	0

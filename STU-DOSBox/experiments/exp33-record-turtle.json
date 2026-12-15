@@ -1,0 +1,18 @@
+{
+  "_comment": "Experiment 33 (2026-12-07): the turtle recorded as teacher data (OG_RECORD=1: game_N_session.txt in mom-record.lua's format + game_N_saves/ per-turn saves). 24 fresh worlds, 400 turns, same settings as exp32 turtle.",
+  "turtle-rec": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1"
+  }
+}

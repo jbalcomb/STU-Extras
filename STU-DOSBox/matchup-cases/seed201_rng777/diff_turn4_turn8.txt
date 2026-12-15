@@ -1,0 +1,43 @@
+turn   4: 5 real differing fields (36 ignored as uninitialised/unused), 41 bytes
+    by group: player[].historian[] x2, player[].gold_reserve x1, player[].casting_cost_remaining x1, player[].astr x1
+    player[1].gold_reserve                       OG 165          DeMoM 169
+    player[2].casting_cost_remaining             OG 1            DeMoM 5
+    player[2].astr.army_strength                 OG 0            DeMoM 1
+    player[2].historian[2]                       OG 1            DeMoM 2
+    player[2].historian[3]                       OG 1            DeMoM 2
+turn   8: 34 real differing fields (38 ignored as uninitialised/unused), 73 bytes
+    by group: player[].gold_reserve x4, player[].historian[] x3, city[].construction x2, unit[].wx x2, unit[].type x2, unit[].xp x2, unit[].draw_priority x2, game.units x1
+    game.units                                   OG 27           DeMoM 26
+    player[1].gold_reserve                       OG 174          DeMoM 180
+    player[2].casting_cost_remaining             OG 11           DeMoM 0
+    player[2].casting_cost_original              OG 40           DeMoM 30
+    player[2].casting_spell_idx                  OG 84           DeMoM 201
+    player[2].mana_reserve                       OG 0            DeMoM 11
+    player[2].gold_reserve                       OG 26           DeMoM 27
+    player[2].astr.army_strength                 OG 1            DeMoM 2
+    player[2].historian[2]                       OG 1            DeMoM 2
+    player[2].historian[3]                       OG 1            DeMoM 2
+    player[2].historian[4]                       OG 1            DeMoM 2
+    player[3].gold_reserve                       OG 4            DeMoM 5
+    player[4].gold_reserve                       OG 53           DeMoM 89
+    city[2].construction                         OG 227          DeMoM 228
+    city[4].construction                         OG -4           DeMoM 16
+    city[4].bldg_cnt                             OG 4            DeMoM 3
+    city[4].bldg_status[16]                      OG 1            DeMoM -1
+    city[4].prod_accu                            OG 0            DeMoM 48
+    unit[21].wx                                  OG 36           DeMoM 37
+    unit[21].dst_wx                              OG 46           DeMoM 0
+    unit[21].dst_wy                              OG 15           DeMoM 0
+    unit[21].status                              OG 3            DeMoM 0
+    unit[25].type                                OG 154          DeMoM 132
+    unit[25].finished                            OG 0            DeMoM 1
+    unit[25].moves2                              OG 2            DeMoM 0
+    unit[25].xp                                  OG 0            DeMoM 2
+    unit[25].draw_priority                       OG 5            DeMoM 1
+    unit[26].wx                                  OG 50           DeMoM 7
+    unit[26].wy                                  OG 11           DeMoM 24
+    unit[26].owner_idx                           OG 2            DeMoM 1
+    unit[26].type                                OG 132          DeMoM 44
+    unit[26].xp                                  OG 2            DeMoM 0
+    unit[26].draw_priority                       OG 1            DeMoM 0
+    unit[26].mutations                           OG 0            DeMoM 1

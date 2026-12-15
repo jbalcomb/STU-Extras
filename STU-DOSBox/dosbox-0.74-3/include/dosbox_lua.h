@@ -26,6 +26,7 @@ void LUA_CaptureMouseMove(float dx, float dy, float x, float y);
  * core_normal.o), consumed by the Lua engine. Latches the current screen by
  * detecting entry to a screen dispatch function; default-off until enabled. */
 void        OG_LUA_ScreenTrack_Enable(int on);
+void OG_DynBlockHook(Bit16u cs_val, Bit16u ip_val);   /* CLAUDE: dynamic-core block-dispatch hook, defined in og_sort_trace.h via core_normal.cpp */
 int         OG_LUA_ScreenTrack_Id(void);
 const char* OG_LUA_ScreenTrack_Name(void);
 

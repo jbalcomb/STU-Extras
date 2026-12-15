@@ -24,7 +24,9 @@ import time
 class DosBoxBridge:
     """Blocking, lockstep client for the DOSBox Lua bridge."""
 
-    def __init__(self, host="127.0.0.1", port=8642, connect_timeout=30.0):
+    def __init__(self, host="127.0.0.1", port=8642, connect_timeout=30.0, recv_timeout=600.0):
+        # recv_timeout: how long one observation may take (the game's own processing under load, AI turns, a
+        # battle on auto); 5 s killed PPO run five under 8 DOSBoxes + training.   /* CLAUDE 2026-12-08 */
         self.sock = None
         self._buf = b""
         deadline = time.time() + connect_timeout
@@ -33,6 +35,7 @@ class DosBoxBridge:
             try:
                 s = socket.create_connection((host, port), timeout=5.0)
                 s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                s.settimeout(recv_timeout)
                 self.sock = s
                 return
             except OSError as e:            # DOSBox may not be listening yet

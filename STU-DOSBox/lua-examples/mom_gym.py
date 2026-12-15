@@ -45,6 +45,11 @@ MOM_ACTIONS = (("noop",) + KEY_ACTIONS +
                      for j in range(GRID_H) for i in range(GRID_W)))
 # indices: 0 = noop ; 1..len(KEY_ACTIONS) = keys ; then GRID_W*GRID_H grid clicks
 
+# CLAUDE: extended observation = the OG_RECORD session's extra scalars (og-autopilot.lua H.record_extra):
+# what the turtle teacher decides on, all visible to a player. For sessions recorded by the autopilot.
+MOM_OBS_KEYS_EXT = MOM_OBS_KEYS + ("h_cities", "h_units", "cap_garrison", "cap_cons", "cap_pop", "cap_food",
+                                   "food", "stack_n", "aum", "nfields", "tax")
+
 _KEY_INDEX = {name: 1 + k for k, name in enumerate(KEY_ACTIONS)}
 _GRID_BASE = 1 + len(KEY_ACTIONS)
 

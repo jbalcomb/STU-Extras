@@ -1,0 +1,55 @@
+{
+  "_comment": "Experiment 20 (2026-12-03): put expansion back. Base = floor 6 (exp18/19: 96/79/25%, founded 0). g7 / g8 = garrison target 7 / 8 under floor 6 (fewer mouths -> food for settlers); g7-escort0 = settlers alone. 24 seeds, ~35 min.",
+  "g9": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "g8": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "8",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "g7": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "7",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  },
+  "g7-escort0": {
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "7",
+    "OG_STYLE_ESCORT": "0",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150"
+  }
+}

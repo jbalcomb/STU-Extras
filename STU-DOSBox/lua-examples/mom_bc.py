@@ -16,20 +16,44 @@ import collections
 import glob
 import random
 
-from session_dataset import build_dataset, GAMEPLAY_SCREENS
-from mom_gym import mom_action_map, MOM_ACTIONS, MOM_OBS_KEYS, _GRID_BASE
+from session_dataset import build_dataset, GAMEPLAY_SCREENS, parse_session
+from mom_gym import mom_action_map, MOM_ACTIONS, MOM_OBS_KEYS, MOM_OBS_KEYS_EXT, _GRID_BASE   # CLAUDE: EXT keys, parse_session for field labels
 
 
-def load_sessions(pattern, keep_screens=GAMEPLAY_SCREENS):
-    """Concatenate all matching sessions into (X list of obs, Y list of action ids)."""
-    X, Y = [], []
+SCREEN_ONEHOT = GAMEPLAY_SCREENS + ("other",)     # CLAUDE: screen label -> one-hot appended to the observation
+
+
+def load_sessions(pattern, keep_screens=GAMEPLAY_SCREENS, obs_keys=MOM_OBS_KEYS, labels="grid", screen_onehot=True):
+    """Concatenate all matching sessions into (X obs, Y action ids, files, action_names).
+    labels="grid": mom_action_map (keys + 16x10 grid clicks, MOM_ACTIONS).
+    labels="field": the session's act= key (og-autopilot.lua OG_RECORD: the field the autopilot pressed,
+    e.g. click_OG.f246_179_248_181 = Done); vocabulary built from the data, 0 = noop.
+    screen_onehot: append a one-hot of the screen label (SCREEN_ONEHOT) to every observation, as the live
+    DosBoxEnv does; without it the policy cannot tell the Overland from the City screen.   # CLAUDE"""
+    X, acts = [], []
     files = sorted(glob.glob(pattern))
+    keep = set(keep_screens) if keep_screens else None
     for f in files:
-        xs, ys = build_dataset(f, obs_keys=MOM_OBS_KEYS, action_map=mom_action_map,
-                               keep_screens=keep_screens)
-        X += (xs.tolist() if hasattr(xs, "tolist") else list(xs))
-        Y += [int(a) for a in (list(ys) if hasattr(ys, "__iter__") else ys)]
-    return X, Y, files
+        for rec in parse_session(f):
+            scr = rec["fields"].get("screen")
+            if keep is not None and scr not in keep:
+                continue
+            x = [float(rec["fields"].get(k, 0)) for k in obs_keys]
+            if screen_onehot:
+                oh = [0.0] * len(SCREEN_ONEHOT)
+                oh[SCREEN_ONEHOT.index(scr) if scr in SCREEN_ONEHOT else len(SCREEN_ONEHOT) - 1] = 1.0
+                x += oh
+            X.append(x)
+            if labels == "grid":
+                acts.append(int(mom_action_map(rec)))
+            else:
+                a = rec["fields"].get("act", "-")
+                acts.append("noop" if a in ("-", 0, "") else str(a))
+    if labels == "grid":
+        return X, acts, files, list(MOM_ACTIONS)
+    names = ["noop"] + sorted(set(a for a in acts if a != "noop"))
+    idx = {n: i for i, n in enumerate(names)}
+    return X, [idx[a] for a in acts], files, names
 
 
 def balance(X, Y, noop_ratio=1.0, seed=0):
@@ -43,14 +67,19 @@ def balance(X, Y, noop_ratio=1.0, seed=0):
     return [X[i] for i in keep], [Y[i] for i in keep]
 
 
-def summarize(X, Y, tag):
+def summarize(X, Y, tag, names=None):
     c = collections.Counter(Y)
     n = len(Y)
-    keys = sum(v for k, v in c.items() if 1 <= k < _GRID_BASE)
-    clicks = sum(v for k, v in c.items() if k >= _GRID_BASE)
     maj_id, maj_n = c.most_common(1)[0]
-    print("[%s] %d frames | noop %d (%.1f%%)  keys %d  clicks %d  | distinct actions %d"
-          % (tag, n, c[0], 100 * c[0] / n, keys, clicks, len(c)))
+    if names is None or len(names) == len(MOM_ACTIONS):       # grid labels
+        keys = sum(v for k, v in c.items() if 1 <= k < _GRID_BASE)
+        clicks = sum(v for k, v in c.items() if k >= _GRID_BASE)
+        print("[%s] %d frames | noop %d (%.1f%%)  keys %d  clicks %d  | distinct actions %d"
+              % (tag, n, c[0], 100 * c[0] / n, keys, clicks, len(c)))
+    else:                                                      # CLAUDE: field labels
+        print("[%s] %d frames | noop %d (%.1f%%)  actions %d  | distinct actions %d"
+              % (tag, n, c[0], 100 * c[0] / n, n - c[0], len(c)))
+        print("       top: " + ", ".join("%s %d" % (names[k], v) for k, v in c.most_common(8) if k))
     print("       majority-class baseline (always predict %d): %.1f%% accuracy -- the bar to beat"
           % (maj_id, 100 * maj_n / n))
 
@@ -111,8 +140,11 @@ def train_torch(Xtr, Ytr, Xva, Yva, n_actions, epochs, seed):
         if (ep + 1) % max(1, epochs // 10) == 0:
             net.eval()
             with torch.no_grad():
-                acc = (net(Xva).argmax(1) == Yva).float().mean().item()
-            print("   epoch %3d  loss %.3f  val_acc %.3f" % (ep + 1, loss.item(), acc))
+                pred = net(Xva).argmax(1)
+                acc = (pred == Yva).float().mean().item()
+                m = Yva != 0                                   # CLAUDE: accuracy on action frames alone
+                aacc = (pred[m] == Yva[m]).float().mean().item() if m.any() else 0.0
+            print("   epoch %3d  loss %.3f  val_acc %.3f  (action-only frames %.3f)" % (ep + 1, loss.item(), acc, aacc))
     return net
 
 
@@ -124,14 +156,20 @@ if __name__ == "__main__":
     ap.add_argument("--epochs", type=int, default=40)
     ap.add_argument("--val-frac", type=float, default=0.2)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--labels", choices=("grid", "field"), default="grid",
+                    help="grid: keys + 16x10 click cells (MOM_ACTIONS); field: the act= label of OG_RECORD sessions")   # CLAUDE
+    ap.add_argument("--obs", choices=("base", "ext"), default="base",
+                    help="base: MOM_OBS_KEYS; ext: + the OG_RECORD decision variables (MOM_OBS_KEYS_EXT)")   # CLAUDE
+    ap.add_argument("--no-screen-onehot", action="store_true", help="do not append the screen one-hot to the observation")   # CLAUDE
     args = ap.parse_args()
 
-    X, Y, files = load_sessions(args.glob)
-    print("loaded %d sessions, %d gameplay transitions, action space %d\n"
-          % (len(files), len(Y), len(MOM_ACTIONS)))
-    summarize(X, Y, "raw")
+    obs_keys = MOM_OBS_KEYS_EXT if args.obs == "ext" else MOM_OBS_KEYS       # CLAUDE
+    X, Y, files, names = load_sessions(args.glob, obs_keys=obs_keys, labels=args.labels, screen_onehot=not args.no_screen_onehot)
+    print("loaded %d sessions, %d gameplay transitions, action space %d (%s labels), obs %d keys%s\n"
+          % (len(files), len(Y), len(names), args.labels, len(obs_keys), "" if args.no_screen_onehot else " + screen one-hot"))
+    summarize(X, Y, "raw", names)
     Xb, Yb = balance(X, Y, args.noop_ratio, args.seed)
-    summarize(Xb, Yb, "balanced")
+    summarize(Xb, Yb, "balanced", names)
 
     # train/val split
     rnd = random.Random(args.seed)
@@ -143,10 +181,10 @@ if __name__ == "__main__":
 
     if _have("torch"):
         print("\ntraining MLP policy with torch (%d train / %d val)..." % (len(Ytr), len(Yva)))
-        train_torch(Xtr, Ytr, Xva, Yva, len(MOM_ACTIONS), args.epochs, args.seed)
+        train_torch(Xtr, Ytr, Xva, Yva, len(names), args.epochs, args.seed)
     elif _have("numpy"):
         print("\ntraining softmax policy with numpy (%d train / %d val)..." % (len(Ytr), len(Yva)))
-        train_numpy(Xtr, Ytr, Xva, Yva, len(MOM_ACTIONS), args.epochs, args.seed)
+        train_numpy(Xtr, Ytr, Xva, Yva, len(names), args.epochs, args.seed)
     else:
         print("\n[no numpy/torch] set up a venv and install numpy (fast) to train:")
         print("      python3 -m venv ~/momrl-venv")

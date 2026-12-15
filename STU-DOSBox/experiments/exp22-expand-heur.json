@@ -1,0 +1,63 @@
+{
+  "_comment": "Experiment 22 (2026-12-03, Boss: expand early with threat heuristics). turtle = exp21 g9. expand = Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,... (Barracks before the first settler: smoke lost the capital at 117 with Spearmen) build with the old site/escort rules. expand-heur = same build + site distances (neutral 4, lair 3, wizard 5, +1 per 150 turns) + escort rule threat (max 3) + weakest-city buying. expand-heur-esc2 = base escort 2. 24 seeds, ~35 min.",
+  "turtle": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing"
+  },
+  "expand": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_BUILD": "Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,CityWalls,Marketplace,FarmersMarket,Unit:7,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing"
+  },
+  "expand-heur": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_BUILD": "Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,CityWalls,Marketplace,FarmersMarket,Unit:7,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing",
+    "OG_STYLE_SITE_D": "4:3:5",
+    "OG_STYLE_SITE_T": "150",
+    "OG_STYLE_ESCORT_RULE": "threat",
+    "OG_STYLE_ESCORT_MAX": "3"
+  },
+  "expand-heur-esc2": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "2",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_STYLE_BUILD": "Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,CityWalls,Marketplace,FarmersMarket,Unit:7,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing",
+    "OG_STYLE_SITE_D": "4:3:5",
+    "OG_STYLE_SITE_T": "150",
+    "OG_STYLE_ESCORT_RULE": "threat",
+    "OG_STYLE_ESCORT_MAX": "3"
+  }
+}

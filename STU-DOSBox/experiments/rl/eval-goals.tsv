@@ -1,0 +1,85 @@
+label	env	steps	turn	cities	cap_pop	reward	defeated	secs	unstick	pop	buildings	prod	heroes	spells	paid
+ppo12-goals-100	0	3000	155	1	11	19.000	0	26	0	11	3	15	2	18	hero=6.0 pop=7.0 prod=1.0 spell=8.0
+ppo12-goals-100	1	3000	155	1	10	10.800	0	27	0	10	3	12	2	11	hero=6.0 pop=6.0 prod=0.8 spell=1.0
+ppo12-goals-100	2	3000	119	1	5	7.400	0	26	9	5	0	2	0	13	hero=3.0 pop=4.0 prod=0.4 spell=3.0
+ppo12-goals-100	3	3000	143	1	12	12.100	0	27	0	12	3	16	1	13	hero=3.0 pop=8.0 prod=1.1 spell=3.0
+bc-pay5-goals	0	3000	87	1	8	6.400	0	31	4	8	3	9	1	16	food_neg=-4.0 hero=3.0 pop=4.0 prod=0.4 spell=6.0
+bc-pay5-goals	1	3000	84	1	7	-5.300	0	37	2	7	3	6	0	10	food_neg=-5.5 pop=3.0 prod=0.2
+bc-pay5-goals	2	3000	74	1	7	1.100	0	34	13	7	3	6	0	14	food_neg=-6.0 hero=3.0 pop=3.0 prod=0.1 spell=4.0
+bc-pay5-goals	3	3000	92	1	9	11.400	0	28	2	9	4	8	1	15	building=1.0 hero=3.0 pop=5.0 prod=0.4 spell=5.0
+ppo10-last-goals	0	3000	153	1	11	20.500	0	28	0	11	3	15	2	20	food_neg=-0.5 hero=6.0 pop=7.0 prod=1.0 spell=10.0
+ppo10-last-goals	1	3000	164	1	10	10.800	0	29	0	10	3	12	2	11	hero=6.0 pop=6.0 prod=0.8 spell=1.0
+ppo10-last-goals	2	937	18	1	5	1.063	0	34	49	5	3	2	0	11	pop=1.0 spell=1.0
+ppo10-last-goals	3	3000	145	1	93	19.400	0	27	0	0	0	0	2	17	hero=6.0 pop=8.0 prod=1.4 spell=7.0
+ppo13-pot-100	0	3000	158	1	11	15.518	0	40	2	11	3	15	3	20	hero=9.0 late=-8.5 pop=7.0 prod=1.0 spell=10.0
+ppo13-pot-100	1	3000	129	1	9	3.888	0	44	22	9	3	10	2	11	hero=6.0 late=-5.7 pop=5.0 prod=0.6 spell=1.0
+ppo13-pot-100	2	3000	95	0	-1	2.995	0	26	3	0	0	0	1	13	hero=3.0 late=-4.6 pop=4.0 prod=0.6 spell=3.0
+ppo13-pot-100	3	3000	115	1	11	5.627	0	38	1	11	3	10	0	17	late=-6.1 pop=7.0 prod=0.7 spell=7.0
+bc-pay5-pot	0	3000	87	1	8	3.256	0	35	4	8	3	9	1	16	food_neg=-4.0 hero=3.0 late=-3.1 pop=4.0 prod=0.4 spell=6.0
+bc-pay5-pot	1	3000	84	1	7	-8.257	0	42	2	7	3	6	0	10	food_neg=-5.5 late=-3.0 pop=3.0 prod=0.2
+bc-pay5-pot	2	3000	74	1	7	-1.245	0	38	13	7	3	6	0	14	food_neg=-6.0 hero=3.0 late=-2.3 pop=3.0 prod=0.1 spell=4.0
+bc-pay5-pot	3	3000	92	1	9	8.359	0	33	2	9	4	8	1	15	building=1.0 hero=3.0 late=-3.0 pop=5.0 prod=0.4 prog=0.0 spell=5.0
+ppo12-goals-100-pot	0	3000	155	1	11	11.300	0	29	0	11	3	15	2	18	hero=6.0 late=-7.7 pop=7.0 prod=1.0 spell=8.0
+ppo12-goals-100-pot	1	3000	155	1	10	2.122	0	30	0	10	3	12	2	11	hero=6.0 late=-8.7 pop=6.0 prod=0.8 spell=1.0
+ppo12-goals-100-pot	2	3000	119	1	5	0.957	0	29	9	5	0	2	0	13	hero=3.0 late=-6.4 pop=4.0 prod=0.4 spell=3.0
+ppo12-goals-100-pot	3	3000	143	1	12	3.817	0	29	0	12	3	16	1	13	hero=3.0 late=-8.3 pop=8.0 prod=1.1 spell=3.0
+ppo14-macro-100	0	3000	145	1	93	7.563	0	27	0	0	0	0	1	18	hero=3.0 late=-8.2 pop=7.0 prod=0.8 spell=8.0
+ppo14-macro-100	1	3000	156	1	10	3.765	0	28	0	10	3	12	2	13	food_neg=-0.5 hero=6.0 late=-8.5 pop=6.0 prod=0.8 spell=3.0
+ppo14-macro-100	2	3000	143	1	93	8.682	0	28	0	0	0	0	3	13	food_neg=-0.5 hero=9.0 late=-6.7 pop=6.0 prod=0.9 spell=3.0
+ppo14-macro-100	3	3000	120	1	8	5.851	0	24	0	8	2	6	1	15	hero=3.0 late=-5.8 pop=6.0 prod=0.7 spell=5.0
+ppo14-macro-100-sample	0	3000	203	1	15	24.594	0	48	0	15	12	27	0	18	building=12.0 food_neg=-2.5 hero=3.0 late=-5.2 pop=11.0 prod=2.2 prog=0.2 spell=8.0
+ppo14-macro-100-sample	1	3000	176	1	15	26.095	0	48	0	15	13	29	2	14	building=13.0 food_neg=-2.5 hero=6.0 late=-3.8 pop=11.0 prod=2.5 prog=0.0 spell=4.0
+ppo14-macro-100-sample	2	2846	-1	0	0	-12.128	1	35	0	7	5	6	0	0	building=3.0 defeat=-20.0 food_neg=-1.0 hero=6.0 late=-4.6 pop=4.0 prod=0.8 prog=0.2 spell=3.0
+ppo14-macro-100-sample	3	3000	195	1	18	38.787	0	63	11	18	13	43	2	20	building=14.0 food_neg=-1.5 hero=6.0 late=-3.6 pop=14.0 prod=3.9 prog=0.3 spell=10.0
+ppo15-rule-128	0	3000	150	1	11	14.277	0	36	0	11	3	15	2	21	hero=6.0 late=-7.7 pop=7.0 prod=1.0 spell=11.0
+ppo15-rule-128	1	3000	154	1	10	2.346	0	36	0	10	3	12	2	11	hero=6.0 late=-8.5 pop=6.0 prod=0.8 spell=1.0
+ppo15-rule-128	2	3000	99	1	9	4.800	0	30	0	9	3	11	1	14	hero=3.0 late=-4.8 pop=5.0 prod=0.6 spell=4.0
+ppo15-rule-128	3	3000	144	1	12	9.505	0	36	0	12	3	19	2	15	hero=6.0 late=-7.9 pop=8.0 prod=1.4 spell=5.0
+ppo15-rule-128-sample	0	2765	-1	0	0	-6.196	1	38	3	10	9	10	0	0	building=7.0 defeat=-20.0 food_neg=-1.5 hero=3.0 late=-5.7 pop=6.0 prod=0.5 prog=0.5 spell=7.0
+ppo15-rule-128-sample	1	3000	148	1	101	19.831	0	42	0	13	11	22	1	12	building=10.0 hero=3.0 late=-3.1 pop=9.0 prod=1.8 prog=0.4 spell=2.0
+ppo15-rule-128-sample	2	3000	-1	0	0	-2.221	1	65	1	4	8	8	0	0	building=8.0 defeat=-20.0 food_neg=-1.0 hero=3.0 late=-4.0 pop=6.0 prod=1.7 prog=0.2 spell=7.0
+ppo15-rule-128-sample	3	3000	155	1	13	24.621	0	42	2	13	13	22	0	16	building=12.0 hero=3.0 late=-3.9 pop=9.0 prod=1.7 prog=0.1 spell=6.0
+ppo16-settle-300-sample	0	2963	-1	0	0	-2.559	1	51	7	8	7	14	0	0	building=8.0 defeat=-20.0 food_neg=-1.0 hero=3.0 late=-3.9 pop=7.0 prod=2.3 prog=0.2 spell=5.0
+ppo16-settle-300-sample	1	3000	173	1	14	25.047	0	41	3	14	11	21	1	18	building=10.0 food_neg=-0.5 hero=3.0 late=-4.5 pop=10.0 prod=1.7 prog=0.5 spell=8.0
+ppo16-settle-300-sample	2	3000	111	1	4	11.461	0	33	2	4	4	5	0	14	building=6.0 food_neg=-0.5 hero=3.0 late=-3.5 pop=4.0 prod=1.3 prog=0.3 spell=4.0
+ppo16-settle-300-sample	3	3000	131	1	12	21.817	0	55	36	12	13	37	0	14	building=11.0 food_neg=-0.5 hero=3.0 late=-3.8 pop=8.0 prod=3.2 prog=0.1 spell=4.0
+ppo16-settle-300	0	3000	159	1	11	18.098	0	39	0	11	5	15	2	21	building=3.0 hero=6.0 late=-6.9 pop=7.0 prod=1.0 prog=0.0 spell=11.0
+ppo16-settle-300	1	3000	157	1	10	4.751	0	38	0	10	4	12	2	13	building=1.0 food_neg=-0.5 hero=6.0 late=-8.5 pop=6.0 prod=0.8 prog=0.0 spell=3.0
+ppo16-settle-300	2	3000	100	0	-1	3.213	0	31	0	8	4	11	1	13	building=1.0 hero=3.0 late=-5.4 pop=4.0 prod=0.6 prog=0.0 spell=3.0
+ppo16-settle-300	3	3000	137	1	12	10.125	0	36	0	12	4	19	1	17	building=1.0 food_neg=-0.5 hero=3.0 late=-6.7 pop=8.0 prod=1.4 prog=0.0 spell=7.0
+ppo17-backplay-300-sample	0	3000	175	1	12	24.773	0	40	11	12	13	26	0	18	building=15.0 food_neg=-0.5 garrison=-3.7 hero=3.0 late=-4.2 pop=8.0 prod=2.3 prog=0.1 spell=8.0
+ppo17-backplay-300-sample	1	3000	161	0	-1	3.112	0	29	0	8	8	13	0	11	building=7.0 garrison=-1.5 late=-6.3 pop=5.0 prod=0.9 prog=0.2 spell=1.0
+ppo17-backplay-300-sample	2	2277	-1	0	0	-10.937	1	19	0	7	4	9	0	0	building=5.0 defeat=-20.0 garrison=-1.2 hero=3.0 late=-2.2 pop=3.0 prod=0.6 prog=0.3 spell=3.0
+ppo17-backplay-300-sample	3	3000	154	1	13	24.667	0	32	0	13	13	45	0	16	building=14.0 garrison=-1.6 late=-3.5 pop=9.0 prod=4.0 prog=0.1 spell=6.0
+ppo17-backplay-300	0	3000	154	1	13	18.535	0	31	0	13	10	14	0	14	building=10.0 garrison=-2.0 hero=3.0 late=-3.3 pop=9.0 prod=1.0 prog=0.0 spell=4.0
+ppo17-backplay-300	1	3000	128	1	11	14.082	0	26	0	11	10	13	0	13	building=8.0 garrison=-1.0 hero=3.0 late=-3.7 pop=7.0 prod=0.9 prog=0.0 spell=3.0
+ppo17-backplay-300	2	2897	-1	0	0	-11.115	1	24	2	10	7	7	0	0	building=6.0 defeat=-20.0 garrison=-1.7 late=-3.4 pop=6.0 prod=0.6 prog=0.5 spell=4.0
+ppo17-backplay-300	3	3000	126	0	-1	16.952	0	27	0	13	9	18	0	15	building=7.0 garrison=-1.9 hero=3.0 late=-3.9 pop=9.0 prod=1.7 prog=0.2 spell=5.0
+ppo18-backplay80-300-sample	0	3000	112	1	12	19.162	0	51	49	12	8	14	1	15	building=8.0 hero=3.0 late=-2.6 pop=8.0 prod=0.9 prog=0.0 spell=5.0
+ppo18-backplay80-300-sample	1	3000	187	1	12	21.407	0	33	0	12	12	30	0	16	building=11.0 hero=3.0 late=-6.0 pop=8.0 prod=2.6 prog=0.0 spell=6.0
+ppo18-backplay80-300-sample	2	1811	-1	0	0	-13.908	1	19	3	4	3	5	0	0	building=3.0 defeat=-20.0 garrison=-0.2 late=-2.9 pop=3.0 prod=0.7 prog=0.4 spell=4.0
+ppo18-backplay80-300-sample	3	3000	157	1	13	22.195	0	30	0	13	13	25	0	16	building=12.0 late=-3.7 pop=9.0 prod=2.0 prog=0.1 spell=6.0
+ppo18-backplay80-300	0	3000	165	1	13	21.545	0	32	0	13	11	18	0	17	building=9.0 hero=3.0 late=-4.8 pop=9.0 prod=1.3 prog=0.3 spell=7.0
+ppo18-backplay80-300	1	3000	149	1	12	22.163	0	32	0	12	11	19	0	15	building=10.0 hero=3.0 late=-3.6 pop=9.0 prod=1.9 prog=0.0 spell=5.0
+ppo18-backplay80-300	2	2396	-1	0	0	-7.205	1	21	0	10	7	12	0	0	building=5.0 defeat=-20.0 garrison=-0.1 late=-1.8 pop=6.0 prod=0.7 prog=0.4 spell=5.0
+ppo18-backplay80-300	3	3000	123	1	10	19.754	0	30	4	10	10	14	0	16	building=8.0 garrison=-0.0 hero=3.0 late=-3.8 pop=8.0 prod=1.7 prog=0.1 spell=6.0
+ppo19-settlers-300	0	3000	142	1	13	19.016	0	31	6	13	7	18	1	18	building=6.0 hero=3.0 late=-5.7 pop=9.0 prod=1.3 prog=0.5 spell=8.0
+ppo19-settlers-300	1	3000	147	1	13	11.581	0	32	8	13	7	16	1	11	building=6.0 hero=3.0 late=-5.5 pop=9.0 prod=1.2 prog=0.0 spell=1.0
+ppo19-settlers-300	2	2619	-1	0	0	-7.912	1	23	0	11	6	10	0	0	building=5.0 defeat=-20.0 garrison=-0.6 late=-3.1 pop=7.0 prod=0.6 prog=0.0 spell=6.0
+ppo19-settlers-300	3	3000	123	0	-1	17.960	0	29	9	13	7	19	1	17	building=5.0 garrison=-0.0 hero=3.0 late=-4.6 pop=9.0 prod=1.4 prog=0.3 spell=7.0
+ppo19-settlers-300-sample	0	1957	82	1	8	12.464	0	40	30	8	8	11	1	13	building=5.0 food_neg=-0.5 hero=3.0 late=-1.1 pop=4.0 prod=0.6 prog=0.5 spell=3.0
+ppo19-settlers-300-sample	1	3000	123	1	9	10.983	0	58	49	9	9	10	0	11	building=7.0 hero=3.0 late=-2.6 pop=5.0 prod=0.6 prog=0.1 spell=1.0
+ppo19-settlers-300-sample	2	2519	137	1	9	16.706	0	47	30	9	10	14	2	14	building=8.0 food_neg=-0.5 hero=6.0 late=-4.2 pop=5.0 prod=0.9 prog=0.3 spell=4.0
+ppo19-settlers-300-sample	3	3000	120	1	9	13.195	0	56	32	9	8	15	0	14	building=7.0 food_neg=-1.0 garrison=-0.2 late=-3.5 pop=5.0 prod=1.0 prog=0.1 settlers=4.0 spell=4.0
+ppo19-settlers-300	0	3000	142	1	13	19.016	0	30	6	13	7	18	1	18	building=6.0 hero=3.0 late=-5.7 pop=9.0 prod=1.3 prog=0.5 spell=8.0
+ppo19-settlers-300	1	3000	147	1	13	11.581	0	32	8	13	7	16	1	11	building=6.0 hero=3.0 late=-5.5 pop=9.0 prod=1.2 prog=0.0 spell=1.0
+ppo19-settlers-300	2	2619	-1	0	0	-7.912	1	23	0	11	6	10	0	0	building=5.0 defeat=-20.0 garrison=-0.6 late=-3.1 pop=7.0 prod=0.6 prog=0.0 spell=6.0
+ppo19-settlers-300	3	3000	123	0	-1	17.960	0	29	9	13	7	19	1	17	building=5.0 garrison=-0.0 hero=3.0 late=-4.6 pop=9.0 prod=1.4 prog=0.3 spell=7.0
+ppo20-sent-300-sample	0	3000	144	1	11	29.277	0	35	6	11	11	21	1	17	building=10.0 explore=0.1 hero=6.0 late=-3.4 pop=7.0 prod=1.6 prog=0.2 settlers=4.0 spell=7.0
+ppo20-sent-300-sample	1	3000	118	1	8	-2.857	0	55	49	8	5	8	1	10	building=3.0 explore=0.5 garrison=-3.0 hero=3.0 late=-8.1 pop=4.0 prod=0.4 prog=0.4
+ppo20-sent-300-sample	2	2142	84	1	7	0.977	0	43	41	7	6	9	1	14	building=4.0 explore=0.2 garrison=-8.8 hero=3.0 late=-2.6 pop=3.0 prod=0.4 prog=0.1 spell=4.0
+ppo20-sent-300-sample	3	1342	42	1	6	-1.137	0	35	44	6	4	5	1	11	building=1.0 explore=0.4 garrison=-6.8 hero=3.0 late=-0.7 pop=2.0 prog=0.4 spell=1.0
+ppo20-sent-300	0	3000	159	1	11	15.964	0	29	0	11	5	15	2	19	building=3.0 hero=6.0 late=-7.0 pop=7.0 prod=1.0 prog=0.0 spell=9.0
+ppo20-sent-300	1	3000	145	1	10	4.934	0	27	0	10	3	10	1	15	building=1.0 food_neg=-0.5 hero=3.0 late=-7.4 pop=6.0 prod=0.9 prog=0.0 spell=5.0
+ppo20-sent-300	2	2693	-1	0	0	-30.505	1	22	0	8	2	9	0	0	building=1.0 defeat=-20.0 garrison=-11.1 late=-5.3 pop=4.0 prod=0.6 prog=0.0 spell=3.0
+ppo20-sent-300	3	3000	128	0	-1	2.923	0	24	0	11	3	13	1	13	building=1.0 hero=3.0 late=-8.9 pop=7.0 prod=0.8 prog=0.0 spell=3.0

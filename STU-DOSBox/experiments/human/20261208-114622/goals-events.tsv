@@ -1,0 +1,647 @@
+turn_from	turn_to	kind	city	detail	screens	left	right	keys
+5	8	built	Banbury	Granary	Production 125, City 18	0	0	41
+5	8	production	Banbury	Granary -> Housing (previous completed)	Production 125, City 18	0	0	41
+9	12	production	Banbury	Housing -> Sawmill		1	0	11
+9	12	spell		learned Bless		1	0	11
+9	12	research		Star Fires -> Endurance		1	0	11
+13	16	pop	Banbury	4k -> 5k		0	0	12
+13	16	farmers	Banbury	3 -> 4 of 5k		0	0	12
+21	24	spell		learned Star Fires		1	2	11
+21	24	research		Endurance -> Resist Elements		1	2	11
+25	28	lairs		intact 98 -> 97 (any wizard)		0	0	19
+29	32	pop	Banbury	5k -> 6k		0	0	9
+29	32	spell		learned Earth to Mud		0	0	9
+29	32	research		Resist Elements -> Wall of Stone		0	0	9
+33	36	built	Banbury	Sawmill	Advisor 189, Surveyor 128, City 125, Production 75, Mirror 30	15	4	25
+33	36	production	Banbury	Sawmill -> Marketplace (previous completed)	Advisor 189, Surveyor 128, City 125, Production 75, Mirror 30	15	4	25
+33	36	farmers	Banbury	4 -> 3 of 6k	Advisor 189, Surveyor 128, City 125, Production 75, Mirror 30	15	4	25
+33	36	unit		+1 OrcWarrior	Advisor 189, Surveyor 128, City 125, Production 75, Mirror 30	15	4	25
+33	36	hero		hired Bahgtru	Advisor 189, Surveyor 128, City 125, Production 75, Mirror 30	15	4	25
+33	36	tax		2 -> 1	Advisor 189, Surveyor 128, City 125, Production 75, Mirror 30	15	4	25
+41	44	built	Banbury	Marketplace	Production 115, City 15, Combat 14	17	0	2
+41	44	production	Banbury	Marketplace -> Farmers Market (previous completed)	Production 115, City 15, Combat 14	17	0	2
+41	44	spell		learned Resist Elements	Production 115, City 15, Combat 14	17	0	2
+41	44	spell		learned Sprites	Production 115, City 15, Combat 14	17	0	2
+41	44	research		Wall of Stone -> Healing	Production 115, City 15, Combat 14	17	0	2
+41	44	lairs		intact 97 -> 95 (any wizard)	Production 115, City 15, Combat 14	17	0	2
+45	48	pop	Banbury	6k -> 7k		4	0	3
+45	48	farmers	Banbury	3 -> 4 of 7k		4	0	3
+49	52	built	Banbury	Farmers Market	Production 67, City 10	11	3	2
+49	52	replaced	Banbury	Granary (by Farmers Market)	Production 67, City 10	11	3	2
+49	52	production	Banbury	Farmers Market -> Foresters Guild (previous completed)	Production 67, City 10	11	3	2
+57	60	pop	Banbury	7k -> 8k	City 264, Advisor 139	21	7	6
+57	60	farmers	Banbury	4 -> 3 of 8k	City 264, Advisor 139	21	7	6
+57	60	tax		1 -> 3	City 264, Advisor 139	21	7	6
+61	64	built	Banbury	Foresters Guild	Magic 92, Production 79, City 13	9	0	2
+61	64	production	Banbury	Foresters Guild -> Armory (previous completed)	Magic 92, Production 79, City 13	9	0	2
+61	64	spell		learned Holy Weapon	Magic 92, Production 79, City 13	9	0	2
+61	64	research		Healing -> Web	Magic 92, Production 79, City 13	9	0	2
+61	64	staves		mana/research/skill 33/34/33 -> 34/34/32	Magic 92, Production 79, City 13	9	0	2
+65	68	built	Banbury	Armory	Production 192, City 14	7	0	5
+65	68	replaced	Banbury	Barracks (by Armory)	Production 192, City 14	7	0	5
+65	68	pop	Banbury	8k -> 9k	Production 192, City 14	7	0	5
+65	68	production	Banbury	Armory -> Stable (previous completed)	Production 192, City 14	7	0	5
+69	72	built	Banbury	Stable	Production 103, City 13	6	0	3
+69	72	production	Banbury	Stable -> Cavalry	Production 103, City 13	6	0	3
+73	76	production	Banbury	Cavalry -> Miners Guild	Spellbook 526, Surveyor 227, Production 143, City 12	29	11	4
+73	76	unit		+2 Cavalry	Spellbook 526, Surveyor 227, Production 143, City 12	29	11	4
+77	80	pop	Banbury	9k -> 10k	Spellbook 17	10	1	4
+77	80	farmers	Banbury	3 -> 4 of 10k	Spellbook 17	10	1	4
+77	80	unit		+1 Sprites	Spellbook 17	10	1	4
+77	80	casting		Sprites (100 left)	Spellbook 17	10	1	4
+81	84	unit		-2 Cavalry	Combat 1626, Magic 297, Advisor 99, City 28	57	15	14
+81	84	unit		+1 Sprites	Combat 1626, Magic 297, Advisor 99, City 28	57	15	14
+81	84	spell		learned Giant Strength	Combat 1626, Magic 297, Advisor 99, City 28	57	15	14
+81	84	research		Web -> Dispel Magic	Combat 1626, Magic 297, Advisor 99, City 28	57	15	14
+81	84	staves		mana/research/skill 34/34/32 -> 62/18/20	Combat 1626, Magic 297, Advisor 99, City 28	57	15	14
+81	84	lairs		intact 95 -> 94 (any wizard)	Combat 1626, Magic 297, Advisor 99, City 28	57	15	14
+85	88	unit		+1 Dwarf		6	0	2
+85	88	hero		hired Brax		6	0	2
+89	92	built	Banbury	Miners Guild	Production 46, City 45	10	1	2
+89	92	pop	Banbury	10k -> 11k	Production 46, City 45	10	1	2
+89	92	production	Banbury	Miners Guild -> Shrine (previous completed)	Production 46, City 45	10	1	2
+93	96	built	Banbury	Library	Production 232, City 26	11	0	3
+93	96	built	Banbury	Shrine	Production 232, City 26	11	0	3
+93	96	production	Banbury	Shrine -> Settlers	Production 232, City 26	11	0	3
+97	100	pop	Banbury	11k -> 10k	EnemyCity 498, Production 214, City 16	8	23	7
+97	100	production	Banbury	Settlers -> Cavalry	EnemyCity 498, Production 214, City 16	8	23	7
+97	100	farmers	Banbury	4 -> 5 of 10k	EnemyCity 498, Production 214, City 16	8	23	7
+97	100	unit		+2 Settlers	EnemyCity 498, Production 214, City 16	8	23	7
+97	100	lairs		intact 94 -> 93 (any wizard)	EnemyCity 498, Production 214, City 16	8	23	7
+101	104	city	Bremen	founded at (36,18) pop 0k, building Housing	Surveyor 370, Combat 233, EnemyCity 213, Production 79, City 46	27	29	16
+101	104	production	Banbury	Cavalry -> Fighters Guild	Surveyor 370, Combat 233, EnemyCity 213, Production 79, City 46	27	29	16
+101	104	unit		+2 Cavalry	Surveyor 370, Combat 233, EnemyCity 213, Production 79, City 46	27	29	16
+101	104	unit		-1 Settlers	Surveyor 370, Combat 233, EnemyCity 213, Production 79, City 46	27	29	16
+105	108	city	Eastway	captured (3 buildings already) at (21,14) pop 4k, building Sawmill	Combat 1360, Magic 459, Surveyor 376, Production 316, City 80, EnemyCity 9	89	16	10
+105	108	unit		-2 Cavalry	Combat 1360, Magic 459, Surveyor 376, Production 316, City 80, EnemyCity 9	89	16	10
+105	108	unit		-2 Sprites	Combat 1360, Magic 459, Surveyor 376, Production 316, City 80, EnemyCity 9	89	16	10
+105	108	staves		mana/research/skill 62/18/20 -> 30/20/50	Combat 1360, Magic 459, Surveyor 376, Production 316, City 80, EnemyCity 9	89	16	10
+105	108	fame		0 -> 1	Combat 1360, Magic 459, Surveyor 376, Production 316, City 80, EnemyCity 9	89	16	10
+105	108	lairs		intact 93 -> 92 (any wizard)	Combat 1360, Magic 459, Surveyor 376, Production 316, City 80, EnemyCity 9	89	16	10
+109	112	city	Oxford	founded at (40,20) pop 0k, building Housing	Production 206, City 33, Outpost 25	19	6	6
+109	112	built	Banbury	Fighters Guild	Production 206, City 33, Outpost 25	19	6	6
+109	112	pop	Banbury	10k -> 11k	Production 206, City 33, Outpost 25	19	6	6
+109	112	production	Banbury	Fighters Guild -> Pikemen	Production 206, City 33, Outpost 25	19	6	6
+109	112	pop	Bremen	0k -> 1k	Production 206, City 33, Outpost 25	19	6	6
+109	112	production	Bremen	Housing -> Sawmill	Production 206, City 33, Outpost 25	19	6	6
+109	112	farmers	Bremen	0 -> 1 of 1k	Production 206, City 33, Outpost 25	19	6	6
+109	112	unit		-1 Settlers	Production 206, City 33, Outpost 25	19	6	6
+109	112	spell		learned Magic Spirit	Production 206, City 33, Outpost 25	19	6	6
+109	112	research		Dispel Magic -> True Light	Production 206, City 33, Outpost 25	19	6	6
+113	116	unit		+1 Pikemen		2	1	3
+117	120	pop	Eastway	4k -> 5k		3	0	5
+117	120	pop	Bremen	1k -> 2k		3	0	5
+117	120	unit		+2 Pikemen		3	0	5
+121	124	pop	Banbury	11k -> 12k	Production 73, City 23	13	2	4
+121	124	farmers	Banbury	5 -> 6 of 12k	Production 73, City 23	13	2	4
+121	124	built	Eastway	Sawmill	Production 73, City 23	13	2	4
+121	124	production	Eastway	Sawmill -> Foresters Guild (previous completed)	Production 73, City 23	13	2	4
+121	124	pop	Oxford	0k -> 1k	Production 73, City 23	13	2	4
+121	124	production	Oxford	Housing -> Sawmill	Production 73, City 23	13	2	4
+121	124	unit		+1 Pikemen	Production 73, City 23	13	2	4
+125	128	unit		+1 Pikemen		3	0	5
+129	132	pop	Bremen	2k -> 3k	City 55	10	5	3
+129	132	farmers	Bremen	1 -> 2 of 3k	City 55	10	5	3
+129	132	pop	Oxford	1k -> 2k	City 55	10	5	3
+129	132	unit		+2 Pikemen	City 55	10	5	3
+133	136	production	Banbury	Pikemen -> Temple	City 151, Production 141, Advisor 46, Cities 11	26	12	6
+133	136	farmers	Banbury	6 -> 9 of 12k	City 151, Production 141, Advisor 46, Cities 11	26	12	6
+133	136	pop	Eastway	5k -> 6k	City 151, Production 141, Advisor 46, Cities 11	26	12	6
+133	136	unit		+1 Pikemen	City 151, Production 141, Advisor 46, Cities 11	26	12	6
+133	136	tax		3 -> 4	City 151, Production 141, Advisor 46, Cities 11	26	12	6
+137	140	pop	Banbury	12k -> 13k	City 67	8	2	5
+137	140	farmers	Banbury	9 -> 11 of 13k	City 67	8	2	5
+137	140	pop	Bremen	3k -> 4k	City 67	8	2	5
+141	144	built	Eastway	Foresters Guild	Production 139, City 121	15	1	2
+141	144	production	Eastway	Foresters Guild -> Granary (previous completed)	Production 139, City 121	15	1	2
+141	144	pop	Oxford	2k -> 3k	Production 139, City 121	15	1	2
+141	144	farmers	Oxford	0 -> 1 of 3k	Production 139, City 121	15	1	2
+145	148	built	Banbury	Temple	City 268, Production 201, Advisor 84	31	16	7
+145	148	replaced	Banbury	Shrine (by Temple)	City 268, Production 201, Advisor 84	31	16	7
+145	148	production	Banbury	Temple -> Animists Guild (previous completed)	City 268, Production 201, Advisor 84	31	16	7
+145	148	farmers	Banbury	11 -> 7 of 13k	City 268, Production 201, Advisor 84	31	16	7
+145	148	built	Eastway	Granary	City 268, Production 201, Advisor 84	31	16	7
+145	148	pop	Eastway	6k -> 7k	City 268, Production 201, Advisor 84	31	16	7
+145	148	production	Eastway	Granary -> Marketplace (previous completed)	City 268, Production 201, Advisor 84	31	16	7
+145	148	built	Bremen	Sawmill	City 268, Production 201, Advisor 84	31	16	7
+145	148	production	Bremen	Sawmill -> Builders Hall (previous completed)	City 268, Production 201, Advisor 84	31	16	7
+145	148	spell		learned Just Cause	City 268, Production 201, Advisor 84	31	16	7
+145	148	research		True Light -> Plane Shift	City 268, Production 201, Advisor 84	31	16	7
+149	152	pop	Banbury	13k -> 14k	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+149	152	farmers	Banbury	7 -> 8 of 14k	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+149	152	built	Eastway	Marketplace	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+149	152	production	Eastway	Marketplace -> Housing (previous completed)	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+149	152	pop	Bremen	4k -> 5k	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+149	152	farmers	Bremen	2 -> 3 of 5k	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+149	152	built	Oxford	Sawmill	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+149	152	production	Oxford	Sawmill -> Builders Hall (previous completed)	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+149	152	lairs		intact 92 -> 91 (any wizard)	Combat 1006, Advisor 189, Production 112, City 26, Magic 14	37	9	21
+153	156	production	Eastway	Housing -> Farmers Market	Production 28, City 11	10	0	0
+153	156	built	Bremen	Builders Hall	Production 28, City 11	10	0	0
+153	156	production	Bremen	Builders Hall -> Granary (previous completed)	Production 28, City 11	10	0	0
+153	156	pop	Oxford	3k -> 4k	Production 28, City 11	10	0	0
+157	160	built	Banbury	Animists Guild	Production 279, RoadBuild 32, City 29	28	1	1
+157	160	production	Banbury	Animists Guild -> Engineers	Production 279, RoadBuild 32, City 29	28	1	1
+157	160	built	Eastway	Farmers Market	Production 279, RoadBuild 32, City 29	28	1	1
+157	160	replaced	Eastway	Granary (by Farmers Market)	Production 279, RoadBuild 32, City 29	28	1	1
+157	160	pop	Eastway	7k -> 8k	Production 279, RoadBuild 32, City 29	28	1	1
+157	160	production	Eastway	Farmers Market -> Library (previous completed)	Production 279, RoadBuild 32, City 29	28	1	1
+157	160	built	Oxford	Builders Hall	Production 279, RoadBuild 32, City 29	28	1	1
+157	160	production	Oxford	Builders Hall -> Granary (previous completed)	Production 279, RoadBuild 32, City 29	28	1	1
+157	160	unit		+1 Engineers	Production 279, RoadBuild 32, City 29	28	1	1
+161	164	built	Eastway	Library	Production 110, City 48, RoadBuild 25	30	1	0
+161	164	production	Eastway	Library -> Shrine (previous completed)	Production 110, City 48, RoadBuild 25	30	1	0
+161	164	built	Bremen	Granary	Production 110, City 48, RoadBuild 25	30	1	0
+161	164	pop	Bremen	5k -> 6k	Production 110, City 48, RoadBuild 25	30	1	0
+161	164	production	Bremen	Granary -> Foresters Guild (previous completed)	Production 110, City 48, RoadBuild 25	30	1	0
+161	164	built	Oxford	Granary	Production 110, City 48, RoadBuild 25	30	1	0
+161	164	production	Oxford	Granary -> Foresters Guild (previous completed)	Production 110, City 48, RoadBuild 25	30	1	0
+161	164	unit		+2 Engineers	Production 110, City 48, RoadBuild 25	30	1	0
+165	168	production	Banbury	Engineers -> Settlers	Production 83, RoadBuild 27, City 14	24	23	2
+165	168	pop	Eastway	8k -> 9k	Production 83, RoadBuild 27, City 14	24	23	2
+165	168	pop	Oxford	4k -> 5k	Production 83, RoadBuild 27, City 14	24	23	2
+165	168	farmers	Oxford	1 -> 2 of 5k	Production 83, RoadBuild 27, City 14	24	23	2
+165	168	unit		+2 Engineers	Production 83, RoadBuild 27, City 14	24	23	2
+165	168	unit		+1 Settlers	Production 83, RoadBuild 27, City 14	24	23	2
+169	172	pop	Banbury	14k -> 12k	Production 352, City 124, RoadBuild 22	30	6	4
+169	172	road	Banbury	connected to city idx 22	Production 352, City 124, RoadBuild 22	30	6	4
+169	172	built	Eastway	Shrine	Production 352, City 124, RoadBuild 22	30	6	4
+169	172	production	Eastway	Shrine -> Slingers	Production 352, City 124, RoadBuild 22	30	6	4
+169	172	pop	Bremen	6k -> 7k	Production 352, City 124, RoadBuild 22	30	6	4
+169	172	farmers	Bremen	3 -> 4 of 7k	Production 352, City 124, RoadBuild 22	30	6	4
+169	172	road	Bremen	connected to city idx 0	Production 352, City 124, RoadBuild 22	30	6	4
+169	172	unit		+2 Settlers	Production 352, City 124, RoadBuild 22	30	6	4
+173	176	city	Newcastle	founded at (25,14) pop 0k, building Housing	RoadBuild 36	19	1	1
+173	176	city	Coventry	founded at (29,21) pop 0k, building Housing	RoadBuild 36	19	1	1
+173	176	production	Banbury	Settlers -> Armorers Guild	RoadBuild 36	19	1	1
+173	176	pop	Eastway	9k -> 10k	RoadBuild 36	19	1	1
+173	176	unit		+1 Slingers	RoadBuild 36	19	1	1
+173	176	unit		-2 Settlers	RoadBuild 36	19	1	1
+177	180	pop	Banbury	12k -> 13k	Production 31, City 24, RoadBuild 17	17	1	3
+177	180	road	Banbury	connected to city idx 23	Production 31, City 24, RoadBuild 17	17	1	3
+177	180	production	Eastway	Slingers -> Miners Guild	Production 31, City 24, RoadBuild 17	17	1	3
+177	180	pop	Bremen	7k -> 8k	Production 31, City 24, RoadBuild 17	17	1	3
+177	180	road	Bremen	connected to city idx 23	Production 31, City 24, RoadBuild 17	17	1	3
+177	180	pop	Oxford	5k -> 6k	Production 31, City 24, RoadBuild 17	17	1	3
+177	180	road	Oxford	connected to city idx 0,22	Production 31, City 24, RoadBuild 17	17	1	3
+177	180	unit		+1 Slingers	Production 31, City 24, RoadBuild 17	17	1	3
+181	184	city	Birmingham	founded at (38,25) pop 0k, building Housing	Production 102, City 54, RoadBuild 9	34	3	1
+181	184	built	Banbury	Armorers Guild	Production 102, City 54, RoadBuild 9	34	3	1
+181	184	replaced	Banbury	Fighters Guild (by Armorers Guild)	Production 102, City 54, RoadBuild 9	34	3	1
+181	184	production	Banbury	Armorers Guild -> Sages Guild (previous completed)	Production 102, City 54, RoadBuild 9	34	3	1
+181	184	pop	Newcastle	0k -> 1k	Production 102, City 54, RoadBuild 9	34	3	1
+181	184	unit		-1 Settlers	Production 102, City 54, RoadBuild 9	34	3	1
+185	188	built	Banbury	Sages Guild	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	production	Banbury	Sages Guild -> Alchemists Guild (previous completed)	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	road	Banbury	connected to city idx 30	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	pop	Eastway	10k -> 11k	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	farmers	Eastway	2 -> 3 of 11k	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	built	Bremen	Foresters Guild	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	production	Bremen	Foresters Guild -> Housing (previous completed)	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	road	Bremen	connected to city idx 30	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	built	Oxford	Foresters Guild	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	pop	Oxford	6k -> 7k	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	production	Oxford	Foresters Guild -> Housing (previous completed)	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	farmers	Oxford	2 -> 3 of 7k	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	road	Oxford	connected to city idx 30	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	production	Newcastle	Housing -> Sawmill	Production 203, City 89, RoadBuild 6	31	4	1
+185	188	road	Birmingham	connected to city idx 0,22,23	Production 203, City 89, RoadBuild 6	31	4	1
+189	192	built	Eastway	Miners Guild	Production 104, Outpost 27, City 18	17	4	1
+189	192	production	Eastway	Miners Guild -> Fighters Guild (previous completed)	Production 104, Outpost 27, City 18	17	4	1
+189	192	pop	Bremen	8k -> 9k	Production 104, Outpost 27, City 18	17	4	1
+189	192	production	Bremen	Housing -> Smithy	Production 104, Outpost 27, City 18	17	4	1
+189	192	farmers	Bremen	4 -> 5 of 9k	Production 104, Outpost 27, City 18	17	4	1
+189	192	production	Oxford	Housing -> Smithy	Production 104, Outpost 27, City 18	17	4	1
+189	192	pop	Coventry	0k -> 1k	Production 104, Outpost 27, City 18	17	4	1
+189	192	production	Coventry	Housing -> Sawmill	Production 104, Outpost 27, City 18	17	4	1
+189	192	farmers	Coventry	0 -> 1 of 1k	Production 104, Outpost 27, City 18	17	4	1
+193	196	built	Banbury	Alchemists Guild	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	pop	Banbury	13k -> 14k	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	production	Banbury	Alchemists Guild -> University (previous completed)	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	farmers	Banbury	8 -> 9 of 14k	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	built	Eastway	Fighters Guild	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	pop	Eastway	11k -> 12k	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	production	Eastway	Fighters Guild -> Sages Guild (previous completed)	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	built	Bremen	Smithy	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	production	Bremen	Smithy -> Marketplace (previous completed)	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	built	Oxford	Smithy	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	production	Oxford	Smithy -> Marketplace (previous completed)	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	spell		learned True Sight	Production 195, City 29, RoadBuild 13	38	0	3
+193	196	research		Plane Shift -> Natures eye	Production 195, City 29, RoadBuild 13	38	0	3
+197	200	road	Banbury	connected to city idx 29	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	built	Eastway	Sages Guild	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	production	Eastway	Sages Guild -> Alchemists Guild (previous completed)	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	pop	Bremen	9k -> 10k	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	road	Bremen	connected to city idx 29	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	pop	Oxford	7k -> 8k	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	road	Oxford	connected to city idx 29	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	pop	Newcastle	1k -> 2k	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	road	Coventry	connected to city idx 0,22,23,30	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	pop	Birmingham	0k -> 1k	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	farmers	Birmingham	0 -> 1 of 1k	Production 56, City 18, RoadBuild 17	23	2	2
+197	200	road	Birmingham	connected to city idx 29	Production 56, City 18, RoadBuild 17	23	2	2
+201	204	built	Eastway	Alchemists Guild	Production 110, City 22, RoadBuild 19	25	0	3
+201	204	production	Eastway	Alchemists Guild -> Housing (previous completed)	Production 110, City 22, RoadBuild 19	25	0	3
+201	204	built	Bremen	Marketplace	Production 110, City 22, RoadBuild 19	25	0	3
+201	204	production	Bremen	Marketplace -> Housing (previous completed)	Production 110, City 22, RoadBuild 19	25	0	3
+201	204	built	Oxford	Marketplace	Production 110, City 22, RoadBuild 19	25	0	3
+201	204	production	Oxford	Marketplace -> Farmers Market (previous completed)	Production 110, City 22, RoadBuild 19	25	0	3
+201	204	production	Birmingham	Housing -> Sawmill	Production 110, City 22, RoadBuild 19	25	0	3
+205	208	built	Banbury	University	Production 155, City 21, RoadBuild 15	19	0	2
+205	208	replaced	Banbury	Library (by University)	Production 155, City 21, RoadBuild 15	19	0	2
+205	208	production	Banbury	University -> Mechanicians Guild (previous completed)	Production 155, City 21, RoadBuild 15	19	0	2
+205	208	pop	Eastway	12k -> 13k	Production 155, City 21, RoadBuild 15	19	0	2
+205	208	production	Eastway	Housing -> Temple	Production 155, City 21, RoadBuild 15	19	0	2
+205	208	production	Bremen	Housing -> Farmers Market	Production 155, City 21, RoadBuild 15	19	0	2
+205	208	pop	Coventry	1k -> 2k	Production 155, City 21, RoadBuild 15	19	0	2
+209	212	pop	Banbury	14k -> 15k	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	road	Banbury	connected to city idx 28	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	built	Eastway	Temple	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	replaced	Eastway	Shrine (by Temple)	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	production	Eastway	Temple -> Parthenon (previous completed)	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	pop	Bremen	10k -> 11k	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	farmers	Bremen	5 -> 6 of 11k	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	road	Bremen	connected to city idx 28	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	built	Oxford	Farmers Market	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	replaced	Oxford	Granary (by Farmers Market)	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	pop	Oxford	8k -> 9k	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	production	Oxford	Farmers Market -> Shipwrights Guild (previous completed)	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	farmers	Oxford	3 -> 4 of 9k	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	road	Oxford	connected to city idx 28	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	built	Newcastle	Sawmill	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	pop	Newcastle	2k -> 3k	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	production	Newcastle	Sawmill -> Housing (previous completed)	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	farmers	Newcastle	0 -> 1 of 3k	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	road	Newcastle	connected to city idx 0,22,23,29,30	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	road	Coventry	connected to city idx 28	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	road	Birmingham	connected to city idx 28	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	unit		+1 Sage	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+209	212	hero		hired Zaldron	Production 214, SpellCasting 97, Spellbook 71, City 38, RoadBuild 13	42	2	0
+213	216	pop	Eastway	13k -> 14k	Production 346, RoadBuild 10, City 9	20	0	0
+213	216	farmers	Eastway	3 -> 4 of 14k	Production 346, RoadBuild 10, City 9	20	0	0
+213	216	built	Bremen	Farmers Market	Production 346, RoadBuild 10, City 9	20	0	0
+213	216	replaced	Bremen	Granary (by Farmers Market)	Production 346, RoadBuild 10, City 9	20	0	0
+213	216	production	Bremen	Farmers Market -> Shrine (previous completed)	Production 346, RoadBuild 10, City 9	20	0	0
+213	216	production	Newcastle	Housing -> Foresters Guild	Production 346, RoadBuild 10, City 9	20	0	0
+213	216	pop	Birmingham	1k -> 2k	Production 346, RoadBuild 10, City 9	20	0	0
+213	216	spell		learned Cracks Call	Production 346, RoadBuild 10, City 9	20	0	0
+213	216	research		Natures eye -> Giant Spiders	Production 346, RoadBuild 10, City 9	20	0	0
+217	220	road	Banbury	connected to city idx 8	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	built	Eastway	Parthenon	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	replaced	Eastway	Temple (by Parthenon)	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	pop	Eastway	14k -> 13k	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	production	Eastway	Parthenon -> Settlers	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	road	Eastway	connected to city idx 0,22,23,28,29,30	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	pop	Bremen	11k -> 12k	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	farmers	Bremen	6 -> 7 of 12k	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	road	Bremen	connected to city idx 8	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	pop	Oxford	9k -> 10k	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	road	Oxford	connected to city idx 8	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	road	Newcastle	connected to city idx 8	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	road	Coventry	connected to city idx 8	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	road	Birmingham	connected to city idx 8	Production 83, City 67, RoadBuild 10	20	1	0
+217	220	unit		+1 Settlers	Production 83, City 67, RoadBuild 10	20	1	0
+221	224	built	Banbury	Mechanicians Guild	Production 195, City 26	22	0	2
+221	224	production	Banbury	Mechanicians Guild -> Bank (previous completed)	Production 195, City 26	22	0	2
+221	224	production	Eastway	Settlers -> Cathedral	Production 195, City 26	22	0	2
+221	224	built	Bremen	Shrine	Production 195, City 26	22	0	2
+221	224	production	Bremen	Shrine -> Temple (previous completed)	Production 195, City 26	22	0	2
+221	224	built	Oxford	Shipwrights Guild	Production 195, City 26	22	0	2
+221	224	production	Oxford	Shipwrights Guild -> Trireme	Production 195, City 26	22	0	2
+225	228	city	Myrean	founded at (23,10) pop 0k, building Housing	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	built	Banbury	Bank	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	replaced	Banbury	Marketplace (by Bank)	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	pop	Banbury	15k -> 16k	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	production	Banbury	Bank -> Housing (previous completed)	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	pop	Eastway	13k -> 14k	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	farmers	Eastway	4 -> 5 of 14k	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	pop	Bremen	12k -> 13k	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	pop	Oxford	10k -> 11k	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	pop	Coventry	2k -> 3k	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	farmers	Coventry	1 -> 2 of 3k	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	unit		+1 Trireme	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	unit		-1 Settlers	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	spell		learned Ice Bolt	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	research		Giant Spiders -> Planar Seal	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+225	228	diplomacy		the AI wizard Ariel (Peaceful Theurgist) contacted	Production 81, NpcDiplomacy 69, RoadBuild 16, City 11	25	1	6
+229	232	production	Banbury	Housing -> Parthenon	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	road	Banbury	connected to city idx 33	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	road	Eastway	connected to city idx 33	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	road	Bremen	connected to city idx 33	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	production	Oxford	Trireme -> Shrine	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	road	Oxford	connected to city idx 33	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	pop	Newcastle	3k -> 4k	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	road	Newcastle	connected to city idx 33	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	road	Coventry	connected to city idx 33	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	road	Birmingham	connected to city idx 33	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	road	Myrean	connected to city idx 0,8,22,23,28,29,30	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+229	232	unit		+1 Trireme	Production 128, NpcDiplomacy 40, City 10, RoadBuild 8	13	3	17
+233	236	built	Bremen	Temple	Spellbook 161, City 54, Production 53	12	0	23
+233	236	replaced	Bremen	Shrine (by Temple)	Spellbook 161, City 54, Production 53	12	0	23
+233	236	pop	Bremen	13k -> 14k	Spellbook 161, City 54, Production 53	12	0	23
+233	236	production	Bremen	Temple -> Library (previous completed)	Spellbook 161, City 54, Production 53	12	0	23
+233	236	farmers	Bremen	7 -> 8 of 14k	Spellbook 161, City 54, Production 53	12	0	23
+233	236	pop	Birmingham	2k -> 3k	Spellbook 161, City 54, Production 53	12	0	23
+233	236	farmers	Birmingham	1 -> 2 of 3k	Spellbook 161, City 54, Production 53	12	0	23
+233	236	unit		+1 MagicSpirit	Spellbook 161, City 54, Production 53	12	0	23
+237	240	built	Banbury	Parthenon	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	replaced	Banbury	Temple (by Parthenon)	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	production	Banbury	Parthenon -> War College (previous completed)	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	built	Eastway	Cathedral	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	replaced	Eastway	Parthenon (by Cathedral)	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	pop	Eastway	14k -> 15k	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	production	Eastway	Cathedral -> Slingers	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	farmers	Eastway	5 -> 14 of 15k	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	built	Bremen	Library	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	production	Bremen	Library -> Miners Guild (previous completed)	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	built	Oxford	Barracks	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	built	Oxford	Shrine	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	pop	Oxford	11k -> 12k	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	production	Oxford	Shrine -> Housing (previous completed)	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	farmers	Oxford	4 -> 5 of 12k	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	pop	Myrean	0k -> 1k	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	farmers	Myrean	0 -> 1 of 1k	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	spell		learned Dispel Evil	Production 552, City 75, EnemyCity 48	48	1	30
+237	240	research		Planar Seal -> Unicorns	Production 552, City 75, EnemyCity 48	48	1	30
+241	244	pop	Banbury	16k -> 17k	Production 112, City 33, Advisor 17	18	5	38
+241	244	farmers	Banbury	9 -> 10 of 17k	Production 112, City 33, Advisor 17	18	5	38
+241	244	pop	Bremen	14k -> 15k	Production 112, City 33, Advisor 17	18	5	38
+241	244	built	Oxford	Library	Production 112, City 33, Advisor 17	18	5	38
+241	244	unit		+1 Slingers	Production 112, City 33, Advisor 17	18	5	38
+241	244	lairs		intact 91 -> 90 (any wizard)	Production 112, City 33, Advisor 17	18	5	38
+245	248	built	Banbury	War College	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	replaced	Banbury	Armorers Guild (by War College)	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	production	Banbury	War College -> Oracle (previous completed)	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	pop	Oxford	12k -> 13k	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	production	Oxford	Housing -> Armory	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	built	Newcastle	Foresters Guild	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	production	Newcastle	Foresters Guild -> Housing (previous completed)	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	built	Coventry	Sawmill	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	pop	Coventry	3k -> 4k	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	production	Coventry	Sawmill -> Housing (previous completed)	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	pop	Myrean	1k -> 2k	Production 188, EnemyCity 92, City 44	18	3	40
+245	248	lairs		intact 90 -> 89 (any wizard)	Production 188, EnemyCity 92, City 44	18	3	40
+249	252	pop	Eastway	15k -> 16k	Production 54, City 16	8	5	38
+249	252	built	Oxford	Armory	Production 54, City 16	8	5	38
+249	252	replaced	Oxford	Barracks (by Armory)	Production 54, City 16	8	5	38
+249	252	production	Oxford	Armory -> Stable (previous completed)	Production 54, City 16	8	5	38
+249	252	pop	Newcastle	4k -> 5k	Production 54, City 16	8	5	38
+249	252	production	Newcastle	Housing -> Builders Hall	Production 54, City 16	8	5	38
+249	252	production	Coventry	Housing -> Builders Hall	Production 54, City 16	8	5	38
+249	252	unit		+1 Slingers	Production 54, City 16	8	5	38
+249	252	spell		learned Planar Seal	Production 54, City 16	8	5	38
+249	252	research		Unicorns -> Raise Dead	Production 54, City 16	8	5	38
+253	256	built	Banbury	Oracle	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	production	Banbury	Oracle -> Housing (previous completed)	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	built	Bremen	Miners Guild	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	pop	Bremen	15k -> 16k	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	production	Bremen	Miners Guild -> Barracks (previous completed)	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	farmers	Bremen	8 -> 9 of 16k	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	built	Oxford	Stable	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	production	Oxford	Stable -> Sages Guild (previous completed)	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	built	Newcastle	Builders Hall	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	production	Newcastle	Builders Hall -> Housing (previous completed)	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	pop	Birmingham	3k -> 4k	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	unit		+1 Slingers	Production 221, EnemyCity 95, City 44	32	26	26
+253	256	lairs		intact 89 -> 88 (any wizard)	Production 221, EnemyCity 95, City 44	32	26	26
+257	260	production	Banbury	Housing -> Cathedral	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	built	Bremen	Barracks	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	production	Bremen	Barracks -> Stable (previous completed)	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	built	Oxford	Sages Guild	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	pop	Oxford	13k -> 14k	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	production	Oxford	Sages Guild -> Temple (previous completed)	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	farmers	Oxford	5 -> 6 of 14k	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	production	Newcastle	Housing -> Granary	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	built	Birmingham	Sawmill	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	production	Birmingham	Sawmill -> Builders Hall (previous completed)	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	pop	Myrean	2k -> 3k	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	unit		+1 Slingers	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+257	260	diplomacy		the AI wizard Oberic (Peaceful Theurgist) contacted	Production 155, NpcDiplomacy 57, City 39, EnemyCity 19	35	13	8
+261	264	pop	Eastway	16k -> 17k	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	farmers	Eastway	14 -> 15 of 17k	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	built	Bremen	Stable	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	pop	Bremen	16k -> 17k	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	production	Bremen	Stable -> Animists Guild (previous completed)	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	built	Newcastle	Granary	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	production	Newcastle	Granary -> Smithy (previous completed)	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	built	Coventry	Builders Hall	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	production	Coventry	Builders Hall -> Granary (previous completed)	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	unit		+1 Dervish	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	unit		+1 Slingers	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	hero		hired B'Shan	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	spell		learned Plane Shift	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	spell		learned Summoning Circle	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+261	264	staves		mana/research/skill 30/20/50 -> 0/0/100	Magic 360, Diplomacy 320, Production 153, Mirror 58, City 40	71	7	31
+265	268	pop	Oxford	14k -> 15k	NpcDiplomacy 47, Production 33, City 12	6	0	33
+265	268	built	Newcastle	Smithy	NpcDiplomacy 47, Production 33, City 12	6	0	33
+265	268	pop	Newcastle	5k -> 6k	NpcDiplomacy 47, Production 33, City 12	6	0	33
+265	268	production	Newcastle	Smithy -> Marketplace (previous completed)	NpcDiplomacy 47, Production 33, City 12	6	0	33
+265	268	unit		-1 Spearmen	NpcDiplomacy 47, Production 33, City 12	6	0	33
+265	268	unit		-1 Swordsmen	NpcDiplomacy 47, Production 33, City 12	6	0	33
+265	268	spell		learned Unicorns	NpcDiplomacy 47, Production 33, City 12	6	0	33
+265	268	research		Raise Dead -> Prosperity	NpcDiplomacy 47, Production 33, City 12	6	0	33
+269	272	built	Banbury	Cathedral	Production 433, Surveyor 143, City 78	40	3	38
+269	272	replaced	Banbury	Parthenon (by Cathedral)	Production 433, Surveyor 143, City 78	40	3	38
+269	272	production	Banbury	Cathedral -> Wizards Guild (previous completed)	Production 433, Surveyor 143, City 78	40	3	38
+269	272	built	Bremen	Animists Guild	Production 433, Surveyor 143, City 78	40	3	38
+269	272	production	Bremen	Animists Guild -> Housing (previous completed)	Production 433, Surveyor 143, City 78	40	3	38
+269	272	built	Oxford	Temple	Production 433, Surveyor 143, City 78	40	3	38
+269	272	replaced	Oxford	Shrine (by Temple)	Production 433, Surveyor 143, City 78	40	3	38
+269	272	production	Oxford	Temple -> Animists Guild (previous completed)	Production 433, Surveyor 143, City 78	40	3	38
+269	272	built	Newcastle	Marketplace	Production 433, Surveyor 143, City 78	40	3	38
+269	272	production	Newcastle	Marketplace -> Housing (previous completed)	Production 433, Surveyor 143, City 78	40	3	38
+269	272	pop	Coventry	4k -> 5k	Production 433, Surveyor 143, City 78	40	3	38
+269	272	farmers	Coventry	2 -> 3 of 5k	Production 433, Surveyor 143, City 78	40	3	38
+269	272	built	Birmingham	Builders Hall	Production 433, Surveyor 143, City 78	40	3	38
+269	272	production	Birmingham	Builders Hall -> Housing (previous completed)	Production 433, Surveyor 143, City 78	40	3	38
+269	272	pop	Myrean	3k -> 4k	Production 433, Surveyor 143, City 78	40	3	38
+269	272	farmers	Myrean	1 -> 2 of 4k	Production 433, Surveyor 143, City 78	40	3	38
+269	272	unit		+1 Slingers	Production 433, Surveyor 143, City 78	40	3	38
+273	276	built	Bremen	Armory	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	replaced	Bremen	Barracks (by Armory)	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	pop	Bremen	17k -> 18k	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	production	Bremen	Housing -> Fighters Guild	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	production	Newcastle	Housing -> Farmers Market	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	built	Coventry	Granary	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	production	Coventry	Granary -> Foresters Guild (previous completed)	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	production	Birmingham	Housing -> Granary	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	unit		+1 Slingers	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+273	276	lairs		intact 88 -> 86 (any wizard)	Production 205, Surveyor 114, City 99, Advisor 1	23	28	41
+277	280	pop	Eastway	17k -> 18k	Production 108, City 22	8	1	30
+277	280	pop	Oxford	15k -> 16k	Production 108, City 22	8	1	30
+277	280	farmers	Oxford	6 -> 7 of 16k	Production 108, City 22	8	1	30
+277	280	built	Newcastle	Farmers Market	Production 108, City 22	8	1	30
+277	280	replaced	Newcastle	Granary (by Farmers Market)	Production 108, City 22	8	1	30
+277	280	pop	Newcastle	6k -> 7k	Production 108, City 22	8	1	30
+277	280	production	Newcastle	Farmers Market -> Miners Guild (previous completed)	Production 108, City 22	8	1	30
+277	280	pop	Birmingham	4k -> 5k	Production 108, City 22	8	1	30
+277	280	farmers	Birmingham	2 -> 3 of 5k	Production 108, City 22	8	1	30
+277	280	unit		+1 Slingers	Production 108, City 22	8	1	30
+281	284	built	Bremen	Fighters Guild	Production 278, City 45	23	10	17
+281	284	pop	Bremen	18k -> 19k	Production 278, City 45	23	10	17
+281	284	production	Bremen	Fighters Guild -> Armorers Guild (previous completed)	Production 278, City 45	23	10	17
+281	284	built	Oxford	Animists Guild	Production 278, City 45	23	10	17
+281	284	production	Oxford	Animists Guild -> Ship Yard (previous completed)	Production 278, City 45	23	10	17
+281	284	built	Birmingham	Granary	Production 278, City 45	23	10	17
+281	284	production	Birmingham	Granary -> Housing (previous completed)	Production 278, City 45	23	10	17
+281	284	unit		+1 Slingers	Production 278, City 45	23	10	17
+285	288	pop	Coventry	5k -> 6k	NpcDiplomacy 60	3	0	26
+285	288	production	Birmingham	Housing -> Foresters Guild	NpcDiplomacy 60	3	0	26
+285	288	pop	Myrean	4k -> 5k	NpcDiplomacy 60	3	0	26
+285	288	diplomacy		the AI wizard Raven (Aggressive Expansionist) contacted	NpcDiplomacy 60	3	0	26
+289	292	built	Banbury	Wizards Guild	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	replaced	Banbury	Alchemists Guild (by Wizards Guild)	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	production	Banbury	Wizards Guild -> Magicians	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	pop	Eastway	18k -> 19k	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	built	Bremen	Armorers Guild	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	replaced	Bremen	Fighters Guild (by Armorers Guild)	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	production	Bremen	Armorers Guild -> Cavalry	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	built	Oxford	Ship Yard	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	replaced	Oxford	Shipwrights Guild (by Ship Yard)	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	pop	Oxford	16k -> 17k	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	production	Oxford	Ship Yard -> Maritime Guild (previous completed)	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	pop	Newcastle	7k -> 8k	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	farmers	Newcastle	1 -> 2 of 8k	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	unit		+1 Slingers	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	unit		+1 Cavalry	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	unit		+1 Magicians	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	diplomacy		the AI wizard Raven (Aggressive Expansionist) treaty 0 -> 3	Production 693, City 140, NpcDiplomacy 51	57	16	43
+289	292	diplomacy		the AI wizard Raven (Aggressive Expansionist) relations 20 -> -99	Production 693, City 140, NpcDiplomacy 51	57	16	43
+293	296	pop	Bremen	19k -> 20k	City 31	31	16	40
+293	296	farmers	Bremen	9 -> 10 of 20k	City 31	31	16	40
+293	296	pop	Birmingham	5k -> 6k	City 31	31	16	40
+293	296	unit		+1 Slingers	City 31	31	16	40
+293	296	unit		+2 Cavalry	City 31	31	16	40
+293	296	unit		+1 Magicians	City 31	31	16	40
+293	296	spell		learned Righteousness	City 31	31	16	40
+293	296	research		Prosperity -> Inspirations	City 31	31	16	40
+297	300	built	Newcastle	Miners Guild	Combat 576, Production 360, City 103, Spellbook 87	50	16	29
+297	300	pop	Newcastle	8k -> 9k	Combat 576, Production 360, City 103, Spellbook 87	50	16	29
+297	300	production	Newcastle	Miners Guild -> Shrine (previous completed)	Combat 576, Production 360, City 103, Spellbook 87	50	16	29
+297	300	pop	Myrean	5k -> 6k	Combat 576, Production 360, City 103, Spellbook 87	50	16	29
+297	300	unit		+1 Slingers	Combat 576, Production 360, City 103, Spellbook 87	50	16	29
+297	300	unit		+2 Cavalry	Combat 576, Production 360, City 103, Spellbook 87	50	16	29
+297	300	unit		+1 Magicians	Combat 576, Production 360, City 103, Spellbook 87	50	16	29
+301	304	pop	Oxford	17k -> 18k	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	built	Newcastle	Shrine	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	production	Newcastle	Shrine -> Library (previous completed)	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	pop	Coventry	6k -> 7k	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	farmers	Coventry	3 -> 4 of 7k	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	unit		+1 Slingers	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	unit		+2 Cavalry	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	unit		+2 Magicians	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	casting		Guardian Spirit (0 left)	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	fame		1 -> 2	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+301	304	lairs		intact 86 -> 85 (any wizard)	Combat 279, Production 63, Spellbook 24, City 11	39	5	22
+305	308	pop	Eastway	19k -> 20k	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	farmers	Eastway	15 -> 16 of 20k	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	pop	Bremen	20k -> 21k	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	production	Bremen	Cavalry -> Sages Guild	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	built	Oxford	Maritime Guild	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	replaced	Oxford	Ship Yard (by Maritime Guild)	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	production	Oxford	Maritime Guild -> University (previous completed)	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	built	Newcastle	Library	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	production	Newcastle	Library -> Stable (previous completed)	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	unit		+1 Slingers	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	unit		+1 Cavalry	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	unit		+1 Magicians	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+305	308	lairs		intact 85 -> 83 (any wizard)	Production 227, Combat 157, City 68, Spellbook 18	47	6	36
+309	312	built	Bremen	Sages Guild	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	production	Bremen	Sages Guild -> University (previous completed)	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	built	Newcastle	Stable	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	pop	Newcastle	9k -> 10k	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	production	Newcastle	Stable -> Temple (previous completed)	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	built	Coventry	Foresters Guild	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	production	Coventry	Foresters Guild -> Smithy (previous completed)	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	unit		+1 Slingers	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	unit		-1 Cavalry	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	unit		+1 Magicians	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	unit		+1 GuardianSpirit	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	spell		learned Natures eye	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+309	312	lairs		intact 83 -> 81 (any wizard)	Combat 447, Production 199, City 70, Spellbook 15	47	12	29
+313	316	production	Banbury	Magicians -> Trade Goods	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	farmers	Banbury	10 -> 17 of 17k	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	built	Bremen	University	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	replaced	Bremen	Library (by University)	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	production	Bremen	University -> Housing (previous completed)	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	built	Oxford	University	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	replaced	Oxford	Library (by University)	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	pop	Oxford	18k -> 19k	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	production	Oxford	University -> Alchemists Guild (previous completed)	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	farmers	Oxford	7 -> 4 of 19k	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	farmers	Newcastle	2 -> 1 of 10k	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	built	Coventry	Smithy	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	production	Coventry	Smithy -> Housing (previous completed)	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	farmers	Coventry	4 -> 2 of 7k	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	pop	Birmingham	6k -> 7k	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	unit		+1 Slingers	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	unit		+1 Magicians	Production 283, City 215, NpcDiplomacy 61	49	29	27
+313	316	unit		-1 GuardianSpirit	Production 283, City 215, NpcDiplomacy 61	49	29	27
+317	320	pop	Bremen	21k -> 22k	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	production	Bremen	Housing -> Bank	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	built	Newcastle	Temple	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	replaced	Newcastle	Shrine (by Temple)	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	pop	Newcastle	10k -> 11k	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	production	Newcastle	Temple -> Animists Guild (previous completed)	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	production	Coventry	Housing -> Marketplace	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	built	Birmingham	Foresters Guild	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	production	Birmingham	Foresters Guild -> Smithy (previous completed)	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	pop	Myrean	6k -> 7k	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	farmers	Myrean	2 -> 3 of 7k	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	unit		+1 GuardianSpirit	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	spell		learned No spell	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	spell		learned Wall of Stone	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	spell		learned Endurance	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	spell		learned Dispel Magic	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	spell		learned Disenchant Area	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	diplomacy		the AI wizard Raven (Aggressive Expansionist) treaty 3 -> 0	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	diplomacy		the AI wizard Raven (Aggressive Expansionist) relations -99 -> -57	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	diplomacy		the AI wizard Freya (Aggressive Militarist) contacted	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+317	320	diplomacy		the AI wizard Oberic (Peaceful Theurgist) relations 10 -> -6	Diplomacy 542, Combat 148, Production 105, Magic 80, City 42, NpcDiplomacy 20, Spellbook 14	116	19	33
+321	324	pop	Eastway	20k -> 21k	Production 148, Combat 90, City 90	77	12	24
+321	324	built	Bremen	Bank	Production 148, Combat 90, City 90	77	12	24
+321	324	replaced	Bremen	Marketplace (by Bank)	Production 148, Combat 90, City 90	77	12	24
+321	324	production	Bremen	Bank -> Mechanicians Guild (previous completed)	Production 148, Combat 90, City 90	77	12	24
+321	324	built	Oxford	Alchemists Guild	Production 148, Combat 90, City 90	77	12	24
+321	324	production	Oxford	Alchemists Guild -> Bank (previous completed)	Production 148, Combat 90, City 90	77	12	24
+321	324	built	Coventry	Marketplace	Production 148, Combat 90, City 90	77	12	24
+321	324	pop	Coventry	7k -> 8k	Production 148, Combat 90, City 90	77	12	24
+321	324	production	Coventry	Marketplace -> Housing (previous completed)	Production 148, Combat 90, City 90	77	12	24
+321	324	built	Birmingham	Smithy	Production 148, Combat 90, City 90	77	12	24
+321	324	production	Birmingham	Smithy -> Housing (previous completed)	Production 148, Combat 90, City 90	77	12	24
+321	324	unit		+1 Slingers	Production 148, Combat 90, City 90	77	12	24
+321	324	unit		-1 GuardianSpirit	Production 148, Combat 90, City 90	77	12	24
+325	328	built	Oxford	Bank	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	replaced	Oxford	Marketplace (by Bank)	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	pop	Oxford	19k -> 20k	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	production	Oxford	Bank -> Housing (previous completed)	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	built	Newcastle	Animists Guild	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	built	Newcastle	Shipwrights Guild	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	production	Newcastle	Animists Guild -> Housing (previous completed)	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	production	Coventry	Housing -> Farmers Market	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	production	Birmingham	Housing -> Marketplace	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	unit		+1 Slingers	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	unit		+1 GuardianSpirit	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	spell		learned High Prayer	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	research		Inspirations -> Transmute	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+325	328	lairs		intact 81 -> 80 (any wizard)	EnemyCity 418, Combat 281, Production 138, City 88, Spellbook 13	60	30	29
+329	332	road	Banbury	connected to city idx 21,27,32	Production 61, City 20	26	20	16
+329	332	road	Eastway	connected to city idx 21,27,32	Production 61, City 20	26	20	16
+329	332	pop	Bremen	22k -> 23k	Production 61, City 20	26	20	16
+329	332	farmers	Bremen	10 -> 11 of 23k	Production 61, City 20	26	20	16
+329	332	road	Bremen	connected to city idx 22,27,32	Production 61, City 20	26	20	16
+329	332	production	Oxford	Housing -> Merchants Guild	Production 61, City 20	26	20	16
+329	332	road	Oxford	connected to city idx 21,27,32	Production 61, City 20	26	20	16
+329	332	pop	Newcastle	11k -> 12k	Production 61, City 20	26	20	16
+329	332	production	Newcastle	Housing -> Ship Yard	Production 61, City 20	26	20	16
+329	332	road	Newcastle	connected to city idx 21,28,32	Production 61, City 20	26	20	16
+329	332	built	Coventry	Farmers Market	Production 61, City 20	26	20	16
+329	332	replaced	Coventry	Granary (by Farmers Market)	Production 61, City 20	26	20	16
+329	332	production	Coventry	Farmers Market -> Miners Guild (previous completed)	Production 61, City 20	26	20	16
+329	332	road	Coventry	connected to city idx 21,27,29,32	Production 61, City 20	26	20	16
+329	332	pop	Birmingham	7k -> 8k	Production 61, City 20	26	20	16
+329	332	road	Birmingham	connected to city idx 21,27,32	Production 61, City 20	26	20	16
+329	332	road	Myrean	connected to city idx 21,27	Production 61, City 20	26	20	16
+329	332	unit		+1 Slingers	Production 61, City 20	26	20	16
+329	332	unit		-1 GuardianSpirit	Production 61, City 20	26	20	16
+329	332	lairs		intact 80 -> 79 (any wizard)	Production 61, City 20	26	20	16

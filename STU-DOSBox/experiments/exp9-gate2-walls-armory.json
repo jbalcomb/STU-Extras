@@ -1,0 +1,41 @@
+{
+  "_comment": "Experiment 9 (2026-12-03): exp8 capital falls split 23 full-garrison beaten / 15 thin (<=2) picked off; the thin ones under the gold gate were the gate's 'falling' clause holding the garrison at 1 for 30 turns. control = exp8 gold-gate. gate2: gate closes on falling gold only below 2*MIN and a city under 2 units builds a Unit regardless. gate2-nowalls: no CityWalls (walls triple the raid rate, no auto-resolve benefit). gate2-armory: Armory after Barracks so the strong pick can reach Halberdiers (tier 5).",
+  "control": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "5",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing"
+  },
+  "gate2": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "5",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing"
+  },
+  "gate2-nowalls": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "5",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing"
+  },
+  "gate2-armory": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "5",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "2",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing"
+  }
+}

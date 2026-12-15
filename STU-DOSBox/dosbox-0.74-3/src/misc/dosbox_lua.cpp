@@ -36,6 +36,7 @@
  *          Saves guest RAM + cpu_regs + Segs + lazy flags + FPU. Does NOT
  *          save device state (VGA memory, PIC queue, timers, DOS handles).
  *          Requires core=normal. See the block comment above the impl.
+ *          (CLAUDE 2026-12-09: core=dynamic works too; the restore flushes its cache.)
  *    -- Python bridge: localhost TCP, newline-delimited text (milestone 3) --
  *      dosbox.bridge_listen(port [, accept_timeout_s])  server; waits for agent
  *      dosbox.bridge_send(line)              -> bool   (send one observation)
@@ -65,7 +66,16 @@
 #include "mouse.h"     /* Mouse_ButtonPressed/Released, CursorMoved    */
 #include "paging.h"    /* PAGING_ClearTLB (post-restore safety)        */
 #include "fpu.h"       /* FPU_rec fpu -- rides along in a snapshot     */
+#include "hardware.h"  /* CaptureState, CAPTURE_IMAGE -- dosbox.screenshot()   */  /* CLAUDE */
 #include "../cpu/lazyflags.h"  /* LazyFlags lflags -- must ride along  */
+
+/* CLAUDE 2026-12-09 */ /* dynamic-core cache flush after a raw RAM restore (core_dynrec.cpp / core_dyn_x86.cpp) */
+#if (C_DYNREC)
+void CPU_Core_Dynrec_Cache_Reset(void);
+#endif
+#if (C_DYNAMIC_X86)
+void CPU_Core_Dyn_X86_Cache_Reset(void);
+#endif
 
 extern "C" {
 #include "lua.h"
@@ -107,9 +117,13 @@ extern "C" {
 
 static lua_State *lua_ctx        = NULL;
 static int        frame_cb_ref   = LUA_NOREF;  /* registry ref to on_frame fn */
+static bool       lua_exit_requested = false;   /* CLAUDE: set by dosbox.exit() */
+extern void DOSBOX_SetFastForward(bool on);     /* CLAUDE: src/dosbox.cpp */
 static bool       frame_scheduled = false;
 
-#define LUA_FRAME_INTERVAL_MS  100.0f          /* ~10 Hz observation tick */
+/* #define LUA_FRAME_INTERVAL_MS  100.0f */    /* ~10 Hz observation tick -- CLAUDE 2026-12-09: a runtime value now, below */
+/* CLAUDE 2026-12-09 */ static float lua_frame_interval_ms = 100.0f;   /* emulated ms per on_frame tick: DOSBOX_LUA_TICK_MS (1..1000, default 100) */
+#define LUA_FRAME_INTERVAL_MS  lua_frame_interval_ms
 
 /* -------------------------------------------------------------------- *
  *  Input capture -- taps on DOSBox's real input path (KEYBOARD_AddKey /
@@ -624,6 +638,9 @@ static int l_poll_input(lua_State *L) {
  *
  *  Use core=normal.  Dynamic cores cache translated blocks and a raw memory
  *  restore bypasses the write handlers that would invalidate them.
+ *  CLAUDE 2026-12-09: no longer required -- state_restore() now flushes the
+ *  dynamic core's translation cache (CPU_Core_Dynrec_Cache_Reset), so the gym
+ *  runs on core=dynamic (~7x the normal core per emulated ms).
  * -------------------------------------------------------------------- */
 #define LUA_STATE_SLOTS 4
 
@@ -674,6 +691,12 @@ static bool state_restore(const lua_state_slot &s) {
 	fpu      = s.fpustate;
 #endif
 	PAGING_ClearTLB();
+#if (C_DYNREC)
+	CPU_Core_Dynrec_Cache_Reset();     /* CLAUDE 2026-12-09 */ /* the memcpy above bypassed the code-page write handlers */
+#endif
+#if (C_DYNAMIC_X86)
+	CPU_Core_Dyn_X86_Cache_Reset();    /* CLAUDE 2026-12-09 */
+#endif
 	return true;
 }
 
@@ -799,6 +822,35 @@ static int l_current_screen(lua_State *L) {
 	return 2;
 }
 
+/* CLAUDE: dosbox.screenshot() -- arm DOSBox's own screen capture (the Ctrl-F5 path:
+ * CaptureState |= CAPTURE_IMAGE) so the next rendered frame is written as a PNG into
+ * the [dosbox] captures directory, named <exe>_NNN.png by DOSBox. No arguments, no
+ * return value. Lets a script record what is on screen (e.g. an unrecognised dialog)
+ * without a window. Powered by Claude. */
+static int l_screenshot(lua_State *L) {
+	(void)L;
+	CaptureState |= CAPTURE_IMAGE;
+	return 0;
+}
+
+/* CLAUDE: dosbox.fast_forward(bool) -- DOSBox's own Fast Forward (the Alt+F12 speedlock).
+ * With true the emulated tick clock stops waiting for real time, so the game runs as
+ * fast as the host allows; use a fixed [cpu] cycles value (with cycles=max DOSBox drops
+ * to a third of the auto value). Powered by Claude. */
+static int l_fast_forward(lua_State *L) {
+	DOSBOX_SetFastForward(lua_toboolean(L, 1) ? true : false);
+	return 0;
+}
+
+/* CLAUDE: dosbox.exit() -- shut DOSBox down cleanly once this frame callback returns:
+ * the frame event then throws the same exception as the mapper kill switch, which
+ * main() catches and shuts the sections down. Powered by Claude. */
+static int l_exit(lua_State *L) {
+	(void)L;
+	lua_exit_requested = true;
+	return 0;
+}
+
 static const luaL_Reg dosbox_lib[] = {
 	{ "readb",        l_readb },
 	{ "readw",        l_readw },
@@ -823,6 +875,9 @@ static const luaL_Reg dosbox_lib[] = {
 	{ "poll_input",      l_poll_input },
 	{ "track_screen",    l_track_screen },
 	{ "current_screen",  l_current_screen },
+	{ "screenshot",      l_screenshot },      /* CLAUDE */
+	{ "fast_forward",    l_fast_forward },    /* CLAUDE */
+	{ "exit",            l_exit },            /* CLAUDE */
 	{ "save_state",      l_save_state },
 	{ "load_state",      l_load_state },
 	{ "save_state_file", l_save_state_file },
@@ -840,6 +895,7 @@ static const luaL_Reg dosbox_lib[] = {
 static void register_api(lua_State *L) {
 	lua_newtable(L);
 	luaL_setfuncs(L, dosbox_lib, 0);   /* Lua 5.2+: fill table on top of stack */
+	lua_pushnumber(L, lua_frame_interval_ms); lua_setfield(L, -2, "tick_ms");   /* CLAUDE 2026-12-09 */ /* scripts scale tick counts by it */
 	lua_setglobal(L, "dosbox");
 }
 
@@ -854,6 +910,10 @@ static void LUA_FrameEvent(Bitu /*val*/) {
 			LUA_LOG("on_frame error: %s", lua_tostring(lua_ctx, -1));
 			lua_pop(lua_ctx, 1);
 		}
+	}
+	if (lua_exit_requested) {          /* CLAUDE: dosbox.exit() -- unwind like the mapper kill switch */
+		LUA_LOG("exit requested by script");
+		throw 1;
 	}
 	if (lua_ctx) {                     /* re-arm for the next tick */
 		frame_scheduled = true;
@@ -898,6 +958,16 @@ void LUA_Init(Section *sec) {
 	 * the environment to keep it on (matchup + Lua hybrid). */
 	if (!getenv("OG_TRACE_HEAVY"))
 		OG_LUA_HeavyTrace(0);
+
+	/* CLAUDE 2026-12-09 */ /* DOSBOX_LUA_TICK_MS: the observation tick in emulated ms (default 100). A gym with a 20 ms tick
+	 * sees the game's reaction to a press five times sooner; og-autopilot.lua counts ticks and keeps the default. */
+	{
+		const char *t = getenv("DOSBOX_LUA_TICK_MS");
+		float ms = t ? (float)atof(t) : 100.0f;
+		if (!(ms >= 1.0f && ms <= 1000.0f)) ms = 100.0f;
+		lua_frame_interval_ms = ms;
+		LUA_LOG("observation tick %.1f ms (emulated)", (double)ms);
+	}
 
 	lua_ctx = luaL_newstate();
 	if (!lua_ctx) {

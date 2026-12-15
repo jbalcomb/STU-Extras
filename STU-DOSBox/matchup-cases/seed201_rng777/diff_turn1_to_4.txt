@@ -1,0 +1,54 @@
+turn   1: 3 real differing fields (36 ignored as uninitialised/unused), 39 bytes
+    by group: player[].gold_reserve x1, player[].mana_reserve x1, city[].gold_units x1
+    player[1].gold_reserve                       OG 147          DeMoM 149
+    player[2].mana_reserve                       OG 43           DeMoM 42
+    city[1].gold_units                           OG 13           DeMoM 15
+turn   2: 4 real differing fields (36 ignored as uninitialised/unused), 40 bytes
+    by group: player[].gold_reserve x1, player[].skill_left x1, player[].mana_reserve x1, city[].gold_units x1
+    player[1].gold_reserve                       OG 162          DeMoM 166
+    player[2].skill_left                         OG 10           DeMoM 20
+    player[2].mana_reserve                       OG 19           DeMoM 17
+    city[12].gold_units                          OG 9            DeMoM 10
+turn   3: 5 real differing fields (36 ignored as uninitialised/unused), 41 bytes
+    by group: player[].gold_reserve x1, player[].casting_cost_remaining x1, player[].mana_reserve x1, player[].astr x1, player[].historian[] x1
+    player[1].gold_reserve                       OG 161          DeMoM 165
+    player[2].casting_cost_remaining             OG 20           DeMoM 10
+    player[2].mana_reserve                       OG 14           DeMoM 1
+    player[2].astr.army_strength                 OG 0            DeMoM 1
+    player[2].historian[2]                       OG 1            DeMoM 2
+turn   4: 34 real differing fields (36 ignored as uninitialised/unused), 70 bytes
+    by group: city[].gold_units x8, city[].production_units x6, unit[].moves2 x4, unit[].finished x3, player[].historian[] x2, city[].farmer_count x2, city[].food_units x2, unit[].status x2
+    player[1].gold_reserve                       OG 165          DeMoM 169
+    player[2].casting_cost_remaining             OG 1            DeMoM 5
+    player[2].astr.army_strength                 OG 0            DeMoM 1
+    player[2].historian[2]                       OG 1            DeMoM 2
+    player[2].historian[3]                       OG 1            DeMoM 2
+    city[3].production_units                     OG 7            DeMoM 3
+    city[3].gold_units                           OG 6            DeMoM 4
+    city[5].farmer_count                         OG 2            DeMoM 1
+    city[5].gold_units                           OG 2            DeMoM 1
+    city[5].food_units                           OG 4            DeMoM 2
+    city[6].production_units                     OG 3            DeMoM 1
+    city[6].gold_units                           OG 3            DeMoM 2
+    city[7].farmer_count                         OG 2            DeMoM 1
+    city[7].gold_units                           OG 2            DeMoM 1
+    city[7].food_units                           OG 4            DeMoM 2
+    city[8].production_units                     OG 3            DeMoM 1
+    city[8].gold_units                           OG 3            DeMoM 2
+    city[11].production_units                    OG 3            DeMoM 1
+    city[11].gold_units                          OG 3            DeMoM 2
+    city[12].production_units                    OG 3            DeMoM 1
+    city[12].gold_units                          OG 8            DeMoM 7
+    city[16].production_units                    OG 5            DeMoM 1
+    city[16].gold_units                          OG 6            DeMoM 4
+    unit[0].finished                             OG 1            DeMoM 0
+    unit[0].moves2                               OG 0            DeMoM 2
+    unit[0].status                               OG 4            DeMoM 0
+    unit[0].draw_priority                        OG 1            DeMoM 0
+    unit[5].finished                             OG 1            DeMoM 0
+    unit[5].moves2                               OG 0            DeMoM 2
+    unit[5].status                               OG 4            DeMoM 0
+    unit[5].draw_priority                        OG 3            DeMoM 0
+    unit[26].moves2                              OG 1            DeMoM 2
+    unit[27].finished                            OG 1            DeMoM 0
+    unit[27].moves2                              OG 0            DeMoM 2

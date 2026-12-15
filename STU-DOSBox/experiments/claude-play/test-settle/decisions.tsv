@@ -1,0 +1,107 @@
+step	turn	screen	command	action	note
+0	0	Overland	key enter	key:enter	
+1	0	Overland	noop	noop	
+2	0	Overland	noop	noop	
+3	0	Overland	noop	noop	
+4	0	Overland	press Spells	field:6	
+5	0	Spellbook	key esc	key:esc	
+6	0	Overland	press Spells	field:6	
+7	0	Spellbook	key esc	key:esc	
+8	0	Overland	press Spells	field:6	
+9	0	Spellbook	key esc	key:esc	
+10	0	Overland	press Spells	field:6	
+11	0	Spellbook	key esc	key:esc	
+12	0	Overland	press Spells	field:6	
+13	0	Spellbook	key esc	key:esc	
+14	0	Overland	press Spells	field:6	
+15	0	Spellbook	key esc	key:esc	
+16	0	Overland	press Spells	field:6	
+17	0	Spellbook	key esc	key:esc	
+18	0	Overland	press Spells	field:6	
+19	0	Spellbook	key esc	key:esc	
+20	0	Overland	press Spells	field:6	
+21	0	Spellbook	key esc	key:esc	
+22	0	Overland	press Spells	field:6	
+23	0	Spellbook	key esc	key:esc	
+24	0	Overland	press Spells	field:6	
+25	0	Spellbook	key esc	key:esc	
+26	0	Overland	press Spells	field:6	
+27	0	Spellbook	key esc	key:esc	
+28	0	Overland	press Spells	field:6	
+29	0	Spellbook	key esc	key:esc	
+30	0	Overland	press Spells	field:6	
+31	0	Spellbook	key esc	key:esc	
+32	0	Overland	press Spells	field:6	
+33	0	Spellbook	key esc	key:esc	
+34	0	Overland	press Spells	field:6	
+35	0	Spellbook	key esc	key:esc	
+36	0	Overland	press Spells	field:6	
+37	0	Spellbook	key esc	key:esc	
+38	0	Overland	press Spells	field:6	
+39	0	Spellbook	key esc	key:esc	
+40	0	Overland	press Spells	field:6	
+41	0	Spellbook	key esc	key:esc	
+42	0	Overland	press Spells	field:6	
+43	0	Spellbook	key esc	key:esc	
+44	0	Overland	press Spells	field:6	
+45	0	Spellbook	key esc	key:esc	
+46	0	Overland	press Spells	field:6	
+47	0	Spellbook	key esc	key:esc	
+48	0	Overland	press Spells	field:6	
+49	0	Spellbook	key esc	key:esc	
+50	0	Overland	press Spells	field:6	
+51	0	Spellbook	key esc	key:esc	
+52	0	Overland	press Spells	field:6	
+53	0	Spellbook	key esc	key:esc	
+54	0	Overland	press Spells	field:6	
+55	0	Spellbook	key esc	key:esc	
+56	0	Overland	press Spells	field:6	
+57	0	Spellbook	key esc	key:esc	
+58	0	Overland	press Spells	field:6	
+59	0	Spellbook	key esc	key:esc	
+60	0	Overland	press Spells	field:6	
+61	0	Spellbook	key esc	key:esc	
+62	0	Overland	press Spells	field:6	
+63	0	Spellbook	key esc	key:esc	
+64	0	Overland	press Slot2	field:2	
+65	0	Overland	patrol	field:13	
+66	0	Overland	noop	noop	
+67	0	Overland	patrol	field:13	
+68	0	Overland	city 6,5	rmcell:6,5	
+69	0	City	press 1	field:1	
+70	0	Overland	press Slot2	field:2	
+71	0	Overland	patrol	field:13	
+72	0	Overland	city 6,5	rmcell:6,5	
+73	0	City	press 1	field:1	
+74	0	Overland	press Slot2	field:2	
+75	0	Overland	patrol	field:13	
+76	0	Overland	city 6,5	rmcell:6,5	
+77	0	City	press 1	field:1	
+78	0	Overland	press Slot2	field:2	
+79	0	Overland	patrol	field:13	
+80	0	Overland	city 6,5	rmcell:6,5	
+81	0	City	press 1	field:1	
+82	0	Overland	press Slot2	field:2	
+83	0	Overland	patrol	field:13	
+84	0	Overland	city 6,5	rmcell:6,5	
+85	0	City	press 1	field:1	
+86	0	Overland	press Slot2	field:2	
+87	0	Overland	patrol	field:13	
+88	0	Overland	city 6,5	rmcell:6,5	
+89	0	City	press 1	field:1	
+90	0	Overland	press Slot2	field:2	
+91	0	Overland	patrol	field:13	
+92	0	Overland	city 6,5	rmcell:6,5	
+93	0	City	press 1	field:1	
+94	0	Overland	press Slot2	field:2	
+95	0	Overland	patrol	field:13	
+96	0	Overland	city 6,5	rmcell:6,5	
+97	0	City	press 1	field:1	
+98	0	Overland	press Slot2	field:2	
+99	0	Overland	patrol	field:13	
+100	0	Overland	city 6,5	rmcell:6,5	
+101	0	City	press 1	field:1	
+102	0	Overland	press Slot2	field:2	
+103	0	Overland	patrol	field:13	
+104	0	Overland	city 6,5	rmcell:6,5	
+105	0	City	press 1	field:1	

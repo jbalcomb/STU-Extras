@@ -1,0 +1,7 @@
+{
+  "_comment": "Experiment 5 (2026-12-03): 400 turns. Levers toward a coin flip at turn 200: strongest available garrison unit (OG_STYLE_UNIT=strong, class <= 5), City Walls first, garrison 5, escort 1 (Boss: 1 is enough).",
+  "baseline":           {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing"},
+  "strong":             {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing", "OG_STYLE_UNIT": "strong"},
+  "walls-strong-e1":    {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_ESCORT": "1"},
+  "walls-strong-g5-e1": {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1"}
+}

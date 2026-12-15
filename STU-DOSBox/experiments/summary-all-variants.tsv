@@ -1,0 +1,113 @@
+exp	variant	n	start	turns_cap	alive200	alive300	alive400	median_end	max_cities	founded	build	garrison	floor	tax	buy	escort
+exp1	baseline	12	seed-201 map	120				120	2.42		Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp1	granary-settlers	12	seed-201 map	120				117	2.75		Granary,Unit,Settlers,BuildersHall,Unit,Settlers,Smithy,Barracks,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp1	settlers-early	12	seed-201 map	120				120	1.17		Unit,Settlers,Granary,BuildersHall,Unit,Settlers,Smithy,Barracks,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp1	settlers-first	12	seed-201 map	120				81	2.75		Settlers,Unit,Settlers,Granary,BuildersHall,Unit,Smithy,Barracks,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp1	units-heavy	12	seed-201 map	120				120	1.25		Unit,Unit,Barracks,Settlers,Smithy,Granary,BuildersHall,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Housing	5				
+exp1	walls-early	12	seed-201 map	120				120	1.58		Unit,BuildersHall,CityWalls,Settlers,Granary,Unit,Smithy,Barracks,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing					
+exp2	baseline	36	seed-201 map	120				120	2.61		Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp2	escort-1	36	seed-201 map	120				120	2.47		Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					1
+exp2	escort-3	36	seed-201 map	120				120	2.44		Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					3
+exp2	garrison-3	36	seed-201 map	120				117	2.58		Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing	3				
+exp2	garrison-5	36	seed-201 map	120				120	2.22		Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing	5				
+exp2	settlers-pos10	36	seed-201 map	120				120	2.28		Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Marketplace,FarmersMarket,Sawmill,Settlers,Library,Shrine,CityWalls,Unit,Housing					
+exp2	settlers-pos4	36	seed-201 map	120				120	2.61		Unit,Granary,BuildersHall,Settlers,Smithy,Barracks,Unit,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp2	walls-pos3	36	seed-201 map	120				120	2.03		Unit,BuildersHall,CityWalls,Granary,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing					
+exp3	baseline	36	seed-201 map	120				120	2.61	1.64	Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp3	market	36	seed-201 map	120				120	2.69	1.72	Unit,Granary,Marketplace,BuildersHall,Smithy,Barracks,Unit,Settlers,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp3	no-granary	36	seed-201 map	120				120	1.22	0.22	Unit,BuildersHall,Smithy,Barracks,Unit,Settlers,Granary,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp3	shrine	36	seed-201 map	120				120	2.58	1.61	Unit,Granary,Shrine,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,CityWalls,Unit,Housing					
+exp3	walls-escort3	36	seed-201 map	120				120	1.94	0.97	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing					3
+exp3	walls-first	36	seed-201 map	120				120	2.03	1.03	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing					
+exp3	walls-garrison5	36	seed-201 map	120				120	1.61	0.61	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				
+exp3	walls-market	36	seed-201 map	120				120	2.11	1.14	Unit,CityWalls,Granary,Marketplace,BuildersHall,Smithy,Barracks,Unit,Settlers,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing					
+exp4	baseline	16	seed-201 map	400	0.31	0.06		157	2.88	2.06	Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp4	walls-garrison5	16	seed-201 map	120	0.06			160	1.94	1.0	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				
+exp4	baseline	16	seed-201 map	120				133	2.75	1.81	Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp4	walls-garrison5	16	seed-201 map	120				136	1.81	0.88	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				
+exp5	baseline	16	seed-201 map	400	0.25	0.06	0.06	174	3.0	2.19	Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp5	strong	16	seed-201 map	400	0.31	0.19	0.06	164	2.19	1.25	Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp5	walls-strong-e1	16	seed-201 map	400	0.12	0.06		159	1.81	0.81	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing					1
+exp5	walls-strong-g5-e1	16	seed-201 map	400	0.38	0.12	0.06	170	1.69	0.69	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp6	baseline	16	seed-201 map	400	0.25	0.06	0.06	174	3.0	2.19	Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing					
+exp6	walls-strong-g5-e1	16	seed-201 map	400	0.38	0.12	0.06	170	1.69	0.69	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp7	both	16	seed-201 map	400	0.44	0.19	0.06	168	1.81	1.0	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp7	control	16	seed-201 map	400	0.38	0.12	0.06	170	1.69	0.69	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp7	escort-strong	16	seed-201 map	400	0.38	0.12	0.06	170	1.69	0.69	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp7	food-gate	16	seed-201 map	400	0.44	0.19	0.06	168	1.81	1.0	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp8	both	16	seed-201 map	400	0.31	0.06	0.06	176	2.0	1.0	Unit,CityWalls,Granary,Marketplace,BuildersHall,Smithy,Barracks,Unit,Settlers,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp8	control	16	seed-201 map	400	0.44	0.19	0.06	168	1.81	1.0	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp8	gold-gate	16	seed-201 map	400	0.25	0.06	0.06	169	1.94	0.94	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp8	market-early	16	seed-201 map	400	0.38	0.06		176	1.88	1.0	Unit,CityWalls,Granary,Marketplace,BuildersHall,Smithy,Barracks,Unit,Settlers,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp9	control	16	seed-201 map	400	0.25	0.06	0.06	169	1.94	0.94	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5				1
+exp9	gate2	16	seed-201 map	400	0.25	0.12		178	1.81	1.0	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2			1
+exp9	gate2-armory	16	seed-201 map	400	0.19	0.12	0.06	154	1.75	0.75	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2			1
+exp9	gate2-nowalls	16	seed-201 map	120	0.12			167	2.62	1.81	Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2			1
+exp10	control	16	seed-201 map	400	0.25	0.12		178	1.81	1.0	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2			1
+exp10	tax3	16	seed-201 map	400	0.25	0.06	0.06	165	2.06	1.25	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2	3		1
+exp10	tax4	16	seed-201 map	120	0.25			176	2.19	1.56	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2	4		1
+exp10	tax5	16	seed-201 map	120				126	1.12	0.12	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2	5		1
+exp11	buy	16	seed-201 map	400	0.38	0.06		175	2.25	1.44	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2	4	150	1
+exp11	buy-g8	16	seed-201 map	400	0.62	0.06		228	1.75	0.88	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	8	2	4	150	1
+exp11	buy-g8-armory	16	seed-201 map	400	0.56	0.19		212	1.5	0.62	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	8	2	4	150	1
+exp11	control	16	seed-201 map	120	0.25			176	2.19	1.56	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	5	2	4		1
+exp12	control	16	seed-201 map	400	0.56	0.19		212	1.5	0.62	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	8	2	4	150	1
+exp12	ufood	16	seed-201 map	400	0.5	0.06	0.06	197	1.38	0.38	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	8	2	4	150	1
+exp12	ufood-foodfirst	16	seed-201 map	400	0.5	0.12	0.06	206	1.5	0.5	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	8	2	4	150	1
+exp12	ufood-tax3	16	seed-201 map	400	0.44	0.25	0.12	163	1.69	0.88	Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing	8	2	3	150	1
+exp13	control	16	seed-201 map	400	0.5	0.12	0.06	206	1.5	0.5	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	8	2	4	150	1
+exp13	fighters	16	seed-201 map	400	0.44	0.19		188	1.44	0.5	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	8	2	4	150	1
+exp13	fighters-floor4	16	seed-201 map	400	0.62	0.12	0.06	207	1.44	0.44	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	8	4	4	150	1
+exp13	floor4	16	seed-201 map	400	0.44	0.06		191	1.62	0.62	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	8	4	4	150	1
+exp14	control	16	seed-201 map	400	0.56	0.31	0.12	236	1.56	0.69						
+exp14	fighters	16	seed-201 map	400	0.62	0.44	0.06	279	1.75	0.81						
+exp14	fighters-floor4	16	seed-201 map	400	0.75	0.19	0.06	214	1.62	0.62						
+exp14	floor4	16	seed-201 map	400	0.44	0.06		197	1.62	0.69						
+exp15	control	16	seed-201 map	400	0.62	0.44	0.06	279	1.75	0.81	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	8	2	4	150	1
+exp15	g9	16	seed-201 map	400	0.75	0.56	0.19	335	1.25	0.25	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	2	4	150	1
+exp15	tax3	16	seed-201 map	400	0.5	0.12		188	1.38	0.38	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	8	2	3	150	1
+exp15	tax3-g9	16	seed-201 map	400	0.5	0.31	0.19	199	1.0	0.0	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	2	3	150	1
+exp16	buy100	16	seed-201 map	400	0.75	0.38	0.06	245	1.06	0.06	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	2	4	100	1
+exp16	control	16	seed-201 map	400	0.5	0.31	0.12	203	1.12	0.12	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	2	4	150	1
+exp16	escort0	16	seed-201 map	400	0.5	0.31	0.12	203	1.12	0.12	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	2	4	150	0
+exp16	floor4	16	seed-201 map	400	0.69	0.44	0.06	277	1.06	0.06	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	4	4	150	1
+exp17	buy100	16	seed-201 map	400	0.62	0.31		261	1.19	0.25						
+exp17	control	16	seed-201 map	400	0.75	0.31	0.06	270	1.12	0.12						
+exp17	escort0	16	seed-201 map	400	0.75	0.25		262	1.06	0.06						
+exp17	floor4	16	seed-201 map	400	0.88	0.56	0.12	305	1.06	0.06						
+exp18	floor4	24	seed-201 map	400	0.88	0.58	0.12	317	1.04	0.04	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	4	4	150	1
+exp18	floor4-buy100	24	seed-201 map	400	0.83	0.38	0.08	280	1.04	0.04	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	4	4	100	1
+exp18	floor6	24	seed-201 map	400	0.96	0.79	0.25	342	1.25	0.25	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp18	g9	24	seed-201 map	400	0.71	0.29	0.04	269	1.08	0.08	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	2	4	150	1
+exp19	floor6	24	seed-201 map	400	0.96	0.79	0.25	342	1.25	0.25	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp19	floor6-nofood	24	seed-201 map	400	0.71	0.46	0.17	275	1.12	0.12	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp19	floor8	24	seed-201 map	400	0.96	0.71	0.25	321	1.17	0.21	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	8	4	150	1
+exp19	floor9	24	seed-201 map	400	0.54	0.42	0.21	219	1.08	0.08	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	9	4	150	1
+exp20	g7	24	seed-201 map	400	0.71	0.42	0.04	274	2.0	1.38	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	7	6	4	150	1
+exp20	g7-escort0	24	seed-201 map	400	0.71	0.33	0.04	237	1.92	1.33	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	7	6	4	150	0
+exp20	g8	24	seed-201 map	400	0.88	0.46	0.08	286	1.62	0.88	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	8	6	4	150	1
+exp20	g9	24	seed-201 map	400	0.96	0.79	0.25	342	1.25	0.25	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp21	g9	24	seed-201 map	400	0.96	0.79	0.25	342	1.25	0.25	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp21	late120-7	24	seed-201 map	400	0.83	0.58	0.12	308	1.54	0.62	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp21	late120-8	24	seed-201 map	400	0.83	0.58	0.17	310	1.46	0.62	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp21	late160-7	24	seed-201 map	400	0.88	0.5	0.12	297	1.38	0.42	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp22	expand	24	seed-201 map	400	0.42	0.04		187	2.96	2.58	Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,CityWalls,Marketplace,FarmersMarket,Unit:7,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	1
+exp22	expand-heur	24	seed-201 map	400	0.29	0.08		155	1.92	0.96	Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,CityWalls,Marketplace,FarmersMarket,Unit:7,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	1
+exp22	expand-heur-esc2	24	seed-201 map	400	0.29	0.08		155	1.92	0.96	Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,CityWalls,Marketplace,FarmersMarket,Unit:7,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	2
+exp22	turtle	24	seed-201 map	400	0.96	0.83	0.21	332	1.25	0.33	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp23	expand-late6	24	seed-201 map	400	0.54	0.17		209	2.25	1.46	Unit:3,Barracks,Unit:6,Granary,Settlers,Unit:7,Settlers,CityWalls,Marketplace,FarmersMarket,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	1
+exp23	expand-tuned	24	seed-201 map	400	0.33	0.04		162	2.13	1.17	Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,CityWalls,Marketplace,FarmersMarket,Unit:7,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	1
+exp23	expand-tuned-buy60	24	seed-201 map	120	0.17			157	2.0	1.0	Unit:2,Barracks,Unit:4,Granary,Settlers,Unit:5,Settlers,CityWalls,Marketplace,FarmersMarket,Unit:7,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	60	1
+exp23	turtle	24	seed-201 map	400	0.96	0.83	0.21	332	1.25	0.33	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp24	expand-late6	24	worlds	400	0.67	0.46	0.21	269	2.33	1.5	Unit:3,Barracks,Unit:6,Granary,Settlers,Unit:7,Settlers,CityWalls,Marketplace,FarmersMarket,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	1
+exp24	turtle	24	worlds	400	0.96	0.67	0.33	354	1.21	0.29	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp25	late6	24	worlds	400	0.62	0.46	0.17	269	1.83	0.83	Unit:3,Barracks,Unit:6,Granary,Settlers,Unit:7,Settlers,CityWalls,Marketplace,FarmersMarket,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	1
+exp25	late6-colony-units	24	worlds	400	0.67	0.46	0.21	271	2.12	1.21	Unit:3,Barracks,Unit:6,Granary,Settlers,Unit:7,Settlers,CityWalls,Marketplace,FarmersMarket,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	1
+exp25	late6-colony-walls	24	worlds	400	0.71	0.46	0.25	251	2.29	1.38	Unit:3,Barracks,Unit:6,Granary,Settlers,Unit:7,Settlers,CityWalls,Marketplace,FarmersMarket,BuildersHall,Smithy,Armory,FightersGuild,Settlers,Unit,Housing	9	6	4	150	1
+exp33	turtle-rec	24	24 generated worlds (540-563)	400	0.83	0.71	0.54	400	1.04	0.08	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp35	turtle-rec-fields	24	24 generated worlds (540-563)	400	0.79	0.71	0.54	400	1.04	0.04	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp36r	tax-sched	12	12 generated worlds (540-551)	400	0.83	0.83	0.42	351.0	1.08	0.08	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	1@0,3@60,4@136	150	1
+exp36r	patrol	12	12 generated worlds (540-551)	400	0.92	0.92	0.58	400.0	1.08	0.17	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	4	150	1
+exp36r	boss-all	12	12 generated worlds (540-551)	400	0.83	0.75	0.58	400.0	1.00	0.00	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	9	6	1@0,3@60,4@136	150	1
+exp36r	boss-economy	12	12 generated worlds (540-551)	400	0.83	0.58	0.33	364.0	1.50	0.50	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	3->100:9	2	1@0,3@60,4@136	150	1
+exp36r	boss-economy-all	12	12 generated worlds (540-551)	400	0.83	0.75	0.50	375.5	1.17	0.17	Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing	3->100:9	2	1@0,3@60,4@136	150	1

@@ -1,0 +1,5 @@
+{
+  "_comment": "Experiment 6 (2026-12-03): 400 turns with combat and settler-outcome logging (Boss: log combat to learn why we lose; log settler losses). Baseline vs the best defensive setup of exp5.",
+  "baseline":           {"OG_STYLE_BUILD": "Unit,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,CityWalls,Unit,Housing"},
+  "walls-strong-g5-e1": {"OG_STYLE_BUILD": "Unit,CityWalls,Granary,BuildersHall,Smithy,Barracks,Unit,Settlers,Marketplace,FarmersMarket,Sawmill,Library,Shrine,Unit,Housing", "OG_STYLE_UNIT": "strong", "OG_STYLE_GARRISON": "5", "OG_STYLE_ESCORT": "1"}
+}

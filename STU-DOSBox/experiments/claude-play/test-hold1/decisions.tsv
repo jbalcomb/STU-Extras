@@ -1,0 +1,659 @@
+step	turn	screen	command	action	note
+0	0	Overland	key enter	key:enter	
+1	0	Overland	noop	noop	
+2	0	Overland	noop	noop	
+3	0	Overland	noop	noop	
+4	0	Overland	shot	shot	
+5	0	Overland	toggle 2 False	field:2	
+6	0	Overland	noop	noop	
+7	0	Overland	shot	shot	
+8	0	Overland	toggle 2 False	field:2	
+9	0	Overland	noop	noop	
+10	0	Overland	shot	shot	
+11	0	Overland	shot	shot	
+12	0	Overland	toggle 2 True	field:2	
+13	0	Overland	noop	noop	
+14	0	Overland	shot	shot	
+15	0	Overland	shot	shot	
+16	0	Overland	toggle 2 False	field:2	
+17	0	Overland	noop	noop	
+18	0	Overland	shot	shot	
+19	0	Overland	shot	shot	
+20	0	Overland	toggle 2 True	field:2	
+21	0	Overland	noop	noop	
+22	0	Overland	shot	shot	
+23	0	Overland	shot	shot	
+24	0	Overland	toggle 2 False	field:2	
+25	0	Overland	noop	noop	
+26	0	Overland	shot	shot	
+27	0	Overland	shot	shot	
+28	0	Overland	toggle 2 True	field:2	
+29	0	Overland	noop	noop	
+30	0	Overland	shot	shot	
+31	0	Overland	shot	shot	
+32	0	Overland	toggle 2 False	field:2	
+33	0	Overland	noop	noop	
+34	0	Overland	shot	shot	
+35	0	Overland	shot	shot	
+36	0	Overland	toggle 2 True	field:2	
+37	0	Overland	noop	noop	
+38	0	Overland	shot	shot	
+39	0	Overland	shot	shot	
+40	0	Overland	toggle 2 False	field:2	
+41	0	Overland	noop	noop	
+42	0	Overland	shot	shot	
+43	0	Overland	shot	shot	
+44	0	Overland	toggle 2 True	field:2	
+45	0	Overland	noop	noop	
+46	0	Overland	shot	shot	
+47	0	Overland	shot	shot	
+48	0	Overland	toggle 2 False	field:2	
+49	0	Overland	noop	noop	
+50	0	Overland	shot	shot	
+51	0	Overland	shot	shot	
+52	0	Overland	toggle 2 True	field:2	
+53	0	Overland	noop	noop	
+54	0	Overland	shot	shot	
+55	0	Overland	shot	shot	
+56	0	Overland	toggle 2 False	field:2	
+57	0	Overland	noop	noop	
+58	0	Overland	shot	shot	
+59	0	Overland	shot	shot	
+60	0	Overland	toggle 2 True	field:2	
+61	0	Overland	noop	noop	
+62	0	Overland	shot	shot	
+63	0	Overland	shot	shot	
+64	0	Overland	toggle 2 False	field:2	
+65	0	Overland	noop	noop	
+66	0	Overland	shot	shot	
+67	0	Overland	shot	shot	
+68	0	Overland	toggle 2 True	field:2	
+69	0	Overland	noop	noop	
+70	0	Overland	shot	shot	
+71	0	Overland	shot	shot	
+72	0	Overland	toggle 2 False	field:2	
+73	0	Overland	noop	noop	
+74	0	Overland	shot	shot	
+75	0	Overland	shot	shot	
+76	0	Overland	toggle 2 True	field:2	
+77	0	Overland	noop	noop	
+78	0	Overland	shot	shot	
+79	0	Overland	shot	shot	
+80	0	Overland	toggle 2 False	field:2	
+81	0	Overland	noop	noop	
+82	0	Overland	shot	shot	
+83	0	Overland	shot	shot	
+84	0	Overland	toggle 2 True	field:2	
+85	0	Overland	noop	noop	
+86	0	Overland	shot	shot	
+87	0	Overland	shot	shot	
+88	0	Overland	toggle 2 False	field:2	
+89	0	Overland	noop	noop	
+90	0	Overland	shot	shot	
+91	0	Overland	shot	shot	
+92	0	Overland	toggle 2 True	field:2	
+93	0	Overland	noop	noop	
+94	0	Overland	shot	shot	
+95	0	Overland	shot	shot	
+96	0	Overland	toggle 2 False	field:2	
+97	0	Overland	noop	noop	
+98	0	Overland	shot	shot	
+99	0	Overland	shot	shot	
+100	0	Overland	toggle 2 True	field:2	
+101	0	Overland	noop	noop	
+102	0	Overland	shot	shot	
+103	0	Overland	shot	shot	
+104	0	Overland	toggle 2 False	field:2	
+105	0	Overland	noop	noop	
+106	0	Overland	shot	shot	
+107	0	Overland	shot	shot	
+108	0	Overland	toggle 2 True	field:2	
+109	0	Overland	noop	noop	
+110	0	Overland	shot	shot	
+111	0	Overland	shot	shot	
+112	0	Overland	toggle 2 False	field:2	
+113	0	Overland	noop	noop	
+114	0	Overland	shot	shot	
+115	0	Overland	shot	shot	
+116	0	Overland	toggle 2 True	field:2	
+117	0	Overland	noop	noop	
+118	0	Overland	shot	shot	
+119	0	Overland	shot	shot	
+120	0	Overland	toggle 2 False	field:2	
+121	0	Overland	noop	noop	
+122	0	Overland	shot	shot	
+123	0	Overland	shot	shot	
+124	0	Overland	toggle 2 True	field:2	
+125	0	Overland	noop	noop	
+126	0	Overland	shot	shot	
+127	0	Overland	shot	shot	
+128	0	Overland	toggle 2 False	field:2	
+129	0	Overland	noop	noop	
+130	0	Overland	shot	shot	
+131	0	Overland	shot	shot	
+132	0	Overland	toggle 2 True	field:2	
+133	0	Overland	noop	noop	
+134	0	Overland	shot	shot	
+135	0	Overland	shot	shot	
+136	0	Overland	toggle 2 False	field:2	
+137	0	Overland	noop	noop	
+138	0	Overland	shot	shot	
+139	0	Overland	shot	shot	
+140	0	Overland	toggle 2 True	field:2	
+141	0	Overland	noop	noop	
+142	0	Overland	shot	shot	
+143	0	Overland	shot	shot	
+144	0	Overland	toggle 2 False	field:2	
+145	0	Overland	noop	noop	
+146	0	Overland	shot	shot	
+147	0	Overland	shot	shot	
+148	0	Overland	toggle 2 True	field:2	
+149	0	Overland	noop	noop	
+150	0	Overland	shot	shot	
+151	0	Overland	shot	shot	
+152	0	Overland	toggle 2 False	field:2	
+153	0	Overland	noop	noop	
+154	0	Overland	shot	shot	
+155	0	Overland	shot	shot	
+156	0	Overland	toggle 2 True	field:2	
+157	0	Overland	noop	noop	
+158	0	Overland	shot	shot	
+159	0	Overland	shot	shot	
+160	0	Overland	toggle 2 False	field:2	
+161	0	Overland	noop	noop	
+162	0	Overland	shot	shot	
+163	0	Overland	shot	shot	
+164	0	Overland	toggle 2 True	field:2	
+165	0	Overland	noop	noop	
+166	0	Overland	shot	shot	
+167	0	Overland	shot	shot	
+168	0	Overland	toggle 2 False	field:2	
+169	0	Overland	noop	noop	
+170	0	Overland	shot	shot	
+171	0	Overland	shot	shot	
+172	0	Overland	toggle 2 True	field:2	
+173	0	Overland	noop	noop	
+174	0	Overland	shot	shot	
+175	0	Overland	shot	shot	
+176	0	Overland	toggle 2 False	field:2	
+177	0	Overland	noop	noop	
+178	0	Overland	shot	shot	
+179	0	Overland	shot	shot	
+180	0	Overland	toggle 2 True	field:2	
+181	0	Overland	noop	noop	
+182	0	Overland	shot	shot	
+183	0	Overland	shot	shot	
+184	0	Overland	toggle 2 False	field:2	
+185	0	Overland	noop	noop	
+186	0	Overland	shot	shot	
+187	0	Overland	shot	shot	
+188	0	Overland	toggle 2 True	field:2	
+189	0	Overland	noop	noop	
+190	0	Overland	shot	shot	
+191	0	Overland	shot	shot	
+192	0	Overland	toggle 2 False	field:2	
+193	0	Overland	noop	noop	
+194	0	Overland	shot	shot	
+195	0	Overland	shot	shot	
+196	0	Overland	toggle 2 True	field:2	
+197	0	Overland	noop	noop	
+198	0	Overland	shot	shot	
+199	0	Overland	press Spells	field:6	
+200	0	Spellbook	key esc	key:esc	
+201	0	Spellbook	noop	noop	
+202	0	Spellbook	noop	noop	
+203	0	Spellbook	noop	noop	
+204	0	Spellbook	noop	noop	
+205	0	Spellbook	noop	noop	
+206	0	Spellbook	noop	noop	
+207	0	Spellbook	key esc	key:esc	
+208	0	Spellbook	noop	noop	
+209	0	Overland	noop	noop	
+210	0	Overland	press Spells	field:6	
+211	0	Spellbook	key esc	key:esc	
+212	0	Spellbook	noop	noop	
+213	0	Spellbook	noop	noop	
+214	0	Spellbook	noop	noop	
+215	0	Spellbook	noop	noop	
+216	0	Spellbook	noop	noop	
+217	0	Spellbook	noop	noop	
+218	0	Spellbook	key esc	key:esc	
+219	0	Spellbook	noop	noop	
+220	0	Overland	noop	noop	
+221	0	Overland	press Spells	field:6	
+222	0	Spellbook	key esc	key:esc	
+223	0	Spellbook	noop	noop	
+224	0	Spellbook	noop	noop	
+225	0	Spellbook	noop	noop	
+226	0	Spellbook	noop	noop	
+227	0	Spellbook	noop	noop	
+228	0	Spellbook	noop	noop	
+229	0	Spellbook	key esc	key:esc	
+230	0	Spellbook	noop	noop	
+231	0	Overland	noop	noop	
+232	0	Overland	press Spells	field:6	
+233	0	Spellbook	key esc	key:esc	
+234	0	Spellbook	noop	noop	
+235	0	Spellbook	noop	noop	
+236	0	Spellbook	noop	noop	
+237	0	Spellbook	noop	noop	
+238	0	Spellbook	noop	noop	
+239	0	Spellbook	noop	noop	
+240	0	Spellbook	key esc	key:esc	
+241	0	Spellbook	noop	noop	
+242	0	Overland	noop	noop	
+243	0	Overland	press Spells	field:6	
+244	0	Spellbook	key esc	key:esc	
+245	0	Spellbook	noop	noop	
+246	0	Overland	press Spells	field:6	
+247	0	Spellbook	key esc	key:esc	
+248	0	Spellbook	noop	noop	
+249	0	Spellbook	noop	noop	
+250	0	Spellbook	noop	noop	
+251	0	Spellbook	noop	noop	
+252	0	Spellbook	noop	noop	
+253	0	Spellbook	noop	noop	
+254	0	Spellbook	key esc	key:esc	
+255	0	Spellbook	noop	noop	
+256	0	Overland	press Spells	field:6	
+257	0	Spellbook	key esc	key:esc	
+258	0	Spellbook	noop	noop	
+259	0	Spellbook	noop	noop	
+260	0	Spellbook	noop	noop	
+261	0	Spellbook	noop	noop	
+262	0	Spellbook	noop	noop	
+263	0	Spellbook	noop	noop	
+264	0	Spellbook	key esc	key:esc	
+265	0	Spellbook	noop	noop	
+266	0	Overland	noop	noop	
+267	0	Overland	press Spells	field:6	
+268	0	Spellbook	key esc	key:esc	
+269	0	Spellbook	noop	noop	
+270	0	Spellbook	noop	noop	
+271	0	Spellbook	noop	noop	
+272	0	Spellbook	noop	noop	
+273	0	Spellbook	noop	noop	
+274	0	Spellbook	noop	noop	
+275	0	Spellbook	key esc	key:esc	
+276	0	Spellbook	noop	noop	
+277	0	Overland	noop	noop	
+278	0	Overland	press Spells	field:6	
+279	0	Spellbook	key esc	key:esc	
+280	0	Spellbook	noop	noop	
+281	0	Spellbook	noop	noop	
+282	0	Spellbook	noop	noop	
+283	0	Spellbook	noop	noop	
+284	0	Spellbook	noop	noop	
+285	0	Spellbook	noop	noop	
+286	0	Spellbook	key esc	key:esc	
+287	0	Spellbook	noop	noop	
+288	0	Overland	noop	noop	
+289	0	Overland	press Spells	field:6	
+290	0	Spellbook	key esc	key:esc	
+291	0	Spellbook	noop	noop	
+292	0	Spellbook	noop	noop	
+293	0	Spellbook	noop	noop	
+294	0	Spellbook	noop	noop	
+295	0	Spellbook	noop	noop	
+296	0	Spellbook	noop	noop	
+297	0	Spellbook	key esc	key:esc	
+298	0	Spellbook	noop	noop	
+299	0	Overland	press Spells	field:6	
+300	0	Spellbook	key esc	key:esc	
+301	0	Spellbook	noop	noop	
+302	0	Spellbook	noop	noop	
+303	0	Spellbook	noop	noop	
+304	0	Spellbook	noop	noop	
+305	0	Spellbook	noop	noop	
+306	0	Spellbook	noop	noop	
+307	0	Spellbook	key esc	key:esc	
+308	0	Spellbook	noop	noop	
+309	0	Overland	noop	noop	
+310	0	Overland	press Spells	field:6	
+311	0	Spellbook	key esc	key:esc	
+312	0	Spellbook	noop	noop	
+313	0	Spellbook	noop	noop	
+314	0	Spellbook	noop	noop	
+315	0	Spellbook	noop	noop	
+316	0	Spellbook	noop	noop	
+317	0	Spellbook	noop	noop	
+318	0	Spellbook	key esc	key:esc	
+319	0	Spellbook	noop	noop	
+320	0	Overland	noop	noop	
+321	0	Overland	press Spells	field:6	
+322	0	Spellbook	key esc	key:esc	
+323	0	Spellbook	noop	noop	
+324	0	Spellbook	noop	noop	
+325	0	Spellbook	noop	noop	
+326	0	Spellbook	noop	noop	
+327	0	Spellbook	noop	noop	
+328	0	Spellbook	noop	noop	
+329	0	Spellbook	key esc	key:esc	
+330	0	Spellbook	noop	noop	
+331	0	Overland	noop	noop	
+332	0	Overland	press Spells	field:6	
+333	0	Spellbook	key esc	key:esc	
+334	0	Spellbook	noop	noop	
+335	0	Spellbook	noop	noop	
+336	0	Spellbook	noop	noop	
+337	0	Spellbook	noop	noop	
+338	0	Spellbook	noop	noop	
+339	0	Spellbook	noop	noop	
+340	0	Spellbook	key esc	key:esc	
+341	0	Spellbook	noop	noop	
+342	0	Overland	noop	noop	
+343	0	Overland	press Spells	field:6	
+344	0	Spellbook	key esc	key:esc	
+345	0	Spellbook	noop	noop	
+346	0	Spellbook	noop	noop	
+347	0	Spellbook	noop	noop	
+348	0	Spellbook	noop	noop	
+349	0	Spellbook	noop	noop	
+350	0	Spellbook	noop	noop	
+351	0	Spellbook	key esc	key:esc	
+352	0	Spellbook	noop	noop	
+353	0	Overland	noop	noop	
+354	0	Overland	press Spells	field:6	
+355	0	Spellbook	key esc	key:esc	
+356	0	Spellbook	noop	noop	
+357	0	Spellbook	noop	noop	
+358	0	Spellbook	noop	noop	
+359	0	Spellbook	noop	noop	
+360	0	Spellbook	noop	noop	
+361	0	Spellbook	noop	noop	
+362	0	Spellbook	noop	noop	
+363	0	Spellbook	noop	noop	
+364	0	Spellbook	noop	noop	
+365	0	Spellbook	noop	noop	
+366	0	Spellbook	noop	noop	
+367	0	Spellbook	noop	noop	
+368	0	Spellbook	noop	noop	
+369	0	Spellbook	noop	noop	
+370	0	Spellbook	noop	noop	
+371	0	Spellbook	city 6,5	rmcell:6,5	
+372	0	Spellbook	noop	noop	
+373	0	Spellbook	noop	noop	
+374	0	Spellbook	press 1	field:1	
+375	0	Spellbook	noop	noop	
+376	0	Overland	noop	noop	
+377	0	Overland	press Slot2	field:2	
+378	0	Overland	noop	noop	
+379	0	Overland	patrol	field:13	
+380	0	Overland	noop	noop	
+381	0	Overland	patrol	field:13	
+382	0	Overland	noop	noop	
+383	0	Overland	noop	noop	
+384	0	Overland	city 6,5	rmcell:6,5	
+385	0	City	noop	noop	
+386	0	City	noop	noop	
+387	0	City	press 1	field:1	
+388	0	Overland	noop	noop	
+389	0	Overland	noop	noop	
+390	0	Overland	press Slot2	field:2	
+391	0	Overland	noop	noop	
+392	0	Overland	patrol	field:13	
+393	0	Overland	noop	noop	
+394	0	Overland	noop	noop	
+395	0	Overland	city 6,5	rmcell:6,5	
+396	0	City	noop	noop	
+397	0	City	noop	noop	
+398	0	City	press 1	field:1	
+399	0	Overland	noop	noop	
+400	0	Overland	noop	noop	
+401	0	Overland	press Slot2	field:2	
+402	0	Overland	noop	noop	
+403	0	Overland	patrol	field:13	
+404	0	Overland	noop	noop	
+405	0	Overland	noop	noop	
+406	0	Overland	city 6,5	rmcell:6,5	
+407	0	City	noop	noop	
+408	0	City	noop	noop	
+409	0	City	press 1	field:1	
+410	0	City	noop	noop	
+411	0	Overland	noop	noop	
+412	0	Overland	press Slot2	field:2	
+413	0	Overland	noop	noop	
+414	0	Overland	patrol	field:13	
+415	0	Overland	noop	noop	
+416	0	Overland	noop	noop	
+417	0	Overland	city 6,5	rmcell:6,5	
+418	0	City	noop	noop	
+419	0	City	noop	noop	
+420	0	City	press 1	field:1	
+421	0	Overland	noop	noop	
+422	0	Overland	noop	noop	
+423	0	Overland	press Slot2	field:2	
+424	0	Overland	noop	noop	
+425	0	Overland	patrol	field:13	
+426	0	Overland	noop	noop	
+427	0	Overland	noop	noop	
+428	0	Overland	city 6,5	rmcell:6,5	
+429	0	City	noop	noop	
+430	0	City	noop	noop	
+431	0	City	press 1	field:1	
+432	0	Overland	noop	noop	
+433	0	Overland	noop	noop	
+434	0	Overland	press Slot2	field:2	
+435	0	Overland	noop	noop	
+436	0	Overland	patrol	field:13	
+437	0	Overland	noop	noop	
+438	0	Overland	noop	noop	
+439	0	Overland	city 6,5	rmcell:6,5	
+440	0	City	noop	noop	
+441	0	City	noop	noop	
+442	0	City	press 1	field:1	
+443	0	City	noop	noop	
+444	0	Overland	noop	noop	
+445	0	Overland	press Slot2	field:2	
+446	0	Overland	noop	noop	
+447	0	Overland	patrol	field:13	
+448	0	Overland	noop	noop	
+449	0	Overland	noop	noop	
+450	0	Overland	city 6,5	rmcell:6,5	
+451	0	City	noop	noop	
+452	0	City	noop	noop	
+453	0	City	press 1	field:1	
+454	0	Overland	noop	noop	
+455	0	Overland	noop	noop	
+456	0	Overland	press Slot2	field:2	
+457	0	Overland	noop	noop	
+458	0	Overland	patrol	field:13	
+459	0	Overland	noop	noop	
+460	0	Overland	noop	noop	
+461	0	Overland	city 6,5	rmcell:6,5	
+462	0	City	noop	noop	
+463	0	City	noop	noop	
+464	0	City	press 1	field:1	
+465	0	Overland	noop	noop	
+466	0	Overland	noop	noop	
+467	0	Overland	press Slot2	field:2	
+468	0	Overland	noop	noop	
+469	0	Overland	patrol	field:13	
+470	0	Overland	noop	noop	
+471	0	Overland	noop	noop	
+472	0	Overland	city 6,5	rmcell:6,5	
+473	0	City	noop	noop	
+474	0	City	noop	noop	
+475	0	City	press 1	field:1	
+476	0	Overland	noop	noop	
+477	0	Overland	noop	noop	
+478	0	Overland	press Spells	field:6	
+479	0	Spellbook	noop	noop	
+480	0	Spellbook	noop	noop	
+481	0	Spellbook	key esc	key:esc	
+482	0	Spellbook	noop	noop	
+483	0	Overland	noop	noop	
+484	0	Overland	press Spells	field:6	
+485	0	Spellbook	noop	noop	
+486	0	Spellbook	noop	noop	
+487	0	Spellbook	key esc	key:esc	
+488	0	Spellbook	noop	noop	
+489	0	Overland	noop	noop	
+490	0	Overland	press Spells	field:6	
+491	0	Spellbook	noop	noop	
+492	0	Spellbook	noop	noop	
+493	0	Spellbook	key esc	key:esc	
+494	0	Spellbook	noop	noop	
+495	0	Overland	noop	noop	
+496	0	Overland	press Spells	field:6	
+497	0	Spellbook	noop	noop	
+498	0	Spellbook	noop	noop	
+499	0	Spellbook	key esc	key:esc	
+500	0	Spellbook	noop	noop	
+501	0	Overland	noop	noop	
+502	0	Overland	press Spells	field:6	
+503	0	Spellbook	noop	noop	
+504	0	Spellbook	noop	noop	
+505	0	Spellbook	key esc	key:esc	
+506	0	Overland	noop	noop	
+507	0	Overland	noop	noop	
+508	0	Overland	press Spells	field:6	
+509	0	Spellbook	noop	noop	
+510	0	Spellbook	noop	noop	
+511	0	Spellbook	key esc	key:esc	
+512	0	Spellbook	noop	noop	
+513	0	Overland	noop	noop	
+514	0	Overland	press Spells	field:6	
+515	0	Spellbook	noop	noop	
+516	0	Spellbook	noop	noop	
+517	0	Spellbook	key esc	key:esc	
+518	0	Spellbook	noop	noop	
+519	0	Overland	noop	noop	
+520	0	Overland	press Spells	field:6	
+521	0	Spellbook	noop	noop	
+522	0	Spellbook	noop	noop	
+523	0	Spellbook	key esc	key:esc	
+524	0	Spellbook	noop	noop	
+525	0	Overland	noop	noop	
+526	0	Overland	press Spells	field:6	
+527	0	Spellbook	noop	noop	
+528	0	Spellbook	noop	noop	
+529	0	Spellbook	key esc	key:esc	
+530	0	Spellbook	noop	noop	
+531	0	Overland	noop	noop	
+532	0	Overland	press Spells	field:6	
+533	0	Spellbook	noop	noop	
+534	0	Spellbook	noop	noop	
+535	0	Spellbook	key esc	key:esc	
+536	0	Spellbook	noop	noop	
+537	0	Overland	noop	noop	
+538	0	Overland	press Spells	field:6	
+539	0	Spellbook	noop	noop	
+540	0	Spellbook	noop	noop	
+541	0	Spellbook	key esc	key:esc	
+542	0	Overland	noop	noop	
+543	0	Overland	noop	noop	
+544	0	Overland	press Spells	field:6	
+545	0	Spellbook	noop	noop	
+546	0	Spellbook	noop	noop	
+547	0	Spellbook	key esc	key:esc	
+548	0	Spellbook	noop	noop	
+549	0	Overland	noop	noop	
+550	0	Overland	press Spells	field:6	
+551	0	Spellbook	noop	noop	
+552	0	Spellbook	noop	noop	
+553	0	Spellbook	key esc	key:esc	
+554	0	Spellbook	noop	noop	
+555	0	Overland	noop	noop	
+556	0	Overland	press Spells	field:6	
+557	0	Spellbook	noop	noop	
+558	0	Spellbook	noop	noop	
+559	0	Spellbook	key esc	key:esc	
+560	0	Spellbook	noop	noop	
+561	0	Overland	noop	noop	
+562	0	Overland	press Spells	field:6	
+563	0	Spellbook	noop	noop	
+564	0	Spellbook	noop	noop	
+565	0	Spellbook	key esc	key:esc	
+566	0	Spellbook	noop	noop	
+567	0	Overland	noop	noop	
+568	0	Overland	press Spells	field:6	
+569	0	Spellbook	noop	noop	
+570	0	Spellbook	noop	noop	
+571	0	Spellbook	key esc	key:esc	
+572	0	Spellbook	noop	noop	
+573	0	Overland	noop	noop	
+574	0	Overland	press Spells	field:6	
+575	0	Spellbook	noop	noop	
+576	0	Spellbook	noop	noop	
+577	0	Spellbook	key esc	key:esc	
+578	0	Spellbook	noop	noop	
+579	0	Overland	noop	noop	
+580	0	Overland	press Spells	field:6	
+581	0	Spellbook	noop	noop	
+582	0	Spellbook	noop	noop	
+583	0	Spellbook	key esc	key:esc	
+584	0	Spellbook	noop	noop	
+585	0	Overland	noop	noop	
+586	0	Overland	press Spells	field:6	
+587	0	Spellbook	noop	noop	
+588	0	Spellbook	noop	noop	
+589	0	Spellbook	key esc	key:esc	
+590	0	Spellbook	noop	noop	
+591	0	Overland	noop	noop	
+592	0	Overland	press Spells	field:6	
+593	0	Spellbook	noop	noop	
+594	0	Spellbook	noop	noop	
+595	0	Spellbook	key esc	key:esc	
+596	0	Spellbook	noop	noop	
+597	0	Overland	noop	noop	
+598	0	Overland	press Spells	field:6	
+599	0	Spellbook	noop	noop	
+600	0	Spellbook	noop	noop	
+601	0	Spellbook	key esc	key:esc	
+602	0	Spellbook	noop	noop	
+603	0	Overland	noop	noop	
+604	0	Overland	press Spells	field:6	
+605	0	Spellbook	noop	noop	
+606	0	Spellbook	noop	noop	
+607	0	Spellbook	key esc	key:esc	
+608	0	Spellbook	noop	noop	
+609	0	Overland	noop	noop	
+610	0	Overland	press Spells	field:6	
+611	0	Spellbook	noop	noop	
+612	0	Spellbook	noop	noop	
+613	0	Spellbook	key esc	key:esc	
+614	0	Spellbook	noop	noop	
+615	0	Overland	noop	noop	
+616	0	Overland	press Spells	field:6	
+617	0	Spellbook	noop	noop	
+618	0	Spellbook	noop	noop	
+619	0	Spellbook	key esc	key:esc	
+620	0	Spellbook	noop	noop	
+621	0	Overland	noop	noop	
+622	0	Overland	press Spells	field:6	
+623	0	Spellbook	noop	noop	
+624	0	Spellbook	noop	noop	
+625	0	Spellbook	key esc	key:esc	
+626	0	Spellbook	noop	noop	
+627	0	Overland	noop	noop	
+628	0	Overland	press Spells	field:6	
+629	0	Spellbook	noop	noop	
+630	0	Spellbook	noop	noop	
+631	0	Spellbook	key esc	key:esc	
+632	0	Spellbook	noop	noop	
+633	0	Overland	noop	noop	
+634	0	Overland	press Spells	field:6	
+635	0	Spellbook	noop	noop	
+636	0	Spellbook	noop	noop	
+637	0	Spellbook	key esc	key:esc	
+638	0	Spellbook	noop	noop	
+639	0	Overland	noop	noop	
+640	0	Overland	press Spells	field:6	
+641	0	Spellbook	noop	noop	
+642	0	Spellbook	noop	noop	
+643	0	Spellbook	key esc	key:esc	
+644	0	Spellbook	noop	noop	
+645	0	Overland	noop	noop	
+646	0	Overland	press Spells	field:6	
+647	0	Spellbook	noop	noop	
+648	0	Spellbook	noop	noop	
+649	0	Spellbook	key esc	key:esc	
+650	0	Spellbook	noop	noop	
+651	0	Overland	noop	noop	
+652	0	Overland	press Spells	field:6	
+653	0	Spellbook	noop	noop	
+654	0	Spellbook	noop	noop	
+655	0	Spellbook	key esc	key:esc	
+656	0	Spellbook	noop	noop	
+657	0	Overland	noop	noop	

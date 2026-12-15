@@ -1,0 +1,18 @@
+{
+  "_comment": "Experiment 34 (2026-12-07): exp33 re-recorded with the decision variables appended to every line (H.record_extra: h_cities h_units cap_garrison cap_cons cap_pop cap_food food stack_n aum nfields tax). Same seeds 540-563 -> identical games (deterministic per seed).",
+  "turtle-rec": {
+    "OG_STYLE_UNIT": "strong",
+    "OG_STYLE_GARRISON": "9",
+    "OG_STYLE_ESCORT": "1",
+    "OG_STYLE_SETTLERS_FOOD": "1",
+    "OG_STYLE_UNITS_FOOD": "1",
+    "OG_STYLE_GOLD_MIN": "30",
+    "OG_STYLE_GOLD_FALL": "2x",
+    "OG_STYLE_GARRISON_FLOOR": "6",
+    "OG_STYLE_TAX": "4",
+    "OG_STYLE_BUY_MIN": "150",
+    "OG_MAX_TICKS": "70000",
+    "OG_STYLE_BUILD": "Unit,CityWalls,Granary,Marketplace,FarmersMarket,BuildersHall,Smithy,Barracks,Armory,FightersGuild,Unit,Settlers,Sawmill,Library,Shrine,Unit,Housing",
+    "OG_RECORD": "1"
+  }
+}

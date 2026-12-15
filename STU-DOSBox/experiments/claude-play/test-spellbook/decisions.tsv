@@ -1,0 +1,18 @@
+step	turn	screen	command	action	note
+0	0	Overland	key enter	key:enter	
+1	0	Overland	noop	noop	
+2	0	Overland	noop	noop	
+3	0	Overland	noop	noop	
+4	0	Overland	press Spells	field:6	
+5	0	Spellbook	noop	noop	
+6	0	Spellbook	noop	noop	
+7	0	Spellbook	shot	shot	
+8	0	Spellbook	key enter	key:enter	
+9	0	Spellbook	noop	noop	
+10	0	Spellbook	noop	noop	
+11	0	Spellbook	dismiss	click:0.875,0.325	
+12	0	Spellbook	noop	noop	
+13	0	Spellbook	noop	noop	
+14	0	Spellbook	key esc	key:esc	
+15	0	Spellbook	noop	noop	
+16	0	Overland	noop	noop	

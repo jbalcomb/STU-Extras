@@ -1,0 +1,44 @@
+screen	match	value	name	meaning	hazard	source
+Overland	hk	71	Game menu	top bar; opens the Game drop-down (hotkey G)	random presses inside quit the game twice (basic style never clicks it)	hotkey letter in the field table; name from the OG top bar
+Overland	hk	83	Spells menu	top bar; opens the Spells drop-down (hotkey S)		hotkey letter in the field table; name from the OG top bar
+Overland	hk	65	Armies menu	top bar; opens the Armies screen (hotkey A)		hotkey letter in the field table; name from the OG top bar
+Overland	rect	140,4,182,15	Cities menu (inferred)	top bar; fourth button, no hotkey registered		inferred from position on the OG top bar; unverified
+Overland	hk	77	Magic menu	top bar; opens the Magic screen (hotkey M)		hotkey letter in the field table; name from the OG top bar
+Overland	hk	73	Info menu	top bar; the advisors (hotkey I); Tax Collector = the tax-rate screen (F7 opens it directly)		Boss: "Click the advisors button, then click tax rate"; F7 verified in runs (exp10)
+Overland	hk	80	Plane	top bar; switches Arcanus/Myrror view (hotkey P)		hotkey letter in the field table; name from the OG top bar
+Overland	rect	0,20,239,199	Map view	the overland map (type 12 region)	a press here with a stack selected is a MOVE ORDER to that tile (exp16: garrisons walked to the map centre)	README "The garrison walked out"; verified in runs
+Overland	rect	251,21,308,50	Minimap	the overview map (type 12 region)		inferred from position; unverified
+Overland	formula	unit_slot	Unit window slot	x1 = 247+(s%3)*23, y1 = 79+(s/3)*29; first click after a selection: all off, clicked on; later clicks toggle	units already given Done cannot be re-selected by slot clicks	Boss; verified in runs
+Overland	hk	68	Done	unit action button (hotkey D); ends the presented stack's move	none; Boss: Done and Next Turn occupy the same screen space and are never on the screen at the same time (the four action buttons or Next Turn)	Boss; README (seed 320)
+Overland	hk	87	Wait	unit action button (hotkey W); presents the next idle stack (WIZ_NextIdleStack)		Boss
+Overland	hk	66	Build	fourth action slot = _special_button (MainScr.c:2301-2311): Purify (special_action_flag 2, no hotkey), Meld (flag 9, no hotkey) or Build (hotkey B, settlers); only Build was seen in the runs		Boss; verified in runs
+Overland	point	280,176	Patrol	unit action button, no hotkey	never Enter on a popup: it clicks under the pointer (Patrol hazard)	Boss
+Overland	rect	248,175,313,199	Next Turn	hidden field (hotkey N); exists only when all_units_moved == 1; the N key advances the turn when the button is up (Boss used N for 169 of 333 turns on 2026-12-08); shown INSTEAD of the four unit-action buttons (Boss)	none; shown in the same screen space as the action buttons, never together with them (Boss)	Boss; verified in runs
+*	rect	0,0,319,199	Full-screen field	one-field screens (Wait_For_Input, scrolls, modals, NPC diplomacy statements): any press + release dismisses	NEVER press at the map centre (a move order for the selected stack); press at (280,65) on the side panel. NPC diplomacy: RIGHT-click closes, a LEFT click opens the player's menu	README exp13/exp16; Boss
+City	formula	garrison_slot	Garrison slot	x 214+20c..230+20c, y 101+17r..115+17r; the city's units	leaving the City screen with the stack selected needs a HELD press (>= 1 input poll); a buffered click resolves to the LAST overlapping field	Boss (Scan_Field, Input.c)
+City	formula	citizen	Citizen figure	y 27..41, left to right; clicking figure i sets farmers = i+1		Boss; verified in runs (food policy)
+City	hk	66	Buy	City screen button (hotkey B); buys the current production (4x/3x/2x cost); unregistered when unaffordable		Boss; verified in runs (exp11)
+City	hk	67	Change	City screen button (hotkey C); opens the Production screen		verified in runs
+City	hk	79	OK	City screen button (hotkey O); leaves the City screen	OK/Esc DROP the presented stack: never interleave a settler's City visit with a production task	Boss; verified in runs
+Production	formula	prod_row	Production item row	rows are the first `count` regions in registration order (ProdScr.c); 8-px rows from y 52		verified in runs
+Advisor	formula	tax_row	Tax rate row	(93,53+14i)-(224,66+14i), i = 0..6 = 0, 0.5, 1, 1.5, 2, 2.5, 3 gold per population (index = s_WIZARD.tax_rate)		Boss; verified in runs (exp10)
+*	rect	246,160,294,171	Hire	"Mercenary for Hire" popup (hotkey H, or 0 when unaffordable)		Boss; screenshot-confirmed
+*	hk	236	Reject	offer popups (hotkey byte 0xEC): mercenary layout (246,179)-(294,190); hero/item layout (257,136)/(257,155)	hk 236 is NOT Next Turn	Boss; README exp24
+Combat	rect	170,178,195,187	Auto	combat: hands the battle to the auto-resolver (flag C432)	while running on auto, ANY click or Esc cancels auto: send nothing	Boss
+Combat	hk	27	Combat results scroll	full-screen field (hotkey Esc) after a battle: click anywhere or Esc		Boss
+Combat	hk	82	Raze	post-combat 'R': raze the captured city; the Raze_City_Prompt offers R / N(keep)		Boss; verified in runs
+*	hk	89	Yes	Yes/No box: food deficit after Next Turn ('Y' advances, units may die); purchase confirmation	the resign box ("Do you wish to resign?") must be answered No	Boss; verified in runs
+*	hk	78	No	Yes/No box: food deficit ('N' does not advance); raze prompt keep; resign No		Boss; verified in runs
+Advisor	formula	advisor_row	Advisors list row	Info menu: nine 14-px rows (101,39+14i)-(215,52+14i); the OG list order is Surveyor, Cartographer, Apprentice, Historian, Astrologer, Chancellor, Tax Collector, Grand Vizier, Mirror (row 6 = Tax Collector = the tax-rate screen, hotkey F7)	row names inferred from the OG advisor list; row 6 = Tax Collector VERIFIED 2026-12-08 (click chain Info -> row 6 -> tax row set the rate)	probe-menu.lua 2026-12-08; OG manual list order; verified in a run
+Advisor	rect	85,21,233,178	Advisors list frame	Info menu window		probe-menu.lua 2026-12-08
+*	formula	offscreen	Off-screen hotkey field	fields placed at (500,500): keyboard-only commands with no clickable area (the Overland registers a block of them: digits, function keys, letters); hotkey 27 = Esc closes the Game menu	no field to click: a policy that prefers clicks never uses these	probe-menu.lua 2026-12-08; exp35 field tables
+Overland	formula	game_row	Game menu row	Game menu: eight 10-px type-11 rows (43,47+15i)-(303,56+15i); labels not read	the explorer inputs quit the game twice from this menu: basic never clicks it	probe-menu.lua 2026-12-08
+Overland	formula	game_btn	Game menu button	Game menu: five buttons at y 171-184 (x 43, 83, 122, 172, 231); labels not read	one of them quits to DOS: never click	probe-menu.lua 2026-12-08
+Overland	rect	76,51,151,61	Name-the-city prompt	turn-0 text entry (type 4); Enter accepts	Enter key, never a click on the field	verified in runs
+Production	formula	build_row		Production screen: left column list of buildings that can be built (rows of 14 px from y 32)		inferred from the human session 2026-12-08 (Boss pressed rows 0, 1, 5)
+RoadBuild	rect	246,181,278,189	OK (road build)	RoadBuild screen button (hotkey O); confirms the road plan for the engineers		inferred: hotkey letter; Boss pressed it 28 times from turn 160
+Surveyor	rect	0,20,239,199	Map view (Surveyor)	Surveyor screen map: right-click surveys the tile under the pointer		inferred from the human session (Boss right-clicked it 23 times)
+Combat	rect	0,0,318,163	Battlefield	Combat screen: the battlefield area (left-click moves/attacks with the active unit, right-click inspects)		inferred from the human session (63 left / 13 right presses)
+Combat	rect	0,0,318,167	Battlefield	Combat screen: the battlefield area (variant height)		inferred
+Magic	rect	126,102,131,152	Magic staff slider (hotkey S)	Magic screen: one of the three mana staffs (hotkey S); Boss pressed it 18 times		inferred; which staff is unconfirmed
+Production	formula	unit_row		Production screen: right column list of units that can be built (rows of 14 px from y 4)		inferred from the human and turtle sessions (ProdScr.c product_fields[] are registered in a loop)

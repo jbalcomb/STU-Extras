@@ -1,0 +1,6 @@
+[2026-12-10T02:37:00Z] [INFO ] [GENERAL                ] STU_GRAF.c:1195 STU_GRAF_Init: STU_GRAF: WINDOWLESS profile, 1 search dir(s)
+[2026-12-10T02:37:00Z] [INFO ] [GENERAL                ] STU_GRAF.c:250 STU_GRAF_Open_Asset: STU_GRAF: 'FONTS.LBX' not found on any search path
+[2026-12-10T02:37:00Z] [INFO ] [GENERAL                ] STU_GRAF.c:250 STU_GRAF_Open_Asset: STU_GRAF: 'MAINSCRN.LBX' not found on any search path
+[2026-12-10T02:37:00Z] [INFO ] [GENERAL                ] STU_GRAF.c:250 STU_GRAF_Open_Asset: STU_GRAF: 'WIZARDS.LBX' not found on any search path
+[2026-12-10T02:37:00Z] [INFO ] [GENERAL                ] STU_GRAF.c:250 STU_GRAF_Open_Asset: STU_GRAF: 'SPELLDAT.LBX' not found on any search path
+[2026-12-10T02:37:00Z] [ERROR] [GENERAL                ] ReMoM_Init.c:101 ReMoM_Preflight_Game_Data: Preflight: missing game data: FONTS.LBX, MAINSCRN.LBX, WIZARDS.LBX, SPELLDAT.LBX
