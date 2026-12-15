@@ -352,8 +352,8 @@ MGC_s001p12_empty_function                         none                         
 Load_MAGIC_SET                                     rename  Load_Magic_Settings                       heuristic 7: no 8.3 file names in code names (MAGIC.SET); pairs with Test_Magic_Settings / Dump_Magic_Settings
 Main_Screen_Draw_Do_Draw                           rename  Draw_Main_Screen_At                       verb-first; draws the whole main screen at a given map position (MoO2 Draw_Main_Screen)
 Hall_Of_Fame_Screen_Draw                           rename  Draw_Hall_Of_Fame_Screen                  Draw_<X>_Screen (MoO2 Hall_Of_Fame_Screen)
-Spell_Of_Mastery_Lose_Load                         rename  Load_Spell_Of_Mastery_Lose                verb-first
-Spell_Of_Mastery_Lose_Draw                         rename  Draw_Spell_Of_Mastery_Lose                verb-first
+Spell_Of_Mastery_Lose_Load                         rename  Load_Mastery_Lose_Flic                    ovr138 Spell of Mastery sequence; tier-3 decision
+Spell_Of_Mastery_Lose_Draw                         rename  Draw_Mastery_Lose_Flic                    ovr138 Spell of Mastery sequence; tier-3 decision
 Read_MAGIC_SET                                     rename  Read_Magic_Settings                       heuristic 7: no 8.3 file names in code names (MAGIC.SET); pairs with Load_Magic_Settings (MoO2 Write_Game_Settings)
 Write_MAGIC_SET                                    family  Write_Magic_Settings                      pairs with Read_Magic_Settings
 Save_SAVE_GAM                                      rename  Save_Game                                 MoO2 Save_Game
@@ -482,9 +482,18 @@ Add_Picture_To_Bitmap_EMM                          rename  Add_EMM_Picture_To_Bi
 EMM_MapNextIMGPages2                               rename  Map_Next_EMM_Frame_2                      bitmap.c page step copy; tier-3 decision
 EMM_Map4Pages_VGAFILEH1234                         rename  Map_VGA_File                              VGAFILEH blocks 1-4; tier-3 decision
 Conquest_Animation                                 rename  Play_Conquest_Flic                        ovr093 end-of-wizard sequence; tier-3 decision
-Win_Animation                                      rename  Play_Normal_Win_Flic                      ovr093 end-of-wizard sequence; tier-3 decision
-Win_Animation_Draw                                 rename  Draw_Normal_Win_Flic                      ovr093 end-of-wizard sequence; tier-3 decision
+Win_Animation                                      rename  Play_Win_Flic                             ovr093 end-of-wizard sequence; tier-3 decision
+Win_Animation_Draw                                 rename  Draw_Win_Flic                             ovr093 end-of-wizard sequence; tier-3 decision
 Lose_Animation                                     rename  Play_Lose_Flic                            ovr093 end-of-wizard sequence; tier-3 decision
 Lose_Animation_Draw                                rename  Draw_Lose_Flic                            ovr093 end-of-wizard sequence; tier-3 decision
 Return_Animation                                   rename  Play_Return_Flic                          ovr093 end-of-wizard sequence; tier-3 decision
 Return_Animation_Draw                              rename  Draw_Return_Flic                          ovr093 end-of-wizard sequence; tier-3 decision
+Cast_Spell_Of_Mastery                              rename  Play_Mastery_Start_Flic                   ovr138 Spell of Mastery sequence; tier-3 decision
+Cast_Spell_Of_Mastery_Draw                         rename  Draw_Mastery_Start_Flic                   ovr138 Spell of Mastery sequence; tier-3 decision
+Spell_Of_Mastery                                   rename  Play_Mastery_Win_Flic                     ovr138 Spell of Mastery sequence; tier-3 decision
+Spell_Of_Mastery_Load                              rename  Load_Mastery_Win_Flic                     ovr138 Spell of Mastery sequence; tier-3 decision
+Spell_Of_Mastery_Draw                              rename  Draw_Mastery_Win_Flic                     ovr138 Spell of Mastery sequence; tier-3 decision
+Spell_Of_Mastery_Lose                              rename  Play_Mastery_Lose_Flic                    ovr138 Spell of Mastery sequence; tier-3 decision
+Undead_Animation                                   rename  Play_Undead_Flic                          ovr138 raised-undead message; tier-3 decision
+Undead_Animation_Load                              rename  Load_Undead_Flic                          ovr138 raised-undead message; tier-3 decision
+Undead_Animation_Draw                              rename  Draw_Undead_Flic                          ovr138 raised-undead message; tier-3 decision

@@ -139,10 +139,14 @@ OPEN ITEMS
    pictures over 96K (unverified).
    ovr093, the end of a wizard (16 WIZARDS decisions, 2026-12-15; WIZARDS only, from 1.00, the banish/Return path from
    1.01): Resolve_Wizard_Conquest and Banish_Wizard kept; the sequences take MoO2 ERIC.C's Play_<X>_Flic form
-   (Play_Conquest_Flic, Play_Normal_Win_Flic, Play_Lose_Flic, Play_Return_Flic) with Draw_<X>_Flic callbacks. Flic is the
+   (Play_Conquest_Flic, Play_Win_Flic, Play_Lose_Flic, Play_Return_Flic) with Draw_<X>_Flic callbacks. Flic is the
    FLI/FLC format: MoO2 plays Smacker there and kept the FLIC-era names (Jim 2026-12-15); MoM's play LBX animations.
-   SimTex's own spelling Play_Loose_Flic not kept (a typo). CP_Is_Dead -> No_AI_Players_Alive. Next: GAME_PlayVictoryAnim
-   (the Spell of Mastery win; Play_Mastery_Win_Flic would match) and the Spell_Of_Mastery family.
+   SimTex's own spelling Play_Loose_Flic not kept (a typo). CP_Is_Dead -> No_AI_Players_Alive. Not MoO2's Normal_Win:
+   MoM has one win flic, played after both wins (j_GAME_PlayVictoryAnim is a thunk to it); corrected the same day.
+   ovr138 (12 decisions, 2026-12-15): the Spell of Mastery as Play/Load/Draw_Mastery_Start|Win|Lose_Flic (Start from
+   SimTex's MUSIC.LBX 'Spell Mastery Started'; the lose trio new in 1.20); the raised-undead message as
+   Play/Load/Draw_Undead_Flic (same panel and text code as Play_Return_Flic); Find_Undead_Creator_Type kept (ovr123).
+   Delete_Structure is in MoO1 (byte-identical in 1.3), not in Starlords; Delete_Dead_Units is MoM-only (demo on).
 5. Empty routines: no invented names, a note each. tools/simtex_empty_routines.py -> doc/SimTex-Empty-Routines.tsv;
    tools/simtex_empty_routines_doc.py -> notes + STU-Extras/doc/EMPTY_ROUTINES.md (shared). SimTex releases only:
    Insecticide (1.40n) and the community patches (1.50-1.60) say nothing about an empty routine. Per-game docs
