@@ -203,3 +203,13 @@ discounted and the step cost is 0.001, so page flips are free and the Done press
 it, two runs without new-world Settlers; the falling defeats are a pace artefact (fewer turns, fewer raids). Verdict: harmful
 without an in-turn component. Next: per-decision gamma 0.998 / lambda 0.97 back with the chain, the +2 and the found stage by
 site score kept (ppo24), which scores the chain alone against ppo21.
+
+### Outcome: ppo24 (chain + per-decision discount; 2026-12-15 16:00)
+
+One change from ppo21 (the chain, the +2 and the found stage by score, with gamma 0.998 / lambda 0.97 per decision): Settlers
+ordering kept (4 of 4 sampled new worlds), 510 buildings against 358, a third of the garrison penalty, both turn-88 games founding
+at 97-98. The new failure is the stockpile: greedy play makes 4-7 Settlers per game and holds the capital at 4 population. The +2
+is paid on a count that the city raises by itself (it repeats the product), so repeats are paid and the "pay the choice" trap
+(Boss, 2026-12-11) is reached through a state count rather than an action. The found stage by score did its part (-0.75 at a
+score-34 Build) and the flat +3 city pay undid it. Rule for the ledger: a pay on a count must stop when the count no longer
+reflects a decision; pay the first Settlers, not the stockpile; and every founding pay must carry the square's score.

@@ -27,3 +27,7 @@ ppo23-site-300-save88	0	1500	102	1	12	5.192	0	32	56	12	10	43	2	17	building=3.0 l
 ppo23-site-300-save88	1	1500	101	2	10	17.218	0	36	40	10	10	32	2	17	building=2.0 chain=6.2 city=3.0 late=-0.8 pop=1.0 prod=1.5 prog=0.0 settlers=4.0 site=2.0
 ppo23-site-300-save80	0	1807	84	1	10	-1.096	0	72	134	10	8	20	1	17	late=-0.6 prog=0.3 spell=1.0
 ppo23-site-300-save80	1	2000	103	1	12	4.488	0	43	61	12	10	43	1	17	building=3.0 food_neg=-0.5 late=-1.3 pop=2.0 prod=2.3 prog=0.1 spell=1.0
+ppo24-chain-dec-300-save88	0	1500	110	1	10	15.876	0	47	43	10	11	22	2	17	building=3.0 chain=6.7 city=3.0 city_lost=-5.0 late=-0.7 pop=1.0 prod=1.5 prog=0.0 settlers=6.0 site=2.0
+ppo24-chain-dec-300-save88	1	1500	99	2	10	13.208	0	43	72	10	10	25	2	17	building=2.0 chain=3.7 city=3.0 late=-0.8 pop=1.0 prod=1.5 prog=0.4 settlers=2.0 site=2.0
+ppo24-chain-dec-300-save80	0	1840	99	1	10	-2.853	0	167	113	10	9	18	1	17	building=1.0 chain=2.3 late=-6.3 pop=1.0 prod=0.6 prog=0.2 settlers=4.0 spell=1.0
+ppo24-chain-dec-300-save80	1	2000	91	0	-1	1.811	0	96	2	11	9	30	1	17	building=1.0 chain=0.5 late=-0.7 pop=1.0 prod=1.0 prog=0.0 spell=1.0
