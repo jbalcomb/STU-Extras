@@ -181,3 +181,14 @@ New worlds: one capital lost in eight scored games (two under ppo20) but greedy 
 paying -19 to -25 per game: at this scale the penalty is felt in training and paid in scoring, which is the classic shaping
 failure mode (Ng 1999: a potential changes the optimal policy not at all, so an unlearned avoidance stays unlearned; the term only
 re-ranks what the policy already samples). Next: a mask on the last garrison unit (a constraint, not a pay), or more data.
+
+### Outcome: ppo22 (settler chain potential + per-turn discount, 2026-12-15 01:10)
+
+Both changes in one run (binaryalgorithm's suggestions): Phi = production 1 + alive 2 + walk 2 + found 4 paid as gamma^dturn Phi' -
+Phi, gamma 0.99 and lambda 0.9 per game turn, the +2 per Settlers and +1 per Settlers sent removed. Training: 48 defeats (69, 97
+before), 13 foundings (40), fewer buildings, slower episodes. Scoring: no Settlers in sampled or save-start play, where the +2 had
+produced them in three runs; greedy play lost nothing and founded once in a new world, on a score-21 square. Readings: (1) a
+potential spread over stages pays less at the decision that matters (the production order) than a flat +2 at completion did, and
+the discount eats the rest: the ordering behaviour was not re-learned; (2) a found stage that is the same on any square plus a
+city pay of 3 outweighs a site bonus that is 0 below score 150: the shaping chose the square; (3) two changes in one run cannot be
+split. Next: +2 per Settlers back beside the chain; found stage x site score; the discount alone.

@@ -2372,3 +2372,34 @@ stay out of the capital while the model idles, and greedy play now stalls at tur
 kind (turn 88 founds, turn 80 does not). `ppo22-chain`: the same six games with `--gamma-turn 0.99 --lam-turn 0.9` and the
 settler chain potential, "settlers" weight 0 (it was still 2.0 when ppo21 trained; set to 0 at 00:09), launched 00:11, expected
 60-110 min (done between 01:15 and 02:05).
+
+### 2026-12-15 (01:10): ppo22 scored (settler chain potential + per-turn discount)
+
+**ppo22-chain result (launched 00:11, done 01:01, 50 min).** 300 iterations, 460,800 decisions, the same six games as ppo20/21
+(turn_080, turn_088, worlds 613-616), `--gamma-turn 0.99 --lam-turn 0.9`, "settlers" and "sent" weights 0, chain on. Paid: chain
+101 (positive in 103 iterations, 134.5; negative in 31, -33.2), city 39 = 13 founded (1 / 4 / 5 / 0 / 1 / 2 per 50 iterations;
+ppo21 40, ppo20 22), site 22, building 270 (ppo21 358), pop 363 (485), garrison -546 (-546), defeat -960 = 48 games (ppo21 69,
+ppo20 97; 9 / 5 / 7 / 4 / 10 / 13 per 50), city_lost 0, explore 39. Episodes 253; mean unstick per episode 50 (ppo21 38, ppo20
+28) and mean episode turn 57 (64, 79): the games got slower. Second cities seen: turn_088 33 sightings (3 cities twice), turn_080
+4, world 615 4, worlds 613 / 614 / 616 none. Note: ppo21 trained on the code before the chain (settlers 2.0, no chain); the chain
+appears in ppo21's scoring rows only because the scorer ran the new code.
+
+Scored (MOM_STUCK_LIMIT=1200):
+- From turn_088 (1,500 decisions): no Settlers in either game, turns 97 and 95 (unstick 94 / 103), 11 and 10 buildings. ppo20
+  and ppo21 both founded the second city from this save.
+- From turn_080 (2,000 decisions): no Settlers, turns 85 (cut by the stuck limit at 1,678) and 91, 8 and 9 buildings.
+- New worlds sampled (3,000 decisions): no Settlers in any game; 601 defeated at turn 24 (the raider world); 600 to turn 126 with 7
+  buildings; 603 to turn 124 with 4; 602 stuck at turn 29 (unstick 202).
+- New worlds greedy: all four ran the full 3,000 decisions, no capital lost (ppo21 greedy stalled at turn 15-30; ppo20 greedy lost
+  two); turns 76 / 125 / 121 / 99, buildings 6 / 8 / 5 / 7, a Settlers in hand in 600 (idle 1,632 decisions, garrison -21.7) and
+  601; and **world 603 founded a second city at turn 97, the first new-world founding in any scored game**: Settlers ordered at
+  89 by the production macro, produced by 93, the settle macro walked at 96 to (29,25) one square away with a site score of 21
+  (27 squares explored), Build at 97. Chain paid 2.0 + 2.9 and city 3.0; the site bonus paid 0 (floor 150).
+
+Verdict. The two changes were run together, so the training numbers (defeats 97 -> 69 -> 48 across ppo20/21/22) cannot be split
+between them. The chain as the only Settlers incentive: harmful for sampled play and the save starts (no Settlers anywhere; the
++2 per Settlers produced was the pay that got them ordered in ppo19-21), while greedy play gained (no losses, 5-8 buildings, one
+founding). The founding was on a poor square because the chain's found stage and the city pay (4 + 3) are the same on any square
+and the site bonus (0 at score 150 and below) does not weigh against them: Boss's doctrine is population first. The per-turn
+discount: pending, confounded; a run with the discount alone (settlers 2.0 back, chain off) would settle it. Next: the +2 per
+Settlers back beside the chain, the found stage scaled by the site score (or Build masked below a floor), then the discount alone.
