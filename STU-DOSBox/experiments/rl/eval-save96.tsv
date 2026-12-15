@@ -19,3 +19,7 @@ ppo21-garrison-300-save80	0	2000	90	1	11	1.733	0	28	24	11	9	30	1	17	building=1.0
 ppo21-garrison-300-save80	1	2000	121	1	8	12.190	0	40	60	8	11	7	0	17	building=3.0 chain=0.3 explore=0.2 late=-2.2 pop=1.0 prod=1.0 prog=0.0 settlers=10.0 spell=1.0
 ppo21-garrison-300-save88	0	1500	105	2	10	20.289	0	37	53	10	11	27	2	17	building=3.0 chain=8.8 city=3.0 late=-1.1 pop=1.0 prod=1.5 prog=0.0 settlers=4.0 site=2.0
 ppo21-garrison-300-save88	1	1500	103	1	93	4.131	0	55	12	12	11	25	2	17	building=3.0 late=-1.2 pop=2.0 prod=1.5 prog=0.4
+ppo22-chain-300-save88	0	1500	97	1	11	3.656	0	23	94	11	11	40	2	17	building=3.0 late=-0.8 pop=1.0 prod=2.0 prog=0.0
+ppo22-chain-300-save88	1	1500	95	1	11	1.779	0	53	103	11	10	27	2	17	building=2.0 late=-0.5 pop=1.0 prod=0.7 prog=0.1
+ppo22-chain-300-save80	0	1678	85	1	10	-0.891	0	66	120	10	8	20	1	17	late=-0.6 prog=0.3 spell=1.0
+ppo22-chain-300-save80	1	2000	91	1	11	1.947	0	61	124	11	9	30	1	17	building=1.0 explore=0.5 late=-0.7 pop=1.0 prod=1.0 prog=0.1 spell=1.0
