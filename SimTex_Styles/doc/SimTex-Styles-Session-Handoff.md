@@ -130,7 +130,7 @@ OPEN ITEMS
    titles); EMM_Present checked against LIM EMS 4.0 Appendix B (open handle technique; Lo-tech transcription; the J:
    copy MPL LIM4.DB is encoded, POCEMS/LIM4/LIM4.TXT is MSJ Jan 1988 code, the other detection method). MAGIC seg012
    is the same 12: same-pairs pending at Piethawn. ReMoM declares EMM_MapFourPages (first, handle); the asm is
-   (handle, first) - for Jim, not edited here. Next: EMS seg013 (32), then ovr093.
+   (handle, first) - Jim handed it to the ReMoM-Bugs session (2026-12-12). Next: EMS seg013 (32), then ovr093.
 5. Empty routines: no invented names, a note each. tools/simtex_empty_routines.py -> doc/SimTex-Empty-Routines.tsv;
    tools/simtex_empty_routines_doc.py -> notes + STU-Extras/doc/EMPTY_ROUTINES.md (shared). SimTex releases only:
    Insecticide (1.40n) and the community patches (1.50-1.60) say nothing about an empty routine. Per-game docs

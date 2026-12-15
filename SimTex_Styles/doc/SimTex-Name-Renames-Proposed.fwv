@@ -428,15 +428,38 @@ Selection_Box                                      keep    Selection_Box        
 Selection_Box_Draw                                 rename  Draw_Selection_Box               Selection_Box's auto function; as MoO2 Draw_Generic_Replacement_Box; tier-3 decision
 Calc_Unit_Level                                    keep    Calc_Unit_Level                  the unit's level with Heroism, Warlord and Crusade; as MoO2 Calc_Ship_Level; tier-3 decision
 Unit_Base_Level                                    keep    Unit_Base_Level                  the level from XP alone (1.31, for Kill_Unit); as MoO2 Get_Officer_Base_Level; tier-3 decision
-EMM_DetectDevice                                   rename  EMM_Present                      tests for the EMM (LIM Appendix B open handle) + 4.0 + page frame; tier-3 decision
-EMM_GetHandleCount                                 rename  EMM_Open_Handles                 4Bh: handles in use; tier-3 decision
-EMM_GetFreePageCnt                                 rename  EMM_Pages_Free                   42h: unallocated pages; tier-3 decision
-EMM_GetPageCount                                   rename  EMM_Pages_Owned                  4Ch: pages a handle holds; tier-3 decision
-EMM_MakeNamedHandle                                rename  EMM_Allocate                     43h + 5301h: allocate and name; tier-3 decision
-EMM_GetHandleName                                  rename  EMM_Handle_Name                  5300h; tier-3 decision
-EMM_ReleaseHandle                                  rename  EMM_Release                      45h; SimTex's own verb ('released'); tier-3 decision
-EMM_MapnRead                                       rename  EMM_Read                         maps the frame and copies out; handle last like lbx_read_*; tier-3 decision
-EMM_MapnWrite                                      rename  EMM_Write                        maps the frame and copies in; tier-3 decision
-EMM_GetPageFrame                                   rename  EMM_Frame_Segment                returns the stored page frame segment; tier-3 decision
-EMM_MapFourPages                                   rename  EMM_Map_Frame                    4 x 44h: fills the 64K frame; tier-3 decision
-EMM_MapMulti4                                      rename  EMM_Fast_Map_Frame               one 50h call, saves registers; MoO2 Fast_ prefix; tier-3 decision
+EMM_DetectDevice                                   rename  Test_For_EMM                     tests for the EMM (LIM Appendix B open handle) + 4.0 + page frame; tier-3 decision
+EMM_GetHandleCount                                 rename  Get_Open_EMM_Handle_Count        4Bh: handles in use; tier-3 decision
+EMM_GetFreePageCnt                                 rename  Get_Remaining_EMM_Blocks         42h: unallocated blocks (SimTex's word); tier-3 decision
+EMM_GetPageCount                                   rename  Get_EMM_Handle_Blocks            4Ch: blocks a handle holds; tier-3 decision
+EMM_MakeNamedHandle                                rename  Allocate_EMM_Space               43h + 5301h: allocate and name; tier-3 decision
+EMM_GetHandleName                                  rename  Get_EMM_Handle_Name              5300h; tier-3 decision
+EMM_ReleaseHandle                                  rename  Release_EMM_Handle               45h; SimTex's own verb ('released'); tier-3 decision
+EMM_MapnRead                                       rename  Copy_EMM_To_Far                  maps the frame and copies out; handle last like lbx_read_*; tier-3 decision
+EMM_MapnWrite                                      rename  Copy_Far_To_EMM                  maps the frame and copies in; tier-3 decision
+EMM_GetPageFrame                                   rename  Get_EMM_Frame_Seg                returns the stored page frame segment; tier-3 decision
+EMM_MapFourPages                                   rename  Map_EMM_Frame                    4 x 44h: fills the 64K frame; tier-3 decision
+EMM_MapMulti4                                      rename  Fast_Map_EMM_Frame               one 50h call, saves registers; MoO2 Fast_ prefix; tier-3 decision
+EMM_Startup                                        rename  Init_EMM                         EMS table startup; Init_Keyboard, Init_Mouse_Driver; tier-3 decision
+EMM_ReleaseAll                                     rename  Release_All_EMM_Handles          releases all at exit; not a stub; Stop_All_Sounds; tier-3 decision
+EMM_Release_Resd                                   rename  Release_Reserved_EMM             reserved handles only, for GAME_EXE_Swap; tier-3 decision
+EMM_GetHandle                                      rename  Open_EMM_Handle                  find or allocate a named handle; file-open semantics; tier-3 decision
+EMM_CheckHandleOpen                                rename  Is_EMM_Handle_Open               name -> handle or 0; tier-3 decision
+UU_EMM_ReleaseHnd                                  rename  Release_LBX_From_EMM             release an LBX file's handle and table entry; unused; tier-3 decision
+UU_EMM_Available                                   rename  EMM_Active                       returns the flag Init_EMM sets; Mouse_Active; unused; tier-3 decision
+EMM_Set_Minimum                                    rename  Set_EMM_Minimum                  Set_Music_Volume; tier-3 decision
+EMM_GetLowString                                   rename  EMM_Minimum_Message              "You must have at least nK of expanded memory."; tier-3 decision
+EMM_Load_LBX_File                                  rename  Load_LBX_Into_EMM                whole LBX file into EMM; worker; tier-3 decision
+EMM_Load_LBX_File_0                                rename  Cache_Load_LBX                   non-reserved: MoO2 Cache_Load_*; tier-3 decision
+EMM_Load_LBX_File_1                                rename  Load_LBX_Into_Reserved_EMM       "loaded into reserved EMM"; tier-3 decision
+UU_EMM_LoadLBX_Fail                                rename  Load_LBX_Record_Into_EMM         one entry; tail bug; tier-3 decision
+RP_EMM_LoadLBX2Hnd                                 rename  Load_Record_Into_EMM             flag 0 wrapper; tier-3 decision
+RP_EMM_LoadLBX2Hnd2                                rename  Load_Record_Into_EMM_2           flag 1 wrapper; tier-3 decision
+UU_EMM_CustomLBXLoad                               rename  Load_Partial_LBX_Record_Into_EMM range of an entry; LBX_readPartialRecord; tier-3 decision
+UU_EMM_CustLoadLBX                                 rename  Load_Partial_Record_Into_EMM     flag 0 wrapper; tier-3 decision
+UU_EMM_CustLoadLBX2                                rename  Load_Partial_Record_Into_EMM_2   flag 1 wrapper; tier-3 decision
+EMM_LBX_EntryLoader                                rename  Farload_EMM_Library              as Farload_Buffer_Library; tier-3 decision
+EMM_LBX_Load_Picture_Header                        rename  Load_Picture_Header_From_EMM     reserved picture header; tier-3 decision
+EMM_LBX_RecLoader                                  rename  Farload_EMM_Library_Data         as Farload_Buffer_Library; tier-3 decision
+EMM_LBXR_DirectLoad                                rename  Farload_EMM_Data_Static          as Farload_Buffer_Library; tier-3 decision
+UU_EMM_LBX_Load2Hnd                                rename  Load_LBX_Into_EMM_Handle         into a caller's handle; likely dev/test; tier-3 decision
