@@ -2448,3 +2448,47 @@ per-decision discount every wasted decision delayed all future reward. Verdict: 
 The falling defeat counts (97 -> 69 -> 48 -> 22) are confounded by pace: fewer turns per episode means fewer raids. Next (ppo24):
 the per-decision discount back (gamma 0.998, lambda 0.97) with the chain, the +2 per Settlers and the found stage by site score
 kept, so the chain is scored on its own against ppo21.
+
+### 2026-12-15 (15:00): ppo24 (Boss: "go ahead"): the per-decision discount back, the chain kept
+
+`ppo24-chain-dec`: ppo23's reward (chain, +2 per Settlers, found stage by site score, settlers/sent milestones) with the trainer's
+discount per decision again (`--gamma 0.998 --lam 0.97`, ppo17-21's horizon), no `--gamma-turn`. The chain's own GAMMA_TURN 0.99
+(idle Settlers cost per turn) stays inside the reward. Same six games, 300 iterations, launched 14:58, expected 50 min. This is the
+chain scored against ppo21 with one change between them.
+
+**ppo24-chain-dec result (launched 14:58, done 15:53, 54 min).** 300 iterations, 460,800 decisions. Paid: settlers 328 = 164
+produced (ppo21 173), chain 186, city 69 = 23 founded (ppo21 40), site 37, building 510 (358), pop 558 (485), garrison -190
+(-546), defeat -1,580 = 79 games (69), city_lost -10. Episodes 232, mean episode turn 67 (64), mean unstick 44 (38): the pace is
+back. Second cities seen in turn_088 (60 sightings), turn_080 (4), worlds 613 (6) and 614 (2).
+
+Scored (MOM_STUCK_LIMIT=1200):
+- From turn_088 (1,500 decisions): BOTH games founded (36,18), score 297, at turns 98 and 97 (chain 6.7 / 3.7, site 2.0). Game 0
+  lost the new city at turn 100 with no combat shown (taken empty in the AI phase), ordered another Settlers at 106 and walked it
+  back toward the same square at 109. The square is contested around turns 97-103: ppo21's turn_080 Settlers vanished there at
+  99-119; Boss founded it at 104 and kept it.
+- From turn_080 (2,000 decisions): game 0 ordered Settlers at 92, had two alive by 98, walked them (the slot toggling looped at
+  99: "slots still 0/1" four times), no founding by turn 99; game 1 ended in a combat read at turn 91 (cities 0), 9 buildings.
+- New worlds sampled (3,000 decisions): Settlers ordered in 4 of 4 games (ppo21 3 of 4, ppo22/23 0 of 4); no capital lost (602
+  ended inside a combat at its capital at turn 124); turns 103 / 146 / 124 / 144; buildings 7 / 3 / 5 / 7; Spellbook share 0-9%;
+  no site ever visible, no settle press.
+- New worlds greedy: 600 defeated at turn 74 after 4 Settlers; 601 stuck at turn 95 (unstick 117) after 5 Settlers; 602 to turn
+  128 with 7 Settlers (settlers 14.0), population 4, 3 buildings; 603 ordered Settlers at turn 0, produced by 26, walked at 29
+  and founded (25,30) at turn 30 with a site score of 34 (chain -0.75 at the Build: the found stage paid little), then stalled
+  on the Overland for 1,200 decisions with the units out (garrison -16.9). The second new-world founding of any scored game, and
+  again on a poor square: the flat +3 city pay still made it worth founding.
+
+| run (new worlds) | sampled: Settlers / lost / buildings | greedy: Settlers / lost / buildings / foundings |
+|---|---|---|
+| ppo21 (per-decision, no chain) | 3 of 4 / 1 / 4 2 4 10 | 4 of 4 then idle / 0 / 3 3 3 3 / 0 |
+| ppo22 (per-turn, chain only) | 0 of 4 / 1 / 7 2 3 4 | 3 of 4 / 0 / 6 8 5 7 / 1 (score 21) |
+| ppo23 (per-turn, chain + 2 + found x score) | 0 of 4 / 0 / 3 4 3 6 | 0 of 4 / 0 / 3 3 1 3 / 0 |
+| ppo24 (per-decision, chain + 2 + found x score) | 4 of 4 / 0 / 7 3 5 7 | 4 of 4, 4-7 each / 1 / 2 3 3 3 / 1 (score 34) |
+
+Verdicts. The chain with the per-decision discount, against ppo21 with one change between them: Settlers ordering kept (4 of 4
+sampled), more buildings and a third of the garrison penalty in training, both turn-88 games founding at 97-98, no new-world
+loss in sampled play. The cost is the stockpile: greedy play produces 4-7 Settlers per game and keeps the capital at 4
+population, because the +2 per Settlers is paid on every repeat (the city repeats the product) while the chain's alive stage pays
+once and no site is ever visible to spend them on. That is Boss's "pay the choice" trap (reward-design-notes), reached by the
+pay on a count. The found stage by site score worked as built (chain -0.75 at a score-34 Build) but the flat +3 city pay
+still made the founding worth it. Next (ppo25): pay the +2 only when no Settlers is alive (a stockpile earns nothing), scale the
++3 city pay by the site score like the found stage (or mask Build below 150), everything else as ppo24.
