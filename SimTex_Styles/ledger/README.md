@@ -2,7 +2,12 @@
 
 The agreed schema, 2026-12-10. Written by the Piethawn name-sync session (MoO2_Debug) from SimTex_Styles' draft
 (`doc/Ledger-Schema-Proposal.md`, 2026-12-09), checked against Piethawn's code and the IDA folders. Changes from the
-draft are listed at the end.
+draft are listed at the end; "First build" (2026-12-15) lists what the build settled.
+
+Build and check (Piethawn; capstone is needed, so `C:/Python314/python.exe`, not Piethawn's `.venv`):
+
+    C:/Python314/python.exe -B function_mesh/ledger_build.py
+    C:/Python314/python.exe -B function_mesh/ledger_check.py
 
 The ledger is the one record of what every routine in Master of Orion 1, Master of Magic and Master of Orion 2 is
 called, and why. At the cutover it replaces ReMoM as the source of names for SimTex's routines: the apply step
@@ -89,7 +94,7 @@ Generated from the reference databases' exports. Piethawn rebuilds it; nobody ed
 | `kind` | `code`, or `library` (compiler runtime, Part 0) |
 | `symbol` | MOO2 only: the Watcom linker symbol from the debug info (`main_`, `Update_Fields_`). The apply step renders ORION2 names from it. |
 | `moo2_module` | MOO2 only: the module the debug info gives (`F:\WLIBS\animate\animate.c`) |
-| `remom_id` | MOM only: the ReMoM procedure id, normalized like the counterparts table (`WZD o140p03`, `MGC s14p01`). A cross-reference that lets the apply step find the routine in ReMoM's C; never a key. |
+| `remom_id` | MOM only: the ReMoM procedure id in the function mesh's form (`WZD o140p03`, `MGC s014p01`: segment number 3 digits, procedure 2), from the mesh's ReMoM markers; the counterparts table's `s14p01` is read the same. A cross-reference that lets the apply step find the routine in ReMoM's C; never a key. ReMoM has ids for about 2,100 procedures; ReMoM compiles one C function per WIZARDS/MAGIC group, so one id in a group reaches all of it. |
 | `mesh_key` | the function mesh's key (`WZD@007530`) |
 | `status` | `active` or `withdrawn` |
 | `note` | why a routine was withdrawn, and which routine replaced it |
@@ -106,9 +111,9 @@ the same routine; no matching). The reference release has a row too.
 | `release` | release folder |
 | `exe` | the EXE in that release (the MoM demo has only `MAGIC`, holding code from both 1.31 programs) |
 | `addr` | start in that release's database |
-| `how` | `reference`; MoM / MoO1: the release map's match (`address`, `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`); MoO2: `symbol` |
-| `code` | compared with the reference: `same`, `operands-differ`, `relocations`, `changed` |
-| `similarity` | for `changed`, as the release map gives it |
+| `how` | `reference`; MoM / MoO1: the release map's match as it writes it (1.00-1.30 and MoO1: `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`; 1.40n-1.60.00: `same`, `matched`, `segment-shifted`; the demo: its map's `how`); MoO2: `symbol` |
+| `code` | compared with the reference, in the release map's own word: MoM 1.00-1.30 `same`, `operands-differ`, `changed`, `absorbed`; MoM 1.40n-1.60.00 `same`, `patched`, `relocation-only`, `rewritten`, `replaced`, `needs-review`, `label-only`; MoO1 `same`, `operands-differ`, `changed`; MoO2 `same` or `changed` (instructions with addresses blanked, capstone 32-bit) |
+| `similarity` | where the release map gives one (the demo, MoO1 `changed`) |
 
 A routine with no row for a release is not placed there (new later, or rewritten).
 
@@ -122,17 +127,18 @@ accepted `same` or `descendant` pair.
 | `a`, `b` | the two routines. `a` is the earlier: by game (MOO1, MOM, MOO2), then by EXE in the order above, then by address. |
 | `kind` | `same`: the same code, apart from the compiler. `descendant`: the same SimTex library routine, changed in the later game (same job, same place in the call graph; module agreement is evidence, not a condition). `analogue`: written separately for the same job; a cross-reference only, never carries a name. |
 | `status` | `proposed`, `accepted` or `rejected` |
-| `source` | where the pair came from: `mesh MATCH`, `moo2_lineage`, `counterparts <id>` (the counterparts table), `orion_mom_match` (MoO1-MoM byte matches), `same definition` (one mom131 definition linked into several MoM EXEs; ORION/STARMAP likewise), `hand` |
+| `source` | where the pair came from: `code compare` (same code, below; `; orion_mom_match <how>` or `; starmap_mom_match <how>` added where moo1_130's match agrees), `mesh MATCH`, `moo2_lineage`, `moo2_names review` (analogue proposals), `counterparts <id>` (the counterparts table), `hand` |
 | `evidence` | why: the tests' results, the code facts. A `¿ ... ?` from the counterparts table is quoted word for word. |
-| `reviewer` | `Jim`, `SimTex_Styles`, or `rule`; empty while `proposed` |
+| `reviewer` | `Jim`, `SimTex_Styles`, or `rule`; empty while `proposed`. The person who decided (a rejection SimTex_Styles made and Piethawn recorded is `SimTex_Styles`). |
 | `date` | the day of the review; while `proposed`, the day it was proposed |
 
 Rules:
 - A `same` pair proven by code (mesh MATCH, MoO1-MoM byte match, one definition linked into several EXEs) is
   `accepted`, reviewer `rule`.
 - A `descendant` pair is applied only once a person accepts it.
-- Piethawn's rebuild never rewrites a reviewed row (one whose `reviewer` is set): its `status`, `reviewer`, `date`
-  and `evidence` stay as they are. It only adds new proposals and refreshes the `evidence` of rows still `proposed`.
+- Piethawn's rebuild never rewrites a row a person reviewed (`reviewer` `Jim` or `SimTex_Styles`): its `status`,
+  `reviewer`, `date` and `evidence` stay as they are. Rows by `rule` are derived again on every build (a better
+  rule or a corrected input changes them). Rows still `proposed` keep their date and get fresh evidence.
 - A rejected pair stays in the file, so it is not proposed again.
 - An `analogue` pair is recorded for reference; its status says whether a person agrees it is an analogue.
 
@@ -186,7 +192,8 @@ Warnings:
 
 ## Apply step and drift check (Piethawn)
 
-Neither exists yet; Piethawn writes both. The apply step resolves every name and writes it into each target in that
+The apply step doesn't exist yet; the drift check covers moo1_130 so far (`function_mesh/ledger_drift.py`). Piethawn
+writes both. The apply step resolves every name and writes it into each target in that
 target's form, through the existing parts' machinery where there is one (work copy, export and check, swap):
 
 | Target | Form | Machinery today |
@@ -196,7 +203,8 @@ target's form, through the existing parts' machinery where there is one (work co
 | mom131-bridge, mom131-source-map | C name | Part C |
 | MoO1: named 1.3 (C: and J:), official 1.3, older releases | C name | Part E |
 | ORION2: 1.31 (P6) and every release | the Watcom symbol from `routines.symbol` | Part F, P6 |
-| moo1_130, moo2-source | rename lists for their owners; nothing written there | project name maps |
+| moo1_130 | its owner applies the names itself and logs them (`re/name_map.tsv`, `re/function_index.tsv`, `docs/LEDGER_SYNC.txt`); the drift check reads them | `ledger_drift.py` |
+| moo2-source | rename lists for its owner; nothing written there | project name maps |
 | the function mesh's name inputs | C name | |
 
 A C name that several MoO2 modules define (a static) is rendered with its module, as Piethawn does now:
@@ -236,7 +244,7 @@ change: it is accepted into the ledger (and then applied everywhere) or rejected
 | `<EXE>.moo2-names.lineage.tsv` rows still `LINEAGE` | `descendant` pairs, `proposed` |
 | `<EXE>.moo2-names.review.tsv` `analogue` rows | `analogue` pairs, `proposed` |
 | `SimTex_Styles/doc/SimTex-MoO2-Counterparts.fwv` | proposed pairs only, source `counterparts <id>`, its `¿ ?` text word for word. The table stays hand-kept in `doc/`. Known error: WZD s029p02 is `Draw_Glassed_Animated_Sprite`, not `Remap_Draw` (already the accepted pair). |
-| moo1_130 `re/orion_mom_match.tsv` (`C:\STU\devel\moo1_130`; MoO1-MoM byte matches, used as code facts only) | `same` pairs, accepted by `rule` |
+| moo1_130 `re/orion_mom_match.tsv`, `re/starmap_mom_match.tsv` (`C:\STU\devel\moo1_130`; MoO1-MoM byte matches, by address, used as code facts only) | a note on the `code compare` pairs they agree with |
 | `SimTex_Styles/doc/SimTex-Name-Renames-Proposed.fwv`, `SimTex-Name-Change-List.md` | nothing directly: input for SimTex_Styles' tier 3 decisions |
 | ReMoM's and drake178's names | nothing. Archived outside the live repos. |
 
@@ -262,3 +270,65 @@ change: it is accepted into the ledger (and then applied everywhere) or rejected
 - The release table, with the community patches (1.40n-1.60.00) marked as not SimTex's.
 - LF line endings need a `.gitattributes` line (this repository has `core.autocrlf true`).
 - ReMoM drift is reported as a proposal, not reverted (Jim, 2026-12-08).
+
+## First build (2026-12-15)
+
+What `ledger_build.py` does where this schema left a choice:
+
+- **Reference exports**: MoM `J:\STU_DASM\IDA55_MOM131\{WIZARDS,MAGIC}.idb.ida55-functions.json`; MoO1
+  `J:\STU_DASM\IDA55_MOO1130_official\{ORION,STARMAP}.idb.ida55-functions.json`; MoO2 Piethawn
+  `in/moo2/ORION2.idb.ida55-functions.json` (P6). **ITEMMAKE is not in the ledger yet**: its database has no
+  functions export.
+- **Tier 1**: MoM `in/library-names/<EXE>.library-names.tsv`, MoO1 `in/library-names/<EXE>130.lib-match.tsv`
+  (functions only); MoO2 the debug symbols of Watcom's runtime modules (no path, no extension: `cstrt386`, `clock`),
+  source `Watcom <module>`. Third-party libraries in ORION2 (Miles `aila.asm`, Greenleaf `C:\GCL520\...`) keep their
+  debug names as tier 2.
+- **Same pairs by code** (WIZARDS/MAGIC, ORION/STARMAP, and each MoO1 EXE with each MoM EXE), source `code compare`:
+  - capstone 16-bit; two routines are candidates when their instructions are equal with addresses blanked: numbers in
+    memory operands (with their sign, `cs:` variables included) except `bp`-based ones (stack offsets are code facts),
+    branch and call targets, hex immediates;
+  - one routine of a shape on each side pairs at once; several of a shape pair by relocation-masked bytes;
+  - under 8 instructions, and among look-alikes, only next to a paired neighbour (the same object-file layout); across
+    games a look-alike needs paired neighbours on both sides (MoM inserted routines: `Print_Integer_Centered` after
+    `Print_Integer_Right`);
+  - one IDB may count a dead tail the other doesn't: equal up to a flow end (`ret`, `retf`, `iret`, `jmp`, DOS exit
+    `int 21h` with `ah = 4Ch`), then 1-2 more instructions on one side, unique both ways among the unpaired routines
+    (added 2026-12-16: `Quit_With_Message` / `Text_Add_CRLF_Print`, `Dither_Scramble_Seed` / `Random_LFSR8`; moo1_130's
+    tags showed the missing WIZARDS/MAGIC and ORION/STARMAP pairs); or one IDB ends the function one instruction early,
+    before its last `ret` / `retf` (STARMAP's `Transition_Interlace_Push`);
+  - calls must agree: where a routine's k-th callee already has a partner, the other routine's k-th callee must be it.
+    A callee without a partner is no evidence either way (MAGIC's `Selection_Box` calls its own `Do_Toggle_Pages` where
+    WIZARDS' calls `PageFlip_FX`).
+  Against moo1_130's `orion_mom_match.tsv` (ORION/WIZARDS): 536 agree, none disagree; its other rows are real changes
+  (`Read_Key` `mov bx, 6` / `4`, other AIL driver builds) or not function starts.
+- **A pair by rule that would put two routines of one EXE into one group is dropped** and logged; the MoM mesh MATCH
+  tables go before the MoO1 ones. First case: moo1_130's comment puts `Clear_Palette_Changes` on `Palette_Clear_Range`
+  (MoM `NX_VGA_ClearDAC`, which zeroes DAC colours); MoO2's `Clear_Palette_Changes` clears the upload flags, which is
+  MoM 01C9DE and moo1_130's `Palette_Unmark_Range`.
+- **One-time seeds** (2026-12-15): SimTex_Styles' 111 tier 3 rows from `doc/SimTex-Tier3-Decisions.tsv`, and from
+  `doc/SimTex-Tier3-MAGIC-Same-Pairs.tsv` the one same pair the code compare cannot reach
+  (`Draw_Glassed_EMM_Animated_Sprite`: the MAGIC IDB counts two unreachable instructions), as `hand`, reviewer
+  `SimTex_Styles`. From now on SimTex_Styles writes tier 3 rows and pair reviews into the ledger itself.
+- `lineage-accepted.tsv`'s three DESBOX analogue rows are pairs `analogue` / `accepted` / `hand`.
+
+## moo1_130 sync (2026-12-16)
+
+moo1_130 applied the ledger's names itself (its steps 136-138, `C:\STU\devel\moo1_130`; answers in
+`docs\LEDGER_SYNC.txt`). What Piethawn reads from it now:
+
+- `re/name_map.tsv`: one row per rename (routine key, old and new name, tier, scope, commit). `moo2_names.py` looks a
+  `re/xmatch/gold.tsv` name up as written and then as renamed: gold.tsv stays at the names of its day.
+- `re/function_index.tsv`: one row per ledger routine its source defines (name, basis 1/2/3 or `local`, file, line, its
+  MoM tags). The drift check reads it: a name that differs from the ledger's (`drift`, or `stale` where moo1_130 says it
+  carries the ledger name), MoM tags that disagree with the ledger group's MoM routines (`tags`), and its `local` names,
+  which are proposals for SimTex_Styles, never written into the ledger by moo1_130 or Piethawn.
+- Its tags (`/* ORION s006p01  STARMAP s016p01  WZD s006p01  MGC s006p01 */`) are IDA coordinates, not ledger keys;
+  function_index.tsv gives the key.
+- It builds with `-i40` now (TLINK keeps the 40 characters): the mesh compares moo1 map publics to 40 characters
+  (`registry.json` `identifier_significance`); MoM stays at 32.
+- **Its names are no longer evidence for pairs.** moo2_names makes a MoO1 MATCH row where the moo1 source name equals a
+  WLIBS name. Since moo1_130 takes its names from this ledger, such a row only echoes the ledger: the build skips a
+  MoO1 MATCH row when name_map shows moo1_130 renamed the routine to that MoO2 name, unless the row also cites one
+  of moo1_130's own "Simtex name" comments (83 skipped on 2026-12-16; each was already in its group another way).
+  `lineage-accepted.tsv` rows are found by the moo1 name before the rename too.
+- Its linker maps: `work/link_ORION.MAP`, `work/link_STARMAP.MAP` (copied to Piethawn `in/moo1/`).
