@@ -97,7 +97,9 @@ def read_accepted(path: Path) -> List[Dict[str, str]]:
     missing = [c for c in ("exe", "ida_name_before", "moo2_name", "status") if rows and c not in rows[0]]
     if missing:
         raise SystemExit(f"{path}: columns {missing} missing")
-    return rows
+    # analogue rows (kind "analogue", 2026-12-12) are recorded here until the ledger's pairs.tsv exists; they never
+    # carry a name, so the build sees only the descendant rows
+    return [r for r in rows if (r.get("kind") or "descendant") == "descendant"]
 
 
 def shape_text(loop: bool, cond: bool, n: int) -> str:

@@ -1,20 +1,19 @@
 {
   "source": "C:/STU/devel/moo1_130",
-  "commit": "b40b68bb913d1282775900d59ca0ad0b1957e6aa-dirty",
-  "taken": "2026-11-17T15:31:40-05:00",
-  "built_by": "tools/link_orion.py and tools/link_starmap.py (each clears work/bcc/L, so the MAPs are kept here)",
+  "commit": "ba1e4d86e4f5fef57f983779049734179da0e87d",
+  "taken": "2026-12-16T12:09:05-05:00",
+  "built_by": "tools/verify_links.sh (both programs link in work/bcc/L, so moo1_130 keeps work/link_ORION.MAP and work/link_STARMAP.MAP; copied here). Built with -i40 since step 136. taken = the commit date of the commit above.",
   "programs": {
     "ORION": {
       "map": "in/moo1/ORION.MAP",
-      "map_sha256": "aba83961ca75cfcdcd232fc9faf827b279952eb4fd28a2e7cefcbf8d0c6d7b35",
+      "map_sha256": "f59761f1e55a00603770373b9d7ebe165de525aaab279a84a8a048d11c3e21a2",
       "rebuilt_exe_sha256": "5f7dcc46a1d9a50efbbd4eb6780768b2789872cd3254cff1b8f0bea551064e18",
-      "link_errors": [
-        "_palette_entry_seg defined in module orion.c is duplicated in module graphics.c"
-      ]
+      "link_errors": [],
+      "note": "link errors not recorded for this link; moo1_130 docs/LEDGER_SYNC.txt: match_all 120 modules 0 FAIL, both EXEs whole-file identical"
     },
     "STARMAP": {
       "map": "in/moo1/STARMAP.MAP",
-      "map_sha256": "6957ff80f9091d6f20a89ff7a009e5ccf3e44e7c7f8e837deb422fea6d5d9502",
+      "map_sha256": "96d6134b572704d59c31061e823409ba7aa63edfdef854e4779397ab196f2482",
       "rebuilt_exe_sha256": "449d33a6812a731382d6b85bed144a2763eedb641cc856b576115b886cb7dbb2",
       "link_errors": []
     }

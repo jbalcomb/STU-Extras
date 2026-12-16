@@ -47,6 +47,9 @@ GOLD = Path("C:/STU/devel/moo1_130/re/xmatch/gold.tsv")
 # moo1_130's ORION <-> MoM byte matches, by address (2026-12-11): gold.tsv pairs by name and misses a pair whose
 # names differ, or that it never lists (ORION LBX_Load)
 ORION_MOM_MATCH = Path("C:/STU/devel/moo1_130/re/orion_mom_match.tsv")
+# moo1_130's renames (step 136 on, one row per rename): gold.tsv stays at the names of its day (b90b223), the mesh
+# carries moo1_130's current names, so a gold name is looked up as it is and then as renamed
+MOO1_NAME_MAP = Path("C:/STU/devel/moo1_130/re/name_map.tsv")
 ORION_MOM_HOW = ("exact", "fuzzy", "callgraph")       # "position" and "unmatched" are not evidence enough
 _ORION_MOM_PAIRS: List[Dict] = []                     # built on the ORION pass, reused for STARMAP (same names)
 OR2_ASM = Path("C:/STU_DASM/IDA55_MOO2131/ORION2.asm")
@@ -637,8 +640,11 @@ def moo1_rows(code: str, registry: Dict, wl: List[Dict], gold: List[Dict], mom_m
             continue
         m1, mm = (g["name_a"], g["name_b"]) if g["game_a"] == game else (g["name_b"], g["name_a"])
         r = mom_main.get(mm)
-        off = names_here.get(m1)
-        if not r or off is None or r["moo2_name"] == m1:
+        off = moo1_lookup(names_here, m1)
+        if not r or off is None:
+            continue
+        m1 = current[off][0]
+        if r["moo2_name"] == m1:
             continue
         fn = by_off.get(off)
         review.append({"ida_start": fn["linear"] if fn else "", "current_name": m1, "moo2_name": r["moo2_name"],
@@ -656,9 +662,10 @@ def moo1_rows(code: str, registry: Dict, wl: List[Dict], gold: List[Dict], mom_m
             continue
         m1, mm = (g["name_a"], g["name_b"]) if g["game_a"] == game else (g["name_b"], g["name_a"])
         r = mom_lineage.get(mm)
-        off = names_here.get(m1)
+        off = moo1_lookup(names_here, m1)
         if not r or off is None or not m1_file.get(off, "").startswith("src/engine/"):
             continue
+        m1 = current[off][0]
         fn = by_off.get(off)
         lineage_rows.append({
             "ida_start": fn["linear"] if fn else "", "current_name": m1, "moo2_name": r["moo2_name"],
@@ -789,6 +796,19 @@ def apply_accepted(exe: str, lin: List[Dict], accepted: List[Dict], applied: Set
     return out
 
 
+def mark_rejected(exe: str, lin: List[Dict], accepted: List[Dict]) -> List[Dict]:
+    """A proposal (LINEAGE) that a reviewer rejected in lineage-accepted.tsv (status "rejected") is kept in the
+    lineage table as "LINEAGE rejected", so it is not offered again and not carried to MoO1 (2026-12-11)."""
+    rejected = {(a["ida_name_before"], a["moo2_name"]): a for a in accepted
+                if a["exe"] == exe and a["status"] == "rejected"}
+    for x in lin:
+        a = rejected.get((x["current_name"], x["moo2_name"]))
+        if a and x["confidence"] == "LINEAGE":
+            x["confidence"] = "LINEAGE rejected"
+            x["evidence"] = f"rejected ({a.get('reviewed', '')}): {a.get('evidence', '')}; " + x["evidence"]
+    return lin
+
+
 def orion_mom_pairs(current: Dict, by_off: Dict) -> List[Dict]:
     """moo1_130's ORION <-> MoM byte matches (re/orion_mom_match.tsv: `orion` seg:off in the 0x1000-based frame,
     `mom` "WIZARDS 1584:000a"), as gold.tsv-style SAME rows by name: the moo1 source name at the ORION address, the
@@ -818,6 +838,34 @@ def orion_mom_pairs(current: Dict, by_off: Dict) -> List[Dict]:
                         "source": f"orion_mom_match {row['how']} {row.get('ratio', '')} (ORION {row['orion']})",
                         "note": ""})
     return out
+
+
+def moo1_renames() -> Dict[str, str]:
+    """moo1_130 re/name_map.tsv: old name -> its latest new name (renames chained in file order)."""
+    if not MOO1_NAME_MAP.is_file():
+        return {}
+    out: Dict[str, str] = {}
+    for r in mesh.read_tsv(MOO1_NAME_MAP):
+        if r.get("kind", "function") != "function":
+            continue
+        for k, v in list(out.items()):
+            if v == r["old_name"]:
+                out[k] = r["new_name"]
+        out[r["old_name"]] = r["new_name"]
+    return out
+
+
+_MOO1_RENAMES: Dict[str, str] = {}
+
+
+def moo1_lookup(names_here: Dict[str, int], name: str):
+    """The offset of a moo1_130 name from gold.tsv: as written, else as moo1_130 renamed it."""
+    if name in names_here:
+        return names_here[name]
+    if not _MOO1_RENAMES:
+        _MOO1_RENAMES.update(moo1_renames())
+    new = _MOO1_RENAMES.get(name)
+    return names_here.get(new) if new else None
 
 
 def read_gold() -> List[Dict]:
@@ -890,8 +938,9 @@ def main() -> int:
         m, r = one_to_one(m + acc, [x for x in r if (x["key"], x.get("moo2_symbol")) not in done])
         if code == "WZD":
             carry = {d: x for x in m for d in x.get("_defs", [])}
+        lin = mark_rejected(exe, lin, accepted)
         mom_main_by_name.update({x["current_name"]: x for x in m})
-        mom_lineage_by_name.update({x["current_name"]: x for x in lin})
+        mom_lineage_by_name.update({x["current_name"]: x for x in lin if x["confidence"] == "LINEAGE"})
         write(m, OUT / f"{exe}.moo2-names.tsv")
         write(r, OUT / f"{exe}.moo2-names.review.tsv")
         write(lin, OUT / f"{exe}.moo2-names.lineage.tsv")
@@ -928,6 +977,7 @@ def main() -> int:
         acc = apply_accepted(exe, lin, accepted, applied, functions, wl, failed)
         done = {(x["key"], x["moo2_symbol"]) for x in acc}
         m, r = one_to_one(m + acc, [x for x in r if (x["key"], x.get("moo2_symbol")) not in done])
+        lin = mark_rejected(exe, lin, accepted)
         write(m, OUT / f"{exe}.moo2-names.tsv")
         write(r, OUT / f"{exe}.moo2-names.review.tsv")
         write(lin, OUT / f"{exe}.moo2-names.lineage.tsv")

@@ -146,8 +146,8 @@ class RealStarmapTest(unittest.TestCase):
 
     def test_map_only_function(self):
         """DOS_Disk_Free: in the MAP and the source, missed by Ghidra; IDA missed it too until P6 made it from the MAP
-        (the swapped-in starmap.idb)."""
-        n = [n for n in self.result["nodes"] if n.names.get("map") == "_DOS_Disk_Free"][0]
+        (the swapped-in starmap.idb). moo1_130 renamed it Disk_Free (ledger tier 2, 2026-12-16); the IDB keeps P6's name."""
+        n = [n for n in self.result["nodes"] if n.names.get("map") == "_Disk_Free"][0]
         self.assertEqual(set(n.names), {"map", "ida"})
         self.assertEqual(n.names["ida"], "DOS_Disk_Free")
         self.assertEqual(n.cls, "game")

@@ -327,11 +327,14 @@ def build_binary(code: str, entry: Dict, registry: Dict, snap_root: Path, remom_
         member = program_membership(link_project, code, root)
         # Borland keeps 32 significant characters (-i32): the MAP's "_City_Screen_Add_Fields_Productio" is
         # City_Screen_Add_Fields_Production_Window. Key definitions by their public spelling, truncated.
+        # identifier significance of the project's build (registry "identifier_significance"; moo1_130 builds with
+        # -i40 since 2026-12-16, so its maps carry names up to 40 characters)
+        sig = int(entry.get("identifier_significance", SIGNIFICANT))
         defs = defaultdict(list)
         for r in read_tsv(snap_root / link_project / f"{link_project}_c_functions.tsv"):
             if "if0" not in r["flags"] and member(r["file"]):
-                defs[("_" + r["name"])[:SIGNIFICANT]].append(r)
-                defs[r["name"][:SIGNIFICANT]].append(r)
+                defs[("_" + r["name"])[:sig]].append(r)
+                defs[r["name"][:sig]].append(r)
         # the rebuilt EXE when it is on disk, else the sha256 recorded when it was built (moo1's links clear each
         # other's output: in/moo1/rebuild.manifest.json)
         rebuild = resolve(entry.get("rebuild_exe"))
@@ -342,7 +345,7 @@ def build_binary(code: str, entry: Dict, registry: Dict, snap_root: Path, remom_
         used = set()
         for off, public in map_publics:
             # a public with "_" is a C name (or a model-C PROC); without, a pascal / plain assembly name
-            hits = list({(h["file"], h["line"]): h for h in defs.get(public[:SIGNIFICANT], [])}.values())
+            hits = list({(h["file"], h["line"]): h for h in defs.get(public[:sig], [])}.values())
             if not hits:
                 continue
             n = nodes[off]

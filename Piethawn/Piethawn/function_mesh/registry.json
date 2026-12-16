@@ -62,6 +62,7 @@
       ],
       "link_project": "moo1",
       "rebuild_exe": "C:/STU/devel/moo1_130/work/bcc/L/ORION.EXE",
+      "identifier_significance": 40,
       "rename_authority": "moo1",
       "rebuild_sha256": "5f7dcc46a1d9a50efbbd4eb6780768b2789872cd3254cff1b8f0bea551064e18"
     },
@@ -82,6 +83,7 @@
       ],
       "link_project": "moo1",
       "rebuild_exe": "C:/STU/devel/moo1_130/work/bcc/L/STARMAP.EXE",
+      "identifier_significance": 40,
       "rename_authority": "moo1",
       "rebuild_sha256": "449d33a6812a731382d6b85bed144a2763eedb641cc856b576115b886cb7dbb2",
       "note": "Deliberately the cracked 1.3 STARMAP so AI agents can run it without the copy-protection quiz (user decision 2026-11-26). Differs from official 1.3 (C:/STU_DASM/MOOV13/STARMAP.EXE, MOOV13.ZIP, sha256 96f14facad04a576567f236c36e563e5199fb7bd7b69e6a9dc7f6c000601d7b8) in one byte: file 0x71BE6 75 0D -> 75 00 (jnz made a no-op) in Copy_Protection_Quiz (STM@071967). moo1_130 rebuilds this file."

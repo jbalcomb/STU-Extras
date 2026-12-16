@@ -27,6 +27,8 @@ The goal is one name for a routine through the games that carry it, MoO1 to MoM 
   applied like a MATCH row, and any MATCH row that gives the same function another routine moves to review. The
   LINEAGE tests run on accepted pairs too; one they don't pass is applied all the same, flagged
   `lineage-not-proposed`, with the tests' results in its evidence.
+  `kind` `analogue` rows (reviewed analogues, held here until the ledger's `pairs.tsv` exists) are never applied: the
+  build reads only `descendant` rows. `status` `rejected` keeps a refused proposal from being offered again.
 
 | EXE | MATCH rows (same + rename) | LINEAGE rows (accepted) | review rows |
 |---|---|---|---|
@@ -57,7 +59,8 @@ committed.
     name is kept.
 - `moo2_module`: the module the debug info gives for the routine.
 - `evidence`: how the row was matched.
-- `confidence`: `MATCH`, `LINEAGE`, `LINEAGE accepted`, or `review: <why>`.
+- `confidence`: `MATCH`, `LINEAGE`, `LINEAGE accepted`, `LINEAGE rejected` (a reviewer rejected it in
+  `lineage-accepted.tsv`; kept so it isn't offered again), or `review: <why>`.
 - `action`:
   - `same`: the name is already right. Protect it from Part B.
   - `rename`: write `moo2_name`.
