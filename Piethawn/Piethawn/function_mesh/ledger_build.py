@@ -233,6 +233,34 @@ class Ref:
                         self.stub_entry[start + 0x20 + 5 * i] = base + e
         self._shapes: Dict[int, Tuple[List, str, List]] = {}
 
+    def symbol_starts(self, sym2: Dict[int, Dict]) -> None:
+        """Make a routine of every function symbol IDA has no function start for (symbol_start_plan)."""
+        starts = sorted(self.fns)
+        plan = symbol_start_plan(starts, {a: self.fns[a]["_end"] for a in starts},
+                                 {a: s["symbol"] for a, s in sym2.items()})
+        img = REF[(self.game, self.exe)][1].read_bytes()
+        self.symbol_log = []
+        for how, a, b in plan:
+            if how == "inside":
+                self.symbol_log.append(f"ORION2 symbol inside an IDA function, left: {a:06X} {sym2[a]['symbol']} "
+                                       f"(in {self.fns[b]['name']} {b:06X})")
+                continue
+            nxt = self.fns[b] if how == "extend" else None
+            end = nxt["_end"] if nxt else b
+            seg = (nxt or self.fns[min(x for x in self.fns if x > a)])["start_ea"].split(":")[0]
+            ea = f"{seg}:{a:08X}"
+            fo = self.conv.to_file(ea)
+            fn = {"name": sym2[a]["symbol"], "segment": seg, "start_ea": ea, "start_linear": f"{a:X}",
+                  "end_linear": f"{end:X}", "size": end - a, "bytes_hex": img[fo:fo + end - a].hex().upper(),
+                  "_addr": a, "_end": end, "_file": fo}
+            if nxt:
+                del self.fns[b]
+            self.fns[a] = fn
+            how_text = f"IDA function {b:06X} starts there now" if nxt else "a routine of its own"
+            self.symbol_log.append(f"ORION2 symbol with no IDA function start, {how_text}: {a:06X}-{end:06X} "
+                                   f"{sym2[a]['symbol']}")
+        self.fns = dict(sorted(self.fns.items()))
+
     def key(self, addr: int) -> str:
         """Routine key of an address."""
         return rkey(self.game, self.exe, addr)
@@ -288,7 +316,36 @@ class Ref:
 
 def load_refs() -> Dict[Tuple[str, str], Ref]:
     """Every reference database."""
-    return {k: Ref(*k) for k in REF}
+    refs = {k: Ref(*k) for k in REF}
+    refs[("MOO2", "ORION2")].symbol_starts(moo2_symbols())
+    return refs
+
+
+def symbol_start_plan(starts: List[int], ends: Dict[int, int], symbols: Dict[int, str]) -> List[Tuple]:
+    """Where an ORION2 function symbol has no IDA function start: ("extend", addr, next start) when the next IDA
+    function has no symbol of its own (IDA started it late: NPC_To_Human_Diplomacy_ is a ret, an early return, and
+    its dead body IDA made a function one byte on), ("new", addr, end) when it sits in a gap (Combat_Screen_, an
+    empty function: one ret), ("inside", addr, function) when it lies inside an IDA function (left alone). Only
+    Watcom register-call symbols (Name_): a leading _ is cdecl code or data, which the symbols can't tell apart."""
+    import bisect
+    syms = sorted(symbols)
+    plan = []
+    for a in syms:
+        sym = symbols[a]
+        if a in ends or not sym.endswith("_") or sym.startswith("_"):
+            continue
+        i = bisect.bisect_right(starts, a) - 1
+        if i >= 0 and a < ends[starts[i]]:
+            plan.append(("inside", a, starts[i]))
+            continue
+        n = starts[i + 1] if i + 1 < len(starts) else None
+        j = bisect.bisect_right(syms, a)
+        s = syms[j] if j < len(syms) else None
+        if n is not None and n not in symbols and (s is None or s > n):
+            plan.append(("extend", a, n))
+        else:
+            plan.append(("new", a, min(x for x in (n, s) if x is not None)))
+    return plan
 
 
 # --------------------------------------------------------------------------- routines.tsv
@@ -363,16 +420,59 @@ def mesh_keys() -> set:
     return keys
 
 
+BORLAND_LIBS = [Path(r"J:\STU_WD\BCC\BCPP31\BORLANDC\LIB") / f for f in ("C0M.OBJ", "CM.LIB", "MATHM.LIB",
+                                                                              "OVERLAY.LIB")]
+
+
+def library_spans(refs) -> Dict[Tuple[str, str], List[Tuple[int, int, str]]]:
+    """(game, exe) -> (start, end, what) of the code that isn't SimTex's, for the 16-bit references:
+    - every Borland C++ 3.1 library module the code matcher places (library_names/lib_match.py, as Part 0's
+      run_lib_match.py): "<LIB> <module>";
+    - the AIL (Miles) segment: the one segment whose functions IDA names *AIL_* (MoO1 seg037/seg047, MoM
+      seg037/seg035): "AIL <segment>"."""
+    from library_names import lib_match
+    mods = lib_match.modules(BORLAND_LIBS)
+    out = {}
+    for (game, exe), ref in refs.items():
+        if ref.layout.kind == "le":
+            continue
+        img = REF[(game, exe)][1].read_bytes()
+        header = int.from_bytes(img[8:10], "little") * 16
+        spans = [(p.start - header + 0x10000, p.start - header + 0x10000 + p.length,
+                  f"{p.module.library} {p.module.name}") for p in lib_match.match(img, mods)]
+        ail = {f["segment"] for f in ref.fns.values() if "AIL_" in f.get("name", "")}
+        if len(ail) == 1:
+            (seg,) = ail
+            for s, e, n in ref.segs:
+                if n == seg:
+                    spans.append((s, e, f"AIL {seg}"))
+        out[(game, exe)] = sorted(spans)
+    return out
+
+
 def build_routines(refs, lib, sym2) -> List[Dict]:
-    """routines.tsv rows."""
+    """routines.tsv rows. kind: library (a compiler runtime name, or inside library_spans), stub (an overlay stub
+    entry: a jmp far into its overlay; note gives the routine it loads), else code."""
     rids, mkeys, rids_mk = remom_ids(), mesh_keys(), remom_ids_by_mesh_key()
+    spans = library_spans(refs)
     rows = []
     for (game, exe), ref in refs.items():
+        sp = spans.get((game, exe), [])
         for a, fn in sorted(ref.fns.items()):
             k = ref.key(a)
+            within = next((w for s, e, w in sp if s <= a < e), "")
+            kind, note = "code", ""
+            if fn["segment"].startswith("stub"):
+                kind = "stub"
+                t = ref.stub_entry.get(a)
+                note = f"stub of {ref.key(t)}" if t in ref.fns else "stub"
+            elif k in lib:
+                kind = "library"
+            elif within:
+                kind, note = "library", f"in {within}" + ("" if within.startswith("AIL ") else ", no public")
             row = {"routine": k, "game": game, "exe": exe, "ref_addr": h6(a), "ref_end": h6(fn["_end"]),
                    "segment": fn["segment"], "file_offset": h6(fn["_file"]) if fn["_file"] is not None else "",
-                   "kind": "library" if k in lib else "code", "status": "active"}
+                   "kind": kind, "status": "active", "note": note}
             if game == "MOO2":
                 s = sym2.get(a)
                 if s:
@@ -915,10 +1015,14 @@ def build_pairs(refs, sym2, lib_keys, old: List[Dict], log: List[str]) -> List[D
     log.append(f"counterparts table: {dict(n_cp)}")
     log.extend(f"dropped: {c}" for c in clashes)
 
-    # proposed rows of the old file keep their date
+    # proposed rows of the old file keep their date, and so do rule rows derived again unchanged
     for r in old:
         row = P.rows.get((r["a"], r["b"]))
-        if row and not r.get("reviewer") and row["status"] == "proposed":
+        if not row:
+            continue
+        if not r.get("reviewer") and row["status"] == "proposed":
+            row["date"] = r["date"]
+        elif r.get("reviewer") == "rule" and all(row[c] == r[c] for c in PAIR_COLS if c != "date"):
             row["date"] = r["date"]
     return sorted(P.rows.values(), key=lambda r: (order(r["a"]), order(r["b"])))
 
@@ -1002,6 +1106,7 @@ def main(argv=None) -> int:
     SEED_SAME, SEED_TIER3 = args.seed_same_pairs, args.seed_tier3
     log: List[str] = []
     refs = load_refs()
+    log += refs[("MOO2", "ORION2")].symbol_log
     lib = library_rows(refs)
     sym2 = moo2_symbols()
     routines = build_routines(refs, lib, sym2)

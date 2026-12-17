@@ -3,7 +3,11 @@ MOO1.ORION.010000	STARTX	1	C0M.OBJ c0.ASM		2026-12-15
 MOO1.ORION.010163	_cleanup	1	C0M.OBJ c0.ASM		2026-12-15
 MOO1.ORION.010176	_checknull	1	C0M.OBJ c0.ASM		2026-12-15
 MOO1.ORION.01019E	_terminate	1	C0M.OBJ c0.ASM		2026-12-15
+MOO1.ORION.0101B0	SaveVectors	1	C0M.OBJ c0.ASM		2026-12-17
 MOO1.ORION.0101F3	_restorezero	1	C0M.OBJ c0.ASM		2026-12-15
+MOO1.ORION.010220	Initialize	1	C0M.OBJ c0.ASM		2026-12-17
+MOO1.ORION.010264	Cleanup	1	C0M.OBJ c0.ASM		2026-12-17
+MOO1.ORION.0102A5	ErrorDisplay	1	C0M.OBJ c0.ASM		2026-12-17
 MOO1.ORION.0102AD	abort	1	C0M.OBJ c0.ASM		2026-12-15
 MOO1.ORION.0102C8	abs	1	CM.LIB ABS		2026-12-15
 MOO1.ORION.0102D6	atexit	1	CM.LIB ATEXIT		2026-12-15
@@ -344,7 +348,11 @@ MOO1.STARMAP.010000	STARTX	1	C0M.OBJ c0.ASM		2026-12-15
 MOO1.STARMAP.010163	_cleanup	1	C0M.OBJ c0.ASM		2026-12-15
 MOO1.STARMAP.010176	_checknull	1	C0M.OBJ c0.ASM		2026-12-15
 MOO1.STARMAP.01019E	_terminate	1	C0M.OBJ c0.ASM		2026-12-15
+MOO1.STARMAP.0101B0	SaveVectors	1	C0M.OBJ c0.ASM		2026-12-17
 MOO1.STARMAP.0101F3	_restorezero	1	C0M.OBJ c0.ASM		2026-12-15
+MOO1.STARMAP.010220	Initialize	1	C0M.OBJ c0.ASM		2026-12-17
+MOO1.STARMAP.010264	Cleanup	1	C0M.OBJ c0.ASM		2026-12-17
+MOO1.STARMAP.0102A5	ErrorDisplay	1	C0M.OBJ c0.ASM		2026-12-17
 MOO1.STARMAP.0102AD	abort	1	C0M.OBJ c0.ASM		2026-12-15
 MOO1.STARMAP.0102C8	abs	1	CM.LIB ABS		2026-12-15
 MOO1.STARMAP.0102D6	atexit	1	CM.LIB ATEXIT		2026-12-15
@@ -1707,6 +1715,7 @@ MOO2.ORION2.025C7C	NPC_Diplomacy_Buildup_Penalties	2	ORION2 symbol NPC_Diplomacy
 MOO2.ORION2.025DF1	NPC_Declarations_Of_War	2	ORION2 symbol NPC_Declarations_Of_War_		2026-12-15
 MOO2.ORION2.02670A	NPC_Peace_Negotiations	2	ORION2 symbol NPC_Peace_Negotiations_		2026-12-15
 MOO2.ORION2.02689D	NPC_Required_Alliances	2	ORION2 symbol NPC_Required_Alliances_		2026-12-15
+MOO2.ORION2.026990	NPC_To_Human_Diplomacy	2	ORION2 symbol NPC_To_Human_Diplomacy_		2026-12-17
 MOO2.ORION2.026BBD	Get_Tech_Exchange_Reaction	2	ORION2 symbol Get_Tech_Exchange_Reaction_		2026-12-15
 MOO2.ORION2.026D0D	compare_tech	2	ORION2 symbol compare_tech_		2026-12-15
 MOO2.ORION2.026D12	reverse_compare_tech	2	ORION2 symbol reverse_compare_tech_		2026-12-15
@@ -1985,6 +1994,7 @@ MOO2.ORION2.0465D0	Add_Tactical_Combat_Fields	2	ORION2 symbol Add_Tactical_Comba
 MOO2.ORION2.046CC8	Assign_Combat_Grids	2	ORION2 symbol Assign_Combat_Grids_		2026-12-15
 MOO2.ORION2.046F42	Assign_Mouse_Images	2	ORION2 symbol Assign_Mouse_Images_		2026-12-15
 MOO2.ORION2.04752F	Set_Legal_Moves	2	ORION2 symbol Set_Legal_Moves_		2026-12-15
+MOO2.ORION2.0478A2	Combat_Screen	2	ORION2 symbol Combat_Screen_		2026-12-17
 MOO2.ORION2.0478A3	Colony_Has_Defenses	2	ORION2 symbol Colony_Has_Defenses_		2026-12-15
 MOO2.ORION2.0478FC	qsort_ship_array_by_size	2	ORION2 symbol qsort_ship_array_by_size_		2026-12-15
 MOO2.ORION2.047939	Tactical_Combat	2	ORION2 symbol Tactical_Combat_		2026-12-15
@@ -3460,6 +3470,7 @@ MOO2.ORION2.0A63DD	Text_Box_Cleanup	2	ORION2 symbol Text_Box_Cleanup_		2026-12-1
 MOO2.ORION2.0A644D	Text_Box_Get_Input	2	ORION2 symbol Text_Box_Get_Input_		2026-12-15
 MOO2.ORION2.0A64AB	Get_Mox_Text_Box_Base_Colors	2	ORION2 symbol Get_Mox_Text_Box_Base_Colors_		2026-12-15
 MOO2.ORION2.0A6547	Get_Help_Lbx_Name	2	ORION2 symbol Get_Help_Lbx_Name_		2026-12-15
+MOO2.ORION2.0A6A0E	Clear_Beam_SFX_Handles	2	ORION2 symbol Clear_Beam_SFX_Handles_		2026-12-17
 MOO2.ORION2.0A6A2E	Rob_Interpolate_Line	2	ORION2 symbol Rob_Interpolate_Line_		2026-12-15
 MOO2.ORION2.0A6B95	N_Frames_For_Last_Weapon_Fired	2	ORION2 symbol N_Frames_For_Last_Weapon_Fired_		2026-12-15
 MOO2.ORION2.0A6B9C	Draw_Generic_Beam	2	ORION2 symbol Draw_Generic_Beam_		2026-12-15
@@ -4561,6 +4572,7 @@ MOO2.ORION2.0ED908	Kill_Research_Buildings	2	ORION2 symbol Kill_Research_Buildin
 MOO2.ORION2.0ED9EC	Building_Worth	2	ORION2 symbol Building_Worth_		2026-12-15
 MOO2.ORION2.0EDAE2	Phase1_Building	2	ORION2 symbol Phase1_Building_		2026-12-15
 MOO2.ORION2.0EDB1D	Phase2_Building	2	ORION2 symbol Phase2_Building_		2026-12-15
+MOO2.ORION2.0EDB2D	Phase3_Building	2	ORION2 symbol Phase3_Building_		2026-12-17
 MOO2.ORION2.0EDB35	Kill_Buildings	2	ORION2 symbol Kill_Buildings_		2026-12-15
 MOO2.ORION2.0EDCBF	Kill_Spy	2	ORION2 symbol Kill_Spy_		2026-12-15
 MOO2.ORION2.0EDD73	Ship_Is_At_Colony	2	ORION2 symbol Ship_Is_At_Colony_		2026-12-15
@@ -5523,6 +5535,7 @@ MOO2.ORION2.126760	__doopen	1	Watcom fopen		2026-12-15
 MOO2.ORION2.126824	_fsopen	1	Watcom fopen		2026-12-15
 MOO2.ORION2.12685D	fopen	1	Watcom fopen		2026-12-15
 MOO2.ORION2.126867	close_file	1	Watcom fopen		2026-12-15
+MOO2.ORION2.1268CF	freopen	1	Watcom fopen		2026-12-17
 MOO2.ORION2.126911	fgets	1	Watcom fgets		2026-12-15
 MOO2.ORION2.12697A	fclose	1	Watcom fclose		2026-12-15
 MOO2.ORION2.1269A7	__shutdown_stream	1	Watcom fclose		2026-12-15
@@ -6238,12 +6251,14 @@ MOO2.ORION2.1509D8	unlink	1	Watcom unlnk		2026-12-15
 MOO2.ORION2.1509F9	rename	1	Watcom renam		2026-12-15
 MOO2.ORION2.150A27	__getctime	1	Watcom gtctm		2026-12-15
 MOO2.ORION2.150AEA	mktime	1	Watcom mktime		2026-12-15
+MOO2.ORION2.150C92	tryOSTimeZone	1	Watcom tzset		2026-12-17
 MOO2.ORION2.150CAA	tzset	1	Watcom tzset		2026-12-15
 MOO2.ORION2.150CEF	parse_time	1	Watcom tzset		2026-12-15
 MOO2.ORION2.150D13	parse_offset	1	Watcom tzset		2026-12-15
 MOO2.ORION2.150E3C	parse_rule	1	Watcom tzset		2026-12-15
 MOO2.ORION2.15100E	__brktime	1	Watcom gmtime		2026-12-15
 MOO2.ORION2.151123	_gmtime	1	Watcom gmtime		2026-12-15
+MOO2.ORION2.151141	gmtime	1	Watcom gmtime		2026-12-17
 MOO2.ORION2.15114E	__leapyear	1	Watcom timeutil		2026-12-15
 MOO2.ORION2.151189	calc_yday	1	Watcom timeutil		2026-12-15
 MOO2.ORION2.15126E	check_order	1	Watcom timeutil		2026-12-15
@@ -6418,6 +6433,7 @@ MOO2.ORION2.156157	setbuf	1	Watcom setbuf		2026-12-15
 MOO2.ORION2.156174	convDec	1	Watcom asctime		2026-12-15
 MOO2.ORION2.1561A7	_asctime	1	Watcom asctime		2026-12-15
 MOO2.ORION2.156294	_ctime	1	Watcom asctime		2026-12-15
+MOO2.ORION2.1562AD	ctime	1	Watcom asctime		2026-12-17
 MOO2.ORION2.1562B2	asctime	1	Watcom asctime		2026-12-15
 MOO2.ORION2.1562C0	AILSS_start	2	ORION2 symbol AILSS_start_		2026-12-15
 MOO2.ORION2.156400	_SS_build_amplitude_tables	2	ORION2 symbol _SS_build_amplitude_tables		2026-12-15
@@ -6541,6 +6557,7 @@ MOO2.ORION2.15C594	__IOMode	1	Watcom iomode		2026-12-15
 MOO2.ORION2.15C5E9	__SetIOMode	1	Watcom iomode		2026-12-15
 MOO2.ORION2.15C5FE	__InitFiles	1	Watcom initfile		2026-12-15
 MOO2.ORION2.15C675	__full_io_exit	1	Watcom ioexit		2026-12-15
+MOO2.ORION2.15C681	fcloseall	1	Watcom ioexit		2026-12-17
 MOO2.ORION2.15C686	docloseall	1	Watcom ioexit		2026-12-15
 MOO2.ORION2.15C6DE	intdos	1	Watcom intd386		2026-12-15
 MOO2.ORION2.15C730	DEFSMACKTIMERSETUP	2	ORION2 symbol DEFSMACKTIMERSETUP		2026-12-15
@@ -6571,6 +6588,7 @@ MOO2.ORION2.15D741	encode_symbol	2	ORION2 symbol encode_symbol_		2026-12-15
 MOO2.ORION2.15D8AB	get_current_count	2	ORION2 symbol get_current_count_		2026-12-15
 MOO2.ORION2.15D920	initialize_arithmetic_decoder	2	ORION2 symbol initialize_arithmetic_decoder_		2026-12-15
 MOO2.ORION2.15D98E	remove_symbol_from_stream	2	ORION2 symbol remove_symbol_from_stream_		2026-12-15
+MOO2.ORION2.15DACE	LoadKernel	2	ORION2 symbol LoadKernel_		2026-12-17
 MOO2.ORION2.15DBCA	CallKernel	2	ORION2 symbol CallKernel_		2026-12-15
 MOO2.ORION2.15DCEE	LoadTxStart	2	ORION2 symbol LoadTxStart_		2026-12-15
 MOO2.ORION2.15DD1A	LoadRxStart	2	ORION2 symbol LoadRxStart_		2026-12-15
@@ -6578,6 +6596,7 @@ MOO2.ORION2.15DD55	XferPDU	2	ORION2 symbol XferPDU_		2026-12-15
 MOO2.ORION2.15DDE1	NCheck	2	ORION2 symbol NCheck_		2026-12-15
 MOO2.ORION2.15DE09	GetPDU	2	ORION2 symbol GetPDU_		2026-12-15
 MOO2.ORION2.15DF24	__assert	1	Watcom assert		2026-12-15
+MOO2.ORION2.15DF53	sbrk	1	Watcom sbrk386		2026-12-17
 MOO2.ORION2.15E01B	__brk	1	Watcom sbrk386		2026-12-15
 MOO2.ORION2.15E0F0	AllocateGreenleafPortStructure	2	ORION2 symbol AllocateGreenleafPortStructure_		2026-12-15
 MOO2.ORION2.15E108	FreeGreenleafPortStructure	2	ORION2 symbol FreeGreenleafPortStructure_		2026-12-15
@@ -6808,6 +6827,7 @@ MOO2.ORION2.163003	InputBits	2	ORION2 symbol InputBits_		2026-12-15
 MOO2.ORION2.1631B8	FilePrintBinary	2	ORION2 symbol FilePrintBinary_		2026-12-15
 MOO2.ORION2.16321B	calloc	1	Watcom calloc		2026-12-15
 MOO2.ORION2.163233	fatal_error	2	ORION2 symbol fatal_error_		2026-12-15
+MOO2.ORION2.163289	abort	1	Watcom abort		2026-12-17
 MOO2.ORION2.16328F	__terminate	1	Watcom abort		2026-12-15
 MOO2.ORION2.1632B0	exit_function	2	ORION2 symbol exit_function_		2026-12-15
 MOO2.ORION2.1632E8	hook_break	2	ORION2 symbol hook_break_		2026-12-15
@@ -6820,6 +6840,7 @@ MOO2.ORION2.16371C	_breakchk	2	ORION2 symbol _breakchk		2026-12-15
 MOO2.ORION2.163800	_asgetdivisor	2	ORION2 symbol _asgetdivisor_		2026-12-15
 MOO2.ORION2.163896	__sigabort	1	Watcom signl		2026-12-15
 MOO2.ORION2.1638A0	__sigfpe_handler	1	Watcom signl		2026-12-15
+MOO2.ORION2.1638D5	signal	1	Watcom signl		2026-12-17
 MOO2.ORION2.16398A	raise	1	Watcom signl		2026-12-15
 MOO2.ORION2.163A4C	_chain_intr	1	Watcom chint386		2026-12-15
 MOO2.ORION2.163A65	__setenvp	1	Watcom setenvp		2026-12-15

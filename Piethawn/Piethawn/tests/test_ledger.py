@@ -6,6 +6,7 @@ from pathlib import Path
 
 from function_mesh import ledger_build as L
 from function_mesh import ledger_check as C
+from function_mesh import ledger_drift as D
 
 
 class NormOpsTests(unittest.TestCase):
@@ -128,6 +129,45 @@ class CheckTests(unittest.TestCase):
             self.ledger(d, [], [{"routine": "MOM.WIZARDS.010000", "name": "Foo", "tier": "3",
                                  "source": "SimTex_Styles", "reason": "", "date": "2026-12-15"}])
             self.assertEqual(C.main(["--ledger", t]), 1)
+
+
+class SymbolStartTests(unittest.TestCase):
+    def test_symbols_with_no_ida_start(self) -> None:
+        # IDA: 0x100-0x110 (has a symbol), 0x111-0x200 (none: started one byte late), 0x211-0x220 (has a symbol)
+        starts = [0x100, 0x111, 0x211]
+        ends = {0x100: 0x110, 0x111: 0x200, 0x211: 0x220}
+        symbols = {0x100: "A_", 0x110: "B_", 0x210: "C_", 0x211: "D_", 0x105: "E_", 0x208: "_data"}
+        self.assertEqual(L.symbol_start_plan(starts, ends, symbols),
+                         [("inside", 0x105, 0x100), ("extend", 0x110, 0x111), ("new", 0x210, 0x211)])
+
+
+class DriftTests(unittest.TestCase):
+    def ctx(self, pairs, names) -> "D.Ctx":
+        routines = [{"routine": k, "game": "MOM", "exe": k.split(".")[1], "ref_addr": k[-6:], "kind": "code",
+                     "status": "active", "remom_id": rid, "moo2_module": ""}
+                    for k, rid in (("MOM.WIZARDS.010000", "WZD s001p01"), ("MOM.MAGIC.010000", "MGC s001p01"),
+                                   ("MOM.MAGIC.010010", "MGC s001p02"))]
+        names = [{"routine": k, "name": n, "tier": "3"} for k, n in names]
+        pairs = [{"a": a, "b": b, "kind": "same", "status": "accepted"} for a, b in pairs]
+        return D.Ctx(routines, pairs, names)
+
+    def test_remom_renders_mgc_only_for_a_magic_group_named_like_a_wizards_group(self) -> None:
+        c = self.ctx([], [("MOM.WIZARDS.010000", "Foo"), ("MOM.MAGIC.010000", "Foo"), ("MOM.MAGIC.010010", "Bar")])
+        self.assertEqual(c.remom_rendered("MOM.MAGIC.010000")[0], "Foo_MGC")
+        self.assertEqual(c.remom_rendered("MOM.MAGIC.010010")[0], "Bar")
+        self.assertEqual(c.rendered("MOM.MAGIC.010000")[0], "Foo")
+
+    def test_one_group_across_both_exes_keeps_the_plain_name(self) -> None:
+        c = self.ctx([("MOM.WIZARDS.010000", "MOM.MAGIC.010000")], [("MOM.WIZARDS.010000", "Foo")])
+        self.assertEqual(c.remom_rendered("MOM.MAGIC.010000")[0], "Foo")
+
+    def test_compare_findings(self) -> None:
+        c = self.ctx([], [("MOM.WIZARDS.010000", "abort")])
+        self.assertIsNone(D.compare(c, ["MOM.WIZARDS.010000"], "abort", ""))
+        r = D.compare(c, ["MOM.WIZARDS.010000"], "_abort", "")
+        self.assertEqual((r["finding"], r["detail"]), ("drift", "the public symbol of the C name"))
+        self.assertEqual(D.compare(c, ["MOM.MAGIC.010000"], "sub_1234", "")["finding"], "noname")
+        self.assertEqual(D.compare(c, ["MOM.MAGIC.010000"], "Mine", "")["finding"], "local")
 
 
 if __name__ == "__main__":

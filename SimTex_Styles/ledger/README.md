@@ -91,13 +91,13 @@ Generated from the reference databases' exports. Piethawn rebuilds it; nobody ed
 | `ref_addr`, `ref_end` | start and end (exclusive) in the reference database |
 | `segment` | the IDA segment there (`seg000`, `ovr087`; ORION2: the LE object) |
 | `file_offset` | where the routine's code starts in the reference EXE |
-| `kind` | `code`, or `library` (compiler runtime, Part 0) |
+| `kind` | `code` (SimTex's), `library` (not SimTex's to name: a compiler runtime name from Part 0, or code inside a Borland C++ 3.1 library module the code matcher places, or in the AIL (Miles) segment; unnamed ones wait for a library-tier name, never a tier-3 one), or `stub` (an overlay stub entry, a 5-byte jmp far into its overlay: never named in the ledger; the apply step writes `j_<target's name>`) |
 | `symbol` | MOO2 only: the Watcom linker symbol from the debug info (`main_`, `Update_Fields_`). The apply step renders ORION2 names from it. |
 | `moo2_module` | MOO2 only: the module the debug info gives (`F:\WLIBS\animate\animate.c`) |
 | `remom_id` | MOM only: the ReMoM procedure id in the function mesh's form (`WZD o140p03`, `MGC s014p01`: segment number 3 digits, procedure 2), from the mesh's ReMoM markers; the counterparts table's `s14p01` is read the same. A cross-reference that lets the apply step find the routine in ReMoM's C; never a key. ReMoM has ids for about 2,100 procedures; ReMoM compiles one C function per WIZARDS/MAGIC group, so one id in a group reaches all of it. |
 | `mesh_key` | the function mesh's key (`WZD@007530`) |
 | `status` | `active` or `withdrawn` |
-| `note` | why a routine was withdrawn, and which routine replaced it |
+| `note` | why a routine was withdrawn, and which routine replaced it; `stub of <routine>` on a stub; `in <LIB> <module>, no public` or `in AIL <segment>` on unnamed library code |
 
 ### releases.tsv
 
@@ -125,7 +125,7 @@ accepted `same` or `descendant` pair.
 | Column | Contents |
 |---|---|
 | `a`, `b` | the two routines. `a` is the earlier: by game (MOO1, MOM, MOO2), then by EXE in the order above, then by address. |
-| `kind` | `same`: the same code, apart from the compiler. `descendant`: the same SimTex library routine, changed in the later game (same job, same place in the call graph; module agreement is evidence, not a condition). `analogue`: written separately for the same job; a cross-reference only, never carries a name. |
+| `kind` | `same`: the same code, apart from the compiler. `descendant`: the same SimTex routine, engine or game code alike, carried into the later game and changed there (same job, same place in the call graph; module agreement is evidence, not a condition). `analogue`: written separately for the same job; a cross-reference only, never carries a name. |
 | `status` | `proposed`, `accepted` or `rejected` |
 | `source` | where the pair came from: `code compare` (same code, below; `; orion_mom_match <how>` or `; starmap_mom_match <how>` added where moo1_130's match agrees), `mesh MATCH`, `moo2_lineage`, `moo2_names review` (analogue proposals), `counterparts <id>` (the counterparts table), `hand` |
 | `evidence` | why: the tests' results, the code facts. A `¿ ... ?` from the counterparts table is quoted word for word. |
@@ -192,7 +192,7 @@ Warnings:
 
 ## Apply step and drift check (Piethawn)
 
-The apply step doesn't exist yet; the drift check covers moo1_130 so far (`function_mesh/ledger_drift.py`). Piethawn
+The apply step doesn't exist yet. The drift check (`function_mesh/ledger_drift.py`) covers moo1_130, the named MoM 1.31 IDBs (through their function dumps), every MoM release IDB on J: (through releases.tsv) and ReMoM's C (by `remom_id`, in ReMoM's rendering with `_MGC`). Piethawn
 writes both. The apply step resolves every name and writes it into each target in that
 target's form, through the existing parts' machinery where there is one (work copy, export and check, swap):
 

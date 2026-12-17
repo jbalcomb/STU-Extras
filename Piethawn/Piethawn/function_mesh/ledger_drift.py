@@ -7,14 +7,30 @@ Targets so far:
   moo1_130  C:\\STU\\devel\\moo1_130\\re\\function_index.tsv (one row per ledger routine the source defines: routine,
             tag, name, basis, file, line, mom_tags) and re\\name_map.tsv (its renames); format in its
             docs\\LEDGER_SYNC.txt.
+  mom_idb   the named MoM 1.31 IDBs (C:\\STU_DASM\\IDA55_MOM131\\{WIZARDS,MAGIC}.idb), through their function dumps
+            in\\{WIZARDS,MAGIC}.idb.ida55-functions.json (the dump's work-copy stamp is printed: a dump older than the
+            IDB's last rename misses it). Keyed by address: MOM.<EXE>.<linear>.
+  mom_releases  every MoM release IDB on J: (J:\\STU_DASM\\<release>\\<EXE>.idb.ida55-functions.json, official 1.31
+            and the demo included), placed through releases.tsv (release, exe, addr).
+  remom     ReMoM's C functions with a procedure id (out\\function-mesh\\mesh\\remom_functions.current.tsv, written by
+            the mesh run from ReMoM's id comments), placed by routines.remom_id. Expected names in ReMoM's rendering
+            (README "ReMoM's C: one namespace"): a MAGIC-only group whose name a WIZARDS group also uses gets _MGC.
+
+Names are rendered per target as the apply step would write them: <name>, or <name>__<module stem> for a MoO2 static.
+No target has had names applied yet, so a difference is "drift"; "stale" (the ledger moved after an apply) needs the
+apply step's record of what it wrote.
 
 Per target it reports:
   unknown     a target routine key the ledger doesn't have (an address frame or export mismatch)
   drift       the ledger names the routine's group, the target uses another name
   stale       the target says it carries the ledger name (basis 1/2/3), but the ledger now has another or none
+  conflict    one target function holds ledger routines with different names (a release that merged code)
+  missing     a ledger routine of the named 1.31 IDBs with no function there
+  unplaced    a release IDB function the ledger doesn't place in that release (new or rewritten code)
   tags        the target's MoM tags against the remom_ids of the MoM routines in the routine's ledger group
   renames     a name_map row whose new name isn't the target's name now (a later rename not logged)
   local       the target's own names for groups with no ledger name: SimTex_Styles' proposals, never applied
+  noname      neither the ledger nor the target names it (an IDA auto name)
 Output: --out/<target>.drift.tsv (one row per finding) and the counts on stdout. Exit 1 on unknown, drift or stale.
 """
 
@@ -22,6 +38,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -30,10 +48,16 @@ from typing import Dict, List
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from function_mesh.ledger_build import LEDGER, NAME_COLS, PAIR_COLS, ROUTINE_COLS, order  # noqa: E402
+from function_mesh.ledger_build import (LEDGER, NAME_COLS, PAIR_COLS, ROUTINE_COLS, module_stem,  # noqa: E402
+                                        norm_remom_id, order)
 from function_mesh.ledger_check import read, resolve  # noqa: E402
 
 MOO1_130 = Path("C:/STU/devel/moo1_130")
+MOM_IDB_DUMPS = {"WIZARDS": ROOT / "in" / "WIZARDS.idb.ida55-functions.json",
+                 "MAGIC": ROOT / "in" / "MAGIC.idb.ida55-functions.json"}
+STU_DASM_J = Path("J:/STU_DASM")
+REMOM_FUNCTIONS = ROOT / "out" / "function-mesh" / "mesh" / "remom_functions.current.tsv"
+AUTO_NAME = re.compile(r"^(sub|nullsub|j_sub|unknown_libname|loc)_[0-9A-Fa-f_]*$")
 OUT = ROOT / "out" / "ledger-drift"
 COLS = ["routine", "finding", "target_name", "ledger_name", "ledger_tier", "detail", "where"]
 
@@ -44,8 +68,9 @@ def read_tsv(path: Path) -> List[Dict[str, str]]:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
-def moo1_130(G, members, best, by_key) -> List[Dict[str, str]]:
+def moo1_130(ctx: "Ctx") -> List[Dict[str, str]]:
     """moo1_130's function index and rename log against the ledger."""
+    G, members, best, by_key = ctx.G, ctx.members, ctx.best, ctx.by_key
     index = read_tsv(MOO1_130 / "re" / "function_index.tsv")
     out = []
     now = {}
@@ -94,7 +119,150 @@ def moo1_130(G, members, best, by_key) -> List[Dict[str, str]]:
     return out
 
 
-TARGETS = {"moo1_130": moo1_130}
+class Ctx:
+    """The resolved ledger and the names each routine renders to."""
+
+    def __init__(self, routines, pairs, names):
+        self.G, self.members, self.best = resolve(routines, pairs, names)
+        self.by_key = {r["routine"]: r for r in routines}
+        self.by_remom = defaultdict(list)
+        for r in routines:
+            if r["remom_id"]:
+                self.by_remom[norm_remom_id(r["remom_id"])].append(r["routine"])
+        self.moo2_count = Counter(n["name"] for n in names
+                                  if n["tier"] in ("1", "2") and n["routine"].startswith("MOO2."))
+        self.wzd_names = {self.rendered(r["routine"])[0] for r in routines if r["exe"] == "WIZARDS"} - {""}
+
+    def rendered(self, k: str) -> tuple:
+        """(name, tier) the apply step writes on routine k; ("", "") with no ledger name. An overlay stub takes
+        j_<its target's name>."""
+        r = self.by_key.get(k, {})
+        if r.get("kind") == "stub":
+            t = r.get("note", "")[len("stub of "):] if r.get("note", "").startswith("stub of ") else ""
+            name, tier = self.rendered(t) if t in self.by_key else ("", "")
+            return ("j_" + name, tier) if name else ("", "")
+        n = self.best.get(self.G.find(k))
+        if not n:
+            return "", ""
+        name = n["name"]
+        if self.moo2_count[name] > 1 and n["routine"].startswith("MOO2."):
+            name += "__" + module_stem(self.by_key[n["routine"]]["moo2_module"])
+        return name, n["tier"]
+
+    def remom_rendered(self, k: str) -> tuple:
+        """ReMoM's form: a MAGIC routine in a group without WIZARDS, named like a WIZARDS group, gets _MGC."""
+        name, tier = self.rendered(k)
+        if name and self.by_key[k]["exe"] == "MAGIC" and name in self.wzd_names and not any(
+                self.by_key[m]["exe"] == "WIZARDS" for m in self.members[self.G.find(k)]):
+            name += "_MGC"
+        return name, tier
+
+
+def compare(ctx: Ctx, keys: List[str], have: str, where: str, render=None) -> Dict[str, str]:
+    """One target name against the ledger routines it stands for; None when they agree."""
+    render = render or ctx.rendered
+    want = {}
+    for k in keys:
+        name, tier = render(k)
+        if name:
+            want[name] = tier
+    row = {"routine": " ".join(keys), "target_name": have, "ledger_name": " / ".join(sorted(want)),
+           "ledger_tier": "/".join(sorted(set(want.values()))), "detail": "", "where": where}
+    auto = bool(AUTO_NAME.match(have))
+    if not want:
+        return {**row, "finding": "noname" if auto else "local"}
+    if have in want:
+        return None
+    if len(want) > 1:
+        return {**row, "finding": "conflict"}
+    (only,) = want
+    detail = "IDA auto name" if auto else "the public symbol of the C name" if have == "_" + only else ""
+    return {**row, "finding": "drift", "detail": detail}
+
+
+def load_dump(path: Path) -> tuple:
+    """(functions, stamp) of an IDA 5.5 function dump; the stamp is the work copy's name (EXE-yyyymmddhhmmss)."""
+    with path.open(encoding="utf-8") as fh:
+        d = json.load(fh)
+    stamp = Path(d["meta"].get("work_idb_path", "").replace("\\", "/")).parent.name
+    return d["functions"], stamp
+
+
+def mom_idb(ctx: Ctx) -> List[Dict[str, str]]:
+    """The named MoM 1.31 IDBs (their function dumps) against the ledger, by address."""
+    out = []
+    for exe, path in MOM_IDB_DUMPS.items():
+        funcs, stamp = load_dump(path)
+        print(f"  mom_idb {exe}: {len(funcs)} functions, dump {stamp}")
+        seen = set()
+        for f in funcs:
+            k = f"MOM.{exe}.{int(f['start_linear'], 16):06X}"
+            where = f"{exe}.idb {f['start_ea']}"
+            if k not in ctx.by_key:
+                out.append({"routine": k, "finding": "unknown", "target_name": f["name"], "ledger_name": "",
+                            "ledger_tier": "", "detail": "no such function in the reference IDB (official 1.31)",
+                            "where": where})
+                continue
+            seen.add(k)
+            row = compare(ctx, [k], f["name"], where)
+            if row:
+                out.append(row)
+        for r in ctx.by_key.values():
+            if r["game"] == "MOM" and r["exe"] == exe and r["status"] == "active" and r["routine"] not in seen:
+                name, tier = ctx.rendered(r["routine"])
+                out.append({"routine": r["routine"], "finding": "missing", "target_name": "", "ledger_name": name,
+                            "ledger_tier": tier, "detail": f"kind {r['kind']}", "where": f"{exe}.idb"})
+    return out
+
+
+def mom_releases(ctx: Ctx) -> List[Dict[str, str]]:
+    """Every MoM release IDB on J: against the ledger, through releases.tsv."""
+    placed = defaultdict(list)
+    for r in read_tsv(ctx.ledger / "releases.tsv"):
+        if r["release"].startswith("IDA55_MOM"):
+            placed[(r["release"], r["exe"], int(r["addr"], 16))].append(r["routine"])
+    out = []
+    for release, exe in sorted({(rel, exe) for rel, exe, _ in placed}):
+        path = STU_DASM_J / release / f"{exe}.idb.ida55-functions.json"
+        if not path.is_file():
+            out.append({"routine": "", "finding": "unknown", "target_name": "", "ledger_name": "", "ledger_tier": "",
+                        "detail": "no function dump", "where": str(path)})
+            continue
+        funcs, stamp = load_dump(path)
+        print(f"  mom_releases {release} {exe}: {len(funcs)} functions, dump {stamp}")
+        for f in funcs:
+            keys = placed.get((release, exe, int(f["start_linear"], 16)))
+            where = f"{release}\\{exe}.idb {f['start_ea']}"
+            if not keys:
+                out.append({"routine": "", "finding": "unplaced", "target_name": f["name"], "ledger_name": "",
+                            "ledger_tier": "", "detail": "", "where": where})
+                continue
+            row = compare(ctx, keys, f["name"], where)
+            if row:
+                out.append(row)
+    return out
+
+
+def remom(ctx: Ctx) -> List[Dict[str, str]]:
+    """ReMoM's C functions with a procedure id against the ledger, by remom_id."""
+    out = []
+    for r in read_tsv(REMOM_FUNCTIONS):
+        if not r["function"]:
+            continue
+        rid = norm_remom_id(r["id"])
+        keys = ctx.by_remom.get(rid, [])
+        where = f"{r['file']}:{r['line']} {rid}"
+        if not keys:
+            out.append({"routine": "", "finding": "unknown", "target_name": r["function"], "ledger_name": "",
+                        "ledger_tier": "", "detail": "remom_id not in routines.tsv", "where": where})
+            continue
+        row = compare(ctx, keys, r["function"], where, ctx.remom_rendered)
+        if row:
+            out.append(row)
+    return out
+
+
+TARGETS = {"moo1_130": moo1_130, "mom_idb": mom_idb, "mom_releases": mom_releases, "remom": remom}
 
 
 def main(argv=None) -> int:
@@ -103,6 +271,7 @@ def main(argv=None) -> int:
     ap.add_argument("--ledger", type=Path, default=LEDGER)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--list", type=int, default=8, help="examples per finding")
+    ap.add_argument("--target", action="append", choices=sorted(TARGETS), help="only these targets (repeatable)")
     args = ap.parse_args(argv)
     E: List[str] = []
     routines = read(args.ledger / "routines.tsv", ROUTINE_COLS, E)
@@ -111,12 +280,15 @@ def main(argv=None) -> int:
     if E:
         print("\n".join(E))
         return 1
-    G, members, best = resolve(routines, pairs, names)
-    by_key = {r["routine"]: r for r in routines}
+    ctx = Ctx(routines, pairs, names)
+    ctx.ledger = args.ledger
     args.out.mkdir(parents=True, exist_ok=True)
     bad = 0
     for name, fn in TARGETS.items():
-        rows = sorted(fn(G, members, best, by_key), key=lambda r: (r["finding"], order(r["routine"])))
+        if args.target and name not in args.target:
+            continue
+        rows = sorted(fn(ctx), key=lambda r: (r["finding"], order(r["routine"].split()[0]) if r["routine"]
+                                              else (9, 9, 0), r["where"]))
         path = args.out / f"{name}.drift.tsv"
         with path.open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, COLS, delimiter="\t", lineterminator="\n")
@@ -126,7 +298,7 @@ def main(argv=None) -> int:
         print(f"{name}: {dict(sorted(counts.items()))} -> {path}")
         shown = defaultdict(int)
         for r in rows:
-            if r["finding"] == "local" or shown[r["finding"]] >= args.list:
+            if r["finding"] in ("local", "noname") or shown[r["finding"]] >= args.list:
                 continue
             shown[r["finding"]] += 1
             print(f"  {r['finding']:8} {r['routine']}  {r['target_name']} / {r['ledger_name']}  {r['detail']}  "

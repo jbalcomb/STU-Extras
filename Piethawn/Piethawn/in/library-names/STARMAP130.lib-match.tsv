@@ -3,7 +3,12 @@ file_offset	image	ida_linear	name	aliases	symbol	rule	library	module	how	kind
 3963	163	163	_cleanup		__cleanup	cdecl	C0M.OBJ	c0.ASM	unique	function
 3976	176	176	_checknull		__checknull	cdecl	C0M.OBJ	c0.ASM	unique	function
 399E	19E	19E	_terminate		__terminate	cdecl	C0M.OBJ	c0.ASM	unique	function
+39A7	1A7	1A7	ZeroDivision		ZeroDivision	local	C0M.OBJ	c0.ASM	unique	function
+39B0	1B0	1B0	SaveVectors		SaveVectors	local	C0M.OBJ	c0.ASM	unique	function
 39F3	1F3	1F3	_restorezero		__restorezero	cdecl	C0M.OBJ	c0.ASM	unique	function
+3A20	220	220	Initialize		Initialize	local	C0M.OBJ	c0.ASM	unique	function
+3A64	264	264	Cleanup		Cleanup	local	C0M.OBJ	c0.ASM	unique	function
+3AA5	2A5	2A5	ErrorDisplay		ErrorDisplay	local	C0M.OBJ	c0.ASM	unique	function
 3AAD	2AD	2AD	abort		_abort	cdecl	C0M.OBJ	c0.ASM	unique	function
 3AC4	2C4	2C4	DGROUP@		DGROUP@	asm	C0M.OBJ	c0.ASM	unique	label
 3AC6	2C6	2C6	__MMODEL		__MMODEL	asm	C0M.OBJ	c0.ASM	unique	label

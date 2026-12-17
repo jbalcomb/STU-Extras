@@ -66,7 +66,13 @@ HEAD = "file_offset\timage\tida_linear\tname\taliases\tsymbol\trule\tlibrary\tmo
 TWIN_LINKED = {"_unlink", "__stpcpy"}
 # local labels no library public names, at a fixed offset in their module, given the name the named MoM 1.31
 # databases have for them: H_LDIV.ASM's common:, the body LDIV@ / LUDIV@ / LMOD@ jump to and LUMOD@ runs into
-LOCAL_LABELS = {"H_LDIV": [(0x1D, "_DIV_common", "common")]}
+# C0.ASM (C0M.OBJ, medium model): the startup code's procedures with no PUBLIC, by their PROC names in C0.ASM, in
+# source order (each offset's first instructions are the procedure's own: SaveVectors push ds / mov ax,3500h,
+# Initialize mov ax,100h, ErrorDisplay mov ah,40h / mov bx,2)
+LOCAL_LABELS = {"H_LDIV": [(0x1D, "_DIV_common", "common")],
+                "C0.ASM": [(0x1A7, "ZeroDivision", "ZeroDivision"), (0x1B0, "SaveVectors", "SaveVectors"),
+                           (0x220, "Initialize", "Initialize"), (0x264, "Cleanup", "Cleanup"),
+                           (0x2A5, "ErrorDisplay", "ErrorDisplay")]}
 
 
 def table(exe: bytes, mods, index: rtl_source.SourceIndex, base: int = LOAD_BASE) -> List[List[str]]:

@@ -202,18 +202,23 @@ def main(argv=None) -> int:
             W.append(f"MoM routine with no remom_id in its group: {r['routine']}")
 
     # summary
+    # "no name" counts SimTex code only; unnamed library code and the overlay stubs (named after their target by the
+    # apply step) are counted apart
     named = Counter()
     unnamed = Counter()
     for r in routines:
         n = best.get(G.find(r["routine"]))
-        if n:
+        if r["kind"] == "stub":
+            named[(r["exe"], "stub")] += 1
+        elif n:
             named[(r["exe"], n["tier"])] += 1
         else:
-            unnamed[r["exe"]] += 1
+            unnamed[(r["exe"], r["kind"])] += 1
     for exe in ("ORION", "STARMAP", "WIZARDS", "MAGIC", "ORION2"):
         tot = sum(1 for r in routines if r["exe"] == exe)
         print(f"{exe:8s} {tot:5d} routines: tier 1 {named[(exe, '1')]:5d}  tier 2 {named[(exe, '2')]:5d}  "
-              f"tier 3 {named[(exe, '3')]:5d}  no name {unnamed[exe]:5d}")
+              f"tier 3 {named[(exe, '3')]:5d}  no name {unnamed[(exe, 'code')]:5d}  "
+              f"library no name {unnamed[(exe, 'library')]:4d}  stubs {named[(exe, 'stub')]:5d}")
 
     def show(label, msgs):
         kinds = Counter(m.split(":")[0] for m in msgs)
