@@ -1,5 +1,7 @@
 # SimTex_Styles session handoff (2026-12-09)
 
+> Superseded (2026-12-17): tier-3 names and pair reviews now live in [ledger/](../ledger/README.md). The work list, decisions and proposal files named below (SimTex-Tier3-Worklist, SimTex-Tier3-Decisions.tsv, SimTex-Tier3-MAGIC-Same-Pairs.tsv, SimTex-Name-Renames-Proposed.fwv, SimTex-Name-Change-List.md, tools/simtex_tier3_worklist.py) were retired; git history keeps them.
+
 Written for a new Claude session starting in `C:\STU\devel\STU-Extras\SimTex_Styles`, with no memory of the previous one.
 
 ```

@@ -13,7 +13,7 @@ that onto MoO1 and MoM, which have no symbols.
 - **MoO1 corpus (§5.5):** [tools/simtex_moo1_corpus.py](../tools/simtex_moo1_corpus.py) runs the same passes on MoO1 v1.30, adding LBX string tables and all EXE strings. It reads the EXEs with [tools/borland_exe.py](../tools/borland_exe.py). Outputs: [SimTex-Corpus-MoO1-Stats.md](SimTex-Corpus-MoO1-Stats.md) and the `SimTex-Corpus-MoO1-*.fwv` tables.
 - **Starlords corpus (§5.6):** [tools/simtex_starlords_corpus.py](../tools/simtex_starlords_corpus.py) runs the same passes on the May 1993 Starlords preview and compares it with MoO1. It reads the Microsoft C NE executables with [tools/ne_exe.py](../tools/ne_exe.py). Outputs: [SimTex-Corpus-Starlords-Stats.md](SimTex-Corpus-Starlords-Stats.md) and the `SimTex-Corpus-Starlords-*.fwv` tables.
 - **MoO2 game-data corpus (§5.7):** [tools/simtex_moo2_corpus.py](../tools/simtex_moo2_corpus.py) runs the same passes on the MoO2 v1.31 install, including the per-programmer string files. Outputs: [SimTex-Corpus-MoO2-Stats.md](SimTex-Corpus-MoO2-Stats.md) and the `SimTex-Corpus-MoO2-*.fwv` tables.
-- **Name scores (§8.1):** [tools/simtex_name_score.py](../tools/simtex_name_score.py) scores every ReMoM function name against the MoO2 name shapes and joins in [SimTex-Name-Renames-Proposed.fwv](SimTex-Name-Renames-Proposed.fwv). Its outputs are [SimTex-Name-Scores-ReMoM-Functions.fwv](SimTex-Name-Scores-ReMoM-Functions.fwv) and [SimTex-Name-Scores-Stats.md](SimTex-Name-Scores-Stats.md).
+- **Name scores (§8.1):** [tools/simtex_name_score.py](../tools/simtex_name_score.py) scores every ReMoM function name against the MoO2 name shapes. Its outputs are [SimTex-Name-Scores-ReMoM-Functions.fwv](SimTex-Name-Scores-ReMoM-Functions.fwv) and [SimTex-Name-Scores-Stats.md](SimTex-Name-Scores-Stats.md).
 
 **Authority.** The only SimTex-given names are the MoO2 debug symbols. Every other name in ReMoM came from drake178 or Jim Balcomb.
 Names from other projects are not evidence. Every probability below is an estimate from a stated model with stated assumptions;
@@ -706,13 +706,7 @@ The MoO2 names were also the training data, so the first two rows are a sanity c
 | 50 | verb last | `ArmyList_Screen_Draw` |
 | 50 | digits inside the name | `oNNNpNN_empty_function` |
 
-**Proposals** are in [SimTex-Name-Renames-Proposed.fwv](SimTex-Name-Renames-Proposed.fwv). The tool joins them into [SimTex-Name-Scores-ReMoM-Functions.fwv](SimTex-Name-Scores-ReMoM-Functions.fwv) and rescores them.
-
-- **283 renames.** The median score moves from 2.2 to 26.0.
-- **28 keeps,** where the flagged shape is itself a MoO2 pattern: `LBX_Load`, `Clipped_*`, `AI_Spell_Select` (as `AI_Tech_Select`), and the `moves2` half-move names.
-- **29 with no proposal:** address placeholders and empty OG functions, whose only identity is their segment address.
-- **47 family rows** outside the bottom group, so a prefix family (`AITP_*`, `*_NewGame`, `ArmyList_*`) is renamed as a whole or not at all.
-- **Checks:** every proposal is ≤ 31 characters, no two proposals are the same, and none collides with an identifier already in the code (comments excluded).
+**Names are decided in the ledger** ([ledger/names.tsv](../ledger/names.tsv), tier 3), not here. The rename proposals that used to be joined into the scores (SimTex-Name-Renames-Proposed.fwv, SimTex-Name-Change-List.md) predate the ledger and were retired on 2026-12-17; git history keeps them.
 
 **One deliberate low scorer.** The `EMM_` / `EMS_` / `FILE_` proposals keep an upper-case module prefix, so they still score about 2. MoO2's WLIBS uses exactly that shape for engine modules (`LBX_Open_File`, `_FILE_read`), and the scorer can't tell a WLIBS module prefix from a drake178 label.
 

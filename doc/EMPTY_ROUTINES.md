@@ -110,18 +110,22 @@ By kind:
 | `MOM.WIZARDS.047BB0` | `fxn_o53p01` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
 | `MOM.WIZARDS.047BB5` | `fxn_o53p02` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
 | `MOM.WIZARDS.05189E` | `o58p03_empty_function` | empty | empty in every SimTex release; called by Move_Stack |
+| `MOM.WIZARDS.0518A3` | `Clear_Move_Stack_Hook_Called` | dead-store | clears the word that gates the call to the empty o058p03; the word has no other reader and the routine has only a jump-stub caller, so there is no job to name it by |
 | `MOM.WIZARDS.0520D8` | `o59p10_empty_function` | empty | empty in every SimTex release; called by Move_Stack, Next_Turn_Proc |
 | `MOM.WIZARDS.0520DD` | `o59p11_empty_function` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
 | `MOM.WIZARDS.05245A` | `o59p17_empty_function` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
 | `MOM.WIZARDS.052B04` | `o060p03_empty_function` | empty | empty in every SimTex release; its overlay stub is never called (NX_j_) |
 | `MOM.WIZARDS.054E20` | `o62p01_empty_function` | constant | returns a constant in every SimTex release; called by ArmyList_Screen, Determine_Offer, GAME_NextHumanStack, Init_Overland, Main_Screen, Move_Stack, Next_Turn_Proc, Select_Stack_At_Summon, Select_Stack_At_Unit, Stack_Move_To, Unit_Statistics_Popup, WIZ_NextIdleStack |
 | `MOM.WIZARDS.0553B2` | `o62p07_Empty_pFxn` | dead-test | tests troop_count >= 1, then returns 0 on both paths (a dead test); has code in every SimTex release; called by Select_Unit_Stack |
+| `MOM.WIZARDS.059DF7` | `UU_IDK_Set_Var2_To_Arg0` | dead-store | copies its argument into a local nobody reads; no caller but a jump stub; nothing to name it by |
 | `MOM.WIZARDS.05DF6F` | `Unit_Has_WindWalkingItem` | constant | a named predicate that always gives the same answer; its seven callers ask about a unit's wind-walking item; returns a constant in every SimTex release; called by Army_Boatriders, Check_Wont_Drown, IDK_Drown_Units, Move_Units_Draw, UNIT_GetDependants__WIP, UV_Remove_Unit_Enchantment, Update_Scouted_And_Contacted |
+| `MOM.WIZARDS.07038D` | `@filebuf@terminate$qv_21` | empty | empty, no caller; SimTex code in overlay ovr084 despite the IDB's Borland name @filebuf@terminate$qv_21; empty from 1.20 on, not matched in 1.00-1.11 |
 | `MOM.WIZARDS.074E2F` | `s88p04_empty_function` | constant | returns a constant in every SimTex release; called by NPC_Diplo_s74420; its overlay stub is never called (NX_j_) |
 | `MOM.WIZARDS.087A90` | `o108p1_empty_function` | empty | empty in every SimTex release; its overlay stub is never called (NX_j_) |
 | `MOM.WIZARDS.087A95` | `o108p2_empty_function` | empty | empty in every SimTex release; called by Init_Overland |
 | `MOM.WIZARDS.087A9A` | `o108p3_empty_function` | empty | empty in every SimTex release; called by Main_Screen |
 | `MOM.WIZARDS.0C7752` | `o142p03_empty_function` | empty | empty in every SimTex release; called by NOOP_Current_Player_All_City_Areas |
+| `MOM.WIZARDS.0C9388` | `Record_Unknown_40H_Squares` | flag-40h | records up to 5 map squares with flag 40h set, and nothing reads the list; the flag's meaning is unknown, so there is no word to name it by |
 | `MOM.WIZARDS.0D50F0` | `s146p1_empty_function` | empty | empty in every SimTex release; its overlay stub is never called (NX_j_) |
 | `MOM.WIZARDS.0D50F5` | `s146p2_empty_function` | empty | empty in every SimTex release; its overlay stub is never called (NX_j_) |
 | `MOM.WIZARDS.0D50FA` | `s146p3_empty_function` | empty | empty in every SimTex release; its overlay stub is never called (NX_j_) |
@@ -132,6 +136,7 @@ By kind:
 | `MOM.WIZARDS.0DF580` | `o153p22_empty_function` | empty | not matched (the release name sync placed no routine of that name) in 100-101; empty in 110-131; its overlay stub is never called (NX_j_) |
 | `MOM.WIZARDS.0DF80C` | `o153p24_empty_function` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
 | `MOM.WIZARDS.0F291B` | `Draw_Help_Entry_Draw` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
+| `MOM.WIZARDS.0F44A7` | `UU_Square_Has_MSF_UNKNOWN_40H` | flag-40h | no caller but a jump stub; tests map-square flag 40h, whose only other reader is 0C9388 (whose list nothing reads); nothing to name the flag by |
 | `MOM.MAGIC.01363A` | `Play_Standard_Click_MGC` | empty | MAGIC's Play_Standard_Click: empty in MAGIC (no click sound there); not matched (the release name sync placed no routine of that name) in demo; empty in 100-131; called by Load_Screen, Warning_Message |
 | `MOM.MAGIC.013E94` | `Load_TERRSTAT` | code | the TERRSTAT loader; empty in demo; has code in 100-131; called by _main |
 | `MOM.MAGIC.043568` | `CRP_Empty_Dialog_Fn2` | empty | not matched (the release name sync placed no routine of that name) in demo; empty in 100-131; no reference in code (perhaps a callback stored in data) |

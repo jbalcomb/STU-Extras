@@ -16,7 +16,7 @@ Third-party APIs (Miles `AIL_*`) are listed but not scored.  Borland C++ 3.1 kee
 prefixes C names with `_`, so a MoM name over 31 characters is flagged `over_31` (a MoM constraint, not learned).
 
 Outputs (doc/): SimTex-Name-Scores-ReMoM-Functions.fwv, SimTex-Name-Scores-Stats.md.
-Input: SimTex-Name-Renames-Proposed.fwv (hand-curated; columns function / kind / proposed / why).
+Tier-3 names are decided in ledger/names.tsv; this score is only a style measure of ReMoM's names.
 
 stdlib only.  Run:  python3 tools/simtex_name_score.py
 """
@@ -321,7 +321,6 @@ def main():
     ap = argparse.ArgumentParser()
     sa.paths.add_remom_argument(ap)
     ap.add_argument('--outdir', default=sa.STYLE_DIR)
-    ap.add_argument('--renames', default=os.path.join(sa.STYLE_DIR, 'SimTex-Name-Renames-Proposed.fwv'))
     ap.add_argument('--bottom', type=float, default=20.0, help='percent of scored names that form the bottom group')
     args = ap.parse_args()
 
@@ -335,11 +334,6 @@ def main():
     by_name = collections.OrderedDict()
     for fn in funcs:
         by_name.setdefault(fn['name'], []).append(fn)
-
-    renames = {}
-    if os.path.exists(args.renames):
-        for r in read_fwv(args.renames):
-            renames[r['function']] = r
 
     rows = []
     for name, defs in by_name.items():
@@ -371,26 +365,14 @@ def main():
     for i, r in enumerate(scored):
         r['rank'] = i + 1
         r['bottom'] = i < cut
-        rn = renames.get(r['function'])
-        r['proposed'] = rn['proposed'] if rn else ''
-        r['proposed_kind'] = rn['kind'] if rn else ''
-        r['proposed_why'] = rn['why'] if rn else ''
-        if r['proposed']:
-            pstem, _ = split_markers(r['proposed'])
-            pf, _ = features(pstem, vocab)
-            r['proposed_score'] = round(model.score(model.surprisal(pf)), 1)
-            r['proposed_chars'] = len(r['proposed'])
-        else:
-            r['proposed_score'] = ''
-            r['proposed_chars'] = ''
     unscored = [r for r in rows if r['score'] == '']
 
     # Self-check of the yardstick: score distribution of the MoO2 names themselves (should be ~uniform 0..100).
     moo2_scores = [model.score(s) for s in model.moo2_surprisal]
 
     out_fwv = os.path.join(args.outdir, 'SimTex-Name-Scores-ReMoM-Functions.fwv')
-    cols = ['rank', 'score', 'bottom', 'function', 'proposed_kind', 'proposed', 'proposed_score', 'proposed_chars', 'origin', 'file', 'line', 'n_defs',
-            'chars', 'over_31', 'markers', 'stem', 'surprisal'] + ['f_' + k for k in model.keys] + ['notes', 'proposed_why']
+    cols = ['rank', 'score', 'bottom', 'function', 'origin', 'file', 'line', 'n_defs',
+            'chars', 'over_31', 'markers', 'stem', 'surprisal'] + ['f_' + k for k in model.keys] + ['notes']
     write_fwv(out_fwv, cols, scored + exempt + unscored)
 
     # ---- stats (Markdown) -------------------------------------------------------------------------------------------
@@ -447,24 +429,6 @@ def main():
     for k, v in note_counts.most_common():
         p(f'| {v} | {k} |')
     p('')
-    p('## Proposals')
-    p('')
-    p('From [SimTex-Name-Renames-Proposed.fwv](SimTex-Name-Renames-Proposed.fwv).')
-    p('')
-    kinds = collections.Counter(r['proposed_kind'] or 'MISSING' for r in scored[:cut])
-    with_prop = [r for r in scored[:cut] if r['proposed_kind'] == 'rename']
-    fam = [r for r in scored[cut:] if r['proposed_kind'] == 'family']
-    p('| Kind | Names |')
-    p('|---|---:|')
-    for k, v in kinds.most_common():
-        p(f'| {k} | {v} |')
-    p(f'| family (outside the bottom group, renamed for consistency) | {len(fam)} |')
-    p('')
-    if with_prop:
-        p(f'- **Renames:** median score {pct(sorted(r["score"] for r in with_prop), 0.5)} before, '
-          f'{pct(sorted(r["proposed_score"] for r in with_prop), 0.5)} after.')
-        p(f'- **Proposals over 31 characters:** {sum(1 for r in with_prop + fam if r["proposed_chars"] > BORLAND_MAX)}.')
-    p('')
     p('## Feature distributions, MoO2 vs ReMoM (ranked names)')
     p('')
     p('| Feature | Value | MoO2 | ReMoM | −log2 P |')
@@ -479,64 +443,8 @@ def main():
     out_md = os.path.join(args.outdir, 'SimTex-Name-Scores-Stats.md')
     with open(out_md, 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
-    out_list = os.path.join(args.outdir, 'SimTex-Name-Change-List.md')
-    write_change_list(out_list, scored, cut, args.bottom)
     sys.stdout.flush()
-    sys.stdout.buffer.write(('\n'.join(lines) + f'\nwrote {out_fwv}\nwrote {out_md}\nwrote {out_list}\n').encode('utf-8'))  # the Windows console is cp1252: no ≤ / −
-
-
-def write_change_list(path, scored, cut, bottom_pct):
-    """The bottom group and its proposals as a reviewable Markdown list, one table per kind, source lines linked."""
-    def loc(r):
-        return f'[{os.path.basename(r["file"])}:{r["line"]}](../../../ReMoM/{r["file"]}#L{r["line"]})'
-
-    def cell(s):
-        return str(s).replace('|', '/')
-    bottom = scored[:cut]
-    renames = [r for r in bottom if r['proposed_kind'] == 'rename']
-    family = [r for r in scored if r['proposed_kind'] == 'family']
-    keeps = [r for r in bottom if r['proposed_kind'] == 'keep']
-    nones = [r for r in bottom if r['proposed_kind'] == 'none']
-    missing = [r for r in bottom if not r['proposed_kind']]
-    L = []
-    p = L.append
-    p('# SimTex Name Change List')
-    p('')
-    p(f'The bottom {bottom_pct:g}% of ReMoM function names by SimTex-style score ({cut} names, score ≤ {scored[cut - 1]["score"] if cut else "-"}), with the proposals from '
-      '[SimTex-Name-Renames-Proposed.fwv](SimTex-Name-Renames-Proposed.fwv). Generated by '
-      '[tools/simtex_name_score.py](../tools/simtex_name_score.py); method in '
-      '[SimTex-Coding-Style-And-Authorship.md §8.1](SimTex-Coding-Style-And-Authorship.md#81-scoring-remoms-function-names-against-these-rules). '
-      'Scores are percentiles against MoO2\'s SimTex names: 50 is typical, below 5 is rarer than 95% of them.')
-    p('')
-    p(f'| Kind | Names |')
-    p('|---|---:|')
-    p(f'| rename | {len(renames)} |')
-    p(f'| family member outside the bottom group, renamed with its family | {sum(1 for r in family if not r["bottom"])} |')
-    p(f'| keep (the flagged shape is a MoO2 pattern) | {len(keeps)} |')
-    p(f'| no proposal (placeholder names) | {len(nones)} |')
-    if missing:
-        p(f'| **missing a row** | {len(missing)} |')
-    p('')
-    for title, rows, with_new in (('Renames', renames + [r for r in family if r['bottom']], True),
-                                  ('Family members outside the bottom group', [r for r in family if not r['bottom']], True),
-                                  ('Keeps', keeps, False), ('No proposal', nones, False), ('Missing a row', missing, False)):
-        if not rows:
-            continue
-        p(f'## {title}')
-        p('')
-        if with_new:
-            p('| Current | Proposed | Score | → | Location | Why |')
-            p('|---|---|---:|---:|---|---|')
-            for r in sorted(rows, key=lambda r: (r['file'], int(r['line']))):
-                p(f'| `{r["function"]}` | `{r["proposed"]}` | {r["score"]} | {r["proposed_score"]} | {loc(r)} | {cell(r["proposed_why"])} |')
-        else:
-            p('| Name | Score | Location | Why |')
-            p('|---|---:|---|---|')
-            for r in sorted(rows, key=lambda r: (r['file'], int(r['line']))):
-                p(f'| `{r["function"]}` | {r["score"]} | {loc(r)} | {cell(r.get("proposed_why", "") or r["notes"])} |')
-        p('')
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\n'.join(L) + '\n')
+    sys.stdout.buffer.write(('\n'.join(lines) + f'\nwrote {out_fwv}\nwrote {out_md}\n').encode('utf-8'))  # the Windows console is cp1252: no ≤ / −
 
 
 if __name__ == '__main__':

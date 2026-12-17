@@ -12,7 +12,10 @@ A body is classified from its bytes (the IDA exports' bytes_hex):
 Only SimTex's releases count: Insecticide (1.40n) and the community patches (1.50.00-1.60.00) are left out.
 Releases are matched by name: Piethawn's release name sync gave every MoM / MoO1 release the reference release's names
 (Parts D, E); every MoO2 version has its own debug symbols (Part F).  A routine is listed when it is empty or constant
-in at least one release, plus the hand-listed EXTRA routines (a body with a dead test, `o062p07`).
+in at least one release, plus the hand-listed EXTRA routines, which do something but leave nothing to name them by:
+  dead-test   a test whose result is not used (`o062p07`)
+  dead-store  a store nobody reads (or reads only to gate an empty call)
+  flag-40h    reads map-square flag 40h, whose meaning is unknown, and nothing uses the result
 
 Compiler runtime-library routines (tier 1) and overlay stubs are left out: they are not SimTex code.
 
@@ -50,7 +53,15 @@ GAMES = [  # game, exe, reference release, [releases oldest first], 32-bit?
 # Not SimTex code, so never evidence for matching or naming (Jim, 2026-12-11): the Insecticide patch (1.40n, "1.4") and
 # the MoM community patches 1.50.00, 1.51.00, 1.52.03, 1.60.00.  Left out of every release list above.
 NOT_SIMTEX = ['IDA55_MOM140n', 'IDA55_MOM15000', 'IDA55_MOM15100', 'IDA55_MOM15203', 'IDA55_MOM16000']
-EXTRA = {('MOM', 'WIZARDS', 'o62p07_Empty_pFxn'), ('MOM', 'WIZARDS', 'o062p07_empty_function')}   # tests troop_count, returns 0 either way
+EXTRA = {
+    ('MOM', 'WIZARDS', 'o62p07_Empty_pFxn'): 'dead-test',          # tests troop_count, returns 0 either way
+    ('MOM', 'WIZARDS', 'o062p07_empty_function'): 'dead-test',
+    ('MOM', 'WIZARDS', 'Clear_Move_Stack_Hook_Called'): 'dead-store',   # clears the word that gates the empty o058p03
+    ('MOM', 'WIZARDS', 'UU_IDK_Set_Var2_To_Arg0'): 'dead-store',        # copies its argument into an unread local
+    ('MOM', 'WIZARDS', 'Record_Unknown_40H_Squares'): 'flag-40h',
+    ('MOM', 'WIZARDS', 'UU_Square_Has_MSF_UNKNOWN_40H'): 'flag-40h',
+}
+SIMTEX_DESPITE_NAME = {('MOM', 'WIZARDS', '@filebuf@terminate$qv_21')}   # empty SimTex routine in ovr084; the IDB gave it a Borland name
 
 R16_EMPTY = re.compile(r'^(558BEC)?(EB00)?(5D)?(CB|C3|CA....|C2....)$')
 R16_CONST = re.compile(r'^(558BEC)?(33C0|31C0|B8....)(EB00)?(5D)?(CB|C3|CA....|C2....)$')   # EB00: Borland's jmp $+2 to the epilogue
@@ -133,14 +144,15 @@ def main():
         for name, (addr, sh, size) in sorted(per[ref].items(), key=lambda kv: int(kv[1][0], 16)):
             if name.startswith('j_') or name in library[exe] or name in runtime:
                 continue
-            if not wide and (name.startswith(('_', '@')) or addr.upper().lstrip('0') == '1056B'):
+            if not wide and (name.startswith(('_', '@')) or addr.upper().lstrip('0') == '1056B') \
+                    and (game, exe, name) not in SIMTEX_DESPITE_NAME:
                 continue   # Borland runtime / overlay manager (_dummy at 1056B, _Ovr_Placeholder*, @filebuf@...)
             shapes = [per.get(rel, {}).get(name, (None, '-', 0))[1] for rel in releases]
             if not any(s in ('empty', 'constant') for s in shapes) and (game, exe, name) not in EXTRA:
                 continue
             rows.append({
                 'routine': f'{game}.{exe}.{int(addr, 16):06X}', 'ida_name': name, 'size': size,
-                'ref_shape': sh if (game, exe, name) not in EXTRA else 'dead-test',
+                'ref_shape': EXTRA.get((game, exe, name), sh),
                 'called_by': ','.join(sorted(c for c in refs[name]['call'] if c and not c.startswith('j_') and c != name)),
                 'address_taken_in': ','.join(sorted(c for c in refs[name]['offset'] if c)),
                 'releases': ' '.join(f"{rel.replace('IDA55_', '')}={s}" for rel, s in zip(releases, shapes)),
