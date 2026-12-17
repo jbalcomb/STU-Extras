@@ -35,6 +35,10 @@ from function_mesh.exe_layout import load_layout  # noqa: E402
 REGISTRY = ROOT / "function_mesh" / "registry.json"
 EVIDENCE_KEYS = ("idb", "ida_dump", "ghidra_functions", "ghidra_flat_map", "linker_map", "debug_symbols")
 MAP_PUBLIC = re.compile(r"^\s*([0-9A-F]{4}):([0-9A-F]{4})\s+(Abs|idle)?\s*(\S+)\s*$")
+# TLINK prints one flag per public, and "idle" (never referenced) wins over "Abs": the Borland startup's absolute
+# symbols lose their "Abs" when nothing uses them (Abs in MAGIC.MAP, idle in WIZARDS.MAP and the moo1_130 maps).
+# They are values (__AHSHIFT = 12, __AHINCR = 1000h), not code, so they are known by name too.
+MAP_ABSOLUTES = frozenset({"__AHSHIFT", "__AHINCR", "__setargv__", "__setenvp__"})
 DEBUG_SYMBOL = re.compile(r"^\s+(code|function) \(\d+ bytes\) (\S+)\s*\n\s+Address: ([0-9A-Fa-f]{2}:[0-9A-Fa-f]{8})",
                           re.MULTILINE)
 
@@ -96,7 +100,7 @@ def read_map_publics(path: Path) -> List[Dict[str, str]]:
             continue
         if inside:
             m = MAP_PUBLIC.match(line)
-            if m and m.group(3) != "Abs":
+            if m and m.group(3) != "Abs" and m.group(4) not in MAP_ABSOLUTES:
                 out.append({"addr": f"{m.group(1)}:{m.group(2)}", "name": m.group(4)})
             elif line.strip() and not m and out:
                 break

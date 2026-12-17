@@ -88,6 +88,26 @@ class ClassAndMapTest(unittest.TestCase):
                                                        (0x237E0, 0x2382F, "_VDISKSEG_", "OVRINFO")])
 
 
+class MapPublicsTest(unittest.TestCase):
+    """Publics by Value of a TLINK map."""
+
+    def test_absolutes_dropped_even_when_idle(self):
+        """TLINK shows "idle" in place of "Abs" for an unreferenced absolute; both are left out, code is kept."""
+        from function_mesh.p0_check import read_map_publics
+        text = ("  Address         Publics by Value\n\n"
+                " 0000:0000  Abs  __setargv__\n"
+                " 0000:0000 idle  __setenvp__\n"
+                " 0000:000C idle  __AHSHIFT\n"
+                " 0000:0163       __cleanup\n"
+                " 0000:1000 idle  __AHINCR\n"
+                " 0000:2A18 idle  _Unused\n")
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "T.MAP"
+            p.write_text(text, encoding="latin-1")
+            got = [r["name"] for r in read_map_publics(p)]
+        self.assertEqual(got, ["__cleanup", "_Unused"])
+
+
 class MapClassTest(unittest.TestCase):
     """Classes from the linker map's segment list."""
 
