@@ -97,7 +97,7 @@ Generated from the reference databases' exports. Piethawn rebuilds it; nobody ed
 | `remom_id` | MOM only: the ReMoM procedure id in the function mesh's form (`WZD o140p03`, `MGC s014p01`: segment number 3 digits, procedure 2), from the mesh's ReMoM markers; the counterparts table's `s14p01` is read the same. A cross-reference that lets the apply step find the routine in ReMoM's C; never a key. ReMoM has ids for about 2,100 procedures; ReMoM compiles one C function per WIZARDS/MAGIC group, so one id in a group reaches all of it. |
 | `mesh_key` | the function mesh's key (`WZD@007530`) |
 | `status` | `active` or `withdrawn` |
-| `note` | why a routine was withdrawn, and which routine replaced it; `stub of <routine>` on a stub; `in <LIB> <module>, no public` or `in AIL <segment>` on unnamed library code |
+| `note` | why a routine was withdrawn, and which routine replaced it; `stub of <routine>` on a stub; `in <LIB> <module>, no public` on unnamed library code (Borland C++ 3.1 modules, AIL 2.14's AIL.OBJ) |
 
 ### releases.tsv
 
@@ -149,7 +149,7 @@ Rules:
 | `routine` | key |
 | `name` | the name as C (or assembly) source writes it: `Set_Animation_Palette`, `isascii`, `main`. Not a linker form: no Watcom `_` suffix, no Borland `_` prefix, no `__MODULE`. The apply step renders those per target. |
 | `tier` | `1`, `2` or `3` |
-| `source` | tier 1: `<library> <module>` (`CM.LIB ABS`, `C0M.OBJ c0.ASM`). Tier 2: `ORION2 symbol <linker symbol>`. Tier 3: `SimTex_Styles`. |
+| `source` | tier 1: `<library> <module>` (`CM.LIB ABS`, `C0M.OBJ c0.ASM`, `AIL.OBJ AIL.ASM`). Tier 2: `ORION2 symbol <linker symbol>`. Tier 3: `SimTex_Styles`. |
 | `reason` | why this name. Tier 3: required (the routine's job, the evidence for SimTex's style, the counterparts weighed). Tiers 1-2: may be empty; the source says it. |
 | `date` | the day it was decided |
 
@@ -237,7 +237,7 @@ change: it is accepted into the ledger (and then applied everywhere) or rejected
 
 | Now | Into the ledger |
 |---|---|
-| `Piethawn/in/library-names/*.library-names.tsv`, `*.lib-match.tsv` | tier 1 rows |
+| `Piethawn/in/library-names/*.library-names.tsv`, `*.lib-match.tsv`, `AIL214.ail-match.tsv` | tier 1 rows |
 | ORION2's debug symbols (`in/moo2/ORION2.debug-names.tsv`, the P6 export) | MOO2 routines with `symbol`, tier 2 rows |
 | `Piethawn/in/moo2-names/<EXE>.moo2-names.tsv` MATCH rows | `same` pairs, accepted by `rule` |
 | `Piethawn/in/moo2-names/lineage-accepted.tsv` | `descendant` pairs with its status, reviewer, date and evidence, word for word. Retired once pairs.tsv holds them. |
@@ -280,7 +280,9 @@ What `ledger_build.py` does where this schema left a choice:
   `in/moo2/ORION2.idb.ida55-functions.json` (P6). **ITEMMAKE is not in the ledger yet**: its database has no
   functions export.
 - **Tier 1**: MoM `in/library-names/<EXE>.library-names.tsv`, MoO1 `in/library-names/<EXE>130.lib-match.tsv`
-  (functions only); MoO2 the debug symbols of Watcom's runtime modules (no path, no extension: `cstrt386`, `clock`),
+  (functions only); the Miles AIL 2.14 API module (AIL.OBJ, linked in all four 16-bit EXEs, byte for byte from
+  John Miles' released AIL.ASM) `in/library-names/AIL214.ail-match.tsv` (run_ail_names.py: every assembled PROC,
+  the public ones by AIL.OBJ's symbols, source `AIL.OBJ AIL.ASM`); MoO2 the debug symbols of Watcom's runtime modules (no path, no extension: `cstrt386`, `clock`),
   source `Watcom <module>`. Third-party libraries in ORION2 (Miles `aila.asm`, Greenleaf `C:\GCL520\...`) keep their
   debug names as tier 2.
 - **Same pairs by code** (WIZARDS/MAGIC, ORION/STARMAP, and each MoO1 EXE with each MoM EXE), source `code compare`:

@@ -1,0 +1,429 @@
+exe	module_start	module_offset	ida_linear	name	symbol	rule	library	module	how
+WIZARDS	02FC10	03BA	02FFCA	find_proc	find_proc	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	03F2	030002	call_driver	call_driver	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	040A	03001A	API_timer	API_timer	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	04DB	0300EB	init_DDA_arrays	init_DDA_arrays	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	0517	030127	bios_caller	bios_caller	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	051E	03012E	hook_timer_process	hook_timer_process	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	056A	03017A	unhook_timer_process	unhook_timer_process	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	059A	0301AA	set_PIT_divisor	set_PIT_divisor	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	05C3	0301D3	set_PIT_period	set_PIT_period	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	05ED	0301FD	ul_divide	ul_divide	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	0638	030248	program_timers	program_timers	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	06CD	0302DD	AIL_startup	_AIL_startup	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0718	030328	AIL_shutdown	_AIL_shutdown	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	077D	03038D	AIL_register_timer	_AIL_register_timer	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0848	030458	AIL_release_timer_handle	_AIL_release_timer_handle	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0891	0304A1	AIL_release_all_timers	_AIL_release_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	08AF	0304BF	AIL_start_timer	_AIL_start_timer	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	08D7	0304E7	AIL_start_all_timers	_AIL_start_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	08F5	030505	AIL_stop_timer	_AIL_stop_timer	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	091D	03052D	AIL_stop_all_timers	_AIL_stop_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	093B	03054B	AIL_set_timer_period	_AIL_set_timer_period	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0990	0305A0	AIL_set_timer_frequency	_AIL_set_timer_frequency	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	09D1	0305E1	AIL_set_timer_divisor	_AIL_set_timer_divisor	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0A0D	03061D	AIL_interrupt_divisor	_AIL_interrupt_divisor	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0A21	030631	AIL_register_driver	_AIL_register_driver	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0B04	030714	AIL_release_driver_handle	_AIL_release_driver_handle	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0B4B	03075B	AIL_describe_driver	_AIL_describe_driver	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0B71	030781	AIL_detect_device	_AIL_detect_device	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0B77	030787	AIL_init_driver	_AIL_init_driver	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C29	030839	AIL_shutdown_driver	_AIL_shutdown_driver	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C5C	03086C	AIL_index_VOC_block	_AIL_index_VOC_block	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C62	030872	AIL_register_sound_buffer	_AIL_register_sound_buffer	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C68	030878	AIL_format_sound_buffer	_AIL_format_sound_buffer	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C6E	03087E	AIL_sound_buffer_status	_AIL_sound_buffer_status	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C74	030884	AIL_play_VOC_file	_AIL_play_VOC_file	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C7A	03088A	AIL_format_VOC_file	_AIL_format_VOC_file	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C80	030890	AIL_VOC_playback_status	_AIL_VOC_playback_status	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C86	030896	AIL_start_digital_playback	_AIL_start_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C8C	03089C	AIL_stop_digital_playback	_AIL_stop_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C92	0308A2	AIL_pause_digital_playback	_AIL_pause_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C98	0308A8	AIL_resume_digital_playback	_AIL_resume_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0C9E	0308AE	AIL_set_digital_playback_volume	_AIL_set_digital_playback_volume	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CA4	0308B4	AIL_digital_playback_volume	_AIL_digital_playback_volume	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CAA	0308BA	AIL_set_digital_playback_panpot	_AIL_set_digital_playback_panpot	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CB0	0308C0	AIL_digital_playback_panpot	_AIL_digital_playback_panpot	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CB6	0308C6	AIL_state_table_size	_AIL_state_table_size	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CBC	0308CC	AIL_register_sequence	_AIL_register_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CC2	0308D2	AIL_release_sequence_handle	_AIL_release_sequence_handle	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CC8	0308D8	AIL_default_timbre_cache_size	_AIL_default_timbre_cache_size	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CCE	0308DE	AIL_define_timbre_cache	_AIL_define_timbre_cache	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CD4	0308E4	AIL_timbre_request	_AIL_timbre_request	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CDA	0308EA	AIL_install_timbre	_AIL_install_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CE0	0308F0	AIL_protect_timbre	_AIL_protect_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CE6	0308F6	AIL_unprotect_timbre	_AIL_unprotect_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CEC	0308FC	AIL_timbre_status	_AIL_timbre_status	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CF2	030902	AIL_start_sequence	_AIL_start_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CF8	030908	AIL_stop_sequence	_AIL_stop_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0CFE	03090E	AIL_resume_sequence	_AIL_resume_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D04	030914	AIL_sequence_status	_AIL_sequence_status	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D0A	03091A	AIL_relative_volume	_AIL_relative_volume	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D10	030920	AIL_relative_tempo	_AIL_relative_tempo	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D16	030926	AIL_set_relative_volume	_AIL_set_relative_volume	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D1C	03092C	AIL_set_relative_tempo	_AIL_set_relative_tempo	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D22	030932	AIL_beat_count	_AIL_beat_count	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D28	030938	AIL_measure_count	_AIL_measure_count	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D2E	03093E	AIL_branch_index	_AIL_branch_index	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D34	030944	AIL_controller_value	_AIL_controller_value	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D3A	03094A	AIL_set_controller_value	_AIL_set_controller_value	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D40	030950	AIL_channel_notes	_AIL_channel_notes	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D46	030956	AIL_send_channel_voice_message	_AIL_send_channel_voice_message	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D4C	03095C	AIL_send_sysex_message	_AIL_send_sysex_message	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D52	030962	AIL_write_display	_AIL_write_display	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D58	030968	AIL_install_callback	_AIL_install_callback	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D5E	03096E	AIL_cancel_callback	_AIL_cancel_callback	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D64	030974	AIL_lock_channel	_AIL_lock_channel	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D6A	03097A	AIL_map_sequence_channel	_AIL_map_sequence_channel	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D70	030980	AIL_release_channel	_AIL_release_channel	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0D76	030986	AIL_true_sequence_channel	_AIL_true_sequence_channel	cdecl	AIL.OBJ	AIL.ASM	public
+WIZARDS	02FC10	0E7A	030A8A	AIL_unhook	AIL_unhook	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	0EB1	030AC1	AIL_hook	AIL_hook	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	0EE8	030AF8	sub_ptr	sub_ptr	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	0F2F	030B3F	block_type	block_type	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	0F3E	030B4E	marker_num	marker_num	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	0F55	030B65	get_sample_rate	get_sample_rate	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	0F90	030BA0	DP_preformat	DP_preformat	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1043	030C53	CB_set_vect	CB_set_vect	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	105D	030C6D	CB_play_VOC	CB_play_VOC	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	107C	030C8C	CB_play_buffer	CB_play_buffer	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	10B0	030CC0	next_block	next_block	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1105	030D15	next_buffer	next_buffer	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	112C	030D3C	process_block	process_block	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1283	030E93	process_buffer	process_buffer	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	12D6	030EE6	DMA_transfer	DMA_transfer	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1301	030F11	xfer_chunk	xfer_chunk	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	13D8	030FE8	DP_describe_driver	DP_describe_driver	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1458	031068	DP_detect_device	DP_detect_device	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1466	031076	DP_init_driver	DP_init_driver	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	14CB	0310DB	DP_shutdown_driver	DP_shutdown_driver	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	14FE	03110E	DP_index_VOC_blk	DP_index_VOC_blk	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1624	031234	DP_register_sb	DP_register_sb	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1683	031293	DP_get_sb_status	DP_get_sb_status	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1698	0312A8	DP_play_VOC_file	DP_play_VOC_file	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	173E	03134E	DP_format_VOC_file	DP_format_VOC_file	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	182C	03143C	DP_format_sb	DP_format_sb	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	1869	031479	DP_start_d_pb	DP_start_d_pb	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	18B1	0314C1	DP_stop_d_pb	DP_stop_d_pb	local	AIL.OBJ	AIL.ASM	proc order
+WIZARDS	02FC10	18F5	031505	DP_get_VOC_status	DP_get_VOC_status	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	03BA	02E70C	find_proc	find_proc	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	03F2	02E744	call_driver	call_driver	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	040A	02E75C	API_timer	API_timer	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	04DB	02E82D	init_DDA_arrays	init_DDA_arrays	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	0517	02E869	bios_caller	bios_caller	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	051E	02E870	hook_timer_process	hook_timer_process	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	056A	02E8BC	unhook_timer_process	unhook_timer_process	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	059A	02E8EC	set_PIT_divisor	set_PIT_divisor	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	05C3	02E915	set_PIT_period	set_PIT_period	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	05ED	02E93F	ul_divide	ul_divide	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	0638	02E98A	program_timers	program_timers	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	06CD	02EA1F	AIL_startup	_AIL_startup	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0718	02EA6A	AIL_shutdown	_AIL_shutdown	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	077D	02EACF	AIL_register_timer	_AIL_register_timer	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0848	02EB9A	AIL_release_timer_handle	_AIL_release_timer_handle	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0891	02EBE3	AIL_release_all_timers	_AIL_release_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	08AF	02EC01	AIL_start_timer	_AIL_start_timer	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	08D7	02EC29	AIL_start_all_timers	_AIL_start_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	08F5	02EC47	AIL_stop_timer	_AIL_stop_timer	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	091D	02EC6F	AIL_stop_all_timers	_AIL_stop_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	093B	02EC8D	AIL_set_timer_period	_AIL_set_timer_period	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0990	02ECE2	AIL_set_timer_frequency	_AIL_set_timer_frequency	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	09D1	02ED23	AIL_set_timer_divisor	_AIL_set_timer_divisor	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0A0D	02ED5F	AIL_interrupt_divisor	_AIL_interrupt_divisor	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0A21	02ED73	AIL_register_driver	_AIL_register_driver	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0B04	02EE56	AIL_release_driver_handle	_AIL_release_driver_handle	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0B4B	02EE9D	AIL_describe_driver	_AIL_describe_driver	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0B71	02EEC3	AIL_detect_device	_AIL_detect_device	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0B77	02EEC9	AIL_init_driver	_AIL_init_driver	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C29	02EF7B	AIL_shutdown_driver	_AIL_shutdown_driver	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C5C	02EFAE	AIL_index_VOC_block	_AIL_index_VOC_block	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C62	02EFB4	AIL_register_sound_buffer	_AIL_register_sound_buffer	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C68	02EFBA	AIL_format_sound_buffer	_AIL_format_sound_buffer	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C6E	02EFC0	AIL_sound_buffer_status	_AIL_sound_buffer_status	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C74	02EFC6	AIL_play_VOC_file	_AIL_play_VOC_file	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C7A	02EFCC	AIL_format_VOC_file	_AIL_format_VOC_file	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C80	02EFD2	AIL_VOC_playback_status	_AIL_VOC_playback_status	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C86	02EFD8	AIL_start_digital_playback	_AIL_start_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C8C	02EFDE	AIL_stop_digital_playback	_AIL_stop_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C92	02EFE4	AIL_pause_digital_playback	_AIL_pause_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C98	02EFEA	AIL_resume_digital_playback	_AIL_resume_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0C9E	02EFF0	AIL_set_digital_playback_volume	_AIL_set_digital_playback_volume	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CA4	02EFF6	AIL_digital_playback_volume	_AIL_digital_playback_volume	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CAA	02EFFC	AIL_set_digital_playback_panpot	_AIL_set_digital_playback_panpot	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CB0	02F002	AIL_digital_playback_panpot	_AIL_digital_playback_panpot	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CB6	02F008	AIL_state_table_size	_AIL_state_table_size	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CBC	02F00E	AIL_register_sequence	_AIL_register_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CC2	02F014	AIL_release_sequence_handle	_AIL_release_sequence_handle	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CC8	02F01A	AIL_default_timbre_cache_size	_AIL_default_timbre_cache_size	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CCE	02F020	AIL_define_timbre_cache	_AIL_define_timbre_cache	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CD4	02F026	AIL_timbre_request	_AIL_timbre_request	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CDA	02F02C	AIL_install_timbre	_AIL_install_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CE0	02F032	AIL_protect_timbre	_AIL_protect_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CE6	02F038	AIL_unprotect_timbre	_AIL_unprotect_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CEC	02F03E	AIL_timbre_status	_AIL_timbre_status	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CF2	02F044	AIL_start_sequence	_AIL_start_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CF8	02F04A	AIL_stop_sequence	_AIL_stop_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0CFE	02F050	AIL_resume_sequence	_AIL_resume_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D04	02F056	AIL_sequence_status	_AIL_sequence_status	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D0A	02F05C	AIL_relative_volume	_AIL_relative_volume	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D10	02F062	AIL_relative_tempo	_AIL_relative_tempo	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D16	02F068	AIL_set_relative_volume	_AIL_set_relative_volume	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D1C	02F06E	AIL_set_relative_tempo	_AIL_set_relative_tempo	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D22	02F074	AIL_beat_count	_AIL_beat_count	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D28	02F07A	AIL_measure_count	_AIL_measure_count	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D2E	02F080	AIL_branch_index	_AIL_branch_index	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D34	02F086	AIL_controller_value	_AIL_controller_value	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D3A	02F08C	AIL_set_controller_value	_AIL_set_controller_value	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D40	02F092	AIL_channel_notes	_AIL_channel_notes	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D46	02F098	AIL_send_channel_voice_message	_AIL_send_channel_voice_message	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D4C	02F09E	AIL_send_sysex_message	_AIL_send_sysex_message	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D52	02F0A4	AIL_write_display	_AIL_write_display	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D58	02F0AA	AIL_install_callback	_AIL_install_callback	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D5E	02F0B0	AIL_cancel_callback	_AIL_cancel_callback	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D64	02F0B6	AIL_lock_channel	_AIL_lock_channel	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D6A	02F0BC	AIL_map_sequence_channel	_AIL_map_sequence_channel	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D70	02F0C2	AIL_release_channel	_AIL_release_channel	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0D76	02F0C8	AIL_true_sequence_channel	_AIL_true_sequence_channel	cdecl	AIL.OBJ	AIL.ASM	public
+MAGIC	02E352	0E7A	02F1CC	AIL_unhook	AIL_unhook	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	0EB1	02F203	AIL_hook	AIL_hook	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	0EE8	02F23A	sub_ptr	sub_ptr	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	0F2F	02F281	block_type	block_type	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	0F3E	02F290	marker_num	marker_num	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	0F55	02F2A7	get_sample_rate	get_sample_rate	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	0F90	02F2E2	DP_preformat	DP_preformat	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1043	02F395	CB_set_vect	CB_set_vect	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	105D	02F3AF	CB_play_VOC	CB_play_VOC	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	107C	02F3CE	CB_play_buffer	CB_play_buffer	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	10B0	02F402	next_block	next_block	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1105	02F457	next_buffer	next_buffer	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	112C	02F47E	process_block	process_block	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1283	02F5D5	process_buffer	process_buffer	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	12D6	02F628	DMA_transfer	DMA_transfer	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1301	02F653	xfer_chunk	xfer_chunk	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	13D8	02F72A	DP_describe_driver	DP_describe_driver	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1458	02F7AA	DP_detect_device	DP_detect_device	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1466	02F7B8	DP_init_driver	DP_init_driver	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	14CB	02F81D	DP_shutdown_driver	DP_shutdown_driver	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	14FE	02F850	DP_index_VOC_blk	DP_index_VOC_blk	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1624	02F976	DP_register_sb	DP_register_sb	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1683	02F9D5	DP_get_sb_status	DP_get_sb_status	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1698	02F9EA	DP_play_VOC_file	DP_play_VOC_file	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	173E	02FA90	DP_format_VOC_file	DP_format_VOC_file	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	182C	02FB7E	DP_format_sb	DP_format_sb	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	1869	02FBBB	DP_start_d_pb	DP_start_d_pb	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	18B1	02FC03	DP_stop_d_pb	DP_stop_d_pb	local	AIL.OBJ	AIL.ASM	proc order
+MAGIC	02E352	18F5	02FC47	DP_get_VOC_status	DP_get_VOC_status	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	03BA	02BE34	find_proc	find_proc	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	03F2	02BE6C	call_driver	call_driver	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	040A	02BE84	API_timer	API_timer	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	04DB	02BF55	init_DDA_arrays	init_DDA_arrays	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	0517	02BF91	bios_caller	bios_caller	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	051E	02BF98	hook_timer_process	hook_timer_process	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	056A	02BFE4	unhook_timer_process	unhook_timer_process	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	059A	02C014	set_PIT_divisor	set_PIT_divisor	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	05C3	02C03D	set_PIT_period	set_PIT_period	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	05ED	02C067	ul_divide	ul_divide	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	0638	02C0B2	program_timers	program_timers	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	06CD	02C147	AIL_startup	_AIL_startup	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0718	02C192	AIL_shutdown	_AIL_shutdown	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	077D	02C1F7	AIL_register_timer	_AIL_register_timer	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0848	02C2C2	AIL_release_timer_handle	_AIL_release_timer_handle	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0891	02C30B	AIL_release_all_timers	_AIL_release_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	08AF	02C329	AIL_start_timer	_AIL_start_timer	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	08D7	02C351	AIL_start_all_timers	_AIL_start_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	08F5	02C36F	AIL_stop_timer	_AIL_stop_timer	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	091D	02C397	AIL_stop_all_timers	_AIL_stop_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	093B	02C3B5	AIL_set_timer_period	_AIL_set_timer_period	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0990	02C40A	AIL_set_timer_frequency	_AIL_set_timer_frequency	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	09D1	02C44B	AIL_set_timer_divisor	_AIL_set_timer_divisor	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0A0D	02C487	AIL_interrupt_divisor	_AIL_interrupt_divisor	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0A21	02C49B	AIL_register_driver	_AIL_register_driver	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0B04	02C57E	AIL_release_driver_handle	_AIL_release_driver_handle	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0B4B	02C5C5	AIL_describe_driver	_AIL_describe_driver	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0B71	02C5EB	AIL_detect_device	_AIL_detect_device	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0B77	02C5F1	AIL_init_driver	_AIL_init_driver	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C29	02C6A3	AIL_shutdown_driver	_AIL_shutdown_driver	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C5C	02C6D6	AIL_index_VOC_block	_AIL_index_VOC_block	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C62	02C6DC	AIL_register_sound_buffer	_AIL_register_sound_buffer	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C68	02C6E2	AIL_format_sound_buffer	_AIL_format_sound_buffer	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C6E	02C6E8	AIL_sound_buffer_status	_AIL_sound_buffer_status	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C74	02C6EE	AIL_play_VOC_file	_AIL_play_VOC_file	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C7A	02C6F4	AIL_format_VOC_file	_AIL_format_VOC_file	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C80	02C6FA	AIL_VOC_playback_status	_AIL_VOC_playback_status	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C86	02C700	AIL_start_digital_playback	_AIL_start_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C8C	02C706	AIL_stop_digital_playback	_AIL_stop_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C92	02C70C	AIL_pause_digital_playback	_AIL_pause_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C98	02C712	AIL_resume_digital_playback	_AIL_resume_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0C9E	02C718	AIL_set_digital_playback_volume	_AIL_set_digital_playback_volume	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CA4	02C71E	AIL_digital_playback_volume	_AIL_digital_playback_volume	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CAA	02C724	AIL_set_digital_playback_panpot	_AIL_set_digital_playback_panpot	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CB0	02C72A	AIL_digital_playback_panpot	_AIL_digital_playback_panpot	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CB6	02C730	AIL_state_table_size	_AIL_state_table_size	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CBC	02C736	AIL_register_sequence	_AIL_register_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CC2	02C73C	AIL_release_sequence_handle	_AIL_release_sequence_handle	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CC8	02C742	AIL_default_timbre_cache_size	_AIL_default_timbre_cache_size	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CCE	02C748	AIL_define_timbre_cache	_AIL_define_timbre_cache	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CD4	02C74E	AIL_timbre_request	_AIL_timbre_request	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CDA	02C754	AIL_install_timbre	_AIL_install_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CE0	02C75A	AIL_protect_timbre	_AIL_protect_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CE6	02C760	AIL_unprotect_timbre	_AIL_unprotect_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CEC	02C766	AIL_timbre_status	_AIL_timbre_status	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CF2	02C76C	AIL_start_sequence	_AIL_start_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CF8	02C772	AIL_stop_sequence	_AIL_stop_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0CFE	02C778	AIL_resume_sequence	_AIL_resume_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D04	02C77E	AIL_sequence_status	_AIL_sequence_status	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D0A	02C784	AIL_relative_volume	_AIL_relative_volume	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D10	02C78A	AIL_relative_tempo	_AIL_relative_tempo	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D16	02C790	AIL_set_relative_volume	_AIL_set_relative_volume	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D1C	02C796	AIL_set_relative_tempo	_AIL_set_relative_tempo	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D22	02C79C	AIL_beat_count	_AIL_beat_count	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D28	02C7A2	AIL_measure_count	_AIL_measure_count	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D2E	02C7A8	AIL_branch_index	_AIL_branch_index	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D34	02C7AE	AIL_controller_value	_AIL_controller_value	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D3A	02C7B4	AIL_set_controller_value	_AIL_set_controller_value	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D40	02C7BA	AIL_channel_notes	_AIL_channel_notes	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D46	02C7C0	AIL_send_channel_voice_message	_AIL_send_channel_voice_message	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D4C	02C7C6	AIL_send_sysex_message	_AIL_send_sysex_message	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D52	02C7CC	AIL_write_display	_AIL_write_display	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D58	02C7D2	AIL_install_callback	_AIL_install_callback	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D5E	02C7D8	AIL_cancel_callback	_AIL_cancel_callback	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D64	02C7DE	AIL_lock_channel	_AIL_lock_channel	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D6A	02C7E4	AIL_map_sequence_channel	_AIL_map_sequence_channel	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D70	02C7EA	AIL_release_channel	_AIL_release_channel	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0D76	02C7F0	AIL_true_sequence_channel	_AIL_true_sequence_channel	cdecl	AIL.OBJ	AIL.ASM	public
+ORION	02BA7A	0E7A	02C8F4	AIL_unhook	AIL_unhook	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	0EB1	02C92B	AIL_hook	AIL_hook	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	0EE8	02C962	sub_ptr	sub_ptr	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	0F2F	02C9A9	block_type	block_type	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	0F3E	02C9B8	marker_num	marker_num	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	0F55	02C9CF	get_sample_rate	get_sample_rate	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	0F90	02CA0A	DP_preformat	DP_preformat	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1043	02CABD	CB_set_vect	CB_set_vect	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	105D	02CAD7	CB_play_VOC	CB_play_VOC	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	107C	02CAF6	CB_play_buffer	CB_play_buffer	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	10B0	02CB2A	next_block	next_block	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1105	02CB7F	next_buffer	next_buffer	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	112C	02CBA6	process_block	process_block	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1283	02CCFD	process_buffer	process_buffer	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	12D6	02CD50	DMA_transfer	DMA_transfer	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1301	02CD7B	xfer_chunk	xfer_chunk	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	13D8	02CE52	DP_describe_driver	DP_describe_driver	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1458	02CED2	DP_detect_device	DP_detect_device	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1466	02CEE0	DP_init_driver	DP_init_driver	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	14CB	02CF45	DP_shutdown_driver	DP_shutdown_driver	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	14FE	02CF78	DP_index_VOC_blk	DP_index_VOC_blk	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1624	02D09E	DP_register_sb	DP_register_sb	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1683	02D0FD	DP_get_sb_status	DP_get_sb_status	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1698	02D112	DP_play_VOC_file	DP_play_VOC_file	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	173E	02D1B8	DP_format_VOC_file	DP_format_VOC_file	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	182C	02D2A6	DP_format_sb	DP_format_sb	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	1869	02D2E3	DP_start_d_pb	DP_start_d_pb	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	18B1	02D32B	DP_stop_d_pb	DP_stop_d_pb	local	AIL.OBJ	AIL.ASM	proc order
+ORION	02BA7A	18F5	02D36F	DP_get_VOC_status	DP_get_VOC_status	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	03BA	03E99A	find_proc	find_proc	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	03F2	03E9D2	call_driver	call_driver	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	040A	03E9EA	API_timer	API_timer	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	04DB	03EABB	init_DDA_arrays	init_DDA_arrays	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	0517	03EAF7	bios_caller	bios_caller	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	051E	03EAFE	hook_timer_process	hook_timer_process	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	056A	03EB4A	unhook_timer_process	unhook_timer_process	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	059A	03EB7A	set_PIT_divisor	set_PIT_divisor	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	05C3	03EBA3	set_PIT_period	set_PIT_period	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	05ED	03EBCD	ul_divide	ul_divide	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	0638	03EC18	program_timers	program_timers	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	06CD	03ECAD	AIL_startup	_AIL_startup	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0718	03ECF8	AIL_shutdown	_AIL_shutdown	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	077D	03ED5D	AIL_register_timer	_AIL_register_timer	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0848	03EE28	AIL_release_timer_handle	_AIL_release_timer_handle	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0891	03EE71	AIL_release_all_timers	_AIL_release_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	08AF	03EE8F	AIL_start_timer	_AIL_start_timer	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	08D7	03EEB7	AIL_start_all_timers	_AIL_start_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	08F5	03EED5	AIL_stop_timer	_AIL_stop_timer	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	091D	03EEFD	AIL_stop_all_timers	_AIL_stop_all_timers	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	093B	03EF1B	AIL_set_timer_period	_AIL_set_timer_period	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0990	03EF70	AIL_set_timer_frequency	_AIL_set_timer_frequency	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	09D1	03EFB1	AIL_set_timer_divisor	_AIL_set_timer_divisor	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0A0D	03EFED	AIL_interrupt_divisor	_AIL_interrupt_divisor	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0A21	03F001	AIL_register_driver	_AIL_register_driver	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0B04	03F0E4	AIL_release_driver_handle	_AIL_release_driver_handle	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0B4B	03F12B	AIL_describe_driver	_AIL_describe_driver	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0B71	03F151	AIL_detect_device	_AIL_detect_device	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0B77	03F157	AIL_init_driver	_AIL_init_driver	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C29	03F209	AIL_shutdown_driver	_AIL_shutdown_driver	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C5C	03F23C	AIL_index_VOC_block	_AIL_index_VOC_block	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C62	03F242	AIL_register_sound_buffer	_AIL_register_sound_buffer	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C68	03F248	AIL_format_sound_buffer	_AIL_format_sound_buffer	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C6E	03F24E	AIL_sound_buffer_status	_AIL_sound_buffer_status	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C74	03F254	AIL_play_VOC_file	_AIL_play_VOC_file	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C7A	03F25A	AIL_format_VOC_file	_AIL_format_VOC_file	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C80	03F260	AIL_VOC_playback_status	_AIL_VOC_playback_status	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C86	03F266	AIL_start_digital_playback	_AIL_start_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C8C	03F26C	AIL_stop_digital_playback	_AIL_stop_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C92	03F272	AIL_pause_digital_playback	_AIL_pause_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C98	03F278	AIL_resume_digital_playback	_AIL_resume_digital_playback	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0C9E	03F27E	AIL_set_digital_playback_volume	_AIL_set_digital_playback_volume	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CA4	03F284	AIL_digital_playback_volume	_AIL_digital_playback_volume	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CAA	03F28A	AIL_set_digital_playback_panpot	_AIL_set_digital_playback_panpot	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CB0	03F290	AIL_digital_playback_panpot	_AIL_digital_playback_panpot	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CB6	03F296	AIL_state_table_size	_AIL_state_table_size	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CBC	03F29C	AIL_register_sequence	_AIL_register_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CC2	03F2A2	AIL_release_sequence_handle	_AIL_release_sequence_handle	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CC8	03F2A8	AIL_default_timbre_cache_size	_AIL_default_timbre_cache_size	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CCE	03F2AE	AIL_define_timbre_cache	_AIL_define_timbre_cache	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CD4	03F2B4	AIL_timbre_request	_AIL_timbre_request	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CDA	03F2BA	AIL_install_timbre	_AIL_install_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CE0	03F2C0	AIL_protect_timbre	_AIL_protect_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CE6	03F2C6	AIL_unprotect_timbre	_AIL_unprotect_timbre	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CEC	03F2CC	AIL_timbre_status	_AIL_timbre_status	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CF2	03F2D2	AIL_start_sequence	_AIL_start_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CF8	03F2D8	AIL_stop_sequence	_AIL_stop_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0CFE	03F2DE	AIL_resume_sequence	_AIL_resume_sequence	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D04	03F2E4	AIL_sequence_status	_AIL_sequence_status	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D0A	03F2EA	AIL_relative_volume	_AIL_relative_volume	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D10	03F2F0	AIL_relative_tempo	_AIL_relative_tempo	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D16	03F2F6	AIL_set_relative_volume	_AIL_set_relative_volume	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D1C	03F2FC	AIL_set_relative_tempo	_AIL_set_relative_tempo	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D22	03F302	AIL_beat_count	_AIL_beat_count	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D28	03F308	AIL_measure_count	_AIL_measure_count	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D2E	03F30E	AIL_branch_index	_AIL_branch_index	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D34	03F314	AIL_controller_value	_AIL_controller_value	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D3A	03F31A	AIL_set_controller_value	_AIL_set_controller_value	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D40	03F320	AIL_channel_notes	_AIL_channel_notes	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D46	03F326	AIL_send_channel_voice_message	_AIL_send_channel_voice_message	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D4C	03F32C	AIL_send_sysex_message	_AIL_send_sysex_message	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D52	03F332	AIL_write_display	_AIL_write_display	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D58	03F338	AIL_install_callback	_AIL_install_callback	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D5E	03F33E	AIL_cancel_callback	_AIL_cancel_callback	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D64	03F344	AIL_lock_channel	_AIL_lock_channel	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D6A	03F34A	AIL_map_sequence_channel	_AIL_map_sequence_channel	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D70	03F350	AIL_release_channel	_AIL_release_channel	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0D76	03F356	AIL_true_sequence_channel	_AIL_true_sequence_channel	cdecl	AIL.OBJ	AIL.ASM	public
+STARMAP	03E5E0	0E7A	03F45A	AIL_unhook	AIL_unhook	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	0EB1	03F491	AIL_hook	AIL_hook	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	0EE8	03F4C8	sub_ptr	sub_ptr	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	0F2F	03F50F	block_type	block_type	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	0F3E	03F51E	marker_num	marker_num	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	0F55	03F535	get_sample_rate	get_sample_rate	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	0F90	03F570	DP_preformat	DP_preformat	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1043	03F623	CB_set_vect	CB_set_vect	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	105D	03F63D	CB_play_VOC	CB_play_VOC	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	107C	03F65C	CB_play_buffer	CB_play_buffer	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	10B0	03F690	next_block	next_block	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1105	03F6E5	next_buffer	next_buffer	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	112C	03F70C	process_block	process_block	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1283	03F863	process_buffer	process_buffer	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	12D6	03F8B6	DMA_transfer	DMA_transfer	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1301	03F8E1	xfer_chunk	xfer_chunk	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	13D8	03F9B8	DP_describe_driver	DP_describe_driver	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1458	03FA38	DP_detect_device	DP_detect_device	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1466	03FA46	DP_init_driver	DP_init_driver	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	14CB	03FAAB	DP_shutdown_driver	DP_shutdown_driver	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	14FE	03FADE	DP_index_VOC_blk	DP_index_VOC_blk	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1624	03FC04	DP_register_sb	DP_register_sb	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1683	03FC63	DP_get_sb_status	DP_get_sb_status	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1698	03FC78	DP_play_VOC_file	DP_play_VOC_file	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	173E	03FD1E	DP_format_VOC_file	DP_format_VOC_file	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	182C	03FE0C	DP_format_sb	DP_format_sb	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	1869	03FE49	DP_start_d_pb	DP_start_d_pb	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	18B1	03FE91	DP_stop_d_pb	DP_stop_d_pb	local	AIL.OBJ	AIL.ASM	proc order
+STARMAP	03E5E0	18F5	03FED5	DP_get_VOC_status	DP_get_VOC_status	local	AIL.OBJ	AIL.ASM	proc order

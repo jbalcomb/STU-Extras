@@ -365,6 +365,10 @@ def library_rows(refs) -> Dict[str, Dict]:
                 continue
             out[rkey("MOO1", exe, int(r["ida_linear"], 16) + 0x10000)] = {
                 "name": r["name"], "source": f"{r['library']} {r['module']}"}
+    for r in read_tsv(AIL_MATCH):
+        game = "MOM" if r["exe"] in ("WIZARDS", "MAGIC") else "MOO1"
+        out[rkey(game, r["exe"], int(r["ida_linear"], 16))] = {
+            "name": r["name"], "source": f"{r['library']} {r['module']}"}
     return out
 
 
@@ -420,6 +424,9 @@ def mesh_keys() -> set:
     return keys
 
 
+# AIL 2.14's API module in MoO1 1.3 and MoM 1.31, placed and named by run_ail_names.py
+AIL_MATCH = ROOT / "in/library-names/AIL214.ail-match.tsv"
+AIL_CODE_LEN = 6404
 BORLAND_LIBS = [Path(r"J:\STU_WD\BCC\BCPP31\BORLANDC\LIB") / f for f in ("C0M.OBJ", "CM.LIB", "MATHM.LIB",
                                                                               "OVERLAY.LIB")]
 
@@ -428,10 +435,13 @@ def library_spans(refs) -> Dict[Tuple[str, str], List[Tuple[int, int, str]]]:
     """(game, exe) -> (start, end, what) of the code that isn't SimTex's, for the 16-bit references:
     - every Borland C++ 3.1 library module the code matcher places (library_names/lib_match.py, as Part 0's
       run_lib_match.py): "<LIB> <module>";
-    - the AIL (Miles) segment: the one segment whose functions IDA names *AIL_* (MoO1 seg037/seg047, MoM
-      seg037/seg035): "AIL <segment>"."""
+    - AIL 2.14's API module, where run_ail_names.py placed it: "AIL.OBJ AIL.ASM"."""
     from library_names import lib_match
     mods = lib_match.modules(BORLAND_LIBS)
+    ail = defaultdict(set)
+    for r in read_tsv(AIL_MATCH):
+        a = int(r["module_start"], 16)
+        ail[r["exe"]].add((a, a + AIL_CODE_LEN, f"{r['library']} {r['module']}"))
     out = {}
     for (game, exe), ref in refs.items():
         if ref.layout.kind == "le":
@@ -440,12 +450,7 @@ def library_spans(refs) -> Dict[Tuple[str, str], List[Tuple[int, int, str]]]:
         header = int.from_bytes(img[8:10], "little") * 16
         spans = [(p.start - header + 0x10000, p.start - header + 0x10000 + p.length,
                   f"{p.module.library} {p.module.name}") for p in lib_match.match(img, mods)]
-        ail = {f["segment"] for f in ref.fns.values() if "AIL_" in f.get("name", "")}
-        if len(ail) == 1:
-            (seg,) = ail
-            for s, e, n in ref.segs:
-                if n == seg:
-                    spans.append((s, e, f"AIL {seg}"))
+        spans += sorted(ail.get(exe, []))
         out[(game, exe)] = sorted(spans)
     return out
 
@@ -469,7 +474,7 @@ def build_routines(refs, lib, sym2) -> List[Dict]:
             elif k in lib:
                 kind = "library"
             elif within:
-                kind, note = "library", f"in {within}" + ("" if within.startswith("AIL ") else ", no public")
+                kind, note = "library", f"in {within}, no public"
             row = {"routine": k, "game": game, "exe": exe, "ref_addr": h6(a), "ref_end": h6(fn["_end"]),
                    "segment": fn["segment"], "file_offset": h6(fn["_file"]) if fn["_file"] is not None else "",
                    "kind": kind, "status": "active", "note": note}

@@ -443,3 +443,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Miles AIL 2.14 API module, an input of Piethawn run_ail_names.py (not a build product)
+!Piethawn/Piethawn/in/library-names/AIL214/AIL.OBJ
