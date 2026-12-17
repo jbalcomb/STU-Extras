@@ -195,6 +195,14 @@ def digest(text) -> str:
 
 # --------------------------------------------------------------------------- reference databases
 
+# reference functions IDA ended too early: (game, exe, start) -> (end, why). The ledger takes the routine to the end
+# given, its bytes from the EXE.
+REF_END_FIX = {
+    ("MOM", "WIZARDS", 0x7C19F): (0x7C91E, "Move_Units_Draw: the official 1.31 database ends it after its push bp "
+                                           "(1 byte); its code runs to the next function, 07C91E"),
+}
+
+
 class Ref:
     """One reference database: its functions, file offsets, relocations, code shapes."""
 
@@ -215,6 +223,14 @@ class Ref:
             except ValueError:
                 fn["_file"] = None
             self.fns[a] = fn
+        img = None
+        for (g, x, a), (end, _why) in REF_END_FIX.items():
+            fn = self.fns.get(a) if (g, x) == (game, exe) else None
+            if fn is None or fn["_file"] is None:
+                continue
+            img = img or exe_path.read_bytes()
+            fn["_end"], fn["end_linear"], fn["size"] = end, f"{end:X}", end - a
+            fn["bytes_hex"] = img[fn["_file"]:fn["_file"] + end - a].hex().upper()
 
         self.segs = sorted((int(s["start_linear"], 16), int(s["end_linear"], 16), s["name"])
                            for s in self.dump["segments"])
@@ -369,6 +385,13 @@ def library_rows(refs) -> Dict[str, Dict]:
         game = "MOM" if r["exe"] in ("WIZARDS", "MAGIC") else "MOO1"
         out[rkey(game, r["exe"], int(r["ida_linear"], 16))] = {
             "name": r["name"], "source": f"{r['library']} {r['module']}"}
+    for (game, exe), ref in refs.items():
+        if ref.layout.kind == "le":
+            continue
+        for a, _n, where, pubs in overlay_info_places(REF[(game, exe)][1].read_bytes()):
+            for name, off in pubs:
+                if a + off in ref.fns:
+                    out[rkey(game, exe, a + off)] = {"name": name, "source": where}
     return out
 
 
@@ -387,6 +410,42 @@ def moo2_symbols() -> Dict[int, Dict]:
 def is_watcom_runtime(module: str) -> bool:
     """A Watcom C library module: no path and no extension (cstrt386, clock, atoi)."""
     return bool(module) and "\\" not in module and "/" not in module and "." not in module
+
+
+# third-party libraries in ORION2, by debug-info module path (prefix, upper case) -> library
+MOO2_THIRD_PARTY = (("R:\\NET\\LIBS\\AIL\\", "Miles AIL"), ("AILA.ASM", "Miles AIL"), ("AILSSA.ASM", "Miles AIL"),
+                    ("D:\\DEVEL\\PROJECTS\\SMACK\\", "RAD Smacker"), ("UNSMACK.ASM", "RAD Smacker"),
+                    ("C:\\GCL520\\", "Greenleaf CommLib"), ("..\\ASM_386\\", "Greenleaf CommLib"))
+
+
+def moo2_library(module: str) -> str:
+    """The library a MoO2 debug-info module belongs to: "Watcom" (runtime), a third-party library, or "" (SimTex)."""
+    if is_watcom_runtime(module):
+        return "Watcom"
+    m = module.upper()
+    return next((lib for pre, lib in MOO2_THIRD_PARTY if m.startswith(pre)), "")
+
+
+def moo2_library_kinds(routines: List[Dict]) -> None:
+    """MoO2 routines of the Watcom runtime and of third-party libraries are kind library (third-party ones noted
+    with the library). A routine with no debug symbol between two routines of library modules is library too:
+    note "in <module>, no symbol" (the same module on both sides) or "between <module> and <module>, no symbol"."""
+    rs = sorted((r for r in routines if r["game"] == "MOO2"), key=lambda r: int(r["ref_addr"], 16))
+    for r in rs:
+        lib = moo2_library(r.get("moo2_module", ""))
+        if lib:
+            r["kind"] = "library"
+            if lib != "Watcom":
+                r["note"] = lib
+    mods = [r.get("moo2_module", "") for r in rs]
+    for i, r in enumerate(rs):
+        if mods[i] or r["kind"] != "code":
+            continue
+        p = next((mods[j] for j in range(i - 1, -1, -1) if mods[j]), "")
+        n = next((mods[j] for j in range(i + 1, len(rs)) if mods[j]), "")
+        if p and n and moo2_library(p) and moo2_library(n):
+            r["kind"] = "library"
+            r["note"] = f"in {p}, no symbol" if p == n else f"between {p} and {n}, no symbol"
 
 
 def remom_ids() -> Dict[Tuple[str, int], str]:
@@ -431,6 +490,25 @@ BORLAND_LIBS = [Path(r"J:\STU_WD\BCC\BCPP31\BORLANDC\LIB") / f for f in ("C0M.OB
                                                                               "OVERLAY.LIB")]
 
 
+def overlay_info_places(img: bytes) -> List[Tuple[int, int, str, List[Tuple[str, int]]]]:
+    """OVERLAY.LIB's OVRINFO-class segments that hold publics (OVRDAT's _VDISKSEG_: the fake VDISK header and
+    __BootHandler, the INT 19h handler __INITEXTMEM installs), which the code matcher skips (not CODE class): each
+    found once in the load image -> (linear start, length, "<LIB> <module>", [(public, offset)]), ledger frame."""
+    from library_names import lib_match
+    lo, hi = lib_match.load_image(img)
+    header = int.from_bytes(img[8:10], "little") * 16
+    out = []
+    for m in lib_match.modules(BORLAND_LIBS[-1:]):
+        for si, sg in enumerate(m.segments):
+            pubs = [(n, off) for n, psi, off, _l in m.publics if psi == si]
+            if sg.cls.upper() != "OVRINFO" or not pubs or len(sg.mask) - sum(sg.mask) < 16:
+                continue
+            at = lib_match.find_all(img, lo, hi, bytes(sg.data), bytes(sg.mask))
+            if len(at) == 1:
+                out.append((at[0] - header + 0x10000, sg.length, f"{m.library} {m.name}", pubs))
+    return out
+
+
 def library_spans(refs) -> Dict[Tuple[str, str], List[Tuple[int, int, str]]]:
     """(game, exe) -> (start, end, what) of the code that isn't SimTex's, for the 16-bit references:
     - every Borland C++ 3.1 library module the code matcher places (library_names/lib_match.py, as Part 0's
@@ -451,6 +529,7 @@ def library_spans(refs) -> Dict[Tuple[str, str], List[Tuple[int, int, str]]]:
         spans = [(p.start - header + 0x10000, p.start - header + 0x10000 + p.length,
                   f"{p.module.library} {p.module.name}") for p in lib_match.match(img, mods)]
         spans += sorted(ail.get(exe, []))
+        spans += [(a, a + n, w) for a, n, w, _p in overlay_info_places(img)]
         out[(game, exe)] = sorted(spans)
     return out
 
@@ -1115,10 +1194,7 @@ def main(argv=None) -> int:
     lib = library_rows(refs)
     sym2 = moo2_symbols()
     routines = build_routines(refs, lib, sym2)
-    # MoO2 runtime routines are library too
-    for r in routines:
-        if r["game"] == "MOO2" and is_watcom_runtime(r.get("moo2_module", "")):
-            r["kind"] = "library"
+    moo2_library_kinds(routines)
     ROUTINES_CACHE[:] = routines
     lib_keys = {r["routine"] for r in routines if r["kind"] == "library"}
     releases = build_releases(refs)

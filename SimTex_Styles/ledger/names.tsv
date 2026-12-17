@@ -1600,6 +1600,7 @@ MOM.WIZARDS.0332FD	__INITEXT	1	OVERLAY.LIB OVRDETEC		2026-12-15
 MOM.WIZARDS.0334AD	__INITEXTMEM	1	OVERLAY.LIB OVRDETEC		2026-12-15
 MOM.WIZARDS.033585	__EXITEXT	1	OVERLAY.LIB OVRDETEC		2026-12-15
 MOM.WIZARDS.0335D9	__EXTCOPY	1	OVERLAY.LIB OVRDETEC		2026-12-15
+MOM.WIZARDS.03381F	__BootHandler	1	OVERLAY.LIB OVRDAT		2026-12-17
 MOM.WIZARDS.045D60	Init_Overland	3	SimTex_Styles	After a load: PreInit_Overland, city and unit fix-ups, staff locks, map window and centre, draw priorities, Cache_Graphics_Overland, next idle stack, All_City_Calculations. Init_ verb first as MoO2 Init_Colonies_, Init_Tech_. Kept: ReMoM Init_Overland	2026-12-17
 MOM.WIZARDS.045F32	Pre_Init_Overland	3	SimTex_Styles	Re-seeds the random number generator (Randomize; seed 1000 when not the release version) and resets per-city and per-player values before Init_Overland. SimTex Title_Case splits words with _. Not kept: ReMoM PreInit_Overland.	2026-12-17
 MOM.WIZARDS.045FC0	Load_Game_Resources	3	SimTex_Styles	The WIZARDS start-up loader: MAGIC.SET, Init_Terrain, main screen pictures, combat background, SPELLDAT, BUILDDAT, button sounds, unit upkeeps. Analogue of MoO2 LOADER.C Load_Pictures_ (same place in start-up, different content); that name is taken. Not kept: ReMoM Load_WZD_Resources.	2026-12-17

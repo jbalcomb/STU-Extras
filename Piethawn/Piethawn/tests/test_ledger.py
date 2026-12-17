@@ -141,6 +141,28 @@ class SymbolStartTests(unittest.TestCase):
                          [("inside", 0x105, 0x100), ("extend", 0x110, 0x111), ("new", 0x210, 0x211)])
 
 
+class Moo2LibraryTests(unittest.TestCase):
+    @staticmethod
+    def rows(*mods):
+        return [{"game": "MOO2", "ref_addr": f"{0x10000 + 16 * i:06X}", "moo2_module": m, "kind": "code", "note": ""}
+                for i, m in enumerate(mods)]
+
+    def test_modules_are_classed(self) -> None:
+        self.assertEqual(L.moo2_library("strncpy"), "Watcom")
+        self.assertEqual(L.moo2_library("unsmack.ASM"), "RAD Smacker")
+        self.assertEqual(L.moo2_library("C:\\GCL520\\C_ALL\\MODEM.C"), "Greenleaf CommLib")
+        self.assertEqual(L.moo2_library("D:\\MOX\\OTHERS\\AILEADER.C"), "")
+
+    def test_unsymbolled_routine_between_library_modules_is_library(self) -> None:
+        rs = self.rows("find386", "", "strncpy", "", "D:\\MOX\\BILL.C", "unsmack.ASM", "", "unsmack.ASM")
+        L.moo2_library_kinds(rs)
+        self.assertEqual([r["kind"] for r in rs],
+                         ["library", "library", "library", "code", "code", "library", "library", "library"])
+        self.assertEqual(rs[1]["note"], "between find386 and strncpy, no symbol")
+        self.assertEqual(rs[6]["note"], "in unsmack.ASM, no symbol")
+        self.assertEqual(rs[5]["note"], "RAD Smacker")
+
+
 class DriftTests(unittest.TestCase):
     def ctx(self, pairs, names) -> "D.Ctx":
         routines = [{"routine": k, "game": "MOM", "exe": k.split(".")[1], "ref_addr": k[-6:], "kind": "code",

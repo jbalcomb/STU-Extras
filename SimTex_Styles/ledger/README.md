@@ -88,16 +88,16 @@ Generated from the reference databases' exports. Piethawn rebuilds it; nobody ed
 |---|---|
 | `routine` | key |
 | `game`, `exe` | as in the key |
-| `ref_addr`, `ref_end` | start and end (exclusive) in the reference database |
+| `ref_addr`, `ref_end` | start and end (exclusive) in the reference database; Piethawn's `REF_END_FIX` corrects a function IDA ended too early (MOM.WIZARDS.07C19F) |
 | `segment` | the IDA segment there (`seg000`, `ovr087`; ORION2: the LE object) |
 | `file_offset` | where the routine's code starts in the reference EXE |
-| `kind` | `code` (SimTex's), `library` (not SimTex's to name: a compiler runtime name from Part 0, or code inside a Borland C++ 3.1 library module the code matcher places, or in the AIL (Miles) segment; unnamed ones wait for a library-tier name, never a tier-3 one), or `stub` (an overlay stub entry, a 5-byte jmp far into its overlay: never named in the ledger; the apply step writes `j_<target's name>`) |
+| `kind` | `code` (SimTex's), `library` (not SimTex's to name: a compiler runtime name from Part 0, or code inside a Borland C++ 3.1 library module the code matcher places (OVERLAY.LIB's OVRINFO-class data segments too: OVRDAT's `__BootHandler`), or in AIL 2.14's AIL.OBJ; in ORION2, the Watcom runtime and the third-party libraries (Miles AIL, RAD Smacker, Greenleaf CommLib) by debug-info module, and a routine with no debug symbol between two routines of those; unnamed ones wait for a library-tier name, never a tier-3 one), or `stub` (an overlay stub entry, a 5-byte jmp far into its overlay: never named in the ledger; the apply step writes `j_<target's name>`) |
 | `symbol` | MOO2 only: the Watcom linker symbol from the debug info (`main_`, `Update_Fields_`). The apply step renders ORION2 names from it. |
 | `moo2_module` | MOO2 only: the module the debug info gives (`F:\WLIBS\animate\animate.c`) |
 | `remom_id` | MOM only: the ReMoM procedure id in the function mesh's form (`WZD o140p03`, `MGC s014p01`: segment number 3 digits, procedure 2), from the mesh's ReMoM markers; the counterparts table's `s14p01` is read the same. A cross-reference that lets the apply step find the routine in ReMoM's C; never a key. ReMoM has ids for about 2,100 procedures; ReMoM compiles one C function per WIZARDS/MAGIC group, so one id in a group reaches all of it. |
 | `mesh_key` | the function mesh's key (`WZD@007530`) |
 | `status` | `active` or `withdrawn` |
-| `note` | why a routine was withdrawn, and which routine replaced it; `stub of <routine>` on a stub; `in <LIB> <module>, no public` on unnamed library code (Borland C++ 3.1 modules, AIL 2.14's AIL.OBJ) |
+| `note` | why a routine was withdrawn, and which routine replaced it; `stub of <routine>` on a stub; `in <LIB> <module>, no public` on unnamed library code (Borland C++ 3.1 modules, AIL 2.14's AIL.OBJ); ORION2: the third-party library (`Miles AIL`, `RAD Smacker`, `Greenleaf CommLib`), or `in <module>, no symbol` / `between <module> and <module>, no symbol` on library code with no debug symbol |
 
 ### releases.tsv
 
@@ -283,8 +283,8 @@ What `ledger_build.py` does where this schema left a choice:
   (functions only); the Miles AIL 2.14 API module (AIL.OBJ, linked in all four 16-bit EXEs, byte for byte from
   John Miles' released AIL.ASM) `in/library-names/AIL214.ail-match.tsv` (run_ail_names.py: every assembled PROC,
   the public ones by AIL.OBJ's symbols, source `AIL.OBJ AIL.ASM`); MoO2 the debug symbols of Watcom's runtime modules (no path, no extension: `cstrt386`, `clock`),
-  source `Watcom <module>`. Third-party libraries in ORION2 (Miles `aila.asm`, Greenleaf `C:\GCL520\...`) keep their
-  debug names as tier 2.
+  source `Watcom <module>`. Third-party libraries in ORION2 (Miles `aila.asm`, Greenleaf `C:\GCL520\...`, RAD Smacker
+  `unsmack.ASM`) keep their debug names as tier 2; their routines are kind `library`.
 - **Same pairs by code** (WIZARDS/MAGIC, ORION/STARMAP, and each MoO1 EXE with each MoM EXE), source `code compare`:
   - capstone 16-bit; two routines are candidates when their instructions are equal with addresses blanked: numbers in
     memory operands (with their sign, `cs:` variables included) except `bp`-based ones (stack offsets are code facts),
