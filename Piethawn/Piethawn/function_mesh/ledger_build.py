@@ -34,6 +34,7 @@ ITEMMAKE is not in the ledger yet: its reference database has no functions expor
 from __future__ import annotations
 
 import argparse
+import functools
 import csv
 import hashlib
 import json
@@ -151,6 +152,28 @@ def module_key(path: str) -> str:
 def module_stem(path: str) -> str:
     """AIBUILD from L:\\MOX\\AIBUILD.C."""
     return re.split(r"[\\/]", path or "")[-1].split(".")[0].upper()
+
+
+def library_static_sources(names: List[Dict]) -> Dict[str, set]:
+    """Tier 1 name of a 16-bit routine -> the "<LIB> <module>" sources it comes from. A name more than one module
+    defines (FARHEAP's and NEARHEAP's static FreeLastBlock) renders <name>__<module>."""
+    out: Dict[str, set] = defaultdict(set)
+    for n in names:
+        if n["tier"] == "1" and not n["routine"].startswith("MOO2."):
+            out[n["name"]].add(n["source"])
+    return out
+
+
+def render_name(n: Dict, by_key: Dict[str, Dict], moo2_count: Counter, lib_sources: Dict[str, set]) -> str:
+    """The name the apply step writes for a group whose best name row is n: <name>, <name>__<stem> for a MoO2
+    static several MoO2 modules define, <name>__<module> for a library static several library modules define."""
+    name = n["name"]
+    if n["routine"].startswith("MOO2."):
+        if moo2_count[name] > 1:
+            name += "__" + module_stem(by_key[n["routine"]]["moo2_module"])
+    elif n["tier"] == "1" and len(lib_sources.get(name, ())) > 1:
+        name += "__" + n["source"].split(" ")[-1].upper()
+    return name
 
 
 # --------------------------------------------------------------------------- code shapes
@@ -385,9 +408,17 @@ def library_rows(refs) -> Dict[str, Dict]:
         game = "MOM" if r["exe"] in ("WIZARDS", "MAGIC") else "MOO1"
         out[rkey(game, r["exe"], int(r["ida_linear"], 16))] = {
             "name": r["name"], "source": f"{r['library']} {r['module']}"}
+    locals_ = defaultdict(list)
+    for r in read_tsv(BORLAND_LOCALS):
+        locals_[r["module"].upper()].append((int(r["offset"], 16), r["name"]))
     for (game, exe), ref in refs.items():
         if ref.layout.kind == "le":
             continue
+        for a, _n, lib, mod in borland_places(game, exe):
+            for off, name in locals_.get(mod.upper(), []):
+                k = rkey(game, exe, a + off)
+                if a + off in ref.fns and k not in out:
+                    out[k] = {"name": name, "source": f"{lib} {mod}"}
         for a, _n, where, pubs in overlay_info_places(REF[(game, exe)][1].read_bytes()):
             for name, off in pubs:
                 if a + off in ref.fns:
@@ -486,8 +517,21 @@ def mesh_keys() -> set:
 # AIL 2.14's API module in MoO1 1.3 and MoM 1.31, placed and named by run_ail_names.py
 AIL_MATCH = ROOT / "in/library-names/AIL214.ail-match.tsv"
 AIL_CODE_LEN = 6404
+# routines with no symbol in their Borland library module, by module offset (run_lib_match.py LOCALS)
+BORLAND_LOCALS = ROOT / "in/library-names/borland31m.locals.tsv"
 BORLAND_LIBS = [Path(r"J:\STU_WD\BCC\BCPP31\BORLANDC\LIB") / f for f in ("C0M.OBJ", "CM.LIB", "MATHM.LIB",
                                                                               "OVERLAY.LIB")]
+
+
+@functools.lru_cache(maxsize=None)
+def borland_places(game: str, exe: str) -> List[Tuple[int, int, str, str]]:
+    """The Borland C++ 3.1 library modules the code matcher places in a 16-bit reference EXE:
+    (linear start, length, library, module), ledger frame."""
+    from library_names import lib_match
+    img = REF[(game, exe)][1].read_bytes()
+    header = int.from_bytes(img[8:10], "little") * 16
+    return [(p.start - header + 0x10000, p.length, p.module.library, p.module.name)
+            for p in lib_match.match(img, lib_match.modules(BORLAND_LIBS))]
 
 
 def overlay_info_places(img: bytes) -> List[Tuple[int, int, str, List[Tuple[str, int]]]]:
@@ -514,8 +558,6 @@ def library_spans(refs) -> Dict[Tuple[str, str], List[Tuple[int, int, str]]]:
     - every Borland C++ 3.1 library module the code matcher places (library_names/lib_match.py, as Part 0's
       run_lib_match.py): "<LIB> <module>";
     - AIL 2.14's API module, where run_ail_names.py placed it: "AIL.OBJ AIL.ASM"."""
-    from library_names import lib_match
-    mods = lib_match.modules(BORLAND_LIBS)
     ail = defaultdict(set)
     for r in read_tsv(AIL_MATCH):
         a = int(r["module_start"], 16)
@@ -525,9 +567,7 @@ def library_spans(refs) -> Dict[Tuple[str, str], List[Tuple[int, int, str]]]:
         if ref.layout.kind == "le":
             continue
         img = REF[(game, exe)][1].read_bytes()
-        header = int.from_bytes(img[8:10], "little") * 16
-        spans = [(p.start - header + 0x10000, p.start - header + 0x10000 + p.length,
-                  f"{p.module.library} {p.module.name}") for p in lib_match.match(img, mods)]
+        spans = [(a, a + n, f"{lib} {mod}") for a, n, lib, mod in borland_places(game, exe)]
         spans += sorted(ail.get(exe, []))
         spans += [(a, a + n, w) for a, n, w, _p in overlay_info_places(img)]
         out[(game, exe)] = sorted(spans)

@@ -31,6 +31,7 @@ renamed once and the result swapped into each), always through a work copy (IDA5
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -64,15 +65,25 @@ HEAD = "file_offset\timage\tida_linear\tname\taliases\tsymbol\trule\tlibrary\tmo
 # name TLINK linked in every map we have (MoM 1.31 WIZARDS and MAGIC, MoO1 1.3 ORION and STARMAP) is the name, the
 # other an alias
 TWIN_LINKED = {"_unlink", "__stpcpy"}
-# local labels no library public names, at a fixed offset in their module, given the name the named MoM 1.31
-# databases have for them: H_LDIV.ASM's common:, the body LDIV@ / LUDIV@ / LMOD@ jump to and LUMOD@ runs into
-# C0.ASM (C0M.OBJ, medium model): the startup code's procedures with no PUBLIC, by their PROC names in C0.ASM, in
-# source order (each offset's first instructions are the procedure's own: SaveVectors push ds / mov ax,3500h,
-# Initialize mov ax,100h, ErrorDisplay mov ah,40h / mov bx,2)
-LOCAL_LABELS = {"H_LDIV": [(0x1D, "_DIV_common", "common")],
-                "C0.ASM": [(0x1A7, "ZeroDivision", "ZeroDivision"), (0x1B0, "SaveVectors", "SaveVectors"),
-                           (0x220, "Initialize", "Initialize"), (0x264, "Cleanup", "Cleanup"),
-                           (0x2A5, "ErrorDisplay", "ErrorDisplay")]}
+# routines with no symbol in their library module, at a fixed offset in it: in/library-names/borland31m.locals.tsv
+# (module, offset, name, label, source, how). The name is the source's: a static C function, a PROC with no PUBLIC,
+# or a called label, from Borland's runtime sources (BORLAND_SRC), mapped to the routine starts of the MoO1 1.3 and
+# MoM 1.31 reference databases inside the placed module in source order between the module's publics (the module's
+# bytes are the same in all four, so its offsets are). C0.ASM's: SaveVectors push ds / mov ax,3500h, Initialize
+# mov ax,100h, ErrorDisplay mov ah,40h / mov bx,2. H_LDIV's _DIV_common: the named MoM 1.31 databases' name for
+# common:, the body LDIV@ / LUDIV@ / LMOD@ jump to and LUMOD@ runs into.
+LOCALS = REPO_ROOT / "in" / "library-names" / "borland31m.locals.tsv"
+
+
+def local_labels() -> Dict[str, List[tuple]]:
+    """Module name (upper case) -> [(offset, name, label)] from LOCALS."""
+    out: Dict[str, List[tuple]] = defaultdict(list)
+    for r in csv.DictReader(LOCALS.open(encoding="utf-8"), delimiter="\t"):
+        out[r["module"].upper()].append((int(r["offset"], 16), r["name"], r["label"]))
+    return out
+
+
+LOCAL_LABELS = local_labels()
 
 
 def table(exe: bytes, mods, index: rtl_source.SourceIndex, base: int = LOAD_BASE) -> List[List[str]]:

@@ -163,6 +163,17 @@ class Moo2LibraryTests(unittest.TestCase):
         self.assertEqual(rs[5]["note"], "RAD Smacker")
 
 
+class RenderNameTests(unittest.TestCase):
+    def test_library_static_two_modules_define_takes_the_module(self) -> None:
+        names = [{"routine": "MOO1.ORION.011327", "name": "FreeLastBlock", "tier": "1", "source": "CM.LIB FARHEAP"},
+                 {"routine": "MOO1.ORION.011957", "name": "FreeLastBlock", "tier": "1", "source": "CM.LIB NEARHEAP"},
+                 {"routine": "MOO1.ORION.010163", "name": "_cleanup", "tier": "1", "source": "C0M.OBJ c0.ASM"}]
+        src = L.library_static_sources(names)
+        self.assertEqual(L.render_name(names[0], {}, L.Counter(), src), "FreeLastBlock__FARHEAP")
+        self.assertEqual(L.render_name(names[1], {}, L.Counter(), src), "FreeLastBlock__NEARHEAP")
+        self.assertEqual(L.render_name(names[2], {}, L.Counter(), src), "_cleanup")
+
+
 class DriftTests(unittest.TestCase):
     def ctx(self, pairs, names) -> "D.Ctx":
         routines = [{"routine": k, "game": "MOM", "exe": k.split(".")[1], "ref_addr": k[-6:], "kind": "code",

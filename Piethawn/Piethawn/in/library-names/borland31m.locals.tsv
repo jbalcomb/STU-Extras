@@ -1,0 +1,61 @@
+module	offset	name	label	source	how
+c0.ASM	1A7	ZeroDivision	ZeroDivision	LIB\STARTUP\C0.ASM	PROC, no PUBLIC
+c0.ASM	1B0	SaveVectors	SaveVectors	LIB\STARTUP\C0.ASM	PROC, no PUBLIC
+c0.ASM	220	Initialize	Initialize	LIB\STARTUP\C0.ASM	PROC, no PUBLIC
+c0.ASM	264	Cleanup	Cleanup	LIB\STARTUP\C0.ASM	PROC, no PUBLIC
+c0.ASM	2A5	ErrorDisplay	ErrorDisplay	LIB\STARTUP\C0.ASM	PROC, no PUBLIC
+H_LDIV	1D	_DIV_common	common	CLIB\H_LDIV.ASM	label the entry points jump to
+CRTINIT	0	system	system	CLIB\CRTINIT.CAS	static function
+CRTINIT	2A	egainstalled	egainstalled	CLIB\CRTINIT.CAS	static function
+CVTFAK	0	_FakRealCvt	_FakRealCvt	CLIB\CVTFAK.ASM	PROC, no PUBLIC
+CVTFAK	5	_FakScanTod	_FakScanTod	CLIB\CVTFAK.ASM	PROC, no PUBLIC
+EXEC	FF	_Loader	_Loader	CLIB\EXEC.ASM	PROC, no PUBLIC
+EXIT	0	dummy	dummy	CLIB\EXIT.C	static function
+EXIT	1	___exit	___exit	CLIB\EXIT.C	static function
+FARHEAP	C	FreeLastBlock	FreeLastBlock	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	6F	FreeInnerBlock	FreeInnerBlock	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	CA	JoinFreeBlocks	JoinFreeBlocks	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	E0	PullFreeBlock	PullFreeBlock	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	109	InsertFreeBlock	InsertFreeBlock	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	169	CreateHeap	CreateHeap	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	1CD	ExtendHeap	ExtendHeap	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	227	AllocatePartialBlock	AllocatePartialBlock	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	2C7	ExpandBlock	ExpandBlock	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FARHEAP	343	ShrinkBlock	ShrinkBlock	CLIB\FARHEAP.ASM	PROC, no PUBLIC
+FBRK	0	normalize	normalize	CLIB\FBRK.C	static function
+FOPEN	0	CheckOpenType	CheckOpenType	CLIB\FOPEN.C	static function
+FREAD	0	_fgetn	_fgetn	CLIB\FREAD.C	static function
+FSEEK	0	Displacement	Displacement	CLIB\FSEEK.C	static function
+GETC	0	FlushOutStreams	FlushOutStreams	CLIB\GETC.CAS	static function
+GETC	29	_ffill	_ffill	CLIB\GETC.CAS	static function
+NEARHEAP	1D	FreeLastBlock	FreeLastBlock	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	57	FreeInnerBlock	FreeInnerBlock	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	85	JoinFreeBlocks	JoinFreeBlocks	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	90	PullFreeBlock	PullFreeBlock	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	AC	InsertFreeBlock	InsertFreeBlock	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	12F	CreateHeap	CreateHeap	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	16F	ExtendHeap	ExtendHeap	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	198	AllocatePartialBlock	AllocatePartialBlock	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	1B1	ExpandBlock	ExpandBlock	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+NEARHEAP	1E6	ShrinkBlock	ShrinkBlock	CLIB\NEARHEAP.ASM	PROC, no PUBLIC
+OPEN	0	dosCreat	dosCreat	CLIB\OPEN.CAS	static function
+OPEN	19	dosWriteNone	dosWriteNone	CLIB\OPEN.CAS	static function
+SCREEN	0	screenpos	screenpos	CLIB\SCREEN.C	static function
+SCREEN	38	moveto	moveto	CLIB\SCREEN.C	static function
+SCREEN	66	bios	bios	CLIB\SCREEN.C	static function
+SCROLL	0	zapline	zapline	CLIB\SCROLL.C	static function
+SEARCHP	0	CopyUpr	CopyUpr	CLIB\SEARCHP.CAS	static function
+SEARCHP	26	_getcurdir	_getcurdir	CLIB\SEARCHP.CAS	static function
+SEARCHP	3F	CheckFile	CheckFile	CLIB\SEARCHP.CAS	static function
+SEARCHP	100	__search_env	__search_env	CLIB\SEARCHP.CAS	static function
+SETARGV	2	__setargv	__setargv	CLIB\SETARGV.ASM	PROC (not WILD), no PUBLIC; __setargv__ is an equ
+SETARGV	95	NextChar	NextChar	CLIB\SETARGV.ASM	PROC (not WILD), no PUBLIC
+SETENVP	0	__setenvp	__setenvp	CLIB\SETENVP.ASM	PROC, no PUBLIC; __setenvp__ is an equ
+SPLITPTH	0	CopyIt	CopyIt	CLIB\SPLITPTH.C	static function
+SPLITPTH	3F	DotFound	DotFound	CLIB\SPLITPTH.C	static function
+VPRINTER	0	Hex4	Hex4	CLIB\VPRINTER.CAS	static asm PROC
+VPRINTER	7	Byte2Ascii	Byte2Ascii	CLIB\VPRINTER.CAS	label in Hex4 (called)
+VPRINTER	10	Nibble2Ascii	Nibble2Ascii	CLIB\VPRINTER.CAS	label in Hex4 (called)
+VPRINTER	32	vpr_strlen	vpr_strlen	CLIB\VPRINTER.CAS	LABEL NEAR in __vprinter (called)
+VPRINTER	3F	vpr_PutToS	vpr_PutToS	CLIB\VPRINTER.CAS	LABEL NEAR in __vprinter (called)
+VPRINTER	48	vpr_CallPutter	vpr_CallPutter	CLIB\VPRINTER.CAS	LABEL NEAR in __vprinter (called)

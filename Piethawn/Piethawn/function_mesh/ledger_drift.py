@@ -48,8 +48,8 @@ from typing import Dict, List
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from function_mesh.ledger_build import (LEDGER, NAME_COLS, PAIR_COLS, ROUTINE_COLS, module_stem,  # noqa: E402
-                                        norm_remom_id, order)
+from function_mesh.ledger_build import (LEDGER, NAME_COLS, PAIR_COLS, ROUTINE_COLS,  # noqa: E402
+                                        library_static_sources, norm_remom_id, order, render_name)
 from function_mesh.ledger_check import read, resolve  # noqa: E402
 
 MOO1_130 = Path("C:/STU/devel/moo1_130")
@@ -131,6 +131,7 @@ class Ctx:
                 self.by_remom[norm_remom_id(r["remom_id"])].append(r["routine"])
         self.moo2_count = Counter(n["name"] for n in names
                                   if n["tier"] in ("1", "2") and n["routine"].startswith("MOO2."))
+        self.lib_sources = library_static_sources(names)
         self.wzd_names = {self.rendered(r["routine"])[0] for r in routines if r["exe"] == "WIZARDS"} - {""}
 
     def rendered(self, k: str) -> tuple:
@@ -144,10 +145,7 @@ class Ctx:
         n = self.best.get(self.G.find(k))
         if not n:
             return "", ""
-        name = n["name"]
-        if self.moo2_count[name] > 1 and n["routine"].startswith("MOO2."):
-            name += "__" + module_stem(self.by_key[n["routine"]]["moo2_module"])
-        return name, n["tier"]
+        return render_name(n, self.by_key, self.moo2_count, self.lib_sources), n["tier"]
 
     def remom_rendered(self, k: str) -> tuple:
         """ReMoM's form: a MAGIC routine in a group without WIZARDS, named like a WIZARDS group, gets _MGC."""

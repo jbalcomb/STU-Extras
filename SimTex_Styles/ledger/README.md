@@ -212,6 +212,9 @@ A C name that several MoO2 modules define (a static) is rendered with its module
   disambiguated name, that name is kept.
 - Borland databases and C: `<name>__<module stem>`, on every routine whose group carries that MoO2 name.
 
+A tier 1 name that several Borland library modules define as a static (FARHEAP's and NEARHEAP's FreeLastBlock,
+CreateHeap, ...) is rendered `<name>__<module>` (`FreeLastBlock__FARHEAP`), in every target.
+
 **ReMoM's C: one namespace.** ReMoM links WIZARDS and MAGIC into one program, so a name can be used only once
 across both. In the ledger the two EXEs stay separate, and each routine keeps its plain name (SimTex's name). The
 `_MGC` suffix is a ReMoM rendering, never part of a ledger name. The apply step renders ReMoM names like this:
@@ -237,7 +240,7 @@ change: it is accepted into the ledger (and then applied everywhere) or rejected
 
 | Now | Into the ledger |
 |---|---|
-| `Piethawn/in/library-names/*.library-names.tsv`, `*.lib-match.tsv`, `AIL214.ail-match.tsv` | tier 1 rows |
+| `Piethawn/in/library-names/*.library-names.tsv`, `*.lib-match.tsv`, `AIL214.ail-match.tsv`, `borland31m.locals.tsv` | tier 1 rows |
 | ORION2's debug symbols (`in/moo2/ORION2.debug-names.tsv`, the P6 export) | MOO2 routines with `symbol`, tier 2 rows |
 | `Piethawn/in/moo2-names/<EXE>.moo2-names.tsv` MATCH rows | `same` pairs, accepted by `rule` |
 | `Piethawn/in/moo2-names/lineage-accepted.tsv` | `descendant` pairs with its status, reviewer, date and evidence, word for word. Retired once pairs.tsv holds them. |
@@ -282,7 +285,10 @@ What `ledger_build.py` does where this schema left a choice:
 - **Tier 1**: MoM `in/library-names/<EXE>.library-names.tsv`, MoO1 `in/library-names/<EXE>130.lib-match.tsv`
   (functions only); the Miles AIL 2.14 API module (AIL.OBJ, linked in all four 16-bit EXEs, byte for byte from
   John Miles' released AIL.ASM) `in/library-names/AIL214.ail-match.tsv` (run_ail_names.py: every assembled PROC,
-  the public ones by AIL.OBJ's symbols, source `AIL.OBJ AIL.ASM`); MoO2 the debug symbols of Watcom's runtime modules (no path, no extension: `cstrt386`, `clock`),
+  the public ones by AIL.OBJ's symbols, source `AIL.OBJ AIL.ASM`); the Borland library routines no symbol names
+  (static C functions, PROCs with no PUBLIC, called labels: `FreeLastBlock`, `_fgetn`, `Hex4`), by module offset
+  from the runtime sources, `in/library-names/borland31m.locals.tsv`, in all four 16-bit EXEs (run_lib_match.py
+  LOCALS; the overlay manager's internals have no source and stay unnamed); MoO2 the debug symbols of Watcom's runtime modules (no path, no extension: `cstrt386`, `clock`),
   source `Watcom <module>`. Third-party libraries in ORION2 (Miles `aila.asm`, Greenleaf `C:\GCL520\...`, RAD Smacker
   `unsmack.ASM`) keep their debug names as tier 2; their routines are kind `library`.
 - **Same pairs by code** (WIZARDS/MAGIC, ORION/STARMAP, and each MoO1 EXE with each MoM EXE), source `code compare`:

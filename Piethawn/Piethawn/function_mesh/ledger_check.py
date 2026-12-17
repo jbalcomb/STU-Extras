@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from function_mesh.ledger_build import (LEDGER, NAME_COLS, PAIR_COLS, RELEASE_COLS, ROUTINE_COLS,  # noqa: E402
-                                        module_stem, order)
+                                        library_static_sources, order, render_name)
 
 KINDS = ("same", "descendant", "analogue")
 STATUSES = ("proposed", "accepted", "rejected")
@@ -179,8 +179,10 @@ def main(argv=None) -> int:
                 W.append(f"tier 3 row in a group named at tier {hi['tier']}: {r['routine']} {r['name']} "
                          f"(group name {hi['name']}, {hi['routine']})")
 
-    # rendered names, per EXE: <name>, or <name>__<stem> for a MoO2 static (a C name several MoO2 modules define)
+    # rendered names, per EXE: <name>, <name>__<stem> for a MoO2 static (a C name several MoO2 modules define),
+    # <name>__<module> for a library static several library modules define (render_name)
     moo2_count = Counter(n["name"] for n in names if n["tier"] in ("1", "2") and n["routine"].startswith("MOO2."))
+    lib_sources = library_static_sources(names)
     rendered = defaultdict(list)
     for r in routines:
         if r["game"] == "MOO2" or r["status"] != "active":
@@ -188,10 +190,7 @@ def main(argv=None) -> int:
         n = best.get(G.find(r["routine"]))
         if not n:
             continue
-        name = n["name"]
-        if moo2_count[name] > 1 and n["routine"].startswith("MOO2."):
-            name += "__" + module_stem(by_key[n["routine"]]["moo2_module"])
-        rendered[(r["exe"], name)].append(r["routine"])
+        rendered[(r["exe"], render_name(n, by_key, moo2_count, lib_sources))].append(r["routine"])
     for (exe, name), ks in rendered.items():
         if len(ks) > 1:
             E.append(f"one name on {len(ks)} routines of {exe}: {name}: " + " ".join(ks))
