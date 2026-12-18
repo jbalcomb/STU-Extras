@@ -125,7 +125,7 @@ accepted `same` or `descendant` pair.
 | Column | Contents |
 |---|---|
 | `a`, `b` | the two routines. `a` is the earlier: by game (MOO1, MOM, MOO2), then by EXE in the order above, then by address. |
-| `kind` | `same`: the same code, apart from the compiler. `descendant`: the same SimTex routine, engine or game code alike, carried into the later game and changed there (same job, same place in the call graph; module agreement is evidence, not a condition). `analogue`: written separately for the same job; a cross-reference only, never carries a name. |
+| `kind` | `same`: the same code, apart from the compiler. `descendant`: the same SimTex routine, engine or game code alike, carried into the later game and changed there (same job, same place in the call graph; module agreement is evidence, not a condition). `analogue`: written separately for the same job. It carries no tier 2 name, but its name is SimTex_Styles' first candidate for the tier 3 name (with MoM's noun for a MoO2-only one: City for Colony, Unit for Ship); another is chosen only where that name is already another routine's in the same EXE. |
 | `status` | `proposed`, `accepted` or `rejected` |
 | `source` | where the pair came from: `code compare` (same code, below; `; orion_mom_match <how>` or `; starmap_mom_match <how>` added where moo1_130's match agrees), `mesh MATCH`, `moo2_lineage`, `moo2_names review` (analogue proposals), `counterparts <id>` (the counterparts table), `hand` |
 | `evidence` | why: the tests' results, the code facts. A `¿ ... ?` from the counterparts table is quoted word for word. |

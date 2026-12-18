@@ -4,6 +4,8 @@
 Where every game version, install, IDA database, rebuild repo and toolchain is: [doc/GAME_LOCATIONS.md](doc/GAME_LOCATIONS.md).
 Look there (`J:\STU_J\STU-Games\` for the original archives, `J:\STU_WD\` for complete installs) before searching the drives.
 
+Before you build a page, report or tool that Jim has to use, read [doc/AI-Agent-UX.md](doc/AI-Agent-UX.md).
+
 DO NOT CHANGE ANY OF THE ORIGINAL GAME CODE!!!!!
 Comment code, rather than deleting it.
 Tag your changes with /* 'AI AGENT NAME' */.
