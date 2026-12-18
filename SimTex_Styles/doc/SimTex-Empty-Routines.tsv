@@ -7,7 +7,7 @@ MOO1.STARMAP.085CD5	Empty_Fn_8465	5	empty			MOO1_1993-09-10=empty MOO1_1993-09-2
 MOM.WIZARDS.0147F5	s01p11_empty_function	5	empty	Draw_Expanding_Box_Picture		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.0147FA	s01p12_empty_function	5	empty	Draw_Expanding_Box_Picture		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.014841	s01p16_empty_function	5	empty	Load_Screen,Resolve_Wizard_Conquest,Spell_Of_Mastery,Spell_Of_Mastery_Lose,_main		MOM100=- MOM101=- MOM110=- MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.046426	o52p4_empty_function	5	empty	Load_WZD_Resources,NX_j_o52p4_empty_function		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.046426	o52p4_empty_function	5	empty	Load_WZD_Resources		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.046AAF	fxn_o52p07	5	empty	Load_WZD_Resources		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.046AB4	fxn_o52p08	5	empty	Load_WZD_Resources		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.046AB9	fxn_o52p09	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
@@ -16,45 +16,45 @@ MOM.WIZARDS.046AC3	fxn_o52p11	5	empty	Load_WZD_Resources		MOM100=empty MOM101=em
 MOM.WIZARDS.046AC8	fxn_o52p12	5	empty	Load_WZD_Resources		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.046AF5	o52p14_empty_function	5	empty	Load_WZD_Resources		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.046AFA	Load_TERRSTAT	5	empty	Load_WZD_Resources		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.046B59	fxn_o52p18	5	empty	Load_WZD_Resources,NX_j_fxn_o52p18		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.046B59	fxn_o52p18	5	empty	Load_WZD_Resources		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.047006	fxn_o52p24	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.04762B	o52p26_empty_function	5	empty	Cache_Graphics_Diplomacy,NX_j_empty_function		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.04762B	o52p26_empty_function	5	empty	Cache_Graphics_Diplomacy		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.047BB0	fxn_o53p01	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.047BB5	fxn_o53p02	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.05189E	o58p03_empty_function	5	empty	Move_Stack		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.0518A3	Clear_Move_Stack_Hook_Called	11	dead-store	NX_j_Falsify_CRP_OVL_Obstacle_Var1		MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
+MOM.WIZARDS.0518A3	Clear_Move_Stack_Hook_Called	11	dead-store			MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
 MOM.WIZARDS.0520D8	o59p10_empty_function	5	empty	Move_Stack,Next_Turn_Proc		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.0520DD	o59p11_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.05245A	o59p17_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.052B04	o060p03_empty_function	5	empty	NX_j_o060p03_empty_function		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.052B04	o060p03_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.054E20	o62p01_empty_function	9	constant	ArmyList_Screen,Determine_Offer,GAME_NextHumanStack,Init_Overland,Main_Screen,Move_Stack,Next_Turn_Proc,Select_Stack_At_Summon,Select_Stack_At_Unit,Stack_Move_To,Unit_Statistics_Popup,WIZ_NextIdleStack		MOM100=constant MOM101=constant MOM110=constant MOM120=constant MOM130=constant MOM131=constant
 MOM.WIZARDS.0553B2	o62p07_Empty_pFxn	17	dead-test	Select_Unit_Stack		MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
-MOM.WIZARDS.059DF7	UU_IDK_Set_Var2_To_Arg0	16	dead-store	NX_j_UU_IDK_Set_Var2_To_Arg0		MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
+MOM.WIZARDS.059DF7	UU_IDK_Set_Var2_To_Arg0	16	dead-store			MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
 MOM.WIZARDS.05DF6F	Unit_Has_WindWalkingItem	9	constant	Army_Boatriders,Check_Wont_Drown,IDK_Drown_Units,Move_Units_Draw,UNIT_GetDependants__WIP,UV_Remove_Unit_Enchantment,Update_Scouted_And_Contacted		MOM100=constant MOM101=constant MOM110=constant MOM120=constant MOM130=constant MOM131=constant
 MOM.WIZARDS.07038D	@filebuf@terminate$qv_21	5	empty			MOM100=- MOM101=- MOM110=- MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.074E2F	s88p04_empty_function	9	constant	NPC_Diplo_s74420,NX_j_s88p04_empty_function		MOM100=constant MOM101=constant MOM110=constant MOM120=constant MOM130=constant MOM131=constant
-MOM.WIZARDS.087A90	o108p1_empty_function	5	empty	NX_j_o108p1_empty_function		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.074E2F	s88p04_empty_function	9	constant	NPC_Diplo_s74420		MOM100=constant MOM101=constant MOM110=constant MOM120=constant MOM130=constant MOM131=constant
+MOM.WIZARDS.087A90	o108p1_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.087A95	o108p2_empty_function	5	empty	Init_Overland		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.087A9A	o108p3_empty_function	5	empty	Main_Screen		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.0C7752	o142p03_empty_function	5	empty	NOOP_Current_Player_All_City_Areas		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.0C9388	Record_Unknown_40H_Squares	145	flag-40h			MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
-MOM.WIZARDS.0D50F0	s146p1_empty_function	5	empty	NX_j_s146p1_empty_function		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.0D50F5	s146p2_empty_function	5	empty	NX_j_s146p2_empty_function		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.0D50FA	s146p3_empty_function	5	empty	NX_j_s146p3_empty_function		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.0C7752	o142p03_empty_function	5	empty	Cast_Earth_Lore,NOOP_Current_Player_All_City_Areas		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.0C9388	Record_Unknown_40H_Squares	145	flag-40h	Loaded_Game_Update,Loaded_Game_Update__seg001		MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
+MOM.WIZARDS.0D50F0	s146p1_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.0D50F5	s146p2_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.0D50FA	s146p3_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.0D50FF	s146p4_empty_function	5	empty	Main_Screen		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.0D5104	s146p5_empty_function	5	empty	City_Screen		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.0D5109	s146p6_empty_function	5	empty	NX_j_s146p6_empty_function		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.0D5109	s146p6_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.0D5920	o148p01_empty_function	10	constant			MOM100=constant MOM101=constant MOM110=constant MOM120=constant MOM130=constant MOM131=constant
-MOM.WIZARDS.0DF580	o153p22_empty_function	5	empty	NX_j_o153p22_empty_function		MOM100=- MOM101=- MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.0DF80C	o153p24_empty_function	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.0DF580	o153p22_empty_function	5	empty			MOM100=- MOM101=- MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.WIZARDS.0DF80C	o153p24_empty_function	5	empty	Combat		MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.WIZARDS.0F291B	Draw_Help_Entry_Draw	5	empty			MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.WIZARDS.0F44A7	UU_Square_Has_MSF_UNKNOWN_40H	49	flag-40h	NX_j_UU_Square_Has_MSF_UNKNOWN_40H		MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
+MOM.WIZARDS.0F44A7	UU_Square_Has_MSF_UNKNOWN_40H	49	flag-40h			MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
 MOM.MAGIC.01363A	Play_Standard_Click_MGC	5	empty	Load_Screen,Warning_Message		MOMDEM=- MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.MAGIC.013E94	Load_TERRSTAT	45	code	_main		MOMDEM=empty MOM100=code MOM101=code MOM110=code MOM120=code MOM130=code MOM131=code
-MOM.MAGIC.043568	CRP_Empty_Dialog_Fn2	5	empty			MOMDEM=- MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
-MOM.MAGIC.04356D	CRP_Empty_Dialog_Fn1	5	empty			MOMDEM=- MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.MAGIC.043568	CRP_Empty_Dialog_Fn2	5	empty	UU_HLP_DrawExpanding		MOMDEM=- MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.MAGIC.04356D	CRP_Empty_Dialog_Fn1	5	empty	UU_HLP_DrawExpanding		MOMDEM=- MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.MAGIC.043572	Do_Toggle_Pages	10	code	Hall_Of_Fame_Screen,UU_GUI_Confirm_Dialog,UU_GUI_ListSelect_Dlg		MOMDEM=code MOM100=empty MOM101=empty MOM110=empty MOM120=code MOM130=code MOM131=code
-MOM.MAGIC.04D535	o51p54_empty_function	5	empty	NX_j_o51p54_empty_function		MOMDEM=- MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
+MOM.MAGIC.04D535	o51p54_empty_function	5	empty			MOMDEM=- MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOM.MAGIC.05621B	Draw_Help_Dummy_AF	5	empty			MOMDEM=- MOM100=empty MOM101=empty MOM110=empty MOM120=empty MOM130=empty MOM131=empty
 MOO2.ORION2.011F10	Save_Moo_Custom_Player_Data_	1	empty			MOO2110=empty MOO2120=empty MOO2130=empty MOO2131=empty MOO2131D=empty
 MOO2.ORION2.01307E	Init_Officers_	1	empty			MOO2110=empty MOO2120=empty MOO2130=empty MOO2131=empty MOO2131D=empty

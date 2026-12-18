@@ -153,7 +153,7 @@ By kind:
 | `MOO1.STARMAP.013208` | `nullsub_2` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
 | `MOO1.STARMAP.021550` | `Event_Star_Blocked` | constant | returns a constant in every SimTex release; no reference in code (perhaps a callback stored in data) |
 | `MOO1.STARMAP.04175B` | `nullsub_3` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
-| `MOO1.STARMAP.085CD5` | `Empty_Fn_8465` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data) |
+| `MOO1.STARMAP.085CD5` | `Empty_Fn_8465` | empty | empty in every SimTex release; no reference in code (perhaps a callback stored in data); the 12th and last routine of overlay 076 (MAINSCR2) (after the scroll hot-key routines); MoM has no routine at that place: its main-screen overlays (ovr057-ovr058) hold no descendant of any MAINSCR2 routine, and MoM's empties there (o58p03) are called, this one is not |
 
 ## Changes between SimTex's releases
 

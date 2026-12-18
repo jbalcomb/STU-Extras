@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 Inventory of empty routines in MoO1, MoM and MoO2: routines whose body does nothing but enter and return, or return a
-constant, in some or all releases.  Their names can't come from what they do, so the ledger gives them no tier 3
-name unless their callers say what they were (SimTex_Styles' rule, Jim 2026-12-11); each gets a note instead.
+constant, in some or all releases.  Their names can't come from what they do: unless their callers say what they
+were, the ledger gives them a location name, <o|s><segment 3 digits>p<routine 2 digits>_empty_function (Jim
+2026-12-17); each also gets a note.
 
 A body is classified from its bytes (the IDA exports' bytes_hex):
   empty     16-bit: [push bp; mov bp,sp] [pop bp] retf/ret[n]          32-bit: ret / ret n
@@ -93,6 +94,25 @@ def callers(asm_path):
     out = collections.defaultdict(lambda: {'call': set(), 'offset': set()})
     if not os.path.exists(asm_path):
         return out
+    # overlay stubs: a proc whose body is one jmp.  Its name need not be j_<target> (j_LD_MAP_TFUnk40_Eval jumps to
+    # Record_Unknown_40H_Squares), so calls through a stub are credited to the jmp's target.
+    stub, cur, body = {}, None, []
+    with open(asm_path, encoding='latin-1') as f:
+        for line in f:
+            code = line.split(';', 1)[0].strip()
+            m = PROC_RE.match(code)
+            if m:
+                cur, body = m.group(1) or m.group(2), []
+            elif code.startswith('endp'):
+                if len(body) == 1 and body[0].startswith('jmp '):
+                    stub[cur] = body[0].split()[-1]
+                cur = None
+            elif code and cur:
+                body.append(code)
+    def real(t):
+        t = t.rstrip(',')
+        t = stub.get(t, t)
+        return t[2:] if t.startswith('j_') else t
     cur = None
     with open(asm_path, encoding='latin-1') as f:
         for line in f:
@@ -103,11 +123,11 @@ def callers(asm_path):
                 continue
             for m in REF_RE.finditer(code):
                 if m.group(2):
-                    target = m.group(2).rstrip(',')
-                    out[target[2:] if target.startswith('j_') else target]['call'].add(cur)
+                    if cur in stub:
+                        continue
+                    out[real(m.group(2))]['call'].add(cur)
                 elif m.group(3):
-                    target = m.group(3).rstrip(',')
-                    out[target[2:] if target.startswith('j_') else target]['offset'].add(cur)
+                    out[real(m.group(3))]['offset'].add(cur)
     return out
 
 
