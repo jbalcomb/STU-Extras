@@ -192,7 +192,7 @@ Warnings:
 
 ## Apply step and drift check (Piethawn)
 
-The apply step doesn't exist yet. The drift check (`function_mesh/ledger_drift.py`) covers moo1_130, the named MoM 1.31 IDBs (through their function dumps), every MoM release IDB on J: (through releases.tsv) and ReMoM's C (by `remom_id`, in ReMoM's rendering with `_MGC`). Piethawn
+The apply step doesn't exist yet. The drift check (`function_mesh/ledger_drift.py`) covers moo1_130, the named MoM 1.31 IDBs (through their function dumps), every MoM release IDB on J: (through releases.tsv), the named MoO1 1.3 IDBs (their dumps, addresses moved up by 10000h from paragraph 0), every MoO1 release IDB on J: (through releases.tsv) and ReMoM's C (by `remom_id`, in ReMoM's rendering with `_MGC`). Piethawn
 writes both. The apply step resolves every name and writes it into each target in that
 target's form, through the existing parts' machinery where there is one (work copy, export and check, swap):
 
@@ -206,6 +206,8 @@ target's form, through the existing parts' machinery where there is one (work co
 | moo1_130 | its owner applies the names itself and logs them (`re/name_map.tsv`, `re/function_index.tsv`, `docs/LEDGER_SYNC.txt`); the drift check reads them | `ledger_drift.py` |
 | moo2-source | rename lists for its owner; nothing written there | project name maps |
 | the function mesh's name inputs | C name | |
+
+The apply step writes the rendered name and nothing else: a marker on the target's old name (the IDBs' `NX_`, as `NX_j_PreInit_Overland`) is dropped, `j_Pre_Init_Overland` (Jim, 2026-12-18).
 
 A C name that several MoO2 modules define (a static) is rendered with its module, as Piethawn does now:
 - ORION2 databases: `<symbol>__<MODULE>`, P6's form (`Update_Fields___COLBLDG`); where IDA already has its own

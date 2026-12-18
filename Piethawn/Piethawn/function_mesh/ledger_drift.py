@@ -12,6 +12,10 @@ Targets so far:
             IDB's last rename misses it). Keyed by address: MOM.<EXE>.<linear>.
   mom_releases  every MoM release IDB on J: (J:\\STU_DASM\\<release>\\<EXE>.idb.ida55-functions.json, official 1.31
             and the demo included), placed through releases.tsv (release, exe, addr).
+  moo1_idb  the named MoO1 1.3 IDBs (C:\\STU_DASM\\IDA55_MOO1130\\{orion,starmap}.idb), through their function dumps
+            in\\moo1\\{orion,starmap}.idb.ida55-functions.json. Their segments start at paragraph 0: an address moves up
+            by 10000h to the ledger's key MOO1.<EXE>.<linear>.
+  moo1_releases  every MoO1 release IDB on J: (official 1.3, 1.2, the 1993 builds), through releases.tsv.
   remom     ReMoM's C functions with a procedure id (out\\function-mesh\\mesh\\remom_functions.current.tsv, written by
             the mesh run from ReMoM's id comments), placed by routines.remom_id. Expected names in ReMoM's rendering
             (README "ReMoM's C: one namespace"): a MAGIC-only group whose name a WIZARDS group also uses gets _MGC.
@@ -55,6 +59,8 @@ from function_mesh.ledger_check import read, resolve  # noqa: E402
 MOO1_130 = Path("C:/STU/devel/moo1_130")
 MOM_IDB_DUMPS = {"WIZARDS": ROOT / "in" / "WIZARDS.idb.ida55-functions.json",
                  "MAGIC": ROOT / "in" / "MAGIC.idb.ida55-functions.json"}
+MOO1_IDB_DUMPS = {"ORION": ROOT / "in" / "moo1" / "orion.idb.ida55-functions.json",
+                  "STARMAP": ROOT / "in" / "moo1" / "starmap.idb.ida55-functions.json"}
 STU_DASM_J = Path("J:/STU_DASM")
 REMOM_FUNCTIONS = ROOT / "out" / "function-mesh" / "mesh" / "remom_functions.current.tsv"
 AUTO_NAME = re.compile(r"^(sub|nullsub|j_sub|unknown_libname|loc)_[0-9A-Fa-f_]*$")
@@ -186,19 +192,19 @@ def load_dump(path: Path) -> tuple:
     return d["functions"], stamp
 
 
-def mom_idb(ctx: Ctx) -> List[Dict[str, str]]:
-    """The named MoM 1.31 IDBs (their function dumps) against the ledger, by address."""
+def named_idbs(ctx: Ctx, label: str, game: str, dumps: Dict[str, Path], base: int, ref: str) -> List[Dict[str, str]]:
+    """Named IDBs (their function dumps) against the ledger, by address: <game>.<EXE>.<linear + base>."""
     out = []
-    for exe, path in MOM_IDB_DUMPS.items():
+    for exe, path in dumps.items():
         funcs, stamp = load_dump(path)
-        print(f"  mom_idb {exe}: {len(funcs)} functions, dump {stamp}")
+        print(f"  {label} {exe}: {len(funcs)} functions, dump {stamp}")
         seen = set()
         for f in funcs:
-            k = f"MOM.{exe}.{int(f['start_linear'], 16):06X}"
-            where = f"{exe}.idb {f['start_ea']}"
+            k = f"{game}.{exe}.{int(f['start_linear'], 16) + base:06X}"
+            where = f"{path.name.split('.')[0]}.idb {f['start_ea']}"
             if k not in ctx.by_key:
                 out.append({"routine": k, "finding": "unknown", "target_name": f["name"], "ledger_name": "",
-                            "ledger_tier": "", "detail": "no such function in the reference IDB (official 1.31)",
+                            "ledger_tier": "", "detail": f"no such function in the reference IDB ({ref})",
                             "where": where})
                 continue
             seen.add(k)
@@ -206,18 +212,29 @@ def mom_idb(ctx: Ctx) -> List[Dict[str, str]]:
             if row:
                 out.append(row)
         for r in ctx.by_key.values():
-            if r["game"] == "MOM" and r["exe"] == exe and r["status"] == "active" and r["routine"] not in seen:
+            if r["game"] == game and r["exe"] == exe and r["status"] == "active" and r["routine"] not in seen:
                 name, tier = ctx.rendered(r["routine"])
                 out.append({"routine": r["routine"], "finding": "missing", "target_name": "", "ledger_name": name,
                             "ledger_tier": tier, "detail": f"kind {r['kind']}", "where": f"{exe}.idb"})
     return out
 
 
-def mom_releases(ctx: Ctx) -> List[Dict[str, str]]:
-    """Every MoM release IDB on J: against the ledger, through releases.tsv."""
+def mom_idb(ctx: Ctx) -> List[Dict[str, str]]:
+    """The named MoM 1.31 IDBs against the ledger."""
+    return named_idbs(ctx, "mom_idb", "MOM", MOM_IDB_DUMPS, 0, "official 1.31")
+
+
+def moo1_idb(ctx: Ctx) -> List[Dict[str, str]]:
+    """The named MoO1 1.3 IDBs against the ledger. Their segments start at paragraph 0, the ledger's at 1000h, so
+    every address moves up by 10000h."""
+    return named_idbs(ctx, "moo1_idb", "MOO1", MOO1_IDB_DUMPS, 0x10000, "official 1.3")
+
+
+def release_idbs(ctx: Ctx, label: str, prefix: str) -> List[Dict[str, str]]:
+    """Every release IDB on J: whose folder starts with prefix, against the ledger, through releases.tsv."""
     placed = defaultdict(list)
     for r in read_tsv(ctx.ledger / "releases.tsv"):
-        if r["release"].startswith("IDA55_MOM"):
+        if r["release"].startswith(prefix):
             placed[(r["release"], r["exe"], int(r["addr"], 16))].append(r["routine"])
     out = []
     for release, exe in sorted({(rel, exe) for rel, exe, _ in placed}):
@@ -227,7 +244,7 @@ def mom_releases(ctx: Ctx) -> List[Dict[str, str]]:
                         "detail": "no function dump", "where": str(path)})
             continue
         funcs, stamp = load_dump(path)
-        print(f"  mom_releases {release} {exe}: {len(funcs)} functions, dump {stamp}")
+        print(f"  {label} {release} {exe}: {len(funcs)} functions, dump {stamp}")
         for f in funcs:
             keys = placed.get((release, exe, int(f["start_linear"], 16)))
             where = f"{release}\\{exe}.idb {f['start_ea']}"
@@ -239,6 +256,16 @@ def mom_releases(ctx: Ctx) -> List[Dict[str, str]]:
             if row:
                 out.append(row)
     return out
+
+
+def mom_releases(ctx: Ctx) -> List[Dict[str, str]]:
+    """Every MoM release IDB on J: (official 1.31 and the demo included)."""
+    return release_idbs(ctx, "mom_releases", "IDA55_MOM")
+
+
+def moo1_releases(ctx: Ctx) -> List[Dict[str, str]]:
+    """Every MoO1 release IDB on J: (official 1.3, 1.2 and the 1993 builds)."""
+    return release_idbs(ctx, "moo1_releases", "IDA55_MOO1")
 
 
 def remom(ctx: Ctx) -> List[Dict[str, str]]:
@@ -260,7 +287,8 @@ def remom(ctx: Ctx) -> List[Dict[str, str]]:
     return out
 
 
-TARGETS = {"moo1_130": moo1_130, "mom_idb": mom_idb, "mom_releases": mom_releases, "remom": remom}
+TARGETS = {"moo1_130": moo1_130, "mom_idb": mom_idb, "mom_releases": mom_releases, "moo1_idb": moo1_idb,
+           "moo1_releases": moo1_releases, "remom": remom}
 
 
 def main(argv=None) -> int:
