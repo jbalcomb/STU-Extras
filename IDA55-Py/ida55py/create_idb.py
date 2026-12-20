@@ -77,6 +77,43 @@ PROFILES: Dict[str, Profile] = {
         namelen=120,
         signatures=["bc31rtd"],
     ),
+    # Microsoft C (runtime (c) 1990), 16-bit, MS LINK NE overlay format (4 KB MZ stub + NE header, target OS 0xFF):
+    # Star Lords. Medium model and cdecl, as the Borland profile; analysis flags and listing layout are borland16's
+    # so the same export and ASM split read it. No FLIRT signatures: IDA 5.5 has none for MS C 6 for DOS.
+    "msc16ne": Profile(
+        description="Microsoft C 6, 16-bit NE overlay EXE, medium model (Star Lords)",
+        processor="metapc",
+        file_type="New Executable (NE)",
+        compiler="v",
+        model=0x3E,                     # CM_CC_CDECL 0x30 | CM_M_FN 0x0C (medium) | CM_N16_F32 0x02
+        sizes={"INT": 2, "BOOL": 2, "ENUM": 2, "ALGN": 1, "SHORT": 2, "LONG": 4, "LLONG": 8, "LDBL": 10},
+        analysis=0xFFFF,
+        analysis2=0x0FDD,
+        asmtype=1,
+        indent=4,
+        comment_col=40,
+        margin=256,
+        namelen=120,
+        signatures=[],
+    ),
+    # Sony PlayStation PS-X EXE, MIPS R3000A little-endian, Psy-Q (gcc) 3.4: Civizard's WIZARDS.EXE. IDA's psx
+    # loader puts the text at its PS-X load address (0x8001xxxx). Psy-Q library code by IDA's psyq FLIRT signatures.
+    "psx": Profile(
+        description="Sony PlayStation PS-X EXE, MIPS R3000 little-endian, Psy-Q (Civizard)",
+        processor="",                   # the psx loader picks the MIPS module itself (-p mipsrl hung it)
+        file_type="Sony Playstation",
+        compiler="g",
+        model=0x33,                     # CM_CC_CDECL 0x30 | CM_N32_F48 0x03 (flat)
+        sizes={"INT": 4, "BOOL": 4, "ENUM": 4, "ALGN": 4, "SHORT": 2, "LONG": 4, "LLONG": 8},
+        analysis=0xFFFF,
+        analysis2=0x0FDD,
+        asmtype=0,
+        indent=16,
+        comment_col=40,
+        margin=256,
+        namelen=120,
+        signatures=["psyq"],
+    ),
     # Watcom C 10.x, 32-bit flat (DOS/4GW LE): MoO2's ORION2. Give it the LE image (the bound EXE from the
     # application's own MZ on, without the DOS/4GW loader in front; see Piethawn run_moo2_versions.py). Settings are
     # C:\STU_DASM\IDA55_MOO2131\ORION2-pre-p6.idb's (1.31, before any renames): cdecl flat, Watcom, 4-byte
@@ -160,7 +197,8 @@ static main()
 def ida_command(ida_exe: Path, profile: Profile, script: Path, idb: Path, log: Path, exe: Path) -> List[str]:
     """The idaw.exe command line that creates idb from exe."""
     return [
-        str(ida_exe), "-c", "-A", f"-p{profile.processor}", f"-T{profile.file_type}", f"-C{profile.compiler}",
+        str(ida_exe), "-c", "-A", *([f"-p{profile.processor}"] if profile.processor else []), f"-T{profile.file_type}",
+        f"-C{profile.compiler}",
         f"-DANALYSIS=0x{profile.analysis:04X}", f"-DANALYSIS2=0x{profile.analysis2:04X}",
         f"-DINDENTION={profile.indent}", f"-DCOMMENTS_INDENTION={profile.comment_col}",
         f"-DMAX_DATALINE_LENGTH={profile.margin}", f"-DMAX_NAMES_LENGTH={profile.namelen}",
