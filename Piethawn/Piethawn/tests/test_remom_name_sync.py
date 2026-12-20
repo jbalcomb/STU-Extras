@@ -218,6 +218,21 @@ class RemomIndexTests(unittest.TestCase):
             self.assertNotIn("WZD s033p09", by_id)
             self.assertNotIn("WZD s033p08", by_id)  # an id after code on the same line is not an id comment
 
+    def test_trailing_block_comment_and_long_signature(self) -> None:
+        """A "/* ... */" note after the signature, and a signature with one parameter per line, still bind."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            write(root / "MoX" / "src" / "A.c", "\n".join(
+                ["// WZD s018p08", "/*", "    a note", "*/",
+                 "void Clipped(int16_t x, int16_t y)  /* asm: mov bx, [bp+arg_4] -- a word */", "{", "}",
+                 "// WZD o154p02", "/*", "magic_walls", "*/", "void Generate(",
+                 *[f"    int16_t p{k}," for k in range(14)], "    int16_t last", ")", "{", "}", ""]))
+            by_id = {r["id"]: r for r in remom_index.index_rows(remom_index.scan_remom(str(root)))}
+            self.assertEqual((by_id["WZD s018p08"]["function"], by_id["WZD s018p08"]["evidence"]),
+                             ("Clipped", "definition"))
+            self.assertEqual((by_id["WZD o154p02"]["function"], by_id["WZD o154p02"]["evidence"]),
+                             ("Generate", "definition"))
+
     def test_snapshot_round_trips_and_writes_manifest(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)

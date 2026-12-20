@@ -67,7 +67,7 @@ class Project:
 
 
 PROJECTS = {
-    "remom": Project("remom", Path("C:/STU/devel/ReMoM"), ["MoM/src", "MoX/src", "STU/src", "src"], ["tests"]),
+    "remom": Project("remom", Path("C:/STU/devel/ReMoM"), ["MoM/src", "MoX/src", "STU/src", "src", "platform"], ["tests"]),
     "mom131": Project("mom131", Path("C:/STU/devel/mom131-bridge"), ["src"], []),
     "moo1": Project("moo1", Path("C:/STU/devel/moo1_130"), ["src"], []),
     "moo2": Project("moo2", Path("C:/claudeprojects/masteroforion2/moo2-source"), ["src"], []),

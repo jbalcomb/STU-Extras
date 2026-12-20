@@ -30,7 +30,8 @@ from datetime import datetime
 from pathlib import Path
 
 COLUMNS = ["exe", "id", "letter", "segment", "proc", "function", "file", "line", "evidence"]
-SOURCE_FOLDERS = ("MoM", "MoX", "src", "STU")
+# platform/: the platform layer (platform/ems/PFL_EMS.c holds WZD s012p01-p12, the LIM EMS manager)
+SOURCE_FOLDERS = ("MoM", "MoX", "src", "STU", "platform")
 DEFAULT_REMOM = r"C:\STU\devel\ReMoM"
 DEFAULT_OUT = Path("in") / "name-snapshots" / "remom" / "remom_index.tsv"
 
@@ -101,6 +102,7 @@ def load_same_as(path: Path = None):
     return pairs
 
 
+SIGNATURE_LINES = 40
 SIGNATURE_START = re.compile(r"^[A-Za-z_][\w \t\*]*?\b([A-Za-z_]\w*)\s*\(")
 
 
@@ -110,9 +112,12 @@ def signature_at(lines, i):
     if not SIGNATURE_START.match(lines[i]) or "=" in lines[i].split("(")[0]:
         return None
     text, j = lines[i], i
-    while text.count("(") > text.count(")") and j + 1 < len(lines) and j - i < 8:
+    # up to SIGNATURE_LINES lines (Combat.c's Generate_Combat_Map: one parameter per line, 14 lines)
+    while text.count("(") > text.count(")") and j + 1 < len(lines) and j - i < SIGNATURE_LINES:
         j += 1
         text += " " + lines[j].strip()
+    # trailing notes: "// ..." and "/* ... */" closed on the line ("int16_t max_y)  /* asm: mov bx, [bp+arg_4] */")
+    text = re.sub(r"/\*.*?\*/", " ", text)
     text = re.sub(r"//.*$", "", text).rstrip()
     proto = PROTOTYPE.match(text)
     if proto:

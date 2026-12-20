@@ -1,9 +1,28 @@
 {
-  "remom": "C:\\STU\\devel\\ReMoM",
-  "commit": "5c789ef0c7249960dc775ffa95636b76dd56260d",
-  "taken": "2026-11-29T14:00:28-05:00",
-  "ids": 2040,
-  "rows": 2040,
+  "remom": "C:/STU/devel/ReMoM",
+  "commit": "62272404518ad3bcccf7ee17487a7c8891e32a8c-dirty",
+  "taken": "2026-12-18T16:39:31-05:00",
+  "ids": 2192,
+  "rows": 2192,
   "malformed_ids": [],
-  "misplaced_tags": []
+  "misplaced_tags": [
+    {
+      "file": "MoM/src/INITGAME.h",
+      "line": 72,
+      "id": "MGC o056p17",
+      "function": "Get_Weighted_Choice"
+    },
+    {
+      "file": "MoX/src/MOX_T4.c",
+      "line": 50,
+      "id": "WZD o060p07",
+      "function": "Compute_Contacts"
+    },
+    {
+      "file": "MoX/src/DOS.h",
+      "line": 98,
+      "id": "WZD s006p04",
+      "function": "Dos_Free"
+    }
+  ]
 }

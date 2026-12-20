@@ -20,7 +20,8 @@ Targets so far:
             the mesh run from ReMoM's id comments), placed by routines.remom_id. Expected names in ReMoM's rendering
             (README "ReMoM's C: one namespace"): a MAGIC-only group whose name a WIZARDS group also uses gets _MGC.
 
-Names are rendered per target as the apply step would write them: <name>, or <name>__<module stem> for a MoO2 static.
+Names are rendered per target as the apply step would write them: <name>, or <name>__<module stem> for a MoO2 static,
+then the target's form where it can't hold the name (TARGET_FORMS: ReMoM ST_PSTR, the IDBs' _sub_ptr).
 No target has had names applied yet, so a difference is "drift"; "stale" (the ledger moved after an apply) needs the
 apply step's record of what it wrote.
 
@@ -65,6 +66,10 @@ STU_DASM_J = Path("J:/STU_DASM")
 REMOM_FUNCTIONS = ROOT / "out" / "function-mesh" / "mesh" / "remom_functions.current.tsv"
 AUTO_NAME = re.compile(r"^(sub|nullsub|j_sub|unknown_libname|loc)_[0-9A-Fa-f_]*$")
 OUT = ROOT / "out" / "ledger-drift"
+# README "Apply step and drift check": where a target can't hold the ledger name, the form written there instead
+TARGET_FORMS = {"remom": {"PSTR": "ST_PSTR"},          # a winnt.h typedef
+                "idb": {"sub_ptr": "_sub_ptr"}}         # IDA refuses the sub_ dummy prefix
+DEMO = "IDA55_MOMDEM"     # and the demo's MAGIC: a name both programs' copies take gets 2 on the MAGIC one (demo_rendered)
 COLS = ["routine", "finding", "target_name", "ledger_name", "ledger_tier", "detail", "where"]
 
 
@@ -154,12 +159,33 @@ class Ctx:
         return render_name(n, self.by_key, self.moo2_count, self.lib_sources), n["tier"]
 
     def remom_rendered(self, k: str) -> tuple:
-        """ReMoM's form: a MAGIC routine in a group without WIZARDS, named like a WIZARDS group, gets _MGC."""
+        """ReMoM's form: a MAGIC routine in a group without WIZARDS, named like a WIZARDS group, gets _MGC; then
+        the ReMoM target forms (ST_PSTR)."""
         name, tier = self.rendered(k)
         if name and self.by_key[k]["exe"] == "MAGIC" and name in self.wzd_names and not any(
                 self.by_key[m]["exe"] == "WIZARDS" for m in self.members[self.G.find(k)]):
             name += "_MGC"
-        return name, tier
+        return TARGET_FORMS["remom"].get(name, name), tier
+
+    def idb_rendered(self, k: str) -> tuple:
+        """An IDB's form: the rendered name, then the IDB target forms (_sub_ptr)."""
+        name, tier = self.rendered(k)
+        return TARGET_FORMS["idb"].get(name, name), tier
+
+    def demo_rendered(self, placed: List[str]):
+        """The MoM demo's form (one EXE with both programs' code): a name that a WIZARDS routine placed in the demo
+        also renders to takes a 2 on the MAGIC copy (Toggle_Pages_Effect2); a stub follows its target."""
+        wzd = {self.idb_rendered(k)[0] for k in placed if self.by_key[k]["exe"] == "WIZARDS"} - {""}
+
+        def render(k: str) -> tuple:
+            r = self.by_key[k]
+            t = r["note"][len("stub of "):] if r["kind"] == "stub" and r["note"].startswith("stub of ") else ""
+            base = t if t in self.by_key else k
+            name, tier = self.idb_rendered(base)
+            if name and self.by_key[base]["exe"] == "MAGIC" and name in wzd:
+                name += "2"
+            return ("j_" + name if name and base != k else name), tier
+        return render
 
 
 def compare(ctx: Ctx, keys: List[str], have: str, where: str, render=None) -> Dict[str, str]:
@@ -208,7 +234,7 @@ def named_idbs(ctx: Ctx, label: str, game: str, dumps: Dict[str, Path], base: in
                             "where": where})
                 continue
             seen.add(k)
-            row = compare(ctx, [k], f["name"], where)
+            row = compare(ctx, [k], f["name"], where, ctx.idb_rendered)
             if row:
                 out.append(row)
         for r in ctx.by_key.values():
@@ -245,6 +271,8 @@ def release_idbs(ctx: Ctx, label: str, prefix: str) -> List[Dict[str, str]]:
             continue
         funcs, stamp = load_dump(path)
         print(f"  {label} {release} {exe}: {len(funcs)} functions, dump {stamp}")
+        render = (ctx.demo_rendered([k for (rel, x, _a), ks in placed.items() if rel == release for k in ks])
+                  if release == DEMO else ctx.idb_rendered)
         for f in funcs:
             keys = placed.get((release, exe, int(f["start_linear"], 16)))
             where = f"{release}\\{exe}.idb {f['start_ea']}"
@@ -252,7 +280,7 @@ def release_idbs(ctx: Ctx, label: str, prefix: str) -> List[Dict[str, str]]:
                 out.append({"routine": "", "finding": "unplaced", "target_name": f["name"], "ledger_name": "",
                             "ledger_tier": "", "detail": "", "where": where})
                 continue
-            row = compare(ctx, keys, f["name"], where)
+            row = compare(ctx, keys, f["name"], where, render)
             if row:
                 out.append(row)
     return out

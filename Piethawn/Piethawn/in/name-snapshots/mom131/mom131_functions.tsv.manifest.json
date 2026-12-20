@@ -1,22 +1,22 @@
 {
-  "source": "C:\\STU\\devel\\mom131-bridge",
-  "commit": "fac2622839c43749aa8675bfd746948d9aa5a740",
-  "taken": "2026-11-29T14:00:15-05:00",
+  "source": "C:\\STU\\devel\\mom131-source-map",
+  "commit": "fac2622839c43749aa8675bfd746948d9aa5a740-dirty",
+  "taken": "2026-12-19T09:41:03-05:00",
   "programs": {
     "WZD": {
       "ida_functions": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\in\\WIZARDS.idb.ida55-functions.json",
-      "ida_functions_sha256": "f677fa25156f01d18ebee664e7fa815f45831abd7498a2a2272a755e821f7a44",
-      "map": "C:\\STU\\devel\\mom131-bridge\\work\\W\\WIZARDS.MAP",
-      "map_sha256": "56fd325ceea3884e4a55664ac60e14d7e6a6812c343cd211623ecd5066a39a86",
-      "map_stale": false,
+      "ida_functions_sha256": "650186911839ed1e7aa80c1eba85d4405864b2a19f5271ef1487eb4a8eca2506",
+      "map": "",
+      "map_sha256": "",
+      "map_stale": true,
       "counts": {
         "modules": 153,
         "functions": 2123,
         "by_order": 2009,
-        "by_map": 67,
-        "by_between": 29,
-        "not_placed": 18,
-        "map_ok": 2076,
+        "by_map": 0,
+        "by_between": 0,
+        "not_placed": 114,
+        "map_ok": 0,
         "map_differs": 0,
         "modules_count_differs": [
           "src/ail/AIL.ASM (_AIL_: source 114, IDA 107)"
@@ -25,18 +25,18 @@
     },
     "MGC": {
       "ida_functions": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\in\\MAGIC.idb.ida55-functions.json",
-      "ida_functions_sha256": "7c2b2d3803cda33b10f260824873c93900e27aeea5e61a5b68401ba46573470f",
-      "map": "C:\\STU\\devel\\mom131-bridge\\work\\L\\MAGIC.MAP",
-      "map_sha256": "7bcea275c9af86a013a0e19338cf3c532b5fb29750df2937a46ed477dfe645e7",
-      "map_stale": false,
+      "ida_functions_sha256": "f8c6493b8a1e8f3f4781995188f75ac7eae5ebf2d15b400811213cd0f959abe8",
+      "map": "",
+      "map_sha256": "",
+      "map_stale": true,
       "counts": {
         "modules": 50,
         "functions": 839,
         "by_order": 725,
-        "by_map": 67,
-        "by_between": 29,
-        "not_placed": 18,
-        "map_ok": 792,
+        "by_map": 0,
+        "by_between": 0,
+        "not_placed": 114,
+        "map_ok": 0,
         "map_differs": 0,
         "modules_count_differs": [
           "src/ail/AIL.ASM (_AIL_: source 114, IDA 107)"

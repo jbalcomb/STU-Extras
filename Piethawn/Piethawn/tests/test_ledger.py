@@ -28,6 +28,29 @@ class NormOpsTests(unittest.TestCase):
         self.assertEqual(L.norm_ops("call", "0x1a"), L.norm_ops("call", "9"))
 
 
+class ConstantsTests(unittest.TestCase):
+    def test_compare_constants_tell_look_alikes_apart(self) -> None:
+        file_anim = [("mov", "ax, 0x26aa"), ("cmp", "si, 0x7c00"), ("add", "si, word ptr [0xe7e4]")]
+        emm = [("mov", "ax, 0x31d1"), ("cmp", "si, 0xc000"), ("add", "si, word ptr [0xa7da]")]
+        self.assertEqual(L.shape(file_anim), L.shape(emm))
+        self.assertNotEqual(L.constants(file_anim), L.constants(emm))
+
+    def test_data_offsets_and_memory_operands_are_not_constants(self) -> None:
+        self.assertEqual(L.constants([("mov", "ax, 0x26aa"), ("cmp", "word ptr [0x1234], 0x5")]), "")
+
+
+class SameButEpilogueTests(unittest.TestCase):
+    def test_a_left_out_epilogue_is_the_same_code(self) -> None:
+        body = [("mov", "eax, edx"), ("leave", "")]
+        self.assertTrue(L.same_but_epilogue(body, body + [("pop", "edi"), ("pop", "esi"), ("ret", "")]))
+        self.assertTrue(L.same_but_epilogue(body + [("ret", "")], body))
+
+    def test_other_extra_code_is_a_change(self) -> None:
+        body = [("mov", "eax, edx"), ("leave", "")]
+        self.assertFalse(L.same_but_epilogue(body, body + [("pop", "edi")]))
+        self.assertFalse(L.same_but_epilogue(body, body + [("inc", "eax"), ("ret", "")]))
+
+
 class KeyTests(unittest.TestCase):
     def test_remom_ids_take_the_mesh_form(self) -> None:
         self.assertEqual(L.norm_remom_id("WZD s14p01"), "WZD s014p01")

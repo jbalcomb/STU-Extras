@@ -7,7 +7,9 @@
 Schema: C:\\STU\\devel\\STU-Extras\\SimTex_Styles\\ledger\\README.md. Writes into that folder:
   routines.tsv   one row per routine of the reference databases (MoM official 1.31 WIZARDS and MAGIC, MoO1 official
                  1.3 ORION and STARMAP, MoO2 1.31 ORION2 (P6)).
-  releases.tsv   where each routine is in each release: MoM from out/release-maps (Part D) and the demo map, MoO1
+  releases.tsv   where each routine is in each release: MoM from out/release-maps (Part D) and the demo map, Star Lords
+                 from IDA55_SL/<EXE>.moo1-map.tsv (run_starlords_map.py), Civizard from IDA55_CMK/WIZARDS.mom-map.tsv
+                 (the Civizard repo's pairs, run_civizard_map.py), MoO1
                  from each release's address-map-vs-130 / changed-vs-130 (Part E), MoO2 from each version's own
                  symbols (same symbol in the same module).
   names.tsv      tier 1 (compiler runtime: in/library-names) and tier 2 (ORION2's debug symbols) rewritten; tier 3
@@ -205,6 +207,26 @@ def norm_ops(mnem: str, ops: str) -> str:
     return _HEX.sub("N", ops)
 
 
+_CONST_OPS = re.compile(r"^(?:cmp|test|and|or|xor|shl|shr|sal|sar|rol|ror)$")
+
+
+def constants(insns: List[Tuple[str, str]]) -> str:
+    """The immediates that compare, test, mask or shift a register: code facts, not addresses. Look-alikes (equal
+    shapes) differ in them (Remap_Draw_File_Animation_Frame_ASM cmp si, 0x7c00 / EMM_Remap_Draw_Frame_ASM cmp si,
+    0xc000)."""
+    return "\n".join(o for m, o in insns if _CONST_OPS.match(m) and "[" not in o and _HEX.search(o))
+
+
+def same_but_epilogue(x: List[Tuple[str, str]], y: List[Tuple[str, str]]) -> bool:
+    """Equal shapes, or one is the other plus the routine's own epilogue (pops and a return) that one database
+    ends the function before (REF_END_FIX)."""
+    if len(x) > len(y):
+        x, y = y, x
+    extra = y[len(x):]
+    return shape(x) == shape(y[:len(x)]) and \
+        all(m == "pop" or m.startswith("ret") for m, _o in extra) and (not extra or extra[-1][0].startswith("ret"))
+
+
 def shape(insns: List[Tuple[str, str]]) -> str:
     """The instruction sequence with addresses blanked (norm_ops)."""
     return "\n".join(f"{m} {norm_ops(m, o)}" for m, o in insns)
@@ -220,9 +242,33 @@ def digest(text) -> str:
 
 # reference functions IDA ended too early: (game, exe, start) -> (end, why). The ledger takes the routine to the end
 # given, its bytes from the EXE.
+EPILOGUE_LEFT_OUT = "the database ends it before its own epilogue"
 REF_END_FIX = {
     ("MOM", "WIZARDS", 0x7C19F): (0x7C91E, "Move_Units_Draw: the official 1.31 database ends it after its push bp "
                                            "(1 byte); its code runs to the next function, 07C91E"),
+    # the routine's own epilogue follows the database's end: unreachable (after the last jmp, or after int 21h
+    # AH=4Ch), but compiled in as part of it; other copies' databases include it
+    ("MOM", "WIZARDS", 0x2016A): (0x20356, EPILOGUE_LEFT_OUT + ": pop ds/es/di/si/bp, retf (Remap_Draw)"),
+    ("MOO1", "ORION", 0x1DECA): (0x1E0B6, EPILOGUE_LEFT_OUT + ": pop ds/es/di/si/bp, retf (Remap_Draw)"),
+    ("MOO1", "STARMAP", 0x30A30): (0x30C1C, EPILOGUE_LEFT_OUT + ": pop ds/es/di/si/bp, retf (Remap_Draw)"),
+    ("MOM", "WIZARDS", 0x1EBF4): (0x1EDDD, EPILOGUE_LEFT_OUT + ": pop bp, retf"),
+    ("MOM", "MAGIC", 0x1E2D0): (0x1E4B9, EPILOGUE_LEFT_OUT + ": pop bp, retf"),
+    ("MOO1", "ORION", 0x1E2B1): (0x1E49A, EPILOGUE_LEFT_OUT + ": pop bp, retf"),
+    ("MOO1", "STARMAP", 0x30E17): (0x31000, EPILOGUE_LEFT_OUT + ": pop bp, retf"),
+    ("MOM", "WIZARDS", 0x20546): (0x2072F, EPILOGUE_LEFT_OUT + ": pop bp, retf"),
+    ("MOM", "WIZARDS", 0x14F08): (0x14F35, EPILOGUE_LEFT_OUT + ": pop bp, retf after int 21h AH=4Ch"),
+    ("MOO1", "ORION", 0x145B6): (0x145E3, EPILOGUE_LEFT_OUT + ": pop bp, retf after int 21h AH=4Ch"),
+    # ORION2: the code runs into these (falls through, or jumps there); the database stops before them, and other
+    # functions that jump into a shared epilogue hold it as a tail chunk. (NPC_Required_Alliances_ falls into the
+    # ret at 026990, but that ret is NPC_To_Human_Diplomacy_ by its debug symbol, and the ret 4 after __CHK is __GRO:
+    # not epilogues left out.)
+    ("MOO2", "ORION2", 0x41E22): (0x41E88, EPILOGUE_LEFT_OUT + ": pop edi/esi/edx/ecx/ebx, ret"),
+    ("MOO2", "ORION2", 0x5D689): (0x5D87C, EPILOGUE_LEFT_OUT + ": pop esi/ecx, ret"),
+    ("MOO2", "ORION2", 0x904FD): (0x905B8, EPILOGUE_LEFT_OUT + ": pop edi/esi/edx/ecx/ebx, ret"),
+    ("MOO2", "ORION2", 0x105D07): (0x105D37, EPILOGUE_LEFT_OUT + ": pop ebp, ret 4"),
+    ("MOO2", "ORION2", 0x10F919): (0x10F93B, EPILOGUE_LEFT_OUT + ": pop ebx, ret"),
+    ("MOO2", "ORION2", 0x1172B0): (0x1172D4, EPILOGUE_LEFT_OUT + ": pop ebp/edi/esi/edx/ecx/ebx, ret"),
+    ("MOO2", "ORION2", 0x1376CF): (0x1376F8, EPILOGUE_LEFT_OUT + ": pop ebp/edi/esi/edx/ecx/ebx, ret"),
 }
 
 
@@ -615,6 +661,48 @@ def build_routines(refs, lib, sym2) -> List[Dict]:
 
 # --------------------------------------------------------------------------- releases.tsv
 
+DEMO_DUMP = DASM / "IDA55_MOMDEM" / "MAGIC.idb.ida55-functions.json"
+
+
+def demo_map(refs) -> List[Dict[str, str]]:
+    """The demo map's rows, with each overlay stub placed by where it jumps: of the stub's claims (the row's and its
+    other_claims), the 1.31 stub whose target is the routine the demo map places at the demo stub's jump target. The
+    demo map picks the stub claim by similarity alone, and a 5-byte jmp far says little (demo stub126:009D jumps to
+    Square_Is_Grasslands but was placed as MAGIC's stub of Square_Is_Desert)."""
+    rows = read_tsv(DASM / "IDA55_MOMDEM/MAGIC.demo-map-vs-131.tsv")
+    with DEMO_DUMP.open(encoding="utf-8") as fh:
+        funcs = json.load(fh)["functions"]
+    seg_base = {}
+    for f in funcs:
+        seg, off = f["start_ea"].split(":")
+        seg_base.setdefault(seg, int(f["start_linear"], 16) - int(off, 16))
+    jump = {}
+    for f in funcs:
+        b = bytes.fromhex(f.get("bytes_hex", ""))
+        if f["segment"].startswith("stub") and len(b) == 5 and b[0] == 0xEA:
+            ovr = "ovr" + f["segment"][4:]
+            if ovr in seg_base:
+                jump[int(f["start_linear"], 16)] = seg_base[ovr] + int.from_bytes(b[1:3], "little")
+    placed = {int(r["start"], 16): (r["program_131"], int(r["start_131"], 16)) for r in rows if r.get("start_131")}
+    ref_of = {exe: ref for (game, exe), ref in refs.items() if game == "MOM"}
+    for r in rows:
+        if r.get("how") != "stub-target" or not r.get("other_claims"):
+            continue
+        tgt = placed.get(jump.get(int(r["start"], 16), -1))
+        if not tgt:
+            continue
+        claims = [(r["program_131"], int(r["start_131"], 16), r["name"], r["similarity"])]
+        for c in r["other_claims"].split():
+            exe, a, name, _how, sim = c.split(":")
+            claims.append((exe, int(a, 16), name, sim))
+        good = [c for c in claims if c[0] in ref_of and c[0] == tgt[0]
+                and ref_of[c[0]].stub_entry.get(c[1]) == tgt[1]]
+        if len(good) == 1 and good[0][:2] != claims[0][:2]:
+            exe, a, _name, sim = good[0]
+            r.update(program_131=exe, start_131=f"{a:X}", similarity=sim)
+    return rows
+
+
 def build_releases(refs) -> List[Dict]:
     """releases.tsv rows."""
     known = {ref.key(a) for ref in refs.values() for a in ref.fns}
@@ -637,7 +725,7 @@ def build_releases(refs) -> List[Dict]:
                     continue
                 add(rkey("MOM", exe, int(r["start_131"], 16)), rel, exe, h6(int(r["linear_start"], 16)),
                     r.get("match") or "address", r["status_vs_131"])
-    for r in read_tsv(DASM / "IDA55_MOMDEM/MAGIC.demo-map-vs-131.tsv"):
+    for r in demo_map(refs):
         if r.get("start_131") and r.get("program_131") in ("WIZARDS", "MAGIC"):
             add(rkey("MOM", r["program_131"], int(r["start_131"], 16)), "IDA55_MOMDEM", "MAGIC",
                 h6(int(r["start"], 16)), r["how"], r["status"], r.get("similarity", ""))
@@ -651,6 +739,17 @@ def build_releases(refs) -> List[Dict]:
                 c = changed.get(r["start"])
                 add(rkey("MOO1", exe, int(r["start_130"], 16)), rel, exe, h6(int(r["start"], 16)), r["how"],
                     c["kind"] if c else "same", c["similarity"] if c else "")
+    # Star Lords: run_starlords_map.py's pairs (MS C / NE; its own how, code and similarity)
+    for exe in ("STARLORD", "VORTEX"):
+        for r in read_tsv(DASM / "IDA55_SL" / f"{exe}.moo1-map.tsv"):
+            if r.get("moo1_exe") and r.get("moo1_ref_addr"):
+                add(rkey("MOO1", r["moo1_exe"], int(r["moo1_ref_addr"], 16)), "IDA55_SL", exe,
+                    h6(int(r["sl_addr"], 16)), r["how"], r["code"], r["similarity"])
+    # Civizard: the Civizard repo's pairs at a WIZARDS.idb routine start (run_civizard_map.py); how cmk-repo, code
+    # the repo's mark (checked / read / provisional). Overlay pairs wait for the overlay databases.
+    for r in read_tsv(DASM / "IDA55_CMK" / "WIZARDS.mom-map.tsv"):
+        if r.get("civizard_routine"):
+            add(r["civizard_routine"], "IDA55_CMK", r["civ_exe"], r["civ_addr"], "cmk-repo", r["civizard_mark"])
     # MoO2: each version's own symbols, by (symbol, module, ordinal)
     ref2 = refs[("MOO2", "ORION2")]
     sym2 = moo2_symbols()
@@ -676,8 +775,8 @@ def build_releases(refs) -> List[Dict]:
             if b is None:
                 continue
             if a not in ref_shape:
-                ref_shape[a] = shape(disasm(ref2.code(ref2.fns[a]), 32))
-            same = shape(disasm(bytes.fromhex(fns[b].get("bytes_hex") or ""), 32)) == ref_shape[a]
+                ref_shape[a] = disasm(ref2.code(ref2.fns[a]), 32)
+            same = same_but_epilogue(disasm(bytes.fromhex(fns[b].get("bytes_hex") or ""), 32), ref_shape[a])
             add(ref2.key(a), rel, "ORION2", h6(b), "symbol", "same" if same else "changed")
     rows.sort(key=lambda r: (order(r["routine"]), r["release"]))
     return rows
@@ -769,7 +868,7 @@ def tail_pairs(ia: Dict, ib: Dict, done_a: set, done_b: set) -> Dict[Tuple[int, 
     def heads(info, done):
         # digest of every prefix that drops a dead tail of 1..TAIL_MAX -> routines
         out = defaultdict(list)
-        for x, (n, _m, ins, _c) in info.items():
+        for x, (n, _m, ins, *_rest) in info.items():
             if x in done or n - TAIL_MAX < SHAPE_MIN_INSNS:
                 continue
             sh = norm(ins)
@@ -784,7 +883,7 @@ def tail_pairs(ia: Dict, ib: Dict, done_a: set, done_b: set) -> Dict[Tuple[int, 
 
     def whole(info, done):
         out = defaultdict(list)
-        for x, (n, _m, ins, _c) in info.items():
+        for x, (n, _m, ins, *_rest) in info.items():
             if x not in done and n >= SHAPE_MIN_INSNS:
                 out[digest("\n".join(norm(ins)))].append(x)
         return out
@@ -827,7 +926,7 @@ Print_Integer_Centered follows Print_Integer_Right). Every pair must agree with 
             ins, s, calls = ref.shapes(a)
             if not ins:
                 continue
-            info[a] = (len(ins), digest(ref.masked(fn)), ins, calls)
+            info[a] = (len(ins), digest(ref.masked(fn)), ins, calls, digest(constants(ins)))
             by_shape[s].append(a)
         return by_shape, info
 
@@ -854,6 +953,19 @@ Print_Integer_Centered follows Print_Integer_Right). Every pair must agree with 
                     cands.append((xs[0], ys[0]))
             left_a = [a for a in la if a not in {c[0] for c in cands}]
             left_b = [b for b in lb if b not in {c[1] for c in cands}]
+            ka, kb = defaultdict(list), defaultdict(list)       # look-alikes told apart by their constants
+            for a in left_a:
+                ka[ia[a][4]].append(a)
+            for b in left_b:
+                kb[ib[b][4]].append(b)
+            for k, xs in ka.items():
+                ys = kb.get(k, [])
+                if len(xs) == 1 and len(ys) == 1 and len(set(ka) | set(kb)) > 1:
+                    a, b = xs[0], ys[0]
+                    strong[(a, b)] = f"{ia[a][0]} instructions, same instructions as {len(la)} / {len(lb)} " \
+                                     f"look-alikes; told apart by their constants; addresses differ"
+            left_a = [a for a in left_a if not any(k[0] == a for k in strong)]
+            left_b = [b for b in left_b if not any(k[1] == b for k in strong)]
             for a in left_a:
                 for b in left_b:
                     weak[(a, b)] = f"{ia[a][0]} instructions, same instructions as {len(la)} / {len(lb)} " \
@@ -1101,8 +1213,9 @@ def build_pairs(refs, sym2, lib_keys, old: List[Dict], log: List[str]) -> List[D
         if row.get("remom_id"):
             remom_key.setdefault(row["remom_id"], row["routine"])
     names_in = defaultdict(list)            # the names lineage-accepted.tsv was written against: the named C: IDBs
-    for exe in ("WIZARDS", "MAGIC"):
-        for fn in json.loads((ROOT / f"in/{exe}.idb.ida55-functions.json").read_text(encoding="utf-8"))["functions"]:
+    for exe in ("WIZARDS", "MAGIC"):        # as they were before the ledger's names went in (2026-12-18)
+        path = ROOT / f"in/{exe}.idb.pre-ledger-names.ida55-functions.json"
+        for fn in json.loads(path.read_text(encoding="utf-8"))["functions"]:
             names_in[(exe, fn["name"])].append(rkey("MOM", exe, int(fn["start_linear"], 16)))
     for r in accepted:
         if r.get("kind") != "analogue":
