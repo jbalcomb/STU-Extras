@@ -27,6 +27,11 @@ Highest first:
    or `descendant` pair.
 3. **SimTex_Styles' decision**: everything else.
 
+**Civizard** (Majutsu no Keifu, the PlayStation port, `IDA55_CMK`) is a hint, not a tier: SimTex handed its code
+to the porting studio, which changed as little as it could, so the port's own names of things (its overlay and file
+names, its strings and structure) are evidence a tier 3 decision weighs (Jim, 2026-12-19). Names the Civizard
+RE project gave in Ghidra are that project's, not the port's, and carry none.
+
 ReMoM's names, drake178's IDA labels and other projects' names carry no authority. A tier 3 name that happens to
 equal an old name is still SimTex_Styles' decision; nobody records or credits the coincidence.
 
@@ -40,6 +45,7 @@ All in `C:\STU\devel\STU-Extras\SimTex_Styles\ledger\`.
 | `releases.tsv` | routine in a release | Piethawn (generated) |
 | `pairs.tsv` | pair of routines | Piethawn proposes; Jim and SimTex_Styles review |
 | `names.tsv` | name given to a routine | tiers 1-2: Piethawn (generated); tier 3: SimTex_Styles (by hand) |
+| `segments.tsv` | MoM / MoO1 code segment: its source file name | SimTex_Styles (by hand) |
 
 ### Format
 
@@ -72,10 +78,18 @@ All in `C:\STU\devel\STU-Extras\SimTex_Styles\ledger\`.
 
   | Game | Releases (oldest first) | Origin |
   |---|---|---|
-  | MOO1 | `IDA55_MOO1_1993-09-10`, `IDA55_MOO1_1993-09-27`, `IDA55_MOO1_1993-10-08`, `IDA55_MOO1120`, `IDA55_MOO1130_official` | SimTex |
+  | MOO1 | `IDA55_SL` (Star Lords, May 1993), `IDA55_MOO1_1993-09-10`, `IDA55_MOO1_1993-09-27`, `IDA55_MOO1_1993-10-08`, `IDA55_MOO1120`, `IDA55_MOO1130_official` | SimTex |
   | MOM | `IDA55_MOMDEM`, `IDA55_MOM100`, `IDA55_MOM101`, `IDA55_MOM110`, `IDA55_MOM120`, `IDA55_MOM130`, `IDA55_MOM131` | SimTex |
+  | MOM | `IDA55_CMK` (Civizard, PlayStation) | SimTex code, ported by the studio SimTex handed it to (a hint for names; see Name authority) |
   | MOM | `IDA55_MOM140n`, `IDA55_MOM15000`, `IDA55_MOM15100`, `IDA55_MOM15203`, `IDA55_MOM16000` | community patches (not SimTex code changes) |
   | MOO2 | `IDA55_MOO2110`, `IDA55_MOO2120`, `IDA55_MOO2130`, `IDA55_MOO2131`, `IDA55_MOO2131D` | SimTex |
+
+  Star Lords (`IDA55_SL`) is Microsoft C 6, NE format, not Borland: no routine byte-matches MoO1. Its ledger EXEs are
+  `STARLORD` and `VORTEX` (`*.fresh.idb`; Jim's hand-made IDBs beside them carry no authority); START, TEST, SETUP and
+  FILES are not ledger EXEs. Addresses: IDA linear as the fresh IDB loads the NE segments, `cseg01` at 0, the
+  segments in NE table order, no `+10000`; the map halts if IDA's segment count differs from the NE table's or the
+  first segment is not at 0. A pair by `strings` alone needs two or more unique strings, or one that is an LBX file
+  name; a single ordinary word waits for `call-target` or `shape` (SimTex_Styles, 2026-12-19).
 
 Only routines (functions) are in the ledger. Labels (Borland heap labels, MoO2 symbols inside a function: assembly
 labels, `___begtext`, constant tables in code) and data are left out for now.
@@ -109,11 +123,11 @@ the same routine; no matching). The reference release has a row too.
 |---|---|
 | `routine` | key |
 | `release` | release folder |
-| `exe` | the EXE in that release (the MoM demo has only `MAGIC`, holding code from both 1.31 programs) |
+| `exe` | the EXE in that release (the MoM demo has only `MAGIC`, holding code from both 1.31 programs; Star Lords `STARLORD`, `VORTEX`) |
 | `addr` | start in that release's database |
-| `how` | `reference`; MoM / MoO1: the release map's match as it writes it (1.00-1.30 and MoO1: `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`; 1.40n-1.60.00: `same`, `matched`, `segment-shifted`; the demo: its map's `how`); MoO2: `symbol` |
-| `code` | compared with the reference, in the release map's own word: MoM 1.00-1.30 `same`, `operands-differ`, `changed`, `absorbed`; MoM 1.40n-1.60.00 `same`, `patched`, `relocation-only`, `rewritten`, `replaced`, `needs-review`, `label-only`; MoO1 `same`, `operands-differ`, `changed`; MoO2 `same` or `changed` (instructions with addresses blanked, capstone 32-bit) |
-| `similarity` | where the release map gives one (the demo, MoO1 `changed`) |
+| `how` | `reference`; MoM / MoO1: the release map's match as it writes it (1.00-1.30 and MoO1: `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`; 1.40n-1.60.00: `same`, `matched`, `segment-shifted`; the demo: its map's `how`; Star Lords: `strings`, `call-target`, `shape`; Civizard: `cmk-repo`, a pair from the Civizard RE repo's `re/wizards_names_mom.tsv`, joined by MoM 1.31 address); MoO2: `symbol` |
+| `code` | compared with the reference, in the release map's own word: MoM 1.00-1.30 `same`, `operands-differ`, `changed`, `absorbed`; MoM 1.40n-1.60.00 `same`, `patched`, `relocation-only`, `rewritten`, `replaced`, `needs-review`, `label-only`; MoO1 `same`, `operands-differ`, `changed`; Star Lords `similar` (similarity 0.70 or more) or `changed`, a shape measure, never `same`; Civizard the repo's own mark, lower case: `checked`, `read`, else `provisional`; MoO2 `same` or `changed` (instructions with addresses blanked, capstone 32-bit) |
+| `similarity` | where the release map gives one (the demo, MoO1 `changed`, Star Lords: the mean of the size, call count + 1 and string Jaccard ratios) |
 
 A routine with no row for a release is not placed there (new later, or rewritten).
 
@@ -158,6 +172,41 @@ Rules:
 - At most one row per routine. Git is the history: a changed name replaces its row.
 - Piethawn's rebuild rewrites the tier 1 and tier 2 rows and never touches tier 3 rows. SimTex_Styles writes only
   tier 3 rows.
+
+### segments.tsv
+
+One Borland code segment (or overlay) is one source module, so a segment's name is a file name. MoO2's debug info is
+the only list of SimTex's own file names (`F:\WLIBS\fonts\fonts.c`, `D:\MOX\DIPLOMAC.C`): a segment takes the
+module that holds most of its routines' carried MoO2 partners (`same` / `descendant` groups; analogues only where
+nothing is carried, and the row says so). The extension is the language the rebuilds prove (mom131-bridge,
+moo1_130: TASM `.ASM` or BCC `.C`), never MoO2's, which rewrote much of the 16-bit assembly in C. One stem per EXE
+(one `.OBJ` per module): a second file on a stem takes SimTex's digit, cut to 8 as MoO2's `CMBTFIR2`, `MAINSCR2`,
+`mouse2.asm` (Jim, 2026-12-18). The rebuilds' own file names (UTIL.C, PIC.C, HEAP.C) and ReMoM's are no evidence.
+Upper case, 8.3.
+
+Where nothing is carried, in this order: the MoO2 module of the segment's analogues, where they cluster and fit the
+job (MoM's nouns, as for routines: COLCALC.C -> CITYCALC.C); SimTex's own word from the game's LBX names
+(CONQUEST.C, WIZLAB.C, SPLMASTR.C); Civizard's overlay word, where one port overlay holds that segment's job
+alone (OVR/LVUP.BMF: LVUP.C; OVR/SETTING.BMF: SETTING.C); ours, from the job, in MoO2's style (CMBT for combat, short 8.3 stems). A
+program's main file takes the EXE's name (WIZARDS.C). A segment of empty routines only takes a location name
+(OVR053.C), as Jim's empty routines do.
+
+Civizard's overlays are the port's regrouping by screen, not SimTex's files: they cut across MoM's segments
+(ovr076 went to CARTG and HISTORY, ovr127's merchant to MERCHANT, ovr136's global enchantments to GEFFECT), so a port
+overlay name is a word for a job, never a file name over carried MoO2 evidence or SimTex's LBX word
+(SimTex_Styles, 2026-12-19).
+
+A stub segment (`stubNNN`, the overlay manager's entries) has no row: it belongs to overlay `ovrNNN` and takes its
+file name. Library segments carry the library's name with status `library` (CM.LIB, AIL.ASM, OVERLAY.LIB).
+
+| Column | Contents |
+|---|---|
+| `game`, `exe`, `segment` | the segment as routines.tsv names it |
+| `start`, `end` | first routine's start, last routine's end, in the reference database |
+| `file` | the file name; empty while `open` |
+| `status` | `settled`, `proposed` (Jim to confirm), `open`, or `library` |
+| `evidence` | the MoO2 modules and counts, the language, the collision |
+| `date` | the day decided |
 
 ## How a routine's name is resolved
 
@@ -209,9 +258,25 @@ target's form, through the existing parts' machinery where there is one (work co
 
 The apply step writes the rendered name and nothing else: a marker on the target's old name (the IDBs' `NX_`, as `NX_j_PreInit_Overland`) is dropped, `j_Pre_Init_Overland` (Jim, 2026-12-18).
 
+Where a target cannot hold the ledger's name, the apply step writes a target form and the drift check accepts it
+(SimTex_Styles, 2026-12-18). The ledger name does not change.
+The Borland IDBs carry the source name, as every target does: no linker `_` on library names either
+(`AIL_startup`, `_cleanup`, not IDA's `_AIL_startup`, `__cleanup`; SimTex_Styles, 2026-12-19). The exceptions:
+
+| Ledger name | Target | Written there | Why |
+|---|---|---|---|
+| `PSTR` (MOO2 tier 2; its MoM group) | ReMoM C | `ST_PSTR` | `PSTR` is a winnt.h typedef |
+| `sub_ptr` (AIL.OBJ, tier 1) | IDBs | `_sub_ptr` | IDA refuses the `sub_` dummy prefix; a leading `_`, the Borland linker's form of the name |
+| a WIZARDS name whose MAGIC copy has the same name (`Toggle_Pages_Effect`, `Square_Is_Desert`) | the MoM demo's MAGIC (one EXE holding both programs' code) | the MAGIC copy takes `2`: `Toggle_Pages_Effect2`, `Square_Is_Desert2`; its stub follows its target (`j_Square_Is_Desert2`) | one name per EXE; a digit marks the second copy |
+
 A C name that several MoO2 modules define (a static) is rendered with its module, as Piethawn does now:
 - ORION2 databases: `<symbol>__<MODULE>`, P6's form (`Update_Fields___COLBLDG`); where IDA already has its own
-  disambiguated name, that name is kept.
+  disambiguated name (`COLBOMB__Add_Fields_`), that name is kept. IDA's numbered duplicate (`mem_putc__0`) is not
+  one: it takes P6's form (`mem_putc___VSPRINTF`). A routine has one name in every version: a symbol that several
+  modules define in any version (1.10 through 1.31D) takes `__<MODULE>` in all of them. Five symbols are static in
+  some versions only: `Print_Troop_Totals_`, `Print_Data_`, `Print_Best_Summary_`, `Print_Race_Summary_` (COLGCBT.C
+  and NEWPUP.C from 1.30) and `Print_Scanned_String_` (COLONY.C and COLSUM.C in 1.10 and 1.20): `___COLGCBT`,
+  `___COLONY` everywhere (SimTex_Styles, 2026-12-19).
 - Borland databases and C: `<name>__<module stem>`, on every routine whose group carries that MoO2 name.
 
 A tier 1 name that several Borland library modules define as a static (FARHEAP's and NEARHEAP's FreeLastBlock,
