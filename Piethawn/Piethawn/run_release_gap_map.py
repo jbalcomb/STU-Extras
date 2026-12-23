@@ -135,6 +135,47 @@ def demo_gap_map() -> List[Dict[str, str]]:
                     lambda b: ("MAGIC", b - MAGIC_SHIFT) if b >= MAGIC_SHIFT else ("WIZARDS", b))
 
 
+CMK = DASM / "IDA55_CMK"
+
+
+def mips_calls(fns: Dict[int, Dict]) -> Dict[int, List[int]]:
+    """function start -> the function starts its jal instructions call (MIPS, little-endian words)."""
+    out = {}
+    for a, f in fns.items():
+        b, got = f["bytes"], []
+        for i in range(0, len(b) - 3, 4):
+            w = int.from_bytes(b[i:i + 4], "little")
+            if w >> 26 == 3:
+                t = ((a + i + 4) & 0xF0000000) | ((w & 0x3FFFFFF) << 2)
+                if t in fns and t != a:
+                    got.append(t)
+        out[a] = got
+    return out
+
+
+def civizard_gap_map() -> List[Dict[str, str]]:
+    """Civizard's main EXE (PS-X, MIPS): its releases.tsv rows from the Civizard repo's pairs (WIZARDS.mom-map.tsv)
+    as anchors, 1.31 WIZARDS as the reference. Sizes are scaled by the anchors' median size ratio; bytes are not
+    compared (another instruction set)."""
+    rel_fns, _segs = load_dump(CMK / "WIZARDS.idb.ida55-functions.json")
+    ref_fns, ref_segs = load_dump(DASM / REF / "WIZARDS.idb.ida55-functions.json")
+    placed = {}
+    with (CMK / "WIZARDS.mom-map.tsv").open(encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            if r.get("civizard_routine"):
+                placed[int(r["civ_addr"], 16)] = int(r["civizard_routine"].split(".")[2], 16)
+    ratios = sorted(rel_fns[a]["size"] / ref_fns[b]["size"] for a, b in placed.items()
+                    if a in rel_fns and b in ref_fns and ref_fns[b]["size"])
+    ref_stub = stub_targets(ref_fns)
+    new = match(rel_fns, ref_fns, [s for _a, _e, s in ref_segs if not s.startswith("stub")], placed,
+                calls(ref_fns, ref_stub), ref_stub, rel_calls=mips_calls(rel_fns),
+                size_ratio=ratios[len(ratios) // 2], bytes_comparable=False)
+    rows = rows_out(new, rel_fns, ref_fns, lambda b: ("WIZARDS", b))
+    for r in rows:
+        r["code"], r["similarity"] = "provisional", ""
+    return rows
+
+
 def rows_out(new, rel_fns, ref_fns, program_of) -> List[Dict[str, str]]:
     out = []
     for a in sorted(new):
@@ -148,9 +189,11 @@ def rows_out(new, rel_fns, ref_fns, program_of) -> List[Dict[str, str]]:
     return out
 
 
-def match(rel_fns, ref_fns, ref_seg_order, placed, ref_calls, ref_stub) -> Dict[int, Tuple[int, str]]:
+def match(rel_fns, ref_fns, ref_seg_order, placed, ref_calls, ref_stub, rel_calls=None, size_ratio=1.0,
+          bytes_comparable=True) -> Dict[int, Tuple[int, str]]:
     """Release start -> (reference start, how) for what placed (release start -> reference start; extended in
-    place) leaves out."""
+    place) leaves out. A port in another instruction set (Civizard: MIPS) gives its own calls, the typical ratio of
+    its sizes to the reference's, and bytes_comparable False (the twin guard then goes by calls alone)."""
     claimed = set(placed.values())
     rel_stub = stub_targets(rel_fns)
     ref_stub_of = {t: s for s, t in ref_stub.items()}
@@ -160,7 +203,7 @@ def match(rel_fns, ref_fns, ref_seg_order, placed, ref_calls, ref_stub) -> Dict[
     ref_by_seg = defaultdict(list)
     for a in sorted(ref_fns):
         ref_by_seg[ref_fns[a]["seg"]].append(a)
-    rel_calls = calls(rel_fns, rel_stub)
+    rel_calls = rel_calls if rel_calls is not None else calls(rel_fns, rel_stub)
     new: Dict[int, Tuple[int, str]] = {}
 
     def call_score(a, b):
@@ -175,9 +218,9 @@ def match(rel_fns, ref_fns, ref_seg_order, placed, ref_calls, ref_stub) -> Dict[
         b's, or a byte similarity to a within 0.1 of b's. Left unplaced. The last is the one that catches 1.00's
         Clipped_Print_Far: its calls are exactly 1.31 Print_Far's, but its bytes are as close to Print_Far,
         Print_Centered_Far, Print_Right_Far and Clipped_Print_Far (44-byte wrappers, 0.82-0.86)."""
-        sb = similarity(rel_fns[a]["bytes"], ref_fns[b]["bytes"])
+        sb = similarity(rel_fns[a]["bytes"], ref_fns[b]["bytes"]) if bytes_comparable else 0.0
         return any(set(ref_calls[c]) == set(ref_calls[b]) or call_score(a, b)[1] - call_score(a, c)[1] < 0.1
-                   or similarity(rel_fns[a]["bytes"], ref_fns[c]["bytes"]) >= sb - 0.1
+                   or (bytes_comparable and similarity(rel_fns[a]["bytes"], ref_fns[c]["bytes"]) >= sb - 0.1)
                    for c in cands if c != b)
 
     def unique_best(scored):
@@ -232,8 +275,8 @@ def match(rel_fns, ref_fns, ref_seg_order, placed, ref_calls, ref_stub) -> Dict[
                     continue
                 cands = [b for b in cands if b not in claimed]
                 if len(cands) == len(run) and all(
-                        min(rel_fns[a]["size"], ref_fns[b]["size"]) * 2 >= max(rel_fns[a]["size"], ref_fns[b]["size"])
-                        for a, b in zip(run, cands)):
+                        min(rel_fns[a]["size"] / size_ratio, ref_fns[b]["size"]) * 2
+                        >= max(rel_fns[a]["size"] / size_ratio, ref_fns[b]["size"]) for a, b in zip(run, cands)):
                     for a, b in zip(run, cands):
                         pair(a, b, "gap")
                     continue
@@ -258,10 +301,13 @@ def main(argv=None) -> int:
     ap.add_argument("--releases", nargs="*", default=list(EARLY))
     ap.add_argument("--exes", nargs="*", default=["WIZARDS", "MAGIC"])
     ap.add_argument("--demo", action="store_true", help="the demo (IDA55_MOMDEM MAGIC) as well")
+    ap.add_argument("--civizard", action="store_true", help="Civizard (IDA55_CMK WIZARDS) as well")
     args = ap.parse_args(argv)
     jobs = [(exe, rel) for exe in args.exes for rel in args.releases] + ([("MAGIC", "IDA55_MOMDEM")] if args.demo else [])
+    jobs += [("WIZARDS", "IDA55_CMK")] if args.civizard else []
     for exe, rel in jobs:
-        rows = demo_gap_map() if rel == "IDA55_MOMDEM" else gap_map(rel, exe)
+        rows = (demo_gap_map() if rel == "IDA55_MOMDEM" else civizard_gap_map() if rel == "IDA55_CMK"
+                else gap_map(rel, exe))
         with (MAPS / f"{exe}.{rel}.gap-map.tsv").open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, COLS, delimiter="\t", lineterminator="\n")
             w.writeheader()

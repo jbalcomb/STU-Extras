@@ -792,6 +792,9 @@ def build_releases(refs) -> List[Dict]:
     for r in read_tsv(DASM / "IDA55_CMK" / "WIZARDS.mom-map.tsv"):
         if r.get("civizard_routine"):
             add(r["civizard_routine"], "IDA55_CMK", r["civ_exe"], r["civ_addr"], "cmk-repo", r["civizard_mark"])
+    for r in read_tsv(RELEASE_MAPS / "WIZARDS.IDA55_CMK.gap-map.tsv"):     # what the repo's pairs left (gap matcher)
+        add(rkey("MOM", "WIZARDS", int(r["start_131"], 16)), "IDA55_CMK", "WIZARDS",
+            f"{int(r['linear_start'], 16):08X}", r["how"], r["code"], r["similarity"])
     # MoO2: each version's own symbols, by (symbol, module, ordinal)
     ref2 = refs[("MOO2", "ORION2")]
     sym2 = moo2_symbols()
