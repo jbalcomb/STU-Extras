@@ -1,6 +1,6 @@
 {
   "meta": {
-    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\WZD-20261218163854\\1-names\\WIZARDS.idb",
+    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\WZD-20261222131226\\1-names\\WIZARDS.idb",
     "input_file": "WIZARDS.EXE",
     "input_file_path": "C:\\moo\\MAGICDV\\WIZARDS.EXE",
     "input_md5": "D2F6CEBBF461104466DC860CFBA578D9",
@@ -11,7 +11,7 @@
     "default_color_hex": "FFFFFFFF",
     "segment_count": 278,
     "function_count": 3808,
-    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\WZD-20261218163854\\verify\\work\\WIZARDS-20261218163917\\WIZARDS.idb"
+    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\WZD-20261222131226\\verify\\work\\WIZARDS-20261222131250\\WIZARDS.idb"
   },
   "segments": [
     {
@@ -2558,7 +2558,7 @@
       "is_default_color": true
     },
     {
-      "name": "__cleanup",
+      "name": "_cleanup",
       "segment": "seg000",
       "entry_ea": "1000:0163",
       "start_ea": "1000:0163",
@@ -2597,7 +2597,7 @@
       "is_default_color": true
     },
     {
-      "name": "__checknull",
+      "name": "_checknull",
       "segment": "seg000",
       "entry_ea": "1000:0176",
       "start_ea": "1000:0176",
@@ -2636,7 +2636,7 @@
       "is_default_color": true
     },
     {
-      "name": "__terminate",
+      "name": "_terminate",
       "segment": "seg000",
       "entry_ea": "1000:019E",
       "start_ea": "1000:019E",
@@ -2753,7 +2753,7 @@
       "is_default_color": true
     },
     {
-      "name": "__restorezero",
+      "name": "_restorezero",
       "segment": "seg000",
       "entry_ea": "1000:01F3",
       "start_ea": "1000:01F3",
@@ -2909,7 +2909,7 @@
       "is_default_color": true
     },
     {
-      "name": "_abort",
+      "name": "abort",
       "segment": "seg000",
       "entry_ea": "1000:02AD",
       "start_ea": "1000:02AD",
@@ -3338,7 +3338,7 @@
       "is_default_color": true
     },
     {
-      "name": "_dummy",
+      "name": "dummy",
       "segment": "seg000",
       "entry_ea": "1000:056B",
       "start_ea": "1000:056B",
@@ -11225,7 +11225,7 @@
       "is_default_color": true
     },
     {
-      "name": "_main",
+      "name": "main",
       "segment": "seg001",
       "entry_ea": "13EC:0007",
       "start_ea": "13EC:0007",
@@ -33962,7 +33962,7 @@
       "is_default_color": false
     },
     {
-      "name": "_find_proc",
+      "name": "find_proc",
       "segment": "_AIL_",
       "entry_ea": "2FC1:03BA",
       "start_ea": "2FC1:03BA",
@@ -34001,7 +34001,7 @@
       "is_default_color": true
     },
     {
-      "name": "_call_driver",
+      "name": "call_driver",
       "segment": "_AIL_",
       "entry_ea": "2FC1:03F2",
       "start_ea": "2FC1:03F2",
@@ -34040,7 +34040,7 @@
       "is_default_color": true
     },
     {
-      "name": "_API_timer",
+      "name": "API_timer",
       "segment": "_AIL_",
       "entry_ea": "2FC1:040A",
       "start_ea": "2FC1:040A",
@@ -34079,7 +34079,7 @@
       "is_default_color": true
     },
     {
-      "name": "_init_DDA_arrays",
+      "name": "init_DDA_arrays",
       "segment": "_AIL_",
       "entry_ea": "2FC1:04DB",
       "start_ea": "2FC1:04DB",
@@ -34118,7 +34118,7 @@
       "is_default_color": true
     },
     {
-      "name": "_bios_caller",
+      "name": "bios_caller",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0517",
       "start_ea": "2FC1:0517",
@@ -34157,7 +34157,7 @@
       "is_default_color": true
     },
     {
-      "name": "_hook_timer_process",
+      "name": "hook_timer_process",
       "segment": "_AIL_",
       "entry_ea": "2FC1:051E",
       "start_ea": "2FC1:051E",
@@ -34235,7 +34235,7 @@
       "is_default_color": true
     },
     {
-      "name": "_set_PIT_divisor",
+      "name": "set_PIT_divisor",
       "segment": "_AIL_",
       "entry_ea": "2FC1:059A",
       "start_ea": "2FC1:059A",
@@ -34274,7 +34274,7 @@
       "is_default_color": true
     },
     {
-      "name": "_set_PIT_period",
+      "name": "set_PIT_period",
       "segment": "_AIL_",
       "entry_ea": "2FC1:05C3",
       "start_ea": "2FC1:05C3",
@@ -34313,7 +34313,7 @@
       "is_default_color": true
     },
     {
-      "name": "_ul_divide",
+      "name": "ul_divide",
       "segment": "_AIL_",
       "entry_ea": "2FC1:05ED",
       "start_ea": "2FC1:05ED",
@@ -34352,7 +34352,7 @@
       "is_default_color": true
     },
     {
-      "name": "_program_timers",
+      "name": "program_timers",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0638",
       "start_ea": "2FC1:0638",
@@ -34391,7 +34391,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_startup",
+      "name": "AIL_startup",
       "segment": "_AIL_",
       "entry_ea": "2FC1:06CD",
       "start_ea": "2FC1:06CD",
@@ -34430,7 +34430,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_shutdown",
+      "name": "AIL_shutdown",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0718",
       "start_ea": "2FC1:0718",
@@ -34469,7 +34469,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_register_timer",
+      "name": "AIL_register_timer",
       "segment": "_AIL_",
       "entry_ea": "2FC1:077D",
       "start_ea": "2FC1:077D",
@@ -34586,7 +34586,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_start_timer",
+      "name": "AIL_start_timer",
       "segment": "_AIL_",
       "entry_ea": "2FC1:08AF",
       "start_ea": "2FC1:08AF",
@@ -34625,7 +34625,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_start_all_timers",
+      "name": "AIL_start_all_timers",
       "segment": "_AIL_",
       "entry_ea": "2FC1:08D7",
       "start_ea": "2FC1:08D7",
@@ -34664,7 +34664,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_stop_timer",
+      "name": "AIL_stop_timer",
       "segment": "_AIL_",
       "entry_ea": "2FC1:08F5",
       "start_ea": "2FC1:08F5",
@@ -34703,7 +34703,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_stop_all_timers",
+      "name": "AIL_stop_all_timers",
       "segment": "_AIL_",
       "entry_ea": "2FC1:091D",
       "start_ea": "2FC1:091D",
@@ -34898,7 +34898,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_register_driver",
+      "name": "AIL_register_driver",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0A21",
       "start_ea": "2FC1:0A21",
@@ -34976,7 +34976,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_describe_driver",
+      "name": "AIL_describe_driver",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0B4B",
       "start_ea": "2FC1:0B4B",
@@ -35015,7 +35015,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_detect_device",
+      "name": "AIL_detect_device",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0B71",
       "start_ea": "2FC1:0B71",
@@ -35054,7 +35054,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_init_driver",
+      "name": "AIL_init_driver",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0B77",
       "start_ea": "2FC1:0B77",
@@ -35288,7 +35288,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_play_VOC_file",
+      "name": "AIL_play_VOC_file",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0C74",
       "start_ea": "2FC1:0C74",
@@ -35327,7 +35327,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_format_VOC_file",
+      "name": "AIL_format_VOC_file",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0C7A",
       "start_ea": "2FC1:0C7A",
@@ -35405,7 +35405,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_start_digital_playback",
+      "name": "AIL_start_digital_playback",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0C86",
       "start_ea": "2FC1:0C86",
@@ -35444,7 +35444,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_stop_digital_playback",
+      "name": "AIL_stop_digital_playback",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0C8C",
       "start_ea": "2FC1:0C8C",
@@ -35717,7 +35717,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_state_table_size",
+      "name": "AIL_state_table_size",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0CB6",
       "start_ea": "2FC1:0CB6",
@@ -35756,7 +35756,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_register_sequence",
+      "name": "AIL_register_sequence",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0CBC",
       "start_ea": "2FC1:0CBC",
@@ -35834,7 +35834,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_default_timbre_cache_size",
+      "name": "AIL_default_timbre_cache_size",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0CC8",
       "start_ea": "2FC1:0CC8",
@@ -35873,7 +35873,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_define_timbre_cache",
+      "name": "AIL_define_timbre_cache",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0CCE",
       "start_ea": "2FC1:0CCE",
@@ -35912,7 +35912,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_timbre_request",
+      "name": "AIL_timbre_request",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0CD4",
       "start_ea": "2FC1:0CD4",
@@ -35951,7 +35951,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_install_timbre",
+      "name": "AIL_install_timbre",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0CDA",
       "start_ea": "2FC1:0CDA",
@@ -36107,7 +36107,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_start_sequence",
+      "name": "AIL_start_sequence",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0CF2",
       "start_ea": "2FC1:0CF2",
@@ -36146,7 +36146,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_stop_sequence",
+      "name": "AIL_stop_sequence",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0CF8",
       "start_ea": "2FC1:0CF8",
@@ -36224,7 +36224,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_sequence_status",
+      "name": "AIL_sequence_status",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0D04",
       "start_ea": "2FC1:0D04",
@@ -37004,7 +37004,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_unhook",
+      "name": "AIL_unhook",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0E7A",
       "start_ea": "2FC1:0E7A",
@@ -37043,7 +37043,7 @@
       "is_default_color": true
     },
     {
-      "name": "_AIL_hook",
+      "name": "AIL_hook",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0EB1",
       "start_ea": "2FC1:0EB1",
@@ -37121,7 +37121,7 @@
       "is_default_color": true
     },
     {
-      "name": "_block_type",
+      "name": "block_type",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0F2F",
       "start_ea": "2FC1:0F2F",
@@ -37160,7 +37160,7 @@
       "is_default_color": true
     },
     {
-      "name": "_marker_num",
+      "name": "marker_num",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0F3E",
       "start_ea": "2FC1:0F3E",
@@ -37199,7 +37199,7 @@
       "is_default_color": true
     },
     {
-      "name": "_get_sample_rate",
+      "name": "get_sample_rate",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0F55",
       "start_ea": "2FC1:0F55",
@@ -37238,7 +37238,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_preformat",
+      "name": "DP_preformat",
       "segment": "_AIL_",
       "entry_ea": "2FC1:0F90",
       "start_ea": "2FC1:0F90",
@@ -37277,7 +37277,7 @@
       "is_default_color": true
     },
     {
-      "name": "_CB_set_vect",
+      "name": "CB_set_vect",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1043",
       "start_ea": "2FC1:1043",
@@ -37316,7 +37316,7 @@
       "is_default_color": true
     },
     {
-      "name": "_CB_play_VOC",
+      "name": "CB_play_VOC",
       "segment": "_AIL_",
       "entry_ea": "2FC1:105D",
       "start_ea": "2FC1:105D",
@@ -37355,7 +37355,7 @@
       "is_default_color": true
     },
     {
-      "name": "_CB_play_buffer",
+      "name": "CB_play_buffer",
       "segment": "_AIL_",
       "entry_ea": "2FC1:107C",
       "start_ea": "2FC1:107C",
@@ -37394,7 +37394,7 @@
       "is_default_color": true
     },
     {
-      "name": "_next_block",
+      "name": "next_block",
       "segment": "_AIL_",
       "entry_ea": "2FC1:10B0",
       "start_ea": "2FC1:10B0",
@@ -37433,7 +37433,7 @@
       "is_default_color": true
     },
     {
-      "name": "_next_buffer",
+      "name": "next_buffer",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1105",
       "start_ea": "2FC1:1105",
@@ -37472,7 +37472,7 @@
       "is_default_color": true
     },
     {
-      "name": "_process_block",
+      "name": "process_block",
       "segment": "_AIL_",
       "entry_ea": "2FC1:112C",
       "start_ea": "2FC1:112C",
@@ -37511,7 +37511,7 @@
       "is_default_color": true
     },
     {
-      "name": "_process_buffer",
+      "name": "process_buffer",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1283",
       "start_ea": "2FC1:1283",
@@ -37550,7 +37550,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DMA_transfer",
+      "name": "DMA_transfer",
       "segment": "_AIL_",
       "entry_ea": "2FC1:12D6",
       "start_ea": "2FC1:12D6",
@@ -37589,7 +37589,7 @@
       "is_default_color": true
     },
     {
-      "name": "_xfer_chunk",
+      "name": "xfer_chunk",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1301",
       "start_ea": "2FC1:1301",
@@ -37628,7 +37628,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_describe_driver",
+      "name": "DP_describe_driver",
       "segment": "_AIL_",
       "entry_ea": "2FC1:13D8",
       "start_ea": "2FC1:13D8",
@@ -37667,7 +37667,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_detect_device",
+      "name": "DP_detect_device",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1458",
       "start_ea": "2FC1:1458",
@@ -37706,7 +37706,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_init_driver",
+      "name": "DP_init_driver",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1466",
       "start_ea": "2FC1:1466",
@@ -37745,7 +37745,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_shutdown_driver",
+      "name": "DP_shutdown_driver",
       "segment": "_AIL_",
       "entry_ea": "2FC1:14CB",
       "start_ea": "2FC1:14CB",
@@ -37823,7 +37823,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_register_sb",
+      "name": "DP_register_sb",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1624",
       "start_ea": "2FC1:1624",
@@ -37901,7 +37901,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_play_VOC_file",
+      "name": "DP_play_VOC_file",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1698",
       "start_ea": "2FC1:1698",
@@ -37940,7 +37940,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_format_VOC_file",
+      "name": "DP_format_VOC_file",
       "segment": "_AIL_",
       "entry_ea": "2FC1:173E",
       "start_ea": "2FC1:173E",
@@ -38018,7 +38018,7 @@
       "is_default_color": true
     },
     {
-      "name": "_DP_start_d_pb",
+      "name": "DP_start_d_pb",
       "segment": "_AIL_",
       "entry_ea": "2FC1:1869",
       "start_ea": "2FC1:1869",
@@ -38642,7 +38642,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_INT_Swap",
+      "name": "__SwapTrapVector",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0140",
       "start_ea": "3243:0140",
@@ -38720,7 +38720,7 @@
       "is_default_color": true
     },
     {
-      "name": "_OvrOpen_SkipSet",
+      "name": "__OpenOvrNamed",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:01B5",
       "start_ea": "3243:01B5",
@@ -38759,7 +38759,7 @@
       "is_default_color": true
     },
     {
-      "name": "_OvrOpen_DOS3",
+      "name": "__OpenOvrExeDir",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:01C1",
       "start_ea": "3243:01C1",
@@ -38798,7 +38798,7 @@
       "is_default_color": true
     },
     {
-      "name": "_OvrOpen_AllPaths",
+      "name": "__OpenOvrPath",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0206",
       "start_ea": "3243:0206",
@@ -38837,7 +38837,7 @@
       "is_default_color": true
     },
     {
-      "name": "_OvrOpen_ByName",
+      "name": "__OpenOvrDir",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0263",
       "start_ea": "3243:0263",
@@ -38876,7 +38876,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_ReadHeader",
+      "name": "__ReadOvrHeader",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:028B",
       "start_ea": "3243:028B",
@@ -38954,7 +38954,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_Buffer_Init",
+      "name": "__PreloadOverlays",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:031B",
       "start_ea": "3243:031B",
@@ -38993,7 +38993,7 @@
       "is_default_color": true
     },
     {
-      "name": "UU_Ovr_pconvert",
+      "name": "__LinearToPara",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:03DB",
       "start_ea": "3243:03DB",
@@ -39032,7 +39032,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_SeqDiskRead",
+      "name": "__ReadOvrBlock",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:03E8",
       "start_ea": "3243:03E8",
@@ -39071,7 +39071,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_ModuleReloc",
+      "name": "__FixupOverlay",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0421",
       "start_ea": "3243:0421",
@@ -39110,7 +39110,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_CallbackReloc",
+      "name": "__FixupFarPointer",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0466",
       "start_ea": "3243:0466",
@@ -39188,7 +39188,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_INT_Handler",
+      "name": "__TrapHandler",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:04F4",
       "start_ea": "3243:04F4",
@@ -39227,7 +39227,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_GetLoadSeg",
+      "name": "__MakeOvrRoom",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:055A",
       "start_ea": "3243:055A",
@@ -39266,7 +39266,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_LoadOverlay",
+      "name": "__LoadOverlay",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:05A4",
       "start_ea": "3243:05A4",
@@ -39305,7 +39305,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_SwapOut",
+      "name": "__DiscardOverlay",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:061F",
       "start_ea": "3243:061F",
@@ -39344,7 +39344,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_ShiftBufferUp",
+      "name": "__ShiftOverlaysUp",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0637",
       "start_ea": "3243:0637",
@@ -39383,7 +39383,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_ReLink",
+      "name": "__RelinkOverlay",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0672",
       "start_ea": "3243:0672",
@@ -39422,7 +39422,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_Link",
+      "name": "__LinkStubs",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0693",
       "start_ea": "3243:0693",
@@ -39461,7 +39461,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_Unlink",
+      "name": "__UnlinkStubs",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:06B1",
       "start_ea": "3243:06B1",
@@ -39500,7 +39500,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_CodeShift",
+      "name": "__MoveOverlay",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:06E4",
       "start_ea": "3243:06E4",
@@ -39539,7 +39539,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_MakeLastStub",
+      "name": "__AppendLoadList",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0735",
       "start_ea": "3243:0735",
@@ -39578,7 +39578,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_ReturnAdjust",
+      "name": "__AdjustReturns",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0753",
       "start_ea": "3243:0753",
@@ -39617,7 +39617,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_SwapActiveCalls",
+      "name": "__PatchStackFrames",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:075F",
       "start_ea": "3243:075F",
@@ -39656,7 +39656,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_HeapLeft",
+      "name": "__OvrHeapFree",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0785",
       "start_ea": "3243:0785",
@@ -39695,7 +39695,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_GetCodeSize",
+      "name": "__CodeParas",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:07A1",
       "start_ea": "3243:07A1",
@@ -39734,7 +39734,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_GetSize",
+      "name": "__ModuleParas",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:07AD",
       "start_ea": "3243:07AD",
@@ -39929,7 +39929,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_SwapToEms",
+      "name": "__SwapOutEms",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:09CB",
       "start_ea": "3243:09CB",
@@ -40046,7 +40046,7 @@
       "is_default_color": true
     },
     {
-      "name": "UU_Ovr_SwapToExt",
+      "name": "__SwapOutExt",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0BCF",
       "start_ea": "3243:0BCF",
@@ -40085,7 +40085,7 @@
       "is_default_color": true
     },
     {
-      "name": "UU__ReadOvrXms",
+      "name": "__ReadOvrExt",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0BFE",
       "start_ea": "3243:0BFE",
@@ -40124,7 +40124,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_CodeSwapSize",
+      "name": "__SwapSize",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0C22",
       "start_ea": "3243:0C22",
@@ -40163,7 +40163,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_PrepareSwap",
+      "name": "__AllocSwapSpace",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0C2E",
       "start_ea": "3243:0C2E",
@@ -40202,7 +40202,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_SwapPicker",
+      "name": "__ReleaseSwapRange",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0CD5",
       "start_ea": "3243:0CD5",
@@ -40241,7 +40241,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_FindChainEnd",
+      "name": "__SwapChainEnd",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:0D04",
       "start_ea": "3243:0D04",
@@ -40631,7 +40631,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_Placeholder1",
+      "name": "__NearReturn",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:1256",
       "start_ea": "3243:1256",
@@ -40670,7 +40670,7 @@
       "is_default_color": true
     },
     {
-      "name": "_Ovr_Placeholder2",
+      "name": "__NullExit",
       "segment": "_OVRTEXT_",
       "entry_ea": "3243:1257",
       "start_ea": "3243:1257",

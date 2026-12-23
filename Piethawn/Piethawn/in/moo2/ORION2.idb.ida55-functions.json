@@ -1,6 +1,6 @@
 {
   "meta": {
-    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\OR2-20261218162403\\1-names\\ORION2.idb",
+    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\OR2-20261220084647\\1-names\\ORION2.idb",
     "input_file": "ORION2.LE",
     "input_file_path": "J:\\STU-DASM\\IDA55_MOO2131\\ORION2.LE",
     "input_md5": "0B88C97CDA0EEC4A3FC60EE99A307082",
@@ -11,7 +11,7 @@
     "default_color_hex": "FFFFFFFF",
     "segment_count": 2,
     "function_count": 5700,
-    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\OR2-20261218162403\\verify\\work\\ORION2-20261218163231\\ORION2.idb"
+    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\OR2-20261220084647\\verify\\work\\ORION2-20261220084847\\ORION2.idb"
   },
   "segments": [
     {
@@ -94019,7 +94019,7 @@
       "is_default_color": true
     },
     {
-      "name": "Print_Scanned_String_",
+      "name": "Print_Scanned_String___COLONY",
       "segment": "cseg01",
       "entry_ea": "cseg01:000BD727",
       "start_ea": "cseg01:000BD727",
@@ -172370,7 +172370,7 @@
       "is_default_color": true
     },
     {
-      "name": "mem_putc__0",
+      "name": "mem_putc___VSPRINTF",
       "segment": "cseg01",
       "entry_ea": "cseg01:0013C8DD",
       "start_ea": "cseg01:0013C8DD",
