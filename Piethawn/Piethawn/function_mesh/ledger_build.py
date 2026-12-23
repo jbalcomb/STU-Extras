@@ -760,6 +760,10 @@ def build_releases(refs) -> List[Dict]:
                     continue
                 add(rkey("MOM", exe, int(r["start_131"], 16)), rel, exe, h6(int(r["linear_start"], 16)),
                     r.get("match") or "address", r["status_vs_131"])
+            # what the release map left unplaced, placed by position, calls or stub target (run_release_gap_map.py)
+            for r in read_tsv(RELEASE_MAPS / f"{exe}.{rel}.gap-map.tsv"):
+                add(rkey("MOM", exe, int(r["start_131"], 16)), rel, exe, h6(int(r["linear_start"], 16)),
+                    r["how"], r["code"], r["similarity"])
     for r in demo_map(refs):
         if r.get("start_131") and r.get("program_131") in ("WIZARDS", "MAGIC"):
             add(rkey("MOM", r["program_131"], int(r["start_131"], 16)), "IDA55_MOMDEM", "MAGIC",
