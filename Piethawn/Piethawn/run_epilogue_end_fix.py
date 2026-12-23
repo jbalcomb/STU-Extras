@@ -193,6 +193,10 @@ def databases(registry: Dict, which: List[str]) -> List[Tuple]:
               "ORION2.EXE": "ORION2"}
     out = []
     for code in which:
+        if code in PORTS:                                   # asked for by name only, never by "releases"
+            idb, exe_path, dump, game, exe = PORTS[code]
+            out.append((code, Path(idb), Path(exe_path), Path(dump), game, exe, Path(idb).parent.name))
+            continue
         if code != "releases" and code in by_exe:
             e = registry["binaries"][code]
             g, x = by_exe[code]
@@ -212,6 +216,15 @@ def databases(registry: Dict, which: List[str]) -> List[Tuple]:
                         idb.parent.name))
     return out
 
+
+# Releases that are not Borland MZ EXEs (Star Lords: MS C, NE; Civizard: PS-X, MIPS): not in the registry, so the
+# mesh and the end fix never see them; run_ledger_apply_idb.py names them by code. (idb, exe, dump, game, exe)
+PORTS = {
+    "CMK": ("J:/STU_DASM/IDA55_CMK/WIZARDS.idb", "J:/STU_DASM/IDA55_CMK/WIZARDS.EXE",
+            "J:/STU_DASM/IDA55_CMK/WIZARDS.idb.ida55-functions.json", "MOM", "WIZARDS"),
+    "SLSTARLORD": ("J:/STU_DASM/IDA55_SL/STARLORD.idb", "J:/STU_DASM/IDA55_SL/STARLORD.EXE",
+                   "J:/STU_DASM/IDA55_SL/STARLORD.idb.ida55-functions.json", "MOO1", "STARLORD"),
+}
 
 RELEASE_FOLDERS = set(L.MOM_RELEASES + L.MOO1_RELEASES + L.MOO2_RELEASES) | {"IDA55_MOM131", "IDA55_MOMDEM",
                                                                               "IDA55_MOO1130_official"}

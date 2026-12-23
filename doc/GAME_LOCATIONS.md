@@ -152,7 +152,12 @@ first release has no `V11.LBX`, and its main menu shows no version (run in DOSBo
     from 1.3.
 
   The unnamed database is kept beside each as `<EXE>.fresh.idb`.
-- `J:\STU_DASM\IDA55_SL\`: IDBs of the Starlord programs.
+- `J:\STU_DASM\IDA55_SL\`: the six Starlord EXEs and Jim's hand-made IDBs (`STARLORD-hand`, `START-hand`,
+  `TEST-hand`, `VORTEX-hand`; no authority). `STARLORD.fresh.idb` and `VORTEX.fresh.idb` (2026-12-19, IDA55-Py
+  `create_idb.py --profile msc16ne`) are the name ledger's release `IDA55_SL`, kept unnamed; `STARLORD.idb` is the
+  fresh one with the ledger's names written in (2026-12-22). `<EXE>.moo1-map.tsv` is its pairing with MoO1 1.3 (Piethawn
+  `run_starlords_map.py`). Starlord is Microsoft C 6 in MS LINK's NE overlay format, so nothing byte-matches MoO1.
+  Source copy for working out its differences: `C:\STU\devel\starlords_1993`.
 - Rebuild repo: `C:\STU\devel\moo1_130` (and imustai `~/devel/moo1_130`), MoO1 1.3.
 
 ## Master of Orion II (MoO2)
@@ -248,8 +253,17 @@ A PlayStation game (SLPS-00618). The archived discs are in `J:\STU_J\STU-Games\C
 
 - `C:\STU_DASM\CMK\`: files from the disc; WIZARDS.EXE 1,368,064 (exe: RCS stamps from 1995-11/12, see above).
 - `J:\STU_DASM\Civizard - Majutsu no Keifu (Japan).zip`, `J:\claudeprojects\Civizard - Majutsu no Keifu (Japan).zip`.
-- RE repo: `J:\claudeprojects\civizard\{cmk,game,ref,toolchain}`. Hand-off package for the font project:
-  `J:\STU_WD\Civizard_handoff`.
+- RE repo: `J:\claudeprojects\civizard\{cmk,game,ref,toolchain}`, with its Ghidra project
+  (`cmk\re\ghidra_cmk\cmk.gpr`: WIZARDS.EXE and its 28 code overlays) and its MoM pairs
+  (`cmk\re\wizards_names_mom.tsv`). Hand-off package for the font project: `J:\STU_WD\Civizard_handoff`.
+- `J:\STU_DASM\IDA55_CMK\`: the name ledger's release `IDA55_CMK` (2026-12-19). `WIZARDS.EXE` (copy of the disc's),
+  `WIZARDS.fresh.idb` (IDA55-Py `create_idb.py --profile psx`: IDA's psx loader, Psy-Q signatures) and
+  `WIZARDS.idb`: the fresh database plus 84 functions at the Ghidra project's starts, IDA's wrong "does not return"
+  flags cleared and the functions they cut short extended to their epilogues (Piethawn `run_civizard_*.py`; the
+  steps before are kept as `WIZARDS-pre-ends.idb`, `WIZARDS-pre-noreturn.idb`), then the ledger's names
+  (2026-12-22; before that, `WIZARDS-pre-names-20261222.idb`). `WIZARDS.mom-map.tsv` joins the
+  Civizard repo's pairs to MoM 1.31 by address; `overlays.mom-pairs.tsv` lists the code overlays. The overlays have
+  no IDA databases yet.
 
 ## Compilers and tools
 

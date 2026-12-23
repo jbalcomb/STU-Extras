@@ -315,8 +315,18 @@ def remom(ctx: Ctx) -> List[Dict[str, str]]:
     return out
 
 
+def cmk_release(ctx: Ctx) -> List[Dict[str, str]]:
+    """Civizard (IDA55_CMK, the PlayStation port): its WIZARDS.idb, through releases.tsv."""
+    return release_idbs(ctx, "cmk_release", "IDA55_CMK")
+
+
+def sl_release(ctx: Ctx) -> List[Dict[str, str]]:
+    """Star Lords (IDA55_SL): its STARLORD / VORTEX databases, through releases.tsv."""
+    return release_idbs(ctx, "sl_release", "IDA55_SL")
+
+
 TARGETS = {"moo1_130": moo1_130, "mom_idb": mom_idb, "mom_releases": mom_releases, "moo1_idb": moo1_idb,
-           "moo1_releases": moo1_releases, "remom": remom}
+           "moo1_releases": moo1_releases, "cmk_release": cmk_release, "sl_release": sl_release, "remom": remom}
 
 
 def main(argv=None) -> int:
