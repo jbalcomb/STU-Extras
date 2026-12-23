@@ -550,6 +550,41 @@ def remom_ids_by_mesh_key() -> Dict[str, str]:
     return out
 
 
+def remom_tag_fallback(routines: List[Dict], pairs: List[Dict], names: List[Dict], log: List[str]) -> None:
+    """ReMoM ids the address join left out, joined by ReMoM's tag: 'WZD o151p01' is WIZARDS ovr151's 1st code
+    routine in address order. Joined only where the routine's ledger name is ReMoM's name (less a _MGC suffix);
+    a tag whose routine has another name, or none, is listed and left out (ReMoM may count around stubs or
+    empty routines differently)."""
+    from function_mesh.ledger_check import resolve
+    have = {norm_remom_id(r["remom_id"]) for r in routines if r.get("remom_id")}
+    by_seg = defaultdict(list)
+    for r in routines:
+        if r["game"] == "MOM" and r["kind"] == "code":
+            by_seg[(r["exe"], r["segment"])].append(r)
+    G, _members, best = resolve(routines, pairs, names)
+    for r in read_tsv(REMOM_FUNCTIONS):
+        rid = norm_remom_id(r["id"])
+        if not rid or not r["function"] or rid in have:
+            continue
+        prog, so, seg, p = re.match(r"^(WZD|MGC) ([so])(\d+)p(\d+)$", rid).groups()
+        exe = {"WZD": "WIZARDS", "MGC": "MAGIC"}[prog]
+        seg_rows = sorted(by_seg.get((exe, ("seg" if so == "s" else "ovr") + seg), []), key=lambda x: x["ref_addr"])
+        if not 0 < int(p) <= len(seg_rows):
+            log.append(f"remom tag {rid} {r['function']}: no such code routine")
+            continue
+        row = seg_rows[int(p) - 1]
+        n = best.get(G.find(row["routine"]))
+        ledger_name = n["name"] if n else ""
+        want = r["function"][:-4] if r["function"].endswith("_MGC") else r["function"]
+        if row["remom_id"] or ledger_name != want:
+            log.append(f"remom tag {rid} {r['function']}: not joined to {row['routine']} "
+                       f"({'has ' + row['remom_id'] if row['remom_id'] else 'ledger name ' + (ledger_name or 'none')})")
+            continue
+        row["remom_id"] = rid
+        have.add(rid)
+        log.append(f"remom tag {rid}: joined to {row['routine']} {ledger_name}")
+
+
 def mesh_keys() -> set:
     """Every mesh node key."""
     keys = set()
@@ -1353,6 +1388,7 @@ def main(argv=None) -> int:
     releases = build_releases(refs)
     pairs = build_pairs(refs, sym2, lib_keys, read_tsv(args.ledger / "pairs.tsv"), log)
     names = build_names(routines, lib, sym2, read_tsv(args.ledger / "names.tsv"), args.seed_tier3, log)
+    remom_tag_fallback(routines, pairs, names, log)
     n = {f: write_tsv(args.ledger / f, cols, rows) for f, cols, rows in (
         ("routines.tsv", ROUTINE_COLS, routines), ("releases.tsv", RELEASE_COLS, releases),
         ("pairs.tsv", PAIR_COLS, pairs), ("names.tsv", NAME_COLS, names))}
