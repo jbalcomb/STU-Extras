@@ -69,6 +69,7 @@ OUT = ROOT / "out" / "ledger-drift"
 # README "Apply step and drift check": where a target can't hold the ledger name, the form written there instead
 TARGET_FORMS = {"remom": {"PSTR": "ST_PSTR"},          # a winnt.h typedef
                 "idb": {"sub_ptr": "_sub_ptr"}}         # IDA refuses the sub_ dummy prefix
+REMOM_ONE_NAME = {"main": "MOM_main"}   # one C function for both programs; ReMoM's platform main holds "main" (Jim, 2026-12-23)
 DEMO = "IDA55_MOMDEM"     # and the demo's MAGIC: a name both programs' copies take gets 2 on the MAGIC one (demo_rendered)
 COLS = ["routine", "finding", "target_name", "ledger_name", "ledger_tier", "detail", "where"]
 
@@ -159,13 +160,28 @@ class Ctx:
         return render_name(n, self.by_key, self.moo2_count, self.lib_sources), n["tier"]
 
     def remom_rendered(self, k: str) -> tuple:
-        """ReMoM's form: a MAGIC routine in a group without WIZARDS, named like a WIZARDS group, gets _MGC; then
-        the ReMoM target forms (ST_PSTR)."""
+        """ReMoM's form (README "ReMoM's C: one namespace"): main is MOM_main for both programs; a MAGIC routine
+        named like a WIZARDS one gets _MGC when it is a C function of its own: in a group without WIZARDS, or in a
+        group whose WIZARDS routine ReMoM defines separately (their remom_ids are at different definitions; one
+        definition can carry both tags); then the ReMoM target forms (ST_PSTR)."""
         name, tier = self.rendered(k)
-        if name and self.by_key[k]["exe"] == "MAGIC" and name in self.wzd_names and not any(
-                self.by_key[m]["exe"] == "WIZARDS" for m in self.members[self.G.find(k)]):
-            name += "_MGC"
+        if name in REMOM_ONE_NAME:
+            return REMOM_ONE_NAME[name], tier
+        r = self.by_key[k]
+        if name and r["exe"] == "MAGIC" and name in self.wzd_names:
+            wzd = [m for m in self.members[self.G.find(k)] if self.by_key[m]["exe"] == "WIZARDS"]
+            here = self.remom_defs().get(norm_remom_id(r["remom_id"]))
+            if not wzd or (here and all(self.remom_defs().get(norm_remom_id(self.by_key[m]["remom_id"]),
+                                                               here) != here for m in wzd)):
+                name += "_MGC"
         return TARGET_FORMS["remom"].get(name, name), tier
+
+    def remom_defs(self) -> Dict[str, tuple]:
+        """remom_id -> (file, line) of the ReMoM definition carrying it (read once)."""
+        if not hasattr(self, "_remom_defs"):
+            self._remom_defs = ({norm_remom_id(r["id"]): (r["file"], r["line"]) for r in read_tsv(REMOM_FUNCTIONS)
+                                 if r["function"]} if REMOM_FUNCTIONS.is_file() else {})
+        return self._remom_defs
 
     def idb_rendered(self, k: str) -> tuple:
         """An IDB's form: the rendered name, then the IDB target forms (_sub_ptr)."""

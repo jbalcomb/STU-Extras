@@ -215,7 +215,20 @@ class DriftTests(unittest.TestCase):
 
     def test_one_group_across_both_exes_keeps_the_plain_name(self) -> None:
         c = self.ctx([("MOM.WIZARDS.010000", "MOM.MAGIC.010000")], [("MOM.WIZARDS.010000", "Foo")])
+        c._remom_defs = {"WZD s001p01": ("a.c", "1"), "MGC s001p01": ("a.c", "1")}     # one definition, both tags
         self.assertEqual(c.remom_rendered("MOM.MAGIC.010000")[0], "Foo")
+
+    def test_one_group_remom_defines_twice_takes_mgc_on_magic(self) -> None:
+        c = self.ctx([("MOM.WIZARDS.010000", "MOM.MAGIC.010000")], [("MOM.WIZARDS.010000", "Foo")])
+        c._remom_defs = {"WZD s001p01": ("a.c", "1"), "MGC s001p01": ("b.c", "9")}
+        self.assertEqual(c.remom_rendered("MOM.WIZARDS.010000")[0], "Foo")
+        self.assertEqual(c.remom_rendered("MOM.MAGIC.010000")[0], "Foo_MGC")
+
+    def test_remom_main_is_mom_main_in_both(self) -> None:
+        c = self.ctx([], [("MOM.WIZARDS.010000", "main"), ("MOM.MAGIC.010000", "main")])
+        self.assertEqual(c.remom_rendered("MOM.WIZARDS.010000")[0], "MOM_main")
+        self.assertEqual(c.remom_rendered("MOM.MAGIC.010000")[0], "MOM_main")
+        self.assertEqual(c.rendered("MOM.MAGIC.010000")[0], "main")
 
     def test_compare_findings(self) -> None:
         c = self.ctx([], [("MOM.WIZARDS.010000", "abort")])
