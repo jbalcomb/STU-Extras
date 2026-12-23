@@ -768,6 +768,9 @@ def build_releases(refs) -> List[Dict]:
         if r.get("start_131") and r.get("program_131") in ("WIZARDS", "MAGIC"):
             add(rkey("MOM", r["program_131"], int(r["start_131"], 16)), "IDA55_MOMDEM", "MAGIC",
                 h6(int(r["start"], 16)), r["how"], r["status"], r.get("similarity", ""))
+    for r in read_tsv(RELEASE_MAPS / "MAGIC.IDA55_MOMDEM.gap-map.tsv"):    # what the demo map left (run_release_gap_map)
+        add(rkey("MOM", r["program_131"], int(r["start_131"], 16)), "IDA55_MOMDEM", "MAGIC",
+            h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # MoO1: Part E address maps
     for exe in ("ORION", "STARMAP"):
         for rel in MOO1_RELEASES:

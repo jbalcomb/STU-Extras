@@ -37,7 +37,7 @@ MAPS = ROOT / "out" / "release-maps"
 DASM = Path(r"J:\STU_DASM")
 REF = "IDA55_MOM131"
 EARLY = ("IDA55_MOM100", "IDA55_MOM101", "IDA55_MOM110", "IDA55_MOM120", "IDA55_MOM130")
-COLS = ["linear_start", "size", "segment", "name", "start_131", "name_131", "how", "code", "similarity"]
+COLS = ["linear_start", "size", "segment", "name", "program_131", "start_131", "name_131", "how", "code", "similarity"]
 
 
 def load_dump(path: Path):
@@ -93,7 +93,8 @@ def similarity(a: bytes, b: bytes) -> float:
 
 
 def gap_map(release: str, exe: str) -> List[Dict[str, str]]:
-    rel_fns, rel_segs = load_dump(DASM / release / f"{exe}.idb.ida55-functions.json")
+    """A release's placements: its map's placed functions as anchors, 1.31 <exe> as the reference."""
+    rel_fns, _rel_segs = load_dump(DASM / release / f"{exe}.idb.ida55-functions.json")
     ref_fns, ref_segs = load_dump(DASM / REF / f"{exe}.idb.ida55-functions.json")
     placed: Dict[int, int] = {}                 # release start -> 1.31 start
     with (MAPS / f"{exe}.{release}.map.tsv").open(encoding="utf-8", newline="") as fh:
@@ -101,8 +102,57 @@ def gap_map(release: str, exe: str) -> List[Dict[str, str]]:
             if r.get("linear_start") and r.get("start_131") and r["status_vs_131"] not in ("new-in-release",
                                                                                             "not-found", ""):
                 placed[int(r["linear_start"], 16)] = int(r["start_131"], 16)
+    ref_stub = stub_targets(ref_fns)
+    new = match(rel_fns, ref_fns, [s for _a, _e, s in ref_segs if not s.startswith("stub")], placed,
+                calls(ref_fns, ref_stub), ref_stub)
+    return rows_out(new, rel_fns, ref_fns, lambda b: (exe, b))
+
+
+# the demo's reference is both 1.31 programs: MAGIC's starts are moved up by this, its segments named MAGIC:<seg>
+MAGIC_SHIFT = 0x1000000
+
+
+def demo_gap_map() -> List[Dict[str, str]]:
+    """The demo's placements (MAGIC.EXE holding code of both 1.31 programs): ledger_build.demo_map's placed rows
+    as anchors, 1.31 WIZARDS and MAGIC as one reference."""
+    from function_mesh.ledger_build import demo_map, load_refs
+    rel_fns, _rel_segs = load_dump(DASM / "IDA55_MOMDEM" / "MAGIC.idb.ida55-functions.json")
+    ref_fns, ref_calls, ref_stub, order = {}, {}, {}, []
+    for exe, shift in (("WIZARDS", 0), ("MAGIC", MAGIC_SHIFT)):
+        fns, segs = load_dump(DASM / REF / f"{exe}.idb.ida55-functions.json")
+        stubs = stub_targets(fns)
+        cl = calls(fns, stubs)
+        pre = "" if exe == "WIZARDS" else "MAGIC:"
+        for a, f in fns.items():
+            ref_fns[a + shift] = dict(f, a=a + shift, seg=pre + f["seg"])
+            ref_calls[a + shift] = [t + shift for t in cl[a]]
+        ref_stub.update({s + shift: t + shift for s, t in stubs.items()})
+        order += [pre + s for _a, _e, s in segs if not s.startswith("stub")] + [""]   # "": never adjacent across
+    placed = {int(r["start"], 16): int(r["start_131"], 16) + (MAGIC_SHIFT if r["program_131"] == "MAGIC" else 0)
+              for r in demo_map(load_refs()) if r.get("start_131") and r.get("program_131") in ("WIZARDS", "MAGIC")}
+    new = match(rel_fns, ref_fns, order, placed, ref_calls, ref_stub)
+    return rows_out(new, rel_fns, ref_fns,
+                    lambda b: ("MAGIC", b - MAGIC_SHIFT) if b >= MAGIC_SHIFT else ("WIZARDS", b))
+
+
+def rows_out(new, rel_fns, ref_fns, program_of) -> List[Dict[str, str]]:
+    out = []
+    for a in sorted(new):
+        b, how = new[a]
+        fa, fb = rel_fns[a], ref_fns[b]
+        sim = similarity(fa["bytes"], fb["bytes"])
+        prog, b131 = program_of(b)
+        out.append({"linear_start": f"{a:X}", "size": str(fa["size"]), "segment": fa["seg"], "name": fa["name"],
+                    "program_131": prog, "start_131": f"{b131:X}", "name_131": fb["name"], "how": how,
+                    "code": "same" if fa["bytes"] == fb["bytes"] else "changed", "similarity": f"{sim:.2f}"})
+    return out
+
+
+def match(rel_fns, ref_fns, ref_seg_order, placed, ref_calls, ref_stub) -> Dict[int, Tuple[int, str]]:
+    """Release start -> (reference start, how) for what placed (release start -> reference start; extended in
+    place) leaves out."""
     claimed = set(placed.values())
-    rel_stub, ref_stub = stub_targets(rel_fns), stub_targets(ref_fns)
+    rel_stub = stub_targets(rel_fns)
     ref_stub_of = {t: s for s, t in ref_stub.items()}
     by_seg = defaultdict(list)
     for a in sorted(rel_fns):
@@ -110,9 +160,8 @@ def gap_map(release: str, exe: str) -> List[Dict[str, str]]:
     ref_by_seg = defaultdict(list)
     for a in sorted(ref_fns):
         ref_by_seg[ref_fns[a]["seg"]].append(a)
+    rel_calls = calls(rel_fns, rel_stub)
     new: Dict[int, Tuple[int, str]] = {}
-    ref_seg_order = [s for _a, _e, s in ref_segs if not s.startswith("stub")]
-    rel_calls, ref_calls = calls(rel_fns, rel_stub), calls(ref_fns, ref_stub)
 
     def call_score(a, b):
         """(shared, jaccard) of a's calls, through what is placed, and b's calls."""
@@ -201,33 +250,26 @@ def gap_map(release: str, exe: str) -> List[Dict[str, str]]:
                 pair(s, ref_stub_of[placed[t]], "stub-target")
         if len(new) == before:
             break
-    out = []
-    for a in sorted(new):
-        b, how = new[a]
-        fa, fb = rel_fns[a], ref_fns[b]
-        sim = similarity(fa["bytes"], fb["bytes"])
-        out.append({"linear_start": f"{a:X}", "size": str(fa["size"]), "segment": fa["seg"], "name": fa["name"],
-                    "start_131": f"{b:X}", "name_131": fb["name"], "how": how,
-                    "code": "same" if fa["bytes"] == fb["bytes"] else "changed", "similarity": f"{sim:.2f}"})
-    return out
+    return new
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--releases", nargs="*", default=list(EARLY))
     ap.add_argument("--exes", nargs="*", default=["WIZARDS", "MAGIC"])
+    ap.add_argument("--demo", action="store_true", help="the demo (IDA55_MOMDEM MAGIC) as well")
     args = ap.parse_args(argv)
-    for exe in args.exes:
-        for rel in args.releases:
-            rows = gap_map(rel, exe)
-            with (MAPS / f"{exe}.{rel}.gap-map.tsv").open("w", encoding="utf-8", newline="") as fh:
-                w = csv.DictWriter(fh, COLS, delimiter="\t", lineterminator="\n")
-                w.writeheader()
-                w.writerows(rows)
-            hows = defaultdict(int)
-            for r in rows:
-                hows[r["how"]] += 1
-            print(f"{exe} {rel}: {len(rows)} placed {dict(hows)}")
+    jobs = [(exe, rel) for exe in args.exes for rel in args.releases] + ([("MAGIC", "IDA55_MOMDEM")] if args.demo else [])
+    for exe, rel in jobs:
+        rows = demo_gap_map() if rel == "IDA55_MOMDEM" else gap_map(rel, exe)
+        with (MAPS / f"{exe}.{rel}.gap-map.tsv").open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, COLS, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        hows = defaultdict(int)
+        for r in rows:
+            hows[r["how"]] += 1
+        print(f"{exe} {rel}: {len(rows)} placed {dict(hows)}")
     return 0
 
 
