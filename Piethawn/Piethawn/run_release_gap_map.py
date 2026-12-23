@@ -8,6 +8,10 @@ routine it is a copy of is left "not-found". This pairs them:
     the two anchors' 1.31 partners that this release has not claimed are as many as the run. Paired in order, each
     pair's sizes within a factor of 2. A run at a segment's start or end is anchored by the segment's edge, on the
     1.31 segment its placed functions map to.
+  - gap-calls: in a gap whose counts differ, a pair whose calls to placed routines agree (at least 2 shared, a
+    Jaccard of 0.5), each the other's one best, in order; refused when another unclaimed 1.31 routine of the gap
+    has the same callee set, a Jaccard within 0.1, or a byte similarity within 0.1 (twins: Clipped_Print_Far /
+    Print_Far).
   - stub-target: an overlay stub (a 5-byte jmp far) whose target is placed: the 1.31 stub of that target.
 
 Passes repeat until nothing new is placed (a stub placed gives no new anchor; a gap pair can).
@@ -117,6 +121,16 @@ def gap_map(release: str, exe: str) -> List[Dict[str, str]]:
         shared = len(x & y)
         return shared, shared / len(x | y) if x | y else 0.0
 
+    def twin(a, b, cands):
+        """Another candidate c could be a's partner as well as b: the same callee set as b, a Jaccard within 0.1 of
+        b's, or a byte similarity to a within 0.1 of b's. Left unplaced. The last is the one that catches 1.00's
+        Clipped_Print_Far: its calls are exactly 1.31 Print_Far's, but its bytes are as close to Print_Far,
+        Print_Centered_Far, Print_Right_Far and Clipped_Print_Far (44-byte wrappers, 0.82-0.86)."""
+        sb = similarity(rel_fns[a]["bytes"], ref_fns[b]["bytes"])
+        return any(set(ref_calls[c]) == set(ref_calls[b]) or call_score(a, b)[1] - call_score(a, c)[1] < 0.1
+                   or similarity(rel_fns[a]["bytes"], ref_fns[c]["bytes"]) >= sb - 0.1
+                   for c in cands if c != b)
+
     def unique_best(scored):
         """The one candidate with at least 2 shared calls and a Jaccard of 0.5 that scores above every other."""
         scored = sorted(scored, key=lambda s: s[0], reverse=True)
@@ -178,7 +192,7 @@ def gap_map(release: str, exe: str) -> List[Dict[str, str]]:
                 score = {(a, b): call_score(a, b) for a in run for b in cands}
                 best_a = {a: unique_best([(score[a, b], b) for b in cands]) for a in run}
                 best_b = {b: unique_best([(score[a, b], a) for a in run]) for b in cands}
-                good = [(a, b) for a, b in best_a.items() if b is not None and best_b[b] == a]
+                good = [(a, b) for a, b in best_a.items() if b is not None and best_b[b] == a and not twin(a, b, cands)]
                 if good and all(x[1] < y[1] for x, y in zip(good, good[1:])):
                     for a, b in good:
                         pair(a, b, "gap-calls")
