@@ -38,7 +38,7 @@ prove nothing.
 | `C:\STU_WD\` | Caster of Magic installs and scratch copies, DOSBox-X nightly, the GOG MoM community-patch files. A separate folder from `J:\STU_WD`. |
 | `C:\claudeprojects` | **Junction to `J:\claudeprojects`**: one folder, two paths. |
 | `C:\watcom` | Junction to `J:\claudeprojects\Watcom CPP 10.0a ISO\WATCOM_C10A\WATCOM`. |
-| `C:\STU\devel\` | Source repos (ReMoM, mom131-bridge, moo1_130, moo2_131, STU-Extras, ...). |
+| `C:\STU\devel\` | Source repos (ReMoM, mom131-bridge, moo1_130, starlords_1993, moo2_131, STU-Extras, ...). |
 | imustai `~/devel/` | The Linux "AI Workstation" on the tailnet (SSH as `imustai`): moo1_130, moo2_131, momime, ReMoM tests. |
 
 ## Master of Magic (MoM)
@@ -120,6 +120,8 @@ Other MoM material:
   `b3d04fca` and the cracked 1.3 STARMAP.EXE (sha256 `449d33a6…`, see the table).
 - *Function coverage* (Piethawn function mesh): `in/moo1/` dumps from the 1.30 IDBs, moo1_130's `MATCHED.TSV`, its
   MAPs (`in/moo1/rebuild.manifest.json`); the MoO1 <-> MoM byte matches (`re/orion_mom_match.tsv`).
+- *Star Lords binary rebuild* (`C:\STU\devel\starlords_1993`): started by Jim from moo1_130 (a clone at bfea7b3,
+  2026-12-16); Star Lords worked out as differences from the MoO1 1.3 rebuild. See Starlord below.
 - *ReMoO1* (`C:\STU\devel\ReMoO1`): behaviour reference = 1.3.
 - *Version history* (bugs fixed between releases): the first release, the 1993-10-08 patch, 1.2 and 1.3 EXEs below,
   with the 1.2 / 1.3 readmes.
@@ -155,9 +157,17 @@ first release has no `V11.LBX`, and its main menu shows no version (run in DOSBo
 - `J:\STU_DASM\IDA55_SL\`: the six Starlord EXEs and Jim's hand-made IDBs (`STARLORD-hand`, `START-hand`,
   `TEST-hand`, `VORTEX-hand`; no authority). `STARLORD.fresh.idb` and `VORTEX.fresh.idb` (2026-12-19, IDA55-Py
   `create_idb.py --profile msc16ne`) are the name ledger's release `IDA55_SL`, kept unnamed; `STARLORD.idb` is the
-  fresh one with the ledger's names written in (2026-12-22). `<EXE>.moo1-map.tsv` is its pairing with MoO1 1.3 (Piethawn
-  `run_starlords_map.py`). Starlord is Microsoft C 6 in MS LINK's NE overlay format, so nothing byte-matches MoO1.
-  Source copy for working out its differences: `C:\STU\devel\starlords_1993`.
+  fresh one with the ledger's names written in (2026-12-22); `VORTEX.idb` likewise (2026-12-23, when the description
+  cross-match first placed VORTEX routines). The databases before that apply are kept as `<EXE>-pre-xmatch-20261223.idb`, and before the held pairs' apply (the
+  same day) as `<EXE>-pre-heldread-20261223.idb`.
+  `<EXE>.moo1-map.tsv` is its pairing with MoO1 1.3 (Piethawn `run_starlords_map.py`); the description cross-match's
+  accepted pairs are Piethawn `out/release-maps/<EXE>.IDA55_SL.xmatch-map.tsv` (`run_sl_xmatch_map.py`). Starlord is Microsoft C 6 in MS LINK's NE overlay format, so nothing byte-matches MoO1.
+  `ghidra\` and `ghidra-export\<EXE>\` (2026-12-23, Piethawn `run_ghidra_decomp.py`): Ghidra projects and their
+  decompiled C for STARLORD and VORTEX, one function per IDA function start (`<EXE>.ghidra-map.tsv`).
+- Rebuild repo: `C:\STU\devel\starlords_1993`, Jim's binary rebuild of Star Lords, based on the MoO1 1.3 rebuild
+  (moo1_130 cloned at bfea7b3, 2026-12-16; its brief is `STARLORDS.txt`). Microsoft C 6.x and MS LINK, which aren't
+  installed (`J:\STU_WD\MSC\` has the kits); the first deliverable is a map of every Star Lords routine against MoO1
+  1.3. Game files it reads: `C:\STU_DASM\_SL` (read only).
 - Rebuild repo: `C:\STU\devel\moo1_130` (and imustai `~/devel/moo1_130`), MoO1 1.3.
 
 ## Master of Orion II (MoO2)
@@ -201,9 +211,9 @@ first release has no `V11.LBX`, and its main menu shows no version (run in DOSBo
     `IDA55_MOO2120`. It was made by running the 1.2 updater `moo2v12.exe` (RTPatch) in DOSBox-X over a copy of 1.1's
     ORION2.EXE and its BEAMS, FONTS and HELP LBXs. It has no ORION95.EXE, because 1.1 has none.
 - Rebuild repo: imustai `~/devel/moo2_131/moo2-source` (git; the working copy). Copies on this machine:
-  `C:\claudeprojects\masteroforion2\moo2-source` (= `J:\...`; a read-only git clone, refreshed 2026-12-02 to 8c13d5d:
-  the 763 tracked files incl. src/, tools/, trials/, ref/, analysis/ and re/current/ (Ghidra export); untracked
-  work/ and the Ghidra project are not copied; don't edit or commit there; refresh with
+  `C:\claudeprojects\masteroforion2\moo2-source` (= `J:\...`; a read-only git clone, refreshed 2026-12-23 to 344597f5:
+  the 1,550 tracked files incl. src/, tools/, trials/, ref/, analysis/, re/current/ (Ghidra export) and the tracked
+  part of work/; untracked work/ and the Ghidra project are not copied; don't edit or commit there; refresh with
   `git fetch imustai:devel/moo2_131/moo2-source main && git merge --ff-only FETCH_HEAD`) and `...\moo2` (an older
   copy with local Ghidra and build work). `C:\STU\devel\moo2_131\moo2-source` is a source-only package (commit
   dc08ffb). Piethawn's function mesh reads the clone (2026-12-02).

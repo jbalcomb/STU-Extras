@@ -90,6 +90,7 @@ OR2 with Ghidra (`J:\claudeprojects\masteroforion2\moo2\re\current\functions.tsv
 | ReMoM | `C:\STU\devel\ReMoM` | WIZARDS.EXE, MAGIC.EXE (MoM 1.31) | modern C | `// WZD o076p01` markers (no byte match) |
 | MoM 1.31 recreation | `C:\STU\devel\mom131-bridge` (pinned; `mom131-source-map` is the upstream) | WIZARDS.EXE, MAGIC.EXE | Borland C++ 3.1, TLINK | `.MAP` publics, MODULES.TSV, byte match |
 | MoO1 1.30 recreation | `C:\STU\devel\moo1_130` | ORION.EXE, STARMAP.EXE | Borland | `src/MATCHED.TSV`, `re/seg_ends_*.tsv`, byte match |
+| Star Lords recreation (started 2026-12-16, from moo1_130 bfea7b3) | `C:\STU\devel\starlords_1993` | STARLORD.EXE, VORTEX.EXE (also START, TEST, FILES, SETUP) | Microsoft C 6.x, MS LINK (not installed) | none yet: its first deliverable is a routine map against MoO1 1.3 |
 | MoO2 1.31 recreation (DOS) | `C:\STU\devel\moo2_131\moo2-source`: a source-only package of Chris's repo at commit dc08ffb (README_PACKAGE.txt); no `work/`, no `re/`, no git | ORION2.EXE (LE, DOS/4GW) | Watcom 10.0a / 10.6, WLINK | 8,598 debug-symbol names, 15,271 line entries, byte match |
 
 IDA databases (all IDA 5.5): `C:\STU_DASM\IDA55_MOM131\{WIZARDS,MAGIC}.idb`,

@@ -11,8 +11,9 @@ Make the names agree across the three places that hold them:
 - ReMoM C sources (`C:\STU\devel\ReMoM\MoM`, `\MoX`) and the TODO list generated from them
 
 and carry them to every other database we keep: every MoM release and the demo (Part D), every MoO1 release (Part
-E) and every MoO2 release (Part F). All of these are our IDA databases. The two rebuild projects, moo1_130 and
-moo2-source, don't use IDA and aren't renamed from here; their names are mapped (see "Project name maps").
+E) and every MoO2 release (Part F). All of these are our IDA databases. The rebuild projects, moo1_130,
+starlords_1993 (Star Lords, started 2026-12-16 from moo1_130) and moo2-source, don't use IDA and aren't renamed from
+here; their names are mapped (see "Project name maps").
 
 The name sync is its own process. It is a **preprocess for the name mapping** described in
 [NAME_SNAPSHOT_PIPELINE.md](NAME_SNAPSHOT_PIPELINE.md): the "current IDA" and "current C" name snapshots
@@ -616,7 +617,12 @@ built Nov 21 1996, with its debug info intact. `J:\STU_DASM\IDA55_MOO2120\ORION2
 c:/python314/python.exe -B .\run_moo2_versions.py                      # every version; --version ..., --redo, --no-swap
 ```
 
-### Project name maps (moo1_130, moo2-source)
+### Project name maps (moo1_130, moo2-source; starlords_1993 later)
+
+starlords_1993 has no map yet: until it has Star Lords source that builds to STARLORD.EXE, the mesh has no `match`
+edges for it. Its inputs from here are the ledger's `IDA55_SL` rows (`run_starlords_map.py`) and the Ghidra export
+(`J:\STU_DASM\IDA55_SL\ghidra-export\`, `run_ghidra_decomp.py`).
+
 
 The rebuild projects keep their own names until they are finished and frozen; then copies of them can take ours
 (or ours theirs). Until then `run_project_name_maps.py` maps them. It writes
