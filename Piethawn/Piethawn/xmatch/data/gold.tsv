@@ -1,0 +1,411 @@
+# Cross-game ANSWER KEY - built up as we go (Chris, 2026-11-16: "we'll have to build that up as we go").
+# verdict: SAME = same job (one-to-one; naming / porting fixes); RELATED = same area / partial overlap; NOT = looks alike, is not.
+# source: binary-<how> = tools/mom_xmatch.py code similarity; HAND = Chris / read; LLM = llama.cpp judge (needs HAND confirm).
+game_a	name_a	game_b	name_b	verdict	source	note
+moo1	Heap_Alloc_LBX_Header	mom	Heap_Alloc_LBX_Header	SAME	binary-position 1.00 (ORION 147a:017b)	MoO1 name carried from MoM: name words leak
+moo1	Heap_Mark	mom	Heap_Mark	SAME	binary-position 1.00 (ORION 147a:020f)	MoO1 name carried from MoM: name words leak
+moo1	Heap_Release	mom	Heap_Release	SAME	binary-position 1.00 (ORION 147a:023d)	MoO1 name carried from MoM: name words leak
+moo1	LBX_Load_Core	mom	LBX_Load_Core	SAME	binary-fuzzy 0.96 (ORION 14e5:011d)	MoO1 name carried from MoM: name words leak
+moo1	LBX_Load_Records_Core	mom	LBX_Load_Records_Core	SAME	binary-fuzzy 0.96 (ORION 14e5:04ec)	MoO1 name carried from MoM: name words leak
+moo1	LBX_Load_Records_Near	mom	LBX_Load_Records_Near	SAME	binary-fuzzy 0.95 (ORION 14e5:0954)	MoO1 name carried from MoM: name words leak
+moo1	LBX_Entry_Locate	mom	LBX_Entry_Locate	SAME	binary-fuzzy 0.92 (ORION 14e5:0c3b)	MoO1 name carried from MoM: name words leak
+moo1	LBX_Error	mom	LBX_Error	SAME	binary-fuzzy 0.95 (ORION 14e5:0e0d)	MoO1 name carried from MoM: name words leak
+moo1	DOS_File_Write_Far	mom	DOS_File_Write_Far	SAME	binary-position 1.00 (ORION 15e2:00b1)	MoO1 name carried from MoM: name words leak
+moo1	EMS_Startup	mom	EMS_Startup	SAME	binary-fuzzy 0.89 (ORION 161a:000a)	MoO1 name carried from MoM: name words leak
+moo1	EMS_LBX_Load_Entry	mom	EMS_LBX_Load_Entry	SAME	binary-fuzzy 0.99 (ORION 161a:083f)	MoO1 name carried from MoM: name words leak
+moo1	EMS_Is_Available	mom	EMS_Is_Available	SAME	binary-position 1.00 (ORION 161a:12da)	MoO1 name carried from MoM: name words leak
+moo1	EMS_Backup_Save	mom	EMS_Backup_Save	SAME	binary-position 1.00 (ORION 161a:1521)	MoO1 name carried from MoM: name words leak
+moo1	EMS_Backup_Restore	mom	EMS_Backup_Restore	SAME	binary-position 0.97 (ORION 161a:1543)	MoO1 name carried from MoM: name words leak
+moo1	EMS_Backup_Save_Buf	mom	EMS_Backup_Save_Buf	SAME	binary-position 1.00 (ORION 161a:1565)	MoO1 name carried from MoM: name words leak
+moo1	EMS_Backup_Restore_Buf	mom	EMS_Backup_Restore_Buf	SAME	binary-position 1.00 (ORION 161a:1590)	MoO1 name carried from MoM: name words leak
+moo1	Font_And_Palette_Init	mom	Font_And_Palette_Init	SAME	binary-fuzzy 0.99 (ORION 1775:0102)	MoO1 name carried from MoM: name words leak
+moo1	Fill_Box_Styled	mom	Fill_Box_Styled	SAME	binary-position 0.84 (ORION 1775:0812)	MoO1 name carried from MoM: name words leak
+moo1	Font_Select_Shadow	mom	Font_Select_Shadow	SAME	binary-position 1.00 (ORION 188b:0007)	MoO1 name carried from MoM: name words leak
+moo1	Font_Select_Shadow_UL	mom	Font_Select_Shadow_UL	SAME	binary-position 1.00 (ORION 188b:0034)	MoO1 name carried from MoM: name words leak
+moo1	Font_Select_Shadow_Wide	mom	Font_Select_Shadow_Wide	SAME	binary-position 1.00 (ORION 188b:0061)	MoO1 name carried from MoM: name words leak
+moo1	Font_Select_Outline	mom	Font_Select_Outline	SAME	binary-position 1.00 (ORION 188b:008e)	MoO1 name carried from MoM: name words leak
+moo1	Font_Select_Outline_Shadow	mom	Font_Select_Outline_Shadow	SAME	binary-position 1.00 (ORION 188b:00bb)	MoO1 name carried from MoM: name words leak
+moo1	Set_Text_Shadow_Color	mom	Set_Text_Shadow_Color	SAME	binary-position 1.00 (ORION 188b:00e8)	MoO1 name carried from MoM: name words leak
+moo1	Set_Space_Width	mom	Set_Space_Width	SAME	binary-position 1.00 (ORION 188b:011b)	MoO1 name carried from MoM: name words leak
+moo1	Set_Text_Char_Gap	mom	Set_Text_Char_Gap	SAME	binary-position 1.00 (ORION 188b:0133)	MoO1 name carried from MoM: name words leak
+moo1	Font_Set_Shade_Table	mom	Font_Set_Shade_Table	SAME	binary-position 0.82 (ORION 188b:014b)	MoO1 name carried from MoM: name words leak
+moo1	Font_Select_Palette	mom	Font_Select_Palette	SAME	binary-fuzzy 0.87 (ORION 188b:0178)	MoO1 name carried from MoM: name words leak
+moo1	Print_Far_Text	mom	Print_Far_Text	SAME	binary-position 1.00 (ORION 188b:01be)	MoO1 name carried from MoM: name words leak
+moo1	Print_Far_Text_Centered	mom	Print_Far_Text_Centered	SAME	binary-position 1.00 (ORION 188b:01ea)	MoO1 name carried from MoM: name words leak
+moo1	Print_Far_Text_Right	mom	Print_Far_Text_Right	SAME	binary-position 1.00 (ORION 188b:0216)	MoO1 name carried from MoM: name words leak
+moo1	Print_Far_Text_Clipped	mom	Print_Far_Text_Clipped	SAME	binary-position 1.00 (ORION 188b:0242)	MoO1 name carried from MoM: name words leak
+moo1	Print_Far_Text_Clipped_Centered	mom	Print_Far_Text_Clipped_Centered	SAME	binary-position 1.00 (ORION 188b:026e)	MoO1 name carried from MoM: name words leak
+moo1	Print_Far_Text_Clipped_Right	mom	Print_Far_Text_Clipped_Right	SAME	binary-position 1.00 (ORION 188b:029a)	MoO1 name carried from MoM: name words leak
+moo1	Print_Number	mom	Print_Number	SAME	binary-position 1.00 (ORION 188b:02c6)	MoO1 name carried from MoM: name words leak
+moo1	Print_Long	mom	Print_Long	SAME	binary-position 1.00 (ORION 188b:02fd)	MoO1 name carried from MoM: name words leak
+moo1	Print_Number_Right	mom	Print_Number_Right	SAME	binary-position 1.00 (ORION 188b:03a7)	MoO1 name carried from MoM: name words leak
+moo1	Print_Number_Clipped	mom	Print_Number_Clipped	SAME	binary-position 1.00 (ORION 188b:0416)	MoO1 name carried from MoM: name words leak
+moo1	Print_Long_Clipped	mom	Print_Long_Clipped	SAME	binary-position 1.00 (ORION 188b:044d)	MoO1 name carried from MoM: name words leak
+moo1	Print_Text_Clipped_Right	mom	Print_Text_Clipped_Right	SAME	binary-position 1.00 (ORION 188b:0487)	MoO1 name carried from MoM: name words leak
+moo1	Print_Text_Clipped_Centered	mom	Print_Text_Clipped_Centered	SAME	binary-position 1.00 (ORION 188b:04bc)	MoO1 name carried from MoM: name words leak
+moo1	Print_Number_Clipped_Right	mom	Print_Number_Clipped_Right	SAME	binary-position 1.00 (ORION 188b:04f7)	MoO1 name carried from MoM: name words leak
+moo1	Print_Long_Clipped_Right	mom	Print_Long_Clipped_Right	SAME	binary-position 1.00 (ORION 188b:052d)	MoO1 name carried from MoM: name words leak
+moo1	Print_Text_Styled	mom	Print_Text_Styled	SAME	binary-position 1.00 (ORION 188b:05a1)	MoO1 name carried from MoM: name words leak
+moo1	Text_Toggle_Highlight	mom	Text_Toggle_Highlight	SAME	binary-position 1.00 (ORION 188b:0923)	MoO1 name carried from MoM: name words leak
+moo1	Text_Toggle_Color2	mom	Text_Toggle_Color2	SAME	binary-position 1.00 (ORION 188b:094a)	MoO1 name carried from MoM: name words leak
+moo1	Print_String_Clipped	mom	Print_String_Clipped	SAME	binary-fuzzy 0.90 (ORION 188b:0dd6)	MoO1 name carried from MoM: name words leak
+moo1	Paragraph_Height	mom	Paragraph_Height	SAME	binary-fuzzy 0.95 (ORION 1a2c:0966)	MoO1 name carried from MoM: name words leak
+moo1	Paragraph_Add_Exclusion	mom	Paragraph_Add_Exclusion	SAME	binary-position 1.00 (ORION 1a2c:0af2)	MoO1 name carried from MoM: name words leak
+moo1	Paragraph_Print_To_Pic	mom	Paragraph_Print_To_Pic	SAME	binary-fuzzy 0.94 (ORION 1a2c:0c3c)	MoO1 name carried from MoM: name words leak
+moo1	Palette_Load	mom	Palette_Load	SAME	binary-fuzzy 0.92 (ORION 1b0d:0006)	MoO1 name carried from MoM: name words leak
+moo1	Str_To_Upper	mom	Str_To_Upper	SAME	binary-position 1.00 (ORION 1b9f:0167)	MoO1 name carried from MoM: name words leak
+moo1	Str_To_Lower	mom	Str_To_Lower	SAME	binary-position 1.00 (ORION 1b9f:019d)	MoO1 name carried from MoM: name words leak
+moo1	Map_Distance	mom	Map_Distance	SAME	binary-fuzzy 0.98 (ORION 1c36:0152)	MoO1 name carried from MoM: name words leak
+moo1	Map_Line_Path	mom	Map_Line_Path	SAME	binary-position 0.81 (ORION 1c36:0334)	MoO1 name carried from MoM: name words leak
+moo1	Release_Version	mom	Release_Version	SAME	binary-position 1.00 (ORION 1c87:049d)	MoO1 name carried from MoM: name words leak
+moo1	Transition_Wipe_Left	mom	Transition_Wipe_Left	SAME	binary-fuzzy 0.93 (ORION 1d86:000b)	MoO1 name carried from MoM: name words leak
+moo1	Transition_Interlace_Push	mom	Transition_Interlace_Push	SAME	binary-position 0.98 (ORION 1d86:019b)	MoO1 name carried from MoM: name words leak
+moo1	Transition_Push_Left	mom	Transition_Push_Left	SAME	binary-position 1.00 (ORION 1d86:025b)	MoO1 name carried from MoM: name words leak
+moo1	Transition_Push_Right	mom	Transition_Push_Right	SAME	binary-position 1.00 (ORION 1d86:028b)	MoO1 name carried from MoM: name words leak
+moo1	Pic_Get_Frame	mom	Pic_Get_Frame	SAME	binary-position 1.00 (ORION 1e49:07c8)	MoO1 name carried from MoM: name words leak
+moo1	Pic_Frame_Count	mom	Pic_Frame_Count	SAME	binary-position 1.00 (ORION 1e49:07dd)	MoO1 name carried from MoM: name words leak
+moo1	Pic_Draw_Into_Pic	mom	Pic_Draw_Into_Pic	SAME	binary-position 1.00 (ORION 1e49:1e57)	MoO1 name carried from MoM: name words leak
+moo1	Pic_Cut_To_Mask	mom	Pic_Cut_To_Mask	SAME	binary-position 1.00 (ORION 1e49:1fbf)	MoO1 name carried from MoM: name words leak
+moo1	Anim_EMS_Next_Frame	mom	Anim_EMS_Next_Frame	SAME	binary-fuzzy 0.99 (ORION 1e49:2508)	MoO1 name carried from MoM: name words leak
+moo1	Anim_Set_Frame	mom	Anim_Set_Frame	SAME	binary-position 1.00 (ORION 1e49:27ff)	MoO1 name carried from MoM: name words leak
+moo1	Pic_Full_Frames_Flag	mom	Pic_Full_Frames_Flag	SAME	binary-fuzzy 0.92 (ORION 1e49:2817)	MoO1 name carried from MoM: name words leak
+moo1	UI_Handle_Nav_Key	mom	UI_Handle_Nav_Key	SAME	binary-fuzzy 0.90 (ORION 235e:0db2)	MoO1 name carried from MoM: name words leak
+moo1	UI_Flush_Input	mom	UI_Flush_Input	SAME	binary-fuzzy 0.95 (ORION 235e:225d)	MoO1 name carried from MoM: name words leak
+moo1	UI_Set_Press_Offset	mom	UI_Set_Press_Offset	SAME	binary-position 1.00 (ORION 235e:390b)	MoO1 name carried from MoM: name words leak
+moo1	UI_Add_Toggle_Button	mom	UI_Add_Toggle_Button	SAME	binary-position 1.00 (ORION 235e:3ae5)	MoO1 name carried from MoM: name words leak
+moo1	UI_Add_Grid_Control	mom	UI_Add_Grid_Control	SAME	binary-fuzzy 0.99 (ORION 235e:40b4)	MoO1 name carried from MoM: name words leak
+moo1	UI_List_Hit_Disable	mom	UI_List_Hit_Disable	SAME	binary-position 1.00 (ORION 235e:5642)	MoO1 name carried from MoM: name words leak
+moo1	UI_Draw_Control	mom	UI_Draw_Control	SAME	binary-fuzzy 0.95 (ORION 235e:69df)	MoO1 name carried from MoM: name words leak
+moo1	UI_Set_List_Title_Help	mom	UI_Set_List_Title_Help	SAME	binary-position 1.00 (ORION 235e:7af3)	MoO1 name carried from MoM: name words leak
+moo1	UI_Clear_List_Title_Help	mom	UI_Clear_List_Title_Help	SAME	binary-position 1.00 (ORION 235e:7afe)	MoO1 name carried from MoM: name words leak
+moo1	UI_Enable_Redraw_Fn	mom	UI_Enable_Redraw_Fn	SAME	binary-position 1.00 (ORION 235e:7b44)	MoO1 name carried from MoM: name words leak
+moo1	Music_Release_Sequence	mom	Music_Release_Sequence	SAME	binary-fuzzy 0.93 (ORION 2d37:0be9)	MoO1 name carried from MoM: name words leak
+moo1	Paragraph_Restore_Spaces	mom	Paragraph_Restore_Spaces	SAME	binary-fuzzy 0.95 (ORION 3981:17ff)	MoO1 name carried from MoM: name words leak
+moo1	Screen_Clear_Both_Pages	mom	Screen_Clear_Both_Pages	SAME	binary-fuzzy 0.85 (ORION 3cf2:046f)	MoO1 name carried from MoM: name words leak
+moo1	Wait_30_Ticks	mom	Wait_30_Ticks	SAME	binary-fuzzy 1.00 (STARMAP 1320:146c)	MoO1 name carried from MoM: name words leak
+moo1	Text_Buffer_Load_Far	mom	Text_Buffer_Load_Far	SAME	binary-fuzzy 0.96 (STARMAP 2b41:106c)	MoO1 name carried from MoM: name words leak
+moo1	Pic_Set_Remap_Flag	mom	Pic_Set_Remap_Flag	SAME	binary-fuzzy 1.00 (STARMAP 3100:289c)	MoO1 name carried from MoM: name words leak
+moo1	UI_Suspend_Redraw_Fn	mom	UI_Suspend_Redraw_Fn	SAME	binary-position 1.00 (STARMAP 3615:7b2f)	MoO1 name carried from MoM: name words leak
+moo1	Heap_Alloc_Back	mom	Heap_Alloc_Back	SAME	binary-fuzzy 0.92 (STARMAP 5aee:0bc9)	MoO1 name carried from MoM: name words leak
+moo1	Diplo_Interests_Minus10	mom	Diplo_Interests_Minus10	SAME	binary-fuzzy 0.89 (STARMAP 7049:2697)	MoO1 name carried from MoM: name words leak
+moo1	Diplo_Break_Conflicting_Allies	mom	Diplo_Break_Conflicting_Allies	SAME	binary-fuzzy 0.86 (STARMAP 7049:3b01)	MoO1 name carried from MoM: name words leak
+moo1	Diplo_Propose_Treaty	mom	Diplo_Propose_Treaty	SAME	binary-fuzzy 0.86 (STARMAP 7049:3efe)	MoO1 name carried from MoM: name words leak
+moo1	Diplo_Min_Interest	mom	Diplo_Min_Interest	SAME	binary-fuzzy 0.89 (STARMAP 7049:4a79)	MoO1 name carried from MoM: name words leak
+mom	AI_Wizard_Choose_Production	moo2	Player_Colony_Autobuild	SAME	REMOM-MOO2	ReMoM AIBUILD.c o157p02 Player_Colony_Autobuild_CP (MoO2 AIBUILD; 1:000c2783 D:\MOX\OTHERS\AIBUILD.C)
+mom	AI_Neutral_Choose_Production	moo2	Player_Colony_Autobuild	SAME	REMOM-MOO2	ReMoM AIBUILD.c o157p03 Player_Colony_Autobuild_NP (MoO2 AIBUILD; 1:000c2783 D:\MOX\OTHERS\AIBUILD.C)
+mom	AI_City_Maybe_Buy	moo2	Colony_Buy_Outright	SAME	REMOM-MOO2	ReMoM AIBUILD.c o157p04 AI_Player_City_Buy_Production (MoO2 COLCALC; 1:000d109d D:\MOX\OTHERS\COLCALC.C)
+mom	Vizier_Choose_Production	moo2	Player_Colony_Autobuild	SAME	REMOM-MOO2	ReMoM AIBUILD.c o157p05 Player_Colony_Autobuild_HP (MoO2 AIBUILD; 1:000c2783 D:\MOX\OTHERS\AIBUILD.C)
+mom	AI_Neutral_Stack_Orders	moo2	Move_NPCs	SAME	REMOM-MOO2	ReMoM AIDATA.c o164p04 NPC_Destinations (MoO2 AIMOVE; NOT IN ORION2.EXE symbols)
+mom	Wizard_Free_Hero_Slot	moo2	Hero_Slot_Open	SAME	REMOM-MOO2	ReMoM CITYCALC.c o120p21 Hero_Slot_Open (MoO2 OFFICER; 1:000877f9 D:\MOX\OTHERS\OFFICER.C)
+mom	Unit_Calc_Level	moo2	Calc_Ship_Level	SAME	REMOM-MOO2	ReMoM CITYCALC.c o120p23 Calc_Unit_Level (MoO2 ERICNET; 1:000047e7 L:\MOX\ERICNET.C)
+mom	City_Production_Cost	moo2	Colony_Current_Product_Cost	SAME	REMOM-MOO2	ReMoM CITYCALC.c o142p16 City_Current_Product_Cost (MoO2 COLCALC; 1:000d0f95 D:\MOX\OTHERS\COLCALC.C)
+mom	Outposts_Grow	moo2	Apply_Colony_Pop_Growth	SAME	REMOM-MOO2	ReMoM CITYCALC.c o142p21 All_Outpost_Population_Growth (MoO2 COLCALC; NOT IN ORION2.EXE symbols)
+mom	Wizard_Update_Power_Stats	moo2	Record_History	SAME	REMOM-MOO2	ReMoM CITYCALC.c o142p22 Record_History (MoO2 BILL; 1:000f208a D:\MOX\BILL.C)
+mom	Cityscape_Layout	moo2	Make_Bldg_Array_For_Colony	SAME	REMOM-MOO2	ReMoM CITYSCAP.c o144p09 Cityscape_Make_Buildings_Array (MoO2 COLDRAW; 1:000ac30b D:\MOX\OTHERS\COLONY.C)
+mom	Battle_Unit_Init	moo2	Load_Combat_Ship	SAME	REMOM-MOO2	ReMoM COMBINIT.c o116p06 Load_Battle_Unit (MoO2 COMBINIT; 1:0003954a D:\MOX\OTHERS\COMBINIT.C)
+mom	CityList_Add_Controls	moo2	Add_Fields	SAME	REMOM-MOO2	ReMoM CityList.c o65p07 CityList_Add_List_Fields (MoO2 COLSUM; NOT IN ORION2.EXE symbols)
+mom	CityScr_Add_Controls	moo2	Add_Move_Colonist_Job_Field_For	SAME	REMOM-MOO2	ReMoM CityScr.c o54p04 City_Screen_Add_Fields__WIP (MoO2 COLONY; NOT IN ORION2.EXE symbols)
+mom	CityScr_Add_Cityscape_Hotspots	moo2	N_Bldgs	SAME	REMOM-MOO2	ReMoM CityScr.c o54p05 Cityscape_Add_Fields (MoO2 COLONY; 1:000aa96d D:\MOX\OTHERS\COLONY.C)
+mom	Dialog_Name_Starting_City	moo2	Change_Home_Star_Name_Popup	SAME	REMOM-MOO2	ReMoM CityScr.c o54p09 Change_Home_City_Name_Popup (MoO2 NAMESTAR; 1:000822a2 D:\MOX\OTHERS\NAMESTAR.C)
+mom	CityScr_Load_Minimap_And_Product	moo2	Allocate_First_Block	SAME	REMOM-MOO2	ReMoM CityScr.c o54p14 City_Screen_Allocate_First_Block (MoO2 MAINSCR; 1:00100cee F:\WLIBS\allocate\allocate.c)
+mom	Building_Pic_Opaque_Bounds	moo2	Get_Ship_Anim_Dimensions	SAME	REMOM-MOO2	ReMoM CityScr.c o54p15 Draw_Building_Picture_To_Bitmap (MoO2 CMBTDRW1; 1:00023156 D:\MOX\OTHERS\CMBTDRW1.C)
+mom	CityScr_Update_Buy_Disabled	moo2	Colony_Can_Buy_Product_0	SAME	REMOM-MOO2	ReMoM CityScr.c o54p16 City_Can_Buy_Product (MoO2 COLONY; 1:000aefa8 D:\MOX\OTHERS\COLONY.C)
+mom	City_Try_Remove_Building	moo2	Remove_Building	SAME	REMOM-MOO2	ReMoM City_ovr55.c o55p12 City_Remove_Building (MoO2 ERICNET; 1:000045ea L:\MOX\ERICNET.C)
+mom	Building_Sell_Price	moo2	Building_Worth	SAME	REMOM-MOO2	ReMoM City_ovr55.c o55p18 f (MoO2 MAINTAIN; NOT IN ORION2.EXE symbols)
+mom	City_Buy_Price	moo2	Colony_Cost_To_Buy_Product	SAME	REMOM-MOO2	ReMoM City_ovr55.c o55p21 City_Cost_To_Buy_Product (MoO2 COLCALC; 1:000d1085 D:\MOX\OTHERS\COLCALC.C)
+mom	CityScr_Add_Citizen_Controls	moo2	Add_Move_Colonist_Job_Field_For	SAME	REMOM-MOO2	ReMoM City_ovr55.c o55p31 City_Screen_Add_Fields_Population_Row (MoO2 COLONY; NOT IN ORION2.EXE symbols)
+mom	Combat_Main	moo2	Tactical_Combat	SAME	REMOM-MOO2	ReMoM Combat.c o90p01 Combat_Screen (MoO2 COMBINIT; 1:00037939 D:\MOX\OTHERS\COMBINIT.C)
+mom	Combat_Update_Mouse_Cursor	moo2	Assign_Mouse_Images	SAME	REMOM-MOO2	ReMoM Combat.c o98p10 Assign_Mouse_Images (MoO2 COMBAT1; 1:00036f42 D:\MOX\OTHERS\COMBAT1.C)
+mom	Combat_Load_Armies	moo2	Deploy_Ships	SAME	REMOM-MOO2	ReMoM Combat.c o98p16 Prepare_All_Battle_Units (MoO2 COMBINIT; 1:00039043 D:\MOX\OTHERS\COMBINIT.C)
+mom	Combat_Draw_Screen	moo2	Draw_Main_Combat_Screen	SAME	REMOM-MOO2	ReMoM Combat.c o99p01 Combat_Screen_Draw (MoO2 CMBTDRW1; 1:0001f4ee D:\MOX\OTHERS\CMBTDRW1.C)
+mom	Combat_Draw_Buttons	moo2	Add_Tactical_Combat_Fields	SAME	REMOM-MOO2	ReMoM Combat.c o99p03 Tactical_Combat_Draw_Buttons (MoO2 COMBAT1; 1:000365d0 D:\MOX\OTHERS\COMBAT1.C)
+mom	Combat_Check_Winner	moo2	Check_For_Winner	SAME	REMOM-MOO2	ReMoM Combat.c o105p01 Check_For_Winner (MoO2 COMBAT1; 1:0003545b D:\MOX\OTHERS\COMBAT1.C)
+mom	Combat_Alloc_Tables	moo2	Strategic_Combat	SAME	REMOM-MOO2	ReMoM Combat.c o110p01 Strategic_Combat_Allocate (MoO2 COMBAT; 1:00030148 D:\MOX\OTHERS\COMBAT.C)
+mom	Combat_End	moo2	End_Of_Combat	SAME	REMOM-MOO2	ReMoM Combat.c o123p01 End_Of_Combat (MoO2 COMBINIT; 1:0003b184 D:\MOX\OTHERS\COMBINIT.C)
+mom	Diplo_Main_Menu	moo2	Get_Main_Diplomacy_Choices	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o84p05 Get_Main_Diplomacy_Choices (MoO2 DIP-SCRN; 1:0000758c D:\MOX\DIP-SCRN.C)
+mom	Diplo_Show_Reply	moo2	Diplomacy_Display_Response	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o84p08 Diplomacy_Display_Response (MoO2 DIP-SCRN; 1:00009919 D:\MOX\DIP-SCRN.C)
+mom	Diplo_Play_Mood_Music	moo2	Start_Diplomacy_Music	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o84p12 Start_Diplomacy_Music (MoO2 DIP-SCRN; 1:0000d0d5 D:\MOX\DIP-SCRN.C)
+mom	Diplo_Portrait_Fade_In	moo2	Diplomacy_Fade_In	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o84p17 Diplomacy_Screen_Fade_In (MoO2 DIP-SCRN; 1:00007c07 D:\MOX\DIP-SCRN.C)
+mom	Diplo_Relation_Drift	moo2	Diplomacy_Growth	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p02 Diplomacy_Growth (MoO2 DIPLOMAC; 1:0003dd6b D:\MOX\DIPLOMAC.C)
+mom	Diplo_Proposal_Response	moo2	Diplomacy_Test	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p04 Diplomacy_Test (MoO2 DIPLOMAC; 1:00043146 D:\MOX\DIPLOMAC.C)
+mom	Diplo_Min_Interest	moo2	Find_Worst_Modifier	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p05 Find_Worst_Modifier (MoO2 DIPLOMAC; 1:00040fdf D:\MOX\DIPLOMAC.C)
+mom	Diplo_Clamp_Treaty_Interest	moo2	Limit_Treaty_Modifiers	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p06 Limit_Treaty_Modifiers (MoO2 DIPLOMAC; 1:00040ad1 D:\MOX\DIPLOMAC.C)
+mom	Diplo_Set_Status	moo2	Start_Treaty	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p09 Start_Treaty (MoO2 DIPLOMAC; 1:0004232e D:\MOX\DIPLOMAC.C)
+mom	Diplo_Make_Peace	moo2	Declare_Peace	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p10 Declare_Peace (MoO2 DIPLOMAC; 1:000424fb D:\MOX\DIPLOMAC.C)
+mom	Diplo_Interests_Minus10	moo2	Adjust_Diplomat_Modifiers	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p11 Adjust_Diplomat_Modifiers (MoO2 DIPLOMAC; 1:000424c3 D:\MOX\DIPLOMAC.C)
+mom	Diplo_Relation_Change	moo2	Change_Relations	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p12 Change_Relations (MoO2 DIPLOMAC; 1:0003e3b5 D:\MOX\DIPLOMAC.C)
+mom	Diplo_Declare_War	moo2	Declare_War	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p13 Declare_War (MoO2 DIPLOMAC; 1:00041078 D:\MOX\DIPLOMAC.C)
+mom	Diplo_Break_Treaty	moo2	Break_Treaties	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o85p14 Break_Treaties (MoO2 DIPLOMAC; 1:0004138e D:\MOX\DIPLOMAC.C)
+mom	AI_Diplo_Turn_AI_Vs_AI	moo2	NPC_To_NPC_Treaty_Negotiations	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o86p02 NPC_To_NPC_Treaty_Negotiations (MoO2 NPCDIPLO; 1:0001552d D:\MOX\NPCDIPLO.C)
+mom	Diplo_Load_Message	moo2	Get_Diplomacy_Statement	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o86p05 Get_Diplomacy_Statement (MoO2 DIP-SCRN; 1:0000d565 D:\MOX\DIP-SCRN.C)
+mom	Diplo_Mark_Met	moo2	Determine_First_Contacts	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o87p01 Determine_First_Contacts (MoO2 DIPLOMAC; 1:00040b57 D:\MOX\DIPLOMAC.C)
+mom	AI_Diplo_Turn_Vs_Human	moo2	NPC_To_Human_Diplomacy	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o87p02 NPC_To_Human_Diplomacy (MoO2 NPCDIPLO; 1:00016990 D:\MOX\NPCDIPLO.C)
+mom	AI_Ally_Pick_War_Request	moo2	NPC_Required_Alliances	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o87p05 NPC_Required_Alliances (MoO2 NPCDIPLO; 1:0001689d D:\MOX\NPCDIPLO.C)
+mom	Diplo_Show_Pending_Messages	moo2	Resolve_Delayed_Diplomacy_Orders	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o87p06 Resolve_Delayed_Diplomacy_Orders (MoO2 DIP-SCRN; 1:0000ffed D:\MOX\DIP-SCRN.C)
+mom	Diplo_Interest_Drift	moo2	Modifier_Diplomacy_Adjustments	SAME	REMOM-MOO2	ReMoM DIPLOMAC.c o88p03 Modifier_Diplomacy_Adjustments (MoO2 DIPLOMAC; 1:00040dac D:\MOX\DIPLOMAC.C)
+mom	Events_Process	moo2	Event_Twiddle	SAME	REMOM-MOO2	ReMoM EVENTS.c o80p02 Event_Twiddle (MoO2 Events; 1:000106a2 D:\MOX\EVENTS.C)
+mom	Event_Format_Message	moo2	Get_Event_Message	SAME	REMOM-MOO2	ReMoM EVENTS.c o81p02 Get_Event_Message (MoO2 EVENTS; 1:00011b6d D:\MOX\EVENTS.C)
+mom	Event_Pick_Wizard	moo2	Get_Event_Victim	SAME	REMOM-MOO2	ReMoM EVENTS.c o81p03 Get_Event_Victim (MoO2 EVENTS; 1:00012d57 D:\MOX\EVENTS.C)
+mom	Text_Article_A_An	moo2	An	SAME	REMOM-MOO2	ReMoM Lair.c o83p09 An (MoO2 DIP-SCRN; 1:0000de17 D:\MOX\DIP-SCRN.C)
+mom	Stack_Select_At	moo2	Find_Ship_Stacks	SAME	REMOM-MOO2	ReMoM MainScr.c o62p02 Select_Unit_Stack (MoO2 SHIPSTK; 1:0004d41e D:\MOX\OTHERS\SHIPSTAK.C)
+mom	Map_Explore_Tile	moo2	code	SAME	REMOM-MOO2	ReMoM MainScr_Maps.c o68p06 Set_Square_Explored_Flags (MoO2 PLNTSUM; NOT IN ORION2.EXE symbols)
+mom	Unit_Create	moo2	Colbldg_Create_Ship	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o121p01 Create_Unit (MoO2 COLBLDG; NOT IN ORION2.EXE symbols)
+mom	Hero_Pick_Random	moo2	Pick_Random_Officer	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o121p07 Pick_Random_Hero (MoO2 EVENTS; 1:00013ca1 D:\MOX\EVENTS.C)
+mom	Turn_Report_Clear	moo2	Initialize_Reports	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o140p02 Initialize_Reports (MoO2 REPORT; 1:000ed81c D:\MOX\OTHERS\REPORT.C)
+mom	City_Production_Step	moo2	Apply_Production	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o140p03 City_Apply_Production (MoO2 COLCALC; NOT IN ORION2.EXE symbols)
+mom	Turn_City_Growth	moo2	Apply_Colony_Changes	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o140p16 Apply_City_Changes (MoO2 COLCALC; NOT IN ORION2.EXE symbols)
+mom	Wizard_Learn_Spell	moo2	Player_Gets_Tech_App	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o140p21 Player_Gets_Spell (MoO2 COLCALC; 1:000d4204 D:\MOX\OTHERS\COLCALC.C)
+mom	Turn_Global_Enchant_Diplomacy	moo2	Diplomacy_Growth	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o140p24 Diplomacy_Growth_For_Enchantments (MoO2 DIPLOMAC; 1:0003dd6b D:\MOX\DIPLOMAC.C)
+mom	Turn_Unit_Experience	moo2	Repair_Ships_At_Colonies	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o140p25 Do_All_Units_XP_Check (MoO2 INITSHIP; 1:000480f5 D:\MOX\OTHERS\INITSHIP.C)
+mom	Autosave	moo2	Do_Autosave	SAME	REMOM-MOO2	ReMoM NEXTTURN.c o141p01 Do_Autosave (MoO2 NEXTTURN; 1:00003822 L:\MOX\NEXTTURN.C)
+mom	Outpost_Name_Dialog	moo2	Change_Home_Star_Name_Popup	SAME	REMOM-MOO2	ReMoM Outpost.c o77p06 Change_City_Name_Popup (MoO2 NAMESTAR; 1:000822a2 D:\MOX\OTHERS\NAMESTAR.C)
+mom	CityProd_Load_Selected_Figure	moo2	Allocate_First_Block	SAME	REMOM-MOO2	ReMoM ProdScr.c o56p03 Production_Screen_Allocate_First_Block (MoO2 MAINSCR; 1:00100cee F:\WLIBS\allocate\allocate.c)
+mom	City_Build_Options	moo2	Calculate_Building_Array	SAME	REMOM-MOO2	ReMoM ProdScr.c o56p08 10 (MoO2 COLBLDG; 1:0009fefc D:\MOX\OTHERS\COLBLDG.C)
+mom	City_Turns_To_Complete	moo2	Colony_N_Turns_To_Produce	SAME	REMOM-MOO2	ReMoM ProdScr.c o56p11 City_N_Turns_To_Produce (MoO2 COLCALC; 1:000d0fa4 D:\MOX\OTHERS\COLCALC.C)
+mom	Screen_Final_Score	moo2	End_Of_Game_Hi_Score	SAME	REMOM-MOO2	ReMoM SCORE.c o107p01 End_Of_Game_Score (MoO2 SCORE; 1:0008f712 D:\MOX\OTHERS\SCORE.C)
+mom	SpellTarget_Build_Cursor_Map	moo2	Assign_Mouse_Images	SAME	REMOM-MOO2	ReMoM SCastScr.c o70p14 Spell_Casting_Screen_Assign_Mouse_Images (MoO2 COMBAT1; 1:00036f42 D:\MOX\OTHERS\COMBAT1.C)
+mom	Spell_Trade_Value	moo2	Calc_Tech_Value	SAME	REMOM-MOO2	ReMoM Spells128.c o128p04 Calc_Spell_Value (MoO2 NEWTECH; 1:000ec845 D:\MOX\OTHERS\NEWTECH.C)
+mom	Diplo_Tradeable_Spells	moo2	Get_Exchange_Tech_List	SAME	REMOM-MOO2	ReMoM Spells128.c o128p05 Get_Differential_Spell_List (MoO2 NPCDIPLO; 1:00016d19 D:\MOX\NPCDIPLO.C)
+mom	City_Weapon_Grade	moo2	Best	SAME	REMOM-MOO2	ReMoM Terrain.c o161p20 City_Best_Weapon (MoO2 INITSHIP; NOT IN ORION2.EXE symbols)
+mom	Unit_Dismiss	moo2	Dismiss_Officer	SAME	REMOM-MOO2	ReMoM WZD_o059.c o59p15 Dismiss_Unit (MoO2 OFFICER; NOT IN ORION2.EXE symbols)
+mom	Diplo_Declare_War	moo1	Diplo_Declare_War	SAME	CHAIN-1OOM	ReMoM o85p13 Declare_War labelled 1oom game_diplo_start_war; xmatch_rank oom->moo1 #1 = Diplo_Declare_War. Chris: "pretty sure" (Break_Treaties)
+mom	Diplo_Break_Treaty	moo1	Diplo_Break_Treaty	SAME	CHAIN-1OOM	ReMoM o85p14 Break_Treaties labelled 1oom game_diplo_break_treaty; xmatch_rank oom->moo1 #1 = Diplo_Break_Treaty. Chris: "pretty sure" (Break_Treaties)
+moo1	Anim_EMS_Next_Frame	mom	Anim_EMS_Next_Frame	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Anim_Set_Frame	mom	Anim_Set_Frame	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Autosave	mom	Autosave	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Combat_Distance	mom	Combat_Distance	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Combat_Find_Path	mom	Combat_Find_Path	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Combat_Missile_Anim	mom	Combat_Missile_Anim	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	DOS_File_Write_Far	mom	DOS_File_Write_Far	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Debug_Print	mom	Debug_Print	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Debug_Print_Labeled_Number	mom	Debug_Print_Labeled_Number	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Debug_Print_Long	mom	Debug_Print_Long	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Debug_Print_Number	mom	Debug_Print_Number	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Debug_Print_Unsigned	mom	Debug_Print_Unsigned	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Break_Conflicting_Allies	mom	Diplo_Break_Conflicting_Allies	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Interests_Minus10	mom	Diplo_Interests_Minus10	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Make_Peace	mom	Diplo_Make_Peace	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Min_Interest	mom	Diplo_Min_Interest	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Play_Mood_Music	mom	Diplo_Play_Mood_Music	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Propose_Treaty	mom	Diplo_Propose_Treaty	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Relation_Change	mom	Diplo_Relation_Change	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Reply_Redraw	mom	Diplo_Reply_Redraw	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Show_Reply	mom	Diplo_Show_Reply	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	EMS_Backup_Restore	mom	EMS_Backup_Restore	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	EMS_Backup_Restore_Buf	mom	EMS_Backup_Restore_Buf	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	EMS_Backup_Save	mom	EMS_Backup_Save	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	EMS_Backup_Save_Buf	mom	EMS_Backup_Save_Buf	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	EMS_Free_All	mom	EMS_Free_All	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	EMS_Is_Available	mom	EMS_Is_Available	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	EMS_LBX_Load_Entry	mom	EMS_LBX_Load_Entry	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	EMS_Startup	mom	EMS_Startup	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Fill_Box_Styled	mom	Fill_Box_Styled	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Font_And_Palette_Init	mom	Font_And_Palette_Init	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Font_Select_Outline	mom	Font_Select_Outline	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Font_Select_Outline_Shadow	mom	Font_Select_Outline_Shadow	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Font_Select_Palette	mom	Font_Select_Palette	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Font_Select_Shadow	mom	Font_Select_Shadow	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Font_Select_Shadow_UL	mom	Font_Select_Shadow_UL	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Font_Select_Shadow_Wide	mom	Font_Select_Shadow_Wide	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Font_Set_Shade_Table	mom	Font_Set_Shade_Table	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Heap_Alloc_LBX_Header	mom	Heap_Alloc_LBX_Header	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Heap_Fatal_Error	mom	Heap_Fatal_Error	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Heap_Mark	mom	Heap_Mark	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Heap_Release	mom	Heap_Release	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Intro_Play	mom	Intro_Play	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Entry_Locate	mom	LBX_Entry_Locate	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Error	mom	LBX_Error	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Load_Core	mom	LBX_Load_Core	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Load_Records_Core	mom	LBX_Load_Records_Core	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Load_Records_Near	mom	LBX_Load_Records_Near	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Reload	mom	LBX_Reload	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Reload_Alt_Header	mom	LBX_Reload_Alt_Header	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Reload_Next	mom	LBX_Reload_Next	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Reload_Next_Alt_Header	mom	LBX_Reload_Next_Alt_Header	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Reload_Next_Records	mom	LBX_Reload_Next_Records	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	LBX_Reload_Records	mom	LBX_Reload_Records	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Load_Game	mom	Load_Game	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Map_Distance	mom	Map_Distance	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Map_Line_Path	mom	Map_Line_Path	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Mem_Copy_Far	mom	Mem_Copy_Far	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Music_Release_Sequence	mom	Music_Release_Sequence	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Near_Alloc_Mark	mom	Near_Alloc_Mark	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Near_Alloc_Release	mom	Near_Alloc_Release	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Palette_Load	mom	Palette_Load	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Palette_Save	mom	Palette_Save	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Paragraph_Add_Exclusion	mom	Paragraph_Add_Exclusion	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Paragraph_Clear_Exclusions	mom	Paragraph_Clear_Exclusions	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Paragraph_Height	mom	Paragraph_Height	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Paragraph_Layout_Lines	mom	Paragraph_Layout_Lines	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Paragraph_Print_Clipped	mom	Paragraph_Print_Clipped	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Paragraph_Print_To_Pic	mom	Paragraph_Print_To_Pic	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Pic_Cut_To_Mask	mom	Pic_Cut_To_Mask	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Pic_Draw_Into_Pic	mom	Pic_Draw_Into_Pic	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Pic_Frame_Count	mom	Pic_Frame_Count	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Pic_Full_Frames_Flag	mom	Pic_Full_Frames_Flag	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Pic_Get_Frame	mom	Pic_Get_Frame	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Far_Text	mom	Print_Far_Text	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Far_Text_Centered	mom	Print_Far_Text_Centered	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Far_Text_Clipped	mom	Print_Far_Text_Clipped	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Far_Text_Clipped_Centered	mom	Print_Far_Text_Clipped_Centered	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Far_Text_Clipped_Right	mom	Print_Far_Text_Clipped_Right	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Far_Text_Right	mom	Print_Far_Text_Right	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Long	mom	Print_Long	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Long_Clipped	mom	Print_Long_Clipped	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Long_Clipped_Right	mom	Print_Long_Clipped_Right	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Long_Right	mom	Print_Long_Right	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Number	mom	Print_Number	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Number_Clipped	mom	Print_Number_Clipped	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Number_Clipped_Right	mom	Print_Number_Clipped_Right	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Number_Right	mom	Print_Number_Right	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_String_Clipped	mom	Print_String_Clipped	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Text_Clipped_Centered	mom	Print_Text_Clipped_Centered	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Text_Clipped_Right	mom	Print_Text_Clipped_Right	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Text_Core	mom	Print_Text_Core	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Text_Core_To_Pic	mom	Print_Text_Core_To_Pic	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Text_Right_To_Pic	mom	Print_Text_Right_To_Pic	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Print_Text_Styled	mom	Print_Text_Styled	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Random_Get_Seed	mom	Random_Get_Seed	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Random_Seed	mom	Random_Seed	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Release_Version	mom	Release_Version	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Save_Game	mom	Save_Game	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Screen_Present	mom	Screen_Present	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Set_Space_Width	mom	Set_Space_Width	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Set_Text_Char_Gap	mom	Set_Text_Char_Gap	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Set_Text_Shadow_Color	mom	Set_Text_Shadow_Color	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Str_To_Lower	mom	Str_To_Lower	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Str_To_Upper	mom	Str_To_Upper	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Text_Toggle_Color2	mom	Text_Toggle_Color2	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Text_Toggle_Highlight	mom	Text_Toggle_Highlight	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Transition_Push_Left	mom	Transition_Push_Left	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Transition_Push_Right	mom	Transition_Push_Right	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Transition_Wipe_Left	mom	Transition_Wipe_Left	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Add_Grid_Control	mom	UI_Add_Grid_Control	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Add_Toggle_Button	mom	UI_Add_Toggle_Button	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Clear_Controls	mom	UI_Clear_Controls	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Clear_List_Title_Help	mom	UI_Clear_List_Title_Help	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Draw_Control	mom	UI_Draw_Control	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Draw_Controls	mom	UI_Draw_Controls	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Enable_Redraw_Fn	mom	UI_Enable_Redraw_Fn	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Flush_Input	mom	UI_Flush_Input	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Get_Pressed_Control	mom	UI_Get_Pressed_Control	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Handle_Nav_Key	mom	UI_Handle_Nav_Key	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Hit_Test	mom	UI_Hit_Test	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Instant_Click_Off	mom	UI_Instant_Click_Off	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Instant_Click_On	mom	UI_Instant_Click_On	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_List_Hit_Disable	mom	UI_List_Hit_Disable	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Poll_Input	mom	UI_Poll_Input	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Poll_Input_Keyboard	mom	UI_Poll_Input_Keyboard	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Right_Click_Ids_Off	mom	UI_Right_Click_Ids_Off	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Right_Click_Ids_On	mom	UI_Right_Click_Ids_On	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Set_List_Title_Help	mom	UI_Set_List_Title_Help	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Set_Press_Offset	mom	UI_Set_Press_Offset	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Text_Button_Clear_State	mom	UI_Text_Button_Clear_State	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Text_Button_Set_State	mom	UI_Text_Button_Set_State	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Text_Edit_Draw	mom	UI_Text_Edit_Draw	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Text_Edit_Run	mom	UI_Text_Edit_Run	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Text_Input_Box	mom	UI_Text_Input_Box	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	UI_Wait_Any_Input	mom	UI_Wait_Any_Input	SAME	CARRIED-NAME	identical name in both C trees; PROVISIONAL
+moo1	Diplo_Ask_Sweetener	mom	Diplo_AI_Ask_Sweetener	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.558 margin 0.582
+moo1	Diplo_Proposal_Answer	mom	Screen_Diplomacy_Offer	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.45 margin 0.451
+moo1	Diplo_Message_Text	mom	Diplo_Load_Message	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.449 margin 0.437
+moo1	Diplo_Pick_Empire	mom	Diplo_Pick_Third_Wizard	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.472 margin 0.392
+moo1	Diplo_Greeting	mom	Diplo_Pick_Greeting	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.386 margin 0.396
+moo1	Diplo_Append_Gift	mom	Diplo_Append_Tribute_Text	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.348 margin 0.388
+moo1	Diplo_Tech_Exchange	mom	Diplo_Exchange_Spells	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.414 margin 0.325
+moo1	Diplo_Portrait_Anim	mom	Diplo_Draw_Portrait_Anim	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.444 margin 0.297
+moo1	AI_Diplo_Ally_Request	mom	AI_Ally_Pick_War_Request	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.378 margin 0.332
+moo1	Diplo_Clamp_Interests	mom	Diplo_Clamp_Treaty_Interest	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.361 margin 0.315
+moo1	Diplo_Player_Menu	mom	Diplo_Main_Menu	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.459 margin 0.234
+moo1	Diplo_Propose	mom	AI_Diplo_Propose_To_Human	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.326 margin 0.326
+moo1	Main_Menu	mom	Screen_Main_Menu	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.292 margin 0.332
+moo1	New_Game_Menu	mom	Screen_NewGame_Options	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.337 margin 0.251
+moo1	Combat_Sound	mom	Combat_Load_Spell_Sound	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.341 margin 0.239
+moo1	Design_Scrap_Screen	mom	Screen_Treasure	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.29 margin 0.269
+moo1	Diplo_Ally_Enemy_Check	mom	Diplo_Demand_Drop_Ally	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.277 margin 0.275
+moo1	Diplo_React	mom	AI_React_To_Offense	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.274 margin 0.261
+moo1	Diplo_Player_Threats	mom	Diplo_Threaten_Menu	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.358 margin 0.186
+moo1	Combat_Record_Destroyed	mom	Combat_Deploy_Side	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.266 margin 0.244
+moo1	Diplo_Append_Sweetener	mom	Diplo_Append_Tribute_Text	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.299 margin 0.217
+moo1	Fleets_Drop_Empty	mom	Units_Compact	RELATED	HAND-REVIEW	review_moo1_mom.tsv score 0.275 margin 0.233
+moo1	Game_Menu_Draw	mom	Game_Menu_Redraw	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.303 margin 0.201
+moo1	Audience_Screen	mom	Screen_Diplomacy_Incoming	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.35 margin 0.164
+moo1	Sound_Play_Click	mom	Play_Click_Sound	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.428 margin 0.124
+moo1	Main_Add_Bar_Regions	mom	Overland_Add_Controls	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.221 margin 0.231
+moo1	AI_Roll_Tax	mom	AI_Set_Tax	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.256 margin 0.197
+moo1	AI_Diplo_Break	mom	AI_Break_Or_Declare	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.291 margin 0.169
+moo1	Combat_Alloc	mom	Combat_Alloc_Tables	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.309 margin 0.144
+moo1	Diplo_AI_Pairs_Turn	mom	AI_Diplo_Turn_AI_Vs_AI	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.242 margin 0.18
+moo1	Game_Over_Check	mom	Wizard_Fortress_Captured	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.187 margin 0.216
+moo1	Planet_View_Screen	mom	Screen_City_View	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.245 margin 0.156
+moo1	Events_Roll	mom	Event_Roll	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.288 margin 0.127
+moo1	Diplo_Offer_Trade	mom	Diplo_Offer_Tribute	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.256 margin 0.133
+moo1	Tech_Ratio_Dialog	mom	SpellTarget_Add_Controls	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.208 margin 0.162
+moo1	Game_Alloc	mom	Alloc_Game_Data	RELATED	HAND-REVIEW	review_moo1_mom.tsv score 0.269 margin 0.117
+moo1	Planet_View_Draw	mom	CityView_Draw	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.227 margin 0.133
+moo1	Diplo_AI_Answer	mom	Diplo_Proposal_Response	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.186 margin 0.155
+moo1	Colony_Name_Draw	mom	NameCity_Redraw	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.185 margin 0.151
+moo1	Next_Turn_Process	mom	Events_Process	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.195 margin 0.139
+moo1	Fade_In	mom	Palette_Fade_From_Black	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.182 margin 0.142
+moo1	Events_Turn	mom	Events_Process	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.178 margin 0.139
+moo1	Combat_Colony_Damage	mom	Battle_Apply_Damage	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.184 margin 0.133
+moo1	AI_Diplo_Turn	mom	AI_Diplo_Turn_Vs_Human	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.241 margin 0.101
+moo1	Design_Print_Number	mom	Print_Number_Right	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.157 margin 0.155
+moo1	AI_Reinforce_Fronts	mom	Gen_Roads	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.168 margin 0.143
+moo1	Diplo_Audience_Redraw	mom	Diplo_Screen_Redraw	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.298 margin 0.079
+moo1	Turn_Message_Draw	mom	TurnReport_Redraw	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.165 margin 0.136
+moo1	Sound_Click	mom	Play_Click_Sound	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.277 margin 0.08
+moo1	Tech_Name	mom	SpellTarget_Build_Prompt	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.191 margin 0.116
+moo1	Combat_End_Turn	mom	Combat_End_Human_Turn	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.17 margin 0.129
+moo1	Combat_Attack	mom	Combat_Unit_Attack	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.227 margin 0.091
+moo1	Map_Blink_Off	mom	Income_Warn_Blink_On	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.206 margin 0.096
+moo1	Colony_Message	mom	Event_Format_Message	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.209 margin 0.093
+moo1	Run_Starmap	mom	Launch_Wizards	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.146 margin 0.13
+moo1	Diplo_Load_Pics	mom	Diplo_Screen_Load	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.207 margin 0.09
+moo1	Init_Research	mom	Heroes_Init_Start	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.208 margin 0.088
+moo1	Diplo_Gift	mom	Diplo_Offer_Tribute	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.269 margin 0.068
+moo1	Tech_Description	mom	SpellTarget_Build_Prompt	NOT	HAND-REVIEW	review_moo1_mom.tsv score 0.149 margin 0.122
+moo1	Diplo_Set_Treaty	mom	Diplo_Set_Status	SAME	HAND-REVIEW	review_moo1_mom.tsv score 0.152 margin 0.116
+moo1	Tech_Receive	mom	Diplo_Give_Spell	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Diplo_Offer_Techs	mom	Diplo_List_Spells_To_Trade	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Diplo_Proposal_Redraw	mom	Diplo_Offer_Redraw	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Diplo_Append_Gift	mom	Diplo_Append_Tribute_Text	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Diplo_Portrait_Anim	mom	Diplo_Draw_Portrait_Anim	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Diplo_Min_Interest	mom	Diplo_Min_Interest	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	spy_tech_count	mom	spell_trade_count	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Diplo_Offer_Techs	mom	Diplo_Tradeable_Spells	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Diplo_Tech_Worth	mom	Spell_Trade_Value	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Fleet_Toward_Player	mom	Diplo_Alt_Contact_Always_0	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Fade_Out	mom	Palette_Fade_To_Black	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Fade_In	mom	Palette_Fade_From_Black	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Screen_Present	mom	Screen_Present	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	AI_Diplo_Ally_Request	mom	AI_Ally_Pick_War_Request	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Main_Add_Bar_Regions	mom	Overland_Add_TopBar_Buttons	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Main_Draw_Bar	mom	Overland_Draw_TopBar	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Fade_Out_Slow	mom	Quit_Hook_Empty	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Diplo_Gift	mom	Diplo_Offer_Tribute	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Starmap_Init_A	mom	Alloc_Game_Data	RELATED	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	Starmap_Init_B	mom	Alloc_Game_Data	RELATED	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	AI_Diplo_Consider	mom	AI_War_Check	SAME	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	New_Ships_Screen	mom	Screen_Turn_Report	RELATED	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	New_Ships_Draw	mom	TurnReport_Redraw	RELATED	HAND-REVIEW	review_moo1_mom.tsv score  margin 
+moo1	AI_Diplo_Ally_Request	moo2	NPC_Required_Alliances	SAME	TRANSITIVE	via mom AI_Ally_Pick_War_Request (HAND-REVIEW + REMOM-MOO2)
+moo1	AI_Diplo_Turn	moo2	NPC_To_Human_Diplomacy	SAME	TRANSITIVE	via mom AI_Diplo_Turn_Vs_Human (HAND-REVIEW + REMOM-MOO2)
+moo1	Autosave	moo2	Do_Autosave	SAME	TRANSITIVE	via mom Autosave (CARRIED-NAME + REMOM-MOO2)
+moo1	Diplo_AI_Answer	moo2	Diplomacy_Test	SAME	TRANSITIVE	via mom Diplo_Proposal_Response (HAND-REVIEW + REMOM-MOO2)
+moo1	Diplo_AI_Pairs_Turn	moo2	NPC_To_NPC_Treaty_Negotiations	SAME	TRANSITIVE	via mom AI_Diplo_Turn_AI_Vs_AI (HAND-REVIEW + REMOM-MOO2)
+moo1	Diplo_Break_Treaty	moo2	Break_Treaties	SAME	TRANSITIVE	via mom Diplo_Break_Treaty (CHAIN-1OOM + REMOM-MOO2)
+moo1	Diplo_Clamp_Interests	moo2	Limit_Treaty_Modifiers	SAME	TRANSITIVE	via mom Diplo_Clamp_Treaty_Interest (HAND-REVIEW + REMOM-MOO2)
+moo1	Diplo_Declare_War	moo2	Declare_War	SAME	TRANSITIVE	via mom Diplo_Declare_War (CHAIN-1OOM + REMOM-MOO2)
+moo1	Diplo_Interests_Minus10	moo2	Adjust_Diplomat_Modifiers	SAME	TRANSITIVE	via mom Diplo_Interests_Minus10 (CARRIED-NAME + REMOM-MOO2)
+moo1	Diplo_Make_Peace	moo2	Declare_Peace	SAME	TRANSITIVE	via mom Diplo_Make_Peace (CARRIED-NAME + REMOM-MOO2)
+moo1	Diplo_Message_Text	moo2	Get_Diplomacy_Statement	SAME	TRANSITIVE	via mom Diplo_Load_Message (HAND-REVIEW + REMOM-MOO2)
+moo1	Diplo_Min_Interest	moo2	Find_Worst_Modifier	SAME	TRANSITIVE	via mom Diplo_Min_Interest (CARRIED-NAME + REMOM-MOO2)
+moo1	Diplo_Offer_Techs	moo2	Get_Exchange_Tech_List	SAME	TRANSITIVE	via mom Diplo_Tradeable_Spells (HAND-REVIEW + REMOM-MOO2)
+moo1	Diplo_Play_Mood_Music	moo2	Start_Diplomacy_Music	SAME	TRANSITIVE	via mom Diplo_Play_Mood_Music (CARRIED-NAME + REMOM-MOO2)
+moo1	Diplo_Player_Menu	moo2	Get_Main_Diplomacy_Choices	SAME	TRANSITIVE	via mom Diplo_Main_Menu (HAND-REVIEW + REMOM-MOO2)
+moo1	Diplo_Relation_Change	moo2	Change_Relations	SAME	TRANSITIVE	via mom Diplo_Relation_Change (CARRIED-NAME + REMOM-MOO2)
+moo1	Diplo_Set_Treaty	moo2	Start_Treaty	SAME	TRANSITIVE	via mom Diplo_Set_Status (HAND-REVIEW + REMOM-MOO2)
+moo1	Diplo_Show_Reply	moo2	Diplomacy_Display_Response	SAME	TRANSITIVE	via mom Diplo_Show_Reply (CARRIED-NAME + REMOM-MOO2)
+moo1	Diplo_Tech_Worth	moo2	Calc_Tech_Value	SAME	TRANSITIVE	via mom Spell_Trade_Value (HAND-REVIEW + REMOM-MOO2)
+moo1	Events_Turn	moo2	Event_Twiddle	SAME	TRANSITIVE	via mom Events_Process (HAND-REVIEW + REMOM-MOO2)

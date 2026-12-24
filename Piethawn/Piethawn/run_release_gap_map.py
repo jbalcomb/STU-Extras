@@ -130,6 +130,12 @@ def demo_gap_map() -> List[Dict[str, str]]:
         order += [pre + s for _a, _e, s in segs if not s.startswith("stub")] + [""]   # "": never adjacent across
     placed = {int(r["start"], 16): int(r["start_131"], 16) + (MAGIC_SHIFT if r["program_131"] == "MAGIC" else 0)
               for r in demo_map(load_refs()) if r.get("start_131") and r.get("program_131") in ("WIZARDS", "MAGIC")}
+    # the description cross-match's accepted pairs (run_momdem_xmatch_map.py) anchor too; they are not written again
+    xm = MAPS / "MAGIC.IDA55_MOMDEM.xmatch-map.tsv"
+    if xm.exists():
+        with xm.open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                placed[int(r["linear_start"], 16)] = int(r["start_131"], 16) + (MAGIC_SHIFT if r["program_131"] == "MAGIC" else 0)
     new = match(rel_fns, ref_fns, order, placed, ref_calls, ref_stub)
     return rows_out(new, rel_fns, ref_fns,
                     lambda b: ("MAGIC", b - MAGIC_SHIFT) if b >= MAGIC_SHIFT else ("WIZARDS", b))

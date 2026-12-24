@@ -764,11 +764,19 @@ def build_releases(refs) -> List[Dict]:
             for r in read_tsv(RELEASE_MAPS / f"{exe}.{rel}.gap-map.tsv"):
                 add(rkey("MOM", exe, int(r["start_131"], 16)), rel, exe, h6(int(r["linear_start"], 16)),
                     r["how"], r["code"], r["similarity"])
+    # placements SimTex_Styles withdrew after a code read (run_momdem_xmatch_map.py): left out of the demo map
+    demo_withdrawn = {(r["demo_addr"], r["routine"])
+                      for r in read_tsv(RELEASE_MAPS / "MAGIC.IDA55_MOMDEM.withdrawn.tsv")}
     for r in demo_map(refs):
-        if r.get("start_131") and r.get("program_131") in ("WIZARDS", "MAGIC"):
+        if r.get("start_131") and r.get("program_131") in ("WIZARDS", "MAGIC") and \
+                (h6(int(r["start"], 16)), rkey("MOM", r["program_131"], int(r["start_131"], 16))) not in demo_withdrawn:
             add(rkey("MOM", r["program_131"], int(r["start_131"], 16)), "IDA55_MOMDEM", "MAGIC",
                 h6(int(r["start"], 16)), r["how"], r["status"], r.get("similarity", ""))
     for r in read_tsv(RELEASE_MAPS / "MAGIC.IDA55_MOMDEM.gap-map.tsv"):    # what the demo map left (run_release_gap_map)
+        add(rkey("MOM", r["program_131"], int(r["start_131"], 16)), "IDA55_MOMDEM", "MAGIC",
+            h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
+    # the description cross-match's pairs SimTex_Styles accepted (run_momdem_xmatch_map.py)
+    for r in read_tsv(RELEASE_MAPS / "MAGIC.IDA55_MOMDEM.xmatch-map.tsv"):
         add(rkey("MOM", r["program_131"], int(r["start_131"], 16)), "IDA55_MOMDEM", "MAGIC",
             h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # MoO1: Part E address maps
@@ -787,6 +795,10 @@ def build_releases(refs) -> List[Dict]:
             if r.get("moo1_exe") and r.get("moo1_ref_addr"):
                 add(rkey("MOO1", r["moo1_exe"], int(r["moo1_ref_addr"], 16)), "IDA55_SL", exe,
                     h6(int(r["sl_addr"], 16)), r["how"], r["code"], r["similarity"])
+        # the description cross-match's pairs SimTex_Styles accepted (run_sl_xmatch_map.py)
+        for r in read_tsv(RELEASE_MAPS / f"{exe}.IDA55_SL.xmatch-map.tsv"):
+            add(rkey("MOO1", r["moo1_exe"], int(r["moo1_ref_addr"], 16)), "IDA55_SL", exe,
+                h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # Civizard: the Civizard repo's pairs at a WIZARDS.idb routine start (run_civizard_map.py); how cmk-repo, code
     # the repo's mark (checked / read / provisional). Overlay pairs wait for the overlay databases.
     for r in read_tsv(DASM / "IDA55_CMK" / "WIZARDS.mom-map.tsv"):

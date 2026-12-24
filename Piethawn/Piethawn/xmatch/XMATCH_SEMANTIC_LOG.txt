@@ -1,0 +1,203 @@
+MoO1 <-> MoM SEMANTIC CROSS-MATCH - LOG (what was tried, what worked, decisions)
+Goal: pair MoO1 functions with MoM functions that do the SAME JOB even when the code differs
+("similar / equivalent", e.g. "remove all dead units" <-> "remove destroyed ships").
+Append-only. Each entry: date, what, result, decision.
+
+2026-11-16  STARTING POINT (survey, no new code yet)
+  - Already done (tools/mom_xmatch.py, binary level): masked-token exact / callgraph / fuzzy / position.
+    ORION: 501 exact, 46 callgraph, 34 fuzzy, 83 position, 112 unmatched.
+    STARMAP: 501 exact, 45 callgraph, 50 fuzzy, 81 position, 588 unmatched.
+    Matched = almost all engine / library (AIL, Print, Mouse, Font, Pic, EMS, LBX, Heap ...); only ~7 Diplo game fns.
+    => Binary token similarity is EXHAUSTED for game logic. The ~700 unmatched MoO1 functions are the target.
+  - New asset since then: BOTH games are 100% byte-matched, NAMED, COMMENTED C (MoO1 src/, MoM
+    mom131-source-map/src: ~1,900 fn defs). => work at SOURCE level (AST, names, comments, types), not bytes.
+  - llama.cpp: nothing answering on 127.0.0.1:8080 at survey time (endpoint / model to be confirmed by Chris).
+  DECISION: next step = source-level feature extraction for both games (tree-sitter / libclang with the Borland
+    keywords far/near/huge/pascal/interrupt macro'd away), then cheap statistical ranking BEFORE any LLM.
+
+2026-11-16  CHRIS'S ANSWERS
+  - llama.cpp: a new CPU-only EMBEDDING server is being set up; use it when ready (endpoint TBD).
+  - Purpose: ALL THREE - naming, documenting lineage, porting bug fixes. => need one-to-one SAME pairs (naming,
+    porting) AND looser RELATED links (lineage); verdict words in re/xmatch/gold.tsv: SAME / RELATED / NOT.
+  - Answer key: built up as we go (no hand list up front). Concept map: drafted by me, built up as we go.
+  - MoO2 is in play. Direction of descent is MoO1 (1993) -> MoM (1994) -> MoO2 (1996).
+
+2026-11-16  FILES / LAYOUT (decision)
+  re/xmatch/concepts.tsv   concept map, long format (concept, game, kind struct/global/word/field, token, conf, note)
+  re/xmatch/gold.tsv       answer key (game_a, name_a, game_b, name_b, verdict, source, note)
+  tools/xmatch_feat.py     step 1 features  -> work/xmatch/feat_<game>.jsonl (work/ untracked, regenerate)
+  tools/xmatch_rank.py     step 2 ranking + evaluation on gold -> work/xmatch/rank_<q>_<t>.tsv
+
+2026-11-16  STEP 1 FEATURE EXTRACTION (tools/xmatch_feat.py)
+  - No parser (tree-sitter not installed; code is regular): split on top-level brace depth after blanking
+    comments / strings. WORKS: mom 1945 fns / 138 files, moo1 875 / 59, moo2 1096 / 73.
+  - DEAD END: first version ran > 100 s. Causes: a nested-group signature regex ([^()]*(\(..\)[^()]*)*)
+    backtracking, and a char-by-char comment blanker (5 s of 13 s profiled). Fixed: linear paren scan for the
+    signature, one regex tokenizer for comments/strings, bisect for per-function comments -> 22 s for all three.
+  - MoO2 sources: few comments (CW tiny), names are Simtex's ORIGINAL names; struct names / fields are ours (s_colony,
+    f000 fillers) so MoO2 struct/field features are weak.
+  - ORION2.EXE is NOT on this machine (snapshot excludes game files) -> no MoO2 full name list / call graph yet;
+    only the 23 recovered game modules + 48 engine modules as C.
+
+2026-11-16  STEP 2 RANKING (tools/xmatch_rank.py), moo1 -> mom, shared-library functions excluded both sides
+  - Neutral tokens only (C concepts, LIB shared-library calls, NW/CW words via concept map, NUM, STR, F, metrics);
+    game-specific CALL / G / GF / ST dropped (to be used in a call-graph step).
+  - Seed gold: 89 pairs from mom_xmatch fuzzy/position (code-similar). CAVEAT: mostly C-library / engine-like, and the
+    MoO1 names were CARRIED from MoM, so name words leak -> the honest number is "no name/comment words".
+  - PER-GROUP cosine (weighted sum): all 100% hit@1 (leak); no names 80.2% hit@1 / 88.9% hit@5; LIB alone 55.6%,
+    CW 96% (comments carried too), NUM 21%, C 2.5%, STR 3.7%, F 6.2%, MET 0% (MET alone gives no candidates: the
+    inverted index only proposes candidates sharing a token - by design, MET is a tie-breaker).
+  - Eyeballed game-logic output: plausible = AI_Send_Colony_Ships -> AI_Settler_Orders, AI_Diplo_Break ->
+    AI_Break_Or_Declare, AI_Diplo_Ally_Request -> AI_Ally_Pick_War_Request (NUM 1.00!), AI_Diplo_Turn ->
+    AI_Diplo_Turn_Vs_Human. Noise = small groups saturate: one shared Random call -> LIB 1.00; C:AI -> C ~0.9 everywhere.
+  - JOINT mode (one TF-IDF vector over all groups, --joint): no-names hit@1 DROPS to 46.9% (LIB diluted by the
+    many F / NUM tokens). INCONCLUSIVE: seed gold favours LIB. DECISION: per-group stays default, --joint kept;
+    re-decide once gold has game-logic pairs.
+  - margin column (score #1 - #2) added to rank TSV as a confidence signal.
+  - moo2 -> mom / moo1 run but have NO LIB group: MoO2 engine names are Simtex's, ours differ.
+
+NEXT (ordered)
+  1. Review sheet: top-1 pairs by score x margin for game-logic functions -> Chris / LLM marks SAME/RELATED/NOT ->
+     gold grows with GAME-LOGIC pairs; re-run the per-group vs joint decision on them.
+  2. Down-weight saturated small groups (cosine x min(1, tokens/k)) or BM25-style length handling.
+  3. Library name table MoO2 (Simtex names) <-> MoM/MoO1 (ours): rank MoO2 WLIBS -> MoM engine; also a NAMING win
+     (original Simtex names for MoM / MoO1 library functions).
+  4. Call-graph propagation from trusted pairs (BinDiff-style) using the dropped CALL features.
+  5. Tag rules (iterates-all-X, deletes-entity, screen loop ...) as extra C-like tokens.
+  6. Embeddings via Chris's llama.cpp server (description text -> vectors); LLM judge on shortlists.
+
+2026-11-16  SESSION 2 - Chris: ORION2.EXE 1.31 is at C:\STU_DASM\_MoO2v131\ORION2.EXE (sha 4e11be14..., = moo2 target);
+  "install tree-sitter if it would help"; "Break_Treaties is in MoO1 - match via 1oom"; labels in "either project";
+  MOO_MONSTER_PLAYER_IDX = straight from MoO1; MoO2 code referencing Hero = from MoM.
+
+  LABELS FOUND: in ReMoM (../ReMoM/MoM/src), not in mom131-source-map / moo2_131 (0 hits). Header format:
+    // WZD o85p14 / // MoO2  Module: DIPLOMAC  Break_Treaties_() / // 1oom  game\game_diplo.c  game_diplo_break_treaty()
+    1347 tagged ReMoM functions; 81 with a MoO2 label, only 3 with a function-level 1oom label (rest "1oom: DNE" / "¿ ?").
+  BRIDGE ReMoM -> mom131 (tools/xmatch_remom.py): WZD oNN = index NN-50 in build/WIZARDS.RSP's /o module list,
+    pMM = MM-th function (1-based) of that module's C in file order. Found by scanning offsets 40..60 x 0/1-based for
+    name-word agreement: 984 / 1227 agree at (50, 1); next best far lower. WORKS. (sNN resident segs, MGC: not bridged.)
+    o85p14 Break_Treaties = mom131 Diplo_Break_Treaty; o85p13 Declare_War = Diplo_Declare_War.
+  1OOM AS 4TH INPUT ('oom', ../1oom/src/game/*.c, 559 fns) + 33 concept rows. Answer key / bridge only (MoO1
+    CONVENTIONS 3: never copied in as our claim).
+  BUG FOUND + FIXED: K&R definitions ("int f(a, b) int a; int b; {") were dropped - the param ';' split the head.
+    Diplo_Break_Treaty (MoO1 DIPLOMAC.C 7049:1327) was missing. Fix: retry the last <= 8 ';' chunks against a K&R
+    regex. MoO1 875 -> 907 functions. (MoM / MoO2 counts unchanged.)
+  CHAIN WORKS (after the fix), all rank #1 with clear margins:
+    1oom game_diplo_break_treaty -> MoO1 Diplo_Break_Treaty (0.377 vs 0.269)
+    1oom game_diplo_start_war    -> MoO1 Diplo_Declare_War (0.278 vs 0.241)
+    MoO1 Diplo_Break_Treaty      -> MoM Diplo_Break_Treaty (0.639 vs 0.466; name leak possible - names carried)
+  ORION2.EXE symbols (moo2-source/tools/wdbg.py globals / modules, read-only): 4201 code symbols with module + address
+    -> work/xmatch/moo2_symbols.tsv (Watcom trailing '_' dropped). 12 of 77 ReMoM MoO2 label names are NOT in the
+    symbols (typos or ReMoM-invented) - flagged in gold notes.
+  tools/xmatch_gold_seed.py (re-runnable, owns its rows): gold += 77 REMOM-MOO2 (mom<->moo2) + 2 CHAIN-1OOM
+    (mom<->moo1); re/xmatch/lineage.tsv: 4 MoM fns using MOO_MONSTER_PLAYER_IDX (Diplo_Relation_Change,
+    Undead_Rise_Creator, Combat_Load_Armies, Combat_Strategic) <- moo1; 4 MoO2 Hero symbols <- mom.
+  MoO2 NAME-ONLY RECORDS: 2510 symbols without recovered C added to feat_moo2 (NW / C only). moo2 = 3606 records.
+  EVAL mom -> moo2 on the 65 usable REMOM-MOO2 pairs: NW only hit@1 16.9% / hit@20 44.6% (median rank 41);
+    all groups WORSE (9.2% / 30.8%): candidates WITH C get extra group scores and outrank name-only ones.
+    => for name-only targets, rank by NW (+C) only. MoO2 needs CODE features from the binary to do better.
+  TREE-SITTER: NOT installed (decision). The K&R miss was the only parse failure found; the regex splitter now
+    handles it. Tree-sitter earns its place when we want TYPED field access (which struct a ->field belongs to);
+    revisit then. Check to add: per-module function counts vs the Ghidra function tables (catches splitter misses).
+
+NEXT (re-ordered)
+  1. MoO2 code features from ORION2.EXE (32-bit LE, capstone): per function constants + CALLEE NAMES (all symbols
+     known!) -> NUM / call-graph features for all 4201 functions, not just the recovered C.
+  2. Library name table MoO2 (Simtex) <-> MoM / MoO1 (ours) -> LIB group for MoO2 (and original names for ours).
+  3. Name-only-aware ranking (per-target feature availability), then the review sheet for Chris.
+  4. Call-graph propagation; tags; embeddings (llama.cpp server pending).
+
+2026-11-16  SESSION 3 ("go ahead")
+  MoO2 BINARY FEATURES (tools/xmatch_moo2bin.py): le_flat.py (moo2 project, read-only on the EXE) -> work/xmatch/moo2flat
+    (code 0x10000, data 0x170000, fixups applied). capstone 32-bit linear sweep per code symbol (extent = next symbol,
+    capped at the module end): CALL by symbol name (+ jmp into another symbol = tail call), G = data symbol names,
+    STR = referenced printable strings, NUM = other immediates. 4169 functions in 75 s.
+    FIX: immediates sign-extended to the operand size (0xff38 in a word op = -200).
+    CHECK: Break_Treaties has no call (Watcom inlined / shared epilogue jmp) - real, not a sweep failure.
+  DECISION: MoO2 = binary records for ALL functions (uniform; recovered C adds only its comment words).
+  NUM compared by ABSOLUTE value in the ranker (C writes -200 as unary minus on 200; binary holds -200).
+  Game-logic ranker drops MoO2 non-MOX modules (WLIBS / RTL / AIL): 2473 MoO2 candidates.
+  EVAL mom -> moo2 (63 REMOM-MOO2 pairs): all 14.3% hit@1 / 34.9% hit@20; no names 1.6%; NUM alone 6.3% (was 0);
+    NW alone 17.5% / 47.6%. => MoO2 game code is a REWRITE: code features transfer weakly; names carry it.
+  DEAD END - LIBRARY TABLE BY FEATURES (--lib: MoO2 non-MOX vs our shared-library set): only 40 MoO2 names equal ours
+    (mostly C RTL, absent from our C -> 1 usable pair, unmeasurable); top pairs are name-word coincidences
+    (delay -> UI_Input_Delay, IPX_Present -> UI_Present_Frame), NUM / STR ~0. 16-bit vs 32-bit engine = rewritten.
+    PARKED. Better route later: call-graph roles (which library fn is called from paired game fns) or the strings.
+  BUG FIXED: the 'margin' column was never written (an earlier patch silently missed); my reading of the lib output
+    before the fix was off by one column. Patches now assert their anchor.
+  GOLD: + CARRIED-NAME 136 (identical non-library names in MoO1 and MoM C - names carried from MoM; SAME, PROVISIONAL,
+    not independent). Gold total moo1<->mom SAME 227 (219 usable): all 99.1% hit@1; NO NAMES 74.4% hit@1 / 83.6% hit@5.
+  REVIEW SHEET (tools/xmatch_review.py -> re/xmatch/review_moo1_mom.tsv, 60 rows, score x margin, same-name rows and
+    gold pairs skipped). Chris fills verdict SAME / RELATED / NOT; tools/xmatch_gold_seed.py imports (HAND-REVIEW).
+    Promising rows: Fleets_Drop_Empty -> Units_Compact (Chris's "checks all dead units" example), Events_Roll ->
+    Event_Roll, Planet_View_Screen -> Screen_City_View, Combat_Colony_Damage -> Battle_Apply_Damage,
+    Diplo_Tech_Exchange -> Diplo_Exchange_Spells, AI_Roll_Tax -> AI_Set_Tax.
+  PROBLEM SEEN: HUBNESS - Gen_Roads is #1 for 5 unrelated AI_* functions (AI_Reinforce_Fronts, AI_Colonists,
+    AI_Front_Star, AI_Invasions ...). Known fix from bilingual lexicon induction: CSLS (score = 2 cos - r_q - r_t,
+    r = mean similarity to the k nearest neighbours in the other set). NEXT.
+
+NEXT (re-ordered)
+  1. CSLS hubness correction in xmatch_rank (measure on gold, names hidden).
+  2. Chris's verdicts on review_moo1_mom.tsv -> re-decide per-group vs joint, weights.
+  3. Call-graph propagation from gold (BinDiff-style): MoO1 CALL / MoM CALL / MoO2 CALL (named) features.
+  4. Embeddings (llama.cpp server pending) - especially for MoO2 where code features are weak.
+  CSLS (k=10) added to xmatch_rank (default on; --no-csls). Evaluation now ranks ALL queries (CSLS needs every target's
+    neighbourhood); --no-eval skips evaluation (~60 s). Gold (easy pairs): all 99.1 -> 99.5% hit@1; no names 74.4 ->
+    74.4% (MRR .787 -> .788): neutral. Hubs (#1 wins out of 704): Gen_Roads 9 -> 7, UnitView_Build_Type_Abilities
+    10 -> 6, but UnitTypes_Set_Upkeep_Early 13 -> 12 and UnitTypes_Init_Upkeep_Sounds rises to 10. KEPT (does no harm),
+    but NOT the fix: the hubs are big table-filling functions (many NUM / F tokens). NEXT: cap NUM / F per function or
+    down-weight functions whose tokens are mostly constants; then re-measure hubs.
+  Review sheet regenerated with CSLS (no verdicts had been filled).
+  MISHAP: a "python -I -" heredoc with no body started the interactive REPL in the background (killed); no file harm
+    (checked: the ranker edit after it applied cleanly).
+
+2026-11-17  SESSION 4 - Chris filled review_moo1_mom.tsv (57 SAME, 6 RELATED, 20 NOT, incl. 23 rows he added by hand
+  with no score) and said: run whatever is needed for the MoO1 / MoM / MoO2 match-up until a real roadblock.
+  Imported: gold HAND-REVIEW 83 rows. Ranker precision on its own sheet ~63% SAME (38 of the 60 ranked rows).
+  Notable verdicts: Fleets_Drop_Empty ~ Units_Compact = RELATED (not SAME); NOT: Planet_View_Screen / Screen_City_View,
+  Combat_Colony_Damage / Battle_Apply_Damage, Next_Turn_Process / Events_Process, Combat_Alloc / Combat_Alloc_Tables.
+  HONEST TEST SET = --gold-src HAND-REVIEW,CHAIN-1OOM (58 usable SAME pairs, different names). CAVEAT: selection bias -
+    most were proposed by the ranker itself, so the set favours the current configuration.
+  baseline (per-group + CSLS):            all 81.0% hit@1 / no names 72.4%
+  DAMP (group score x min(1, ntok/K)):  K=2 all 84.5 / no names 72.4 (KEPT, default);  K=4 81.0 / 63.8 (worse)
+  "Hubs" re-read: UnitTypes_Set_Upkeep_Early etc. win only for MoO1 ship-DESIGN functions that have no MoM partner
+    (scores ~0 after CSLS) - not a real hub problem; the defect was 1-token groups saturating (DAMP fixes).
+  CALL-GRAPH group CG (BinDiff-style): neighbours that are half of an anchor pair (gold SAME, non-library) -> shared
+    tokens out:<pair> / in:<pair>. With mutual support: all 87.9 / no names 81.0 (+8.6).
+    STRICT (--loo: anchors exclude the evaluated pairs): all 84.5 (MRR .873 -> .877) / no names 75.9 (+3.5). KEPT.
+  Bootstrapping (--iter N): mutual nearest neighbours with CSLS score >= 0.25, margin >= 0.03 become provisional
+    anchors; audit file work/xmatch/boot_<q>_<t>.tsv with each pair's gold verdict (precision check).
+  MoO2: binary CALL to one of the ~40 shared library names now counts as LIB (was ignored).
+  TOOLING LESSON: patch scripts through a bash heredoc lose '\n' / '\t' escapes in this environment (3 times now).
+    Write patch scripts with the Write tool; scratchpad/fix_nl.py repairs such broken literals.
+  BOOTSTRAP RESULTS (strict --loo, HAND test set):
+    boot-min 0.25, 2 rounds: 167 anchors = 163 gold SAME, 1 RELATED, 0 NOT, 3 new -> all 86.2% / no names 79.3% hit@1.
+    boot-min 0.15, 3 rounds: 211 anchors = 176 SAME, 1 RELATED, 10 NOT (!), 24 new -> all 87.9 / no names 79.3.
+    DECISION: keep 0.25 (0.15 lets Chris's NOT pairs in as anchors, no gain on the no-name score). The 24 "new" of
+    the 0.15 run are good review candidates (Diplo_Relations_Turn ~ Diplo_Relation_Drift, Colony_Pop_Growth ~
+    City_Growth_Rate, Research_Turn ~ Turn_Research_Complete, Next_Turn_Process ~ Next_Turn ...).
+  TRANSITIVE gold (xmatch_gold_seed.py): SAME a~b + b~c -> a~c, one orientation, deduplicated: 20 moo1<->moo2 pairs
+    (e.g. Diplo_Break_Treaty = Break_Treaties, AI_Diplo_Turn = NPC_To_Human_Diplomacy, Autosave = Do_Autosave).
+  MoM -> MoO2 strict (REMOM-MOO2, 63 usable): all+CSLS 25.4% hit@1 / 52.4% hit@20 (was 14.3 / 34.9 in session 3:
+    CSLS + DAMP + LIB-for-moo2); no names+CSLS 7.9 / 23.8. Bootstrap finds ~1 pair (MoO2 scores sit lower).
+  MoO1 -> MoO2 strict (TRANSITIVE, 20): all+CSLS 25.0% hit@1 / 55% hit@20; no names+CSLS 10% / 45% hit@20.
+  --quick now only skips the per-group ablations (still writes the ranking). xmatch_review skips functions that
+    already have a SAME partner in that game pair.
+  PRODUCTION RUNS (all gold anchors, --iter 2, CSLS, DAMP 2) -> work/xmatch/rank_{moo1_mom,mom_moo2,moo1_moo2}.tsv
+    moo1->mom: 276 anchors + 169 bootstrapped (165 gold SAME, 1 RELATED, 3 new). mom->moo2: 77 + 3 new. moo1->moo2:
+    20 + 3 (1 SAME, 2 new).
+  REVIEW SHEETS for Chris (verdict column; imported by xmatch_gold_seed.py as HAND-REVIEW):
+    re/xmatch/review_moo1_mom.tsv       83 done + 57 new (e.g. Diplo_Relations_Turn ~ Diplo_Relation_Drift,
+                                        Research_Turn ~ Turn_Research_Complete, Main_Screen ~ Screen_Overland_Map)
+    re/xmatch/review_mom_moo2.tsv       50 new (Screen_Diplomacy ~ Diplomacy_Screen, Next_Turn ~ Next_Turn_Calc,
+                                        Unit_Kill_Or_Dismiss ~ Kill_Ship, Unit_Max_Hits ~ Max_Ship_Hits ...)
+    re/xmatch/review_moo1_moo2.tsv      50 new (ship DESIGN has MoO2 partners: Design_Clear ~ Clear_Design,
+                                        Design_Total_Space ~ Total_Design_Space, Tech_Has ~ Player_Has_Tech ...)
+    re/xmatch/review_moo2_mom_lib.tsv   40 new - LIBRARY names: MoO2 original (Simtex) <-> ours (naming goal)
+  LIBRARY TABLE, 2nd try (--lib WITH the call graph): the game-pair anchors make callers vouch for library functions.
+    No longer junk: Assign_Auto_Function -> UI_Set_Redraw_Fn, Get_Input -> UI_Get_Input, Allocate_Next_Block ->
+    Heap_Alloc_Front, _AIL_shutdown -> Sound_Shutdown, Restore_Palette -> Palette_Restore, Play_Sound -> Sound_Play.
+    Still noisy (77 anchors; one shared anchor saturates CG). Unmeasurable without verdicts -> review sheet.
+    LATER: confirmed library pairs -> translate MoO2 CALL names into our LIB tokens (big lift for every MoO2 match).
+  ROADBLOCK (2026-11-17): every next gain needs Chris's verdicts on the four sheets (anchors for the call graph,
+    honest test sets for MoO2), or the embedding server (pending). Stopped here.

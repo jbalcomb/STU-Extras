@@ -1,0 +1,10 @@
+# One-sided lineage markers (Chris 2026-11-16): code that CAME FROM another game. Not pairs - a prior for the ranker.
+game	name	from	evidence
+mom	Diplo_Relation_Change	moo1	ReMoM Change_Relations uses MOO_MONSTER_PLAYER_IDX
+mom	Undead_Rise_Creator	moo1	ReMoM Find_Undead_Creator_Type uses MOO_MONSTER_PLAYER_IDX
+mom	Combat_Load_Armies	moo1	ReMoM Prepare_All_Battle_Units uses MOO_MONSTER_PLAYER_IDX
+mom	Combat_Strategic	moo1	ReMoM Strategic_Combat uses MOO_MONSTER_PLAYER_IDX
+moo2	Assign_Marooned_Heroes	mom	ORION2.EXE symbol name contains Hero (1:0007bb51 D:\MOX\OTHERS\MAPGEN.C)
+moo2	Chance_To_Hire_Hero	mom	ORION2.EXE symbol name contains Hero (1:0008781d D:\MOX\OTHERS\OFFICER.C)
+moo2	Hero_Slot_Open	mom	ORION2.EXE symbol name contains Hero (1:000877f9 D:\MOX\OTHERS\OFFICER.C)
+moo2	Marooned_Hero_At_Star_Can_Join	mom	ORION2.EXE symbol name contains Hero (1:00087f8d D:\MOX\OTHERS\OFFICER.C)

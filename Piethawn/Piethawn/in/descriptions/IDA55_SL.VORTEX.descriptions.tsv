@@ -1,0 +1,324 @@
+linear_start	ghidra_entry	kind	description	evidence
+E3	1000:00e3	game	VORTEX main menu: draws the title screen with Continue Game, Load Game, New Game, Options and Quit To DOS, highlights the item under the mouse, animates the background, and returns the chosen item index.	strings Continue Game, Load Game, New Game, Options, Quit To DOS; hot regions via 1050:5dcf; returns local_c 0-4
+625	1000:0625	game	VORTEX options screen: a panel that drifts around the screen with buttons for two three-way settings (one switches music off/on at volume 70 or 100 and replays the music), saving STARLORD.CFG after each change.	string STARLORD.CFG; DAT_7090 music setting with 1010:029a(0x46/100); DAT_7092 second setting; random drift direction via 1008:0000(8)
+C8B	1000:0c8b	game	VORTEX Load Game screen: shows six save slots with their names or NOT IN USE, lets the player pick one, and on Load calls the load-and-launch routine.	strings Load saved game:, NOT IN USE; six slots at DAT_7094; names at 0x70a0 stride 0x14; calls 1000:1297
+1297	1000:1297	game	Loads the chosen save slot: checks the save file exists, reads it, fades out, writes the state to the temp game file, stops sound and runs STARLORD.EXE, showing an error if it cannot start.	strings starlord.exe, The STARLORD.EXE program could not...; calls 1000:1b84, 1000:18c3(-1), spawn 1088:2266
+13F6	1000:13f6	game	Starts a new game: fades the screen out and runs FILES.EXE, showing an error if it cannot be run.	strings files.exe, The FILES.EXE program could not be...; spawn 1088:2266
+14AA	1000:14aa	game	Loads VORTEX's graphics: palettes from PALETTE.LBX, menu and options images from VORTEX.LBX (including six save-slot buttons), and a sound from SOUND.LBX.	strings PALETTE.LBX, VORTEX.LBX, SOUND.LBX; 1078:0000 LBX load
+173D	1000:173d	game	VORTEX initialization: reads STARLORD.CFG, clears any save slot whose file is missing and rewrites the config, loads VFONTS.LBX, sets up input and sound from the config, and seeds the random generator from the BIOS tick count.	strings STARLORD.CFG, VFONTS.LBX; 0x46c BIOS ticks; 1010:0000 sound init
+18C3	1000:18c3	game	Writes the whole game state (about 20 blocks of globals) to a numbered save file or to GAME.TMP, then marks the slot as used and rewrites STARLORD.CFG.	strings GAME.TMP, STARLORD.CFG; repeated fwrite 1088:07ce; slot flags DAT_7094
+1B84	1000:1b84	game	Reads the whole game state from a numbered save file or from GAME.TMP (deleting GAME.TMP afterwards).	string GAME.TMP; repeated fread 1088:06ea of the same blocks the save writer uses; 1060:006c
+1E3A	1000:1e3a	engine	Wrapper that stops all sound and music.	calls 1010:02e1
+1E4E	1000:1e4e	engine	Wrapper that stops all sound and music.	calls 1010:02e1
+1E90	1008:0000	engine	Returns a random number from 1 to n.	rand 1088:1c42 % n + 1
+1FCA	1008:013a	engine	Returns the absolute value of an integer.	negates if negative
+2250	1010:0000	engine	Sound initialization: sets the sound driver type (type 2 autodetects an AdLib card), the music setting, and the default volume when music is on.	AdLib check 1010:02af; DAT_2dd2 driver; DAT_7618 music flag; volume 0x3c
+22F0	1010:00a0	engine	Loads a sound entry from an LBX file, picking the variant for the current sound driver; returns 0 if sound is off.	1078:0000 with index param*2 + driver - 1; DAT_2dd2
+23CA	1010:017a	engine	Plays a sound or music resource: stops current sound and dispatches by the resource's type (1-5) to the PC-speaker, AdLib sound-effect or music players.	string Error - wrong sound file type; calls 1020:0126, 1010:1c4e, 1020:0524, 1010:0342, 1020:06b8
+24BB	1010:026b	engine	Turns music off: stops sound and clears the music flag.	1010:02e1; DAT_7618 = 0
+24D5	1010:0285	engine	Sets the music flag to 2 (music on).	DAT_7618 = 2
+24EA	1010:029a	engine	Sets the master sound volume.	DAT_0124 = param
+24FF	1010:02af	engine	Detects an AdLib card at port 0x388; returns 0 if found, -1 if not.	1010:0f42(0x388)
+2531	1010:02e1	engine	Stops all sound: stops the timer-driven player and, with an AdLib, silences the channels and stops music.	1020:005d, 1010:1c10, 1010:073d, 1010:03af
+255E	1010:030e	engine	Installs the music timer handler once.	flag DAT_0128; 1018:0023, 1018:0074
+2592	1010:0342	engine	Starts music playback of a song: stops any current sound, installs the timer, records song data and loop flag, parses the tracks and starts playing; returns whether the timer is installed.	sets DAT_7958/2c96/2052; 1010:05ec, 1010:06f6
+25FF	1010:03af	engine	Stops the music timer and clears its installed flag.	1020:005d; DAT_0128 = 0
+2618	1010:03c8	engine	Reads one byte through a far pointer.	return *p
+26C6	1010:0476	engine	Reads a big-endian 16-bit word (byte-swaps).	CONCAT11 swap
+26F0	1010:04a0	engine	Reads the big-endian 16-bit word at offset 2 of a record.	byte swap of p+2
+2722	1010:04d2	engine	Builds a table of pointers to consecutive chunks (each with an 8-byte header and big-endian length), probably the song's track chunks.	length from 1010:04a0; pointer = chunk+8
+277E	1010:052e	engine	Reads a variable-length number (7 bits per byte, high bit = more) from the current music track and advances its pointer.	&0x7f, <<7 loop, MIDI-style delta time
+283C	1010:05ec	engine	Prepares a song for playback: silences 11 channels, reads the header's track count and timing division, builds the track table and reads each track's first delta time and status.	loops 0xb channels; 1010:04d2; 1010:052e per track; tables 0x75d4, 0x2c98
+2946	1010:06f6	engine	Starts song playback: resets track pointers, sets the default tempo, processes the first events and sets the timer delay.	tempo 0x7a120 (500000) via 1010:0771; 1010:0e61; 1018:00cd
+298D	1010:073d	engine	Stops song playback and resets the timer rate.	DAT_7956 = 0; 1010:0756
+29A6	1010:0756	engine	Resets the music timer rate to the default.	1018:0050(0)
+29C1	1010:0771	engine	Sets the music tempo: converts microseconds per beat and the timing division into a timer divisor.	long math with 1000 and 0x4aa; 1018:0050
+2A36	1010:07e6	engine	Advances the music sequencer to the track with the soonest next event and returns the wait; at end of song either stops and silences everything or loops back to the start.	end marker '/' (0x2f); DAT_2052 loop flag; tables 0x75d4/0x2c98
+2BBF	1010:096f	engine	Plays or stops a note on a music channel: velocity 0 turns it off, otherwise sets volume if changed and starts the note.	1010:13ef note off, 1010:1214 volume, 1010:130d note on
+2C2A	1010:09da	engine	Handles one music channel event by type (note off, note on, volume-type changes, pitch bend) for channels below 11 and advances the track pointer by the event length.	status>>4&7; length table {2,2,2,2,1,1,2}; 1010:096f, 1010:1214, 1010:12b9
+2DEC	1010:0b9c	engine	Handles a custom music command: 1 loads a 28-byte instrument, 2 sets percussion mode, 3 sets a range value.	1010:1160, 1010:1033, 1010:1104
+2E96	1010:0c46	engine	Handles a music meta event: end of track, tempo change, or a sequencer-specific command with ID 00 00 3F; skips others.	0x2f, 0x51, 0x7f; 1010:0771 tempo; 1010:0b9c
+305F	1010:0e0f	engine	Skips a system-exclusive music event by its variable length.	1010:052e, pointer += length
+30B1	1010:0e61	engine	Music timer step: processes all events due now (meta, sysex, channel) until a nonzero wait, and returns the wait in timer units.	0xff meta, 0xf0/0xf7 sysex; running status; 1010:07e6; returns /10
+3192	1010:0f42	engine	Detects an AdLib card at the given port and then resets the chip.	DAT_2bd0 = port; 1010:1b39; 1010:0f6a
+31BA	1010:0f6a	engine	Resets the AdLib chip: clears all registers, sets default channel state and volumes, melodic mode, and default settings.	writes regs 1-0xf5 = 0; 0x2000 pitch; volume 0x7f for 11 channels
+3283	1010:1033	engine	Switches the AdLib between melodic mode (9 voices) and percussion mode (11 voices with drum frequencies), then reloads default instruments.	DAT_783c 9 or 0xb; DAT_7818; 1010:1472
+32F3	1010:10a3	engine	Enables or disables the AdLib waveform-select feature and resets waveform registers for all 18 operators.	reg 1 = 0x20 or 0; regs 0xe0+
+3354	1010:1104	engine	Sets a range value (probably pitch-bend range), clamped to 1-12.	clamp to 1..0xc; DAT_30fc
+3385	1010:1135	engine	Sets three AdLib depth/mode settings and writes them out.	DAT_2c4c/795e/2bda; 1010:1a43, 1010:182e
+33B0	1010:1160	engine	Loads an instrument (two operators' parameters) onto an AdLib voice.	operator map 0x1a0/0x1b2; 1010:158b
+3464	1010:1214	engine	Sets a voice's volume scaled by the master volume (max 127) and writes it to the AdLib operators.	DAT_0124 * vol / 100; 0x50b0; 1010:1744
+3509	1010:12b9	engine	Sets a voice's pitch-bend value (max 0x3fff) and updates its frequency.	0x2cce table; 1010:1afd
+355D	1010:130d	engine	Starts a note on an AdLib voice (melodic voice or percussion drum) and updates frequency and key-on.	note-12; 0x7942/0x7623; drum bits 0x124; 1010:1afd, 1010:1a43
+363F	1010:13ef	engine	Stops a note on an AdLib voice (clears key-on, or the drum bit in percussion mode).	clears 0x20 bit at 0x761a; 1018:0180; 1010:1a43
+36C2	1010:1472	engine	Loads the default instruments into all 18 operators and, in percussion mode, the drum instruments.	1010:15e9 with tables 0x130-0x192
+37DB	1010:158b	engine	Stores 13 operator parameters into the operator table and writes them to the AdLib.	table 0x7842 stride 0xe; 1010:16e9
+3839	1010:15e9	engine	Converts a 13-byte instrument description to words and loads it onto an operator.	1010:158b
+3888	1010:1638	engine	Writes one AdLib operator parameter group selected by index.	switch 0-0x11 to register writers
+3939	1010:16e9	engine	Writes all register groups for one AdLib operator.	calls 1a43, 182e, 1744, 185f, 18d2, 1927, 197c, 1ab0
+3994	1010:1744	engine	Writes an AdLib operator register, probably the output level (it is used when a volume changes).	1018:0180
+3A7E	1010:182e	engine	Writes an AdLib register; which one is unclear (used after mode and depth settings change).	1018:0180
+3AAF	1010:185f	engine	Writes an operator's attack/decay register unless the operator is disabled.	check 0x1da; 1018:0180
+3B22	1010:18d2	engine	Writes an AdLib operator register; which one is unclear.	1018:0180
+3B77	1010:1927	engine	Writes an AdLib operator register.	1018:0180
+3BCC	1010:197c	engine	Writes an AdLib operator register.	1018:0180
+3C93	1010:1a43	engine	Writes an AdLib register, probably the percussion/depth register (used after drum notes and rhythm-mode changes).	1018:0180
+3D00	1010:1ab0	engine	Writes an AdLib operator register; which one is unclear.	1018:0180
+3D4D	1010:1afd	engine	Computes and stores a voice's frequency and block value.	1018:01bc; table 0x761a
+3D89	1010:1b39	engine	AdLib presence test: resets the timers, starts timer 1, waits and checks the status register; returns 1 if an AdLib responds.	regs 4 (0x80, 0x21, 0x60), 2 = 0xff; status &0xe0 == 0 then 0xc0
+3E60	1010:1c10	engine	Silences all 11 AdLib channels (volume 0 and note off).	1010:1214, 1010:13ef loop 0xb
+3E9E	1010:1c4e	engine	Plays an AdLib sound effect: stops current sound, resets volumes, sets percussion mode, loads each effect channel's two operators from the data, sets volumes, and starts timer-driven playback.	1020:027f, 1020:0299, 1020:04f6, 1010:16e9, 1020:0324
+4065	1010:1e15	engine	Plays or stops notes on AdLib voices 0-3 (-1 leaves a voice alone, 0 stops it, optional retrigger).	1010:13ef, 1010:130d for voices 0-3
+41D3	1018:0023	engine	Stores a value in the timer driver (probably the timer rate or mode).	DAT_1018_000e
+41DF	1018:002f	engine	Programs PIT timer channel 0 with a new divisor.	out 0x43 = 0x36, 0x40
+4200	1018:0050	engine	Sets the music timer rate (0 means default rate) and reprograms the timer.	DAT_1018_0012; 1018:002f
+4224	1018:0074	engine	Installs the music timer interrupt handler: programs the timer and saves the old vector through DOS get/set interrupt vector.	INT 21h twice; old vector saved at 1018:0016
+427D	1018:00cd	engine	Stores the music player's next wait value.	DAT_1018_0020
+4330	1018:0180	engine	Writes a value to an AdLib register, with the status-port reads the chip needs as delays.	out(port), out(port+1); many in(port)
+436C	1018:01bc	engine	Computes the AdLib frequency number and block for a note and pitch bend; other bend ranges go through a jump table.	tables 0x44a, 0x5ca, 0x62a; DAT_30fc; clamp 0x5ff
+4474	1020:0004	engine	Saves the original timer interrupt vector, once.	INT 21h; DAT_06b4 flag; 06ac/06ae
+44B3	1020:0043	engine	Clears the pointer to the active AdLib sound effect.	DAT_06da = DAT_06dc = 0
+44CD	1020:005d	engine	Stops timer-driven sound: restores the timer vector and rate, silences AdLib effects, turns off the PC speaker, and restores the IRQ mask and second vector if they were changed.	vector 0x20/0x22, 0x24/0x26; port 0x61 & 0xfc; port 0x21
+4583	1020:0113	engine	Programs PIT timer channel 0 with a new divisor.	out 0x43 = 0x36, 0x40
+4596	1020:0126	engine	Starts a PC-speaker sound effect: records the tone data and rate and turns on the speaker.	0x122870 / rate; port 0x61 | 3; 1020:0193
+4603	1020:0193	engine	Installs the timer handler for the PC-speaker effect and enables the speaker.	1020:0004; INT 21h; DAT_06f2 = 1; port 0x61
+46EF	1020:027f	engine	Stops timer-driven sound if any is playing.	DAT_06f2; 1020:005d
+4709	1020:0299	engine	Reads an AdLib sound-effect header: rate, channel count and data pointers; returns the channel count.	0x122870 / rate; DAT_06c6..06d6
+4794	1020:0324	engine	Starts the timer for AdLib sound-effect playback.	1020:0004; INT 21h; DAT_06f2 = 2
+4966	1020:04f6	engine	Reads a 16-bit word through a far pointer.	return *p
+4994	1020:0524	engine	Starts a second kind of PC-speaker sound effect (with a repeat count).	0x122870 / rate; port 0x61; 1020:059f
+4A0F	1020:059f	engine	Installs the timer handler for that PC-speaker effect.	1020:0004; INT 21h; DAT_06f2 = 2
+4B28	1020:06b8	engine	Starts digitized sample playback through the PC speaker: records the sample data, length and rate, and sets up the timer.	sample at +0x20, length at +0x1b; rate from +0x1e; 1020:074e
+4BBE	1020:074e	engine	Hooks the timer and second interrupt vectors for sample playback, sets PIT channel 2 mode and enables IRQ0.	out 0x43 = 0x90; vectors 0x20/0x24 set to 1020:07b2/0819; port 0x21
+4C8A	1020:081a	engine	Returns the sound player's current state (0 idle, 1-3 playing).	return DAT_06f2
+4CC0	1028:0000	engine	Loads a font file entry from LBX and makes it the current font; returns 0, or -1 on failure.	1078:0000(name, 1); DAT_0704
+4CF0	1028:0030	engine	Selects font size and color: sets pointers to the font's width and glyph tables and the color index.	stride 0xc0/0x60; color param*8 + 0x28
+4D45	1028:0085	engine	Draws one character (wrapper).	1040:057a
+4D72	1028:00b2	engine	Draws a string at x,y, handling control codes (1/2 shift the color, 6 adds space, 7 adds a given gap); returns the end x.	codes 1,2,3-5,6,7; 1040:057a per glyph
+4E26	1028:0166	engine	Draws a string aligned by its pixel width (probably centered or right-aligned).	1028:01c5 width, then 1028:00b2
+4E58	1028:0198	engine	Draws a string aligned by its pixel width (the other alignment).	1028:01c5 width, then 1028:00b2
+4E85	1028:01c5	engine	Returns a string's width in pixels in the current font.	width table DAT_0004; codes 6, 7
+4EDF	1028:021f	engine	Returns one character's width in pixels.	width table DAT_0004
+4F19	1028:0259	engine	Word-wraps a string to a pixel width by putting line-break codes at word boundaries; returns the total height.	break codes 3/4/5 (1, 1.5, 2 line heights); 1028:03e0
+5094	1028:03d4	engine	Returns the current font's height field.	*(byte*)0xa
+50A0	1028:03e0	engine	Returns the current font's line height.	*(byte*)0x8
+50AC	1028:03ec	engine	Copies a string between far pointers (strcpy-like).	copy until NUL
+50D2	1028:0412	engine	Copies a string, turning each pair of code-6 markers into color-shift codes.	code 6 toggles, emits 1/2
+5114	1028:0454	engine	Stub that returns 0.	return 0
+5124	1028:0464	engine	Selects a font variant and color from a second font table, then sets the font.	DAT_0706; stride 0xc/6; 1028:0030
+5199	1028:04d9	engine	Draws a beveled box (raised or pressed) with a label string inside.	1040:04cb fills; colors param_8*8+0x28; 1028:00b2
+526D	1028:05ad	engine	Stub that returns 0.	return 0
+527D	1028:05bd	engine	Loads entry 3 of the font file (probably a color/remap table) into a global and clears its first 32 words; returns 0, or -1 on failure.	1078:0000(name, 3); DAT_070a; 1028:05f2
+52B2	1028:05f2	engine	Clears the first 32 words of the block loaded from font entry 3.	32-word zero loop over DAT_070a segment
+52C8	1028:0608	engine	Returns the byte at offset 0x80 of a record (unclear table field).	*(p+0x80)
+52E0	1028:0620	engine	Returns the byte at offset 0x40 of a record (unclear table field).	*(p+0x40)
+52F7	1028:0637	engine	Draws an image via the clipped image drawer and steps a 0-2 counter, resetting it to 0 when asked; probably a small three-frame animation.	1040:0630; counter wraps after 2; param==1 resets
+5362	1028:06a2	engine	Returns the first word of the loaded font data.	*(word*)0
+5374	1028:06b4	engine	Returns the second word (offset 2) of the loaded font data.	*(word*)2
+544A	1030:00ba	engine	Fades the screen to black in steps, waiting a frame between each.	1040:11ec with 0..32 step 8; 1058:0000/0016 delay
+5496	1030:0106	engine	Fades the screen in from black in steps, waiting a frame between each.	1040:11ec with 24..0 step 8; 1058 delay
+555F	1030:01cf	engine	Draws a circle by the midpoint algorithm, plotting the eight symmetric points with colors taken from a 32-entry color table at a rotating offset (a color-cycled ring).	1038:0078 pixel plots; param_5 table index % 0x20; error term 3 - 2r
+64A0	1038:0000	engine	Draws a picture frame to the current VGA Mode X page: column by column, plane by plane, from skip/count run data.	VGA sequencer 0x3c4/0x3c5 plane mask; row stride 0x50; DAT_0b5c page
+6518	1038:0078	engine	Plots one pixel in VGA Mode X.	plane mask 1<<(x&3); offset x>>2
+6556	1038:00b6	engine	Draws a line in one color in VGA Mode X with fixed-point stepping.	slope via <<8 divide; plane mask updates; row step 5 paragraphs
+67C4	1038:0324	engine	Draws an animated picture at x,y: skips off-screen positions, applies one-time color fixup, advances the frame counter (looping) and calls the plain or the compressed drawer.	bounds 0x13f/199; frame fields at 0x4/0x6/0x8; 1038:04f8, 1038:0000, 1038:0b93
+6972	1038:04d2	engine	Resets an animated picture to frame 0.	*(seg:4) = 0
+6985	1038:04e5	engine	Sets an animated picture's current frame.	*(seg:4) = param
+6998	1038:04f8	engine	Walks a picture's run data and replaces zero pixels with a given color value (one-time fixup).	run-length walk; 0 -> AL; segment wrap +0x1000
+6A1B	1038:057b	engine	Draws a picture frame scaled down by a ratio, skipping rows and columns to fit (Mode X).	ratio param_6/param_7 step; frame table at 0x14; 0x3c4/0x3c5
+6CE6	1038:0846	engine	Builds a randomly dissolved copy of a picture's pixels in a buffer, keeping each pixel only if a random value passes a threshold (dissolve effect).	1038:08c9 random; buffer 0x72c; transparent 0xff; threshold DAT_0726
+6D69	1038:08c9	engine	Advances a 16-bit shift-register random number mixed with the BIOS tick count.	bits 11^2^7 feedback; 0x46c ticks; word 0x728
+6EE0	1038:0a40	engine	Draws a picture frame mirrored left-to-right in VGA Mode X.	plane mask shifts right, wraps 0x800 and moves back a byte
+7033	1038:0b93	engine	Draws a compressed picture frame in Mode X, expanding byte runs (codes 0xE0 and above).	0xdf threshold; run count &0x1f; 0x3c4/0x3c5
+712B	1038:0c8b	engine	Walks a compressed picture's data and replaces zero pixels with a given color, skipping run codes.	0xdf run codes; 0 -> AL
+7320	1038:0e80	engine	Draws a line in Mode X using a color pattern from a buffer, leaving pattern zeros transparent.	pattern 0x72c + offset; fixed-point stepping
+7423	1038:0f83	engine	Fills a 360-byte color pattern buffer by repeating 8 colors, forward or reversed (for moving patterned lines).	0x168 bytes; 8-entry cycle; buffer 0x72c
+754A	1040:00da	engine	Graphics initialization: loads the font file, sets the video segment, then loads the font, remap data and mouse cursor images; returns the file handle or -1.	called with VFONTS.LBX; 0xa000; 1028:0000, 1028:05bd, 1048:0000
+75F9	1040:0189	engine	Selects the displayed video page as the draw page.	DAT_0b5c = page*0x400 + 0xa000
+760B	1040:019b	engine	Selects the hidden video page as the draw page.	DAT_0b5c = (1-page)*0x400 + 0xa000
+7621	1040:01b1	engine	Page flip: saves the mouse background, draws the cursor on the back page, shows that page by changing the CRTC start address, waits for vertical retrace, and fixes up the cursor.	out 0x3d4/0x3d5 reg 0xc; DAT_0b5e toggle; 1058:009d; 1040:0786, 1048:03c9
+76BE	1040:024e	engine	Copies the whole displayed page to the other page plane by plane, redrawing the mouse cursor if it moved during the copy.	read map 0x3ce/0x3cf; 2000 words per pass; up to 0x3e80; mouse checks 1048:0616/062f
+793B	1040:04cb	engine	Fills a rectangle with one color in VGA Mode X (edge plane masks plus full middle bytes).	plane masks; row stride 0x50
+79EA	1040:057a	engine	Draws one font glyph at the current position, column by column, mapping pixel values through the current color table.	glyph pointer table DAT_0002; widths DAT_0004; color map DAT_0006
+7AA0	1040:0630	engine	Draws a small run-length image clipped to the screen width and bottom, probably the mouse cursor.	clip at x 0x140; bottom 0x3e80; high-bit skip codes
+7B44	1040:06d4	engine	Saves the 16x16 screen area under the mouse cursor (all four planes) into a buffer.	read map 0x3ce; buffer 0xb60; clip at x>>2 0x4d, y 0xb8
+7BF6	1040:0786	engine	Saves the screen area under the mouse cursor on the other page into a second buffer.	buffer 0x1010; same layout as 1040:06d4
+7CAC	1040:083c	engine	Copies the second cursor-background buffer into the first.	600 words 0x1010 -> 0x0b60
+7CC6	1040:0856	engine	Restores the saved screen area under the mouse cursor.	buffer 0xb60 written back plane by plane
+7D42	1040:08d2	engine	Restores the saved screen area under the mouse cursor (same as 1040:0856).	buffer 0xb60 written back plane by plane
+7E7B	1040:0a0b	engine	Returns 1 if the draw page is not the first video page, else 0.	DAT_0b5c != 0xa000
+85AD	1040:113d	engine	Copies a 768-byte palette from a loaded data block into the working palette.	0x180 words
+85D5	1040:1165	engine	Rotates a range of palette colors by an offset and writes them to the VGA DAC on vertical retrace (color cycling).	DAC 0x3c8/0x3c9; retrace 0x3da; buffer 0x72c
+865C	1040:11ec	engine	Writes the palette darkened by a step to the VGA DAC on vertical retrace (one fade step).	value - 2*step clamped at 0; 0x3c8/0x3c9; 0x3da
+87A0	1048:0000	engine	Loads the mouse cursor images from LBX entry 4; returns 0, or -1 on failure.	1078:0000(name, 4); DAT_161e
+87D6	1048:0036	engine	Sets the mouse cursor region list (count and table of cursor image and rectangle) and picks the default cursor.	DAT_162c, DAT_1640; 6-word entries
+8815	1048:0075	engine	Picks the mouse cursor image for a screen position from the cursor region list.	rectangle test entries [2..5]; DAT_1620/162e
+8862	1048:00c2	engine	Returns the current cursor's offset value (probably its hotspot).	DAT_162e
+8866	1048:00c6	engine	Returns the mouse button state (left/right bits).	INT 33h; &3
+8884	1048:00e4	engine	Waits until all mouse buttons are released.	INT 33h loop while buttons
+88A4	1048:0104	engine	Returns the mouse X position (halved to 320-pixel units).	INT 33h; CX>>1
+88C1	1048:0121	engine	Returns the mouse Y position.	INT 33h; DX
+88DC	1048:013c	engine	Mouse initialization: resets the driver, sets ranges and handler, waits for buttons up; returns -1 if a mouse is present, 0 if not.	INT 33h calls; DAT_1624 = 1
+8973	1048:01d3	engine	Sets a mouse flag to 1 (unclear purpose).	DAT_1626 = 1
+897A	1048:01da	engine	Mouse shutdown: remembers the last position and removes the mouse handler.	DAT_163a/163c from 1048:0104/0121; INT 33h
+89B9	1048:0219	engine	Calls the mouse driver with cursor drawing briefly disabled, probably installing the event handler.	DAT_1622 0 then 1; two INT 33h
+89E8	1048:0248	engine	Calls the mouse driver with cursor drawing briefly disabled, probably removing the event handler.	DAT_1622 0 then 1; two INT 33h
+8AC6	1048:0326	engine	Turns mouse cursor drawing on.	DAT_1622 = 1
+8AD4	1048:0334	engine	Turns mouse cursor drawing off.	DAT_1622 = 0
+8AE1	1048:0341	engine	Saves the cursor-drawing flag and turns cursor drawing off.	DAT_163e = DAT_1622; DAT_1622 = 0
+8AF9	1048:0359	engine	Restores the cursor-drawing flag saved earlier.	DAT_1622 = DAT_163e
+8B20	1048:0380	engine	Draws the mouse cursor on the displayed page.	1040:0189; 1040:0630
+8B69	1048:03c9	engine	Draws the mouse cursor on the hidden page.	1040:019b; 1040:0630
+8BB2	1048:0412	engine	Calls the mouse driver (probably to set the mouse position).	INT 33h
+8BCD	1048:042d	engine	Checks whether a key is waiting, with cursor drawing paused.	INT 16h; 1048:0341/0359
+8BEA	1048:044a	engine	Reads a key and translates it to a game key code: Esc, arrows and keypad, F1-F10, Home/End/PgUp/PgDn and others.	INT 16h; scan codes 0x4be0, 0x3b00-0x4400; returns 0x1b, 1-4, 0x0e-0x17, 0x80-0x87
+8DB6	1048:0616	engine	Returns the mouse X position, or the stored position when there is no mouse.	DAT_1624; DAT_1628; 1048:0104
+8DCF	1048:062f	engine	Returns the mouse Y position, or the stored position when there is no mouse.	DAT_1624; DAT_162a; 1048:0121
+8DE8	1048:0648	engine	Sets the mouse position (stored, and in the driver if a mouse is present).	DAT_1628/162a; 1048:0412
+8E13	1048:0673	engine	Returns the X position of the last mouse click.	DAT_1632
+8E17	1048:0677	engine	Returns the Y position of the last mouse click.	DAT_1634
+8E1B	1048:067b	engine	Returns and clears the mouse-clicked flag.	DAT_1630
+8E25	1048:0685	engine	Returns and clears the second mouse-event flag.	DAT_1636
+8E2F	1048:068f	engine	Records a click position and sets the event flag.	DAT_1636 = 1; DAT_1632/1634
+8E46	1048:06a6	engine	Mouse event handler: on a button event, records the position and sets the click flags.	param_3 & 7; DAT_1630/1636/1632/1634
+8EA0	1050:0000	engine	Main input loop for the current set of screen controls: handles hotkeys, Enter and +/- keys, highlights the control under the mouse, waits for a click, and returns the index of the control used (0 for none).	control table DAT_7614 (0x18-byte entries), count DAT_711e; types 3, 5/6, 7; 1050:1c8d key lookup; 1050:656c, 1050:625f/62f7, 1050:60b5
+A075	1050:11d5	engine	Single-pass input check for the screen controls without waiting for a click: handles hotkeys and +/- keys, moves the pointer to the chosen control, redraws highlights, and returns the control index or 0.	control table DAT_7614; DAT_2ccc/2ce0 pointer position; DAT_4e40; 1050:1c8d, 1050:656c, 1048:0648
+AB2D	1050:1c8d	engine	Keyboard handling for the on-screen control list: reads a key, uppercases it, finds the next active control whose hotkey matches and moves the cursor to its centre; otherwise arrow/diagonal key codes move the cursor to the nearest control in that direction. Returns the key.	control table DAT_7614 (0x18-byte entries: rect at +2..+8, hotkey at +0x16, active at +0x14), count DAT_711e; key codes 1-4/0x19-0x1d mapped to L/R/U/D/W/X/Y/Z for FUN_1050_3f63; cursor moves via FUN_1048_0075/FUN_1040_06d4
+AEBC	1050:201c	engine	Finds the nearest control in a given direction (dx,dy) from a screen point, skipping the current control; used for keyboard cursor navigation between controls, with separate searches for straight and diagonal directions.	loops over control table DAT_7614 types <8 or 9, active, no hotkey; distance via FUN_1088_25ec (long multiply) and FUN_1088_2552 (long divide); window +/-6 pixels; ratio tests 0x2c, 0x21-0x6a
+CAC7	1050:3c27	engine	Moves the cursor to the centre of a given control when no mouse is in use (keyboard cursor mode), keeping it on the 320x200 screen.	DAT_1646 == 0; centre of rect in DAT_7614 entry; bounds 0x140/200; FUN_1048_0075, FUN_1040_06d4, FUN_1048_0648
+CC2F	1050:3d8f	engine	Returns the index of the control under the mouse cursor (cursor hot-spot offset added), or 0 if none.	FUN_1048_0616/062f (cursor x/y), DAT_1098_2dcc offset, rect test over DAT_7614 entries
+CE03	1050:3f63	engine	Handles a direction code (L, R, U, D and diagonals W, X, Y, Z): finds the control under the cursor, then the nearest control in that direction, and moves the cursor to its centre.	switch on 0x44/0x4c/0x52/0x55/0x57-0x5a giving dx/dy; calls FUN_1050_201c; cursor update FUN_1048_0075/FUN_1040_06d4
+E5C3	1050:5723	engine	Adds a picture button to the control list: position given, width/height taken from the picture, type 6, uppercase hotkey; draws the picture and returns the new control index.	type 6 at +0x12; FUN_1028_06a2/06b4 (picture width/height); FUN_1038_0324 draw; DAT_711e incremented
+E8C5	1050:5a25	engine	Clears the control list (count back to 1) and resets the current-control marker.	DAT_711e = 1; DAT_4e40 = -1
+EC6F	1050:5dcf	engine	Adds a plain rectangular click area to the control list with an uppercase hotkey; returns the new control index.	type 9 at +0x12; rect x1,y1,x2,y2 params; hotkey at +0x16; DAT_711e incremented
+EF55	1050:60b5	engine	Slider control: converts the mouse position along the control (horizontal, or vertical and inverted) into a 0-100 value, stores it into the slider's variable and returns it.	percent calc *100 / width; clamp 0..100; field +0xe orientation, +0x10 variable pointer; FUN_1050_63a9
+F0FF	1050:625f	engine	Slider control: raises the slider's value by 5, capped at 100.	FUN_1050_638f read, +5, max 100, FUN_1050_63a9 write via entry +0x10
+F197	1050:62f7	engine	Slider control: lowers the slider's value by 5, floored at 0.	FUN_1050_638f read, -5, min 0, FUN_1050_63a9 write via entry +0x10
+F22F	1050:638f	engine	Reads an int through a pointer (slider value accessor).	returns *param_1; used by FUN_1050_625f/62f7
+F249	1050:63a9	engine	Writes an int through a pointer (slider value accessor).	*param_2 = param_1; used by slider routines
+F266	1050:63c6	engine	Initialises the input/control system: allocates the control table, selects keyboard-only or mouse mode (detecting a mouse in mode 1), centres the cursor at 158,100 and clears the control list.	FUN_1068_00db(0x104) alloc into DAT_7616; FUN_1048_013c mouse detect; DAT_1646; cursor 0x9e,100; FUN_1050_5a25
+F375	1050:64d5	engine	Polls input once: counts down a click delay, runs the mouse or keyboard control handler and returns the control hit (0 while the delay is active).	DAT_7088 countdown; DAT_1646 selects FUN_1050_0000 (mouse) or FUN_1050_11d5 (keyboard); FUN_1040_0189/019b around it
+F40C	1050:656c	engine	Draws one control in a given state: text button (font/colours then text in its rectangle), filled rectangle button with text (colour depends on state), or text label.	switch on type +0x12 (0,1,3); FUN_1028_0464 font/colours, FUN_1028_04d9, FUN_1040_04cb fill rect, FUN_1028_00b2, FUN_1028_0637
+F7E0	1058:0000	engine	Timer: records the current BIOS tick count as the start mark.	reads 0040:006C/006E into DAT_1648/164a
+F7F6	1058:0016	engine	Timer: waits until the given number of BIOS ticks have passed since the start mark (gives up after 400 ticks); only when the timer flag is on.	DAT_164c flag; BIOS ticks 0x46c; limit 400
+F833	1058:0053	engine	Timer: like the tick wait, but returns early when a mouse button is pressed.	FUN_1048_00c6 (int 33h button state); BIOS ticks 0x46c; limit 400; DAT_164c
+F87D	1058:009d	engine	Waits for the start of the next VGA vertical retrace.	polls port 0x3DA bit 8
+F8FC	1060:006c	engine	DOS call wrapper, probably setting the disk transfer area for file searches.	single int 21h; same segment as find-first/next routines
+F912	1060:0082	engine	DOS file search: find-first when given a pattern, otherwise find-next; copies the found file name to the output buffer, returns -1 on success or 0 (empty name) when nothing found.	int 21h; copies from DTA+0x1e (file name)
+F97C	1060:00ec	engine	DOS file search returning the found file's size (low word), or 0 if not found.	int 21h; returns DTA+0x1a (file size)
+FA90	1068:0000	engine	DOS open file; returns the handle or 0 on failure.	int 21h, carry checked; used by LBX loaders with name + extension
+FAB0	1068:0020	engine	DOS close file.	single int 21h; called after LBX reads
+FAC4	1068:0034	engine	DOS file seek; returns -1 on success, 0 on error.	int 21h, carry; used with LBX offsets
+FB16	1068:0086	engine	DOS read into a near buffer; returns -1 on success, 0 on error.	int 21h, carry; LBX loaders read 4-byte offsets with it
+FB3E	1068:00ae	engine	DOS read into a far (segment) buffer; returns -1 on success, 0 on error.	int 21h, carry; LBX loaders read 0x8000-byte chunks with segment advance 0x800
+FB6B	1068:00db	engine	Allocates DOS memory paragraphs and writes the block header (signature 0x12FA, size, used=1); returns the segment or 0.	int 21h; header words 0x12fa, param+1, 1
+FB9F	1068:010f	engine	DOS memory call, probably freeing an allocated block.	single int 21h; in memory-allocation segment
+FBB3	1068:0123	engine	Fatal error exit: releases EMS handles, shuts down the sound/graphics side, resets the video mode, prints the message with CR/LF and exits to DOS.	FUN_1080_091d EMS release; FUN_1010_02e1; FUN_1048_01da; int 10h; appends "\r\n\r\n$" then int 21h print + exit; called by FUN_1078_08c5
+FBF4	1068:0164	engine	Reads a word from a far memory block at a given offset (used for allocation headers).	returns *param_1; compared with 0x12fa by LBX loaders
+FC06	1068:0176	engine	Writes a word into a far memory block at a given offset (used for allocation headers).	*param_1 = param_3; LBX loaders update used-size word at offset 4
+FC1B	1068:018b	engine	Returns the largest free DOS memory block in kilobytes.	int 21h with BX=0xFFFF, result >> 6
+FCAE	1068:021e	engine	Performs a DOS call with mouse cursor drawing suspended and then restored; exact call unclear.	FUN_1048_0341 / FUN_1048_0359 (save/clear and restore DAT_1622) around int 21h
+FD50	1070:0000	engine	Detects expanded memory (EMS): opens the EMM device, checks it is a device and ready, requires EMS version 4.0+, and stores the page frame segment. Returns -1 if usable.	int 21h ioctl, int 67h version >= 0x40, DAT_1698 page frame
+FDA8	1070:0058	engine	Allocates EMS pages and names the handle; returns the handle or 0.	two int 67h calls; returns DX handle; called with a name string (0x1eae) by FUN_1080_07e2
+FDE4	1070:0094	engine	Reads the name of an EMS handle into a buffer (8 characters, terminated); returns -1 on success.	int 67h; writes NUL at buffer+8
+FE1A	1070:00ca	engine	Releases an EMS handle.	single int 67h; called for each cached handle by FUN_1080_091d
+FE2E	1070:00de	engine	Copies bytes from EMS memory to conventional memory: maps four logical pages into the page frame and copies the requested count.	four int 67h page maps; offset & 0x3fff; DAT_1698 frame; byte copy loop
+FE8D	1070:013d	engine	Copies bytes from conventional memory into EMS memory (maps four pages into the page frame, then copies).	four int 67h page maps; offset & 0x3fff; DAT_1698 frame; reverse-direction byte copy
+FEF0	1078:0000	engine	LBX loader: loads an entry of an LBX file into newly allocated memory, from the EMS cache when present, otherwise by opening NAME.LBX, reading the entry's start/end offsets, allocating paragraphs and reading it in 32K chunks; reports not-found / corrupted / out-of-memory errors.	FUN_1078_0a2c name fix, FUN_1080_0207 EMS path, ".LBX" append, FUN_1068_0000/0034/0086/00ae/0020, FUN_1068_00db alloc, error codes 1-3 to FUN_1078_08c5
+10126	1078:0236	engine	LBX loader: reloads an LBX entry into an existing allocated block (checks the 0x12FA header and block size), from EMS cache or from the file; errors if the block is too small or invalid.	FUN_1080_0386 EMS path; header check 0x12fa via FUN_1068_0164; size compare gives error 5; sets used size via FUN_1068_0176; FUN_1078_08c5
+103C2	1078:04d2	engine	LBX loader: appends an LBX entry into the free space of an existing allocated block after what is already used, from EMS cache or from the file; errors if space is too small or the block is invalid.	FUN_1080_054c EMS path; header 0x12fa; reads used/size words at offsets 2 and 4; error 5 "too small by N pages"; FUN_1078_08c5
+107B5	1078:08c5	engine	Builds and shows the LBX fatal error message ("NAME.LBX [entry N] could not be found / has been corrupted / insufficient memory / was not properly allocated / failed to reload, too small by N pages") and halts the game.	strings ".LBX [entry ", " could not be found. Game halted!", " has been corrupted...", "Insufficient memory. You need at least 560K free...", " failed to reload..."; FUN_1068_0123
+108F0	1078:0a00	engine	Tracks the lowest free-memory figure seen so far (memory low-water mark).	FUN_1068_018b free KB; DAT_16a4 = min
+1091C	1078:0a2c	engine	Normalises an LBX file name in place: uppercases it and cuts it at the dot.	lowercase -> -0x20; '.' replaced with NUL; called at start of LBX loaders
+10BA7	1080:0207	engine	LBX loader, EMS path: finds the LBX file in the EMS cache, reads the entry's offsets from EMS, allocates conventional memory and copies the entry out in 32K pieces. Returns the segment or 0.	FUN_1080_071f lookup, FUN_1070_00de EMS copy, FUN_1068_00db alloc, 0x8000 chunks
+10EEC	1080:054c	engine	LBX loader, EMS path: copies an LBX entry from the EMS cache into the free space of an existing allocated block (checks the 0x12FA header and space).	FUN_1080_071f, header 0x12fa via FUN_1068_0164, FUN_1068_0176 update used, FUN_1070_00de
+110BF	1080:071f	engine	Looks up an LBX file name (up to 8 characters) in the EMS cache table and returns its EMS handle, or 0.	table at 0x762e, 12-byte entries, handle at DAT_7638; count DAT_16a6
+11182	1080:07e2	engine	Sets up the EMS cache: detects EMS, scans existing EMS handles for one named for this program, allocates one if missing, then records all named handles (LBX files already cached) in the cache table, up to 40.	FUN_1070_0000 detect, FUN_1070_0094 handle names, FUN_1088_1b36 name compare, FUN_1070_0058 alloc; loops 1..0x3c; DAT_4e3e EMS flag; DAT_16a6 < 0x28
+112BD	1080:091d	engine	Releases every EMS handle recorded in the cache table.	loop over DAT_16a6, FUN_1070_00ca
+11482	1088:00d2	runtime	C runtime: empty stub routine.	returns immediately; in runtime segment 1088
+114B8	1088:0108	runtime	C runtime startup: saves an interrupt vector, runs an optional init hook, reads the _C_FILE_INFO environment entry to inherit open-file flags, and marks handles 0-4 that are character devices.	string _C_FILE_INFO; int 21h; device bit 0x80 sets flag 0x40 in file-flag table DAT_16f1; FUN_1088_027d init tables
+1157D	1088:01cd	runtime	C runtime: exit entry point, jumps into the common termination code.	calls 0x1088:01ee
+11584	1088:01d4	runtime	C runtime: second exit entry point (probably the fast exit variant) into the common termination code.	calls 0x1088:01ee
+11600	1088:0250	runtime	C runtime termination: runs an optional exit hook, restores the saved interrupt vector and returns to DOS.	DAT_1952/1954 hook; int 21h calls; flag at 0x1712
+1162D	1088:027d	runtime	C runtime: calls each non-null function pointer in an initialiser/terminator table, from the end back to the start.	loop SI<DI over far pointer table
+11640	1088:0290	runtime	C runtime: writes the runtime error banner (messages 0xFC and 0xFF) around an optional hook call.	FUN_1088_053b(0xfc), FUN_1088_053b(0xff), hook DAT_1718
+11662	1088:02b2	runtime	C runtime: jumps to the runtime-error/abort routine.	calls FUN_1088_00e3; used on stack-check failure
+11668	1088:02b8	runtime	C runtime stack check (called at entry to most functions): reserves the frame and aborts with a stack overflow error if the stack limit is crossed.	compares against stack limit DAT_1720; FUN_1088_00e3 on failure; called at start of nearly every function
+1168C	1088:02dc	runtime	C runtime null-pointer check at exit: checksums the start of the data segment and reports a runtime error if it was overwritten.	XOR of 0x42 bytes compared with 0x55; FUN_1088_0290, FUN_1088_053b(1)
+116B0	1088:0300	runtime	C runtime startup: splits the DOS command line into argc/argv on the stack, handling quotes and backslashes, with the program path as argv[0].	PSP command tail, '"' and '\\' handling, DAT_1705 argc, DAT_1707 argv
+11842	1088:0492	runtime	C runtime startup: builds the environment pointer array from the DOS environment block, leaving out the _C_FILE_INFO entry.	string _C_FILE_INFO=; environment segment at PSP:2C; FUN_1088_0572 alloc; DAT_1709
+118C0	1088:0510	runtime	C runtime: finds the text of a runtime error message by number in the message table.	table DAT_1ec0 terminated by -1; strings like "R6000 - stack overflow"
+118EB	1088:053b	runtime	C runtime: writes a numbered runtime error message to the console.	FUN_1088_0510 lookup; int 21h write; hook check 0xd6d6
+11922	1088:0572	runtime	C runtime startup allocator: allocates memory with a fixed 1K growth size and aborts with a runtime error if it fails.	DAT_18ec temporarily 0x400; thunk_FUN_1088_173b; FUN_1088_00e3 on failure
+11970	1088:05c0	runtime	C runtime: maps a DOS error code to a C errno value.	DAT_16ed doserrno, table at 0x1726, DAT_16e2 errno, DOS version check
+1199E	1088:05ee	runtime	C runtime: closes a stream: flushes it, frees its buffer, closes the handle and deletes it if it was a temporary file.	flags +6 & 0x83/0x40; FUN_1088_0c96 flush, FUN_1088_0a8c free buffer, FUN_1088_127a close, FUN_1088_2544 delete, temp number at +0xa4
+11A58	1088:06a8	runtime	C runtime: opens a stream: gets a free FILE slot and opens the file with the given mode.	FUN_1088_1246 free stream, FUN_1088_0afc open with mode
+11A84	1088:06d4	runtime	C runtime: wrapper that opens a stream (calls the stream-open routine).	calls FUN_1088_06a8
+11A9A	1088:06ea	runtime	C runtime: reads count items of a given size from a stream into a buffer; returns the number of complete items read.	param_2*param_3 bytes; FUN_1088_0912 fill buffer, FUN_1088_14d0 direct read, FUN_1088_1ba4 copy; EOF/error flags 0x10/0x20
+11B7E	1088:07ce	runtime	C runtime: writes count items of a given size from a buffer to a stream; returns the number of complete items written.	FUN_1088_09a8 flush-char, FUN_1088_15ba write, FUN_1088_1ba4 copy, error flag 0x20
+11C84	1088:08d4	runtime	C runtime: formatted print to standard output (temporary buffering, format engine, then unbuffer).	stdout FILE at DAT_1748; FUN_1088_0be4, FUN_1088_0d6e, FUN_1088_0c57
+11CC2	1088:0912	runtime	C runtime: refills a stream's input buffer from the file and returns the next character, or -1 on end of file/error.	allocates buffer FUN_1088_0ab8; FUN_1088_14d0 read; EOF flag 0x10, error 0x20
+11D58	1088:09a8	runtime	C runtime: writes a character to a stream when its buffer is full, flushing (or allocating) the buffer; returns the character or -1.	FUN_1088_15ba write, FUN_1088_0ab8 buffer alloc, stdin/stdout/stderr at 0x1748/0x1750/0x1760, FUN_1088_129a seek for append
+11E3C	1088:0a8c	runtime	C runtime: frees a stream's allocated buffer and clears its buffer pointers.	flag 8 (own buffer); thunk_FUN_1088_171a free
+11E68	1088:0ab8	runtime	C runtime: gives a stream a 512-byte buffer, or a one-byte internal buffer if allocation fails.	thunk_FUN_1088_173b(0x200); flags 8/4; size at +0xa2
+11EAC	1088:0afc	runtime	C runtime: parses an fopen mode string (r, w, a, +, t, b), opens the file and fills in the stream.	mode chars 0x72/0x77/0x61/0x2b/0x74/0x62; FUN_1088_1314 open; DAT_173e stream count
+11F94	1088:0be4	runtime	C runtime: gives stdout/stderr/stdprn a temporary 512-byte buffer during a print call.	FILEs 0x1748/0x1750/0x1760; buffers DAT_1882/1884/1886; flag 0x11
+12007	1088:0c57	runtime	C runtime: ends the temporary buffering of a standard stream, flushing it if it is a device.	flag 0x10 at +0xa0; device flag 0x40; FUN_1088_0c96
+12046	1088:0c96	runtime	C runtime: flushes a stream's write buffer to the file (or all streams when passed null); returns 0 or -1.	FUN_1088_15ba write; FUN_1088_0d12 when stream is null
+120C2	1088:0d12	runtime	C runtime: flushes all open streams; returns the count flushed or -1 on error depending on the mode.	stream table 0x1740..DAT_1880 step 8; FUN_1088_0c96
+1211E	1088:0d6e	runtime	C runtime: printf formatting engine: classifies each format character through a state table and dispatches to the handler for it.	class table at 0x1888, jump table at 0xd5e; FUN_1088_02b8
+12529	1088:1179	runtime	C runtime printf helper: fetches the next int argument from the argument list.	reads and advances argument pointer at BP+10
+12531	1088:1181	runtime	C runtime printf helper: fetches the next long argument from the argument list.	reads two words, advances pointer by 4
+1253D	1088:118d	runtime	C runtime printf helper: fetches the next argument as int or long depending on the size flag.	flag 0x20 at BP-4; FUN_1088_1181 / FUN_1088_1179
+1255A	1088:11aa	runtime	C runtime printf helper: writes one character to the output stream (putc), flushing when the buffer is full.	count at stream+2 decremented; FUN_1088_09a8
+12584	1088:11d4	runtime	C runtime printf helper: writes a run of characters (count in CX) to the output stream, flagging errors.	loop over FUN_1088_11aa; error -> -1 at BP-8
+125A2	1088:11f2	runtime	C runtime printf helper: second copy of the write-characters loop (count in CX), probably used for padding.	loop over FUN_1088_11aa; identical body to FUN_1088_11d4
+125BE	1088:120e	runtime	C runtime number formatting helper: converts a long value to digits in a given radix, writing backwards into a buffer.	repeated division by CX; '0'+digit, letter offset at BP-1 for digits > 9
+125F6	1088:1246	runtime	C runtime: finds a free FILE slot in the stream table and clears it.	table 0x1740..DAT_1880, step 8; flags & 0x83 == 0; handle 0xff
+1262A	1088:127a	runtime	C runtime: closes a DOS file handle and clears its flag entry.	handle < DAT_16ef; int 21h; DAT_16f1 cleared; FUN_1088_0598 error map
+1264A	1088:129a	runtime	C runtime: moves a file's read/write position (seek from start, current or end), returning the new position.	int 21h; handle check DAT_16ef; clears flag bit 2 in DAT_16f1
+126C4	1088:1314	runtime	C runtime: opens or creates a file with C open flags (create, truncate, exclusive, append, text/binary), records the handle's flags and returns the handle or -1.	many int 21h calls; flags 0x100/0x200/0x400/0x8000/0x4000; ^Z (0x1a) check; DAT_16f1 flag table
+1286F	1088:14bf	runtime	C runtime: empty stub routine.	returns immediately
+12880	1088:14d0	runtime	C runtime: reads from a file handle; in text mode converts CR/LF to LF and stops at Ctrl-Z.	int 21h; text flag 0x80; 0x0d/0x0a/0x1a handling; DAT_16f1
+1296A	1088:15ba	runtime	C runtime: writes to a file handle; in text mode expands LF to CR/LF through a stack buffer.	int 21h; '\n' -> '\r\n'; FUN_1088_16fa stack space; FUN_1088_166e flush piece
+12A1E	1088:166e	runtime	C runtime write helper: writes the built-up piece of the text-mode buffer to the file and counts the bytes written.	int 21h; FUN_1088_05ad on short write
+12AAA	1088:16fa	runtime	C runtime: returns how much stack space is left.	stack pointer minus limit DAT_1720
+12ABE	1088:170e	runtime	C runtime: allocates a block from the near heap, growing the heap once if no free block is large enough; returns 0 on failure (thunk).	size < 0xffe9; FUN_1088_1764 search, FUN_1088_17e0 grow
+12AC4	1088:1714	runtime	C runtime: frees a near heap block by marking it free (thunk).	sets bit 0 of header at ptr-2; updates rover DAT_16b6
+12ACA	1088:171a	runtime	C runtime: frees a near heap block by marking it free.	sets bit 0 of header at ptr-2; rover DAT_16b6; lower bound DAT_16b4
+12AEB	1088:173b	runtime	C runtime: allocates a block from the near heap, growing the heap once if needed; returns 0 on failure.	size < 0xffe9; FUN_1088_1764 search, FUN_1088_17e0 grow
+12B14	1088:1764	runtime	C runtime heap: searches the free list for a block of the requested size, merging adjacent free blocks and splitting the one it takes.	block headers with free bit 1; rover at +8; end marker
+12B90	1088:17e0	runtime	C runtime heap: grows the near heap by asking DOS for more memory in increments and adds the new space as a free block.	DAT_18ec growth size, FUN_1088_186c DOS resize, end marker 0xfffe
+12C1C	1088:186c	runtime	C runtime heap: resizes the program's DOS memory block to make room for heap growth.	int 21h; paragraphs = bytes >> 4; DAT_16e8 limit
+12C6D	1088:18bd	runtime	C runtime heap: walks the heap to its end marker.	follows block sizes until 0xfffe
+12C8E	1088:18de	runtime	C runtime: appends one string to another (strcat).	finds end of dest, copies source with word moves; returns dest
+12CCE	1088:191e	runtime	C runtime: copies a string (strcpy).	length scan then word copy including NUL
+12D00	1088:1950	runtime	C runtime: returns the length of a string (strlen).	scan for NUL, returns count
+12D1C	1088:196c	runtime	C runtime: compares up to n characters of two strings (strncmp).	length-limited compare; returns -1/0/1
+12D56	1088:19a6	runtime	C runtime: converts a decimal string to an int, skipping leading spaces/tabs and handling a sign (atoi, thunk copy).	skips 0x20/0x09; '+'/'-'; *10 + digit
+12D5A	1088:19aa	runtime	C runtime: converts a decimal string to an int, skipping leading spaces/tabs and handling a sign (atoi).	skips 0x20/0x09; '+'/'-'; *10 + digit
+12DAE	1088:19fe	runtime	C runtime: converts an integer to a string in a given radix (itoa-style wrapper).	calls FUN_1088_1bdc; called with radix 10 (0xa) by FUN_1078_08c5
+12DCA	1088:1a1a	runtime	C runtime: number-to-string wrapper (probably the long version of the itoa-style routine).	calls FUN_1088_1bd0
+12DD4	1088:1a24	runtime	C runtime: looks up an environment variable by name and returns a pointer to its value (getenv).	environment array DAT_1709; FUN_1088_1950 strlen, '=' check, FUN_1088_196c strncmp
+12E34	1088:1a84	runtime	C runtime heap query: walks the heap and adds the free space left at the top, probably reporting available near-heap memory.	FUN_1088_1a9e + FUN_1088_1ae8
+12E4E	1088:1a9e	runtime	C runtime heap query helper: walks the heap blocks finding the largest free block and counting how many blocks of a given size would fit.	free bit 1, end marker 0xfffe, division by size
+12E98	1088:1ae8	runtime	C runtime heap query helper: returns the unallocated space between the heap end and the top of the data segment.	ptr-2 top, +4 heap end
+12EAE	1088:1afe	runtime	C runtime: reads a byte from an I/O port (inp).	in(param_1)
+12EBC	1088:1b0c	runtime	C runtime: finds the first occurrence of a character in a string (strchr).	forward scan; null if not found
+12EE6	1088:1b36	runtime	C runtime: compares two strings ignoring case (stricmp).	letters folded to lowercase via +0xbf/0x1a/0x20 trick; returns -1/0/1
+12F28	1088:1b78	runtime	C runtime: finds the last occurrence of a character in a string (strrchr).	length scan then backward scan; null if not found
+12F54	1088:1ba4	runtime	C runtime: copies n bytes of memory (memcpy).	odd-byte align, word moves, trailing byte
+12FE0	1088:1c30	runtime	C runtime: seeds the random number generator (srand).	DAT_190c = seed, DAT_190e = 0
+12FF2	1088:1c42	runtime	C runtime: returns the next pseudo-random number 0-32767 (rand).	seed * 0x343fd + 0x269ec3; high word & 0x7fff
+1301A	1088:1c6a	runtime	C runtime spawn/exec helper: builds the environment block (adding _C_FILE_INFO with inherited handle flags) and the command-tail string for a child program; fails if the command line exceeds 125 characters.	string _C_FILE_INFO; DAT_1709 env; limit 0x7d; errno 7/0xc; thunk_FUN_1088_173b alloc
+13292	1088:1ee2	runtime	C runtime spawn/exec helper: does the DOS load-and-execute of a child program, resizing memory around it and restoring state afterwards.	many int 21h; DAT_16e8 memory top; FUN_1088_05ad error exit
+13616	1088:2266	runtime	C runtime: spawn/exec wrapper that calls the extension-searching spawn routine.	calls FUN_1088_2412
+1362E	1088:227e	runtime	C runtime spawn/exec: optionally takes the shell from the environment, builds environment and arguments, opens the program file to read its header, then runs it.	FUN_1088_1a24 getenv (COMSPEC string nearby), FUN_1088_1c6a, FUN_1088_1314 open, FUN_1088_14d0 read, FUN_1088_129a, FUN_1088_127a, FUN_1088_1ee2
+137C2	1088:2412	runtime	C runtime spawn/exec: if the program name has no extension, tries each of three default extensions (probably .COM/.EXE/.BAT) until one exists, then runs it.	FUN_1088_1b78 strrchr for '\\' and '/', FUN_1088_1b0c strchr '.', extension table DAT_193a, FUN_1088_2524 access check, FUN_1088_227e
+138D4	1088:2524	runtime	C runtime: checks a file's existence/attributes through DOS (access-style), mapping errors to errno.	int 21h; FUN_1088_0598; used to probe program extensions
+138F4	1088:2544	runtime	C runtime: deletes a file through DOS (remove/unlink), mapping errors to errno.	int 21h; FUN_1088_0598; called from stream close for temporary files
+13902	1088:2552	runtime	C runtime: signed 32-bit long division helper.	sign handling, shift-normalised divisor, quotient correction
+1399C	1088:25ec	runtime	C runtime: 32-bit long multiplication helper.	lo*lo + cross terms
+139CE	1088:261e	runtime	C runtime: signed 32-bit long remainder helper.	same structure as long divide, returns remainder with dividend's sign
+13A6E	1088:26be	runtime	C runtime: 32-bit long shift helper with the count in CL; Ghidra shows only the count loop.	loop on CX & 0xff; called with sign-extended long arguments before LBX offset calculations
+13A7A	1088:26ca	runtime	C runtime: copies n bytes between far pointers, stepping segments when an offset wraps (huge-memory copy).	word copy; segment += 0x1000 on offset wrap

@@ -224,6 +224,9 @@ PORTS = {
             "J:/STU_DASM/IDA55_CMK/WIZARDS.idb.ida55-functions.json", "MOM", "WIZARDS"),
     "SLSTARLORD": ("J:/STU_DASM/IDA55_SL/STARLORD.idb", "J:/STU_DASM/IDA55_SL/STARLORD.EXE",
                    "J:/STU_DASM/IDA55_SL/STARLORD.idb.ida55-functions.json", "MOO1", "STARLORD"),
+    # VORTEX.idb: a copy of VORTEX.fresh.idb, made when the description cross-match first placed VORTEX routines
+    "SLVORTEX": ("J:/STU_DASM/IDA55_SL/VORTEX.idb", "J:/STU_DASM/IDA55_SL/VORTEX.EXE",
+                 "J:/STU_DASM/IDA55_SL/VORTEX.idb.ida55-functions.json", "MOO1", "VORTEX"),
 }
 
 RELEASE_FOLDERS = set(L.MOM_RELEASES + L.MOO1_RELEASES + L.MOO2_RELEASES) | {"IDA55_MOM131", "IDA55_MOMDEM",

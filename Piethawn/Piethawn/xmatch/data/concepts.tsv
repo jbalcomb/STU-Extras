@@ -1,0 +1,181 @@
+# Cross-game CONCEPT MAP (MoM 1.31 / MoO1 1.3 / MoO2 1.31) - DRAFT 2026-11-16, built up as we go.
+# One row = one token in one game that stands for a game-neutral concept. Used by tools/xmatch_feat.py to turn
+# struct types, globals and name words into shared features (e.g. MoM Unit and MoO1 Fleet -> MOBILE).
+# kind: struct = struct type name; global = global variable; word = word in a function name (split on _ / case);
+#       field = Struct.field.  A token may map to several concepts (one row each).
+# conf: DRAFT = guessed from names only; READ = checked against code; CHECKED = confirmed by a matched pair (cite it).
+# MoO2 tokens: from moo2-source/analysis/fields/*.tsv + recovered src names; MoO2's struct names are ours (s_colony ...).
+concept	game	kind	token	conf	note
+PLAYER	mom	struct	Wizard	DRAFT
+PLAYER	mom	global	wizards	DRAFT
+PLAYER	mom	word	Wizard	DRAFT
+PLAYER	mom	word	Player	DRAFT
+PLAYER	moo1	struct	Empire	DRAFT
+PLAYER	moo1	global	empires	DRAFT
+PLAYER	moo1	word	Empire	DRAFT
+PLAYER	moo1	word	Player	DRAFT
+PLAYER	moo2	word	Player	DRAFT	Simtex names: Player_Lose ...
+PLAYER	moo2	global	player	DRAFT	analysis/fields/player.tsv
+SETTLEMENT	mom	struct	City	DRAFT
+SETTLEMENT	mom	global	p_cities	DRAFT
+SETTLEMENT	mom	word	City	DRAFT
+SETTLEMENT	mom	word	Cities	DRAFT
+SETTLEMENT	moo1	struct	Star	DRAFT	MoO1 colony = owned Star (one planet per star)
+SETTLEMENT	moo1	global	stars	DRAFT
+SETTLEMENT	moo1	word	Colony	DRAFT
+SETTLEMENT	moo1	word	Planet	DRAFT
+SETTLEMENT	moo2	struct	s_colony	DRAFT
+SETTLEMENT	moo2	global	colony	DRAFT
+SETTLEMENT	moo2	word	Colony	DRAFT
+MAP_SITE	mom	word	Tile	DRAFT	a place on the map (MoM square; MoO1/MoO2 star)
+MAP_SITE	mom	word	Square	DRAFT
+MAP_SITE	moo1	struct	Star	DRAFT
+MAP_SITE	moo1	word	Star	DRAFT
+MAP_SITE	moo1	word	Stars	DRAFT
+MAP_SITE	moo2	word	Star	DRAFT
+MAP_SITE	moo2	global	star	DRAFT
+MOBILE	mom	struct	Unit	DRAFT	thing that moves on the map / fights
+MOBILE	mom	global	p_units	DRAFT
+MOBILE	mom	word	Unit	DRAFT
+MOBILE	mom	word	Units	DRAFT
+MOBILE	mom	word	Stack	DRAFT
+MOBILE	moo1	struct	Fleet	DRAFT
+MOBILE	moo1	struct	Transport	DRAFT
+MOBILE	moo1	global	fleets_en_route	DRAFT
+MOBILE	moo1	global	block3_table	DRAFT	transports
+MOBILE	moo1	word	Fleet	DRAFT
+MOBILE	moo1	word	Fleets	DRAFT
+MOBILE	moo1	word	Ship	DRAFT
+MOBILE	moo1	word	Ships	DRAFT
+MOBILE	moo1	word	Transport	DRAFT
+MOBILE	moo2	word	Ship	DRAFT
+MOBILE	moo2	word	Fleet	DRAFT
+MOBILE	moo2	global	ship	DRAFT	analysis/fields/ship.tsv
+MOBILE_TYPE	mom	struct	UnitType	DRAFT	the stats a mobile is built from
+MOBILE_TYPE	mom	global	unit_types	DRAFT
+MOBILE_TYPE	moo1	struct	ShipDesign	DRAFT
+MOBILE_TYPE	moo1	struct	PlayerShips	DRAFT
+MOBILE_TYPE	moo1	global	player_ships	DRAFT
+MOBILE_TYPE	moo1	word	Design	DRAFT
+MOBILE_TYPE	moo2	word	Design	DRAFT
+COMBATANT	mom	struct	BattleUnit	DRAFT	tactical-combat record
+COMBATANT	mom	global	p_battle_units	DRAFT
+COMBATANT	moo1	struct	CombatRec	DRAFT
+COMBATANT	moo1	global	combat_stacks	DRAFT
+COMBAT	mom	word	Combat	DRAFT
+COMBAT	mom	word	Battle	DRAFT
+COMBAT	moo1	word	Combat	DRAFT
+COMBAT	moo1	word	Cmbt	DRAFT
+COMBAT	moo2	word	Combat	DRAFT
+COMBAT	moo2	word	Cmbt	DRAFT
+RESEARCH	mom	word	Research	DRAFT
+RESEARCH	mom	word	Spell	DRAFT	weak: MoM spells are also MoO techs' "what you research"
+RESEARCH	mom	struct	Spell	DRAFT
+RESEARCH	moo1	word	Research	DRAFT
+RESEARCH	moo1	word	Tech	DRAFT
+RESEARCH	moo1	word	Science	DRAFT
+RESEARCH	moo1	struct	ResearchRec	DRAFT
+RESEARCH	moo1	global	research_table	DRAFT
+RESEARCH	moo2	word	Tech	DRAFT
+RESEARCH	moo2	word	Science	DRAFT
+EVENTS	mom	struct	Events	DRAFT	random events record
+EVENTS	mom	global	p_events	DRAFT
+EVENTS	mom	word	Event	DRAFT
+EVENTS	moo1	struct	Block6	DRAFT
+EVENTS	moo1	global	block6	DRAFT
+EVENTS	moo1	word	Event	DRAFT
+EVENTS	moo2	word	Event	DRAFT
+DIPLOMACY	mom	word	Diplo	DRAFT
+DIPLOMACY	mom	word	Treaty	DRAFT
+DIPLOMACY	moo1	word	Diplo	DRAFT
+DIPLOMACY	moo1	word	Treaty	DRAFT
+DIPLOMACY	moo2	word	Diplo	DRAFT
+DIPLOMACY	moo2	word	Treaty	DRAFT
+LEADER	mom	struct	HiredHero	DRAFT	MoM heroes ~ MoO2 leaders; MoO1 has none
+LEADER	mom	word	Hero	DRAFT
+LEADER	moo2	word	Leader	DRAFT
+LEADER	moo2	word	Officer	DRAFT
+LEADER	moo2	global	leaders	DRAFT	analysis/fields/leaders.tsv
+BUILDING	mom	struct	Building	DRAFT	MoO1 has none (sliders instead); MoO2 colony buildings
+BUILDING	mom	word	Building	DRAFT
+BUILDING	moo2	word	Building	DRAFT
+BUILDING	moo2	word	Bldg	DRAFT
+PRODUCTION	mom	word	Production	DRAFT
+PRODUCTION	mom	word	Produce	DRAFT
+PRODUCTION	moo1	word	Production	DRAFT
+PRODUCTION	moo1	word	Build	DRAFT
+PRODUCTION	moo2	word	Production	DRAFT
+PRODUCTION	moo2	word	Build	DRAFT
+MONEY	mom	word	Gold	DRAFT
+MONEY	moo1	word	BC	DRAFT
+MONEY	moo1	word	Reserve	DRAFT
+MONEY	moo2	word	BC	DRAFT
+NEUTRAL	mom	struct	Lair	DRAFT	neutral / monster presence on the map
+NEUTRAL	mom	struct	Node	DRAFT
+NEUTRAL	mom	word	Lair	DRAFT
+NEUTRAL	mom	word	Neutral	DRAFT
+NEUTRAL	moo1	word	Monster	DRAFT	guardian / space monsters - check names
+NEUTRAL	moo1	word	Guardian	DRAFT
+NEUTRAL	moo2	word	Monster	DRAFT
+NEUTRAL	moo2	word	Antaran	DRAFT
+INVASION	mom	word	Raze	DRAFT	taking a settlement
+INVASION	mom	word	Capture	DRAFT
+INVASION	moo1	word	Invasion	DRAFT
+INVASION	moo1	word	Invade	DRAFT
+INVASION	moo2	word	Invasion	DRAFT
+INVASION	moo2	word	Ground	DRAFT
+TURN	mom	word	Turn	DRAFT
+TURN	moo1	word	Turn	DRAFT
+TURN	moo2	word	Turn	DRAFT
+AI	mom	word	AI	DRAFT
+AI	moo1	word	AI	DRAFT
+AI	moo2	word	AI	DRAFT
+SAVE	mom	word	Save	DRAFT
+SAVE	mom	word	Load	DRAFT
+SAVE	moo1	word	Save	DRAFT
+SAVE	moo2	word	Save	DRAFT
+CONFIG	mom	struct	ConfigMom	DRAFT
+CONFIG	mom	struct	GameConfig	DRAFT
+CONFIG	moo1	struct	ConfigMoo	DRAFT
+SCREEN	mom	word	Screen	DRAFT	own input loop (naming convention in both projects)
+SCREEN	moo1	word	Screen	DRAFT
+SCREEN	moo2	word	Screen	DRAFT
+SCREEN	moo2	word	Scrn	DRAFT
+REDRAW	mom	word	Redraw	DRAFT
+REDRAW	mom	word	Draw	DRAFT
+REDRAW	moo1	word	Draw	DRAFT
+REDRAW	moo1	word	Redraw	DRAFT
+REDRAW	moo2	word	Draw	DRAFT
+PLAYER	oom	word	empire	DRAFT	1oom game_*.c
+PLAYER	oom	word	player	DRAFT
+SETTLEMENT	oom	word	planet	DRAFT
+SETTLEMENT	oom	word	colony	DRAFT
+MAP_SITE	oom	word	star	DRAFT
+MAP_SITE	oom	word	planet	DRAFT
+MOBILE	oom	word	fleet	DRAFT
+MOBILE	oom	word	ship	DRAFT
+MOBILE	oom	word	ships	DRAFT
+MOBILE	oom	word	transport	DRAFT
+MOBILE	oom	word	enroute	DRAFT
+MOBILE_TYPE	oom	word	design	DRAFT
+MOBILE_TYPE	oom	word	shipdesign	DRAFT
+COMBAT	oom	word	battle	DRAFT
+COMBAT	oom	word	combat	DRAFT
+RESEARCH	oom	word	tech	DRAFT
+RESEARCH	oom	word	research	DRAFT
+EVENTS	oom	word	event	DRAFT
+EVENTS	oom	word	events	DRAFT
+DIPLOMACY	oom	word	diplo	DRAFT
+DIPLOMACY	oom	word	treaty	DRAFT
+DIPLOMACY	oom	word	audience	DRAFT
+NEUTRAL	oom	word	monster	DRAFT
+NEUTRAL	oom	word	guardian	DRAFT
+INVASION	oom	word	ground	DRAFT
+INVASION	oom	word	invade	DRAFT
+TURN	oom	word	turn	DRAFT
+AI	oom	word	ai	DRAFT
+PRODUCTION	oom	word	prod	DRAFT
+PRODUCTION	oom	word	build	DRAFT
+MONEY	oom	word	bc	DRAFT
+MONEY	oom	word	reserve	DRAFT
+SAVE	oom	word	save	DRAFT

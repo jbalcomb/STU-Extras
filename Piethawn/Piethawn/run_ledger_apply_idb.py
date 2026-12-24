@@ -60,10 +60,12 @@ def plan(ctx: Ctx, funcs: List[Dict], keys_of, render=None) -> Tuple[List[Dict],
     """The renames for one database: ([{ea, old, new}], counts of what is left, notes). The IDBs carry the source
     name with no linker _ (AIL_startup, _cleanup, main; README target forms, SimTex_Styles 2026-12-19)."""
     rows, left = [], Counter()
+    unplaced = []
     for f in funcs:
         keys = keys_of(f)
         if not keys:
             left["unplaced"] += 1
+            unplaced.append(f)
             continue
         d = compare(ctx, keys, f["name"], "", render or ctx.idb_rendered)
         if d is None:
@@ -74,6 +76,15 @@ def plan(ctx: Ctx, funcs: List[Dict], keys_of, render=None) -> Tuple[List[Dict],
             left["dummy prefix"] += 1
         else:
             rows.append({"ea": int(f["start_linear"], 16), "old": f["name"], "new": d["ledger_name"]})
+    # a routine the ledger no longer places here (a withdrawn pair) gives its name back to IDA's own when the
+    # ledger now puts that name on another function of this database (VORTEX 5094 / 50A0 Get_Font_Height, 2026-12-23)
+    moving = {r["new"] for r in rows}
+    for f in unplaced:
+        if f["name"] in moving:
+            ea = int(f["start_linear"], 16)
+            rows.append({"ea": ea, "old": f["name"], "new": f"sub_{ea:X}", "reset": True})
+            left["unplaced"] -= 1
+            left["withdrawn"] += 1
     return blocked(rows, funcs, left)
 
 
@@ -171,7 +182,9 @@ def idc(code: str, rows: List[Dict]) -> str:
     """The batch IDC: two-pass rename with checks; save; report."""
     label = f"{code.lower()}-names"
     p1 = "\n".join(f'    ok1 = ok1 + to_temp({r["ea"]:#x}, "{r["old"]}");' for r in rows)
-    p2 = "\n".join(f'    ok = ok + to_new({r["ea"]:#x}, "{r["old"]}", "{r["new"]}");' for r in rows)
+    # a reset passes "" (MakeNameEx gives the function IDA's own sub_ name back)
+    p2 = "\n".join(f'    ok = ok + to_new({r["ea"]:#x}, "{r["old"]}", "{"" if r.get("reset") else r["new"]}");'
+                    for r in rows)
     return f"""#include <idc.idc>
 
 static temp(ea) {{ return form("zz_ledger_apply_%X", ea); }}
@@ -188,7 +201,8 @@ static to_new(ea, old, new)
 {{
     auto at;
     if ( GetTrueName(ea) != temp(ea) ) return 0;
-    at = LocByName(new);
+    at = BADADDR;
+    if ( new != "" ) at = LocByName(new);
     if ( at != BADADDR && at != ea ) {{ Message("name-taken,%s,%a,%a\\n", new, ea, at); MakeNameEx(ea, old, SN_NOWARN); return 0; }}
     if ( !MakeNameEx(ea, new, SN_NOWARN) ) {{ Message("rename-failed,%s,%a\\n", new, ea); MakeNameEx(ea, old, SN_NOWARN); return 0; }}
     return 1;
