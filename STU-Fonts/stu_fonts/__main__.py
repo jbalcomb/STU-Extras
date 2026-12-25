@@ -1,8 +1,8 @@
-"""remom-fonts: convert Master of Magic bitmap fonts into layered TrueType fonts.
+"""STU-Fonts: convert Master of Magic bitmap fonts into layered TrueType fonts.
 
-    python -m remom_fonts --remom ~/src/ReMoM -o out
-    python -m remom_fonts --lbx /path/to/FONTS.LBX -o out
-    python -m remom_fonts --preset my-preset.json
+    python -m stu_fonts --remom ~/src/ReMoM -o out
+    python -m stu_fonts --lbx /path/to/FONTS.LBX -o out
+    python -m stu_fonts --preset my-preset.json
 """
 
 import argparse
@@ -23,7 +23,7 @@ def parse_baselines(items):
 
 def main(argv=None):
     d = ConvertOptions()
-    ap = argparse.ArgumentParser(prog="remom_fonts", description=__doc__.strip().splitlines()[0])
+    ap = argparse.ArgumentParser(prog="stu_fonts", description=__doc__.strip().splitlines()[0])
     src = ap.add_mutually_exclusive_group()
     src.add_argument("--remom", metavar="DIR", help="ReMoM checkout (reads MoX/src/Init_Data/FONTS_LBX.c)")
     src.add_argument("--fonts-c", metavar="FILE", help="path to a generated FONTS_LBX.c")

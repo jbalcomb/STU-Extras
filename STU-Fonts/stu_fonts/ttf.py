@@ -89,7 +89,7 @@ def build_layer_font(style, layer, opts=DEFAULTS):
         "psName": ps_name,
         "version": f"Version {opts.version}",
         "description": f"Layer {layer.name} of Master of Magic font style {style.index}, "
-                       "converted from FONTS.LBX by remom-fonts.",
+                       "converted from FONTS.LBX by STU-Fonts.",
     })
     fb.setupOS2(
         sTypoAscender=ascent, sTypoDescender=-descent, sTypoLineGap=gap,

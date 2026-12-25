@@ -1,8 +1,8 @@
-# ReMoM Font Studio: User Experience Specification
+# STU Font Studio: User Experience Specification
 
 | | |
 |---|---|
-| Product | ReMoM Font Studio (`python -m remom_fonts.studio`) |
+| Product | STU Font Studio (`python -m stu_fonts.studio`) |
 | Toolkit | Dear ImGui via imgui-bundle (GLFW + OpenGL 3) |
 | Spec version | 1.0 (matches the first implementation) |
 | Status | Draft for discussion |
@@ -11,7 +11,7 @@ This document describes what the Studio shows, where, and how each control
 behaves. Its purpose is to let us discuss layout changes precisely: every
 element has a stable ID (`AP-xx` app shell, `TS-xx` Text Studio, `FC-xx` Font
 Converter). The same IDs appear as comments in the code
-(`remom_fonts/studio/*.py`), so a change agreed here maps to one place there.
+(`stu_fonts/studio/*.py`), so a change agreed here maps to one place there.
 
 **How to propose a change:** name the element ID(s) and say what should change
 and why. For example: "TS-13: move Export to the left panel under TS-08 so the
@@ -68,11 +68,11 @@ Primary tasks, in order of frequency:
 | AP-02 | Tab bar | Two tabs. The last active tab is restored on start. Converter → "Open in Text Studio" switches tabs. |
 | AP-03 | Status bar | One line: the latest result or error from either tab ("Loaded 45 fonts…", "Wrote 2 file(s)…", "Convert failed: …"). |
 
-Window: default 1400×900, resizable; title "ReMoM Font Studio". Every panel
+Window: default 1400×900, resizable; title "STU Font Studio". Every panel
 stretches with the window. The left panels can be resized by dragging their right edge.
 
 **Session:** on quit, all Text Studio and Converter settings are saved to
-`~/.config/remom-fonts/studio.json` and restored on the next start (`--fresh`
+`~/.config/stu-fonts/studio.json` and restored on the next start (`--fresh`
 ignores it). ImGui's own window state goes in the temp folder.
 
 **Command line** (for scripting and screenshots): `--fonts DIR`, `--source PATH`,
@@ -175,7 +175,7 @@ Fixed canvas puts the top-left of the text cell at X,Y and clips anything outsid
 | [x] Solid layer   [x] includes index-0 pixels  |                                                  |
 | -- Naming ----------------------------- FC-07  |                                                  |
 | Family prefix / File prefix / Version          |                                                  |
-| e.g. "ReMoM Font 0 L00" in ReMoM-Font0-L00.ttf |                                                  |
+| e.g. "STU Font 0 L00" in STU-Font0-L00.ttf |                                                  |
 | -- Extras ----------------------------- FC-08  |                                                  |
 | [x] HTML specimen  [ ] SVG per glyph           |                                                  |
 | SVG color set [0]  SVG scale [8x]              |                                                  |
@@ -193,9 +193,9 @@ Fixed canvas puts the top-left of the text cell at X,Y and clips anything outsid
 | FC-04 | Units per pixel; Line gap from vertical spacing; Include character 127 | combo; checkboxes | 16/32/64/128/256 | 64; on; off | Units per em = cell height × units. Rendering is identical for any value. The line gap uses the game's vertical spacing when on, and is 0 when off. | `--pixel-units` `--no-line-gap` `--include-del` |
 | FC-05 | Baselines | collapsible table: Style / Detected ("7 of 9") / Override (checkbox + number) | 0..cell height | detected | Checking Override starts at the detected value. The glyph sheet (FC-12) shows the baseline in use live. | `--baseline 2=7` |
 | FC-06 | Layers | 3 checkboxes, each with an "includes index-0 pixels" sub-option for Shadow and Solid | — | on, on (edge off), on (edge on) | At least one layer kind must stay on. Shadow without edge pixels matches the game. | `--no-color-layers` `--no-shadow` `--no-solid` `--shadow-includes-edge` `--solid-excludes-edge` |
-| FC-07 | Naming | 3 text fields + live example | non-empty; the file prefix cannot contain `/\:*?"<>|` | `ReMoM Font`, `ReMoM-Font`, `0.1` | The example updates as you type. | `--family-prefix` `--file-prefix` `--font-version` |
+| FC-07 | Naming | 3 text fields + live example | non-empty; the file prefix cannot contain `/\:*?"<>|` | `STU Font`, `STU-Font`, `0.1` | The example updates as you type. | `--family-prefix` `--file-prefix` `--font-version` |
 | FC-08 | Extras | checkboxes; SVG color set, SVG scale sliders (disabled unless SVG is on) | set 0–15; scale 1–32× | specimen on, SVG off, 0, 8× | — | `--no-specimen` `--svg` `--svg-color-set` `--svg-scale` |
-| FC-09 | Presets | path + Browse, Save, Load, Reset to defaults | `.json` | `remom-fonts-preset.json` | Save writes every FC option. Load replaces them. Reset keeps the source and output and restores everything else. Presets also work with the CLI. | `--preset` |
+| FC-09 | Presets | path + Browse, Save, Load, Reset to defaults | `.json` | `stu-fonts-preset.json` | Save writes every FC option. Load replaces them. Reset keeps the source and output and restores everything else. Presets also work with the CLI. | `--preset` |
 | FC-10 | Actions | **Convert**, **Verify**, **Open in Text Studio**, spinner, validation list | — | — | Convert/Verify are disabled while invalid (reasons listed in orange) or busy. Both run in the background, so the UI stays live. Open in Text Studio is enabled after a convert; it loads the output folder in TS-01 and switches tab. | — |
 | FC-11 | Result, Log | table; scrolling log (140 px) | — | — | Result lists style, cell, baseline, layers. The log shows each layer as it is written, timing, verify mismatches (first 50), and errors. It scrolls to the newest line. | — |
 | FC-12 | Glyph sheet | style combo, zoom 1–8×, image | — | Font 0, 3× | Source glyphs (not the converted fonts) in color set 0, 16 per row, with the baseline in use drawn in blue on every row. Text below says whether it is detected or overridden. | — |
@@ -217,7 +217,7 @@ Validation messages (FC-10), shown all at once:
 3. **Fix a baseline.** Converter → Check source → Glyph sheet, pick the style →
    Baselines → Override → watch the blue line → Convert → Verify.
 4. **Reuse settings.** Converter → Save preset → later Load preset, or
-   `python -m remom_fonts --preset file.json`.
+   `python -m stu_fonts --preset file.json`.
 
 ## 7. States and feedback
 

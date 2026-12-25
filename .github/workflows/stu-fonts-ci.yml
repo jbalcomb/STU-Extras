@@ -1,0 +1,28 @@
+name: STU-Fonts CI
+
+on:
+  push:
+    paths:
+      - "STU-Fonts/**"
+      - ".github/workflows/stu-fonts-ci.yml"
+  pull_request:
+    paths:
+      - "STU-Fonts/**"
+      - ".github/workflows/stu-fonts-ci.yml"
+
+defaults:
+  run:
+    working-directory: STU-Fonts
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Headless OpenGL for the Studio tests
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1 libegl1 libglx-mesa0
+      - run: pip install -r requirements-studio.txt pytest
+      - run: pytest -q -rs

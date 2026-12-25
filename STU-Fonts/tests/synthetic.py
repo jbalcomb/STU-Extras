@@ -2,7 +2,7 @@
 
 import struct
 
-from remom_fonts import fontdata as fd
+from stu_fonts import fontdata as fd
 
 
 def encode_glyph(rows):

@@ -1,10 +1,10 @@
-"""ReMoM Font Studio: a Dear ImGui app with two tabs.
+"""STU Font Studio: a Dear ImGui app with two tabs.
 
 * Text Studio     type text, pick a font and its settings, preview it the
                   way the game draws it, and export pictures for the game.
 * Font Converter  choose every parameter of the conversion and run it.
 
-    python -m remom_fonts.studio [--fonts DIR] [--source PATH] [--tab converter]
+    python -m stu_fonts.studio [--fonts DIR] [--source PATH] [--tab converter]
 
 Layout and behavior are specified in docs/UE-SPEC.md (element IDs AP-xx,
 TS-xx and FC-xx appear as comments in the code).
@@ -22,13 +22,13 @@ from ..options import ConvertOptions
 from .converter_tab import ConverterTab
 from .text_tab import TextState, TextTab
 
-APP_TITLE = "ReMoM Font Studio"
+APP_TITLE = "STU Font Studio"
 TABS = ("Text Studio", "Font Converter")
 
 
 def config_path():
     base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
-    return os.path.join(base, "remom-fonts", "studio.json")
+    return os.path.join(base, "stu-fonts", "studio.json")
 
 
 def load_session(path):
@@ -133,7 +133,7 @@ class StudioApp:
                     self.tab, self.select_tab = i, True
             imgui.end_menu()
         if imgui.begin_menu("Help"):
-            imgui.menu_item("Layout spec: remom-fonts/docs/UE-SPEC.md", "", False, False)
+            imgui.menu_item("Layout spec: STU-Fonts/docs/UE-SPEC.md", "", False, False)
             imgui.menu_item("Color codes in text: {n} {h} {s}", "", False, False)
             imgui.end_menu()
 
@@ -149,7 +149,7 @@ class StudioApp:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="remom_fonts.studio", description=APP_TITLE)
+    ap = argparse.ArgumentParser(prog="stu_fonts.studio", description=APP_TITLE)
     ap.add_argument("--fonts", help="converter output folder to load in Text Studio")
     ap.add_argument("--source", help="ReMoM checkout, FONTS_LBX.c or FONTS.LBX for the converter")
     ap.add_argument("--out", help="converter output folder (also loaded in Text Studio)")
@@ -159,7 +159,7 @@ def main(argv=None):
     ap.add_argument("--outline", type=int, help="initial outline style 0-5")
     ap.add_argument("--convert", action="store_true", help="run the conversion on start")
     ap.add_argument("--fresh", action="store_true", help="ignore the saved session")
-    ap.add_argument("--session", help="session file (default ~/.config/remom-fonts/studio.json)")
+    ap.add_argument("--session", help="session file (default ~/.config/stu-fonts/studio.json)")
     ap.add_argument("--size", default="1400x900", help="window size WxH")
     ap.add_argument("--frames", type=int, default=0, help="quit after this many frames (for screenshots/tests)")
     ap.add_argument("--screenshot", help="save the last frame to this PNG on exit")
@@ -179,7 +179,7 @@ def main(argv=None):
     rp.imgui_window_params.show_status_bar = True
     rp.imgui_window_params.show_status_fps = False
     rp.ini_folder_type = hello_imgui.IniFolderType.temp_folder
-    rp.ini_filename = "remom-fonts-studio.ini"
+    rp.ini_filename = "stu-fonts-studio.ini"
     rp.fps_idling.enable_idling = not args.frames
 
     def show_gui():

@@ -41,7 +41,7 @@ class ConverterTab:
         self.sheet_key = None
         self.sheet_style = 0
         self.sheet_zoom = 3
-        self.preset_path = "remom-fonts-preset.json"
+        self.preset_path = "stu-fonts-preset.json"
         self.log_seen = 0
 
     # --- background work ----------------------------------------------------

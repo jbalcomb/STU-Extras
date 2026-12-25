@@ -1,9 +1,9 @@
-# remom-fonts
+# STU-Fonts
 
 Converts the Master of Magic bitmap fonts (`FONTS.LBX`, as used by
 [ReMoM](https://github.com/jbalcomb/ReMoM)) into **layered TrueType fonts**,
 plus optional per-glyph SVGs and an HTML specimen page, and includes
-**ReMoM Font Studio**, a Dear ImGui app for previewing text in those fonts and
+**STU Font Studio**, a Dear ImGui app for previewing text in those fonts and
 exporting it as pictures the game can use.
 
 The original glyphs store a *color index* per pixel, not a color. Each index
@@ -17,24 +17,24 @@ works the way it does in the game: pick a different color set.
 pip install -r requirements.txt
 
 # from a ReMoM checkout (reads MoX/src/Init_Data/FONTS_LBX.c)
-python -m remom_fonts --remom ~/src/ReMoM -o out --svg
+python -m stu_fonts --remom ~/src/ReMoM -o out --svg
 
 # or straight from the game file
-python -m remom_fonts --lbx /path/to/FONTS.LBX -o out --svg
+python -m stu_fonts --lbx /path/to/FONTS.LBX -o out --svg
 
 # check every layer against the source bitmaps with FreeType
-python -m remom_fonts.verify ~/src/ReMoM/MoX/src/Init_Data/FONTS_LBX.c
+python -m stu_fonts.verify ~/src/ReMoM/MoX/src/Init_Data/FONTS_LBX.c
 
 # every option, and presets saved by the Studio
-python -m remom_fonts --help
-python -m remom_fonts --preset my-preset.json
+python -m stu_fonts --help
+python -m stu_fonts --preset my-preset.json
 ```
 
-## ReMoM Font Studio
+## STU Font Studio
 
 ```sh
 pip install -r requirements-studio.txt
-python -m remom_fonts.studio --source ~/src/ReMoM --out out
+python -m stu_fonts.studio --source ~/src/ReMoM --out out
 ```
 
 Two tabs:
@@ -63,13 +63,13 @@ Two tabs:
 The layout and behavior of every control is specified in
 [docs/UE-SPEC.md](docs/UE-SPEC.md), with element IDs (TS-xx, FC-xx) to refer to
 when discussing changes. Settings are saved between runs in
-`~/.config/remom-fonts/studio.json`.
+`~/.config/stu-fonts/studio.json`.
 
 Output (`out/` is ignored by git, because it is derived from the game's data):
 
 | Path | What |
 |---|---|
-| `fonts/ReMoM-Font{s}-{layer}.ttf` | one TrueType font per style and layer |
+| `fonts/STU-Font{s}-{layer}.ttf` | one TrueType font per style and layer |
 | `manifest.json` | metrics, layers, the 16 color sets as RGB, the VGA palette, outline offsets |
 | `specimen.html` | live preview: stacked layers, color sets, outline styles, scale |
 | `svg/font{s}/{hex char}.svg` | with `--svg`: one SVG per glyph, a `<path>` per layer, colored with `--svg-color-set` |

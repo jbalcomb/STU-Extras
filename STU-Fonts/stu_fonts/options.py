@@ -37,8 +37,8 @@ class ConvertOptions:
     solid_includes_edge: bool = True
 
     # naming
-    family_prefix: str = "ReMoM Font"
-    file_prefix: str = "ReMoM-Font"
+    family_prefix: str = "STU Font"
+    file_prefix: str = "STU-Font"
     version: str = "0.1"
 
     # extras

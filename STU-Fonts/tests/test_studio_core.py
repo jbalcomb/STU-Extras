@@ -11,15 +11,15 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from remom_fonts import imageexport
-from remom_fonts.__main__ import main
-from remom_fonts.convert import convert
-from remom_fonts.layers import layers_for
-from remom_fonts.options import ConvertOptions
-from remom_fonts.textrender import FontSet, TextSettings, parse_runs, render
+from stu_fonts import imageexport
+from stu_fonts.__main__ import main
+from stu_fonts.convert import convert
+from stu_fonts.layers import layers_for
+from stu_fonts.options import ConvertOptions
+from stu_fonts.textrender import FontSet, TextSettings, parse_runs, render
 
 from synthetic import STYLES, font_data, make_entry0, make_entry2
-from test_remom_fonts import write_lbx
+from test_stu_fonts import write_lbx
 
 
 @pytest.fixture(scope="module")
@@ -151,7 +151,7 @@ def test_cli_flags_and_preset(tmp_path):
 
 def test_text_tab_export_without_a_window(fonts, tmp_path):
     pytest.importorskip("imgui_bundle")
-    from remom_fonts.studio.text_tab import TextState, TextTab
+    from stu_fonts.studio.text_tab import TextState, TextTab
     messages = []
     state = TextState(font_folder=fonts.folder, export_folder=str(tmp_path), export_name="label")
     state.settings.update(text="AO", style=0, outline_style=4)
@@ -169,7 +169,7 @@ def test_studio_opens_both_tabs_headless(fonts, tmp_path):
     for tab in ("text", "converter"):
         shot = tmp_path / f"{tab}.png"
         subprocess.run(
-            ["xvfb-run", "-a", "-s", "-screen 0 1400x900x24", sys.executable, "-m", "remom_fonts.studio",
+            ["xvfb-run", "-a", "-s", "-screen 0 1400x900x24", sys.executable, "-m", "stu_fonts.studio",
              "--fresh", "--session", str(tmp_path / "s.json"), "--fonts", fonts.folder, "--tab", tab,
              "--frames", "8", "--size", "1200x800", "--screenshot", str(shot)],
             check=True, timeout=120, cwd=os.path.dirname(os.path.dirname(__file__)))

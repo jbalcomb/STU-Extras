@@ -4,11 +4,11 @@ import struct
 import pytest
 from fontTools.ttLib import TTFont
 
-from remom_fonts import fontdata as fd
-from remom_fonts.__main__ import main
-from remom_fonts.layers import baseline, layer_pixels, layers_for
-from remom_fonts.vectorize import contours
-from remom_fonts.verify import verify
+from stu_fonts import fontdata as fd
+from stu_fonts.__main__ import main
+from stu_fonts.layers import baseline, layer_pixels, layers_for
+from stu_fonts.vectorize import contours
+from stu_fonts.verify import verify
 
 from synthetic import GLYPHS, STYLES, encode_glyph, font_data, make_entry0, make_entry2
 
@@ -130,7 +130,7 @@ def test_cli_writes_fonts_manifest_specimen_and_svgs(tmp_path):
     assert style["baseline"] == 5
     assert [l["name"] for l in style["layers"]] == ["L00", "L01", "L02", "L03", "Shadow", "Solid"]
     font = TTFont(out / style["layers"][1]["file"])
-    assert font["name"].getDebugName(1) == "ReMoM Font 0 L01"
+    assert font["name"].getDebugName(1) == "STU Font 0 L01"
     assert font["hmtx"]["uni0041"][0] == (4 + 1) * 64
     assert "null" not in (out / "specimen.html").read_text().split("const M = ")[1][:10]
     svg = (out / "svg" / "font0" / "41.svg").read_text()
