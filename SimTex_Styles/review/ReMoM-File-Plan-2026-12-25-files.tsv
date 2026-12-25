@@ -1,0 +1,104 @@
+remom_file	action	functions	target_files
+MoM/src/AIBUILD.c	keep	5	AIBUILD.c 5
+MoM/src/AIDATA.c	rename	8	NPC.c 8
+MoM/src/AIDUDES.c	rename	18	AITURN.c 18
+MoM/src/AIMOVE.c	split	76	AIMOVE.c 38; AIORDER2.c 38
+MoM/src/AISPELL.c	keep	59	AISPELL.c 59
+MoM/src/ALLOC.c	keep	1	ALLOC.c 1
+MoM/src/AdvsrScr.c	rename	11	ADVISORS.c 11
+MoM/src/ArmyList.c	keep	12	ARMYLIST.c 12
+MoM/src/CITYCALC.c	split	62	CITYCAL2.c 36; CITYCAL3.c 26
+MoM/src/CITYSCAP.c	keep	14	CITYSCAP.c 14
+MoM/src/CMBMAGIC.c	rename	12	CMBTSPEL.c 12
+MoM/src/CMBTAI.c	keep	9	CMBTAI.c 9
+MoM/src/CMBTMVPT.c	rename	2	CMBTPATH.c 2
+MoM/src/COMBINIT.c	rename	12	UNITSTAT.c 12
+MoM/src/CONQUEST.c	keep	16	CONQUEST.c 16
+MoM/src/CREDITS.c	keep	2	CREDITS.c 2
+MoM/src/CityList.c	rename	8	COLSUM.c 8
+MoM/src/CityScr.c	rename	17	CITY.c 17
+MoM/src/City_ovr55.c	rename	40	CITY2.c 40
+MoM/src/Combat.c	split	202	CMBTMAP.c 24; CMBTTURN.c 22; CMBTUTIL.c 21; CMBTGEN.c 19; CMBTFIRE.c 16; CMBTFIR2.c 15; COMBINFO.c 14; CMBTDRW2.c 13; CMBTMOVE.c 10; CMBTAI2.c 9; CMBTDRW1.c 7; CMBTEND.c 7; CMBTAI3.c 6; CMBTLOAD.c 6; COMBAT2.c 6; STRATCMB.c 6; COMBAT.c 1
+MoM/src/DIPLOMAC.c	split	57	DIP-SCRN.c 19; DIPLOMAC.c 18; DIPLOMA2.c 9; DIPLOMA3.c 6; NPCDIPLO.c 5
+MoM/src/EVENTS.c	split	7	EVENTS.c 4; EVENTS2.c 3
+MoM/src/Explore.c	rename	8	SCOUT.c 8
+MoM/src/HIRE.c	keep	9	HIRE.c 9
+MoM/src/INITGAME.c	keep	15	INITGAME.c 15
+MoM/src/INTRO.c	keep	6	INTRO.c 6
+MoM/src/Init.c	merge	2	GRAPHICS.c 2
+MoM/src/ItemMake.c	keep	16	ITEMMAKE.c 16
+MoM/src/ItemScrn.c	rename	12	ITEMS.c 12
+MoM/src/ItemView.c	rename	7	ITEMPOP.c 7
+MoM/src/Items.c	rename	5	HEROITEM.c 5
+MoM/src/LOADER.c	split	38	LOADER.c 34; MAGIC.c 2; OVR053.c 2
+MoM/src/LVLMAKE.c	rename	3	LVUP.c 3
+MoM/src/Lair.c	keep	14	LAIR.c 14
+MoM/src/LoadScr.c	split	8	LOAD.c 4; INITOVL.c 2; NEXTSTAK.c 1; WIZARDS.c 1
+MoM/src/MAPGEN.c	split	60	MAPGEN.c 54; PATHFIND.c 5; CONNECT.c 1
+MoM/src/MOM_SCR.c	split	2	MAGIC.c 1; WIZARDS.c 1
+MoM/src/MagicScr.c	keep	8	MAGICSCR.c 8
+MoM/src/MainMenu.c	merge	3	MAGIC.c 3
+MoM/src/MainScr.c	split	69	UNITDRAW.c 15; REDMAP.c 11; MAINSCR.c 10; UNITSTAK.c 10; UNITWIN.c 9; MOVETEST.c 8; UNITMOVE.c 6
+MoM/src/MainScr_Maps.c	split	42	MAPDRAW2.c 18; MAPDRAW.c 15; MAINSCR2.c 9
+MoM/src/MovePath.c	rename	1	PATHCOST.c 1
+MoM/src/NEXTTURN.c	split	53	CITYCALC.c 28; PLAYER.c 14; NEXTTURN.c 7; NEXTTUR2.c 3; AUTOSAVE.c 1
+MoM/src/NewGame.c	keep	36	NEWGAME.c 36
+MoM/src/Outpost.c	keep	9	OUTPOST.c 9
+MoM/src/OverSpel.c	rename	6	CASTSPEL.c 6
+MoM/src/ProdScr.c	rename	12	CITYBLDG.c 12
+MoM/src/REPORT.c	rename	4	CHANCLR.c 4
+MoM/src/Roads.c	rename	9	ROADBLD.c 9
+MoM/src/SBookScr.c	rename	12	SPELLSCR.c 12
+MoM/src/SCORE.c	split	4	SCORE.c 2; SCORE2.c 2
+MoM/src/SCastScr.c	rename	15	SPELLTGT.c 15
+MoM/src/SETTLE.c	rename	13	AIORDERS.c 13
+MoM/src/SPLMASTR.c	split	23	CASTPOP.c 12; SPLMASTR.c 11
+MoM/src/Settings.c	rename	5	SETTING.c 5
+MoM/src/Spellbook.c	split	25	BOOK.c 13; WIZLAB.c 12
+MoM/src/Spells128.c	rename	11	TREASURE.c 11
+MoM/src/Spells129.c	rename	16	SPELLS.c 16
+MoM/src/Spells130.c	rename	18	SPELLS2.c 18
+MoM/src/Spells131.c	rename	10	CMBTSPE2.c 10
+MoM/src/Spells132.c	rename	18	SPELLS3.c 18
+MoM/src/Spells133.c	rename	21	CMBTFX.c 21
+MoM/src/Spells137.c	rename	13	SPECFX.c 13
+MoM/src/Surveyor.c	keep	11	SURVEYOR.c 11
+MoM/src/Terrain.c	rename	41	TERRSTAT.c 41
+MoM/src/UNITSTK.c	rename	16	STACK.c 16
+MoM/src/UnitList.c	keep	3	UNITLIST.c 3
+MoM/src/UnitMove.c	split	22	MOVEMODE.c 14; MOVEPATH.c 8
+MoM/src/UnitStat.c	rename	19	UNITVIEW.c 19
+MoM/src/UnitView.c	split	13	UNITFIG.c 10; UNITSPEC.c 3
+MoM/src/WIZVIEW.c	rename	3	MIRROR.c 3
+MoM/src/WZD_o059.c	rename	20	ARMIES.c 20
+MoM/src/WZD_o108.c	rename	3	OVR108.c 3
+MoM/src/WZD_o143.c	rename	19	TERRTYPE.c 19
+MoM/src/WZD_o146.c	rename	6	OVR146.c 6
+MoX/src/Allocate.c	split	29	ALLOCATE.c 19; FARMEM.c 10
+MoX/src/DOS.c	split	10	DOS.c 8; DOS2.c 2
+MoX/src/EMS/EMS.c	rename	32	EMMLOAD.c 32
+MoX/src/EXIT.c	split	12	EXIT.c 7; DOS3.c 5
+MoX/src/FLIC_Draw.c	split	76	BITMAP.c 46; SHEAR.c 19; ANIMATE.c 5; CLIPPED2.c 3; CLIPPED.c 2; PALSTORE.c 1
+MoX/src/Fields.c	keep+merge	50	FIELDS.c 50
+MoX/src/Fonts.c	split	101	FONTS.c 69; PALETTE.c 14; FONTDRAW.c 9; PALSTORE.c 6; PARAGRPH.c 2; GRAPHICS.c 1
+MoX/src/GENDRAW.c	rename	22	NOTIFY.c 22
+MoX/src/GFILE.c	rename	5	GLOBFILE.c 5
+MoX/src/Graphics.c	split	25	GRAPHICS.c 13; GRAPHIC2.c 11; VGA.c 1
+MoX/src/Help.c	keep	24	HELP.c 24
+MoX/src/Input.c	merge	33	FIELDS.c 33
+MoX/src/Keyboard.c	split	3	FIELDS.c 2; MOUSE.c 1
+MoX/src/LBX_Load.c	rename	17	FARLOAD.c 17
+MoX/src/LOADSAVE.c	rename	2	FILEDEF.c 2
+MoX/src/MOX_T4.c	split	17	WIZARDS.c 9; LBX.c 7; MAGIC.c 1
+MoX/src/Mouse.c	keep+merge	46	MOUSE.c 46
+MoX/src/SOUND.c	keep	12	SOUND.c 12
+MoX/src/TEXTBOX.c	rename	3	HLPENTRY.c 3
+MoX/src/Timer.c	keep	5	TIMER.c 5
+MoX/src/Util.c	merge	28	STRUCT.c 28
+MoX/src/Video.c	split	34	FADE2.c 14; VIDEO.c 12; FADE.c 8
+MoX/src/angle.c	keep	6	ANGLE.c 6
+MoX/src/capture.c	keep	8	CAPTURE.c 8
+MoX/src/file_ani.c	keep	3	FILE_ANI.c 3
+MoX/src/paragrph.c	keep+merge	12	PARAGRPH.c 12
+MoX/src/random.c	split	8	STRUCT.c 4; WIZARDS.c 4
+MoX/src/special.c	keep	5	SPECIAL.c 5

@@ -1,0 +1,81 @@
+# ReMoM file plan: split and rename ReMoM's C files to match OG MoM
+
+2026-12-25. Written by SimTex_Styles from the settled `ledger/segments.tsv`, against ReMoM at 2aa84adb.
+
+**What changes.** ReMoM's 103 C files that hold MoM code become 158 files, one per OG source file. One overlay is one
+OG source file (SimTex-Coding-Style-And-Authorship.md §5). The work breaks down as:
+
+| Action | ReMoM files | What happens |
+|---|---|---|
+| keep | 25 | the file already is one OG file under its name; only the case changes (`Lair.c` → `LAIR.c`) |
+| rename | 44 | the file already is one OG file under another name (`CityScr.c` → `CITY.c`) |
+| merge | 7 | two ReMoM files make one OG file (`Fields.c` + `Input.c` → `FIELDS.c`) |
+| split | 27 | the file holds several OG files (`Combat.c` → 17 files) |
+
+The data:
+
+- [ReMoM-File-Plan-2026-12-25-files.tsv](../review/ReMoM-File-Plan-2026-12-25-files.tsv): one row per ReMoM file,
+  with its action and its target files and how many functions go to each.
+- [ReMoM-File-Plan-2026-12-25-functions.tsv](../review/ReMoM-File-Plan-2026-12-25-functions.tsv): one row per tagged
+  ReMoM function (2,128), with its file, line, ids, ledger routines and target file.
+
+## How it was made
+
+1. **ReMoM to routine.** Each `// WZD oNNNpNN` / `// MGC sNNNpNN` tag in ReMoM's `.c` files is joined to the ledger
+   routine with that `remom_id` (`routines.tsv`). 2,187 ids are tagged in the tree, and 2,191 ledger routines carry one.
+2. **Routine to target file.** Each routine's segment is looked up in `segments.tsv`. The segment's file is the
+   routine's target file.
+3. **Duplicate tags.** Where ReMoM carries the same id in two files, the tagged definition wins. Where both copies are
+   definitions, the mesh's `remom_functions.current.tsv` breaks the tie.
+
+## Rules for the move
+
+- **File name.** Use the stem from `segments.tsv`, in upper case, with ReMoM's `.c` / `.h` extension. That is
+  already ReMoM's form in `NEXTTURN.c` and `INITGAME.c`. A segment that is `.ASM` in the binary rebuild is C in ReMoM,
+  so `FARMEM.ASM` becomes `FARMEM.c`. A file's header follows it: `WZD_o143.h` goes with `WZD_o143.c` to
+  `TERRTYPE.h`.
+- **One file for both EXEs.** Where a stem appears in both MAGIC and WIZARDS, the two copies are the same code, and
+  ReMoM keeps one file. The one stem that differs between the EXEs is now split in two: WIZARDS ovr051 is `INITOVL.c`
+  and MAGIC ovr056 is `INITGAME.c`.
+- **Directory.** A target file goes to the directory, `MoM/src` or `MoX/src`, that holds most of its functions
+  today. Only three targets draw from both directories: `GRAPHICS.c` (MoX 14, MoM 2), `WIZARDS.c` (MoX 13, MoM 2)
+  and `MAGIC.c` (MoM 6, MoX 1). The directory layout is ReMoM's call. The rule only sets a default.
+- **Functions with two homes.** Five ReMoM functions each serve a WIZARDS routine and a MAGIC routine that sit in
+  different OG files: Load_Spell_Data, Player_Base_Casting_Skill, Fade_Out, Fade_In and Get_Weighted_Choice. ReMoM is
+  one program, so each function goes to its WIZARDS file, and a comment names the MAGIC file. The other choice is an
+  `_MGC` copy in the MAGIC file, the same as where ReMoM already defines both copies. That adds code, so it waits
+  until ReMoM has a frozen v1.31.
+- **ReMoM-only code.** A function with no tag stays with the file it is in when that file is renamed. When the file
+  is split, it goes with its callers. There are about 57 such functions in 29 files. `platform/` and `src/ReMoM.c`
+  (MOM_main) are not moved.
+- **Moves only.** A move changes no code. The only edits allowed are `#include` lines, the `.h` files, and the build
+  lists (CMake). Function names are a separate job (`ReMoM-Renames-*.tsv`).
+
+## Order
+
+1. **Keep and rename** (69 files): `git mv` plus include fixes. This needs no reading of the code. One commit per
+   group, with a build after each.
+2. **Merge** (7 files): `Init.c` → `GRAPHICS.c`, `MainMenu.c` → `MAGIC.c`, `Fields.c` + `Input.c` +
+   part of `Keyboard.c` → `FIELDS.c`, `Mouse.c` → `MOUSE.c`, `Util.c` → `STRUCT.c` and `paragrph.c` →
+   `PARAGRPH.c`.
+3. **Split**, the small files first:
+   - The small splits: `SCORE.c`, `EVENTS.c`, `MOM_SCR.c`, `Keyboard.c`, `LoadScr.c`, `random.c`, `DOS.c`,
+     `EXIT.c`, `UnitView.c`, `MOX_T4.c`, `UnitMove.c`, `SPLMASTR.c`, `Spellbook.c`, `Graphics.c`, `Allocate.c` and
+     `Video.c`.
+   - Then the large ones: `LOADER.c`, `MainScr_Maps.c`, `NEXTTURN.c`, `DIPLOMAC.c`, `MAPGEN.c`, `CITYCALC.c`,
+     `MainScr.c`, `AIMOVE.c`, `FLIC_Draw.c` and `Fonts.c`.
+   - Last, `Combat.c`: 202 functions to 17 files.
+   - Each split is one commit. Within a target, functions go in OG order, by ledger address. The functions table
+     gives each function's routine.
+
+## Open items
+
+- **Tags with no definition found.** Eight tags have no definition the scan could find (the table's rows with no
+  function): AIMOVE `WZD o162p38`, MAPGEN `MGC o051p20`, NEXTTURN `WZD o121p14`, NewGame `MGC o050p01`, Terrain
+  `WZD o161p26`, UnitMove `WZD o148p07`, Mouse `WZD s035p05` and random `WZD s022p08`. Their target is known, and the
+  definition has to be found by hand.
+- **Routines missing from ReMoM's tags.** Four ledger routines carry a `remom_id` that ReMoM's tree has no tag for:
+  `MGC s007p04`, `MGC s033p16`, `MGC s033p17` and `MGC s034p22`.
+- **Routines with no id of their own.** 543 MoM code routines have no `remom_id`. Every target file has at least one
+  tagged ReMoM function. These routines are counted in the ledger, not in this plan.
+- **MoO1.** Its 67 proposed segment rows are not reviewed, so ReMoO1 has no plan yet.
