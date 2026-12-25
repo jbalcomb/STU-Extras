@@ -1,0 +1,155 @@
+exe	segment	file_now	file_review	verdict	evidence
+MAGIC	seg001	MAGIC.C	MAGIC.C	keep	ours, from the job:  the program's main file, named for the EXE
+MAGIC	seg006		DOS3.ASM	change	as WIZARDS seg006 (same code)
+MAGIC	seg007	FARMEM.ASM	FARMEM.ASM	keep	ours, from the job
+MAGIC	seg009	LBX.ASM	LBX.ASM	keep	ours, from the job:  MoO2's lbx\ library word
+MAGIC	seg011	GLOBFILE.C	GLOBFILE.C	keep	ours, from the job
+MAGIC	seg012	EMM.ASM	EMM.ASM	keep	ours, from the job
+MAGIC	seg013	EMMLOAD.C	EMMLOAD.C	keep	ours, from the job:  after FARLOAD
+MAGIC	seg015	VGA.ASM	VGA.ASM	keep	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here
+MAGIC	seg022		STRUCT.C	change	as WIZARDS seg022 (same code)
+MAGIC	seg025	FILE_ANI.ASM	FILE_ANI.ASM	keep	ours, from the job:  MoO2 animate\file_ani.c holds the file animations
+MAGIC	seg027	ANIMATE.ASM	ANIMATE.ASM	keep	2 of 2 carried into MoO2 animate\animate.c; assembly here; ANIMATE free in the EXE (family 39 takes BITMAP)
+MAGIC	seg028	BITMAP.C	BITMAP.C	keep	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both
+MAGIC	seg029	CLIPPED.ASM	CLIPPED.ASM	keep	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c
+MAGIC	seg030	CLIPPED2.ASM	CLIPPED2.ASM	keep	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws
+MAGIC	seg031	SHEAR.ASM	SHEAR.ASM	keep	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c
+MAGIC	ovr049	SETTING.C	SETTING.C	keep	MAGIC's copy of the settings file, named as WIZARDS ovr125: Civizard's OVR/SETTING.BMF (was SETTINGS.C)
+MAGIC	ovr050	NEWGAME.C	NEWGAME.C	evidence	SimTex LBX word NEWGAME.LBX, loaded here (46 literals); Civizard GRPH/NEWGAME.BMF agrees; no accepted MoO2 analogue (the RACESEL.C 6 was an earlier tally)
+MAGIC	ovr051	MAPGEN.C	MAPGEN.C	evidence	"no accepted MoO2 analogue (INITGAME.C 1, MISC.C 1; the ""MAPGEN.C 7"" was an earlier tally); ours, from the job, MoO2's module word for world generation"
+MAGIC	ovr052	AUTOSAVE.C	AUTOSAVE.C	keep	ours, from the job
+MAGIC	ovr053	NOTIFY.C	NOTIFY.C	keep	ours, from the job: (DESBOX.C 3 analogues are the shared Generic_Replacement_Box, not the job)
+MAGIC	ovr054	PATHFIND.C	PATHFIND.C	keep	ours, from the job
+MAGIC	ovr055	CONNECT.C	CONNECT.C	keep	ours, from the job
+MAGIC	ovr056	INITGAME.C	INITGAME.C	keep	analogues only: Init_Players, Init_Heroes = MoO2 L:\MOX\INITGAME.C Init_Players, Init_Leaders; 1 each DIPLOMAC.C, KEN.C, REPORT.C
+MAGIC	ovr057	ALLOC.C	ALLOC.C	keep	MoO2 analogues name the module: L:\MOX\ALLOC.C holds Allocate_Data_Space
+MAGIC	ovr058	INTRO.C	INTRO.C	keep	SimTex's own LBX word: INTRO.LBX (MoO2 put its intro in JIM.C, a person's file)
+MAGIC	ovr059	HLPENTRY.C	HLPENTRY.C	keep	SimTex's own LBX word: HLPENTRY.LBX
+MAGIC	ovr060	CREDITS.C	CREDITS.C	keep	ours, from the job
+MAGIC	ovr061	SCORE.C	SCORE.C	evidence	1 accepted MoO2 SCORE.C analogue
+WIZARDS	seg001	WIZARDS.C	WIZARDS.C	keep	ours, from the job:  the program's main file, named for the EXE
+WIZARDS	seg006		DOS3.ASM	change	open -> proposed: Dos_Exit_With_Message, Dos_Print_Message, Dos_Free, Reset_Video, the error log; carried 1 video.c, 1 allocate.c, no majority; DOS stem (seg003 DOS.ASM, seg004 DOS2.ASM): third file; assembly here
+WIZARDS	seg007	FARMEM.ASM	FARMEM.ASM	keep	ours, from the job
+WIZARDS	seg009	LBX.ASM	LBX.ASM	keep	ours, from the job:  MoO2's lbx\ library word
+WIZARDS	seg011	GLOBFILE.C	GLOBFILE.C	keep	ours, from the job
+WIZARDS	seg012	EMM.ASM	EMM.ASM	keep	ours, from the job
+WIZARDS	seg013	EMMLOAD.C	EMMLOAD.C	keep	ours, from the job:  after FARLOAD
+WIZARDS	seg015	VGA.ASM	VGA.ASM	keep	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here
+WIZARDS	seg022		STRUCT.C	change	open -> proposed: the most carried partners, 7 of 16 in MoO2 memory\struct.asm (5 strings.c, 4 random.c); C here (rebuild), so .C
+WIZARDS	seg025	FILE_ANI.ASM	FILE_ANI.ASM	keep	ours, from the job:  MoO2 animate\file_ani.c holds the file animations
+WIZARDS	seg026	FADE2.ASM	FADE2.ASM	keep	digit: second file on the stem: FADE (family 33)
+WIZARDS	seg027	FADE.C	FADE.C	keep	its one carried routine (Blinds_Fade) is MoO2 graphics\fade.c; 7 others unpaired
+WIZARDS	seg029	ANIMATE.ASM	ANIMATE.ASM	keep	2 of 2 carried into MoO2 animate\animate.c; assembly here; ANIMATE free in the EXE (family 39 takes BITMAP)
+WIZARDS	seg030	BITMAP.C	BITMAP.C	keep	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both
+WIZARDS	seg031	CLIPPED.ASM	CLIPPED.ASM	keep	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c
+WIZARDS	seg032	CLIPPED2.ASM	CLIPPED2.ASM	keep	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws
+WIZARDS	seg033	SHEAR.ASM	SHEAR.ASM	keep	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c
+WIZARDS	ovr051	INITGAME.C	INITOVL.C	change	INITGAME.C is MAGIC ovr056, different code (0 of 17 routines shared); MAGIC keeps it (2 accepted MoO2 INITGAME.C analogues). This one is ours, from the job: Init_Overland, Pre_Init_Overland
+WIZARDS	ovr052	LOADER.C	LOADER.C	keep	MoO2 analogues name the module: MOX\LOADER.C 2
+WIZARDS	ovr053	OVR053.C	OVR053.C	keep	ours, from the job:  empty routines only, a location name
+WIZARDS	ovr054	CITY.C	CITY.C	keep	MoO2 analogues name the module: COLONY.C 2, MoM noun
+WIZARDS	ovr055	CITY2.C	CITY2.C	keep	digit: second file on the stem: CITY
+WIZARDS	ovr056	CITYBLDG.C	CITYBLDG.C	keep	MoO2 analogues name the module: COLBLDG.C, MoM noun
+WIZARDS	ovr057	MAINSCR.C	MAINSCR.C	evidence	1 accepted MoO2 MAINSCR.C analogue (Main_Screen)
+WIZARDS	ovr058	UNITWIN.C	UNITWIN.C	keep	ours, from the job
+WIZARDS	ovr059	ARMIES.C	ARMIES.C	keep	ours, from the job
+WIZARDS	ovr060	NEXTTURN.C	NEXTTURN.C	keep	ours, from the job:  holds Next_Turn
+WIZARDS	ovr061	STACK.C	STACK.C	keep	ours, from the job
+WIZARDS	ovr062	UNITSTAK.C	UNITSTAK.C	evidence	1 accepted MoO2 SHIPSTAK.C analogue (1 rejected), MoM noun
+WIZARDS	ovr063	UNITDRAW.C	UNITDRAW.C	keep	ours, from the job
+WIZARDS	ovr064	REDMAP.C	REDMAP.C	keep	ours, from the job
+WIZARDS	ovr066	ARMYLIST.C	ARMYLIST.C	keep	SimTex's own LBX word: ARMYLIST.LBX
+WIZARDS	ovr067	MAPDRAW.C	MAPDRAW.C	keep	ours, from the job
+WIZARDS	ovr068	MAINSCR2.C	MAINSCR2.C	evidence	1 accepted MoO2 MAINSCR.C analogue (Center_Map); second on the stem
+WIZARDS	ovr069	ROADBLD.C	ROADBLD.C	keep	ours, from the job
+WIZARDS	ovr070	SPELLTGT.C	SPELLTGT.C	keep	ours, from the job
+WIZARDS	ovr071	MOVEMODE.C	MOVEMODE.C	keep	ours, from the job
+WIZARDS	ovr072	UNITVIEW.C	UNITVIEW.C	keep	SimTex's own LBX word: UNITVIEW.LBX; Civizard agrees: OVR/UNITVIEW.BMF
+WIZARDS	ovr073	MAGICSCR.C	MAGICSCR.C	keep	SimTex's own LBX word: MAGIC.LBX
+WIZARDS	ovr074	MIRROR.C	MIRROR.C	keep	ours, from the job
+WIZARDS	ovr075	ITEMS.C	ITEMS.C	keep	SimTex's own LBX word: ITEMS.LBX
+WIZARDS	ovr076	ADVISORS.C	ADVISORS.C	keep	ours, from the job
+WIZARDS	ovr077	OUTPOST.C	OUTPOST.C	keep	ours, from the job
+WIZARDS	ovr078	UNITSPEC.C	UNITSPEC.C	keep	ours, from the job
+WIZARDS	ovr079	UNITLIST.C	UNITLIST.C	keep	ours, from the job
+WIZARDS	ovr080	EVENTS2.C	EVENTS2.C	keep	MoO2 analogues name the module: MOX\EVENTS.C 2; D EVENTS
+WIZARDS	ovr081	EVENTS.C	EVENTS.C	keep	MoO2 analogues name the module: MOX\EVENTS.C 3
+WIZARDS	ovr082	ITEMPOP.C	ITEMPOP.C	keep	ours, from the job
+WIZARDS	ovr083	LAIR.C	LAIR.C	keep	ours, from the job
+WIZARDS	ovr086	NPCDIPLO.C	NPCDIPLO.C	keep	NPC_To_NPC_Treaty_Negotiations carried into MoO2 NPCDIPLO.C, Get_Diplomacy_Statement into DIP-SCRN.C (family 22); Npc_Diplomacy_Screen analogue
+WIZARDS	ovr089	UNITFIG.C	UNITFIG.C	keep	ours, from the job
+WIZARDS	ovr090	COMBAT.C	COMBAT.C	keep	SimTex's own LBX word: COMBAT.LBX; holds Tactical_Combat
+WIZARDS	ovr091	CMBTMOVE.C	CMBTMOVE.C	keep	ours, from the job:  MoO2's CMBT contraction
+WIZARDS	ovr092	SCOUT.C	SCOUT.C	keep	ours, from the job
+WIZARDS	ovr093	CONQUEST.C	CONQUEST.C	keep	SimTex's own LBX word: CONQUEST.LBX (ERIC.C 2 analogues are fades)
+WIZARDS	ovr094	SURVEYOR.C	SURVEYOR.C	keep	ours, from the job
+WIZARDS	ovr095	UNITMOVE.C	UNITMOVE.C	keep	ours, from the job
+WIZARDS	ovr096	COMBAT2.C	COMBAT2.C	keep	digit: second file on the stem: COMBAT
+WIZARDS	ovr097	MOVETEST.C	MOVETEST.C	keep	ours, from the job
+WIZARDS	ovr098	COMBINIT.C	CMBTTURN.C	change	COMBINIT.C rested on one analogue SimTex_Styles rejected (Prepare_All_Battle_Units / Deploy_Ships_); accepted: COMBFIND.C 1, COMBAT1.C 1, no cluster. Ours, from the job: Combat_Next_Turn, Auto_Cast_Spell_And_Do_Combat_Turn, Retreat_From_Combat; MoO2 CMBT contraction
+WIZARDS	ovr099	CMBTDRW1.C	CMBTDRW1.C	evidence	1 accepted MoO2 CMBTDRW1.C analogue (Draw_Main_Combat_Screen)
+WIZARDS	ovr100	AIORDERS.C	AIORDERS.C	keep	ours, from the job
+WIZARDS	ovr101	NEXTSTAK.C	NEXTSTAK.C	keep	ours, from the job
+WIZARDS	ovr102	LVUP.C	LVUP.C	keep	Civizard's own word: the port's OVR/LVUP.BMF holds this segment's job alone (Hero_Level_Up_Popup); a port hint outranks ours (was HEROLVL.C)
+WIZARDS	ovr103	COMBINFO.C	COMBINFO.C	keep	ours, from the job
+WIZARDS	ovr104	HELP.C	HELP.C	keep	SimTex's own LBX word: HELP.LBX
+WIZARDS	ovr105	CMBTDRW2.C	CMBTDRW2.C	keep	digit: second file on the stem: CMBTDRW1's run (combat figure drawing)
+WIZARDS	ovr106	SCORE.C	SCORE.C	evidence	1 accepted MoO2 SCORE.C analogue
+WIZARDS	ovr107	SCORE2.C	SCORE2.C	evidence	1 accepted MoO2 SCORE.C analogue (End_Of_Game_Hi_Score); second on the stem
+WIZARDS	ovr108	OVR108.C	OVR108.C	keep	ours, from the job:  empty routines only, a location name
+WIZARDS	ovr109	HEROITEM.C	HEROITEM.C	keep	ours, from the job
+WIZARDS	ovr110	STRATCMB.C	STRATCMB.C	keep	ours, from the job
+WIZARDS	ovr111	CMBTAI2.C	CMBTAI2.C	keep	digit: second file on the stem: CMBTAI
+WIZARDS	ovr112	CMBTSPEL.C	CMBTSPEL.C	keep	ours, from the job
+WIZARDS	ovr113	CMBTFIRE.C	CMBTFIRE.C	keep	ours, from the job:  MoO2's word for the attack file
+WIZARDS	ovr114	CMBTAI.C	CMBTAI.C	keep	MoO2 analogues name the module: CMBTAI.C (carried single in the first tally)
+WIZARDS	ovr115	ITEMMAKE.C	ITEMMAKE.C	keep	ours, from the job:  SimTex's own word (ITEMMAKE.EXE)
+WIZARDS	ovr116	UNITSTAT.C	UNITSTAT.C	keep	ours, from the job
+WIZARDS	ovr117	BOOK.C	BOOK.C	keep	SimTex's own LBX word: BOOK.LBX
+WIZARDS	ovr118	WIZLAB.C	WIZLAB.C	keep	SimTex's own LBX word: WIZLAB.LBX
+WIZARDS	ovr119	NEXTTUR2.C	NEXTTUR2.C	keep	digit: second file on the stem: NEXTTURN
+WIZARDS	ovr120	CITYCALC.C	CITYCAL3.C	change	"no accepted COLCALC.C analogue (OFFICER.C 2, SHIPS.C 1, ERICNET.C 1; the ""COLCALC.C 7"" was an earlier tally); ours, from the job (City_Calculation, the upkeep sums): third on the stem"
+WIZARDS	ovr121	PLAYER.C	PLAYER.C	keep	ours, from the job
+WIZARDS	ovr122	CMBTFIR2.C	CMBTFIR2.C	keep	digit: second file on the stem: CMBTFIRE, as MoO2's CMBTFIR2
+WIZARDS	ovr123	CMBTEND.C	CMBTEND.C	keep	ours, from the job
+WIZARDS	ovr124	CMBTUTIL.C	CMBTUTIL.C	keep	ours, from the job
+WIZARDS	ovr125	SETTING.C	SETTING.C	keep	Civizard's own word: the port's OVR/SETTING.BMF holds this segment's job alone (Settings_Screen); a port hint outranks ours (was SETTINGS.C)
+WIZARDS	ovr126	CHANCLR.C	CHANCLR.C	keep	ours, from the job
+WIZARDS	ovr127	HIRE.C	HIRE.C	keep	SimTex's own LBX word: HIRE.LBX
+WIZARDS	ovr128	TREASURE.C	TREASURE.C	keep	ours, from the job
+WIZARDS	ovr129	SPELLS.C	SPELLS.C	keep	SimTex's own LBX word: SPELLS.LBX
+WIZARDS	ovr130	SPELLS2.C	SPELLS2.C	keep	digit: second file on the stem: SPELLS
+WIZARDS	ovr131	CMBTSPE2.C	CMBTSPE2.C	keep	digit: second file on the stem: CMBTSPEL
+WIZARDS	ovr132	SPELLS3.C	SPELLS3.C	keep	digit: second file on the stem: SPELLS
+WIZARDS	ovr133	CMBTFX.C	CMBTFX.C	keep	SimTex's own LBX word: CMBTFX.LBX
+WIZARDS	ovr134	SPELLSCR.C	SPELLSCR.C	keep	SimTex's own LBX word: SPELLSCR.LBX
+WIZARDS	ovr135	CASTSPEL.C	CASTSPEL.C	keep	ours, from the job
+WIZARDS	ovr136	CASTPOP.C	CASTPOP.C	keep	ours, from the job
+WIZARDS	ovr137	SPECFX.C	SPECFX.C	keep	SimTex's own LBX word: SPECFX.LBX
+WIZARDS	ovr138	SPLMASTR.C	SPLMASTR.C	keep	SimTex's own LBX word: SPLMASTR.LBX
+WIZARDS	ovr139	CMBTAI3.C	CMBTAI3.C	keep	digit: second file on the stem: CMBTAI
+WIZARDS	ovr140	CITYCAL3.C	CITYCALC.C	change	4 accepted COLCALC.C analogues (Apply_Production, the Apply_ and upkeep passes), the most on the stem: the plain stem, MoM noun
+WIZARDS	ovr141	AUTOSAVE.C	AUTOSAVE.C	keep	ours, from the job
+WIZARDS	ovr142	CITYCAL2.C	CITYCAL2.C	evidence	2 accepted COLCALC.C analogues (1 rejected): second on the stem
+WIZARDS	ovr143	TERRAIN.C	TERRTYPE.C	change	SimTex LBX word the segment itself loads (ReMoM string tag __ovr143: TERRTYPE, CITYNAME) and the job (Set_Terrain_Type_*); TERRAIN.LBX is the terrain picture set, loaded in LOADER (ovr052)
+WIZARDS	ovr144	CITYSCAP.C	CITYSCAP.C	keep	SimTex's own LBX word: CITYSCAP.LBX
+WIZARDS	ovr145	AITURN.C	AITURN.C	keep	ours, from the job
+WIZARDS	ovr146	OVR146.C	OVR146.C	keep	ours, from the job:  empty routines only, a location name
+WIZARDS	ovr147	PATHCOST.ASM	PATHCOST.ASM	keep	ours, from the job
+WIZARDS	ovr148	MOVEPATH.C	MOVEPATH.C	keep	ours, from the job
+WIZARDS	ovr149	NOTIFY.C	NOTIFY.C	keep	ours, from the job: (DESBOX.C 3 analogues are the shared Generic_Replacement_Box, not the job)
+WIZARDS	ovr150	MAPDRAW2.C	MAPDRAW2.C	keep	digit: second file on the stem: MAPDRAW
+WIZARDS	ovr151	PATHFIND.C	PATHFIND.C	keep	ours, from the job
+WIZARDS	ovr152	ALLOC.C	ALLOC.C	keep	MoO2 analogues name the module: L:\MOX\ALLOC.C holds Allocate_Data_Space
+WIZARDS	ovr153	CMBTMAP.C	CMBTMAP.C	keep	ours, from the job
+WIZARDS	ovr154	CMBTGEN.C	CMBTGEN.C	keep	ours, from the job
+WIZARDS	ovr155	CMBTPATH.C	CMBTPATH.C	keep	ours, from the job
+WIZARDS	ovr156	AISPELL.C	AISPELL.C	keep	ours, from the job
+WIZARDS	ovr157	AIBUILD.C	AIBUILD.C	keep	MoO2 analogues name the module: AIBUILD.C (carried 3 of 4 in the first tally)
+WIZARDS	ovr158	AIMOVE.C	AIMOVE.C	keep	MoO2 analogues name the module: AIMOVE.C 2
+WIZARDS	ovr159	HLPENTRY.C	HLPENTRY.C	keep	SimTex's own LBX word: HLPENTRY.LBX
+WIZARDS	ovr160	LOAD.C	LOAD.C	keep	SimTex's own LBX word: LOAD.LBX
+WIZARDS	ovr161	TERRSTAT.C	TERRSTAT.C	keep	SimTex's own LBX word: TERRSTAT.LBX
+WIZARDS	ovr162	AIORDER2.C	AIORDER2.C	keep	digit: second file on the stem: AIORDERS
+WIZARDS	ovr163	CMBTLOAD.C	CMBTLOAD.C	keep	ours, from the job
+WIZARDS	ovr164	NPC.C	NPC.C	keep	ours, from the job:  MoO2's word (NPCDIPLO)

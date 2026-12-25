@@ -1,36 +1,36 @@
 game	exe	segment	start	end	file	status	evidence	date
 MOM	MAGIC	seg000	010000	013209	CM.LIB	library	library: Borland C++ 3.1 C0M.OBJ startup and CM.LIB runtime (CM.LIB 170, C0M.OBJ 6, ? 5), not SimTex's	2026-12-18
-MOM	MAGIC	seg001	013209	013F21	MAGIC.C	proposed	ours, from the job:  the program's main file, named for the EXE	2026-12-18
+MOM	MAGIC	seg001	013209	013F21	MAGIC.C	settled	ours, from the job:  the program's main file, named for the EXE	2026-12-25
 MOM	MAGIC	seg002	013F22	013FEF	TIMER.ASM	settled	3 of 4 carried into MoO2 timer\timer.asm; assembly in both	2026-12-18
 MOM	MAGIC	seg003	013FF0	01418C	DOS.ASM	settled	4 of 5 carried into MoO2 dos\dos.c (Drive_Test into dos\drivet.asm); assembly here (rebuild), so .ASM; DOS stem shared with family 4, this one is the larger	2026-12-18
 MOM	MAGIC	seg004	01418C	01422E	DOS2.ASM	settled	both routines (DIR, Disk_Free) carried into MoO2 dos\dos.c; assembly here; second file on the DOS stem, digit as SimTex's mouse2.asm	2026-12-18
 MOM	MAGIC	seg005	01422E	0145DD	EXIT.C	settled	all 3 carried routines in MoO2 dos\exit.c; C in both	2026-12-18
-MOM	MAGIC	seg006	0145DE	01466A		open	Reset_Video (video.c), Dos_Free (allocate.c), 4 unpaired; assembly here	2026-12-18
-MOM	MAGIC	seg007	01466A	014787	FARMEM.ASM	proposed	ours, from the job	2026-12-18
+MOM	MAGIC	seg006	0145DE	01466A	DOS3.ASM	settled	as WIZARDS seg006 (same code)	2026-12-25
+MOM	MAGIC	seg007	01466A	014787	FARMEM.ASM	settled	ours, from the job	2026-12-25
 MOM	MAGIC	seg008	014787	014E09	ALLOCATE.C	settled	8 of 8 carried into MoO2 allocate\allocate.c; C in both	2026-12-18
-MOM	MAGIC	seg009	014E12	014F26	LBX.ASM	proposed	ours, from the job:  MoO2's lbx\ library word	2026-12-18
+MOM	MAGIC	seg009	014E12	014F26	LBX.ASM	settled	ours, from the job:  MoO2's lbx\ library word	2026-12-25
 MOM	MAGIC	seg010	014F26	01607D	FARLOAD.C	settled	11 of 11 carried into MoO2 lbx\farload.c; C in both	2026-12-18
-MOM	MAGIC	seg011	01607D	016175	GLOBFILE.C	proposed	ours, from the job	2026-12-18
-MOM	MAGIC	seg012	016178	016437	EMM.ASM	proposed	ours, from the job	2026-12-18
-MOM	MAGIC	seg013	016437	017D6D	EMMLOAD.C	proposed	ours, from the job:  after FARLOAD	2026-12-18
+MOM	MAGIC	seg011	01607D	016175	GLOBFILE.C	settled	ours, from the job	2026-12-25
+MOM	MAGIC	seg012	016178	016437	EMM.ASM	settled	ours, from the job	2026-12-25
+MOM	MAGIC	seg013	016437	017D6D	EMMLOAD.C	settled	ours, from the job:  after FARLOAD	2026-12-25
 MOM	MAGIC	seg014	017D6D	018664	GRAPHICS.C	settled	4 of 8 carried into MoO2 graphics\graphics.c, the rest one each (init.c, fonts.c, line.c, fields.c); C in both	2026-12-18
-MOM	MAGIC	seg015	018664	0186A8	VGA.ASM	proposed	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here	2026-12-18
+MOM	MAGIC	seg015	018664	0186A8	VGA.ASM	settled	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here	2026-12-25
 MOM	MAGIC	seg016	0186BC	01922A	GRAPHIC2.ASM	settled	4 carried into MoO2 graphics\graphics.c, 2 into graphics\line.c; assembly here; GRAPHICS taken by family 36 (the C file), so the second file on the stem, cut to 8 as SimTex's CMBTFIR2	2026-12-18
 MOM	MAGIC	seg017	01922A	01AAFB	FONTS.C	settled	45 of 46 carried into MoO2 fonts\fonts.c; C in both	2026-12-18
 MOM	MAGIC	seg018	01AB64	01B0AD	FONTDRAW.ASM	settled	assembly; its two assembly routines carried into MoO2 fonts\fontdraw.asm (the rest into fonts.c, which is family 9)	2026-12-18
 MOM	MAGIC	seg019	01B0AD	01BE7A	PARAGRPH.C	settled	9 of 10 carried into MoO2 fonts\paragrph.c; C in both	2026-12-18
 MOM	MAGIC	seg020	01BE7A	01C4C7	PALETTE.C	settled	9 of 11 carried into MoO2 palette\palette.c; C in both	2026-12-18
 MOM	MAGIC	seg021	01C4F4	01CBBA	PALSTORE.ASM	settled	4 of 7 carried into MoO2 palette\palstore.asm; assembly in both	2026-12-18
-MOM	MAGIC	seg022	01CBBA	01D5DE		open	MoO2 split it three ways: 7 memory\struct.asm, 5 memory\strings.c, 4 special\random.c; C here (rebuild)	2026-12-18
+MOM	MAGIC	seg022	01CBBA	01D5DE	STRUCT.C	settled	as WIZARDS seg022 (same code)	2026-12-25
 MOM	MAGIC	seg023	01D5DE	01DB42	SPECIAL.C	settled	5 of 5 carried into MoO2 special\special.c; C in both	2026-12-18
 MOM	MAGIC	seg024	01DB42	01E0D3	CAPTURE.C	settled	3 of 6 carried into MoO2 flicplay\capture.c, the rest one each; C in both	2026-12-18
-MOM	MAGIC	seg025	01E0DA	01E4B9	FILE_ANI.ASM	proposed	ours, from the job:  MoO2 animate\file_ani.c holds the file animations	2026-12-18
+MOM	MAGIC	seg025	01E0DA	01E4B9	FILE_ANI.ASM	settled	ours, from the job:  MoO2 animate\file_ani.c holds the file animations	2026-12-25
 MOM	MAGIC	seg026	01E4BA	01E7AC	VIDEO.ASM	settled	4 of 4 carried into MoO2 video\video.c; assembly here (rebuild), so .ASM	2026-12-18
-MOM	MAGIC	seg027	01E7AC	01EE71	ANIMATE.ASM	proposed	2 of 2 carried into MoO2 animate\animate.c; assembly here; ANIMATE free in the EXE (family 39 takes BITMAP)	2026-12-18
-MOM	MAGIC	seg028	01EE71	02218B	BITMAP.C	proposed	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both	2026-12-18
-MOM	MAGIC	seg029	022194	0226B3	CLIPPED.ASM	proposed	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c	2026-12-18
-MOM	MAGIC	seg030	0226C2	022CD7	CLIPPED2.ASM	proposed	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws	2026-12-18
-MOM	MAGIC	seg031	022CD8	023747	SHEAR.ASM	proposed	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c	2026-12-18
+MOM	MAGIC	seg027	01E7AC	01EE71	ANIMATE.ASM	settled	2 of 2 carried into MoO2 animate\animate.c; assembly here; ANIMATE free in the EXE (family 39 takes BITMAP)	2026-12-25
+MOM	MAGIC	seg028	01EE71	02218B	BITMAP.C	settled	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both	2026-12-25
+MOM	MAGIC	seg029	022194	0226B3	CLIPPED.ASM	settled	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c	2026-12-25
+MOM	MAGIC	seg030	0226C2	022CD7	CLIPPED2.ASM	settled	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws	2026-12-25
+MOM	MAGIC	seg031	022CD8	023747	SHEAR.ASM	settled	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c	2026-12-25
 MOM	MAGIC	seg032	023937	023ED6	ANGLE.ASM	settled	3 of 4 carried into MoO2 special\angle.c; assembly here, so .ASM	2026-12-18
 MOM	MAGIC	seg033	023F3E	024DAE	MOUSE.ASM	settled	28 of 33 carried into MoO2 mouse\mouse.c (3 into mouse\mouse2.asm); assembly here, so .ASM	2026-12-18
 MOM	MAGIC	seg034	024DAE	02E352	FIELDS.C	settled	56 of 57 carried into MoO2 fields\fields.c; C in both	2026-12-18
@@ -38,53 +38,53 @@ MOM	MAGIC	seg035	02E70C	02FC56	AIL.ASM	library	library: Miles AIL 2.14's AIL.OBJ
 MOM	MAGIC	seg036	02FC56	030B54	SOUND.C	settled	7 of 7 carried into MoO2 sound\sound.c; C in both	2026-12-18
 MOM	MAGIC	seg037	030B82	0314BA	OVERLAY.LIB	library	library: Borland C++ 3.1 OVERLAY.LIB (? 28, OVERLAY.LIB 8), not SimTex's	2026-12-18
 MOM	MAGIC	ovr048	03C7E0	03CFC0	FILEDEF.C	settled	both routines (Save_Game, Load_Game) carried into MoO2 L:\MOX\FILEDEF.C	2026-12-18
-MOM	MAGIC	ovr049	03CFC0	03DA26	SETTING.C	proposed	MAGIC's copy of the settings file, named as WIZARDS ovr125: Civizard's OVR/SETTING.BMF (was SETTINGS.C)	2026-12-19
-MOM	MAGIC	ovr050	03DA30	04357C	NEWGAME.C	proposed	SimTex's own LBX word: NEWGAME.LBX; MoO2 NEWGAME.C holds the Newgame_Screen analogue (RACESEL.C 6 analogues: race selection is one screen of six); Civizard agrees: GRPH/NEWGAME.BMF	2026-12-19
-MOM	MAGIC	ovr051	043580	04D53A	MAPGEN.C	proposed	MoO2 analogues name the module: MAPGEN.C 7	2026-12-18
-MOM	MAGIC	ovr052	04D540	04D5A7	AUTOSAVE.C	proposed	ours, from the job	2026-12-18
-MOM	MAGIC	ovr053	04D5B0	0503EA	NOTIFY.C	proposed	ours, from the job: (DESBOX.C 3 analogues are the shared Generic_Replacement_Box, not the job)	2026-12-18
-MOM	MAGIC	ovr054	0503F0	0518D9	PATHFIND.C	proposed	ours, from the job	2026-12-18
-MOM	MAGIC	ovr055	0518E0	0522E0	CONNECT.C	proposed	ours, from the job	2026-12-18
-MOM	MAGIC	ovr056	0522E0	0553AA	INITGAME.C	proposed	analogues only: Init_Players, Init_Heroes = MoO2 L:\MOX\INITGAME.C Init_Players, Init_Leaders; 1 each DIPLOMAC.C, KEN.C, REPORT.C	2026-12-18
-MOM	MAGIC	ovr057	0553B0	0557D2	ALLOC.C	proposed	MoO2 analogues name the module: L:\MOX\ALLOC.C holds Allocate_Data_Space	2026-12-18
-MOM	MAGIC	ovr058	0557E0	055C95	INTRO.C	proposed	SimTex's own LBX word: INTRO.LBX (MoO2 put its intro in JIM.C, a person's file)	2026-12-18
-MOM	MAGIC	ovr059	055CA0	056239	HLPENTRY.C	proposed	SimTex's own LBX word: HLPENTRY.LBX	2026-12-18
-MOM	MAGIC	ovr060	056240	05644A	CREDITS.C	proposed	ours, from the job	2026-12-18
-MOM	MAGIC	ovr061	056450	056886	SCORE.C	proposed	MoO2 analogues name the module: SCORE.C 2	2026-12-18
+MOM	MAGIC	ovr049	03CFC0	03DA26	SETTING.C	settled	MAGIC's copy of the settings file, named as WIZARDS ovr125: Civizard's OVR/SETTING.BMF (was SETTINGS.C)	2026-12-25
+MOM	MAGIC	ovr050	03DA30	04357C	NEWGAME.C	settled	SimTex LBX word NEWGAME.LBX, loaded here (46 literals); Civizard GRPH/NEWGAME.BMF agrees; no accepted MoO2 analogue (the RACESEL.C 6 was an earlier tally)	2026-12-25
+MOM	MAGIC	ovr051	043580	04D53A	MAPGEN.C	settled	no accepted MoO2 analogue (INITGAME.C 1, MISC.C 1; the "MAPGEN.C 7" was an earlier tally); ours, from the job, MoO2's module word for world generation	2026-12-25
+MOM	MAGIC	ovr052	04D540	04D5A7	AUTOSAVE.C	settled	ours, from the job	2026-12-25
+MOM	MAGIC	ovr053	04D5B0	0503EA	NOTIFY.C	settled	ours, from the job: (DESBOX.C 3 analogues are the shared Generic_Replacement_Box, not the job)	2026-12-25
+MOM	MAGIC	ovr054	0503F0	0518D9	PATHFIND.C	settled	ours, from the job	2026-12-25
+MOM	MAGIC	ovr055	0518E0	0522E0	CONNECT.C	settled	ours, from the job	2026-12-25
+MOM	MAGIC	ovr056	0522E0	0553AA	INITGAME.C	settled	analogues only: Init_Players, Init_Heroes = MoO2 L:\MOX\INITGAME.C Init_Players, Init_Leaders; 1 each DIPLOMAC.C, KEN.C, REPORT.C	2026-12-25
+MOM	MAGIC	ovr057	0553B0	0557D2	ALLOC.C	settled	MoO2 analogues name the module: L:\MOX\ALLOC.C holds Allocate_Data_Space	2026-12-25
+MOM	MAGIC	ovr058	0557E0	055C95	INTRO.C	settled	SimTex's own LBX word: INTRO.LBX (MoO2 put its intro in JIM.C, a person's file)	2026-12-25
+MOM	MAGIC	ovr059	055CA0	056239	HLPENTRY.C	settled	SimTex's own LBX word: HLPENTRY.LBX	2026-12-25
+MOM	MAGIC	ovr060	056240	05644A	CREDITS.C	settled	ours, from the job	2026-12-25
+MOM	MAGIC	ovr061	056450	056886	SCORE.C	settled	1 accepted MoO2 SCORE.C analogue	2026-12-25
 MOM	WIZARDS	seg000	010000	013EC7	CM.LIB	library	library: Borland C++ 3.1 C0M.OBJ startup and CM.LIB runtime (CM.LIB 209, C0M.OBJ 6, ? 5), not SimTex's	2026-12-18
-MOM	WIZARDS	seg001	013EC7	014846	WIZARDS.C	proposed	ours, from the job:  the program's main file, named for the EXE	2026-12-18
+MOM	WIZARDS	seg001	013EC7	014846	WIZARDS.C	settled	ours, from the job:  the program's main file, named for the EXE	2026-12-25
 MOM	WIZARDS	seg002	014846	014913	TIMER.ASM	settled	3 of 4 carried into MoO2 timer\timer.asm; assembly in both	2026-12-18
 MOM	WIZARDS	seg003	014914	014AB0	DOS.ASM	settled	4 of 5 carried into MoO2 dos\dos.c (Drive_Test into dos\drivet.asm); assembly here (rebuild), so .ASM; DOS stem shared with family 4, this one is the larger	2026-12-18
 MOM	WIZARDS	seg004	014AB0	014B52	DOS2.ASM	settled	both routines (DIR, Disk_Free) carried into MoO2 dos\dos.c; assembly here; second file on the DOS stem, digit as SimTex's mouse2.asm	2026-12-18
 MOM	WIZARDS	seg005	014B52	014F01	EXIT.C	settled	all 3 carried routines in MoO2 dos\exit.c; C in both	2026-12-18
-MOM	WIZARDS	seg006	014F02	014F8E		open	Reset_Video (video.c), Dos_Free (allocate.c), 4 unpaired; assembly here	2026-12-18
-MOM	WIZARDS	seg007	014F8E	0150AB	FARMEM.ASM	proposed	ours, from the job	2026-12-18
+MOM	WIZARDS	seg006	014F02	014F8E	DOS3.ASM	settled	open -> proposed: Dos_Exit_With_Message, Dos_Print_Message, Dos_Free, Reset_Video, the error log; carried 1 video.c, 1 allocate.c, no majority; DOS stem (seg003 DOS.ASM, seg004 DOS2.ASM): third file; assembly here	2026-12-25
+MOM	WIZARDS	seg007	014F8E	0150AB	FARMEM.ASM	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	seg008	0150AB	01572D	ALLOCATE.C	settled	8 of 8 carried into MoO2 allocate\allocate.c; C in both	2026-12-18
-MOM	WIZARDS	seg009	015736	01584A	LBX.ASM	proposed	ours, from the job:  MoO2's lbx\ library word	2026-12-18
+MOM	WIZARDS	seg009	015736	01584A	LBX.ASM	settled	ours, from the job:  MoO2's lbx\ library word	2026-12-25
 MOM	WIZARDS	seg010	01584A	0169A1	FARLOAD.C	settled	11 of 11 carried into MoO2 lbx\farload.c; C in both	2026-12-18
-MOM	WIZARDS	seg011	0169A1	016A99	GLOBFILE.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	seg012	016A9C	016D5B	EMM.ASM	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	seg013	016D5B	018691	EMMLOAD.C	proposed	ours, from the job:  after FARLOAD	2026-12-18
+MOM	WIZARDS	seg011	0169A1	016A99	GLOBFILE.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	seg012	016A9C	016D5B	EMM.ASM	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	seg013	016D5B	018691	EMMLOAD.C	settled	ours, from the job:  after FARLOAD	2026-12-25
 MOM	WIZARDS	seg014	018691	018F88	GRAPHICS.C	settled	4 of 8 carried into MoO2 graphics\graphics.c, the rest one each (init.c, fonts.c, line.c, fields.c); C in both	2026-12-18
-MOM	WIZARDS	seg015	018F88	018FCC	VGA.ASM	proposed	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here	2026-12-18
+MOM	WIZARDS	seg015	018F88	018FCC	VGA.ASM	settled	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here	2026-12-25
 MOM	WIZARDS	seg016	018FE0	019B4E	GRAPHIC2.ASM	settled	4 carried into MoO2 graphics\graphics.c, 2 into graphics\line.c; assembly here; GRAPHICS taken by family 36 (the C file), so the second file on the stem, cut to 8 as SimTex's CMBTFIR2	2026-12-18
 MOM	WIZARDS	seg017	019B4E	01B41F	FONTS.C	settled	45 of 46 carried into MoO2 fonts\fonts.c; C in both	2026-12-18
 MOM	WIZARDS	seg018	01B488	01B9D1	FONTDRAW.ASM	settled	assembly; its two assembly routines carried into MoO2 fonts\fontdraw.asm (the rest into fonts.c, which is family 9)	2026-12-18
 MOM	WIZARDS	seg019	01B9D1	01C79E	PARAGRPH.C	settled	9 of 10 carried into MoO2 fonts\paragrph.c; C in both	2026-12-18
 MOM	WIZARDS	seg020	01C79E	01CDEB	PALETTE.C	settled	9 of 11 carried into MoO2 palette\palette.c; C in both	2026-12-18
 MOM	WIZARDS	seg021	01CE18	01D4DE	PALSTORE.ASM	settled	4 of 7 carried into MoO2 palette\palstore.asm; assembly in both	2026-12-18
-MOM	WIZARDS	seg022	01D4DE	01DF02		open	MoO2 split it three ways: 7 memory\struct.asm, 5 memory\strings.c, 4 special\random.c; C here (rebuild)	2026-12-18
+MOM	WIZARDS	seg022	01D4DE	01DF02	STRUCT.C	settled	open -> proposed: the most carried partners, 7 of 16 in MoO2 memory\struct.asm (5 strings.c, 4 random.c); C here (rebuild), so .C	2026-12-25
 MOM	WIZARDS	seg023	01DF02	01E466	SPECIAL.C	settled	5 of 5 carried into MoO2 special\special.c; C in both	2026-12-18
 MOM	WIZARDS	seg024	01E466	01E9F7	CAPTURE.C	settled	3 of 6 carried into MoO2 flicplay\capture.c, the rest one each; C in both	2026-12-18
-MOM	WIZARDS	seg025	01E9FE	01EDDD	FILE_ANI.ASM	proposed	ours, from the job:  MoO2 animate\file_ani.c holds the file animations	2026-12-18
-MOM	WIZARDS	seg026	01EF64	01FAD9	FADE2.ASM	proposed	digit: second file on the stem: FADE (family 33)	2026-12-18
-MOM	WIZARDS	seg027	01FAD9	01FD78	FADE.C	proposed	its one carried routine (Blinds_Fade) is MoO2 graphics\fade.c; 7 others unpaired	2026-12-18
+MOM	WIZARDS	seg025	01E9FE	01EDDD	FILE_ANI.ASM	settled	ours, from the job:  MoO2 animate\file_ani.c holds the file animations	2026-12-25
+MOM	WIZARDS	seg026	01EF64	01FAD9	FADE2.ASM	settled	digit: second file on the stem: FADE (family 33)	2026-12-25
+MOM	WIZARDS	seg027	01FAD9	01FD78	FADE.C	settled	its one carried routine (Blinds_Fade) is MoO2 graphics\fade.c; 7 others unpaired	2026-12-25
 MOM	WIZARDS	seg028	01FD78	02006A	VIDEO.ASM	settled	4 of 4 carried into MoO2 video\video.c; assembly here (rebuild), so .ASM	2026-12-18
-MOM	WIZARDS	seg029	02006A	02072F	ANIMATE.ASM	proposed	2 of 2 carried into MoO2 animate\animate.c; assembly here; ANIMATE free in the EXE (family 39 takes BITMAP)	2026-12-18
-MOM	WIZARDS	seg030	02072F	023A49	BITMAP.C	proposed	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both	2026-12-18
-MOM	WIZARDS	seg031	023A52	023F71	CLIPPED.ASM	proposed	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c	2026-12-18
-MOM	WIZARDS	seg032	023F80	024595	CLIPPED2.ASM	proposed	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws	2026-12-18
-MOM	WIZARDS	seg033	024596	025005	SHEAR.ASM	proposed	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c	2026-12-18
+MOM	WIZARDS	seg029	02006A	02072F	ANIMATE.ASM	settled	2 of 2 carried into MoO2 animate\animate.c; assembly here; ANIMATE free in the EXE (family 39 takes BITMAP)	2026-12-25
+MOM	WIZARDS	seg030	02072F	023A49	BITMAP.C	settled	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both	2026-12-25
+MOM	WIZARDS	seg031	023A52	023F71	CLIPPED.ASM	settled	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c	2026-12-25
+MOM	WIZARDS	seg032	023F80	024595	CLIPPED2.ASM	settled	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws	2026-12-25
+MOM	WIZARDS	seg033	024596	025005	SHEAR.ASM	settled	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c	2026-12-25
 MOM	WIZARDS	seg034	0251F5	025794	ANGLE.ASM	settled	3 of 4 carried into MoO2 special\angle.c; assembly here, so .ASM	2026-12-18
 MOM	WIZARDS	seg035	0257FC	02666C	MOUSE.ASM	settled	28 of 33 carried into MoO2 mouse\mouse.c (3 into mouse\mouse2.asm); assembly here, so .ASM	2026-12-18
 MOM	WIZARDS	seg036	02666C	02FC10	FIELDS.C	settled	56 of 57 carried into MoO2 fields\fields.c; C in both	2026-12-18
@@ -93,120 +93,120 @@ MOM	WIZARDS	seg038	031514	032412	SOUND.C	settled	7 of 7 carried into MoO2 sound\
 MOM	WIZARDS	seg039	032440	033688	OVERLAY.LIB	library	library: Borland C++ 3.1 OVERLAY.LIB (? 36, OVERLAY.LIB 18), not SimTex's	2026-12-18
 MOM	WIZARDS	seg040	03381F	033824	OVERLAY.LIB	library	library: Borland C++ 3.1 OVERLAY.LIB (OVERLAY.LIB 1), not SimTex's	2026-12-18
 MOM	WIZARDS	ovr050	045580	045D60	FILEDEF.C	settled	both routines (Save_Game, Load_Game) carried into MoO2 L:\MOX\FILEDEF.C	2026-12-18
-MOM	WIZARDS	ovr051	045D60	045FB7	INITGAME.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr052	045FC0	047BA2	LOADER.C	proposed	MoO2 analogues name the module: MOX\LOADER.C 2	2026-12-18
-MOM	WIZARDS	ovr053	047BB0	047BBA	OVR053.C	proposed	ours, from the job:  empty routines only, a location name	2026-12-18
-MOM	WIZARDS	ovr054	047BC0	04A3EA	CITY.C	proposed	MoO2 analogues name the module: COLONY.C 2, MoM noun	2026-12-18
-MOM	WIZARDS	ovr055	04A3F0	04E5BD	CITY2.C	proposed	digit: second file on the stem: CITY	2026-12-18
-MOM	WIZARDS	ovr056	04E5C0	04FB60	CITYBLDG.C	proposed	MoO2 analogues name the module: COLBLDG.C, MoM noun	2026-12-18
-MOM	WIZARDS	ovr057	04FB60	0517C5	MAINSCR.C	proposed	MoO2 analogues name the module: MAINSCR.C 5	2026-12-18
-MOM	WIZARDS	ovr058	0517E0	051B16	UNITWIN.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr059	051B20	052966	ARMIES.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr060	052970	053143	NEXTTURN.C	proposed	ours, from the job:  holds Next_Turn	2026-12-18
-MOM	WIZARDS	ovr061	053150	054E13	STACK.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr062	054E20	055BAE	UNITSTAK.C	proposed	MoO2 analogues name the module: SHIPSTAK.C 2, MoM noun	2026-12-18
-MOM	WIZARDS	ovr063	055BB0	056D2A	UNITDRAW.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr064	056D30	057668	REDMAP.C	proposed	ours, from the job	2026-12-18
+MOM	WIZARDS	ovr051	045D60	045FB7	INITOVL.C	settled	INITGAME.C is MAGIC ovr056, different code (0 of 17 routines shared); MAGIC keeps it (2 accepted MoO2 INITGAME.C analogues). This one is ours, from the job: Init_Overland, Pre_Init_Overland	2026-12-25
+MOM	WIZARDS	ovr052	045FC0	047BA2	LOADER.C	settled	MoO2 analogues name the module: MOX\LOADER.C 2	2026-12-25
+MOM	WIZARDS	ovr053	047BB0	047BBA	OVR053.C	settled	ours, from the job:  empty routines only, a location name	2026-12-25
+MOM	WIZARDS	ovr054	047BC0	04A3EA	CITY.C	settled	MoO2 analogues name the module: COLONY.C 2, MoM noun	2026-12-25
+MOM	WIZARDS	ovr055	04A3F0	04E5BD	CITY2.C	settled	digit: second file on the stem: CITY	2026-12-25
+MOM	WIZARDS	ovr056	04E5C0	04FB60	CITYBLDG.C	settled	MoO2 analogues name the module: COLBLDG.C, MoM noun	2026-12-25
+MOM	WIZARDS	ovr057	04FB60	0517C5	MAINSCR.C	settled	1 accepted MoO2 MAINSCR.C analogue (Main_Screen)	2026-12-25
+MOM	WIZARDS	ovr058	0517E0	051B16	UNITWIN.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr059	051B20	052966	ARMIES.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr060	052970	053143	NEXTTURN.C	settled	ours, from the job:  holds Next_Turn	2026-12-25
+MOM	WIZARDS	ovr061	053150	054E13	STACK.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr062	054E20	055BAE	UNITSTAK.C	settled	1 accepted MoO2 SHIPSTAK.C analogue (1 rejected), MoM noun	2026-12-25
+MOM	WIZARDS	ovr063	055BB0	056D2A	UNITDRAW.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr064	056D30	057668	REDMAP.C	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	ovr065	057670	0585E0	COLSUM.C	settled	3 carried into MoO2 COLSUM.C (+2 analogues there), 1 into COLXPORT.C	2026-12-18
-MOM	WIZARDS	ovr066	0585E0	059BC1	ARMYLIST.C	proposed	SimTex's own LBX word: ARMYLIST.LBX	2026-12-18
-MOM	WIZARDS	ovr067	059BD0	05A8B2	MAPDRAW.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr068	05A8C0	05B8A9	MAINSCR2.C	proposed	MoO2 analogues name the module: MAINSCR.C 3; D MAINSCR	2026-12-18
-MOM	WIZARDS	ovr069	05B8B0	05C500	ROADBLD.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr070	05C500	05D6F8	SPELLTGT.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr071	05D700	05E1E9	MOVEMODE.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr072	05E1F0	0607F9	UNITVIEW.C	proposed	SimTex's own LBX word: UNITVIEW.LBX; Civizard agrees: OVR/UNITVIEW.BMF	2026-12-19
-MOM	WIZARDS	ovr073	060800	062A83	MAGICSCR.C	proposed	SimTex's own LBX word: MAGIC.LBX	2026-12-18
-MOM	WIZARDS	ovr074	062A90	063560	MIRROR.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr075	063560	064E67	ITEMS.C	proposed	SimTex's own LBX word: ITEMS.LBX	2026-12-18
-MOM	WIZARDS	ovr076	064E70	066BE9	ADVISORS.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr077	066BF0	06799A	OUTPOST.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr078	0679A0	06A2CB	UNITSPEC.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr079	06A2D0	06AD51	UNITLIST.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr080	06AD60	06C52D	EVENTS2.C	proposed	MoO2 analogues name the module: MOX\EVENTS.C 2; D EVENTS	2026-12-18
-MOM	WIZARDS	ovr081	06C530	06CB92	EVENTS.C	proposed	MoO2 analogues name the module: MOX\EVENTS.C 3	2026-12-18
-MOM	WIZARDS	ovr082	06CBA0	06D360	ITEMPOP.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr083	06D360	06EA5C	LAIR.C	proposed	ours, from the job	2026-12-18
+MOM	WIZARDS	ovr066	0585E0	059BC1	ARMYLIST.C	settled	SimTex's own LBX word: ARMYLIST.LBX	2026-12-25
+MOM	WIZARDS	ovr067	059BD0	05A8B2	MAPDRAW.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr068	05A8C0	05B8A9	MAINSCR2.C	settled	1 accepted MoO2 MAINSCR.C analogue (Center_Map); second on the stem	2026-12-25
+MOM	WIZARDS	ovr069	05B8B0	05C500	ROADBLD.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr070	05C500	05D6F8	SPELLTGT.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr071	05D700	05E1E9	MOVEMODE.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr072	05E1F0	0607F9	UNITVIEW.C	settled	SimTex's own LBX word: UNITVIEW.LBX; Civizard agrees: OVR/UNITVIEW.BMF	2026-12-25
+MOM	WIZARDS	ovr073	060800	062A83	MAGICSCR.C	settled	SimTex's own LBX word: MAGIC.LBX	2026-12-25
+MOM	WIZARDS	ovr074	062A90	063560	MIRROR.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr075	063560	064E67	ITEMS.C	settled	SimTex's own LBX word: ITEMS.LBX	2026-12-25
+MOM	WIZARDS	ovr076	064E70	066BE9	ADVISORS.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr077	066BF0	06799A	OUTPOST.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr078	0679A0	06A2CB	UNITSPEC.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr079	06A2D0	06AD51	UNITLIST.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr080	06AD60	06C52D	EVENTS2.C	settled	MoO2 analogues name the module: MOX\EVENTS.C 2; D EVENTS	2026-12-25
+MOM	WIZARDS	ovr081	06C530	06CB92	EVENTS.C	settled	MoO2 analogues name the module: MOX\EVENTS.C 3	2026-12-25
+MOM	WIZARDS	ovr082	06CBA0	06D360	ITEMPOP.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr083	06D360	06EA5C	LAIR.C	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	ovr084	06EA70	07056F	DIP-SCRN.C	settled	6 of 6 carried into MoO2 D:\MOX\DIP-SCRN.C, 2 analogues there too	2026-12-18
 MOM	WIZARDS	ovr085	070570	072686	DIPLOMAC.C	settled	10 of 13 carried into MoO2 D:\MOX\DIPLOMAC.C	2026-12-18
-MOM	WIZARDS	ovr086	072690	07369A	NPCDIPLO.C	proposed	NPC_To_NPC_Treaty_Negotiations carried into MoO2 NPCDIPLO.C, Get_Diplomacy_Statement into DIP-SCRN.C (family 22); Npc_Diplomacy_Screen analogue	2026-12-18
+MOM	WIZARDS	ovr086	072690	07369A	NPCDIPLO.C	settled	NPC_To_NPC_Treaty_Negotiations carried into MoO2 NPCDIPLO.C, Get_Diplomacy_Statement into DIP-SCRN.C (family 22); Npc_Diplomacy_Screen analogue	2026-12-25
 MOM	WIZARDS	ovr087	0736D0	074416	DIPLOMA2.C	settled	all carried routines in MoO2 D:\MOX\DIPLOMAC.C, which family 23 (WIZARDS) / 41 (STARMAP) holds; second file on the stem, cut to 8 as CMBTFIR2	2026-12-18
 MOM	WIZARDS	ovr088	074420	075031	DIPLOMA3.C	settled	all carried routines in MoO2 D:\MOX\DIPLOMAC.C; third file on the stem	2026-12-18
-MOM	WIZARDS	ovr089	075040	075EA1	UNITFIG.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr090	075EB0	077186	COMBAT.C	proposed	SimTex's own LBX word: COMBAT.LBX; holds Tactical_Combat	2026-12-18
-MOM	WIZARDS	ovr091	077190	078502	CMBTMOVE.C	proposed	ours, from the job:  MoO2's CMBT contraction	2026-12-18
-MOM	WIZARDS	ovr092	078510	078B92	SCOUT.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr093	078BA0	07A3B8	CONQUEST.C	proposed	SimTex's own LBX word: CONQUEST.LBX (ERIC.C 2 analogues are fades)	2026-12-18
-MOM	WIZARDS	ovr094	07A3C0	07B876	SURVEYOR.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr095	07B880	07D44D	UNITMOVE.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr096	07D450	07DFCF	COMBAT2.C	proposed	digit: second file on the stem: COMBAT	2026-12-18
-MOM	WIZARDS	ovr097	07DFD0	07EAF6	MOVETEST.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr098	07EB00	080D58	COMBINIT.C	proposed	MoO2 analogues name the module: COMBINIT.C 9	2026-12-18
-MOM	WIZARDS	ovr099	080D60	081DEA	CMBTDRW1.C	proposed	MoO2 analogues name the module: CMBTDRW1.C 3	2026-12-18
-MOM	WIZARDS	ovr100	081DF0	082D19	AIORDERS.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr101	082D20	082D69	NEXTSTAK.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr102	082D70	083C9C	LVUP.C	proposed	Civizard's own word: the port's OVR/LVUP.BMF holds this segment's job alone (Hero_Level_Up_Popup); a port hint outranks ours (was HEROLVL.C)	2026-12-19
-MOM	WIZARDS	ovr103	083D20	08545B	COMBINFO.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr104	085460	085923	HELP.C	proposed	SimTex's own LBX word: HELP.LBX	2026-12-18
-MOM	WIZARDS	ovr105	085930	086A5F	CMBTDRW2.C	proposed	digit: second file on the stem: CMBTDRW1's run (combat figure drawing)	2026-12-18
-MOM	WIZARDS	ovr106	086A60	086E96	SCORE.C	proposed	MoO2 analogues name the module: SCORE.C 2	2026-12-18
-MOM	WIZARDS	ovr107	086EA0	087A77	SCORE2.C	proposed	MoO2 analogues name the module: SCORE.C 2; D SCORE	2026-12-18
-MOM	WIZARDS	ovr108	087A90	087A9F	OVR108.C	proposed	ours, from the job:  empty routines only, a location name	2026-12-18
-MOM	WIZARDS	ovr109	087AA0	0888A3	HEROITEM.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr110	0888B0	08A1E5	STRATCMB.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr111	08A200	08CF1F	CMBTAI2.C	proposed	digit: second file on the stem: CMBTAI	2026-12-18
-MOM	WIZARDS	ovr112	08CF20	08F50B	CMBTSPEL.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr113	08F510	092175	CMBTFIRE.C	proposed	ours, from the job:  MoO2's word for the attack file	2026-12-18
-MOM	WIZARDS	ovr114	092180	094DED	CMBTAI.C	proposed	MoO2 analogues name the module: CMBTAI.C (carried single in the first tally)	2026-12-18
-MOM	WIZARDS	ovr115	094DF0	097480	ITEMMAKE.C	proposed	ours, from the job:  SimTex's own word (ITEMMAKE.EXE)	2026-12-18
-MOM	WIZARDS	ovr116	097480	09A4B0	UNITSTAT.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr117	09A4B0	09C99A	BOOK.C	proposed	SimTex's own LBX word: BOOK.LBX	2026-12-18
-MOM	WIZARDS	ovr118	09C9A0	09EC10	WIZLAB.C	proposed	SimTex's own LBX word: WIZLAB.LBX	2026-12-18
-MOM	WIZARDS	ovr119	09EC10	09EF77	NEXTTUR2.C	proposed	digit: second file on the stem: NEXTTURN	2026-12-18
-MOM	WIZARDS	ovr120	09EF80	0A0EBA	CITYCALC.C	proposed	MoO2 analogues name the module: COLCALC.C 7, MoM noun	2026-12-18
-MOM	WIZARDS	ovr121	0A0EC0	0A22B7	PLAYER.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr122	0A22C0	0A4FA0	CMBTFIR2.C	proposed	digit: second file on the stem: CMBTFIRE, as MoO2's CMBTFIR2	2026-12-18
-MOM	WIZARDS	ovr123	0A4FA0	0A76A2	CMBTEND.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr124	0A76B0	0A8FC0	CMBTUTIL.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr125	0A8FC0	0A9A26	SETTING.C	proposed	Civizard's own word: the port's OVR/SETTING.BMF holds this segment's job alone (Settings_Screen); a port hint outranks ours (was SETTINGS.C)	2026-12-19
-MOM	WIZARDS	ovr126	0A9A30	0AAB13	CHANCLR.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr127	0AAB20	0ABA3F	HIRE.C	proposed	SimTex's own LBX word: HIRE.LBX	2026-12-18
-MOM	WIZARDS	ovr128	0ABA40	0ACD50	TREASURE.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr129	0ACD60	0AF2B7	SPELLS.C	proposed	SimTex's own LBX word: SPELLS.LBX	2026-12-18
-MOM	WIZARDS	ovr130	0AF2C0	0B1AE2	SPELLS2.C	proposed	digit: second file on the stem: SPELLS	2026-12-18
-MOM	WIZARDS	ovr131	0B1AF0	0B4250	CMBTSPE2.C	proposed	digit: second file on the stem: CMBTSPEL	2026-12-18
-MOM	WIZARDS	ovr132	0B4250	0B669F	SPELLS3.C	proposed	digit: second file on the stem: SPELLS	2026-12-18
-MOM	WIZARDS	ovr133	0B66A0	0B8AB5	CMBTFX.C	proposed	SimTex's own LBX word: CMBTFX.LBX	2026-12-18
-MOM	WIZARDS	ovr134	0B8AD0	0BA2BE	SPELLSCR.C	proposed	SimTex's own LBX word: SPELLSCR.LBX	2026-12-18
-MOM	WIZARDS	ovr135	0BA2C0	0BCC31	CASTSPEL.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr136	0BCC70	0BE85D	CASTPOP.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr137	0BE860	0C0694	SPECFX.C	proposed	SimTex's own LBX word: SPECFX.LBX	2026-12-18
-MOM	WIZARDS	ovr138	0C06A0	0C1648	SPLMASTR.C	proposed	SimTex's own LBX word: SPLMASTR.LBX	2026-12-18
-MOM	WIZARDS	ovr139	0C1650	0C3F48	CMBTAI3.C	proposed	digit: second file on the stem: CMBTAI	2026-12-18
-MOM	WIZARDS	ovr140	0C3F50	0C7496	CITYCAL3.C	proposed	MoO2 analogues name the module: COLCALC.C 3; D CITYCALC	2026-12-18
-MOM	WIZARDS	ovr141	0C74A0	0C7507	AUTOSAVE.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr142	0C7510	0CBDEE	CITYCAL2.C	proposed	MoO2 analogues name the module: COLCALC.C 5; D CITYCALC	2026-12-18
-MOM	WIZARDS	ovr143	0CBDF0	0CD8A6	TERRAIN.C	proposed	SimTex's own LBX word: TERRAIN.LBX	2026-12-18
-MOM	WIZARDS	ovr144	0CD8B0	0D2071	CITYSCAP.C	proposed	SimTex's own LBX word: CITYSCAP.LBX	2026-12-18
-MOM	WIZARDS	ovr145	0D2080	0D50EC	AITURN.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr146	0D50F0	0D510E	OVR146.C	proposed	ours, from the job:  empty routines only, a location name	2026-12-18
-MOM	WIZARDS	ovr147	0D5114	0D5919	PATHCOST.ASM	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr148	0D5920	0D6763	MOVEPATH.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr149	0D6770	0D95AA	NOTIFY.C	proposed	ours, from the job: (DESBOX.C 3 analogues are the shared Generic_Replacement_Box, not the job)	2026-12-18
-MOM	WIZARDS	ovr150	0D95B0	0DB064	MAPDRAW2.C	proposed	digit: second file on the stem: MAPDRAW	2026-12-18
-MOM	WIZARDS	ovr151	0DB070	0DC559	PATHFIND.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr152	0DC560	0DC982	ALLOC.C	proposed	MoO2 analogues name the module: L:\MOX\ALLOC.C holds Allocate_Data_Space	2026-12-18
-MOM	WIZARDS	ovr153	0DC990	0DF811	CMBTMAP.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr154	0DF820	0E29CC	CMBTGEN.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr155	0E29D0	0E317D	CMBTPATH.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr156	0E3180	0EAB00	AISPELL.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr157	0EAB00	0EBDA0	AIBUILD.C	proposed	MoO2 analogues name the module: AIBUILD.C (carried 3 of 4 in the first tally)	2026-12-18
-MOM	WIZARDS	ovr158	0EBDA0	0F239B	AIMOVE.C	proposed	MoO2 analogues name the module: AIMOVE.C 2	2026-12-18
-MOM	WIZARDS	ovr159	0F23A0	0F2939	HLPENTRY.C	proposed	SimTex's own LBX word: HLPENTRY.LBX	2026-12-18
-MOM	WIZARDS	ovr160	0F2940	0F318C	LOAD.C	proposed	SimTex's own LBX word: LOAD.LBX	2026-12-18
-MOM	WIZARDS	ovr161	0F3190	0F48BE	TERRSTAT.C	proposed	SimTex's own LBX word: TERRSTAT.LBX	2026-12-18
-MOM	WIZARDS	ovr162	0F48F0	0F8FF7	AIORDER2.C	proposed	digit: second file on the stem: AIORDERS	2026-12-18
-MOM	WIZARDS	ovr163	0F9000	0F9778	CMBTLOAD.C	proposed	ours, from the job	2026-12-18
-MOM	WIZARDS	ovr164	0F9780	0FAF09	NPC.C	proposed	ours, from the job:  MoO2's word (NPCDIPLO)	2026-12-18
+MOM	WIZARDS	ovr089	075040	075EA1	UNITFIG.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr090	075EB0	077186	COMBAT.C	settled	SimTex's own LBX word: COMBAT.LBX; holds Tactical_Combat	2026-12-25
+MOM	WIZARDS	ovr091	077190	078502	CMBTMOVE.C	settled	ours, from the job:  MoO2's CMBT contraction	2026-12-25
+MOM	WIZARDS	ovr092	078510	078B92	SCOUT.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr093	078BA0	07A3B8	CONQUEST.C	settled	SimTex's own LBX word: CONQUEST.LBX (ERIC.C 2 analogues are fades)	2026-12-25
+MOM	WIZARDS	ovr094	07A3C0	07B876	SURVEYOR.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr095	07B880	07D44D	UNITMOVE.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr096	07D450	07DFCF	COMBAT2.C	settled	digit: second file on the stem: COMBAT	2026-12-25
+MOM	WIZARDS	ovr097	07DFD0	07EAF6	MOVETEST.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr098	07EB00	080D58	CMBTTURN.C	settled	COMBINIT.C rested on one analogue SimTex_Styles rejected (Prepare_All_Battle_Units / Deploy_Ships_); accepted: COMBFIND.C 1, COMBAT1.C 1, no cluster. Ours, from the job: Combat_Next_Turn, Auto_Cast_Spell_And_Do_Combat_Turn, Retreat_From_Combat; MoO2 CMBT contraction	2026-12-25
+MOM	WIZARDS	ovr099	080D60	081DEA	CMBTDRW1.C	settled	1 accepted MoO2 CMBTDRW1.C analogue (Draw_Main_Combat_Screen)	2026-12-25
+MOM	WIZARDS	ovr100	081DF0	082D19	AIORDERS.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr101	082D20	082D69	NEXTSTAK.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr102	082D70	083C9C	LVUP.C	settled	Civizard's own word: the port's OVR/LVUP.BMF holds this segment's job alone (Hero_Level_Up_Popup); a port hint outranks ours (was HEROLVL.C)	2026-12-25
+MOM	WIZARDS	ovr103	083D20	08545B	COMBINFO.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr104	085460	085923	HELP.C	settled	SimTex's own LBX word: HELP.LBX	2026-12-25
+MOM	WIZARDS	ovr105	085930	086A5F	CMBTDRW2.C	settled	digit: second file on the stem: CMBTDRW1's run (combat figure drawing)	2026-12-25
+MOM	WIZARDS	ovr106	086A60	086E96	SCORE.C	settled	1 accepted MoO2 SCORE.C analogue	2026-12-25
+MOM	WIZARDS	ovr107	086EA0	087A77	SCORE2.C	settled	1 accepted MoO2 SCORE.C analogue (End_Of_Game_Hi_Score); second on the stem	2026-12-25
+MOM	WIZARDS	ovr108	087A90	087A9F	OVR108.C	settled	ours, from the job:  empty routines only, a location name	2026-12-25
+MOM	WIZARDS	ovr109	087AA0	0888A3	HEROITEM.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr110	0888B0	08A1E5	STRATCMB.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr111	08A200	08CF1F	CMBTAI2.C	settled	digit: second file on the stem: CMBTAI	2026-12-25
+MOM	WIZARDS	ovr112	08CF20	08F50B	CMBTSPEL.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr113	08F510	092175	CMBTFIRE.C	settled	ours, from the job:  MoO2's word for the attack file	2026-12-25
+MOM	WIZARDS	ovr114	092180	094DED	CMBTAI.C	settled	MoO2 analogues name the module: CMBTAI.C (carried single in the first tally)	2026-12-25
+MOM	WIZARDS	ovr115	094DF0	097480	ITEMMAKE.C	settled	ours, from the job:  SimTex's own word (ITEMMAKE.EXE)	2026-12-25
+MOM	WIZARDS	ovr116	097480	09A4B0	UNITSTAT.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr117	09A4B0	09C99A	BOOK.C	settled	SimTex's own LBX word: BOOK.LBX	2026-12-25
+MOM	WIZARDS	ovr118	09C9A0	09EC10	WIZLAB.C	settled	SimTex's own LBX word: WIZLAB.LBX	2026-12-25
+MOM	WIZARDS	ovr119	09EC10	09EF77	NEXTTUR2.C	settled	digit: second file on the stem: NEXTTURN	2026-12-25
+MOM	WIZARDS	ovr120	09EF80	0A0EBA	CITYCAL3.C	settled	no accepted COLCALC.C analogue (OFFICER.C 2, SHIPS.C 1, ERICNET.C 1; the "COLCALC.C 7" was an earlier tally); ours, from the job (City_Calculation, the upkeep sums): third on the stem	2026-12-25
+MOM	WIZARDS	ovr121	0A0EC0	0A22B7	PLAYER.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr122	0A22C0	0A4FA0	CMBTFIR2.C	settled	digit: second file on the stem: CMBTFIRE, as MoO2's CMBTFIR2	2026-12-25
+MOM	WIZARDS	ovr123	0A4FA0	0A76A2	CMBTEND.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr124	0A76B0	0A8FC0	CMBTUTIL.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr125	0A8FC0	0A9A26	SETTING.C	settled	Civizard's own word: the port's OVR/SETTING.BMF holds this segment's job alone (Settings_Screen); a port hint outranks ours (was SETTINGS.C)	2026-12-25
+MOM	WIZARDS	ovr126	0A9A30	0AAB13	CHANCLR.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr127	0AAB20	0ABA3F	HIRE.C	settled	SimTex's own LBX word: HIRE.LBX	2026-12-25
+MOM	WIZARDS	ovr128	0ABA40	0ACD50	TREASURE.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr129	0ACD60	0AF2B7	SPELLS.C	settled	SimTex's own LBX word: SPELLS.LBX	2026-12-25
+MOM	WIZARDS	ovr130	0AF2C0	0B1AE2	SPELLS2.C	settled	digit: second file on the stem: SPELLS	2026-12-25
+MOM	WIZARDS	ovr131	0B1AF0	0B4250	CMBTSPE2.C	settled	digit: second file on the stem: CMBTSPEL	2026-12-25
+MOM	WIZARDS	ovr132	0B4250	0B669F	SPELLS3.C	settled	digit: second file on the stem: SPELLS	2026-12-25
+MOM	WIZARDS	ovr133	0B66A0	0B8AB5	CMBTFX.C	settled	SimTex's own LBX word: CMBTFX.LBX	2026-12-25
+MOM	WIZARDS	ovr134	0B8AD0	0BA2BE	SPELLSCR.C	settled	SimTex's own LBX word: SPELLSCR.LBX	2026-12-25
+MOM	WIZARDS	ovr135	0BA2C0	0BCC31	CASTSPEL.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr136	0BCC70	0BE85D	CASTPOP.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr137	0BE860	0C0694	SPECFX.C	settled	SimTex's own LBX word: SPECFX.LBX	2026-12-25
+MOM	WIZARDS	ovr138	0C06A0	0C1648	SPLMASTR.C	settled	SimTex's own LBX word: SPLMASTR.LBX	2026-12-25
+MOM	WIZARDS	ovr139	0C1650	0C3F48	CMBTAI3.C	settled	digit: second file on the stem: CMBTAI	2026-12-25
+MOM	WIZARDS	ovr140	0C3F50	0C7496	CITYCALC.C	settled	4 accepted COLCALC.C analogues (Apply_Production, the Apply_ and upkeep passes), the most on the stem: the plain stem, MoM noun	2026-12-25
+MOM	WIZARDS	ovr141	0C74A0	0C7507	AUTOSAVE.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr142	0C7510	0CBDEE	CITYCAL2.C	settled	2 accepted COLCALC.C analogues (1 rejected): second on the stem	2026-12-25
+MOM	WIZARDS	ovr143	0CBDF0	0CD8A6	TERRTYPE.C	settled	SimTex LBX word the segment itself loads (ReMoM string tag __ovr143: TERRTYPE, CITYNAME) and the job (Set_Terrain_Type_*); TERRAIN.LBX is the terrain picture set, loaded in LOADER (ovr052)	2026-12-25
+MOM	WIZARDS	ovr144	0CD8B0	0D2071	CITYSCAP.C	settled	SimTex's own LBX word: CITYSCAP.LBX	2026-12-25
+MOM	WIZARDS	ovr145	0D2080	0D50EC	AITURN.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr146	0D50F0	0D510E	OVR146.C	settled	ours, from the job:  empty routines only, a location name	2026-12-25
+MOM	WIZARDS	ovr147	0D5114	0D5919	PATHCOST.ASM	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr148	0D5920	0D6763	MOVEPATH.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr149	0D6770	0D95AA	NOTIFY.C	settled	ours, from the job: (DESBOX.C 3 analogues are the shared Generic_Replacement_Box, not the job)	2026-12-25
+MOM	WIZARDS	ovr150	0D95B0	0DB064	MAPDRAW2.C	settled	digit: second file on the stem: MAPDRAW	2026-12-25
+MOM	WIZARDS	ovr151	0DB070	0DC559	PATHFIND.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr152	0DC560	0DC982	ALLOC.C	settled	MoO2 analogues name the module: L:\MOX\ALLOC.C holds Allocate_Data_Space	2026-12-25
+MOM	WIZARDS	ovr153	0DC990	0DF811	CMBTMAP.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr154	0DF820	0E29CC	CMBTGEN.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr155	0E29D0	0E317D	CMBTPATH.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr156	0E3180	0EAB00	AISPELL.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr157	0EAB00	0EBDA0	AIBUILD.C	settled	MoO2 analogues name the module: AIBUILD.C (carried 3 of 4 in the first tally)	2026-12-25
+MOM	WIZARDS	ovr158	0EBDA0	0F239B	AIMOVE.C	settled	MoO2 analogues name the module: AIMOVE.C 2	2026-12-25
+MOM	WIZARDS	ovr159	0F23A0	0F2939	HLPENTRY.C	settled	SimTex's own LBX word: HLPENTRY.LBX	2026-12-25
+MOM	WIZARDS	ovr160	0F2940	0F318C	LOAD.C	settled	SimTex's own LBX word: LOAD.LBX	2026-12-25
+MOM	WIZARDS	ovr161	0F3190	0F48BE	TERRSTAT.C	settled	SimTex's own LBX word: TERRSTAT.LBX	2026-12-25
+MOM	WIZARDS	ovr162	0F48F0	0F8FF7	AIORDER2.C	settled	digit: second file on the stem: AIORDERS	2026-12-25
+MOM	WIZARDS	ovr163	0F9000	0F9778	CMBTLOAD.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr164	0F9780	0FAF09	NPC.C	settled	ours, from the job:  MoO2's word (NPCDIPLO)	2026-12-25
 MOO1	ORION	seg000	010000	013299	CM.LIB	library	library: Borland C++ 3.1 C0M.OBJ startup and CM.LIB runtime (CM.LIB 169, C0M.OBJ 10, OVERLAY.LIB 2), not SimTex's	2026-12-18
 MOO1	ORION	seg001	013299	014059	ORION.C	proposed	ours, from the job:  the program's main file, named for the EXE	2026-12-18
 MOO1	ORION	seg002	01405A	01415B	TIMER.ASM	settled	3 of 4 carried into MoO2 timer\timer.asm; assembly in both	2026-12-18

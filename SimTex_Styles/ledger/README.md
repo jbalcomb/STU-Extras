@@ -119,15 +119,19 @@ Where each routine is in each release. Generated from Piethawn's release maps (`
 Part E for MoO1) and, for MoO2, from each version's own debug symbols (Part F: the same symbol in the same module is
 the same routine; no matching). The reference release has a row too.
 
+A row means the release's function is that routine. A function that holds only part of a routine gets no row. Where a
+port split a routine across functions, the row goes to the function the routine's callers call (its entry), code
+`changed`; a piece reached only from that entry gets no row.
+
 | Column | Contents |
 |---|---|
 | `routine` | key |
 | `release` | release folder |
 | `exe` | the EXE in that release (the MoM demo has only `MAGIC`, holding code from both 1.31 programs; Star Lords `STARLORD`, `VORTEX`) |
 | `addr` | start in that release's database |
-| `how` | `reference`; MoM / MoO1: the release map's match as it writes it (1.00-1.30 and MoO1: `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`; 1.40n-1.60.00: `same`, `matched`, `segment-shifted`; the demo: its map's `how`; Star Lords: `strings`, `call-target`, `shape`; Civizard: `cmk-repo`, a pair from the Civizard RE repo's `re/wizards_names_mom.tsv`, joined by MoM 1.31 address); MoO2: `symbol` |
-| `code` | compared with the reference, in the release map's own word: MoM 1.00-1.30 `same`, `operands-differ`, `changed`, `absorbed`; MoM 1.40n-1.60.00 `same`, `patched`, `relocation-only`, `rewritten`, `replaced`, `needs-review`, `label-only`; MoO1 `same`, `operands-differ`, `changed`; Star Lords `similar` (similarity 0.70 or more) or `changed`, a shape measure, never `same`; Civizard the repo's own mark, lower case: `checked`, `read`, else `provisional`; MoO2 `same` or `changed` (instructions with addresses blanked, capstone 32-bit) |
-| `similarity` | where the release map gives one (the demo, MoO1 `changed`, Star Lords: the mean of the size, call count + 1 and string Jaccard ratios) |
+| `how` | `reference`; MoM / MoO1: the release map's match as it writes it (1.00-1.30 and MoO1: `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`; MoM 1.00-1.30 also, from Piethawn `run_release_gap_map.py`: `gap`, a run of unplaced functions between two placed ones whose anchors' 1.31 partners bound just as many unclaimed 1.31 functions, paired in order, sizes within 2x (an overlay split across two adjacent 1.31 segments counts), and `gap-calls`, a pair inside such a gap whose calls to placed routines agree (2 or more shared, Jaccard 0.5 or more), each the other's unique best, refused when another unclaimed 1.31 routine in the gap has the same callee set, scores within 0.1 Jaccard of it, or is within 0.1 byte similarity of it (a near twin: Clipped_Print_Far / Print_Far); 1.40n-1.60.00: `same`, `matched`, `segment-shifted`; the demo: its map's `how`; Star Lords: `strings`, `call-target`, `shape`; Civizard: `cmk-repo`, a pair from the Civizard RE repo's `re/wizards_names_mom.tsv`, joined by MoM 1.31 address); the demo, Star Lords and Civizard also `xmatch`, a pair from Piethawn's description matcher (`out/xmatch`: both sides described without names, matched by text and placed neighbours) that a code read confirmed and SimTex_Styles accepted; MoO2: `symbol` |
+| `code` | compared with the reference, in the release map's own word: MoM 1.00-1.30 `same`, `operands-differ`, `changed`, `absorbed` (`gap` / `gap-calls` rows: `same` or `changed`, raw bytes); MoM 1.40n-1.60.00 `same`, `patched`, `relocation-only`, `rewritten`, `replaced`, `needs-review`, `label-only`; MoO1 `same`, `operands-differ`, `changed`; Star Lords `similar` (similarity 0.70 or more) or `changed`, a shape measure, never `same`; Civizard the repo's own mark, lower case: `checked`, `read`, else `provisional` (`xmatch` rows: `read`, our code read); the demo's `xmatch` rows: `same` or `changed`, from the code read; MoO2 `same` or `changed` (instructions with addresses blanked, capstone 32-bit) |
+| `similarity` | where the release map gives one (the demo, MoO1 `changed`, MoM `gap` / `gap-calls`: a byte SequenceMatcher ratio, Star Lords: the mean of the size, call count + 1 and string Jaccard ratios) |
 
 A routine with no row for a release is not placed there (new later, or rewritten).
 
@@ -253,6 +257,7 @@ target's form, through the existing parts' machinery where there is one (work co
 | MoO1: named 1.3 (C: and J:), official 1.3, older releases | C name | Part E |
 | ORION2: 1.31 (P6) and every release | the Watcom symbol from `routines.symbol` | Part F, P6 |
 | moo1_130 | its owner applies the names itself and logs them (`re/name_map.tsv`, `re/function_index.tsv`, `docs/LEDGER_SYNC.txt`); the drift check reads them | `ledger_drift.py` |
+| starlords_1993 (`C:\STU\devel\starlords_1993`; Star Lords rebuild, cloned from moo1_130 at bfea7b3, 2026-12-16; MS C 6.x / MS LINK, not installed) | keeps its own names, nothing written there; its Star Lords ↔ MoO1 1.3 pairs reach the ledger as `IDA55_SL` releases.tsv rows | none until its source builds STARLORD.EXE; then a name map, as moo1_130 |
 | moo2-source | rename lists for its owner; nothing written there | project name maps |
 | the function mesh's name inputs | C name | |
 
@@ -285,12 +290,13 @@ CreateHeap, ...) is rendered `<name>__<module>` (`FreeLastBlock__FARHEAP`), in e
 **ReMoM's C: one namespace.** ReMoM links WIZARDS and MAGIC into one program, so a name can be used only once
 across both. In the ledger the two EXEs stay separate, and each routine keeps its plain name (SimTex's name). The
 `_MGC` suffix is a ReMoM rendering, never part of a ledger name. The apply step renders ReMoM names like this:
-- A WIZARDS routine and a MAGIC routine in one group are one C function: the plain name.
+- A WIZARDS routine and a MAGIC routine in one group are one C function: the plain name. Where ReMoM defines the two copies separately (their `remom_id`s sit at different C definitions; one definition carrying both tags, e.g. `Load_Spell_Data`, WZD o052p16 + MGC s001p08, is one function), the MAGIC one is `<name>_MGC`; ReMoM keeps those until a frozen v1.31 of ReMoM (Jim, 2026-12-23), e.g. `Add_Comma_Or_And_MGC` (WZD o083p08, MGC o050p35).
 - A WIZARDS routine and a MAGIC routine in different groups that resolve to the same name: the WIZARDS one keeps the
   plain name, the MAGIC one gets `<name>_MGC` (ReMoM's convention today, e.g. `Play_Standard_Click_MGC`, MGC s1p02;
   `Add_Comma_Or_And_MGC`, MGC o50p35).
 - A name used in MAGIC only: the plain name.
 - `__MODULE` goes first, then `_MGC`: `<name>__<module stem>_MGC`.
+- `main` (WZD s001p01, MGC s001p01) is `MOM_main` in ReMoM: one EXE, and its own platform `main` holds the name (Jim, 2026-12-23). The binary rebuild keeps `main`.
 
 The IDBs, mom131-bridge and mom131-source-map build each EXE on its own, so they use the plain name in both.
 SimTex_Styles writes plain names in names.tsv and never `_MGC`.
