@@ -1,6 +1,6 @@
 # ReMoM file plan: split and rename ReMoM's C files to match OG MoM
 
-2026-12-25. Written by SimTex_Styles from the settled `ledger/segments.tsv`, against ReMoM at 2aa84adb.
+2026-12-25. Written by SimTex_Styles from the settled `ledger/segments.tsv`, against ReMoM at 2aa84adb; checked unchanged at main d2b4b2a8 (no tag or line moved).
 
 **What changes.** ReMoM's 103 C files that hold MoM code become 158 files, one per OG source file. One overlay is one
 OG source file (SimTex-Coding-Style-And-Authorship.md §5). The work breaks down as:
@@ -42,9 +42,7 @@ The data:
   and `MAGIC.c` (MoM 6, MoX 1). The directory layout is ReMoM's call. The rule only sets a default.
 - **Functions with two homes.** Five ReMoM functions each serve a WIZARDS routine and a MAGIC routine that sit in
   different OG files: Load_Spell_Data, Player_Base_Casting_Skill, Fade_Out, Fade_In and Get_Weighted_Choice. ReMoM is
-  one program, so each function goes to its WIZARDS file, and a comment names the MAGIC file. The other choice is an
-  `_MGC` copy in the MAGIC file, the same as where ReMoM already defines both copies. That adds code, so it waits
-  until ReMoM has a frozen v1.31.
+  one program, so each goes to its WIZARDS file, with a comment naming the MAGIC file (Jim, 2026-12-25).
 - **ReMoM-only code.** A function with no tag stays with the file it is in when that file is renamed. When the file
   is split, it goes with its callers. There are about 57 such functions in 29 files. `platform/` and `src/ReMoM.c`
   (MOM_main) are not moved.
