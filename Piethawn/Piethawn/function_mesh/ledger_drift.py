@@ -272,14 +272,15 @@ def moo1_idb(ctx: Ctx) -> List[Dict[str, str]]:
     return named_idbs(ctx, "moo1_idb", "MOO1", MOO1_IDB_DUMPS, 0x10000, "official 1.3")
 
 
-def release_idbs(ctx: Ctx, label: str, prefix: str) -> List[Dict[str, str]]:
-    """Every release IDB on J: whose folder starts with prefix, against the ledger, through releases.tsv."""
+def release_idbs(ctx: Ctx, label: str, prefix: str, more=()) -> List[Dict[str, str]]:
+    """Every release IDB on J: whose folder starts with prefix, against the ledger, through releases.tsv; more:
+    (release, exe) databases to list even with nothing placed yet."""
     placed = defaultdict(list)
     for r in read_tsv(ctx.ledger / "releases.tsv"):
         if r["release"].startswith(prefix):
             placed[(r["release"], r["exe"], int(r["addr"], 16))].append(r["routine"])
     out = []
-    for release, exe in sorted({(rel, exe) for rel, exe, _ in placed}):
+    for release, exe in sorted({(rel, exe) for rel, exe, _ in placed} | set(more)):
         path = STU_DASM_J / release / f"{exe}.idb.ida55-functions.json"
         if not path.is_file():
             out.append({"routine": "", "finding": "unknown", "target_name": "", "ledger_name": "", "ledger_tier": "",
@@ -332,8 +333,10 @@ def remom(ctx: Ctx) -> List[Dict[str, str]]:
 
 
 def cmk_release(ctx: Ctx) -> List[Dict[str, str]]:
-    """Civizard (IDA55_CMK, the PlayStation port): its WIZARDS.idb, through releases.tsv."""
-    return release_idbs(ctx, "cmk_release", "IDA55_CMK")
+    """Civizard (IDA55_CMK, the PlayStation port): its WIZARDS.idb and the code overlays' IDBs
+    (run_civizard_overlays.py), through releases.tsv."""
+    from run_epilogue_end_fix import CMK_OVERLAYS
+    return release_idbs(ctx, "cmk_release", "IDA55_CMK", [("IDA55_CMK", s) for s in CMK_OVERLAYS])
 
 
 def sl_release(ctx: Ctx) -> List[Dict[str, str]]:

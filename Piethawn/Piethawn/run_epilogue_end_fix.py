@@ -228,6 +228,14 @@ PORTS = {
     "SLVORTEX": ("J:/STU_DASM/IDA55_SL/VORTEX.idb", "J:/STU_DASM/IDA55_SL/VORTEX.EXE",
                  "J:/STU_DASM/IDA55_SL/VORTEX.idb.ida55-functions.json", "MOO1", "VORTEX"),
 }
+# Civizard's code overlays (run_civizard_overlays.py): one IDB per BMF, code CMK<STEM> (CMKCOMBAT, CMKMAGIC, ...);
+# <STEM>.EXE is the overlay wrapped as a PS-X EXE at its load address
+CMK_OVERLAYS = ("COMBAT", "MAGIC", "NEWGAME", "BUILDS", "CARTG", "DEAD", "DIPLO", "GEFFECT", "HEROVIEW", "HISTORY",
+                "LVUP", "MEFFECT", "MERCHANT", "NAMEENT", "RATIO", "SETTING", "SPELLMST", "SPELLS", "STSPLM",
+                "UNITVIEW", "WIZSEL", "ARTIF", "LOSE", "SCORES", "WIN", "SUMMON0", "SUMMON1", "SUMMON2")
+for _s in CMK_OVERLAYS:
+    PORTS["CMK" + _s] = (f"J:/STU_DASM/IDA55_CMK/{_s}.idb", f"J:/STU_DASM/IDA55_CMK/{_s}.EXE",
+                         f"J:/STU_DASM/IDA55_CMK/{_s}.idb.ida55-functions.json", "MOM", _s)
 
 RELEASE_FOLDERS = set(L.MOM_RELEASES + L.MOO1_RELEASES + L.MOO2_RELEASES) | {"IDA55_MOM131", "IDA55_MOMDEM",
                                                                               "IDA55_MOO1130_official"}

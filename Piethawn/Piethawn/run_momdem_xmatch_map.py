@@ -6,6 +6,9 @@ Inputs:
   out/xmatch/momdem_131_pairs.for-SimTex_Styles.tsv      the pairs sent for review (score, margin, byte_sim)
   out/xmatch/momdem_131_pairs.SimTex_Styles-review.tsv   its verdict per row: accept (with code same / changed) |
                                                          hold | reject
+  out/xmatch/momdem_131_pairs-3.for-SimTex_Styles.tsv    round 3 (group-aware rerun with the new 1.31 descriptions),
+  out/xmatch/momdem_131_pairs-3.SimTex_Styles-review.tsv and its review; same forms. A round-3 accept stands over a
+                                                         round-1 reject of the same pair.
   out/xmatch/momdem_131_held.SimTex_Styles-review.tsv    its verdicts after the code reads of the held rows
                                                          (momdem_131_held.code-read.tsv, momdem_131_held2.code-read.tsv):
                                                          accept (routine, code), withdraw (an existing demo placement
@@ -28,8 +31,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 XM = HERE / "out" / "xmatch"
-PAIRS = XM / "momdem_131_pairs.for-SimTex_Styles.tsv"
-REVIEW = XM / "momdem_131_pairs.SimTex_Styles-review.tsv"
+PAIRS = [XM / "momdem_131_pairs.for-SimTex_Styles.tsv", XM / "momdem_131_pairs-3.for-SimTex_Styles.tsv"]
+REVIEW = [XM / "momdem_131_pairs.SimTex_Styles-review.tsv", XM / "momdem_131_pairs-3.SimTex_Styles-review.tsv"]
 LEDGER = HERE.parent.parent / "SimTex_Styles" / "ledger"
 HELD = XM / "momdem_131_held.SimTex_Styles-review.tsv"
 OUT = HERE / "out" / "release-maps" / "MAGIC.IDA55_MOMDEM.xmatch-map.tsv"
@@ -61,7 +64,7 @@ def read(path: Path):
 
 def main() -> int:
     pairs = {}
-    for r in read(PAIRS):
+    for r in [r for f in PAIRS for r in read(f)]:
         pairs.setdefault((int(r["demo_addr"], 16), r["routine"]), r)
     held = read(HELD) if HELD.exists() else []
     withdrawn = {(int(v["demo_addr"], 16), v["routine"]) for v in held if v["verdict"] == "withdraw"}
@@ -72,7 +75,7 @@ def main() -> int:
             taken_demo.add(int(r["addr"], 16))
             taken_131.add(r["routine"])
     rows, seen_d, seen_r, tally, refused = [], set(), set(), Counter(), []
-    for v in read(REVIEW) + [dict(h, held="1") for h in held]:
+    for v in [v for f in REVIEW for v in read(f)] + [dict(h, held="1") for h in held]:
         tally[v["verdict"] + (" (held)" if v.get("held") else "")] += 1
         if v["verdict"] != "accept":
             continue

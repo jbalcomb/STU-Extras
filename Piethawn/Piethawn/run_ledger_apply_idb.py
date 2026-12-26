@@ -181,6 +181,11 @@ def blocked(rows: List[Dict], funcs: List[Dict], left: Counter) -> Tuple[List[Di
 def idc(code: str, rows: List[Dict]) -> str:
     """The batch IDC: two-pass rename with checks; save; report."""
     label = f"{code.lower()}-names"
+    # a Civizard overlay IDB carries WIZARDS.idb's names as plain labels on the main EXE's range (outside every
+    # function, run_civizard_overlays.py); an overlay copy of a main-EXE routine takes the name, the label goes
+    clear = ("    if ( at != BADADDR && at != ea && GetFunctionAttr(at, FUNCATTR_START) == BADADDR ) "
+             "{ Message(\"label-cleared,%s,%a\\n\", new, at); MakeNameEx(at, \"\", SN_NOWARN); at = BADADDR; }\n"
+             if code.startswith("CMK") and code != "CMK" else "")
     p1 = "\n".join(f'    ok1 = ok1 + to_temp({r["ea"]:#x}, "{r["old"]}");' for r in rows)
     # a reset passes "" (MakeNameEx gives the function IDA's own sub_ name back)
     p2 = "\n".join(f'    ok = ok + to_new({r["ea"]:#x}, "{r["old"]}", "{"" if r.get("reset") else r["new"]}");'
@@ -203,7 +208,7 @@ static to_new(ea, old, new)
     if ( GetTrueName(ea) != temp(ea) ) return 0;
     at = BADADDR;
     if ( new != "" ) at = LocByName(new);
-    if ( at != BADADDR && at != ea ) {{ Message("name-taken,%s,%a,%a\\n", new, ea, at); MakeNameEx(ea, old, SN_NOWARN); return 0; }}
+{clear}    if ( at != BADADDR && at != ea ) {{ Message("name-taken,%s,%a,%a\\n", new, ea, at); MakeNameEx(ea, old, SN_NOWARN); return 0; }}
     if ( !MakeNameEx(ea, new, SN_NOWARN) ) {{ Message("rename-failed,%s,%a\\n", new, ea); MakeNameEx(ea, old, SN_NOWARN); return 0; }}
     return 1;
 }}

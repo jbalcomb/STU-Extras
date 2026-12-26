@@ -272,8 +272,15 @@ A PlayStation game (SLPS-00618). The archived discs are in `J:\STU_J\STU-Games\C
   flags cleared and the functions they cut short extended to their epilogues (Piethawn `run_civizard_*.py`; the
   steps before are kept as `WIZARDS-pre-ends.idb`, `WIZARDS-pre-noreturn.idb`), then the ledger's names
   (2026-12-22; before that, `WIZARDS-pre-names-20261222.idb`). `WIZARDS.mom-map.tsv` joins the
-  Civizard repo's pairs to MoM 1.31 by address; `overlays.mom-pairs.tsv` lists the code overlays. The overlays have
-  no IDA databases yet.
+  Civizard repo's pairs to MoM 1.31 by address; `overlays.mom-pairs.tsv` lists the code overlays.
+  The 28 code overlays have one database each, `<STEM>.idb` named by the BMF (COMBAT, MAGIC, SPELLS, ...; 2026-12-24,
+  Piethawn `run_civizard_overlays.py`): `<STEM>.EXE` is the Civizard repo's decompressed BMF entry wrapped as a
+  PS-X EXE at its load address (IDA's input, not a file of the game), `<STEM>.fresh.idb` its fresh database,
+  `<STEM>.idb` that plus functions at the Ghidra project's overlay starts and WIZARDS.idb's names as labels on the
+  main EXE's range, then the same "does not return" fix (`run_civizard_overlay_fix_ends.py`; before it
+  `<STEM>-pre-ends.idb`) and, for COMBAT, MAGIC and NEWGAME, the ledger's names (before them
+  `<STEM>-pre-names-20261224.idb`, COMBAT also `-pre-names2-20261224`). `<STEM>.mom-map.tsv` holds each overlay's
+  pairs (`run_civizard_overlay_map.py`), `overlays.summary.txt` their counts.
 
 ## Compilers and tools
 

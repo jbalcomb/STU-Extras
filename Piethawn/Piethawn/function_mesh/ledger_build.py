@@ -9,8 +9,11 @@ Schema: C:\\STU\\devel\\STU-Extras\\SimTex_Styles\\ledger\\README.md. Writes int
                  1.3 ORION and STARMAP, MoO2 1.31 ORION2 (P6)).
   releases.tsv   where each routine is in each release: MoM from out/release-maps (Part D) and the demo map, Star Lords
                  from IDA55_SL/<EXE>.moo1-map.tsv (run_starlords_map.py), Civizard from IDA55_CMK/WIZARDS.mom-map.tsv
-                 (the Civizard repo's pairs, run_civizard_map.py), MoO1
-                 from each release's address-map-vs-130 / changed-vs-130 (Part E), MoO2 from each version's own
+                 (the Civizard repo's pairs, run_civizard_map.py) and <overlay>.mom-map.tsv (run_civizard_overlay_map.py) and the accepted
+                 description cross-match (out/release-maps/IDA55_CMK.xmatch-map.tsv, run_cmk_xmatch_map.py), MoO1
+                 from each release's address-map-vs-130 / changed-vs-130 (Part E); early MoM releases and the MoO1
+                 betas also the accepted cross-match (out/release-maps/<EXE>.<release>.xmatch-map.tsv,
+                 run_release_xmatch_map.py); MoO2 from each version's own
                  symbols (same symbol in the same module).
   names.tsv      tier 1 (compiler runtime: in/library-names) and tier 2 (ORION2's debug symbols) rewritten; tier 3
                  rows kept as they are.
@@ -764,6 +767,9 @@ def build_releases(refs) -> List[Dict]:
             for r in read_tsv(RELEASE_MAPS / f"{exe}.{rel}.gap-map.tsv"):
                 add(rkey("MOM", exe, int(r["start_131"], 16)), rel, exe, h6(int(r["linear_start"], 16)),
                     r["how"], r["code"], r["similarity"])
+            # the description cross-match's pairs SimTex_Styles accepted (run_release_xmatch_map.py)
+            for r in read_tsv(RELEASE_MAPS / f"{exe}.{rel}.xmatch-map.tsv"):
+                add(r["routine"], rel, exe, h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # placements SimTex_Styles withdrew after a code read (run_momdem_xmatch_map.py): left out of the demo map
     demo_withdrawn = {(r["demo_addr"], r["routine"])
                       for r in read_tsv(RELEASE_MAPS / "MAGIC.IDA55_MOMDEM.withdrawn.tsv")}
@@ -789,6 +795,9 @@ def build_releases(refs) -> List[Dict]:
                 c = changed.get(r["start"])
                 add(rkey("MOO1", exe, int(r["start_130"], 16)), rel, exe, h6(int(r["start"], 16)), r["how"],
                     c["kind"] if c else "same", c["similarity"] if c else "")
+            # the description cross-match's pairs SimTex_Styles accepted (run_release_xmatch_map.py)
+            for r in read_tsv(RELEASE_MAPS / f"{exe}.{rel}.xmatch-map.tsv"):
+                add(r["routine"], rel, exe, h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # Star Lords: run_starlords_map.py's pairs (MS C / NE; its own how, code and similarity)
     for exe in ("STARLORD", "VORTEX"):
         for r in read_tsv(DASM / "IDA55_SL" / f"{exe}.moo1-map.tsv"):
@@ -800,13 +809,33 @@ def build_releases(refs) -> List[Dict]:
             add(rkey("MOO1", r["moo1_exe"], int(r["moo1_ref_addr"], 16)), "IDA55_SL", exe,
                 h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # Civizard: the Civizard repo's pairs at a WIZARDS.idb routine start (run_civizard_map.py); how cmk-repo, code
-    # the repo's mark (checked / read / provisional). Overlay pairs wait for the overlay databases.
+    # the repo's mark (checked / read / provisional).
+    # placements SimTex_Styles withdrew after a code read (run_cmk_xmatch_map.py): left out of Civizard's maps
+    cmk_withdrawn = {(r["exe"], r["address"].upper(), r["routine"])
+                     for r in read_tsv(RELEASE_MAPS / "IDA55_CMK.withdrawn.tsv")}
     for r in read_tsv(DASM / "IDA55_CMK" / "WIZARDS.mom-map.tsv"):
-        if r.get("civizard_routine"):
+        if r.get("civizard_routine") and \
+                (r["civ_exe"], r["civ_addr"].upper(), r["civizard_routine"]) not in cmk_withdrawn:
             add(r["civizard_routine"], "IDA55_CMK", r["civ_exe"], r["civ_addr"], "cmk-repo", r["civizard_mark"])
+    # Civizard's code overlays, one IDB each (run_civizard_overlays.py; exe = the BMF's name): the repo's pairs as
+    # above, else run_civizard_overlay_map.py's own (strings / call-target / shape, its code and similarity)
+    for path in sorted((DASM / "IDA55_CMK").glob("*.mom-map.tsv")):
+        if path.name == "WIZARDS.mom-map.tsv":
+            continue
+        for r in read_tsv(path):
+            if (r.get("civ_exe"), r.get("civ_addr", "").upper(), r.get("civizard_routine")) in cmk_withdrawn:
+                continue
+            if r.get("civizard_routine") and r.get("civizard_mark"):
+                add(r["civizard_routine"], "IDA55_CMK", r["civ_exe"], r["civ_addr"], "cmk-repo", r["civizard_mark"])
+            elif r.get("civizard_routine"):
+                add(r["civizard_routine"], "IDA55_CMK", r["civ_exe"], r["civ_addr"], r["how"], r["code"],
+                    r["similarity"])
     for r in read_tsv(RELEASE_MAPS / "WIZARDS.IDA55_CMK.gap-map.tsv"):     # what the repo's pairs left (gap matcher)
         add(rkey("MOM", "WIZARDS", int(r["start_131"], 16)), "IDA55_CMK", "WIZARDS",
             f"{int(r['linear_start'], 16):08X}", r["how"], r["code"], r["similarity"])
+    # the description cross-match's pairs SimTex_Styles accepted (run_cmk_xmatch_map.py)
+    for r in read_tsv(RELEASE_MAPS / "IDA55_CMK.xmatch-map.tsv"):
+        add(r["routine"], "IDA55_CMK", r["exe"], r["address"], r["how"], r["code"], r["similarity"])
     # MoO2: each version's own symbols, by (symbol, module, ordinal)
     ref2 = refs[("MOO2", "ORION2")]
     sym2 = moo2_symbols()

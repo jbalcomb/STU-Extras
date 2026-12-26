@@ -1,17 +1,23 @@
 """MoM demo -> MoM 1.31 cross-match from function descriptions, strings, constants and the call graph.
 
-    python -I xmatch/xmatch_momdem.py      -> out/xmatch/momdem_131_match.tsv (+ a summary on stdout)
+    python -I xmatch/xmatch_momdem.py [--any-segment]  -> out/xmatch/momdem_131_match.tsv (+ a summary on stdout)
 
 The demo side is the demo's functions with no ledger row, described from Ghidra C with no names
 (in/descriptions/IDA55_MOMDEM.MAGIC.descriptions.tsv). The 1.31 side is the 1.31 code routines with no demo row in
 the 1.31 segments the demo's overlays map to, described from ReMoM's source with the names kept out of the text
-(in/descriptions/IDA55_MOM131.MOMDEM-candidates.descriptions.tsv; strings and numbers from the ReMoM body,
-remom_source.py).
+(in/descriptions/IDA55_MOM131.{MOMDEM-candidates,unnamed,named}.descriptions.tsv; strings and numbers from the
+ReMoM body, remom_source.py). Demo functions and 1.31 routines the ledger already pairs for the demo are left out of
+both sides.
+WIZARDS and MAGIC copies of one function (the ledger's accepted `same` pairs between the two EXEs) are one group: the
+demo holds one copy, so a 1.31 routine whose group has a demo row is not a candidate, a group is one candidate (its
+first described member), and the call-graph neighbours compare groups, not routines.
 Score per pair, as xmatch_sl.py: text + strings + numbers TF-IDF cosines, plus call-graph neighbours already paired.
 The neighbours here start from every demo function the ledger already places (byte matches), so nb is strong.
 Calls on both sides come from IDA's listings, with overlay stubs resolved to the routine they jump to (Ghidra
 misreads some overlay calls). A demo function may pair only with a candidate in one of the two 1.31 segments its
-overlay maps to. Runtime is not matched. Stubs are not matched: a paired body's stubs follow it.
+overlay maps to; with --any-segment that limit is dropped, and seg_rank in the output gives where the candidate's
+segment ranks for the demo overlay (1, 2, ... ; 0 = no placed function of that overlay went there). Runtime is not
+matched. Stubs are not matched: a paired body's stubs follow it.
 """
 import bisect
 import collections
@@ -81,6 +87,16 @@ def nums_of(text):
 def main():
     rout = {r['routine']: r for r in tsv(os.path.join(LEDGER, 'routines.tsv'))}
     names = {r['routine']: r['name'] for r in tsv(os.path.join(LEDGER, 'names.tsv'))}
+    twin = collections.defaultdict(set)
+    for r in tsv(os.path.join(LEDGER, 'pairs.tsv')):
+        a, b = r['a'], r['b']
+        if r['kind'] == 'same' and r['status'] == 'accepted' and a.startswith('MOM.') and b.startswith('MOM.') \
+                and a.split('.')[1] != b.split('.')[1]:
+            twin[a].add(b)
+            twin[b].add(a)
+
+    def canon(rt):
+        return min({rt} | twin.get(rt, set())) if rt else rt
     seeds = {}                                   # demo linear -> 1.31 routine
     for r in tsv(os.path.join(LEDGER, 'releases.tsv')):
         if r['release'] == 'IDA55_MOMDEM' and r['routine'].startswith('MOM.'):
@@ -91,7 +107,7 @@ def main():
     for exe in ('WIZARDS', 'MAGIC'):
         fn, jump, calls = idb(f'{R131}/{exe}.idb.ida55-functions.json', f'{R131}/{exe}.lst')
         for a, cs in calls.items():
-            g131[f'MOM.{exe}.{a:06X}'] = {f'MOM.{exe}.{c:06X}' for c in cs}
+            g131.setdefault(canon(f'MOM.{exe}.{a:06X}'), set()).update(canon(f'MOM.{exe}.{c:06X}') for c in cs)
 
     def undirected(g):
         nb = collections.defaultdict(set)
@@ -109,6 +125,9 @@ def main():
         if a in d_fn and rt in rout:
             segmap[d_fn[a]['segment']][(rout[rt]['exe'], rout[rt]['segment'])] += 1
     allowed = {s: {t for t, _ in c.most_common(2)} for s, c in segmap.items()}
+    rank = {s: {t: i + 1 for i, (t, _) in enumerate(c.most_common())} for s, c in segmap.items()}
+    any_segment = '--any-segment' in sys.argv
+    placed131 = {canon(rt) for rt in seeds.values()}
 
     # demo side
     gstr = {}
@@ -124,6 +143,8 @@ def main():
         if r['kind'] in ('stub', 'runtime'):
             continue
         a = int(r['linear_start'], 16)
+        if a in seeds:
+            continue
         body = bodies.get(r['ghidra_entry'], '')
         strs = [gstr.get(int(m[1], 16), '') for m in re.finditer(r'\bs_\w*?_' + DEM_STR_SEG + r'_([0-9a-f]{4})\b', body)]
         strs += re.findall(r"'([^']{3,})'", r['evidence']) + re.findall(r'"([^"]{3,})"', r['evidence'])
@@ -133,10 +154,17 @@ def main():
     # 1.31 side
     bodies131 = remom_bodies()
     mom = {}
-    for r in tsv(os.path.join(DESC, 'IDA55_MOM131.MOMDEM-candidates.descriptions.tsv')):
-        if r['kind'] == 'runtime':
-            continue
+    rows131 = []
+    for f in ('MOMDEM-candidates', 'unnamed', 'named', 'cmk', 'extra'):
+        path = os.path.join(DESC, f'IDA55_MOM131.{f}.descriptions.tsv')
+        if os.path.exists(path):
+            rows131 += tsv(path)
+    groups = set()
+    for r in rows131:
         rt = r['routine']
+        if r['kind'] == 'runtime' or canon(rt) in placed131 or canon(rt) in groups:
+            continue
+        groups.add(canon(rt))
         body = bodies131.get(r['remom_id'], ('', 0, ''))[2]
         strs = re.findall(r'"([^"]{3,})"', body) + re.findall(r"'([^']{3,})'", r['evidence'])
         mom[rt] = dict(kind=r['kind'], desc=r['description'], words=words(r['description'] + ' ' + r['evidence']),
@@ -151,7 +179,7 @@ def main():
         ks, km = dem[s]['kind'], mom[m]['kind']
         if ks != km and 'unknown' not in (ks, km):
             return False
-        return mom[m]['seg'] in allowed.get(dem[s]['seg'], set())
+        return any_segment or mom[m]['seg'] in allowed.get(dem[s]['seg'], set())
 
     cand = {s: [m for m in mom if ok(s, m)] for s in dem}
     base = {(s, m): (vt.cos(s, m), vs.cos(s, m), vn.cos(s, m)) for s, ms in cand.items() for m in ms}
@@ -161,7 +189,7 @@ def main():
     pairs = {}                                   # demo linear -> routine, seeds + this run's
 
     def nbscore(s, m):
-        hits = sum(1 for x in nb_d[s[1]] if pairs.get(x) in nb_m[m])
+        hits = sum(1 for x in nb_d[s[1]] if canon(pairs.get(x)) in nb_m[canon(m)])
         return hits / (hits + 1)
 
     def score(s, m):
@@ -213,7 +241,7 @@ def main():
     with open(out, 'w', encoding='utf-8', newline='') as fh:
         w = csv.writer(fh, delimiter='\t', lineterminator='\n')
         w.writerow(['linear_start', 'segment', 'kind', 'how', 'score', 'margin', 'text', 'strings', 'nums', 'nb',
-                    'routine', 'name_131', 'demo_description', 'description_131', 'alt2', 'alt3'])
+                    'seg_rank', 'routine', 'name_131', 'demo_description', 'description_131', 'alt2', 'alt3'])
         for s in sorted(dem, key=lambda k: k[1]):
             v = dem[s]
             sc = sorted(((score(s, m), m) for m in cand[s]), reverse=True)
@@ -224,10 +252,10 @@ def main():
             if m:
                 t, st, n = base[s, m]
                 w.writerow([f'{s[1]:X}', v['seg'], v['kind'], h[0], h[1], h[2], round(t, 3), round(st, 3), round(n, 3),
-                            round(nbscore(s, m), 3), m, names.get(m, ''), v['desc'], mom[m]['desc']]
+                            round(nbscore(s, m), 3), rank.get(v['seg'], {}).get(mom[m]['seg'], 0), m, names.get(m, ''), v['desc'], mom[m]['desc']]
                            + alts + [''] * (2 - len(alts)))
             else:
-                w.writerow([f'{s[1]:X}', v['seg'], v['kind'], 'none', 0, 0, 0, 0, 0, 0, '', '', v['desc'], '', '', ''])
+                w.writerow([f'{s[1]:X}', v['seg'], v['kind'], 'none', 0, 0, 0, 0, 0, 0, '', '', '', v['desc'], '', '', ''])
     print('wrote', out)
     print('result:', dict(collections.Counter(how.get(s, ('candidate',))[0] for s in dem)))
 
