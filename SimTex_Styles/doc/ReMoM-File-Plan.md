@@ -17,7 +17,7 @@ The data:
 - [ReMoM-File-Plan-2026-12-25-files.tsv](../review/ReMoM-File-Plan-2026-12-25-files.tsv): one row per ReMoM file,
   with its action and its target files and how many functions go to each.
 - [ReMoM-File-Plan-2026-12-25-functions.tsv](../review/ReMoM-File-Plan-2026-12-25-functions.tsv): one row per tagged
-  ReMoM function (2,128), with its file, line, ids, ledger routines and target file.
+  ReMoM function (2,130 rows), with its file, line, ids, ledger routines and target file.
 
 ## How it was made
 
@@ -27,6 +27,11 @@ The data:
    routine's target file.
 3. **Duplicate tags.** Where ReMoM carries the same id in two files, the tagged definition wins. Where both copies are
    definitions, the mesh's `remom_functions.current.tsv` breaks the tie.
+4. **Which tag is a function's.** A tag belongs to the definition directly below it, with only tags, blank lines and
+   comments between. A tag followed by a comment and then by another tag, before any definition, is an id-list entry
+   (`// WZD s035p17` / `// FIELDS.c  uint8_t Read_Key(void)`) and belongs to nothing. Corrected 2026-12-26: the first
+   tables gave Read_Key's s035p17 to Pointer_X and Dos_Exit_With_Message's s006p02 to Reset_Video, so Read_Key went
+   to `FIELDS.c` instead of `MOUSE.c`. Dos_Exit_With_Message's target, `DOS3.c`, did not change.
 
 ## Rules for the move
 
