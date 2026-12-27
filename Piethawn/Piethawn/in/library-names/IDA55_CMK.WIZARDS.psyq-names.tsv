@@ -1,0 +1,402 @@
+address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
+8007C970	__main		340	2MBYTE.OBJ	2MBYTE.OBJ	object	196	__main		same
+8007C978	__SN_ENTRY_POINT	stup2	340	2MBYTE.OBJ	2MBYTE.OBJ	object	196	start		alias
+8007C99C	stup1		340	2MBYTE.OBJ	2MBYTE.OBJ	object	196		8007C978	inside
+8007CA18	stup0		340	2MBYTE.OBJ	2MBYTE.OBJ	object	196		8007C978	inside
+800BDCB8	SsInit	SsInitHot	350	LIBSND.LIB	SSINIT_C.OBJ	object	48	SsInitHot		alias
+80130064	_card_clear		300	CARD.OBJ	CARD.OBJ	object	52	sub_80130064		rename
+80130098	SetRCnt		340	LIBAPI.LIB	COUNTER.OBJ	object	384	sub_80130098		rename
+80130138	GetRCnt		340	LIBAPI.LIB	COUNTER.OBJ	object	384	sub_80130138		rename
+80130170	StartRCnt		340	LIBAPI.LIB	COUNTER.OBJ	object	384	sub_80130170		rename
+801301A8	StopRCnt		340	LIBAPI.LIB	COUNTER.OBJ	object	384			create
+801301E0	ResetRCnt		340	LIBAPI.LIB	COUNTER.OBJ	object	384	sub_801301E0		rename
+80130218	InitHeap		340	LIBAPI.LIB	C57.OBJ	object	16	InitHeap		same
+80130228	srand		340	LIBC.LIB	C48.OBJ	object	16	srand		same
+80130238	strcat		340	LIBC.LIB	C21.OBJ	object	16	strcat		same
+80130248	strlen		340	LIBC.LIB	C27.OBJ	object	16	strlen		same
+80130258	strcpy		340	LIBC.LIB	C25.OBJ	object	16	strcpy		same
+80130268	rand		340	LIBC.LIB	C47.OBJ	object	16	rand		same
+80130278	itoa		340	LIBC.LIB	ITOA.OBJ	object	64	sub_80130278		rename
+801302B8	sprintf		340	LIBC.LIB	SPRINTF.OBJ	object	2880	sub_801302B8		rename
+80130DF8	memchr		340	LIBC.LIB	C46.OBJ	object	16	memchr		same
+80130E08	memmove		340	LIBC.LIB	MEMMOVE.OBJ	object	128	sub_80130E08		rename
+80130E88	_card_write		340	LIBCARD.LIB	A78.OBJ	object	16	_card_write		same
+80130E98	_new_card		340	LIBCARD.LIB	A80.OBJ	object	16	_new_card		same
+80130EA8	ResetGraph		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80130EA8		rename
+80131004	SetGraphReverse		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131118	SetGraphDebug		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80131118		rename
+80131184	SetGraphQueue		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131230	GetGraphType		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80131230		rename
+80131240	GetGraphDebug		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131250	DrawSyncCallback		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+801312AC	SetDispMask		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801312AC		rename
+80131348	DrawSync		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80131348		rename
+801313B4	checkRECT		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801313B4		rename
+801314DC	ClearImage		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801314DC		rename
+80131570	LoadImage		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80131570		rename
+801315D4	StoreImage		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131638	MoveImage		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80131638		rename
+801316FC	ClearOTag		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+801317B4	ClearOTagR		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801317B4		rename
+8013184C	DrawPrim		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+801318AC	DrawOTag		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801318AC		rename
+80131920	PutDrawEnv		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80131920		rename
+801319E4	GetDrawEnv		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131A1C	PutDispEnv		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80131A1C		rename
+80131E40	GetDispEnv		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131E78	GetODE		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131EAC	SetTexWindow		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131EE8	SetDrawArea		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131F6C	SetDrawOffset		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131FB0	SetPriority		340	LIBGPU.LIB	SYS.OBJ	object	11300			create
+80131FD8	SetDrawMode		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80131FD8		rename
+80132030	SetDrawEnv		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132030		rename
+801322D4	get_mode		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801322D4		rename
+80132330	get_cs		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132330		rename
+801323FC	get_ce		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801323FC		rename
+801324C8	get_ofs		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801324C8		rename
+80132510	get_tw		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132510		rename
+80132594	get_dx		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132594		rename
+80132650	_status		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132650		rename
+80132668	_otc		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132668		rename
+80132750	_clr		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132750		rename
+80132970	_dws		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132970		rename
+80132BC4	_drs		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132BC4		rename
+80132E60	_ctl		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132E60		rename
+80132E8C	_getctl		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132E8C		rename
+80132EA4	_cwb		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132EA4		rename
+80132EF4	_cwc		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132EF4		rename
+80132F40	_param		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132F40		rename
+80132F70	_addque		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132F70		rename
+80132F94	_addque2		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80132F94		rename
+80133288	_exeque		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80133288		rename
+8013359C	_reset		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_8013359C		rename
+801336D8	_sync		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801336D8		rename
+80133820	set_alarm		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80133820		rename
+80133854	get_alarm		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80133854		rename
+801339C0	_version		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_801339C0		rename
+80133AA0	memset		340	LIBGPU.LIB	SYS.OBJ	object	11300	sub_80133AA0		rename
+80133ACC	GPU_cw		340	LIBAPI.LIB	C73.OBJ	object	16	GPU_cw		same
+80133ADC	memcpy		340	LIBC.LIB	C42.OBJ	object	16	memcpy		same
+80133AEC	printf		340	LIBC.LIB	C63.OBJ	object	16	printf		same
+80133AFC	ResetCallback		340	LIBETC.LIB	INTR.OBJ	object	1812	ResetCallback		same
+80133B2C	InterruptCallback		340	LIBETC.LIB	INTR.OBJ	object	1812	InterruptCallback		same
+80133B5C	DMACallback		340	LIBETC.LIB	INTR.OBJ	object	1812	DMACallback		same
+80133B8C	VSyncCallback		340	LIBETC.LIB	INTR.OBJ	object	1812	VSyncCallback		same
+80133BC0	VSyncCallbacks		340	LIBETC.LIB	INTR.OBJ	object	1812			create
+80133BF0	StopCallback		340	LIBETC.LIB	INTR.OBJ	object	1812			create
+80133C20	RestartCallback		340	LIBETC.LIB	INTR.OBJ	object	1812			create
+80133C50	CheckCallback		340	LIBETC.LIB	INTR.OBJ	object	1812	CheckCallback		same
+80133C60	GetIntrMask		340	LIBETC.LIB	INTR.OBJ	object	1812			create
+80133C78	SetIntrMask		340	LIBETC.LIB	INTR.OBJ	object	1812	SetIntrMask		same
+80133C94	startIntr		340	LIBETC.LIB	INTR.OBJ	object	1812			create
+80133D70	trapIntr		340	LIBETC.LIB	INTR.OBJ	object	1812	sub_80133D70		rename
+80133F58	setIntr		340	LIBETC.LIB	INTR.OBJ	object	1812			create
+801340AC	stopIntr		340	LIBETC.LIB	INTR.OBJ	object	1812			create
+8013415C	restartIntr		340	LIBETC.LIB	INTR.OBJ	object	1812			create
+801341E4	memclr		340	LIBETC.LIB	INTR.OBJ	object	1812	sub_801341E4		rename
+80134210	EnterCriticalSection		340	LIBAPI.LIB	A36.OBJ	object	16	EnterCriticalSection		same
+80134220	HookEntryInt		340	LIBAPI.LIB	A25.OBJ	object	16	HookEntryInt		same
+80134230	ChangeClearPAD		340	LIBAPI.LIB	A91.OBJ	object	16	ChangeClearPAD		same
+80134240	ResetEntryInt		340	LIBAPI.LIB	A24.OBJ	object	16	ResetEntryInt		same
+80134250	ExitCriticalSection		340	LIBAPI.LIB	A37.OBJ	object	16	ExitCriticalSection		same
+80134260	ChangeClearRCnt		340	LIBAPI.LIB	L10.OBJ	object	16	ChangeClearRCnt		same
+80134270	_96_remove		340	LIBAPI.LIB	C114.OBJ	object	16	sub_80134270		rename
+80134280	ReturnFromException		340	LIBAPI.LIB	A23.OBJ	object	16	ReturnFromException		same
+80134290	setjmp		340	LIBC.LIB	C19.OBJ	object	16	setjmp		same
+801342A0	SetVideoMode		340	LIBETC.LIB	VMODE.OBJ	object	40	sub_801342A0		rename
+801342B8	GetVideoMode		340	LIBETC.LIB	VMODE.OBJ	object	40	GsGetWorkBase_0		differs
+801342C8	startIntrDMA		340	LIBETC.LIB	INTR_DMA.OBJ	object	680	sub_801342C8		rename
+80134318	trapIntrDMA		340	LIBETC.LIB	INTR_DMA.OBJ	object	680			create
+8013449C	setIntrDMA		340	LIBETC.LIB	INTR_DMA.OBJ	object	680			create
+80134544	memclr		340	LIBETC.LIB	INTR_DMA.OBJ	object	680	sub_80134544		rename
+80134570	startIntrVSync		340	LIBETC.LIB	INTR_VB.OBJ	object	300	sub_80134570		rename
+801345C8	trapIntrVSync		340	LIBETC.LIB	INTR_VB.OBJ	object	300			create
+80134644	setIntrVSync		340	LIBETC.LIB	INTR_VB.OBJ	object	300			create
+80134670	memclr		340	LIBETC.LIB	INTR_VB.OBJ	object	300	sub_80134670		rename
+8013469C	VSync		340	LIBETC.LIB	VSYNC.OBJ	object	484	sub_8013469C		rename
+801347E4	v_wait		340	LIBETC.LIB	VSYNC.OBJ	object	484	sub_801347E4		rename
+80134880	puts		340	LIBC.LIB	A63.OBJ	object	16	sub_80134880		rename
+80134890	SetVertex0		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+801348A0	SetVertex1		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+801348B0	SetVertex2		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+801348C0	SetVertexTri		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+801348E0	SetRGBfifo		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+801348F4	SetIR123		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+80134908	SetIR0		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+80134914	SetBackColor		340	LIBGTE.LIB	REG03.OBJ	object	384	SetBackColor		same
+80134934	SetFarColor		340	LIBGTE.LIB	REG03.OBJ	object	384	SetFarColor		same
+80134954	SetSZfifo3		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+80134968	SetSZfifo4		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+80134980	SetSXSYfifo		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+80134994	SetRii		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+801349A8	SetMAC123		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+801349BC	SetData32		340	LIBGTE.LIB	REG03.OBJ	object	384			create
+801349C8	SetGeomOffset		340	LIBGTE.LIB	REG03.OBJ	object	384	sub_801349C8		rename
+801349E0	SetGeomScreen		340	LIBGTE.LIB	REG03.OBJ	object	384	sub_801349E0		rename
+801349EC	SetDQA		340	LIBGTE.LIB	REG03.OBJ	object	384	sub_801349EC		rename
+801349F8	SetDQB		340	LIBGTE.LIB	REG03.OBJ	object	384	sub_801349F8		rename
+80135314	CdStatus		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+80135324	CdLastCom		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+80135334	CdReset		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_80135334		rename
+801353A0	CdFlush		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+801353C0	CdSetDebug		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_801353C0		rename
+801353D8	CdComstr		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+80135410	CdIntstr		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+80135448	CdSync		340	LIBCD.LIB	SYS.OBJ	object	2116	PadChkVsync_0		differs
+80135468	CdReady		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+80135488	CdSyncCallback		340	LIBCD.LIB	SYS.OBJ	object	2116	PadStopCom_0		differs
+801354A0	CdReadyCallback		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_801354A0		rename
+801354B8	CdReadCallback		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_801354B8		rename
+801354D0	CdControl		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_801354D0		rename
+80135618	CdControlF		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+80135754	CdControlB		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_80135754		rename
+801358A8	CdMix		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+801358CC	CdGetSector		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+801358F0	CdDataCallback		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+80135914	CdDataSync		340	LIBCD.LIB	SYS.OBJ	object	2116			create
+80135934	CdReadSync		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_80135934		rename
+80135954	CdRead		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_80135954		rename
+801359D4	CdIntToPos		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_801359D4		rename
+80135AD8	CdPosToInt		340	LIBCD.LIB	SYS.OBJ	object	2116	sub_80135AD8		rename
+80135B58	getintr		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80135B58		rename
+8013609C	CD_sync		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_8013609C		rename
+80136320	CD_ready		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80136320		rename
+801365F0	CD_cw		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_801365F0		rename
+80136A58	CD_vol		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80136A58		rename
+80136AE0	CD_shell		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80136AE0		rename
+80136BF0	CD_flush		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80136BF0		rename
+80136CD8	CD_initvol		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80136CD8		rename
+80136DCC	CD_initintr		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80136DCC		rename
+80136E3C	CD_init		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80136E3C		rename
+8013714C	cd_read_retry		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_8013714C		rename
+801374C8	CD_readm		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_801374C8		rename
+801375C0	CD_readsync		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_801375C0		rename
+80137878	CD_datasync		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_80137878		rename
+801379E4	CD_getsector		340	LIBCD.LIB	BIOS.OBJ	object	8648	sub_801379E4		rename
+80137AC4	CD_set_test_parmnum		340	LIBCD.LIB	BIOS.OBJ	object	8648			create
+80137AD4	callback		340	LIBCD.LIB	BIOS.OBJ	object	8648			create
+80137BB4	cb_read		340	LIBCD.LIB	BIOS.OBJ	object	8648			create
+80137D20	CdInit		340	LIBCD.LIB	EVENT.OBJ	object	264	sub_80137D20		rename
+80137DB0	def_cbsync		340	LIBCD.LIB	EVENT.OBJ	object	264			create
+80137DD8	def_cbready		340	LIBCD.LIB	EVENT.OBJ	object	264			create
+80137E00	def_cbread		340	LIBCD.LIB	EVENT.OBJ	object	264			create
+80137E28	DeliverEvent		340	LIBAPI.LIB	A07.OBJ	object	16	DeliverEvent		same
+80137E38	CdSearchFile		340	LIBCD.LIB	ISO9660.OBJ	object	2568	sub_80137E38		rename
+80138120	_cmp		340	LIBCD.LIB	ISO9660.OBJ	object	2568	sub_80138120		rename
+80138144	CD_newmedia		340	LIBCD.LIB	ISO9660.OBJ	object	2568	sub_80138144		rename
+80138438	CD_searchdir		340	LIBCD.LIB	ISO9660.OBJ	object	2568	sub_80138438		rename
+801384E4	CD_cachefile		340	LIBCD.LIB	ISO9660.OBJ	object	2568	sub_801384E4		rename
+801387A0	cd_read		340	LIBCD.LIB	ISO9660.OBJ	object	2568	sub_801387A0		rename
+8013880C	memcpy		340	LIBCD.LIB	ISO9660.OBJ	object	2568	sub_8013880C		rename
+80138840	strcmp		340	LIBC.LIB	C23.OBJ	object	16	strcmp		same
+80138850	strncmp		340	LIBC.LIB	C24.OBJ	object	16	strncmp		same
+80138860	SsSeqCalledTbyT		330	LIBSND.LIB	SSCALL.OBJ	object	628	sub_80138860		rename
+80139B38	note2pitch		330	LIBSND.LIB	VMANAGER.OBJ	function	188	sub_80139B38		rename
+80139BF4	note2pitch2		330	LIBSND.LIB	VMANAGER.OBJ	function	256	sub_80139BF4		rename
+8013ADC8	SpuVmNoiseOnWithAdsr		330	LIBSND.LIB	VMANAGER.OBJ	function	152			create
+8013AF24	SpuVmNoiseOn		330	LIBSND.LIB	VMANAGER.OBJ	function	128			create
+8013B1CC	SpuVmPitchBend		330	LIBSND.LIB	VMANAGER.OBJ	function	240	sub_8013B1CC		rename
+8013BE98	SpuVmSeKeyOn		330	LIBSND.LIB	VMANAGER.OBJ	function	236			create
+8013BF84	SpuVmSeKeyOff		330	LIBSND.LIB	VMANAGER.OBJ	function	52			create
+8013C140	SpuVmGetSeqVol		330	LIBSND.LIB	VMANAGER.OBJ	function	112	sub_8013C140		rename
+8013C1B0	SpuVmGetSeqLVol		330	LIBSND.LIB	VMANAGER.OBJ	function	84			create
+8013C204	SpuVmGetSeqRVol		330	LIBSND.LIB	VMANAGER.OBJ	function	84			create
+8013C3AC	SpuVmSetProgVol		330	LIBSND.LIB	VMANAGER.OBJ	function	116	_SsVmSetProgVol		differs
+8013C420	SpuVmGetProgVol		330	LIBSND.LIB	VMANAGER.OBJ	function	84			create
+8013C474	SpuVmSetProgPan		330	LIBSND.LIB	VMANAGER.OBJ	function	116			create
+8013C4E8	SpuVmGetProgPan		330	LIBSND.LIB	VMANAGER.OBJ	function	84			create
+8013D570	SsUtPitchBend		330	LIBSND.LIB	VMANAGER.OBJ	function	144			create
+8013D854	SsUtGetDetVVol		330	LIBSND.LIB	VMANAGER.OBJ	function	88			create
+8013D8AC	SsUtSetDetVVol		330	LIBSND.LIB	VMANAGER.OBJ	function	124	sub_8013D8AC		rename
+8013D928	SsUtGetVVol		330	LIBSND.LIB	VMANAGER.OBJ	function	140			create
+8013D9B4	SsUtSetVVol		330	LIBSND.LIB	VMANAGER.OBJ	function	156			create
+8013DD04	SpuVmVSetUp		330	LIBSND.LIB	VM_VSU.OBJ	object	212	sub_8013DD04		rename
+8013DDD8	Snd_pause		330	LIBSND.LIB	PAUSE.OBJ	object	260	sub_8013DDD8		rename
+8013DE78	Snd_nextpause		330	LIBSND.LIB	PAUSE.OBJ	object	260			create
+8013DEDC	Snd_tempo		330	LIBSND.LIB	TEMPO.OBJ	object	480	sub_8013DEDC		rename
+8013E3E4	Snd_replay		330	LIBSND.LIB	REPLAY.OBJ	object	104	sub_8013E3E4		rename
+8013E5D8	SsSetTableSize		330	LIBSND.LIB	SSINIT.OBJ	function	480			create
+8013E7B8	SsSetTickMode		330	LIBSND.LIB	SSINIT.OBJ	function	384	sub_8013E7B8		rename
+8013E938	_SsStart		330	LIBSND.LIB	SSINIT.OBJ	function	656	sub_8013E938		rename
+8013EC08	SsEnd		330	LIBSND.LIB	SSINIT.OBJ	function	164			create
+8013ECCC	_SsTrapIntrVSync		330	LIBSND.LIB	SSINIT.OBJ	function	52			create
+8013ED00	_SsSeqCalledTbyT_1per2		330	LIBSND.LIB	SSINIT.OBJ	function	72			create
+8013ED74	SeqPlay		330	LIBSND.LIB	SEQREAD.OBJ	function	276	sub_8013ED74		rename
+8013EE88	GetSeqData		330	LIBSND.LIB	SEQREAD.OBJ	function	688	sub_8013EE88		rename
+8013F138	NoteOn		330	LIBSND.LIB	SEQREAD.OBJ	function	280	sub_8013F138		rename
+8013F250	SetProgramChange		330	LIBSND.LIB	SEQREAD.OBJ	function	124	sub_8013F250		rename
+8013F5EC	ContModulation		330	LIBSND.LIB	SEQREAD.OBJ	function	316			create
+8013F728	ContPortaTime		330	LIBSND.LIB	SEQREAD.OBJ	function	316			create
+8013F864	ContPortamento		330	LIBSND.LIB	SEQREAD.OBJ	function	360	sub_8013F864		rename
+8013F9CC	ContResetAll		330	LIBSND.LIB	SEQREAD.OBJ	function	204	sub_8013F9CC		rename
+8013FA98	ContNrpn1		330	LIBSND.LIB	SEQREAD.OBJ	function	308	sub_8013FA98		rename
+8013FBCC	ContNrpn2		330	LIBSND.LIB	SEQREAD.OBJ	function	328	sub_8013FBCC		rename
+8013FD14	ContRpn1		330	LIBSND.LIB	SEQREAD.OBJ	function	124	sub_8013FD14		rename
+8013FD90	ContRpn2		330	LIBSND.LIB	SEQREAD.OBJ	function	124	sub_8013FD90		rename
+8013FE0C	ContDataEntry		330	LIBSND.LIB	SEQREAD.OBJ	function	1504	sub_8013FE0C		rename
+801403EC	Snd_setVabAttr		330	LIBSND.LIB	SEQREAD.OBJ	function	716	sub_801403EC		rename
+801406B8	SetPitchBend		330	LIBSND.LIB	SEQREAD.OBJ	function	176	sub_801406B8		rename
+80140768	GetMetaEvent		330	LIBSND.LIB	SEQREAD.OBJ	function	852	sub_80140768		rename
+80140ABC	ReadDeltaValue		330	LIBSND.LIB	SEQREAD.OBJ	function	188	sub_80140ABC		rename
+80140B78	_SsUtResolveADSR		330	LIBSND.LIB	ADSR.OBJ	object	232	sub_80140B78		rename
+80140BD4	_SsUtBuildADSR		330	LIBSND.LIB	ADSR.OBJ	object	232	sub_80140BD4		rename
+80140C60	SsUtReverbOn		330	LIBSND.LIB	UT_REV.OBJ	object	524	sub_80140C60		rename
+80140C80	SsUtReverbOff		330	LIBSND.LIB	UT_REV.OBJ	object	524	sub_80140C80		rename
+80140CA0	SsUtSetReverbType		330	LIBSND.LIB	UT_REV.OBJ	object	524	sub_80140CA0		rename
+80140D44	SsUtGetReverbType		330	LIBSND.LIB	UT_REV.OBJ	object	524			create
+80140D54	SsUtSetReverbDepth		330	LIBSND.LIB	UT_REV.OBJ	object	524	sub_80140D54		rename
+80140DEC	SsUtSetReverbFeedback		330	LIBSND.LIB	UT_REV.OBJ	object	524	sub_80140DEC		rename
+80140E2C	SsUtSetReverbDelay		330	LIBSND.LIB	UT_REV.OBJ	object	524	sub_80140E2C		rename
+80140E6C	SsUtGetVagAtr		330	LIBSND.LIB	UT_GVA.OBJ	object	576	sub_80140E6C		rename
+801410AC	SsUtSetVagAtr		330	LIBSND.LIB	UT_SVA.OBJ	object	460	sub_801410AC		rename
+80141278	SpuVmDamperOn		330	LIBSND.LIB	VM_DON.OBJ	object	20	sub_80141278		rename
+8014128C	_SsSndNextSep		350	LIBSND.LIB	NEXT.OBJ	object	264	sub_8014128C		rename
+80141394	SsUtGetProgAtr		330	LIBSND.LIB	UT_GPA.OBJ	object	268	sub_80141394		rename
+80141870	Snd_stop		330	LIBSND.LIB	STOP.OBJ	object	448	sub_80141870		rename
+801419DC	SsSeqStop		330	LIBSND.LIB	STOP.OBJ	object	448			create
+80141A04	SsSepStop		330	LIBSND.LIB	STOP.OBJ	object	448			create
+80141A50	SpuSetReverbModeParam		340	LIBSPU.LIB	S_SRMP.OBJ	object	2528	sub_80141A50		rename
+80141F60	_spu_setReverbAttr		340	LIBSPU.LIB	S_SRMP.OBJ	object	2528	_spu_setReverbAttr		same
+80142430	_SpuIsInAllocateArea		340	LIBSPU.LIB	S_M_UTIL.OBJ	object	232			create
+801424A0	_SpuIsInAllocateArea_		340	LIBSPU.LIB	S_M_UTIL.OBJ	object	232	sub_801424A0		rename
+80142518	SpuSetNoiseVoice		340	LIBSPU.LIB	S_SNV.OBJ	object	36	sub_80142518		rename
+8014253C	_spu_reset		340	LIBSPU.LIB	SPU.OBJ	object	4472			create
+801425CC	_spu_init		340	LIBSPU.LIB	SPU.OBJ	object	4472	sub_801425CC		rename
+80142B14	_spu_writeByIO		340	LIBSPU.LIB	SPU.OBJ	object	4472	sub_80142B14		rename
+80142E58	_spu_FiDMA		340	LIBSPU.LIB	SPU.OBJ	object	4472			create
+80143004	_spu_r_		340	LIBSPU.LIB	SPU.OBJ	object	4472			create
+801431F4	_spu_t		340	LIBSPU.LIB	SPU.OBJ	object	4472	sub_801431F4		rename
+8014349C	_spu_write		340	LIBSPU.LIB	SPU.OBJ	object	4472	sub_8014349C		rename
+80143524	_spu_read		340	LIBSPU.LIB	SPU.OBJ	object	4472			create
+8014358C	_spu_FsetRXX		340	LIBSPU.LIB	SPU.OBJ	object	4472	sub_8014358C		rename
+801435D4	_spu_FsetRXXa		340	LIBSPU.LIB	SPU.OBJ	object	4472	sub_801435D4		rename
+80143678	_spu_FgetRXXa		340	LIBSPU.LIB	SPU.OBJ	object	4472			create
+801436B4	SpuClearReverbWorkArea		340	LIBSPU.LIB	S_CRWA.OBJ	object	416	SpuClearReverbWorkArea		same
+80143854	WaitEvent		340	LIBAPI.LIB	A10.OBJ	object	16	WaitEvent		same
+80143884	SpuSetReverb		340	LIBSPU.LIB	S_SR.OBJ	object	208	sub_80143884		rename
+80143954	_SpuInit		340	LIBSPU.LIB	S_INI.OBJ	object	296	sub_80143954		rename
+801439F8	SpuStart		340	LIBSPU.LIB	S_INI.OBJ	object	296	sub_801439F8		rename
+80143A7C	EnableEvent		340	LIBAPI.LIB	A12.OBJ	object	16	EnableEvent		same
+80143A8C	OpenEvent		340	LIBAPI.LIB	A08.OBJ	object	16	OpenEvent		same
+80143A9C	_SpuDataCallback		340	LIBSPU.LIB	S_DCB.OBJ	object	36	sub_80143A9C		rename
+80143AC0	SpuQuit		340	LIBSPU.LIB	S_Q.OBJ	object	124	sub_80143AC0		rename
+80143B3C	CloseEvent		340	LIBAPI.LIB	A09.OBJ	object	16	CloseEvent		same
+80143B4C	DisableEvent		340	LIBAPI.LIB	A13.OBJ	object	16	DisableEvent		same
+80143B5C	SpuInitMalloc		340	LIBSPU.LIB	S_M_INIT.OBJ	object	84	SpuInitMalloc		same
+80143BB0	_spu_setInTransfer		340	LIBSPU.LIB	S_IT.OBJ	object	60	sub_80143BB0		rename
+80143BDC	_spu_getInTransfer		340	LIBSPU.LIB	S_IT.OBJ	object	60	sub_80143BDC		rename
+80143BEC	_SpuSetAnyVoice		340	LIBSPU.LIB	S_SAV.OBJ	object	180	sub_80143BEC		rename
+80144CEC	SsVabTransBodyPartly		330	LIBSND.LIB	VS_VTBP.OBJ	object	368	sub_80144CEC		rename
+80144E5C	SsVabOpenHead		330	LIBSND.LIB	VS_VH.OBJ	object	1252	sub_80144E5C		rename
+80144E90	SsVabOpenHeadSticky		330	LIBSND.LIB	VS_VH.OBJ	object	1252			create
+80144EC4	SsVabFakeHead		330	LIBSND.LIB	VS_VH.OBJ	object	1252			create
+80144EF8	SsVabOpenHeadWithMode		330	LIBSND.LIB	VS_VH.OBJ	object	1252	sub_80144EF8		rename
+80145340	SsSetMVol		330	LIBSND.LIB	SCSMVOL.OBJ	object	80	sub_80145340		rename
+80145390	SsSetRVol		330	LIBSND.LIB	SCSRVOL.OBJ	object	136	sub_80145390		rename
+80145418	SsSetSerialVol		330	LIBSND.LIB	SCSSVOL.OBJ	object	352	sub_80145418		rename
+80145578	SsSetMute		330	LIBSND.LIB	SCSMUTE.OBJ	object	64	sub_80145578		rename
+801455B8	SsVabTransCompleted		330	LIBSND.LIB	VS_VTC.OBJ	object	44	sub_801455B8		rename
+801455E4	SpuSetMute		340	LIBSPU.LIB	S_SM.OBJ	object	88	sub_801455E4		rename
+8014563C	SpuGetCommonAttr		340	LIBSPU.LIB	S_GCA.OBJ	object	768	sub_8014563C		rename
+8014593C	SpuSetCommonAttr		340	LIBSPU.LIB	S_SCA.OBJ	object	916	sub_8014593C		rename
+80145CD0	SpuSetReverbDepth		340	LIBSPU.LIB	S_SRD.OBJ	object	128	sub_80145CD0		rename
+80145D50	SpuIsTransferCompleted		340	LIBSPU.LIB	S_ITC.OBJ	object	168	sub_80145D50		rename
+80145DF8	TestEvent		340	LIBAPI.LIB	A11.OBJ	object	16	TestEvent		same
+80145E08	SpuSetTransferMode		340	LIBSPU.LIB	S_STM.OBJ	object	52	sub_80145E08		rename
+80145E3C	SpuSetTransferStartAddr		340	LIBSPU.LIB	S_STSA.OBJ	object	60	sub_80145E3C		rename
+80145E78	SpuMalloc		340	LIBSPU.LIB	S_M_M.OBJ	object	712	SpuMalloc		same
+80146140	SpuWritePartly		340	LIBSPU.LIB	S_WP.OBJ	object	140	sub_80146140		rename
+801461CC	_spu_gcSPU		340	LIBSPU.LIB	S_M_INT.OBJ	object	768	sub_801461CC		rename
+801480F0	GetTPage		340	LIBGPU.LIB	PRIM.OBJ	object	1940	sub_801480F0		rename
+801481B8	GetClut		340	LIBGPU.LIB	PRIM.OBJ	object	1940	sub_801481B8		rename
+801481D0	DumpTPage		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801482A0	DumpClut		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801482E0	NextPrim		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801482FC	IsEndPrim		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148318	AddPrim		340	LIBGPU.LIB	PRIM.OBJ	object	1940	sub_80148318		rename
+80148354	AddPrims		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148390	CatPrim		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801483B4	TermPrim		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801483CC	SetSemiTrans		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801483F4	SetShadeTex		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+8014841C	SetPolyF3		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148430	SetPolyFT3		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148444	SetPolyG3		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148458	SetPolyGT3		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+8014846C	SetPolyF4		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148480	SetPolyFT4		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148494	SetPolyG4		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801484A8	SetPolyGT4		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801484BC	SetSprt8		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801484D0	SetSprt16		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801484E4	SetSprt		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801484F8	SetTile1		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+8014850C	SetTile8		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148520	SetTile16		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148534	SetTile		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148548	SetLineF2		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+8014855C	SetLineG2		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148570	SetLineF3		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148590	SetLineG3		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801485B0	SetLineF4		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801485D0	SetLineG4		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801485F0	SetBlockFill		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148604	SetDrawMove		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148620	MargePrim		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148658	DumpDrawEnv		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+801487D8	DumpDispEnv		340	LIBGPU.LIB	PRIM.OBJ	object	1940			create
+80148B24	memset		340	LIBC.LIB	C43.OBJ	object	16	memset		same
+8014A378	RotTransPers		340	LIBGTE.LIB	SMP.OBJ	object	688	sub_8014A378		rename
+8014A3A4	RotTransPers3		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A3F8	RotTrans		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A420	LocalLight		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A444	DpqColor		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A460	NormalColor		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A47C	NormalColor3		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A4B8	NormalColorDpq		340	LIBGTE.LIB	SMP.OBJ	object	688	NormalColorDpq		same
+8014A4DC	NormalColorDpq3		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A524	NormalColorCol		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A544	NormalColorCol3		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A588	ColorDpq		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A5B0	ColorCol		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A5D4	NormalClip		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A5F8	NormalClipS		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A608	AverageSZ3		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A618	AverageSZ4		340	LIBGTE.LIB	SMP.OBJ	object	688			create
+8014A628	RotTransPers4		340	LIBGTE.LIB	CMB_00.OBJ	object	128	RotTransPers4		same
+8014C128	PadInit		340	LIBETC.LIB	PAD.OBJ	object	160	sub_8014C128		rename
+8014C178	PadRead		340	LIBETC.LIB	PAD.OBJ	object	160	sub_8014C178		rename
+8014C1A8	PadStop		340	LIBETC.LIB	PAD.OBJ	object	160			create
+8014C1C8	PAD_dr		340	LIBAPI.LIB	A22.OBJ	object	16	PAD_dr		same
+8014C1D8	StopPAD		340	LIBAPI.LIB	A20.OBJ	object	16	StopPAD2		differs
+8014C1E8	PAD_init		340	LIBAPI.LIB	A21.OBJ	object	16	PAD_init2		differs
+8014C1F8	InitGeom		340	LIBGTE.LIB	MSC00.OBJ	object	128	sub_8014C1F8		rename
+8014C278	_patch_gte		340	LIBGTE.LIB	PATCHGTE.OBJ	object	160	sub_8014C278		rename
+8014C318	FlushCache		340	LIBAPI.LIB	C68.OBJ	object	16	FlushCache		same
+8014C328	MulMatrix		340	LIBGTE.LIB	MTX.OBJ	object	1216			create
+8014C434	MulMatrix2		340	LIBGTE.LIB	MTX.OBJ	object	1216			create
+8014C540	ApplyMatrix		340	LIBGTE.LIB	MTX.OBJ	object	1216			create
+8014C590	ApplyMatrixSV		340	LIBGTE.LIB	MTX.OBJ	object	1216			create
+8014C5EC	TransMatrix		340	LIBGTE.LIB	MTX.OBJ	object	1216	sub_8014C5EC		rename
+8014C610	ScaleMatrix		340	LIBGTE.LIB	MTX.OBJ	object	1216			create
+8014C734	SetRotMatrix		340	LIBGTE.LIB	MTX.OBJ	object	1216	SetRotMatrix		same
+8014C764	SetLightMatrix		340	LIBGTE.LIB	MTX.OBJ	object	1216	SetLightMatrix		same
+8014C794	SetColorMatrix		340	LIBGTE.LIB	MTX.OBJ	object	1216	SetColorMatrix		same
+8014C7C4	SetTransMatrix		340	LIBGTE.LIB	MTX.OBJ	object	1216	SetTransMatrix		same
+8014C7E8	SetFogNear		340	LIBGTE.LIB	FOG_01.OBJ	object	100	SetFogNear		same
+8014D584	lseek		340	LIBAPI.LIB	A51.OBJ	object	16	lseek		same
+8014D594	close		340	LIBAPI.LIB	A54.OBJ	object	16	close		same
+8014D5A4	write		340	LIBAPI.LIB	A53.OBJ	object	16	write		same
+8014D5B4	delete		340	LIBAPI.LIB	A69.OBJ	object	16	erase		differs
+8014D5C4	format		340	LIBAPI.LIB	A65.OBJ	object	16	format		same
+8014D5D4	nextfile		340	LIBAPI.LIB	A67.OBJ	object	16	nextfile		same
+8014D5E4	read		340	LIBAPI.LIB	A52.OBJ	object	16	read		same
+8014D5F4	open		340	LIBAPI.LIB	A50.OBJ	object	16	open		same
+8014D604	firstfile		340	LIBAPI.LIB	A66.OBJ	object	16	firstfile2		differs
+8014D614	_card_load		340	LIBCARD.LIB	C172.OBJ	object	16	_card_load		same
+8014D624	_card_info		340	LIBCARD.LIB	C171.OBJ	object	16	_card_info		same
+8014D634	InitCARD		340	LIBCARD.LIB	A74.OBJ	object	16	InitCARD2		differs
+8014D644	StartCARD		340	LIBCARD.LIB	A75.OBJ	object	16	StartCARD2		differs
+8014D654	_bu_init		340	LIBAPI.LIB	C112.OBJ	object	16	_bu_init		same
+8014E61C	RotMatrix		340	LIBGTE.LIB	FGO_01.OBJ	object	656	RotMatrix		same
