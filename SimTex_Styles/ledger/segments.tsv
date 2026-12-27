@@ -170,7 +170,7 @@ MOM	WIZARDS	ovr124	0A76B0	0A8FC0	CMBTUTIL.C	settled	ours, from the job	2026-12-2
 MOM	WIZARDS	ovr125	0A8FC0	0A9A26	SETTING.C	settled	Civizard's own word: the port's OVR/SETTING.BMF holds this segment's job alone (Settings_Screen); a port hint outranks ours (was SETTINGS.C)	2026-12-25
 MOM	WIZARDS	ovr126	0A9A30	0AAB13	CHANCLR.C	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	ovr127	0AAB20	0ABA3F	HIRE.C	settled	SimTex's own LBX word: HIRE.LBX	2026-12-25
-MOM	WIZARDS	ovr128	0ABA40	0ACD50	TREASURE.C	settled	ours, from the job	2026-12-25
+MOM	WIZARDS	ovr128	0ABA40	0ACD50	RESEARCH.C	settled	ours, from the job: the research list (Update_Research_List, Build_Research_Spell_List, Sort_Research_List, Calc_Spell_Value) and gaining spells; MoO2 analogues scattered (NEWTECH, NPCDIPLO, COLCALC, FLT1 one each); was TREASURE.C (Jim, 2026-12-26)	2026-12-26
 MOM	WIZARDS	ovr129	0ACD60	0AF2B7	SPELLS.C	settled	SimTex's own LBX word: SPELLS.LBX	2026-12-25
 MOM	WIZARDS	ovr130	0AF2C0	0B1AE2	SPELLS2.C	settled	digit: second file on the stem: SPELLS	2026-12-25
 MOM	WIZARDS	ovr131	0B1AF0	0B4250	CMBTSPE2.C	settled	digit: second file on the stem: CMBTSPEL	2026-12-25

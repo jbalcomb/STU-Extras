@@ -55,7 +55,7 @@ MoM/src/SETTLE.c	rename	13	AIORDERS.c 13
 MoM/src/SPLMASTR.c	split	23	CASTPOP.c 12; SPLMASTR.c 11
 MoM/src/Settings.c	rename	5	SETTING.c 5
 MoM/src/Spellbook.c	split	25	BOOK.c 13; WIZLAB.c 12
-MoM/src/Spells128.c	rename	11	TREASURE.c 11
+MoM/src/Spells128.c	rename	11	RESEARCH.c 11
 MoM/src/Spells129.c	rename	16	SPELLS.c 16
 MoM/src/Spells130.c	rename	18	SPELLS2.c 18
 MoM/src/Spells131.c	rename	10	CMBTSPE2.c 10

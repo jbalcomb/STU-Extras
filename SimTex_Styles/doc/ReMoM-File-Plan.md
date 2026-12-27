@@ -84,6 +84,7 @@ The same scan on main finds the plan done but for one function. 156 files are ea
   tag back.
 - **Renamed after the plan (2026-12-26):** three overlays of empty routines now have names from their callers and the
   demo. `OVR053.c` becomes `SUMMON.c`, `OVR108.c` becomes `DEBUG2.c` and `OVR146.c` becomes `DEBUG.c`, each with its `.h`.
+  `TREASURE.c` becomes `RESEARCH.c`, from its job, the research list.
 
 ## Open items
 
