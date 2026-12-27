@@ -7,7 +7,7 @@ Part 0 of the name sync: the compiler's own names for an EXE's library functions
 For MoM 1.31 (WIZARDS.EXE, MAGIC.EXE), from the byte-identical rebuild (mom131-bridge):
   1. its TLINK .MAP gives every public symbol and its address; a symbol is a library function when Borland's
      libraries define it (CM.LIB, the medium-model C runtime, and OVERLAY.LIB, the VROOMM overlay manager, of
-     Borland C++ 3.1) and it lies in a CODE segment;
+     Borland C++ 3.1) or is a PROC of the medium-model startup object C0M.OBJ, and it lies in a CODE segment;
   2. the name in the code comes from Borland's runtime sources (C:\\STU_DASM\\drake178\\BORLANDC): a C function
      loses the one underscore the compiler adds (_isascii -> isascii), a pascal function gets its source case
      (__DOSCMD -> __DOScmd), an assembly routine keeps its name; of several names on one address the one declared
@@ -164,6 +164,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = ap.parse_args(argv)
     index = rtl_source.SourceIndex([BORLAND_SRC])
     lib_publics = omf_lib.publics([BORLAND_LIB / "CM.LIB", BORLAND_LIB / "OVERLAY.LIB"])
+    # the startup object's PROCs only: its other publics are variables, absolute equates (__AHSHIFT, __AHINCR) and
+    # the code-segment words DGROUP@ / __MMODEL
+    lib_publics.update({k: v for k, v in omf_lib.publics([BORLAND_LIB / "C0M.OBJ"]).items()
+                        if k in index.asm_procs and k not in lib_publics})
     OUT.mkdir(parents=True, exist_ok=True)
     head = "ida_start\tfile_offset\tname\taliases\tsymbol\trule\tlibrary\tmodule\tidle\tkind\tida_name\taction"
     for exe in args.exe:

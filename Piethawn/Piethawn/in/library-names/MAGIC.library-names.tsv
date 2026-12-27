@@ -1,5 +1,10 @@
 ida_start	file_offset	name	aliases	symbol	rule	library	module	idle	kind	ida_name	action
 10000	2800	STARTX		STARTX	asm	C0M.OBJ	c0.ASM		function	STARTX	same
+10163	2963	_cleanup		__cleanup	cdecl	C0M.OBJ	c0.ASM		function	_cleanup	same
+10176	2976	_checknull		__checknull	cdecl	C0M.OBJ	c0.ASM		function	_checknull	same
+1019E	299E	_terminate		__terminate	cdecl	C0M.OBJ	c0.ASM		function	_terminate	same
+101F3	29F3	_restorezero		__restorezero	cdecl	C0M.OBJ	c0.ASM		function	_restorezero	same
+102AD	2AAD	abort		_abort	cdecl	C0M.OBJ	c0.ASM		function	abort	same
 102C8	2AC8	abs		_abs	cdecl	CM.LIB	ABS		function	abs	same
 102D6	2AD6	atexit		_atexit	cdecl	CM.LIB	ATEXIT		function	atexit	same
 10303	2B03	__DOScmd		__DOSCMD	pascal	CM.LIB	DOSCMD		function	__DOScmd	same

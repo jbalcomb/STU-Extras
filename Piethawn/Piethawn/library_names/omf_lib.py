@@ -1,5 +1,5 @@
 """Read OMF object libraries (.LIB): Borland C++, Microsoft C and Watcom all write them. For each module: its name
-(THEADR) and its public symbols (PUBDEF)."""
+(THEADR) and its public symbols (PUBDEF). An object file (.OBJ) reads as one module."""
 
 from __future__ import annotations
 
@@ -44,11 +44,14 @@ def _pubdef(rec: bytes, wide: bool) -> List[Tuple[str, int]]:
 
 
 def read(path: Path) -> List[Module]:
-    """Modules of an OMF library, in file order."""
+    """Modules of an OMF library, in file order; a single object file (.OBJ) reads as a library of one module."""
     data = Path(path).read_bytes()
-    if data[0] != LIBHDR:
-        raise ValueError(f"{path}: not an OMF library")
-    page = int.from_bytes(data[1:3], "little") + 3
+    if data[0] == THEADR:
+        page = 0                           # an object file: one module from offset 0, no pages
+    elif data[0] != LIBHDR:
+        raise ValueError(f"{path}: not an OMF library or object file")
+    else:
+        page = int.from_bytes(data[1:3], "little") + 3
     mods: List[Module] = []
     i, cur = page, None
     while i < len(data):
@@ -64,6 +67,8 @@ def read(path: Path) -> List[Module]:
             cur.publics += _pubdef(body, t == PUBDEF32)
         i += 3 + n
         if t in (MODEND, MODEND32):
+            if not page:
+                break
             i = -(-i // page) * page        # next module starts on a page boundary
             cur = None
     return mods
