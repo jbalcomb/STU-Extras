@@ -32,6 +32,8 @@ The data:
    (`// WZD s035p17` / `// FIELDS.c  uint8_t Read_Key(void)`) and belongs to nothing. Corrected 2026-12-26: the first
    tables gave Read_Key's s035p17 to Pointer_X and Dos_Exit_With_Message's s006p02 to Reset_Video, so Read_Key went
    to `FIELDS.c` instead of `MOUSE.c`. Dos_Exit_With_Message's target, `DOS3.c`, did not change.
+   A tag cut off from the next tag by a blank line, and a tag line that names a function after its id
+   (`// WZD s019p01  Print_Paragraph()`), are list entries too. A prototype is not a definition.
 
 ## Rules for the move
 
@@ -70,6 +72,18 @@ The data:
    - Last, `Combat.c`: 202 functions to 17 files.
    - Each split is one commit. Within a target, functions go in OG order, by ledger address. The functions table
      gives each function's routine.
+
+## Status on ReMoM main efc19f55 (2026-12-26)
+
+The same scan on main finds the plan done but for one function. 156 files are each one OG file under its name, and
+2,102 tagged functions are in their target file.
+
+- **Left to move:** Read_Key (`WZD s035p17`), from `FIELDS.c:2309` to `MOUSE.c`.
+- **Lost tag:** the `// WZD s036p06` tag now sits above string data (`FIELDS.c:766`, `str_rb__seg036`). Load_Click_File
+  (`FIELDS.c:2023`), the function that tag names, has none. It is in its target file, so it needs no move, only its
+  tag back.
+- **Renamed after the plan (2026-12-26):** three overlays of empty routines now have names from their callers and the
+  demo. `OVR053.c` becomes `SUMMON.c`, `OVR108.c` becomes `DEBUG2.c` and `OVR146.c` becomes `DEBUG.c`, each with its `.h`.
 
 ## Open items
 

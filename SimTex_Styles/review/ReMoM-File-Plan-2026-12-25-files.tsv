@@ -30,7 +30,7 @@ MoM/src/ItemMake.c	keep	16	ITEMMAKE.c 16
 MoM/src/ItemScrn.c	rename	12	ITEMS.c 12
 MoM/src/ItemView.c	rename	7	ITEMPOP.c 7
 MoM/src/Items.c	rename	5	HEROITEM.c 5
-MoM/src/LOADER.c	split	38	LOADER.c 34; MAGIC.c 2; OVR053.c 2
+MoM/src/LOADER.c	split	38	LOADER.c 34; MAGIC.c 2; SUMMON.c 2
 MoM/src/LVLMAKE.c	rename	3	LVUP.c 3
 MoM/src/Lair.c	keep	14	LAIR.c 14
 MoM/src/LoadScr.c	split	8	LOAD.c 4; INITOVL.c 2; NEXTSTAK.c 1; WIZARDS.c 1
@@ -71,9 +71,9 @@ MoM/src/UnitStat.c	rename	19	UNITVIEW.c 19
 MoM/src/UnitView.c	split	13	UNITFIG.c 10; UNITSPEC.c 3
 MoM/src/WIZVIEW.c	rename	3	MIRROR.c 3
 MoM/src/WZD_o059.c	rename	20	ARMIES.c 20
-MoM/src/WZD_o108.c	rename	3	OVR108.c 3
+MoM/src/WZD_o108.c	rename	3	DEBUG2.c 3
 MoM/src/WZD_o143.c	rename	19	TERRTYPE.c 19
-MoM/src/WZD_o146.c	rename	6	OVR146.c 6
+MoM/src/WZD_o146.c	rename	6	DEBUG.c 6
 MoX/src/Allocate.c	split	29	ALLOCATE.c 19; FARMEM.c 10
 MoX/src/DOS.c	split	10	DOS.c 8; DOS2.c 2
 MoX/src/EMS/EMS.c	rename	32	EMMLOAD.c 32

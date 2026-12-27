@@ -95,7 +95,7 @@ MOM	WIZARDS	seg040	03381F	033824	OVERLAY.LIB	library	library: Borland C++ 3.1 OV
 MOM	WIZARDS	ovr050	045580	045D60	FILEDEF.C	settled	both routines (Save_Game, Load_Game) carried into MoO2 L:\MOX\FILEDEF.C	2026-12-18
 MOM	WIZARDS	ovr051	045D60	045FB7	INITOVL.C	settled	INITGAME.C is MAGIC ovr056, different code (0 of 17 routines shared); MAGIC keeps it (2 accepted MoO2 INITGAME.C analogues). This one is ours, from the job: Init_Overland, Pre_Init_Overland	2026-12-25
 MOM	WIZARDS	ovr052	045FC0	047BA2	LOADER.C	settled	MoO2 analogues name the module: MOX\LOADER.C 2	2026-12-25
-MOM	WIZARDS	ovr053	047BB0	047BBA	OVR053.C	settled	ours, from the job:  empty routines only, a location name	2026-12-25
+MOM	WIZARDS	ovr053	047BB0	047BBA	SUMMON.C	settled	lineage: the demo's ovr051 holds the two empty routines around Select_Stack_At_Summon (called by Cast_Spell_Overland when a summoned unit lands); 1.31 moved it to ovr058 UNITWIN.C and kept the empties	2026-12-26
 MOM	WIZARDS	ovr054	047BC0	04A3EA	CITY.C	settled	MoO2 analogues name the module: COLONY.C 2, MoM noun	2026-12-25
 MOM	WIZARDS	ovr055	04A3F0	04E5BD	CITY2.C	settled	digit: second file on the stem: CITY	2026-12-25
 MOM	WIZARDS	ovr056	04E5C0	04FB60	CITYBLDG.C	settled	MoO2 analogues name the module: COLBLDG.C, MoM noun	2026-12-25
@@ -150,7 +150,7 @@ MOM	WIZARDS	ovr104	085460	085923	HELP.C	settled	SimTex's own LBX word: HELP.LBX	
 MOM	WIZARDS	ovr105	085930	086A5F	CMBTDRW2.C	settled	digit: second file on the stem: CMBTDRW1's run (combat figure drawing)	2026-12-25
 MOM	WIZARDS	ovr106	086A60	086E96	SCORE.C	settled	1 accepted MoO2 SCORE.C analogue	2026-12-25
 MOM	WIZARDS	ovr107	086EA0	087A77	SCORE2.C	settled	1 accepted MoO2 SCORE.C analogue (End_Of_Game_Hi_Score); second on the stem	2026-12-25
-MOM	WIZARDS	ovr108	087A90	087A9F	OVR108.C	settled	ours, from the job:  empty routines only, a location name	2026-12-25
+MOM	WIZARDS	ovr108	087A90	087A9F	DEBUG2.C	settled	callers: empty in every release, demo included; hooks called from Init_Overland and Main_Screen, the same hook points as DEBUG.C ovr146 (Jim, 2026-12-26)	2026-12-26
 MOM	WIZARDS	ovr109	087AA0	0888A3	HEROITEM.C	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	ovr110	0888B0	08A1E5	STRATCMB.C	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	ovr111	08A200	08CF1F	CMBTAI2.C	settled	digit: second file on the stem: CMBTAI	2026-12-25
@@ -188,7 +188,7 @@ MOM	WIZARDS	ovr142	0C7510	0CBDEE	CITYCAL2.C	settled	2 accepted COLCALC.C analogu
 MOM	WIZARDS	ovr143	0CBDF0	0CD8A6	TERRTYPE.C	settled	SimTex LBX word the segment itself loads (ReMoM string tag __ovr143: TERRTYPE, CITYNAME) and the job (Set_Terrain_Type_*); TERRAIN.LBX is the terrain picture set, loaded in LOADER (ovr052)	2026-12-25
 MOM	WIZARDS	ovr144	0CD8B0	0D2071	CITYSCAP.C	settled	SimTex's own LBX word: CITYSCAP.LBX	2026-12-25
 MOM	WIZARDS	ovr145	0D2080	0D50EC	AITURN.C	settled	ours, from the job	2026-12-25
-MOM	WIZARDS	ovr146	0D50F0	0D510E	OVR146.C	settled	ours, from the job:  empty routines only, a location name	2026-12-25
+MOM	WIZARDS	ovr146	0D50F0	0D510E	DEBUG.C	settled	lineage: the demo's ovr130 holds four of these empties and a debug readout (two lines and the two cast spells' names through Disp_PSTR_Debug, already behind an early return) that Main_Screen calls; 1.31 drops the readout, the empties stay hooked from Main_Screen and City_Screen	2026-12-26
 MOM	WIZARDS	ovr147	0D5114	0D5919	PATHCOST.ASM	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	ovr148	0D5920	0D6763	MOVEPATH.C	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	ovr149	0D6770	0D95AA	NOTIFY.C	settled	ours, from the job: (DESBOX.C 3 analogues are the shared Generic_Replacement_Box, not the job)	2026-12-25
