@@ -46,6 +46,7 @@ All in `C:\STU\devel\STU-Extras\SimTex_Styles\ledger\`.
 | `pairs.tsv` | pair of routines | Piethawn proposes; Jim and SimTex_Styles review |
 | `names.tsv` | name given to a routine | tiers 1-2: Piethawn (generated); tier 3: SimTex_Styles (by hand) |
 | `segments.tsv` | MoM / MoO1 code segment: its source file name | SimTex_Styles (by hand) |
+| `dsegs.tsv` | MoM DGROUP (DS) range: the source file that owns its data | SimTex_Styles (by hand) |
 
 ### Format
 
@@ -59,7 +60,8 @@ All in `C:\STU\devel\STU-Extras\SimTex_Styles\ledger\`.
 
 ### Keys
 
-- **Game**: `MOO1`, `MOM`, `MOO2`, in release order. Star Lords is left out until it has a database.
+- **Game**: `MOO1`, `MOM`, `MOO2`, in release order. Star Lords (`IDA55_SL`) is a MOO1 release, and Civizard
+  (`IDA55_CMK`) a MOM release, port code included.
 - **EXE**: the file name without `.EXE`, uppercase: `ORION`, `STARMAP` (MoO1); `WIZARDS`, `MAGIC`, `ITEMMAKE`
   (MoM); `ORION2` (MoO2).
 - **Routine**: `<GAME>.<EXE>.<ref_addr>`, e.g. `MOM.WIZARDS.012B6A`. `ref_addr` is the routine's start in its
@@ -70,6 +72,15 @@ All in `C:\STU\devel\STU-Extras\SimTex_Styles\ledger\`.
   | MOM | official 1.31: `J:\STU_DASM\IDA55_MOM131\{WIZARDS,MAGIC,ITEMMAKE}.idb` (WIZARDS.EXE md5 `4123a5e1...`, MAGIC.EXE `aabf5c93...`) | IDA linear, load image at `10000`. The named `C:\STU_DASM\IDA55_MOM131` databases have the same addresses (their WIZARDS.EXE has a 4-byte gameplay patch). |
   | MOO1 | official 1.3: `J:\STU_DASM\IDA55_MOO1130_official\{ORION,STARMAP}.idb` | IDA linear, load image at `10000`. The named `IDA55_MOO1130` databases (C: and J:) loaded at paragraph 0: their addresses are `+10000` here. Part E halts if any segment moves by anything else. Piethawn's `in/moo2-names/{ORION,STARMAP}*` tables still use paragraph-0 addresses; the ledger build converts them. |
   | MOO2 | 1.31: `C:\STU_DASM\IDA55_MOO2131\ORION2.idb`, the database P6 named (swapped in 2026-12-02; export `Piethawn/in/moo2/ORION2.idb.ida55-functions.json`) | LE linear. `J:\STU_DASM\IDA55_MOO2131\ORION2.idb` is an older, pre-P6 database: not used. |
+
+  A routine that no reference database holds (code only a release has: Star Lords, the demo, MoM 1.00-1.30 code
+  gone by 1.31, Civizard) is keyed in the oldest release that holds it: `<GAME>.<EXE>@<release>.<addr>`, with the
+  release folder name and that IDB's linear address in its releases rows' width (`MOO1.STARLORD@IDA55_SL.0023D2`,
+  `MOM.WIZARDS@IDA55_MOM100.042904`, `MOM.COMBAT@IDA55_CMK.8004F474`). Its copies in later releases are releases rows,
+  as for any routine; a copy in a second EXE of the same release (Star Lords' STARLORD and VORTEX) is a routine of its own,
+  joined to the first by an accepted same pair (one routine has one row per release), the tier 3 name on the first. Civizard's port code (the porter's CD, pad, GPU and memory-card code) has `kind` `port`: not
+  SimTex's code, but named at tier 3 in SimTex's style so the port's IDBs read as one program; Psy-Q SDK code stays
+  `library` (SimTex_Styles, 2026-12-27).
 
   A routine never changes its key. If its start was wrong (IDA split or joined functions), the old row is withdrawn
   (`status` in routines.tsv) and a new routine is added; rows elsewhere that name the old key are moved by hand.
@@ -105,7 +116,7 @@ Generated from the reference databases' exports. Piethawn rebuilds it; nobody ed
 | `ref_addr`, `ref_end` | start and end (exclusive) in the reference database; Piethawn's `REF_END_FIX` corrects a function IDA ended too early (MOM.WIZARDS.07C19F) |
 | `segment` | the IDA segment there (`seg000`, `ovr087`; ORION2: the LE object) |
 | `file_offset` | where the routine's code starts in the reference EXE |
-| `kind` | `code` (SimTex's), `library` (not SimTex's to name: a compiler runtime name from Part 0, or code inside a Borland C++ 3.1 library module the code matcher places (OVERLAY.LIB's OVRINFO-class data segments too: OVRDAT's `__BootHandler`), or in AIL 2.14's AIL.OBJ; in ORION2, the Watcom runtime and the third-party libraries (Miles AIL, RAD Smacker, Greenleaf CommLib) by debug-info module, and a routine with no debug symbol between two routines of those; unnamed ones wait for a library-tier name; where the library has none and never will (OVERLAY.LIB's internals: no public, no source), SimTex_Styles names them at tier 3 in the library's own style, source `SimTex_Styles (library code, no public)`), or `stub` (an overlay stub entry, a 5-byte jmp far into its overlay: never named in the ledger; the apply step writes `j_<target's name>`) |
+| `kind` | `code` (SimTex's), `port` (Civizard's port-only code, the porter's, named at tier 3), `library` (not SimTex's to name: a compiler runtime name from Part 0, or code inside a Borland C++ 3.1 library module the code matcher places (OVERLAY.LIB's OVRINFO-class data segments too: OVRDAT's `__BootHandler`), or in AIL 2.14's AIL.OBJ; in ORION2, the Watcom runtime and the third-party libraries (Miles AIL, RAD Smacker, Greenleaf CommLib) by debug-info module, and a routine with no debug symbol between two routines of those; unnamed ones wait for a library-tier name; where the library has none and never will (OVERLAY.LIB's internals: no public, no source), SimTex_Styles names them at tier 3 in the library's own style, source `SimTex_Styles (library code, no public)`), or `stub` (an overlay stub entry, a 5-byte jmp far into its overlay: never named in the ledger; the apply step writes `j_<target's name>`) |
 | `symbol` | MOO2 only: the Watcom linker symbol from the debug info (`main_`, `Update_Fields_`). The apply step renders ORION2 names from it. |
 | `moo2_module` | MOO2 only: the module the debug info gives (`F:\WLIBS\animate\animate.c`) |
 | `remom_id` | MOM only: the ReMoM procedure id in the function mesh's form (`WZD o140p03`, `MGC s014p01`: segment number 3 digits, procedure 2), from the mesh's ReMoM markers; the counterparts table's `s14p01` is read the same. A cross-reference that lets the apply step find the routine in ReMoM's C; never a key. ReMoM has ids for about 2,100 procedures; ReMoM compiles one C function per WIZARDS/MAGIC group, so one id in a group reaches all of it. |
@@ -130,8 +141,8 @@ still that routine (`changed`); one that merges routines where neither calls the
 | `release` | release folder |
 | `exe` | the EXE in that release (the MoM demo has only `MAGIC`, holding code from both 1.31 programs; Star Lords `STARLORD`, `VORTEX`) |
 | `addr` | start in that release's database |
-| `how` | `reference`; MoM / MoO1: the release map's match as it writes it (1.00-1.30 and MoO1: `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`; MoM 1.00-1.30 also, from Piethawn `run_release_gap_map.py`: `gap`, a run of unplaced functions between two placed ones whose anchors' 1.31 partners bound just as many unclaimed 1.31 functions, paired in order, sizes within 2x (an overlay split across two adjacent 1.31 segments counts), and `gap-calls`, a pair inside such a gap whose calls to placed routines agree (2 or more shared, Jaccard 0.5 or more), each the other's unique best, refused when another unclaimed 1.31 routine in the gap has the same callee set, scores within 0.1 Jaccard of it, or is within 0.1 byte similarity of it (a near twin: Clipped_Print_Far / Print_Far); 1.40n-1.60.00: `same`, `matched`, `segment-shifted`; the demo: its map's `how`; Star Lords: `strings`, `call-target`, `shape`; Civizard: `cmk-repo`, a pair from the Civizard RE repo's `re/wizards_names_mom.tsv`, joined by MoM 1.31 address); the demo, Star Lords, Civizard, MoM 1.00-1.20 and the 1993 MoO1 betas also `xmatch`, a pair from Piethawn's description matcher (`out/xmatch`: both sides described without names, matched by text and placed neighbours) that a code read confirmed and SimTex_Styles accepted; MoO2: `symbol` |
-| `code` | compared with the reference, in the release map's own word: MoM 1.00-1.30 `same`, `operands-differ`, `changed`, `absorbed` (`gap` / `gap-calls` rows: `same` or `changed`, raw bytes); MoM 1.40n-1.60.00 `same`, `patched`, `relocation-only`, `rewritten`, `replaced`, `needs-review`, `label-only`; MoO1 `same`, `operands-differ`, `changed`; Star Lords `similar` (similarity 0.70 or more) or `changed`, a shape measure, never `same`; Civizard the repo's own mark, lower case: `checked`, `read`, else `provisional` (`xmatch` rows: `read`, our code read); the `xmatch` rows of the demo, MoM 1.00-1.20 and the 1993 MoO1 betas: `same` or `changed`, from the code read; MoO2 `same` or `changed` (instructions with addresses blanked, capstone 32-bit) |
+| `how` | `reference`; MoM / MoO1: the release map's match as it writes it (1.00-1.30 and MoO1: `unique`, `in-gap`, `similar`, `found-in-gap`, `call-target`, `stub-target`; MoM 1.00-1.30 also, from Piethawn `run_release_gap_map.py`: `gap`, a run of unplaced functions between two placed ones whose anchors' 1.31 partners bound just as many unclaimed 1.31 functions, paired in order, sizes within 2x (an overlay split across two adjacent 1.31 segments counts), and `gap-calls`, a pair inside such a gap whose calls to placed routines agree (2 or more shared, Jaccard 0.5 or more), each the other's unique best, refused when another unclaimed 1.31 routine in the gap has the same callee set, scores within 0.1 Jaccard of it, or is within 0.1 byte similarity of it (a near twin: Clipped_Print_Far / Print_Far); 1.40n-1.60.00: `same`, `matched`, `segment-shifted`; the demo: its map's `how`; Star Lords: `strings`, `call-target`, `shape`; Civizard: `cmk-repo`, a pair from the Civizard RE repo's `re/wizards_names_mom.tsv`, joined by MoM 1.31 address); the demo, Star Lords, Civizard, MoM 1.00-1.20 and the 1993 MoO1 betas also `xmatch`, a pair from Piethawn's description matcher (`out/xmatch`: both sides described without names, matched by text and placed neighbours) that a code read confirmed and SimTex_Styles accepted; release-only routines: `reference` in their own release, and `review` for a function SimTex_Styles' tier-3 review of the release-only functions placed on a routine (one name given twice, or a hold reading "placement: ... a releases row on that routine"; Piethawn `run_release_routines.py`); MoO2: `symbol` |
+| `code` | compared with the reference, in the release map's own word: MoM 1.00-1.30 `same`, `operands-differ`, `changed`, `absorbed` (`gap` / `gap-calls` rows: `same` or `changed`, raw bytes); MoM 1.40n-1.60.00 `same`, `patched`, `relocation-only`, `rewritten`, `replaced`, `needs-review`, `label-only`; MoO1 `same`, `operands-differ`, `changed`; Star Lords `similar` (similarity 0.70 or more) or `changed`, a shape measure, never `same`; Civizard the repo's own mark, lower case: `checked`, `read`, else `provisional` (`xmatch` rows: `read`, our code read); the `xmatch` rows of the demo, MoM 1.00-1.20 and the 1993 MoO1 betas: `same` or `changed`, from the code read; `review` rows: `same` (identical bytes) or `changed` with the byte similarity, Civizard `read`; MoO2 `same` or `changed` (instructions with addresses blanked, capstone 32-bit) |
 | `similarity` | where the release map gives one (the demo, MoO1 `changed`, MoM `gap` / `gap-calls`: a byte SequenceMatcher ratio, Star Lords: the mean of the size, call count + 1 and string Jaccard ratios) |
 
 A routine with no row for a release is not placed there (new later, or rewritten).
@@ -213,6 +224,32 @@ file name. Library segments carry the library's name with status `library` (CM.L
 | `evidence` | the MoO2 modules and counts, the language, the collision |
 | `date` | the day decided |
 
+### dsegs.tsv
+
+Each module's initialized data (`_DATA`) and uninitialized data (`_BSS`) sit in DGROUP in link order, one range per
+module, so a DS address has one owning file, as a code address does. The ranges come from the binary rebuild
+(mom131-source-map), which links byte-identical EXEs: its link order (`build/<EXE>.RSP`) and each `.OBJ`'s SEGDEFs
+(lengths, alignment), checked against its detailed WIZARDS.MAP (all 286 contributions equal). A rebuild module takes
+our file through the code: the module whose code starts a segment takes that segment's file (all 154 WIZARDS and
+all 51 MAGIC modules). The rebuild's module names are no evidence; only its link order and lengths are.
+
+The bytes fix the order and the total, not every edge: `_BSS` has no bytes, and a variable can move across a `_DATA`
+edge without changing them. So each range is checked against the 1.31 code: what each data item is used by (IDA's
+memory references, plus immediate offsets of string literals, which Borland keeps in the using module's `_DATA`).
+Every WIZARDS string referenced (488) lies in a range of a file that uses it. An edge where an item is used only by
+the neighbour moves to it, or is noted as open. The main file (WIZARDS.C, MAGIC.C) holds the shared game globals, so
+most of its items are used elsewhere. DS offsets equal IDA's `dseg:` offsets. Names of the data items are not here.
+
+| Column | Contents |
+|---|---|
+| `game`, `exe` | as in segments.tsv |
+| `class` | `_DATA` or `_BSS` |
+| `start`, `end` | DS offsets (hex), end exclusive |
+| `file` | the owning file, as segments.tsv names it (CM.LIB for the Borland startup and runtime data) |
+| `status` | `settled`, `proposed` (Jim to confirm), or `library` |
+| `evidence` | the rebuild module and length, the reference counts, open edges |
+| `date` | the day decided |
+
 ## How a routine's name is resolved
 
 1. The routine's **group**: the routine and every routine joined to it through accepted `same` and `descendant`
@@ -286,7 +323,8 @@ A C name that several MoO2 modules define (a static) is rendered with its module
 - Borland databases and C: `<name>__<module stem>`, on every routine whose group carries that MoO2 name.
 
 A tier 1 name that several Borland library modules define as a static (FARHEAP's and NEARHEAP's FreeLastBlock,
-CreateHeap, ...) is rendered `<name>__<module>` (`FreeLastBlock__FARHEAP`), in every target.
+CreateHeap, ...) is rendered `<name>__<module>` (`FreeLastBlock__FARHEAP`), in every target. Release-only library routines (Psy-Q,
+Microsoft C, Ad Lib, and the Borland code only a release links) are left out of that count: they neither count as such a module nor take the suffix.
 
 **ReMoM's C: one namespace.** ReMoM links WIZARDS and MAGIC into one program, so a name can be used only once
 across both. In the ledger the two EXEs stay separate, and each routine keeps its plain name (SimTex's name). The
@@ -315,6 +353,8 @@ change: it is accepted into the ledger (and then applied everywhere) or rejected
 | Now | Into the ledger |
 |---|---|
 | `Piethawn/in/library-names/*.library-names.tsv`, `*.lib-match.tsv`, `AIL214.ail-match.tsv`, `borland31m.locals.tsv` | tier 1 rows |
+| `Piethawn/in/library-names/IDA55_CMK.WIZARDS.psyq-names.tsv` (Psy-Q SDK, lab313ru's signatures), `IDA55_SL.<EXE>.msc-names.tsv` (Microsoft C 6.00 MLIBCE.LIB / EM.LIB / 87.LIB), `IDA55_SL.<EXE>.adlib-names.tsv` (the 1990 Ad Lib Programmer's Manual sources, AD-PROG.ZIP, by code read), `<release>.<EXE>.bc31-names.tsv` (Borland C++ 3.1 code only a release links, MoM 1.00's conio), through `run_release_routines.py` | release-only `library` routines; tier 1 rows, source `Psy-Q <version> <LIB> <OBJ>` / `Microsoft C C600 <LIB> <module>` / `Ad Lib <file>[, changed by SimTex]` / `<LIB> <OBJ>` (Borland, as the reference's); a function inside a placed module with no public: `library`, no name. An Ad Lib row names a routine only where SimTex_Styles' review said `library` |
+| `Piethawn/out/tier3-release/pair-moves.review.tsv` (release, exe, addr, routine, note), through `run_release_routines.py` as `out/release-maps/release-withdrawn.tsv` | a release-map row SimTex_Styles' pair review withdrew is left out of releases.tsv; the function takes the placement the review gave it, else it is a release-only routine with no name yet |
 | ORION2's debug symbols (`in/moo2/ORION2.debug-names.tsv`, the P6 export) | MOO2 routines with `symbol`, tier 2 rows |
 | `Piethawn/in/moo2-names/<EXE>.moo2-names.tsv` MATCH rows | `same` pairs, accepted by `rule` |
 | `Piethawn/in/moo2-names/lineage-accepted.tsv` | `descendant` pairs with its status, reviewer, date and evidence, word for word. Retired once pairs.tsv holds them. |
