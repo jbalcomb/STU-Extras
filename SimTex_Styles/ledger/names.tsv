@@ -1231,11 +1231,16 @@ MOO1.STARMAP.092580	Allocate_Data_Space	3	SimTex_Styles	The C: the save blocks' 
 MOO1.STARMAP.0926DA	Load_Pictures	3	SimTex_Styles	The C: the LBX files cached in EMS, then every picture of the map screens, the sounds, research and diplomacy tables. MoO2 LOADER.C Load_Pictures: the same job, so its name (a name held in another EXE or game is no clash). Was Load_Starmap_Pictures. Not kept: moo1_130 Starmap_Init_B	2026-12-18
 MOO1.STARMAP.09307C	Dist_Between_Points	3	SimTex_Styles	The C: (x1, y1, x2, y2) the moves between two points (Interpolate_Line by 5, then by 6 unless arrived): MoO1's star distance. MoO2 Dist_Between_Points: the same job, so its name (a name held in another EXE or game is no clash). Was Distance_Between_Points. Not kept: moo1_130 Star_Distance	2026-12-18
 MOM.WIZARDS.010000	STARTX	1	C0M.OBJ c0.ASM		2026-12-15
+MOM.WIZARDS.010163	_cleanup	1	C0M.OBJ c0.ASM		2026-12-26
+MOM.WIZARDS.010176	_checknull	1	C0M.OBJ c0.ASM		2026-12-26
+MOM.WIZARDS.01019E	_terminate	1	C0M.OBJ c0.ASM		2026-12-26
 MOM.WIZARDS.0101A7	ZeroDivision	1	C0M.OBJ c0.ASM		2026-12-17
 MOM.WIZARDS.0101B0	SaveVectors	1	C0M.OBJ c0.ASM		2026-12-17
+MOM.WIZARDS.0101F3	_restorezero	1	C0M.OBJ c0.ASM		2026-12-26
 MOM.WIZARDS.010220	Initialize	1	C0M.OBJ c0.ASM		2026-12-17
 MOM.WIZARDS.010264	Cleanup	1	C0M.OBJ c0.ASM		2026-12-17
 MOM.WIZARDS.0102A5	ErrorDisplay	1	C0M.OBJ c0.ASM		2026-12-17
+MOM.WIZARDS.0102AD	abort	1	C0M.OBJ c0.ASM		2026-12-26
 MOM.WIZARDS.0102C8	abs	1	CM.LIB ABS		2026-12-15
 MOM.WIZARDS.0102D6	atexit	1	CM.LIB ATEXIT		2026-12-15
 MOM.WIZARDS.010303	__DOScmd	1	CM.LIB DOSCMD		2026-12-15
@@ -3132,11 +3137,16 @@ MOM.WIZARDS.0FA7E1	AI_Evaluate_Magic_Power_Strategy	3	SimTex_Styles	When its cou
 MOM.WIZARDS.0FAA2C	AI_Evaluate_Hostility	3	SimTex_Styles	After turn 100, when its countdown ends, rebuilds an AI wizard's hostility toward each contacted wizard. AI_ as a real word at the front; the rejected analogues Diplomacy_Growth / Player_Is_Hostile_To_Player give no name. Kept: ReMoM AI_Evaluate_Hostility	2026-12-17
 MOM.WIZARDS.0FAD07	Build_NPC_Stacks	3	SimTex_Styles	Collects the neutral units outside cities into one AI stack entry per square (80 max). Build_ as MoO2 Build_Home_Star_List; NPC as Move_NPCs. Kept: ReMoM Build_NPC_Stacks	2026-12-17
 MOM.MAGIC.010000	STARTX	1	C0M.OBJ c0.ASM		2026-12-15
+MOM.MAGIC.010163	_cleanup	1	C0M.OBJ c0.ASM		2026-12-26
+MOM.MAGIC.010176	_checknull	1	C0M.OBJ c0.ASM		2026-12-26
+MOM.MAGIC.01019E	_terminate	1	C0M.OBJ c0.ASM		2026-12-26
 MOM.MAGIC.0101A7	ZeroDivision	1	C0M.OBJ c0.ASM		2026-12-17
 MOM.MAGIC.0101B0	SaveVectors	1	C0M.OBJ c0.ASM		2026-12-17
+MOM.MAGIC.0101F3	_restorezero	1	C0M.OBJ c0.ASM		2026-12-26
 MOM.MAGIC.010220	Initialize	1	C0M.OBJ c0.ASM		2026-12-17
 MOM.MAGIC.010264	Cleanup	1	C0M.OBJ c0.ASM		2026-12-17
 MOM.MAGIC.0102A5	ErrorDisplay	1	C0M.OBJ c0.ASM		2026-12-17
+MOM.MAGIC.0102AD	abort	1	C0M.OBJ c0.ASM		2026-12-26
 MOM.MAGIC.0102C8	abs	1	CM.LIB ABS		2026-12-15
 MOM.MAGIC.0102D6	atexit	1	CM.LIB ATEXIT		2026-12-15
 MOM.MAGIC.010303	__DOScmd	1	CM.LIB DOSCMD		2026-12-15
