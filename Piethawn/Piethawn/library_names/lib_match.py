@@ -7,7 +7,7 @@ its masked bytes match the EXE's load image exactly:
   2. modules found once with at least UNIQUE_MIN unmasked bytes, largest first, are placed; a match overlapping a
      placed one is dropped;
   3. a module found several times (short routines) is placed where it touches a placed module (within the linker's
-     alignment padding), if exactly one of its matches does; repeated until nothing changes.
+     alignment padding), if exactly one of its matches does, again largest first; repeated until nothing changes.
 Each public of a placed module (static ones too) then has its file offset.
 """
 
@@ -131,10 +131,13 @@ def match(exe: bytes, modules: Sequence[omf_obj.ObjModule], lo: int = None, hi: 
         if len(s.mask) - sum(s.mask) >= unique_min and len(found) == 1 and free(found[0], found[0] + len(s.data)):
             put(m, si, s, found[0], "unique")
             done.add((id(m), si))
+    # largest first here too: a 2-byte exact pattern (MS C's _disable, cli/retf) must not take the tail of an
+    # 11-byte one (__aFlshl ends in loop/retf) before the longer one is tried next to the same placed code
+    by_size = sorted(cands, key=lambda c: -(len(c[2].mask) - sum(c[2].mask)))
     changed = True
     while changed:
         changed = False
-        for m, si, s, found in cands:
+        for m, si, s, found in by_size:
             if (id(m), si) in done:
                 continue
             # short and partly fixups (READU: jmp ????): any such instruction would do, so it needs both neighbours

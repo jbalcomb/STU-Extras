@@ -14,7 +14,8 @@ For each EXE (J:\\STU_DASM\\IDA55_CMK\\<EXE>.EXE, a PS-X EXE: load address at 0x
      library's version.
   2. each library's version is the one whose whole objects cover the most bytes, a tie going to the version nearest
      the EXE's main one (the EXE links one SDK, but a library can come from another release). A whole object needs
-     16 fixed bytes to be searched for (a getter of 8 matches every getter). At an address, names from the library's version win, then whole objects
+     16 fixed bytes to be searched for (a getter of 8 matches every getter), 8 of them outside the stack frame, nops,
+     jals and jr ra (a wrapper of three calls matches every such wrapper). At an address, names from the library's version win, then whole objects
      over pieces, then the version nearest to it.
   3. names that the chosen version gives at the same address are aliases: the same bytes under several names (BIOS
      call stubs differing only in a table entry, LIBCARD's InitCARD / InitCARD2). An address with aliases is listed,
@@ -49,6 +50,24 @@ SECTION_LABEL = re.compile(r"(loc|text|data|bss|sdata|sbss|rdata)_[0-9A-F]+$")
 MIN_FIXED = 24          # a piece cut at the labels: fixed (not ??) bytes it needs to be searched for
 MIN_FIXED_OBJECT = 16   # a whole object: a BIOS call stub (li t2,0xB0 / jr t2 / li t1,n) is 16; a getter
                         # (lui / lw / jr ra) is 8 and matches any such getter
+MIN_BODY_OBJECT = 8     # and fixed bytes outside the frame: a wrapper of three calls (SsInit) is a stack frame, jals
+                        # with their targets masked, and jr ra, which any such game wrapper matches (800BDCB8)
+
+
+def body_fixed(tok) -> int:
+    """Fixed bytes of a signature outside the frame: not in a nop, jr ra, jal (target masked), addiu sp,sp,n, or
+    sw / lw of ra or s0-s8 on sp (little-endian words)."""
+    n = 0
+    for i in range(0, len(tok) - 3, 4):
+        w = tok[i:i + 4]
+        hi = w[3] if w[3] != "??" else ""
+        hi2 = w[2] if w[2] != "??" else ""
+        frame = (w == ["00", "00", "00", "00"] or w == ["08", "00", "E0", "03"] or hi == "0C"
+                 or (hi == "27" and hi2 == "BD")
+                 or (hi in ("AF", "8F") and hi2 in ("BF", "B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "BE")))
+        if not frame:
+            n += sum(1 for t in w if t != "??")
+    return n
 
 
 def pattern(tokens):
@@ -77,7 +96,8 @@ def candidates(text: bytes, base: int):
                 tok = o["sig"].split()
                 labs = sorted((l["offset"], l["name"]) for l in o["labels"] if not SECTION_LABEL.match(l["name"]))
                 fixed = sum(1 for t in tok if t != "??")
-                at = find(pattern(tok), text) if fixed >= MIN_FIXED_OBJECT else []
+                at = find(pattern(tok), text) if fixed >= MIN_FIXED_OBJECT and body_fixed(tok) >= MIN_BODY_OBJECT \
+                    else []
                 if len(at) == 1:
                     cover[(lib, v)] += len(tok)
                     for off, name in labs:

@@ -1,0 +1,270 @@
+address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
+049C40	_astart		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	start		differs
+049D02			C600	MLIBCE.LIB	dos\crt0.asm	unique	247	nullsub_1		library
+049D03	_cintDIV		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
+049D13	_amsg_exit		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
+049D35	_dataseg		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
+049D38	_cinit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_49D38		rename
+049DFD	exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_49DFD		rename
+049E04	_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_49E04		rename
+049E0C	_cexit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392		049E04	inside
+049E16	_c_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392		049E04	inside
+049E80	_ctermsub		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_49E80		rename
+049EAD			C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_49EAD		library
+049EC0	_FF_MSGBANNER		C600	MLIBCE.LIB	dos\crt0msg.asm	unique	392	sub_49EC0		rename
+049EE2	_fptrap		C600	MLIBCE.LIB	crt0fp.asm	adjacent	34	sub_49EE2		rename
+049EE8	_aFchkstk	_chkstk	C600	MLIBCE.LIB	chkstk.asm	unique	6	sub_49EE8		rename
+049F0C	_nullcheck		C600	MLIBCE.LIB	chksum.asm	unique	36	sub_49F0C		rename
+049F30	_setargv		C600	MLIBCE.LIB	dos\stdargv.asm	unique	36	sub_49F30		rename
+04A0C2	_setenvp		C600	MLIBCE.LIB	dos\stdenvp.asm	unique	402	sub_4A0C2		rename
+04A140	_NMSG_TEXT		C600	MLIBCE.LIB	dos\nmsghdr.asm	unique	97	sub_4A140		rename
+04A16B	_NMSG_WRITE		C600	MLIBCE.LIB	dos\nmsghdr.asm	unique	97	sub_4A16B		rename
+04A1A2	_myalloc		C600	MLIBCE.LIB	dos\stdalloc.asm	unique	37	sub_4A1A2		rename
+04A1C8	_dosret0		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
+04A1D0	_dosreturn		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
+04A1DD	_dosretax		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
+04A1EA	_maperror		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
+04A1F0			C600	MLIBCE.LIB	dos\dosret.asm	unique	85	sub_4A1F0		library
+04A21E	fclose		C600	MLIBCE.LIB	fclose.c	unique	186	sub_4A21E		rename
+04A2D8	_fsopen		C600	MLIBCE.LIB	fopen.c	unique	186	sub_4A2D8		rename
+04A304	fopen		C600	MLIBCE.LIB	fopen.c	unique	66	sub_4A304		rename
+04A31A	fread		C600	MLIBCE.LIB	fread.asm	unique	66	sub_4A31A		rename
+04A3FE	fwrite		C600	MLIBCE.LIB	fwrite.asm	unique	261	sub_4A3FE		rename
+04A504	printf		C600	MLIBCE.LIB	printf.c	unique	62	sub_4A504		rename
+04A542	_filbuf		C600	MLIBCE.LIB	_filbuf.asm	unique	62	sub_4A542		rename
+04A5D8	_flsbuf		C600	MLIBCE.LIB	_flsbuf.asm	unique	227	sub_4A5D8		rename
+04A6BC	_freebuf		C600	MLIBCE.LIB	_freebuf.asm	unique	44	sub_4A6BC		rename
+04A6E8	_getbuf		C600	MLIBCE.LIB	_getbuf.asm	unique	44	sub_4A6E8		rename
+04A72C	_openfile		C600	MLIBCE.LIB	_open.c	unique	232	sub_4A72C		rename
+04A814	_stbuf		C600	MLIBCE.LIB	_sftbuf.asm	unique	232	sub_4A814		rename
+04A887	_ftbuf		C600	MLIBCE.LIB	_sftbuf.asm	unique	178	sub_4A887		rename
+04A8C6	fflush		C600	MLIBCE.LIB	fflush.c	unique	178	sub_4A8C6		rename
+04A93A	flushall		C600	MLIBCE.LIB	fflush.c	unique	200			create
+04A942	flsall		C600	MLIBCE.LIB	fflush.c	unique	200	sub_4A942		rename
+04A99E	_output		C600	MLIBCE.LIB	output.asm	unique	1255	sub_4A99E		rename
+04ADA9			C600	MLIBCE.LIB	output.asm	unique	1255	sub_4ADA9		library
+04ADB1			C600	MLIBCE.LIB	output.asm	unique	1255	sub_4ADB1		library
+04ADBD			C600	MLIBCE.LIB	output.asm	unique	1255	sub_4ADBD		library
+04ADDA			C600	MLIBCE.LIB	output.asm	unique	1255	sub_4ADDA		library
+04AE04			C600	MLIBCE.LIB	output.asm	unique	1255	sub_4AE04		library
+04AE22			C600	MLIBCE.LIB	output.asm	unique	1255	sub_4AE22		library
+04AE3E			C600	MLIBCE.LIB	output.asm	unique	1255	sub_4AE3E		library
+04AE76	_getstream		C600	MLIBCE.LIB	stream.c	unique	52	sub_4AE76		rename
+04AEAA	close		C600	MLIBCE.LIB	dos\close.asm	unique	52	sub_4AEAA		rename
+04AECA	lseek		C600	MLIBCE.LIB	dos\lseek.asm	unique	32	sub_4AECA		rename
+04AF44	sopen		C600	MLIBCE.LIB	dos\open.asm	unique	122	sub_4AF44		rename
+04AF5E	open		C600	MLIBCE.LIB	dos\open.asm	unique	444		04AF44	inside
+04B0EF	_cXENIXtoDOSmode		C600	MLIBCE.LIB	dos\open.asm	unique	444	sub_4B0EF		rename
+04B100	read		C600	MLIBCE.LIB	dos\read.asm	unique	444	sub_4B100		rename
+04B1EA	write		C600	MLIBCE.LIB	write.asm	unique	320	sub_4B1EA		rename
+04B29E			C600	MLIBCE.LIB	write.asm	unique	320	sub_4B29E		library
+04B32A	stackavail		C600	MLIBCE.LIB	stackava.asm	adjacent	320	sub_4B32A		rename
+04B33E	malloc		C600	MLIBCE.LIB	malloc.asm	jump	5	sub_4B33E		rename
+04B344	free		C600	MLIBCE.LIB	free.asm	jump	5	sub_4B344		rename
+04B34A	_nfree		C600	MLIBCE.LIB	nmalloc.asm	unique	73	sub_4B34A		rename
+04B36B	_nmalloc		C600	MLIBCE.LIB	nmalloc.asm	unique	73	sub_4B36B		rename
+04B394	_searchseg		C600	MLIBCE.LIB	searchsg.asm	unique	124	sub_4B394		rename
+04B410	_growseg		C600	MLIBCE.LIB	growseg.asm	unique	124	sub_4B410		rename
+04B49C	_incseg		C600	MLIBCE.LIB	growseg.asm	unique	253	sub_4B49C		rename
+04B4ED	_findlast		C600	MLIBCE.LIB	growseg.asm	unique	253	sub_4B4ED		rename
+04B50E	strcat		C600	MLIBCE.LIB	strcat.asm	unique	63	sub_4B50E		rename
+04B54E	strcpy		C600	MLIBCE.LIB	strcpy.asm	unique	50	sub_4B54E		rename
+04B580	strlen		C600	MLIBCE.LIB	strlen.asm	unique	50	sub_4B580		rename
+04B59C	strncmp		C600	MLIBCE.LIB	strncmp.asm	unique	58	sub_4B59C		rename
+04B5D6	atoi	atol	C600	MLIBCE.LIB	atoi.asm	jump	3	sub_4B5D6		rename
+04B5DA	atof		C600	MLIBCE.LIB	atof.c	unique	70	sub_4B5DA		rename
+04B620	_catox		C600	MLIBCE.LIB	atox.asm	unique	70	sub_4B620		rename
+04B674	itoa		C600	MLIBCE.LIB	itoa.asm	unique	84	sub_4B674		rename
+04B690	ltoa		C600	MLIBCE.LIB	ltoa.asm	adjacent	10	sub_4B690		rename
+04B69A	_fptostr		C600	MLIBCE.LIB	_fptostr.c	unique	10	sub_4B69A		rename
+04B70A	getenv		C600	MLIBCE.LIB	getenv.c	unique	112	sub_4B70A		rename
+04B76A	_DOSDEVCONFIG		C600	MLIBCE.LIB	dos\apisim.asm	unique	96	sub_4B76A		rename
+04B781	_DOSGETMACHINEMODE		C600	MLIBCE.LIB	dos\apisim.asm	unique	110	sub_4B781		rename
+04B796	_DOSSETVEC		C600	MLIBCE.LIB	dos\apisim.asm	unique	110	sub_4B796		rename
+04B79F	_DOSCREATECSALIAS		C600	MLIBCE.LIB	dos\apisim.asm	unique	110	sub_4B79F		rename
+04B7B5	_DOSFREESEG		C600	MLIBCE.LIB	dos\apisim.asm	unique	110	sub_4B7B5		rename
+04B7BE	_DOSWRITE		C600	MLIBCE.LIB	dos\apisim.asm	unique	110	sub_4B7BE		rename
+04B7D8	_memavl	_nmemavl	C600	MLIBCE.LIB	nmemavl.asm	adjacent	110	sub_4B7D8		rename
+04B7F2	_scanseg		C600	MLIBCE.LIB	scanseg.asm	unique	74	sub_4B7F2		rename
+04B83C	_growscan		C600	MLIBCE.LIB	growscan.asm	adjacent	74	sub_4B83C		rename
+04B852	inp		C600	MLIBCE.LIB	dos\inp.asm	adjacent	13	sub_4B852		rename
+04B860	strchr		C600	MLIBCE.LIB	strchr.asm	unique	42	sub_4B860		rename
+04B88A	strcmpi	stricmp	C600	MLIBCE.LIB	stricmp.asm	unique	42	sub_4B88A		rename
+04B8CC	strrchr		C600	MLIBCE.LIB	strrchr.asm	unique	66	sub_4B8CC		rename
+04B8F8	memmove		C600	MLIBCE.LIB	memcpy.asm	unique	72	sub_4B8F8		rename
+04B940	memcpy		C600	MLIBCE.LIB	memcpy.asm	unique	72	sub_4B940		rename
+04B96C	memset		C600	MLIBCE.LIB	memset.asm	unique	44	sub_4B96C		rename
+04B99A	_cltoasub		C600	MLIBCE.LIB	xtoa.asm	unique	95			create
+04B9A6	_cxtoa		C600	MLIBCE.LIB	xtoa.asm	unique	95			create
+04B9FA	srand		C600	MLIBCE.LIB	rand.c	unique	58	sub_4B9FA		rename
+04BA0C	rand		C600	MLIBCE.LIB	rand.c	unique	58	sub_4BA0C		rename
+04BA34	_wrt2err		C600	MLIBCE.LIB	dos\wrt2err.asm	adjacent	58			create
+04BA50	_cenvarg		C600	MLIBCE.LIB	dos\cenvarg.c	unique	632	sub_4BA50		rename
+04BCC8	_doexec		C600	MLIBCE.LIB	dos\doexec.asm	unique	632	sub_4BCC8		rename
+04C04C	execl		C600	MLIBCE.LIB	execl.c	adjacent	900	sub_4C04C		rename
+04C064	comexebat		C600	MLIBCE.LIB	dos\execve.c	unique	24	sub_4C064		rename
+04C1F8	execve		C600	MLIBCE.LIB	dos\execve.c	unique	678	sub_4C1F8		rename
+04C30A	access		C600	MLIBCE.LIB	dos\access.asm	unique	678	sub_4C30A		rename
+04C32A	remove	unlink	C600	MLIBCE.LIB	dos\unlink.asm	adjacent	13	sub_4C32A		rename
+04C338	_aFldiv		C600	MLIBCE.LIB	ldiv.asm	unique	154	sub_4C338		rename
+04C3D2	_aFlmul	_aFulmul	C600	MLIBCE.LIB	lmul.asm	unique	154	sub_4C3D2		rename
+04C404	_aFlrem		C600	MLIBCE.LIB	lrem.asm	unique	50	sub_4C404		rename
+04C4A4	_aFlshl		C600	MLIBCE.LIB	lshl.asm	adjacent	160			create
+04C4B0	_fmemcpy		C600	MLIBCE.LIB	hmemcpy.asm	unique	94	sub_4C4B0		rename
+04C50E	_fmemset		C600	MLIBCE.LIB	hmemset.asm	unique	94	sub_4C50E		rename
+04C5A4	$i8_output		C600	MLIBCE.LIB	\mrt\common\x8fout.ASM	unique	403	sub_4C5A4		rename
+04C865	$i8_tpwr10		C600	MLIBCE.LIB	\mrt\common\x8tmul.ASM	unique	442	sub_4C865		rename
+04C8BA	$I10_OUTPUT		C600	MLIBCE.LIB	\mrt\common\x10fout.ASM	unique	548	sub_4C8BA		rename
+04CD80	_LD12MULTTENPOWER		C600	MLIBCE.LIB	\mrt\common\tenpow.asm	unique	1297	sub_4CD80		rename
+04CE55	_LD12MULT		C600	MLIBCE.LIB	\mrt\common\tenpow.asm	unique	1297	sub_4CE55		rename
+04CFDA	_MANTOLD12		C600	MLIBCE.LIB	\mrt\common\mantold.asm	unique	185	sub_4CFDA		rename
+04D088			C600	MLIBCE.LIB	\mrt\common\mantold.asm	unique	185	sub_4D088		library
+04D094	_STRINGTOD		C600	MLIBCE.LIB	\mrt\common\strgtod.asm	unique	104	sub_4D094		rename
+04D0FC	_STRINGTOLD		C600	MLIBCE.LIB	\mrt\common\strgtold.asm	unique	104	sub_4D0FC		rename
+04D364	_forcdecpt		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	616			create
+04D3CC	_cropzeros		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264			create
+04D43A	_positive		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264			create
+04D468	_fassign		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264			create
+04D4C4	_cftoe		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	sub_4D4C4		rename
+04D5EE	cftoe_g		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	sub_4D5EE		rename
+04D612	_cftof		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	sub_4D612		rename
+04D706	cftof_g		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	sub_4D706		rename
+04D728	_cftog		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	sub_4D728		rename
+04D7DA	_cfltcvt		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264			create
+04D82A	shift		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	sub_4D82A		rename
+04D854	_aFftol	_ftol	C600	MLIBCE.LIB	\mrt\c\87ftol.ASM	unique	1264	sub_4D854		rename
+04D888	_fltin		C600	MLIBCE.LIB	\mrt\c\cfinn.c	unique	86	sub_4D888		rename
+04D8DE	_fltout		C600	MLIBCE.LIB	\mrt\c\cfout.ASM	unique	86	sub_4D8DE		rename
+04D924	_fpsignal		C600	MLIBCE.LIB	\mrt\c\cfpsig.ASM	unique	70			create
+04D97C	_cldtoe		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	20	sub_4D97C		rename
+04D9C0	cldtoe_helper		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	sub_4D9C0		rename
+04DB0A	_cldtof		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	sub_4DB0A		rename
+04DB48	cldtof_helper		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	sub_4DB48		rename
+04DC48	_cldtog		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	sub_4DC48		rename
+04DCB6	_cldcvt		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912			create
+04DD0C	_atold		C600	MLIBCE.LIB	\mrt\c\atold.c	unique	912	sub_4DD0C		rename
+04DD40	_fpemulatorbegin		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823			create
+04DD6A	_fpmath		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DD6A		rename
+04DD8C			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DD8C		library
+04DEDE			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DEDE		library
+04DEFF			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DEFF		library
+04DF0E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DF0E		library
+04DF20			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DF20		library
+04DF28			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DF28		library
+04DF70			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DF70		library
+04DF86			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DF86		library
+04DFC5			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DFC5		library
+04DFCA			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DFCA		library
+04DFCE			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DFCE		library
+04DFDE			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DFDE		library
+04E00E	_FPEXCEPTION87		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823			create
+04E334			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E334		library
+04E41E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E41E		library
+04E437			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E437		library
+04E43B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E43B		library
+04E459			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E459		library
+04E49E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E49E		library
+04E504			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E504		library
+04E5AF	_fpemulator		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823			create
+04EB65			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EB65		library
+04EC56			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC56		library
+04EC60			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC60		library
+04EC6A			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC6A		library
+04EC8B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC8B		library
+04EC95			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC95		library
+04EC9F			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC9F		library
+04ECAB			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ECAB		library
+04ECF3			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ECF3		library
+04ECFF			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ECFF		library
+04ED0B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED0B		library
+04ED17			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED17		library
+04ED20			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED20		library
+04ED2F			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED2F		library
+04ED39			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED39		library
+04ED40			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED40		library
+04ED46			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED46		library
+04ED4C			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED4C		library
+04ED54			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED54		library
+04ED5E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED5E		library
+04ED66			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED66		library
+04ED89			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED89		library
+04ED8D			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED8D		library
+04ED94			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED94		library
+04ED9B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED9B		library
+04ED9D			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4ED9D		library
+04EDA4			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDA4		library
+04EDB3			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDB3		library
+04EDB8			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDB8		library
+04EDBD			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDBD		library
+04EDC2			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDC2		library
+04EDCA			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDCA		library
+04EDCE			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDCE		library
+04EDE1			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDE1		library
+04EDE9			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDE9		library
+04EDF6			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EDF6		library
+04EE03			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EE03		library
+04EE1F			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EE1F		library
+04EF4F			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EF4F		library
+04F0D0			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F0D0		library
+04F161			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F161		library
+04F3D9			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F3D9		library
+04F494			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F494		library
+04F5C2			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F5C2		library
+04F6F0			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F6F0		library
+04F830			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F830		library
+04F898			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F898		library
+04F8E5			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F8E5		library
+04F93B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F93B		library
+04F947			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F947		library
+04F99D			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F99D		library
+04F9F7			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4F9F7		library
+04FA09			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FA09		library
+04FA6C			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FA6C		library
+04FA7F			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FA7F		library
+04FAC2			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FAC2		library
+04FAE9			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FAE9		library
+04FB7A			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FB7A		library
+04FC7A			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FC7A		library
+04FCC0			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FCC0		library
+04FCC9			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FCC9		library
+04FCD0			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FCD0		library
+04FCD7			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FCD7		library
+04FD1E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD1E		library
+04FD23			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD23		library
+04FD48			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD48		library
+04FD6F			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD6F		library
+04FD84			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD84		library
+04FD8B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD8B		library
+04FD92			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD92		library
+04FD98			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD98		library
+04FD9F			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FD9F		library
+04FDA6			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FDA6		library
+04FE04			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FE04		library
+04FE09			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FE09		library
+04FE0E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FE0E		library
+04FE13			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FE13		library
+04FE18			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FE18		library
+04FE1D			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FE1D		library
+04FE22			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FE22		library
+04FEE8			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FEE8		library
+04FFC7			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FFC7		library
+04FFD9			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FFD9		library
+04FFF1			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FFF1		library
+04FFFE			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4FFFE		library
+050031			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_50031		library
+0500C9			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_500C9		library
+0500E2			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_500E2		library
+050141			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_50141		library
+0501B9			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_501B9		library
+0501DE			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_501DE		library
+0501E5			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_501E5		library
+05020D			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_5020D		library
+050273			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_50273		library
+05027B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_5027B		library
+05029B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_5029B		library
+0502C3			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_502C3		library
+050341			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_50341		library
+050369			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_50369		library
+05039F	_fpemulatorend		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823			create
+0503AA	_FPINSTALL87		C600	MLIBCE.LIB	\mrt\emulator\386\emoem.asm	unique	128	sub_503AA		rename
+0503D9	_FPTERMINATE87		C600	MLIBCE.LIB	\mrt\emulator\386\emoem.asm	unique	128	sub_503D9		rename

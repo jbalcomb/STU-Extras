@@ -1,0 +1,37 @@
+address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
+010EDF			BC31	CM.LIB	VPRINTER	unique	1227	sub_10EDF		library
+010EE6			BC31	CM.LIB	VPRINTER	unique	1227	sub_10EE6		library
+010EEF			BC31	CM.LIB	VPRINTER	unique	1227	sub_10EEF		library
+010EF7	_VPRINTER		BC31	CM.LIB	VPRINTER	unique	1227	__VPRINTER		differs
+010F11			BC31	CM.LIB	VPRINTER	unique	1227	sub_10F11		library
+010F1E			BC31	CM.LIB	VPRINTER	unique	1227	sub_10F1E		library
+010F27			BC31	CM.LIB	VPRINTER	unique	1227	sub_10F27		library
+0113AA	_VPTR		BC31	CM.LIB	VRAM	unique	159	__VPTR		differs
+0113CF	_VRAM		BC31	CM.LIB	VRAM	unique	159	__VRAM		differs
+0114F1	_CPUTN		BC31	CM.LIB	CPRINTF	unique	329	__CPUTN		differs
+011624	cprintf		BC31	CM.LIB	CPRINTF	unique	329	_cprintf		differs
+01163A			BC31	CM.LIB	CRTINIT	unique	417	sub_1163A		library
+011664			BC31	CM.LIB	CRTINIT	unique	417	sub_11664		library
+011672	_VideoInt		BC31	CM.LIB	CRTINIT	unique	417	__VideoInt		differs
+01171A	_crtinit		BC31	CM.LIB	CRTINIT	unique	417	__crtinit		differs
+0117DB			BC31	CM.LIB	CVTFAK	adjacent	31	unknown_libname_1		library
+01210B	getch		BC31	CM.LIB	GETCH	unique	94	_getch		differs
+01214B	ungetch		BC31	CM.LIB	GETCH	unique	94	_ungetch		differs
+012169	gettext		BC31	CM.LIB	GPTEXT	unique	168	_gettext		differs
+0121BD	puttext		BC31	CM.LIB	GPTEXT	unique	168	_puttext		differs
+012238	kbhit		BC31	CM.LIB	KBHIT	adjacent	18	_kbhit		differs
+0122E1	movetext		BC31	CM.LIB	MOVETEXT	unique	157	_movetext		differs
+0125F9	putch		BC31	CM.LIB	PUTCH	adjacent	19	_putch		differs
+01260C	_REALCVT		BC31	CM.LIB	REALCVT	adjacent	4	sub_1260C		rename
+012610			BC31	CM.LIB	SCREEN	unique	445	sub_12610		library
+012648			BC31	CM.LIB	SCREEN	unique	445	sub_12648		library
+012676			BC31	CM.LIB	SCREEN	unique	445	sub_12676		library
+01273C	_SCREENIO		BC31	CM.LIB	SCREEN	unique	445	__SCREENIO		differs
+012778	_VALIDATEXY		BC31	CM.LIB	SCREEN	unique	445	__VALIDATEXY		differs
+0127CD			BC31	CM.LIB	SCROLL	unique	392	sub_127CD		library
+0127EF	_SCROLL		BC31	CM.LIB	SCROLL	unique	392	__SCROLL		differs
+012AE7	_wherexy		BC31	CM.LIB	WHEREXY	unique	44	__wherexy		differs
+012AF1	wherex		BC31	CM.LIB	WHEREXY	unique	44	_wherex		differs
+012B00	wherey		BC31	CM.LIB	WHEREXY	unique	44	_wherey		differs
+012B43			BC31	CM.LIB	CLOSE	unique	40	sub_12B43		library
+012F19	fprintf		BC31	CM.LIB	FPRINTF	adjacent	22	_fprintf		differs

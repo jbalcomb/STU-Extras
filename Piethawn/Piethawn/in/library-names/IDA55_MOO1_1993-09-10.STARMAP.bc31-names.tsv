@@ -1,0 +1,2 @@
+address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
+010000			BC31	C0M.OBJ	c0.ASM	unique	712	start		library
