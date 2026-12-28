@@ -86,6 +86,17 @@ The same scan on main finds the plan done but for one function. 156 files are ea
   demo. `OVR053.c` becomes `SUMMON.c`, `OVR108.c` becomes `DEBUG2.c` and `OVR146.c` becomes `DEBUG.c`, each with its `.h`.
   `TREASURE.c` becomes `RESEARCH.c`, from its job, the research list.
 
+## ReMoM-only files (2026-12-28)
+
+- **Names.** A ReMoM-only file never takes a stem from `segments.tsv` or `dsegs.tsv`, and never an upper-case 8.3
+  stem, so it cannot be mistaken for an OG file. ReMoM-only files sit in their own folders (`platform/`, or a
+  ReMoM-only tree), not in `MoM/src` or `MoX/src`.
+- **String data.** ReMoM moves its character arrays out of the OG files into one file per EXE, plus one for the MoX
+  code both EXEs link: `WIZARDS_Strings.c`, `MAGIC_Strings.c` and `MOX_Strings.c`, each with its `.h` (Jim,
+  2026-12-28). The form follows MoO2's `D:\MOX\OTHERS\ESTRINGS.C`, SimTex's own string-data file (`_string_data`,
+  `_strings`, `Load_E_Strings`). MoO2's `F:\WLIBS\memory\strings.c` is a library of string functions, so plain
+  `STRINGS` is not used. The arrays' names come in the later data-names pass.
+
 ## Open items
 
 - **Tags with no definition found.** Eight tags have no definition the scan could find (the table's rows with no
