@@ -214,16 +214,24 @@ def _align(ri: Sequence[int], tj: Sequence[int], rs: Sequence[Sig], ts: Sequence
 
 
 FOUND_SIMILARITY = 0.8   # a function found in a gap at its expected place, code not identical
+FOUND_SHIFT = 16         # bytes either side of the expected place searched for the best fit
+FOUND_SHIFT_WIDE = 96    # ... and for a place that opens with the function's own first three bytes
 
 
 def _search_gaps(R, rs, T, ts, code_r, pairs, taken, ref_layout: ExeLayout, rel_layout: ExeLayout) -> None:
     """1.31 functions IDA did not create in the release (unreferenced code): look for their code in the release's
-    file between the release functions their matched 1.31 neighbours went to (same segment on both sides). First at
-    the expected place (same distance from the previous neighbour), then anywhere in the gap; the loose signature
-    must be equal, or at the expected place similar (>= FOUND_SIMILARITY). New release functions are appended to T.
+    file between the release functions their matched 1.31 neighbours went to (same segment on both sides). First near
+    the expected places (the same distance from the previous neighbour, and from the next): a place that opens with
+    1.31's first three bytes within FOUND_SHIFT_WIDE, else the best place within FOUND_SHIFT (for a function that
+    opens with a frame, only an equal one); then anywhere in the gap. The loose signature must be equal, or near an
+    expected place similar (>= FOUND_SIMILARITY), compared up to the gap's end, the next IDA function or the next
+    frame opening. New release functions are appended to T.
     Functions with tails are not searched."""
     order = sorted(code_r, key=lambda i: R[i].start)
-    for k, i in enumerate(order):
+    t_starts = sorted(f.start for f in T)
+    # equal code first, then similar: a similar fit must not take the place of an equal one that follows it (MoO1
+    # beta ORION 01B41B: Mem_Zero equal, the routine before it 0.84 there)
+    for exact_only, (k, i) in [(x, ki) for x in (True, False) for ki in enumerate(order)]:
         if i in pairs or len(R[i].chunks) != 1:
             continue
         rseg = ref_layout.segment(R[i].start)
@@ -243,8 +251,8 @@ def _search_gaps(R, rs, T, ts, code_r, pairs, taken, ref_layout: ExeLayout, rel_
         lo = tp.chunks[0][1] if tp is not None else tseg.start
         hi = tn.start if tn is not None else tseg.end
         size = R[i].end - R[i].start
-        if hi - lo < size:
-            continue
+        if hi - lo < max(min(size, 8), size * 3 // 4):            # a release function can be a quarter shorter
+            continue                                              # (1.10's Cast_Spell_Of_Mastery: 441 of 503)
         expected = (tp.chunks[0][1] + R[i].start - R[prev].chunks[0][1]) if tp is not None else hi - (R[nxt].start - R[i].start)
         region = rel_layout.code([(lo, hi)])
         if region is None:
@@ -257,11 +265,73 @@ def _search_gaps(R, rs, T, ts, code_r, pairs, taken, ref_layout: ExeLayout, rel_
             return signatures(region[a - lo:a - lo + size], sorted(rel_layout.relocations([(a, a + size)])))
 
         found = None
-        if lo <= expected <= hi - size:
-            s = at(expected)
-            r = 1.0 if s.loose == want else difflib.SequenceMatcher(None, want, s.loose, autojunk=False).ratio()
-            if r >= FOUND_SIMILARITY:
-                found = (expected, s, r)
+        # the expected place is only as good as the neighbour's size: a byte or two of change before it shifts the
+        # function, and a shifted signature still scores above FOUND_SIMILARITY (MoM 1.00's Reset_Paragraph_
+        # Exclusions one byte late, Play_Mastery_Start_Flic on a label mid-instruction). So it is reckoned from both
+        # neighbours (a function 1.3 has between the previous neighbour and this one, and the release lacks, moves
+        # the place reckoned from the previous one: MoO1 beta Pic_Add_Rect), and around each a place that opens as
+        # the reference function does (its first three bytes) is taken within FOUND_SHIFT_WIDE, else the best place
+        # within FOUND_SHIFT, the nearest of equals; the highest similarity wins
+        places = [expected]
+        if tp is not None and tn is not None:
+            places.append(hi - (R[nxt].start - R[i].start))
+        head3 = ref_layout.code([(R[i].start, R[i].start + 3)])
+        best = None
+
+        def extents(a):
+            """How far the release's function at a can reach: 1.31's size, but not past the gap's end or the next
+            function IDA has; for a framed function also up to the next frame opening, 55 8B EC (1.00's
+            Near_Alloc_Reset is 8 bytes shorter than 1.3's, and 1.3's size would run into Near_Alloc, which follows
+            it). Both are tried and the better score is kept, as a routine can hold 55 8B EC itself (DP_play_VOC_
+            file's inline frame at +10)."""
+            k = bisect.bisect_right(t_starts, a)
+            n = min(size, hi - a, (t_starts[k] if k < len(t_starts) else hi) - a)
+            out = [n]
+            if head3 is not None and bytes(head3) == b"\x55\x8b\xec":
+                nxt = bytes(region[a - lo + 3:a - lo + n]).find(b"\x55\x8b\xec")
+                if nxt >= 0:
+                    out.append(nxt + 3)
+            return out
+
+        def score(a, n=size):
+            s = signatures(region[a - lo:a - lo + n], sorted(rel_layout.relocations([(a, a + n)]))) if n != size else at(a)
+            return s, 1.0 if s.loose == want else difflib.SequenceMatcher(None, want, s.loose, autojunk=False).ratio()
+
+        for e in dict.fromkeys(places):
+            if head3 is not None and len(head3) == 3:
+                for d in sorted(range(-FOUND_SHIFT_WIDE, FOUND_SHIFT_WIDE + 1), key=abs):
+                    a = e + d
+                    # the release's function may be a little shorter than 1.31's (1.00's Diplomacy_Choose_Other_
+                    # Wizard, 3 bytes): a place that opens right is compared up to the gap's end
+                    if not lo <= a <= hi - min(size, 8) or bytes(region[a - lo:a - lo + 3]) != bytes(head3):
+                        continue
+                    for n in extents(a):
+                        s, r = score(a, n)
+                        if r >= FOUND_SIMILARITY and (best is None or r > best[2]):
+                            best = (a, s, r, n)
+        # a reference function that opens with a frame (55 8B EC) is not taken at a place that does not, unless the
+        # code there is equal (1.00's Remove_Item: 0.80 at a place inside another routine)
+        framed = head3 is not None and bytes(head3) == b"\x55\x8b\xec"
+        if best is None:
+            for e in dict.fromkeys(places):
+                for d in sorted(range(-FOUND_SHIFT, FOUND_SHIFT + 1), key=abs):
+                    a = e + d
+                    if not lo <= a <= hi - size:
+                        continue
+                    s, r = score(a)
+                    if framed and r < 1.0:
+                        continue
+                    if best is None or r > best[2]:
+                        best = (a, s, r, size)
+                    if r == 1.0:
+                        break
+        if best is not None and best[2] >= FOUND_SIMILARITY:
+            found = best
+        if found is not None and found[2] < 1.0:                  # an equal place anywhere in the gap beats it
+            found_near = found
+            found = None
+        else:
+            found_near = None
         if found is None and size >= MIN_UNIQUE:                  # elsewhere in the gap: only when it is there once
             hits = []
             for a in range(lo, hi - size + 1):
@@ -269,21 +339,28 @@ def _search_gaps(R, rs, T, ts, code_r, pairs, taken, ref_layout: ExeLayout, rel_
                     continue
                 s = at(a)
                 if s.loose == want:
-                    hits.append((a, s, 1.0))
+                    hits.append((a, s, 1.0, size))
                     if len(hits) > 1:
                         break
             if len(hits) == 1:
                 found = hits[0]
         if found is None:
+            found = found_near
+        if found is None or (exact_only and found[2] < 1.0):
             continue
-        a, s, r = found
-        if any(f.start < a + size and a < f.end for j, f in enumerate(T) if j in taken):
+        a, s, r, n = found
+        if any(f.start < a + n and a < f.end for j, f in enumerate(T) if j in taken):
             continue                                              # would overlap a matched function
-        ida = bytearray(region[a - lo:a - lo + size])             # as IDA has them: relocated words + 0x1000
-        for p in rel_layout.relocations([(a, a + size)]):
+        ida = bytearray(region[a - lo:a - lo + n])                # as IDA has them: relocated words + 0x1000
+        for p in rel_layout.relocations([(a, a + n)]):
             if p + 1 < len(ida):
                 ida[p:p + 2] = ((int.from_bytes(ida[p:p + 2], "little") + 0x1000) & 0xFFFF).to_bytes(2, "little")
-        T.append(Function(a, a + size, f"sub_{a:X}", ((a, a + size, bytes(ida).hex().upper()),)))
+        same = [j for j, f in enumerate(T) if f.start == a and j not in taken]
+        if same:                                                  # IDA has a function there the pass left over
+            pairs[i] = (same[0], "found-in-gap", r)
+            taken.add(same[0])
+            continue
+        T.append(Function(a, a + n, f"sub_{a:X}", ((a, a + n, bytes(ida).hex().upper()),)))
         ts.append(s)
         pairs[i] = (len(T) - 1, "found-in-gap", r)
         taken.add(len(T) - 1)
