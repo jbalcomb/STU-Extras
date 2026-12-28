@@ -254,7 +254,8 @@ def named_idbs(ctx: Ctx, label: str, game: str, dumps: Dict[str, Path], base: in
             if row:
                 out.append(row)
         for r in ctx.by_key.values():
-            if r["game"] == game and r["exe"] == exe and r["status"] == "active" and r["routine"] not in seen:
+            if r["game"] == game and r["exe"] == exe and r["status"] == "active" and r["routine"] not in seen \
+                    and "@" not in r["routine"]:            # a release-only routine is not in the reference IDB
                 name, tier = ctx.rendered(r["routine"])
                 out.append({"routine": r["routine"], "finding": "missing", "target_name": "", "ledger_name": name,
                             "ledger_tier": tier, "detail": f"kind {r['kind']}", "where": f"{exe}.idb"})

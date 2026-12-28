@@ -9,7 +9,10 @@ by address (MoO1's paragraph-0 addresses moved up by 10000h), release IDBs throu
     linker's name, and the IDB keeps it;
   - a rename whose new name another function of the same IDB keeps (reported).
 
-The IDC renames in two passes (every function to a temporary name, then to its new name), so chains need no order.
+The IDC renames in two passes (every function to a temporary name, then to its new name), so chains need no order;
+a third pass names each overlay stub that IDA renamed along with its target (j_zz_ledger_apply_<ea>, which earlier
+runs left in the release IDBs) after the target's new name, and a database with such stubs is run even with no
+renames.
 It checks each function's start first; a current name other than the dump's is reported and renamed all the same
 (the IDB was renamed after its dump). IDA keeps no name with a dummy prefix (sub_ptr shows as sub_30AF8). The copy is made, renamed and
 saved by function_mesh/p6_apply.run_step; a dump of it is checked (every planned function carries its new name) and
@@ -213,15 +216,34 @@ static to_new(ea, old, new)
     return 1;
 }}
 
+// IDA renames a stub's j_<target> name with its target, so pass 1 leaves j_zz_ledger_apply_<ea> on the stubs and
+// pass 2 does not carry them on: give each its target's name now (also the ones earlier runs left)
+static stubs()
+{{
+    auto f, n, t, want, done;
+    done = 0;
+    for ( f = NextFunction(0); f != BADADDR; f = NextFunction(f) ) {{
+        n = GetTrueName(f);
+        if ( substr(n, 0, 18) != "j_zz_ledger_apply_" ) continue;
+        t = xtol(substr(n, 18, -1));
+        want = "j_" + GetTrueName(t);
+        if ( substr(want, 0, 18) == "j_zz_ledger_apply_" || want == "j_" ) {{ Message("stub-left,%a,%s\\n", f, n); continue; }}
+        if ( LocByName(want) != BADADDR ) {{ Message("stub-taken,%a,%s\\n", f, want); continue; }}
+        if ( MakeNameEx(f, want, SN_NOWARN) ) {{ Message("stub-renamed,%a,%s\\n", f, want); done = done + 1; }}
+    }}
+    return done;
+}}
+
 static main(void)
 {{
     auto ok, attempted;
-    auto ok1;
+    auto ok1, ok3;
     ok = 0; ok1 = 0; attempted = {len(rows)};
     Batch(1);
 {p1}
 {p2}
-    Message("{label}-summary,planned={len(rows)},temp=%d,renamed=%d\\n", ok1, ok);
+    ok3 = stubs();
+    Message("{label}-summary,planned={len(rows)},temp=%d,renamed=%d,stubs=%d\\n", ok1, ok, ok3);
     if ( !SaveBase("", 0) ) {{ Message("{label}-save-failed\\n"); Batch(0); Exit(2); }}
     Message("{label}-saved\\n");
     Batch(0);
@@ -277,10 +299,12 @@ def main(argv=None) -> int:
             rows, left, notes = plan(ctx, funcs, keys_of, render)
         skip = {int(a, 16) for a in args.skip}
         rows = [r for r in rows if r["ea"] not in skip]
-        print(f"{code}: {len(rows)} renames; left {dict(sorted(left.items()))}")
+        stale = sum(1 for f in funcs if f["name"].startswith("j_zz_ledger_apply_"))
+        print(f"{code}: {len(rows)} renames; left {dict(sorted(left.items()))}"
+              + (f"; {stale} stubs with an earlier run's temporary name" if stale else ""))
         for n in notes:
             print(f"  {code} {n}")
-        if not rows:
+        if not rows and not stale:
             continue
         label = f"{code.lower()}-names"
         work = OUT / f"{code}-{stamp}"

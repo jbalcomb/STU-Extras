@@ -285,8 +285,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if args.keep_work:
             print(f"kept  {denormalize_for_display(work_dir)}")
         else:
-            shutil.rmtree(work_dir)
-            print(f"removed {denormalize_for_display(work_dir)}")
+            # a killed IDA can hold the copy for a moment: wait for it, and keep the folder rather than fail the dump
+            for wait in (0, 1, 2, 4, 8):
+                time.sleep(wait)
+                try:
+                    shutil.rmtree(work_dir)
+                    print(f"removed {denormalize_for_display(work_dir)}")
+                    break
+                except PermissionError:
+                    continue
+            else:
+                print(f"kept  {denormalize_for_display(work_dir)} (still in use; delete it later)")
 
     return 0
 

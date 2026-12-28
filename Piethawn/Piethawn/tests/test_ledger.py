@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from function_mesh import ledger_build as L
@@ -62,6 +63,16 @@ class KeyTests(unittest.TestCase):
                 "MOO1.ORION.030000"]
         self.assertEqual(sorted(keys, key=L.order), ["MOO1.ORION.030000", "MOO1.STARMAP.010000",
                                                      "MOM.WIZARDS.020000", "MOM.MAGIC.010000", "MOO2.ORION2.010018"])
+
+    def test_release_only_routines_sort_after_the_reference_ones_by_release(self) -> None:
+        keys = ["MOM.COMBAT@IDA55_CMK.8004F474", "MOM.WIZARDS@IDA55_MOM100.042904", "MOM.MAGIC.010000",
+                "MOO1.VORTEX@IDA55_SL.0023D2", "MOO1.STARLORD@IDA55_SL.0023D2", "MOM.MAGIC@IDA55_MOMDEM.04A6A8",
+                "MOO1.STARMAP.010000"]
+        self.assertEqual(sorted(keys, key=L.order), [
+            "MOO1.STARMAP.010000", "MOO1.STARLORD@IDA55_SL.0023D2", "MOO1.VORTEX@IDA55_SL.0023D2",
+            "MOM.MAGIC.010000", "MOM.MAGIC@IDA55_MOMDEM.04A6A8", "MOM.WIZARDS@IDA55_MOM100.042904",
+            "MOM.COMBAT@IDA55_CMK.8004F474"])
+        self.assertEqual(L.split_key("MOM.COMBAT@IDA55_CMK.8004F474"), ("MOM", "COMBAT", "IDA55_CMK", 0x8004F474))
 
     def test_module_stem(self) -> None:
         self.assertEqual(L.module_stem("L:\\MOX\\AIBUILD.C"), "AIBUILD")
@@ -145,6 +156,43 @@ class CheckTests(unittest.TestCase):
                       "date": "2026-12-15"} for k in ("MOM.WIZARDS.010000", "MOM.WIZARDS.010010")]
             self.ledger(d, [], names)
             self.assertEqual(C.main(["--ledger", t]), 1)
+
+    def test_release_only_routine_needs_its_reference_row(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            self.ledger(d, [], [])
+            k = "MOM.COMBAT@IDA55_CMK.8004F474"
+            rows = L.read_tsv(d / "routines.tsv") + [{"routine": k, "game": "MOM", "exe": "COMBAT",
+                                                      "ref_addr": "8004F474", "kind": "port", "status": "active"}]
+            self.write(d, "routines.tsv", L.ROUTINE_COLS, rows)
+            self.assertEqual(C.main(["--ledger", t]), 1)
+            self.write(d, "releases.tsv", L.RELEASE_COLS, [{"routine": k, "release": "IDA55_CMK", "exe": "COMBAT",
+                                                            "addr": "8004F474", "how": "reference", "code": "same"}])
+            self.assertEqual(C.main(["--ledger", t]), 0)
+
+    def test_port_kind_only_on_civizard_release_only_routines(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            self.ledger(d, [], [])
+            rows = L.read_tsv(d / "routines.tsv")
+            rows[0]["kind"] = "port"
+            self.write(d, "routines.tsv", L.ROUTINE_COLS, rows)
+            self.assertEqual(C.main(["--ledger", t]), 1)
+
+    def test_one_name_twice_in_one_release_idb_is_a_warning_except_the_demos_magic_copy(self) -> None:
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            names = [{"routine": k, "name": "Foo", "tier": "3", "source": "SimTex_Styles", "reason": "why",
+                      "date": "2026-12-15"} for k in ("MOM.WIZARDS.010000", "MOM.MAGIC.010000")]
+            self.ledger(d, [], names)
+            for rel, want in (("IDA55_MOMDEM", 0), ("IDA55_MOM100", 1)):
+                self.write(d, "releases.tsv", L.RELEASE_COLS, [
+                    {"routine": k, "release": rel, "exe": "MAGIC", "addr": a, "how": "x", "code": "same"}
+                    for k, a in (("MOM.WIZARDS.010000", "014322"), ("MOM.MAGIC.010000", "073C6C"))])
+                with unittest.mock.patch("builtins.print") as out:
+                    self.assertEqual(C.main(["--ledger", t]), 0)
+                said = " ".join(str(c.args[0]) for c in out.call_args_list if c.args)
+                self.assertEqual("one name on 2 routines of" in said, bool(want), rel)
 
     def test_tier_3_without_reason_is_an_error(self) -> None:
         with tempfile.TemporaryDirectory() as t:

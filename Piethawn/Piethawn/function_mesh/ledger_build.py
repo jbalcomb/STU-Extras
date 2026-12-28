@@ -6,7 +6,12 @@
 
 Schema: C:\\STU\\devel\\STU-Extras\\SimTex_Styles\\ledger\\README.md. Writes into that folder:
   routines.tsv   one row per routine of the reference databases (MoM official 1.31 WIZARDS and MAGIC, MoO1 official
-                 1.3 ORION and STARMAP, MoO2 1.31 ORION2 (P6)).
+                 1.3 ORION and STARMAP, MoO2 1.31 ORION2 (P6)), and the release-only routines
+                 (<GAME>.<EXE>@<release>.<addr>, out/release-maps/release-routines.tsv, run_release_routines.py: SimTex_Styles'
+                 tier-3 review of the functions no reference routine holds, Civizard's Psy-Q and Star Lords' Microsoft C
+                 run-time code); their copies and placements release-copies.tsv, their STARLORD/VORTEX same pairs
+                 release-pairs.tsv, the Psy-Q / Microsoft C names release-tier1.tsv; SimTex_Styles' names
+                 release-tier3.tsv, seeded once with --seed-tier3.
   releases.tsv   where each routine is in each release: MoM from out/release-maps (Part D) and the demo map, Star Lords
                  from IDA55_SL/<EXE>.moo1-map.tsv (run_starlords_map.py), Civizard from IDA55_CMK/WIZARDS.mom-map.tsv
                  (the Civizard repo's pairs, run_civizard_map.py) and <overlay>.mom-map.tsv (run_civizard_overlay_map.py) and the accepted
@@ -71,7 +76,21 @@ DASM = Path("J:/STU_DASM")
 TODAY = date.today().isoformat()
 
 GAMES = ("MOO1", "MOM", "MOO2")
-EXES = ("ORION", "STARMAP", "WIZARDS", "MAGIC", "ITEMMAKE", "ORION2")
+EXES = ("ORION", "STARMAP", "WIZARDS", "MAGIC", "ITEMMAKE", "ORION2", "STARLORD", "VORTEX")
+# every release, oldest first per game: the order of release-only routines (<GAME>.<EXE>@<release>.<addr>)
+RELEASES_IN_ORDER = ("IDA55_SL", "IDA55_MOO1_1993-09-10", "IDA55_MOO1_1993-09-27", "IDA55_MOO1_1993-10-08",
+                     "IDA55_MOO1120", "IDA55_MOO1130_official",
+                     "IDA55_MOMDEM", "IDA55_MOM100", "IDA55_MOM101", "IDA55_MOM110", "IDA55_MOM120", "IDA55_MOM130",
+                     "IDA55_MOM131", "IDA55_CMK", "IDA55_MOM140n", "IDA55_MOM15000", "IDA55_MOM15100",
+                     "IDA55_MOM15203", "IDA55_MOM16000",
+                     "IDA55_MOO2110", "IDA55_MOO2120", "IDA55_MOO2130", "IDA55_MOO2131", "IDA55_MOO2131D")
+# release-only routines (run_release_routines.py): the routines and their rows in other releases
+RELEASE_ROUTINES = ROOT / "out/release-maps/release-routines.tsv"
+RELEASE_COPIES = ROOT / "out/release-maps/release-copies.tsv"
+RELEASE_PAIRS = ROOT / "out/release-maps/release-pairs.tsv"
+RELEASE_TIER1 = ROOT / "out/release-maps/release-tier1.tsv"
+# release-map rows a SimTex_Styles pair review withdrew (routine, release, exe, addr): left out of releases.tsv
+RELEASE_WITHDRAWN = ROOT / "out/release-maps/release-withdrawn.tsv"
 
 # reference databases: (game, exe) -> functions export, EXE file, mesh binary code
 REF = {
@@ -113,10 +132,19 @@ def rkey(game: str, exe: str, addr: int) -> str:
     return f"{game}.{exe}.{h6(addr)}"
 
 
-def order(key: str) -> Tuple:
-    """Sort order of a routine key: game, EXE, address."""
+def split_key(key: str) -> Tuple[str, str, str, int]:
+    """game, EXE, release ("" for a reference routine), address of a routine key."""
     g, e, a = key.split(".")
-    return GAMES.index(g), EXES.index(e), int(a, 16)
+    e, _, rel = e.partition("@")
+    return g, e, rel, int(a, 16)
+
+
+def order(key: str) -> Tuple:
+    """Sort order of a routine key: game, then the reference routines (EXE, address), then the release-only ones
+    (release, EXE, address). An EXE outside EXES (a Civizard overlay) sorts after them, by name."""
+    g, e, rel, a = split_key(key)
+    return (GAMES.index(g), RELEASES_IN_ORDER.index(rel) + 1 if rel else 0,
+            (EXES.index(e), "") if e in EXES else (len(EXES), e), a)
 
 
 def read_tsv(path: Path) -> List[Dict[str, str]]:
@@ -161,10 +189,11 @@ def module_stem(path: str) -> str:
 
 def library_static_sources(names: List[Dict]) -> Dict[str, set]:
     """Tier 1 name of a 16-bit routine -> the "<LIB> <module>" sources it comes from. A name more than one module
-    defines (FARHEAP's and NEARHEAP's static FreeLastBlock) renders <name>__<module>."""
+    defines (FARHEAP's and NEARHEAP's static FreeLastBlock) renders <name>__<module>. Release-only routines (Civizard's
+    Psy-Q code) are another toolchain's: left out."""
     out: Dict[str, set] = defaultdict(set)
     for n in names:
-        if n["tier"] == "1" and not n["routine"].startswith("MOO2."):
+        if n["tier"] == "1" and not n["routine"].startswith("MOO2.") and "@" not in n["routine"]:
             out[n["name"]].add(n["source"])
     return out
 
@@ -176,7 +205,7 @@ def render_name(n: Dict, by_key: Dict[str, Dict], moo2_count: Counter, lib_sourc
     if n["routine"].startswith("MOO2."):
         if moo2_count[name] > 1:
             name += "__" + module_stem(by_key[n["routine"]]["moo2_module"])
-    elif n["tier"] == "1" and len(lib_sources.get(name, ())) > 1:
+    elif n["tier"] == "1" and "@" not in n["routine"] and len(lib_sources.get(name, ())) > 1:
         name += "__" + n["source"].split(" ")[-1].upper()
     return name
 
@@ -439,7 +468,8 @@ def symbol_start_plan(starts: List[int], ends: Dict[int, int], symbols: Dict[int
 # --------------------------------------------------------------------------- routines.tsv
 
 def library_rows(refs) -> Dict[str, Dict]:
-    """Tier 1 names by routine key: MoM library-names, MoO1 lib-match, MoO2 Watcom runtime modules."""
+    """Tier 1 names by routine key: MoM library-names, MoO1 lib-match, MoO2 Watcom runtime modules, Civizard's
+    Psy-Q SDK names."""
     out: Dict[str, Dict] = {}
     for exe in ("WIZARDS", "MAGIC"):
         for r in read_tsv(ROOT / f"in/library-names/{exe}.library-names.tsv"):
@@ -472,6 +502,9 @@ def library_rows(refs) -> Dict[str, Dict]:
             for name, off in pubs:
                 if a + off in ref.fns:
                     out[rkey(game, exe, a + off)] = {"name": name, "source": where}
+    # release-only library routines: Civizard's Psy-Q SDK code (run_release_routines.py)
+    for r in read_tsv(RELEASE_TIER1):
+        out[r["routine"]] = {"name": r["name"], "source": r["source"]}
     return out
 
 
@@ -693,6 +726,11 @@ def build_routines(refs, lib, sym2) -> List[Dict]:
                 if game == "MOM" and not row["remom_id"]:
                     row["remom_id"] = rids_mk.get(mk, "")
             rows.append(row)
+    # release-only routines: keyed in the oldest release that holds them (README Keys), from that release's IDB
+    for r in read_tsv(RELEASE_ROUTINES):
+        rows.append({"routine": r["routine"], "game": r["game"], "exe": r["exe"], "ref_addr": r["addr"],
+                     "ref_end": r["end"], "segment": r["segment"], "file_offset": "", "kind": r["kind"],
+                     "status": "active", "note": r["note"]})
     rows.sort(key=lambda r: order(r["routine"]))
     return rows
 
@@ -743,11 +781,15 @@ def demo_map(refs) -> List[Dict[str, str]]:
 
 def build_releases(refs) -> List[Dict]:
     """releases.tsv rows."""
-    known = {ref.key(a) for ref in refs.values() for a in ref.fns}
+    release_only = read_tsv(RELEASE_ROUTINES)
+    known = {ref.key(a) for ref in refs.values() for a in ref.fns} | {r["routine"] for r in release_only}
+    withdrawn = {(r["routine"], r["release"], r["exe"], r["addr"]) for r in read_tsv(RELEASE_WITHDRAWN)}
     rows = []
+    taken = set()    # a later map that fills what an earlier one left can repeat a row the earlier one now has
 
     def add(routine, release, exe, addr, how, code, sim=""):
-        if routine in known:
+        if routine in known and (routine, release, exe, addr) not in withdrawn and (routine, release, exe, addr) not in taken:
+            taken.add((routine, release, exe, addr))
             rows.append({"routine": routine, "release": release, "exe": exe, "addr": addr, "how": how,
                          "code": code, "similarity": sim})
 
@@ -836,6 +878,12 @@ def build_releases(refs) -> List[Dict]:
     # the description cross-match's pairs SimTex_Styles accepted (run_cmk_xmatch_map.py)
     for r in read_tsv(RELEASE_MAPS / "IDA55_CMK.xmatch-map.tsv"):
         add(r["routine"], "IDA55_CMK", r["exe"], r["address"], r["how"], r["code"], r["similarity"])
+    # release-only routines: the reference-style row in their own release, then their copies in other releases and
+    # the placements of reference routines from SimTex_Styles' tier-3 review (run_release_routines.py)
+    for r in release_only:
+        add(r["routine"], r["release"], r["exe"], r["addr"], "reference", "same")
+    for r in read_tsv(RELEASE_COPIES):
+        add(r["routine"], r["release"], r["exe"], r["addr"], r["how"], r["code"], r["similarity"])
     # MoO2: each version's own symbols, by (symbol, module, ordinal)
     ref2 = refs[("MOO2", "ORION2")]
     sym2 = moo2_symbols()
@@ -1197,6 +1245,12 @@ def build_pairs(refs, sym2, lib_keys, old: List[Dict], log: List[str]) -> List[D
         P.add(x, y, "same", "accepted", source, evidence, "rule")
     ref2 = refs[("MOO2", "ORION2")]
     by_sym, by_name = moo2_by_symbol(sym2), moo2_by_name(sym2)
+
+    # 0. a release-only routine in two EXEs of one release (Star Lords' STARLORD and VORTEX) is two routines joined
+    # by a same pair, as SimTex_Styles' tier-3 review gave them (run_release_routines.py): reviewed rows
+    for r in read_tsv(RELEASE_PAIRS):
+        if not P.get(r["a"], r["b"]):
+            P.add(r["a"], r["b"], r["kind"], r["status"], r["source"], r["evidence"], r["reviewer"], r["date"])
 
     # 1. same pairs by code: WIZARDS/MAGIC, ORION/STARMAP, MoO1/MoM
     omm = omm_pairs()

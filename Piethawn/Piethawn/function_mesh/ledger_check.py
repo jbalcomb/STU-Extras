@@ -4,9 +4,11 @@
 
 Errors (exit 1): format (header, column count, sort order, duplicate key), rows naming an unknown or withdrawn
 routine, bad pairs (order, kind, status, reviewer), a group with two routines in one EXE, two names of one tier in a
-group, a tier 3 row without a reason, one rendered name on two routines of one EXE.
+group, a tier 3 row without a reason, one rendered name on two routines of one EXE, a kind other than code / port /
+library / stub (port only on Civizard's release-only routines), a release-only routine (<GAME>.<EXE>@<release>.<addr>)
+with no reference row in its release.
 Warnings: a tier 3 row in a group that has a tier 1-2 name, a proposed pair older than 30 days, a MoM routine with no
-remom_id.
+remom_id, one rendered name on two routines that one release IDB holds.
 Also prints the resolved-name counts: routines named by tier, and routines with no ledger name (SimTex_Styles' work
 list).
 """
@@ -127,6 +129,9 @@ def main(argv=None) -> int:
 
     by_key = {r["routine"]: r for r in routines}
     active = {k for k, r in by_key.items() if r["status"] == "active"}
+    rel_of = defaultdict(list)
+    for r in releases:
+        rel_of[r["routine"]].append(r)
 
     def known(where, k):
         if k not in by_key:
@@ -134,6 +139,14 @@ def main(argv=None) -> int:
         elif k not in active:
             E.append(f"{where}: withdrawn routine {k}")
 
+    for r in routines:
+        if r["kind"] not in ("code", "port", "library", "stub"):
+            E.append(f"routines.tsv: kind {r['kind']!r}: {r['routine']}")
+        elif r["kind"] == "port" and "@IDA55_CMK." not in r["routine"]:
+            E.append(f"routines.tsv: kind port outside Civizard's release-only routines: {r['routine']}")
+        if "@" in r["routine"] and not any(x["routine"] == r["routine"] and x["how"] == "reference"
+                                           for x in rel_of.get(r["routine"], [])):
+            E.append(f"routines.tsv: release-only routine with no reference row in its release: {r['routine']}")
     for r in releases:
         known("releases.tsv", r["routine"])
     for p in pairs:
@@ -183,6 +196,7 @@ def main(argv=None) -> int:
     # <name>__<module> for a library static several library modules define (render_name)
     moo2_count = Counter(n["name"] for n in names if n["tier"] in ("1", "2") and n["routine"].startswith("MOO2."))
     lib_sources = library_static_sources(names)
+    # a release-only routine's EXE is its key's (WIZARDS@IDA55_CMK): it shares no IDB with the reference WIZARDS
     rendered = defaultdict(list)
     for r in routines:
         if r["game"] == "MOO2" or r["status"] != "active":
@@ -190,31 +204,56 @@ def main(argv=None) -> int:
         n = best.get(G.find(r["routine"]))
         if not n:
             continue
-        rendered[(r["exe"], render_name(n, by_key, moo2_count, lib_sources))].append(r["routine"])
+        rendered[(r["routine"].split(".")[1], render_name(n, by_key, moo2_count, lib_sources))].append(r["routine"])
     for (exe, name), ks in rendered.items():
         if len(ks) > 1:
             E.append(f"one name on {len(ks)} routines of {exe}: {name}: " + " ".join(ks))
+    # and per release IDB: the reference routines and the release-only ones the release holds (a warning: the apply
+    # step leaves both functions unrenamed)
+    in_idb = defaultdict(set)
+    for r in releases:
+        k = r["routine"]
+        if k not in by_key or by_key[k]["game"] == "MOO2" or by_key[k]["status"] != "active":
+            continue
+        n = best.get(G.find(k))
+        if n:
+            # the demo holds both 1.31 programs' code: the apply step writes the MAGIC copy of a WIZARDS name with
+            # a 2 (ledger_drift Ctx.demo_rendered, Toggle_Pages_Effect2)
+            two = "2" if r["release"] == "IDA55_MOMDEM" and k.split(".")[1] == "MAGIC" else ""
+            in_idb[(r["release"], r["exe"], render_name(n, by_key, moo2_count, lib_sources), two)].add(k)
+    for (rel, exe, name, two), ks in list(in_idb.items()):
+        if two and (rel, exe, name, "") in in_idb:
+            in_idb.pop((rel, exe, name, two))
+    in_idb = {(rel, exe, name): ks for (rel, exe, name, _two), ks in in_idb.items()}
+    for (rel, exe, name), ks in in_idb.items():
+        if len(ks) > 1:
+            W.append(f"one name on {len(ks)} routines of {rel} {exe}: {name}: " + " ".join(sorted(ks, key=order)))
     # ReMoM compiles one C function per group: a MoM routine is reachable if any MoM routine of its group has an id
     has_id = {G.find(r["routine"]) for r in routines if r["game"] == "MOM" and r["remom_id"]}
     for r in routines:
-        if r["game"] == "MOM" and r["kind"] == "code" and G.find(r["routine"]) not in has_id:
+        if r["game"] == "MOM" and r["kind"] == "code" and "@" not in r["routine"] and \
+                G.find(r["routine"]) not in has_id:
             W.append(f"MoM routine with no remom_id in its group: {r['routine']}")
 
     # summary
     # "no name" counts SimTex code only; unnamed library code and the overlay stubs (named after their target by the
     # apply step) are counted apart
+    # release-only routines are counted per release (STARLORD@IDA55_SL), port code with SimTex's
     named = Counter()
     unnamed = Counter()
     for r in routines:
+        where = r["routine"].split(".")[1]
         n = best.get(G.find(r["routine"]))
         if r["kind"] == "stub":
-            named[(r["exe"], "stub")] += 1
+            named[(where, "stub")] += 1
         elif n:
-            named[(r["exe"], n["tier"])] += 1
+            named[(where, n["tier"])] += 1
         else:
-            unnamed[(r["exe"], r["kind"])] += 1
-    for exe in ("ORION", "STARMAP", "WIZARDS", "MAGIC", "ORION2"):
-        tot = sum(1 for r in routines if r["exe"] == exe)
+            unnamed[(where, "code" if r["kind"] == "port" else r["kind"])] += 1
+    rel_exes = sorted({r["routine"].split(".")[1] for r in routines if "@" in r["routine"]},
+                      key=lambda e: next(order(r["routine"]) for r in routines if r["routine"].split(".")[1] == e))
+    for exe in ["ORION", "STARMAP", "WIZARDS", "MAGIC", "ORION2"] + rel_exes:
+        tot = sum(1 for r in routines if r["routine"].split(".")[1] == exe)
         print(f"{exe:8s} {tot:5d} routines: tier 1 {named[(exe, '1')]:5d}  tier 2 {named[(exe, '2')]:5d}  "
               f"tier 3 {named[(exe, '3')]:5d}  no name {unnamed[(exe, 'code')]:5d}  "
               f"library no name {unnamed[(exe, 'library')]:4d}  stubs {named[(exe, 'stub')]:5d}")
