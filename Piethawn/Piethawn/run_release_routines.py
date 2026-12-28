@@ -23,7 +23,13 @@ Rules (ledger README, Keys; SimTex_Styles 2026-12-27):
   code same (identical bytes) or changed (with the byte similarity; Civizard: read, MIPS against x86). A copy in a
   second EXE of the oldest release (STARLORD and VORTEX) is a routine of its own, joined to the first by an accepted
   same pair (reviewer SimTex_Styles, source "tier-3 review"); the tier 3 name sits on the first only.
-- kind: port for Civizard rows whose reason starts "port", code otherwise; library for decision library (no name).
+- kind: port for Civizard rows whose reason starts "port", patch for the community patches' rows (1.40n-1.60), code
+  otherwise; library for decision library (no name).
+- The community patches (rel-04, SimTex_Styles and Jim 2026-12-28): a hold "placement: the patch's rewrite of X (<key>)"
+  is an accepted placement, a releases row on <key> with code rewritten; a row "same as <release> <addr>" takes that
+  row's decision; the patch's code copied into later patch releases (rel-04.later-copies.tsv) does too. A release-map
+  row at a function the boundary fix deleted (patch-function-fix.tsv, run_patch_function_fix.py), or at an address
+  the review gives to another routine, is withdrawn.
   A hold is a routine with no name yet (SimTex_Styles' work list), except a placement hold: that becomes a releases
   row on the reference routine once placements.review.tsv accepts it. decision none: no routine.
 - A placement is refused when the routine already has a row in that release's same EXE, its accepted same-pair
@@ -32,7 +38,9 @@ Rules (ledger README, Keys; SimTex_Styles 2026-12-27):
 - The library tables add library routines with their tier 1 names; an address the review already holds keeps the
   review's routine, and takes the table's name only when the review said library (the Ad Lib driver).
 - An overlay stub (5-byte jmp far in a stubNNN segment) no releases row places is a stub routine of its release when
-  the function it jumps to is placed there.
+  the function it jumps to is placed there; a stub follows its jump (Jim, 2026-12-28): a placed stub whose jump
+  reaches another routine is withdrawn, and the same slot jumping to the same routine in a later release is a row on
+  the earlier release's stub.
 
 Writes out/release-maps/release-routines.tsv (routine, game, exe, release, addr, end, segment, kind, note),
 release-copies.tsv (routine, release, exe, addr, how, code, similarity), release-pairs.tsv (pairs.tsv columns) and
@@ -63,13 +71,25 @@ PLACEMENTS = T3 / "placements.review.tsv"
 ENTRY = re.compile(r"the key belongs on the real entry ([0-9A-F]{6,8})")
 PAIR_MOVES = T3 / "pair-moves.review.tsv"           # release-map rows SimTex_Styles' pair review withdrew
 PSYQ = HERE / "in" / "library-names" / "IDA55_CMK.WIZARDS.psyq-names.tsv"
-# the Borland releases whose overlay stubs can jump to code the reference has not (community patches excluded)
-STUB_RELEASES = ("IDA55_MOMDEM", "IDA55_MOM100", "IDA55_MOM101", "IDA55_MOM110", "IDA55_MOM120", "IDA55_MOM130",
-                 "IDA55_MOO1_1993-09-10", "IDA55_MOO1_1993-09-27", "IDA55_MOO1_1993-10-08", "IDA55_MOO1120")
+# the community patches (Insecticide 1.40n and the patches after it): their own code is kind patch
+PATCH_RELEASES = ("IDA55_MOM140n", "IDA55_MOM15000", "IDA55_MOM15100", "IDA55_MOM15203", "IDA55_MOM16000")
+# the Borland releases whose overlay stubs can jump to code the reference has not
+STUB_RELEASES = ("IDA55_MOO1_1993-09-10", "IDA55_MOO1_1993-09-27", "IDA55_MOO1_1993-10-08", "IDA55_MOO1120",
+                 "IDA55_MOMDEM", "IDA55_MOM100", "IDA55_MOM101", "IDA55_MOM110", "IDA55_MOM120", "IDA55_MOM130") + \
+    PATCH_RELEASES
+# the patch IDBs' function boundaries over rewritten code (run_patch_function_fix.py): a release-map row at a function
+# the fix deleted is withdrawn
+PATCH_FIX = OUT / "patch-function-fix.tsv"
+# a patch's code copied unchanged into a later patch release (release, exe, address, of_release, of_address,
+# similarity): the row takes the decision SimTex_Styles gave the code it copies
+LATER_COPIES = T3 / "rel-04.later-copies.tsv"
+SAME_AS = re.compile(r"^(?:placement: )?same as (IDA55_\w+) (?:(WIZARDS|MAGIC) )?([0-9A-F]{6})\b")
+REWRITE_OF = re.compile(r"^placement: the patch's rewrite of \w+ \((MOM\.\w+\.[0-9A-F]{6})\)")
 OWN_HOW = ("review", "stub-jump")           # releases rows this script writes (release-copies.tsv)
 PSYQ_RESULTS = HERE / "out" / "civizard-psyq" / "results.tsv"
 ROUTINE_COLS = ["routine", "game", "exe", "release", "addr", "end", "segment", "kind", "note"]
 DAY = "2026-12-27"   # the date of SimTex_Styles' answers
+DAY_PATCH = "2026-12-28"   # the date of its answers on the community patches (rel-04)
 
 
 def read(path: Path):
@@ -117,11 +137,104 @@ def compare(a, b) -> tuple:
     return "changed", f"{SequenceMatcher(None, x, y, autojunk=False).ratio():.2f}"
 
 
+def patch_rows(rows, log):
+    """The community patches' answers (rel-04), with their later copies (LATER_COPIES): (rows, placements). A row
+    "same as <release> [<EXE>] <addr>" takes that row's decision; a stub row is left to the overlay stub step (a stub
+    follows its jump); a hold "placement: the patch's rewrite of X (<key>)" is an accepted placement on <key>
+    (SimTex_Styles 2026-12-28: every placement of the batch accepted)."""
+    by = {(r["release"], r["exe"], r["address"].upper()): r for r in rows}
+    extra = []
+    for c in read(LATER_COPIES):
+        src = by.get((c["of_release"], c["exe"], c["of_address"].upper()))
+        if src is None:
+            log.append(f"later copy of nothing: {c['release']} {c['exe']} {c['address']}")
+            continue
+        extra.append(dict(src, release=c["release"], address=c["address"],
+                          reason=f"same as {c['of_release']} {c['exe']} {c['of_address']} "
+                                 f"(similarity {c['similarity']})"))
+    rows = rows + extra
+    by.update({(r["release"], r["exe"], r["address"].upper()): r for r in extra})
+
+    def resolve(r, depth=0):
+        m = SAME_AS.match(r["reason"]) if r["decision"] == "hold" else None
+        if m and depth < 5:
+            ref = by.get((m.group(1), m.group(2) or r["exe"], m.group(3)))
+            if ref is not None:
+                return resolve(ref, depth + 1)
+        return r
+
+    out, place, copy_of = [], {}, {}
+    for r in rows:
+        if r["release"] not in PATCH_RELEASES:
+            out.append(r)
+            continue
+        f = fn(r["release"], r["exe"], int(r["address"], 16))
+        if f is not None and f["segment"].startswith("stub"):
+            log.append(f"patch stub row left to the stub step: {r['release']} {r['exe']} {r['address']} "
+                       f"{r['decision']} {r['name']}")
+            continue
+        src = resolve(r)
+        if src is not r and src["decision"] == "name":
+            r = dict(r, decision="name", name=src["name"], reason=r["reason"])
+        elif src is not r and src["decision"] == "hold":
+            # a copy of a function with no name yet: a releases row on the routine the earlier one becomes
+            copy_of[(r["release"], r["exe"], r["address"].upper())] = (src["release"], src["exe"],
+                                                                         src["address"].upper())
+        m = REWRITE_OF.match(src["reason"]) if src["decision"] == "hold" else None
+        if m:
+            k = (r["release"], r["exe"], r["address"].upper())
+            place[k] = {"release": r["release"], "exe": r["exe"], "address": r["address"], "routine": m.group(1),
+                        "target": "", "decision": "accept", "similarity": "",
+                        "note": f"SimTex_Styles {DAY_PATCH} (rel-04): {r['reason']}"}
+        out.append(r)
+    return out, place, copy_of
+
+
+def patch_fix_moves(rows, place, log):
+    """Release-map rows of the patch releases that the boundary fix (PATCH_FIX) or the review takes away: a row at a
+    function the fix deleted or inside one it made, or at an address SimTex_Styles' review gives to another routine. Rows this withdrew
+    before are checked again (the release maps give them on every build)."""
+    spec = read(PATCH_FIX)
+    made = {(r["release"], r["exe"], r["start"]) for r in spec if r["action"] in ("make", "make-auto")}
+    deleted = {(r["release"], r["exe"], r["start"]): r["note"] for r in spec
+               if r["action"] == "delete" and (r["release"], r["exe"], r["start"]) not in made}
+    review_at = {(r["release"], r["exe"], r["address"].upper()): r["name"] for r in rows
+                 if r["release"] in PATCH_RELEASES and r["decision"] == "name"}
+    review_at.update({k: p["routine"] for k, p in place.items()
+                      if p["release"] in PATCH_RELEASES and p["decision"] == "accept"})
+    ledger = [r for r in read(LEDGER / "releases.tsv") if r["how"] not in OWN_HOW]
+    seen = {(r["routine"], r["release"], r["exe"], r["addr"]) for r in ledger}
+    for m in read(OUT / "release-withdrawn.tsv"):
+        if m["note"].startswith("patch fix") and (m["routine"], m["release"], m["exe"], m["addr"]) not in seen:
+            ledger.append({"routine": m["routine"], "release": m["release"], "exe": m["exe"], "addr": m["addr"]})
+    out = []
+    for r in ledger:
+        if r["release"] not in PATCH_RELEASES or "@" in r["routine"]:
+            continue                               # a release-only routine is this script's own
+        k = (r["release"], r["exe"], r["addr"].upper())
+        a = int(r["addr"], 16)
+        inside = next((m for m in spec if m["action"] == "make" and (m["release"], m["exe"]) == k[:2]
+                       and int(m["start"], 16) < a < int(m["end"], 16)), None)
+        if k in deleted:
+            note = f"patch fix: no function at {r['addr']} after the boundary fix ({deleted[k]})"
+        elif inside:
+            note = f"patch fix: {r['addr']} is inside the function at {inside['start']} ({inside['note']})"
+        elif k in review_at and review_at[k] != r["routine"]:
+            note = f"patch fix: SimTex_Styles' review puts {review_at[k]} at {r['addr']}"
+        else:
+            continue
+        out.append({"routine": r["routine"], "release": r["release"], "exe": r["exe"], "addr": r["addr"],
+                    "note": note})
+    log.append(f"patch fix: {len(out)} release-map rows withdrawn")
+    return out
+
+
 def main() -> int:
     rows = []
     for path in sorted(T3.glob("*.SimTex_Styles-names.tsv")):
         rows += read(path)
     log = []
+    rows, patch_place, copy_of = patch_rows(rows, log)
     rank = lambda r: (RELEASES_IN_ORDER.index(r["release"]), r["exe"] != "STARLORD", r["exe"], int(r["address"], 16))
 
     routines, copies, pairs, tier3 = [], [], [], []
@@ -145,6 +258,8 @@ def main() -> int:
         return key
 
     def kind_of(r):
+        if r["release"] in PATCH_RELEASES:
+            return "patch"
         return "port" if r["release"] == "IDA55_CMK" and r["reason"].lower().startswith("port") else "code"
 
     # named: one routine per (game, name)
@@ -169,7 +284,8 @@ def main() -> int:
                     pairs.append({"a": a0, "b": k, "kind": "same", "status": "accepted", "source": "tier-3 review",
                                   "evidence": f"one name in SimTex_Styles' tier-3 review ({name}); bytes {code}"
                                               + (f" {sim}" if sim else ""),
-                                  "reviewer": "SimTex_Styles", "date": DAY})
+                                  "reviewer": "SimTex_Styles",
+                                  "date": DAY_PATCH if first["release"] in PATCH_RELEASES else DAY})
                 head[r["exe"]] = k
             else:
                 if not head:
@@ -185,12 +301,14 @@ def main() -> int:
         if head:
             k0 = list(head.values())[0]
             tier3.append({"routine": k0, "name": name, "tier": "3", "source": "SimTex_Styles",
-                          "reason": first["reason"], "date": DAY})
+                          "reason": first["reason"], "date": DAY_PATCH if first["release"] in PATCH_RELEASES else DAY})
         if len(kinds) > 1:
             log.append(f"port and code rows under one name: {name} ({', '.join(sorted(kinds))}); kind code")
 
     # library and holds: a routine with no name; placement holds wait for placements.review.tsv
     place = {(p["release"], p["exe"], p["address"].upper()): p for p in read(PLACEMENTS)}
+    for k, p in patch_place.items():
+        place.setdefault(k, p)
     PLACE = re.compile(r"placement|place as its counterpart|a placement|demo copy of|compare before naming")
     NOT_PLACE = re.compile(r"not a placement|placement only if|placement or a new name is still open")  # as place.py
     for r in sorted(rows, key=rank):
@@ -211,7 +329,8 @@ def main() -> int:
     at_map = set()                                 # (release, EXE, routine, address) the ledger already has
     have_exe = defaultdict(set)                    # (release, EXE) -> routines with a row there
     moves = read(PAIR_MOVES) if PAIR_MOVES.is_file() else []
-    gone = {(m["routine"], m["release"], m["exe"], m["addr"]) for m in moves}
+    fix_moves = patch_fix_moves(rows, place, log)
+    gone = {(m["routine"], m["release"], m["exe"], m["addr"]) for m in moves + fix_moves}
     for r in read(LEDGER / "releases.tsv"):
         if (r["routine"], r["release"], r["exe"], r["addr"]) in gone or r["how"] in OWN_HOW:
             continue                                # OWN_HOW: this script's rows from its last run, made again below
@@ -266,6 +385,8 @@ def main() -> int:
             g, e, a = rt.split(".")
             ref_rel = "IDA55_MOO1130_official" if g == "MOO1" else "IDA55_MOM131"
             code, sim = compare(fn(rel, p["exe"], int(p["address"], 16)), fn(ref_rel, e, int(a, 16)))
+            if rel in PATCH_RELEASES and code == "changed":
+                code = "rewritten"                  # the patch's rewrite in place of the 1.31 routine
         copies.append({"routine": rt, "release": rel, "exe": p["exe"],
                        "addr": f"{int(p['address'], 16):0{width(rel)}X}", "how": "review",
                        "code": code or "read", "similarity": sim})
@@ -276,6 +397,18 @@ def main() -> int:
         if (m["release"], m["exe"], m["addr"].upper()) not in placed_at:
             new_routine({"release": m["release"], "exe": m["exe"], "address": m["addr"]}, "code",
                         f"pair review: not {m['routine']}; held")
+
+    # a patch's held code copied into a later patch release: a releases row on the earlier release's routine
+    made = {(r["release"], r["exe"], r["addr"]): r for r in routines}
+    for (rel, exe, a), (srel, sexe, sa) in sorted(copy_of.items()):
+        r, src = made.get((rel, exe, a)), made.get((srel, sexe, sa))
+        if r is None or src is None:
+            continue
+        routines.remove(r)
+        code, sim = compare(fn(rel, exe, int(a, 16)), fn(srel, sexe, int(sa, 16)))
+        copies.append({"routine": src["routine"], "release": rel, "exe": exe, "addr": a, "how": "review",
+                       "code": code, "similarity": sim})
+        log.append(f"held copy: {rel} {exe} {a} -> {src['routine']}")
 
     # Civizard's Psy-Q SDK code (run_civizard_psyq_names.py): library routines with the SDK's name at tier 1; a name
     # the database holds twice carries the object's stem, as run_civizard_psyq_apply.py wrote it (its results.tsv)
@@ -333,6 +466,7 @@ def main() -> int:
                    if r["kind"] == "stub" and (m := re.match(r"stub of (\S+)", r["note"]))}
     ref_stub = {t: k for k, t in stub_target.items() if "@" not in k}
     old_release_stubs = {k for k in stub_target if "@" in k}     # this run makes them again
+    moves += fix_moves
     gone = {(m["routine"], m["release"], m["exe"], m["addr"].upper()) for m in moves}
     at_rel = defaultdict(dict)                     # (release, exe) -> address -> routine
     for r in read(LEDGER / "releases.tsv"):
@@ -344,7 +478,8 @@ def main() -> int:
     for r in copies:
         at_rel[(r["release"], r["exe"])][int(r["addr"], 16)] = r["routine"]
     n_stub = Counter()
-    for rel in STUB_RELEASES:
+    release_stub = {}                              # (exe, stub seg:off, target routine) -> release-only stub
+    for rel in sorted(STUB_RELEASES, key=RELEASES_IN_ORDER.index):
         for exe in ("WIZARDS", "MAGIC", "ORION", "STARMAP"):
             p = DASM / rel / f"{exe}.idb.ida55-functions.json"
             if not p.is_file():
@@ -358,20 +493,29 @@ def main() -> int:
             for a, k in stub_withdrawn_before.get((rel, exe), {}).items():
                 here.setdefault(a, k)                # a release map row withdrawn last run: checked again
             where = {k: a for a, k in here.items()}
-            jumps = {}
+            jumps, slot = {}, {}
             for f in fns:
                 b = bytes.fromhex(f.get("bytes_hex", ""))
                 ovr = "ovr" + f["segment"][4:]
                 if f["segment"].startswith("stub") and len(b) == 5 and b[0] == 0xEA and ovr in base:
                     jumps[int(f["start_linear"], 16)] = base[ovr] + int.from_bytes(b[1:3], "little")
+                    slot[int(f["start_linear"], 16)] = f["start_ea"]
             for a, t in sorted(jumps.items()):            # placed stubs that jump elsewhere than their target
                 k = here.get(a)
-                if k in stub_target and where.get(stub_target[k]) not in (None, t):
-                    moves.append({"routine": k, "release": rel, "exe": exe, "addr": f"{a:06X}",
-                                  "note": f"stub jumps to {t:06X}, not to {stub_target[k]} at "
-                                          f"{where[stub_target[k]]:06X}"})
-                    del here[a], where[k]
-                    n_stub["withdrawn (jumps elsewhere)"] += 1
+                if k not in stub_target:
+                    continue
+                if where.get(stub_target[k]) not in (None, t):
+                    note = f"stub jumps to {t:06X}, not to {stub_target[k]} at {where[stub_target[k]]:06X}"
+                elif here.get(t) not in (None, stub_target[k]):
+                    # the target has no row here, and the jump reaches another routine (a patch's stub slot
+                    # pointed at its own code)
+                    note = f"stub jumps to {t:06X}, {here[t]}, not to {stub_target[k]}"
+                else:
+                    continue
+                moves.append({"routine": k, "release": rel, "exe": exe, "addr": f"{a:06X}", "note": note})
+                del here[a]
+                where.pop(k, None)
+                n_stub["withdrawn (jumps elsewhere)"] += 1
             in_release = {k for (r_, _x), m in at_rel.items() if r_ == rel for k in m.values()}
             for a, t in sorted(jumps.items()):
                 if a in here:
@@ -387,8 +531,20 @@ def main() -> int:
                     in_release.add(s)
                     n_stub["reference stub by its jump"] += 1
                     continue
+                # a release-only stub an earlier release has, on the same slot to the same routine: a row on it
+                s = release_stub.get((exe, slot[a], here[t]))
+                if s and s not in in_release:
+                    copies.append({"routine": s, "release": rel, "exe": exe, "addr": f"{a:06X}",
+                                   "how": "stub-jump", "code": "same", "similarity": ""})
+                    here[a] = s
+                    in_release.add(s)
+                    n_stub["release-only stub of an earlier release"] += 1
+                    continue
                 k = new_routine({"release": rel, "exe": exe, "address": f"{a:06X}"}, "stub", f"stub of {here[t]}")
                 if k:
+                    release_stub[(exe, slot[a], here[t])] = k
+                    here[a] = k
+                    in_release.add(k)
                     n_stub["placed"] += 1
     log.append(f"overlay stubs: {dict(n_stub)}")
 

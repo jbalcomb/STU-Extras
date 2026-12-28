@@ -204,6 +204,29 @@ class Ctx:
         return render
 
 
+def shared_stub_render(ctx: Ctx, funcs: List[Dict], keys_of, render=None):
+    """One IDB's render with the stubs that share a target told apart: where two or more of its overlay stubs jump to
+    one routine, each takes its slot offset in its stub segment as a suffix and none keeps the plain j_<name>
+    (j_Skip_Move_Path_Call_002A; SimTex_Styles 2026-12-28)."""
+    render = render or ctx.idb_rendered
+    named = {}
+    for f in funcs:
+        keys = keys_of(f)
+        if len(keys) == 1 and ctx.by_key.get(keys[0], {}).get("kind") == "stub":
+            name, _tier = render(keys[0])
+            if name:
+                named[keys[0]] = (name, f["start_ea"].split(":")[1].upper().zfill(4))
+    count = Counter(n for n, _o in named.values())
+    shared = {k: f"{n}_{o}" for k, (n, o) in named.items() if count[n] > 1}
+    if not shared:
+        return render
+
+    def out(k: str) -> tuple:
+        name, tier = render(k)
+        return (shared[k], tier) if k in shared else (name, tier)
+    return out
+
+
 def compare(ctx: Ctx, keys: List[str], have: str, where: str, render=None) -> Dict[str, str]:
     """One target name against the ledger routines it stands for; None when they agree."""
     render = render or ctx.rendered
@@ -291,6 +314,8 @@ def release_idbs(ctx: Ctx, label: str, prefix: str, more=()) -> List[Dict[str, s
         print(f"  {label} {release} {exe}: {len(funcs)} functions, dump {stamp}")
         render = (ctx.demo_rendered([k for (rel, x, _a), ks in placed.items() if rel == release for k in ks])
                   if release == DEMO else ctx.idb_rendered)
+        render = shared_stub_render(ctx, funcs, lambda f, rel=release, x=exe: placed.get(
+            (rel, x, int(f["start_linear"], 16)), []), render)
         for f in funcs:
             keys = placed.get((release, exe, int(f["start_linear"], 16)))
             where = f"{release}\\{exe}.idb {f['start_ea']}"

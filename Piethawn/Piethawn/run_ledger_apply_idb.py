@@ -40,7 +40,7 @@ if str(ROOT) not in sys.path:
 
 from function_mesh.ledger_build import NAME_COLS, PAIR_COLS, ROUTINE_COLS, LEDGER, module_stem  # noqa: E402
 from function_mesh.ledger_check import read  # noqa: E402
-from function_mesh.ledger_drift import DEMO, STU_DASM_J, Ctx, compare, read_tsv  # noqa: E402
+from function_mesh.ledger_drift import DEMO, STU_DASM_J, Ctx, compare, read_tsv, shared_stub_render  # noqa: E402
 from function_mesh.p0_check import REGISTRY  # noqa: E402
 from function_mesh.p6_apply import dump, run_step, with_marker  # noqa: E402
 from run_epilogue_end_fix import databases  # noqa: E402
@@ -296,7 +296,7 @@ def main(argv=None) -> int:
         else:
             render = (ctx.demo_rendered([k for (rel, _x, _a), ks in placed.items() if rel == release for k in ks])
                       if release == DEMO else None)
-            rows, left, notes = plan(ctx, funcs, keys_of, render)
+            rows, left, notes = plan(ctx, funcs, keys_of, shared_stub_render(ctx, funcs, keys_of, render))
         skip = {int(a, 16) for a in args.skip}
         rows = [r for r in rows if r["ea"] not in skip]
         stale = sum(1 for f in funcs if f["name"].startswith("j_zz_ledger_apply_"))

@@ -5,7 +5,8 @@
 Errors (exit 1): format (header, column count, sort order, duplicate key), rows naming an unknown or withdrawn
 routine, bad pairs (order, kind, status, reviewer), a group with two routines in one EXE, two names of one tier in a
 group, a tier 3 row without a reason, one rendered name on two routines of one EXE, a kind other than code / port /
-library / stub (port only on Civizard's release-only routines), a release-only routine (<GAME>.<EXE>@<release>.<addr>)
+patch / library / stub (port only on Civizard's release-only routines, patch only on release-only routines of the
+community patches 1.40n-1.60), a release-only routine (<GAME>.<EXE>@<release>.<addr>)
 with no reference row in its release.
 Warnings: a tier 3 row in a group that has a tier 1-2 name, a proposed pair older than 30 days, a MoM routine with no
 remom_id, one rendered name on two routines that one release IDB holds.
@@ -16,6 +17,7 @@ list).
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import date, timedelta
@@ -140,10 +142,12 @@ def main(argv=None) -> int:
             E.append(f"{where}: withdrawn routine {k}")
 
     for r in routines:
-        if r["kind"] not in ("code", "port", "library", "stub"):
+        if r["kind"] not in ("code", "port", "patch", "library", "stub"):
             E.append(f"routines.tsv: kind {r['kind']!r}: {r['routine']}")
         elif r["kind"] == "port" and "@IDA55_CMK." not in r["routine"]:
             E.append(f"routines.tsv: kind port outside Civizard's release-only routines: {r['routine']}")
+        elif r["kind"] == "patch" and not re.search(r"@IDA55_MOM1(40n|5|6)", r["routine"]):
+            E.append(f"routines.tsv: kind patch outside the community patches' release-only routines: {r['routine']}")
         if "@" in r["routine"] and not any(x["routine"] == r["routine"] and x["how"] == "reference"
                                            for x in rel_of.get(r["routine"], [])):
             E.append(f"routines.tsv: release-only routine with no reference row in its release: {r['routine']}")
@@ -249,7 +253,7 @@ def main(argv=None) -> int:
         elif n:
             named[(where, n["tier"])] += 1
         else:
-            unnamed[(where, "code" if r["kind"] == "port" else r["kind"])] += 1
+            unnamed[(where, "code" if r["kind"] in ("port", "patch") else r["kind"])] += 1
     rel_exes = sorted({r["routine"].split(".")[1] for r in routines if "@" in r["routine"]},
                       key=lambda e: next(order(r["routine"]) for r in routines if r["routine"].split(".")[1] == e))
     for exe in ["ORION", "STARMAP", "WIZARDS", "MAGIC", "ORION2"] + rel_exes:
