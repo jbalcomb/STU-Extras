@@ -1299,6 +1299,7 @@ MOO1.STARLORD@IDA55_SL.0193C0	Step_Tech_Selection	3	SimTex_Styles	steps the tech
 MOO1.STARLORD@IDA55_SL.019462	Tech_Has_Entry	3	SimTex_Styles	predicate: tech number in a field has an entry to show	2026-12-27
 MOO1.STARLORD@IDA55_SL.019584	Init_Drivers_And_Settings	3	SimTex_Styles	loads STARLORD.CFG and fonts, sets sound/input, seeds Random from the BIOS clock	2026-12-27
 MOO1.STARLORD@IDA55_SL.01960E	Load_Sound_Effects	3	SimTex_Styles	SOUND.LBX entries 0-0x19 into sound handles	2026-12-27
+MOO1.STARLORD@IDA55_SL.019718	Play_Error_Sound	3	SimTex_Styles	SOUND.LBX 12h; plays in place of Play_Click_Sound when a choice is refused (main, both sites) and on the Design_Screen button that leaves without the click; Click/Cancel/Warning taken; code read MoO2_Debug 2026-12-29	2026-12-27
 MOO1.STARLORD@IDA55_SL.0198E6	Adjust_Sliders2	3	SimTex_Styles	byte-identical second copy of placed Adjust_Sliders (cseg04:2C55)	2026-12-27
 MOO1.STARLORD@IDA55_SL.019EE8	Draw_Bevelled_Box	3	SimTex_Styles	box with light/dark edges and optional fill; MoO1 Shaded_Box taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.01A02B	Load_Tech_Description	3	SimTex_Styles	reads the selected tech text via Load_Research_Text; MoO1 Get_Tech_Description taken	2026-12-27
@@ -4210,6 +4211,7 @@ MOM.MAGIC@IDA55_MOMDEM.06BAE3	Set_Combat_Unit_Flight	3	SimTex_Styles	sets the co
 MOM.MAGIC@IDA55_MOMDEM.070E91	Add_Debug_Item	3	SimTex_Styles	makes a fixed item and passes it to the item pool; no callers	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.070FD2	Check_Even_Combat_Strength	3	SimTex_Styles	flags each side when strengths are within 2/3..3/2	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.071931	AI_Pick_Strategic_Combat_Action	3	SimTex_Styles	strategic combat: picks one unit spell or attack target	2026-12-27
+MOM.MAGIC@IDA55_MOMDEM.072184	Apply_Combat_Spell_Effect	3	SimTex_Styles	the effect half of demo Apply_Combat_Spell (07573B): same effect-type switch (damage, Life Drain, resist-or-destroy, enchantments, heal, summons), no animation or page flips; callers AI_Cast_Strategic_Combat_Spell, AI_Pick_Strategic_Combat_Action, Combat_Unit_Process_Attack; no 1.31 counterpart (strategic combat rewritten); code read MoO2_Debug 2026-12-29	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.0734FB	AI_Cast_Strategic_Combat_Spell	3	SimTex_Styles	strategic combat: wizard picks an affordable spell and pays for it	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.081A26	Check_Ranged_Attack_Blocked	3	SimTex_Styles	returns why a shot is blocked: invisible target or city wall	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.083F0A	Get_Combat_Attack_Value	3	SimTex_Styles	AI value of an attack on a target, for Choose_Target_And_Action	2026-12-27
