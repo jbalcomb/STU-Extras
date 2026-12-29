@@ -19,6 +19,7 @@ rewrote, on work copies only, from a spec (release, exe, action, start, end, [ow
   label      the name column at start, an item head in no function (a library's data or emulator label)
   unname     the function at start loses its name (IDA's sub_ comes back): a name SimTex_Styles took off it,
              held by another function now
+  comment    the name column becomes the comment at start (replacing the one there)
   xref       start is a far call IDA could not resolve (no relocation entry); a user code xref goes to the
              function at end, the one at the address as written goes, and a comment tells the call's target
 
@@ -66,7 +67,7 @@ def read_spec(path=SPEC):
 def idc(label: str, rows) -> str:
     made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
     calls = []
-    for act in ("delete", "end", "make", "make-auto", "code", "split", "tail", "label", "unname", "xref"):
+    for act in ("delete", "end", "make", "make-auto", "code", "split", "tail", "label", "unname", "xref", "comment"):
         for r in rows:
             if r["action"] != act:
                 continue
@@ -87,6 +88,8 @@ def idc(label: str, rows) -> str:
                 calls.append(f'    ok = ok + label_fn({s:#x}, "{r["name"]}");')
             elif act == "unname":
                 calls.append(f"    ok = ok + unname_fn({s:#x});")
+            elif act == "comment":
+                calls.append(f'    ok = ok + comment_fn({s:#x}, "{r["name"]}");')
             elif act == "xref":
                 calls.append(f"    ok = ok + xref_fn({s:#x}, {int(r['end'], 16):#x});")
             else:
@@ -238,6 +241,15 @@ static unname_fn(s)
     old = GetTrueName(s);
     if ( !MakeNameEx(s, "", SN_NOWARN) ) {{ Message("unname-failed,%s,%a\\n", old, s); return 0; }}
     Message("unnamed,%s,%a,%s\\n", old, s, GetTrueName(s));
+    return 1;
+}}
+
+static comment_fn(s, c)
+{{
+    if ( isTail(GetFlags(s)) ) {{ Message("comment-not-head,%a\\n", s); return 0; }}
+    MakeComm(s, c);
+    if ( Comment(s) != c ) {{ Message("comment-failed,%a\\n", s); return 0; }}
+    Message("commented,%a\\n", s);
     return 1;
 }}
 
