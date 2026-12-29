@@ -79,12 +79,19 @@ STUB_RELEASES = ("IDA55_MOO1_1993-09-10", "IDA55_MOO1_1993-09-27", "IDA55_MOO1_1
     PATCH_RELEASES
 # the patch IDBs' function boundaries over rewritten code (run_patch_function_fix.py): a release-map row at a function
 # the fix deleted is withdrawn
-PATCH_FIX = OUT / "patch-function-fix.tsv"
+PATCH_FIXES = (OUT / "patch-function-fix.tsv", OUT / "patch-function-fix-2.tsv",   # rel-04 fix; the re-layout;
+               OUT / "patch-function-fix-3.tsv",   # the re-layout's two helpers that held a block of their caller
+               OUT / "patch-function-fix-4.tsv")   # rel-06: 1.60 MAGIC 01458A, the overlapping entry
 # a patch's code copied unchanged into a later patch release (release, exe, address, of_release, of_address,
 # similarity): the row takes the decision SimTex_Styles gave the code it copies
-LATER_COPIES = T3 / "rel-04.later-copies.tsv"
+LATER_COPIES = (T3 / "rel-04.later-copies.tsv", T3 / "rel-05.later-copies.tsv",
+                T3 / "rel-05.placements.later-copies.tsv",   # rel-05: the re-layout's patch code; the 7 placements
+                T3 / "rel-06.later-copies.tsv")   # rel-06: the address-only "rewritten" rows read
 SAME_AS = re.compile(r"^(?:placement: )?same as (IDA55_\w+) (?:(WIZARDS|MAGIC) )?([0-9A-F]{6})\b")
-REWRITE_OF = re.compile(r"^placement: the patch's rewrite of \w+ \((MOM\.\w+\.[0-9A-F]{6})\)")
+# rel-04 "the patch's rewrite of X (<1.31 key>)"; rel-05 "rewrite of X (<key>)", the key of a routine of an earlier patch
+REWRITE_OF = re.compile(r"^placement: (?:the patch's )?rewrite of \w+ \((MOM\.\w+(?:@IDA55_\w+)?\.[0-9A-F]{6})\)")
+# rel-06 "placement: <why>; a releases row on X (<key>)"
+REWRITE_ROW = re.compile(r"^placement:.*?a releases row on \w+ \((MOM\.\w+(?:@IDA55_\w+)?\.[0-9A-F]{6})\)")
 OWN_HOW = ("review", "stub-jump")           # releases rows this script writes (release-copies.tsv)
 PSYQ_RESULTS = HERE / "out" / "civizard-psyq" / "results.tsv"
 ROUTINE_COLS = ["routine", "game", "exe", "release", "addr", "end", "segment", "kind", "note"]
@@ -144,7 +151,7 @@ def patch_rows(rows, log):
     (SimTex_Styles 2026-12-28: every placement of the batch accepted)."""
     by = {(r["release"], r["exe"], r["address"].upper()): r for r in rows}
     extra = []
-    for c in read(LATER_COPIES):
+    for c in (c for path in LATER_COPIES for c in read(path)):
         src = by.get((c["of_release"], c["exe"], c["of_address"].upper()))
         if src is None:
             log.append(f"later copy of nothing: {c['release']} {c['exe']} {c['address']}")
@@ -176,11 +183,16 @@ def patch_rows(rows, log):
         src = resolve(r)
         if src is not r and src["decision"] == "name":
             r = dict(r, decision="name", name=src["name"], reason=r["reason"])
-        elif src is not r and src["decision"] == "hold":
-            # a copy of a function with no name yet: a releases row on the routine the earlier one becomes
+        elif src is not r and src["decision"] == "hold" and (
+                (src["release"], src["exe"]) != (r["release"], r["exe"])
+                or compare(fn(r["release"], r["exe"], int(r["address"], 16)),
+                           fn(src["release"], src["exe"], int(src["address"], 16)))[0] == "same"):
+            # a copy of a function with no name yet: a releases row on the routine the earlier one becomes. In the
+            # same release and EXE, "same as" on a hold is the same answer (1.60 MAGIC ovr051), not a copy, unless
+            # the code is equal
             copy_of[(r["release"], r["exe"], r["address"].upper())] = (src["release"], src["exe"],
                                                                          src["address"].upper())
-        m = REWRITE_OF.match(src["reason"]) if src["decision"] == "hold" else None
+        m = (REWRITE_OF.match(src["reason"]) or REWRITE_ROW.match(src["reason"])) if src["decision"] == "hold" else None
         if m:
             k = (r["release"], r["exe"], r["address"].upper())
             place[k] = {"release": r["release"], "exe": r["exe"], "address": r["address"], "routine": m.group(1),
@@ -191,11 +203,11 @@ def patch_rows(rows, log):
 
 
 def patch_fix_moves(rows, place, log):
-    """Release-map rows of the patch releases that the boundary fix (PATCH_FIX) or the review takes away: a row at a
+    """Release-map rows of the patch releases that the boundary fix (PATCH_FIXES) or the review takes away: a row at a
     function the fix deleted or inside one it made, or at an address SimTex_Styles' review gives to another routine. Rows this withdrew
     before are checked again (the release maps give them on every build)."""
-    spec = read(PATCH_FIX)
-    made = {(r["release"], r["exe"], r["start"]) for r in spec if r["action"] in ("make", "make-auto")}
+    spec = [r for path in PATCH_FIXES for r in read(path)]
+    made = {(r["release"], r["exe"], r["start"]) for r in spec if r["action"] in ("make", "make-auto", "code")}
     deleted = {(r["release"], r["exe"], r["start"]): r["note"] for r in spec
                if r["action"] == "delete" and (r["release"], r["exe"], r["start"]) not in made}
     review_at = {(r["release"], r["exe"], r["address"].upper()): r["name"] for r in rows
@@ -213,14 +225,21 @@ def patch_fix_moves(rows, place, log):
             continue                               # a release-only routine is this script's own
         k = (r["release"], r["exe"], r["addr"].upper())
         a = int(r["addr"], 16)
-        inside = next((m for m in spec if m["action"] == "make" and (m["release"], m["exe"]) == k[:2]
-                       and int(m["start"], 16) < a < int(m["end"], 16)), None)
+        inside = next((m for m in spec if m["action"] in ("make", "code") and (m["release"], m["exe"]) == k[:2]
+                       and int(m["start"], 16) < a < int(m["end"], 16)), None) or \
+            next((m for m in spec if m["action"] == "tail" and (m["release"], m["exe"]) == k[:2]
+                  and int(m["start"], 16) <= a < int(m["end"], 16)), None)
         if k in deleted:
             note = f"patch fix: no function at {r['addr']} after the boundary fix ({deleted[k]})"
         elif inside:
-            note = f"patch fix: {r['addr']} is inside the function at {inside['start']} ({inside['note']})"
+            at = inside["owner"] if inside["action"] == "tail" else inside["start"]
+            note = f"patch fix: {r['addr']} is inside the function at {at} ({inside['note']})"
         elif k in review_at and review_at[k] != r["routine"]:
             note = f"patch fix: SimTex_Styles' review puts {review_at[k]} at {r['addr']}"
+        elif fn(r["release"], r["exe"], a) is None and r.get("code", "") != "label-only":
+            # the patch took the code out (1.60: zero bytes under the old label); label-only rows are a name at a
+            # label by design (LUDIV@)
+            note = f"patch fix: no function at {r['addr']} in the IDB (the patch removed the code)"
         else:
             continue
         out.append({"routine": r["routine"], "release": r["release"], "exe": r["exe"], "addr": r["addr"],
@@ -230,9 +249,11 @@ def patch_fix_moves(rows, place, log):
 
 
 def main() -> int:
-    rows = []
+    rows = {}
     for path in sorted(T3.glob("*.SimTex_Styles-names.tsv")):
-        rows += read(path)
+        for r in read(path):                    # a later batch's answer at the same address replaces the earlier
+            rows[(r["release"], r["exe"], r["address"].upper())] = r   # (rel-05's code read of rel-04's holds)
+    rows = list(rows.values())
     log = []
     rows, patch_place, copy_of = patch_rows(rows, log)
     rank = lambda r: (RELEASES_IN_ORDER.index(r["release"]), r["exe"] != "STARLORD", r["exe"], int(r["address"], 16))
@@ -384,6 +405,8 @@ def main() -> int:
         if rel != "IDA55_CMK":
             g, e, a = rt.split(".")
             ref_rel = "IDA55_MOO1130_official" if g == "MOO1" else "IDA55_MOM131"
+            if "@" in e:                            # a routine of an earlier patch release (rel-05)
+                e, ref_rel = e.split("@")
             code, sim = compare(fn(rel, p["exe"], int(p["address"], 16)), fn(ref_rel, e, int(a, 16)))
             if rel in PATCH_RELEASES and code == "changed":
                 code = "rewritten"                  # the patch's rewrite in place of the 1.31 routine

@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
 """Fix the community-patch release IDBs (1.40n-1.60) where IDA kept 1.31 function boundaries over code the patch
-rewrote, on work copies only, from out/release-maps/patch-function-fix.tsv (release, exe, action, start, end, note):
+rewrote, on work copies only, from a spec (release, exe, action, start, end, [owner,] note):
 
   delete     the function at start goes; its name goes too unless a make starts there
   end        the function at start ends at end (the byte before end must be retf); its old tail is undefined
   make       start..end is undefined, made code instruction by instruction and made a function (start must be
              push bp / mov bp,sp, the byte before end retf or ret); names strictly inside with no references go
   make-auto  a function at start with IDA's own end and chunks (Main_Screen's patch hooks)
+  code       like make, without the prologue and ret checks: start..end is undefined, IDA codes it by its own
+             flow from start, functions IDA makes inside go, and start..end is made a function (the patch's
+             routines in caves: near helpers, routines entered without push bp)
+  tail       start..end (free bytes) becomes a chunk of the function at owner (flow of that function outside
+             its range)
 
 Actions run in that order. A dump of each copy checks every start and end. The rows come from the rel-04 code read
 (SimTex_Styles' answers, out/tier3-release/rel-04.SimTex_Styles-names.tsv) and its copies in the later patch
 releases; run_release_routines.py reads the same file for the release-map rows the fix takes away.
 
-  C:/Python314/python.exe -B run_patch_function_fix.py [--only IDA55_MOM16000] [--dry-run]
+  C:/Python314/python.exe -B run_patch_function_fix.py [--spec PATH] [--only IDA55_MOM16000] [--dry-run]
+
+The first spec, out/release-maps/patch-function-fix.tsv, is the rel-04 fix (applied); the second,
+patch-function-fix-2.tsv, re-lays every function a patch release changed from its entries (call targets, called
+stub slots, prologues) and their control flow.
 
 Writes the copies under out/function-mesh/patch-fix/<code>-<stamp>/ and a results TSV for swap_end_fix_idbs.py.
 """
@@ -20,6 +29,7 @@ Writes the copies under out/function-mesh/patch-fix/<code>-<stamp>/ and a result
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import json
 import sys
@@ -34,19 +44,20 @@ from function_mesh.p6_apply import dump, run_step, with_marker  # noqa: E402
 SPEC = ROOT / "out" / "release-maps" / "patch-function-fix.tsv"
 OUT = ROOT / "out" / "function-mesh" / "patch-fix"
 DASM = Path("J:/STU_DASM")
+MAKES = ("make", "make-auto", "code")
 CODE = {"IDA55_MOM140n": "140N", "IDA55_MOM15000": "15000", "IDA55_MOM15100": "15100", "IDA55_MOM15203": "15203",
         "IDA55_MOM16000": "16000"}
 
 
-def read_spec():
-    with SPEC.open(encoding="utf-8", newline="") as f:
+def read_spec(path=SPEC):
+    with Path(path).open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
 def idc(label: str, rows) -> str:
-    made = {int(r["start"], 16) for r in rows if r["action"] in ("make", "make-auto")}
+    made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
     calls = []
-    for act in ("delete", "end", "make", "make-auto"):
+    for act in ("delete", "end", "make", "make-auto", "code", "tail"):
         for r in rows:
             if r["action"] != act:
                 continue
@@ -57,6 +68,10 @@ def idc(label: str, rows) -> str:
                 calls.append(f"    ok = ok + end_fn({s:#x}, {int(r['end'], 16):#x});")
             elif act == "make":
                 calls.append(f"    ok = ok + make_fn({s:#x}, {int(r['end'], 16):#x});")
+            elif act == "code":
+                calls.append(f"    ok = ok + code_fn({s:#x}, {int(r['end'], 16):#x});")
+            elif act == "tail":
+                calls.append(f"    ok = ok + tail_fn({s:#x}, {int(r['end'], 16):#x}, {int(r['owner'], 16):#x});")
             else:
                 calls.append(f"    ok = ok + make_auto({s:#x});")
     body = "\n".join(calls)
@@ -110,6 +125,63 @@ static make_fn(s, e)
     return 1;
 }}
 
+static code_fn(s, e)
+{{
+    auto ea, n, f;
+    f = GetFunctionAttr(s, FUNCATTR_START);
+    if ( f == s ) {{ Message("auto-made-removed,%a\\n", s); DelFunction(s); }}
+    else if ( f != BADADDR ) {{ Message("owned,%a,%a\\n", s, f); return 0; }}
+    for ( ea = s + 1; ea < e; ea = ea + 1 ) {{
+        if ( GetFunctionAttr(ea, FUNCATTR_START) != BADADDR ) {{ Message("function-inside,%a,%a\\n", s, ea); return 0; }}
+        n = GetTrueName(ea);
+        if ( n != "" && hasUserName(GetFlags(ea)) ) {{
+            if ( RfirstB(ea) != BADADDR || DfirstB(ea) != BADADDR ) {{ Message("name-referenced,%s,%a\\n", n, ea); return 0; }}
+            Message("name-removed,%s,%a\\n", n, ea);
+            MakeNameEx(ea, "", SN_NOWARN);
+        }}
+    }}
+    MakeUnknown(s, e - s, DOUNK_SIMPLE);
+    if ( !MakeCode(s) ) {{ Message("code-failed,%a\\n", s); return 0; }}
+    Wait();
+    for ( ea = NextFunction(s); ea != BADADDR && ea < e; ea = NextFunction(s) ) {{
+        Message("auto-made-removed,%a\\n", ea);
+        if ( !DelFunction(ea) ) {{ Message("del-failed,%a\\n", ea); return 0; }}
+    }}
+    if ( GetFunctionAttr(s, FUNCATTR_START) == s ) DelFunction(s);
+    for ( ea = s; ea < e; ea = ea + 1 ) {{
+        f = GetFunctionAttr(ea, FUNCATTR_START);
+        if ( f != BADADDR && f != s ) {{
+            if ( !RemoveFchunk(f, ea) ) {{ Message("unchunk-failed,%a,%a\\n", ea, f); return 0; }}
+            Message("unchunked,%a,%a\\n", ea, f);
+        }}
+    }}
+    if ( !MakeFunction(s, e) ) {{ Message("make-failed,%a\\n", s); return 0; }}
+    if ( GetFunctionAttr(s, FUNCATTR_END) != e ) {{ Message("end-differs,%a,%a\\n", s, GetFunctionAttr(s, FUNCATTR_END)); return 0; }}
+    Message("coded,%a,%a\\n", s, e);
+    return 1;
+}}
+
+static tail_fn(s, e, owner)
+{{
+    auto ea, f, n;
+    if ( GetFunctionAttr(owner, FUNCATTR_START) != owner ) {{ Message("no-owner,%a,%a\\n", s, owner); return 0; }}
+    n = 0;
+    for ( ea = s; ea < e; ea = ea + 1 ) {{
+        f = GetFunctionAttr(ea, FUNCATTR_START);
+        if ( f == owner ) n = n + 1;
+        else if ( f != BADADDR ) {{ Message("tail-owned,%a,%a\\n", s, f); return 0; }}
+    }}
+    if ( n == e - s ) {{ Message("tail-already,%a,%a,%a\\n", s, e, owner); return 1; }}
+    if ( n != 0 ) {{ Message("tail-partly,%a,%a,%a\\n", s, e, owner); return 0; }}
+    if ( !isCode(GetFlags(s)) ) {{ MakeCode(s); Wait(); }}
+    for ( ea = s; ea < e && ea != BADADDR; ea = NextFunction(ea) )
+        if ( ea > s && ea < e ) {{ Message("tail-auto-removed,%a\\n", ea); DelFunction(ea); }}
+    if ( !AppendFchunk(owner, s, e) ) {{ Message("tail-failed,%a,%a\\n", s, owner); return 0; }}
+    if ( GetFunctionAttr(s, FUNCATTR_START) != owner ) {{ Message("tail-differs,%a,%a\\n", s, owner); return 0; }}
+    Message("tailed,%a,%a,%a\\n", s, e, owner);
+    return 1;
+}}
+
 static make_auto(s)
 {{
     MakeCode(s);
@@ -136,14 +208,25 @@ static main(void)
 
 def check(rows, new_dump: Path):
     """(ok, problems) of the copy's dump against the spec."""
-    fs = {int(f["start_linear"], 16): int(f["end_linear"], 16) for f in json.loads(new_dump.read_text())["functions"]}
-    made = {int(r["start"], 16) for r in rows if r["action"] in ("make", "make-auto")}
+    funcs = json.loads(new_dump.read_text())["functions"]
+    fs = {int(f["start_linear"], 16): int(f["end_linear"], 16) for f in funcs}
+    chunk_of = {}
+    for f in funcs:
+        ch = f.get("chunks") or []
+        if isinstance(ch, str):
+            ch = ast.literal_eval(ch)
+        for c in ch:
+            chunk_of[int(c["start_linear"], 16)] = (int(c["end_linear"], 16), int(f["start_linear"], 16))
+    made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
     bad = []
     for r in rows:
         s = int(r["start"], 16)
         if r["action"] == "delete" and s not in made and s in fs:
             bad.append(f"{s:06X} still a function")
-        elif r["action"] in ("make", "end") and fs.get(s) != int(r["end"], 16):
+        elif r["action"] == "tail" and not any(a <= s and int(r["end"], 16) <= e and o == int(r["owner"], 16)
+                                               for a, (e, o) in chunk_of.items()):
+            bad.append(f"{s:06X}..{r['end']} not in a chunk of {r['owner']}")
+        elif r["action"] in ("make", "end", "code") and fs.get(s) != int(r["end"], 16):
             bad.append(f"{s:06X} ends {fs.get(s, 0):06X}, want {r['end']}")
         elif r["action"] == "make-auto" and s not in fs:
             bad.append(f"{s:06X} no function")
@@ -152,11 +235,12 @@ def check(rows, new_dump: Path):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--spec", default=str(SPEC), help="the spec TSV (default: the rel-04 fix)")
     ap.add_argument("--only", action="append", help="a release (IDA55_MOM16000); repeatable")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
     by_idb = defaultdict(list)
-    for r in read_spec():
+    for r in read_spec(args.spec):
         if not args.only or r["release"] in args.only:
             by_idb[(r["release"], r["exe"])].append(r)
     stamp = datetime.now().strftime("%Y%m%d%H%M%S")
