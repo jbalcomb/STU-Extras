@@ -83,7 +83,9 @@ static dump_functions(handle)
 {
   auto ea, idx, start_ea, end_ea, flags, color_attr, color_item;
 
+  // a function starting at ea 0 (a paragraph-0 database's first segment) is not after 0: start there
   ea = NextFunction(0);
+  if ( GetFunctionAttr(0, FUNCATTR_START) == 0 ) ea = 0;
   idx = 0;
   while ( ea != BADADDR )
   {
