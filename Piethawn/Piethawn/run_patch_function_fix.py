@@ -12,8 +12,15 @@ rewrote, on work copies only, from a spec (release, exe, action, start, end, [ow
              routines in caves: near helpers, routines entered without push bp)
   tail       start..end (free bytes) becomes a chunk of the function at owner (flow of that function outside
              its range)
+  split      like make for library code with no prologue checks: the function at start goes, chunks other
+             functions hold in start..end are taken off them, start..end is coded instruction by instruction
+             and made a function, with no wait for IDA's analysis in between (a wait lets the functions that
+             jump to the code take it as a tail); one wait at the end, before the save
+  label      the name column at start, an item head in no function (a library's data or emulator label)
+  xref       start is a far call IDA could not resolve (no relocation entry); a user code xref goes to the
+             function at end, the one at the address as written goes, and a comment tells the call's target
 
-Actions run in that order. A dump of each copy checks every start and end. The rows come from the rel-04 code read
+Actions run in that order. The Star Lords IDBs (IDA55_SL) take the same spec. A dump of each copy checks every start and end. The rows come from the rel-04 code read
 (SimTex_Styles' answers, out/tier3-release/rel-04.SimTex_Styles-names.tsv) and its copies in the later patch
 releases; run_release_routines.py reads the same file for the release-map rows the fix takes away.
 
@@ -44,9 +51,9 @@ from function_mesh.p6_apply import dump, run_step, with_marker  # noqa: E402
 SPEC = ROOT / "out" / "release-maps" / "patch-function-fix.tsv"
 OUT = ROOT / "out" / "function-mesh" / "patch-fix"
 DASM = Path("J:/STU_DASM")
-MAKES = ("make", "make-auto", "code")
+MAKES = ("make", "make-auto", "code", "split")
 CODE = {"IDA55_MOM140n": "140N", "IDA55_MOM15000": "15000", "IDA55_MOM15100": "15100", "IDA55_MOM15203": "15203",
-        "IDA55_MOM16000": "16000"}
+        "IDA55_MOM16000": "16000", "IDA55_SL": "SL"}
 
 
 def read_spec(path=SPEC):
@@ -57,7 +64,7 @@ def read_spec(path=SPEC):
 def idc(label: str, rows) -> str:
     made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
     calls = []
-    for act in ("delete", "end", "make", "make-auto", "code", "tail"):
+    for act in ("delete", "end", "make", "make-auto", "code", "split", "tail", "label", "xref"):
         for r in rows:
             if r["action"] != act:
                 continue
@@ -72,6 +79,12 @@ def idc(label: str, rows) -> str:
                 calls.append(f"    ok = ok + code_fn({s:#x}, {int(r['end'], 16):#x});")
             elif act == "tail":
                 calls.append(f"    ok = ok + tail_fn({s:#x}, {int(r['end'], 16):#x}, {int(r['owner'], 16):#x});")
+            elif act == "split":
+                calls.append(f"    ok = ok + split_fn({s:#x}, {int(r['end'], 16):#x});")
+            elif act == "label":
+                calls.append(f'    ok = ok + label_fn({s:#x}, "{r["name"]}");')
+            elif act == "xref":
+                calls.append(f"    ok = ok + xref_fn({s:#x}, {int(r['end'], 16):#x});")
             else:
                 calls.append(f"    ok = ok + make_auto({s:#x});")
     body = "\n".join(calls)
@@ -182,6 +195,56 @@ static tail_fn(s, e, owner)
     return 1;
 }}
 
+static split_fn(s, e)
+{{
+    auto ea, f;
+    if ( GetFunctionAttr(s, FUNCATTR_START) == s ) {{ DelFunction(s); Message("split-removed,%a\\n", s); }}
+    for ( ea = s; ea < e; ea = ea + 1 ) {{
+        f = GetFunctionAttr(ea, FUNCATTR_START);
+        if ( f == BADADDR ) continue;
+        if ( f >= s && f < e ) {{ Message("function-inside,%a,%a\\n", s, f); return 0; }}
+        if ( !RemoveFchunk(f, ea) ) {{ Message("owned,%a,%a\\n", ea, f); return 0; }}
+        Message("unchunked,%a,%a\\n", ea, f);
+    }}
+    MakeUnknown(s, e - s, DOUNK_SIMPLE);
+    for ( ea = s; ea < e; ) {{
+        if ( !MakeCode(ea) ) {{ Message("code-failed,%a\\n", ea); return 0; }}
+        ea = ea + ItemSize(ea);
+    }}
+    if ( ea != e ) {{ Message("code-overran,%a,%a\\n", s, ea); return 0; }}
+    if ( !MakeFunction(s, e) ) {{ Message("make-failed,%a\\n", s); return 0; }}
+    if ( GetFunctionAttr(s, FUNCATTR_END) != e ) {{ Message("end-differs,%a,%a\\n", s, GetFunctionAttr(s, FUNCATTR_END)); return 0; }}
+    Message("split,%a,%a\\n", s, e);
+    return 1;
+}}
+
+static label_fn(s, name)
+{{
+    if ( GetFunctionAttr(s, FUNCATTR_START) != BADADDR ) {{ Message("label-in-function,%a,%a\\n", s, GetFunctionAttr(s, FUNCATTR_START)); return 0; }}
+    if ( isTail(GetFlags(s)) ) {{ Message("label-not-head,%a\\n", s); return 0; }}
+    if ( !MakeNameEx(s, name, SN_NOWARN) ) {{ Message("label-failed,%s,%a\\n", name, s); return 0; }}
+    Message("labeled,%s,%a\\n", name, s);
+    return 1;
+}}
+
+static xref_fn(s, t)
+{{
+    auto old, x, found, c;
+    if ( Byte(s) != 0x9A ) {{ Message("not-far-call,%a\\n", s); return 0; }}
+    if ( GetFunctionAttr(t, FUNCATTR_START) != t ) {{ Message("no-target,%a,%a\\n", s, t); return 0; }}
+    old = (Word(s + 3) << 4) + Word(s + 1);
+    if ( old != t ) DelCodeXref(s, old, 0);
+    AddCodeXref(s, t, fl_CF | XREF_USER);
+    found = 0;
+    for ( x = Rfirst(s); x != BADADDR; x = Rnext(s, x) ) if ( x == t ) found = 1;
+    if ( !found ) {{ Message("xref-failed,%a,%a\\n", s, t); return 0; }}
+    c = "far call with no relocation entry: as written it reaches paragraph " + form("%04X", Word(s + 3)) + "; as linked it calls " + GetFunctionName(t);
+    if ( Comment(s) != "" && Comment(s) != c ) c = Comment(s) + "; " + c;
+    MakeComm(s, c);
+    Message("xrefed,%a,%a\\n", s, t);
+    return 1;
+}}
+
 static make_auto(s)
 {{
     MakeCode(s);
@@ -196,6 +259,7 @@ static main(void)
     ok = 0; attempted = {len(calls)};
     Batch(1);
 {body}
+{"    Wait();" if any(r["action"] == "split" for r in rows) else ""}
     Message("{label}-summary,planned={len(calls)},done=%d\\n", ok);
     if ( ok != attempted ) {{ Message("{label}-incomplete\\n"); Batch(0); Exit(3); }}
     if ( !SaveBase("", 0) ) {{ Message("{label}-save-failed\\n"); Batch(0); Exit(2); }}
@@ -226,7 +290,7 @@ def check(rows, new_dump: Path):
         elif r["action"] == "tail" and not any(a <= s and int(r["end"], 16) <= e and o == int(r["owner"], 16)
                                                for a, (e, o) in chunk_of.items()):
             bad.append(f"{s:06X}..{r['end']} not in a chunk of {r['owner']}")
-        elif r["action"] in ("make", "end", "code") and fs.get(s) != int(r["end"], 16):
+        elif r["action"] in ("make", "end", "code", "split") and fs.get(s) != int(r["end"], 16):
             bad.append(f"{s:06X} ends {fs.get(s, 0):06X}, want {r['end']}")
         elif r["action"] == "make-auto" and s not in fs:
             bad.append(f"{s:06X} no function")
