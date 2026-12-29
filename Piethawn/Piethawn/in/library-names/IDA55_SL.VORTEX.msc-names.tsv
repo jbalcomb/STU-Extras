@@ -1,47 +1,47 @@
 address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
-0113C0	_astart		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	start		differs
+0113C0	_astart		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_astart		same
 011482			C600	MLIBCE.LIB	dos\crt0.asm	unique	247	nullsub_1		library
 011483	_cintDIV		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
 011493	_amsg_exit		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
 0114B5	_dataseg		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
-0114B8	_cinit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_114B8		rename
-01157D	exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_1157D		rename
-011584	_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_11584		rename
+0114B8	_cinit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_cinit		same
+01157D	exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	exit		same
+011584	_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_exit		same
 01158C	_cexit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392		011584	inside
 011596	_c_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392		011584	inside
-011600	_ctermsub		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_11600		rename
+011600	_ctermsub		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_ctermsub		same
 01162D			C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_1162D		library
-011640	_FF_MSGBANNER		C600	MLIBCE.LIB	dos\crt0msg.asm	unique	392	sub_11640		rename
-011662	_fptrap		C600	MLIBCE.LIB	crt0fp.asm	adjacent	34	sub_11662		rename
-011668	_aFchkstk	_chkstk	C600	MLIBCE.LIB	chkstk.asm	unique	6	sub_11668		rename
-01168C	_nullcheck		C600	MLIBCE.LIB	chksum.asm	unique	36	sub_1168C		rename
-0116B0	_setargv		C600	MLIBCE.LIB	dos\stdargv.asm	unique	36	sub_116B0		rename
-011842	_setenvp		C600	MLIBCE.LIB	dos\stdenvp.asm	unique	402	sub_11842		rename
-0118C0	_NMSG_TEXT		C600	MLIBCE.LIB	dos\nmsghdr.asm	unique	97	sub_118C0		rename
-0118EB	_NMSG_WRITE		C600	MLIBCE.LIB	dos\nmsghdr.asm	unique	97	sub_118EB		rename
-011922	_myalloc		C600	MLIBCE.LIB	dos\stdalloc.asm	unique	37	sub_11922		rename
+011640	_FF_MSGBANNER		C600	MLIBCE.LIB	dos\crt0msg.asm	unique	392	_FF_MSGBANNER		same
+011662	_fptrap		C600	MLIBCE.LIB	crt0fp.asm	adjacent	34	_fptrap		same
+011668	_aFchkstk	_chkstk	C600	MLIBCE.LIB	chkstk.asm	unique	6	_aFchkstk		same
+01168C	_nullcheck		C600	MLIBCE.LIB	chksum.asm	unique	36	_nullcheck		same
+0116B0	_setargv		C600	MLIBCE.LIB	dos\stdargv.asm	unique	36	_setargv		same
+011842	_setenvp		C600	MLIBCE.LIB	dos\stdenvp.asm	unique	402	_setenvp		same
+0118C0	_NMSG_TEXT		C600	MLIBCE.LIB	dos\nmsghdr.asm	unique	97	_NMSG_TEXT		same
+0118EB	_NMSG_WRITE		C600	MLIBCE.LIB	dos\nmsghdr.asm	unique	97	_NMSG_WRITE		same
+011922	_myalloc		C600	MLIBCE.LIB	dos\stdalloc.asm	unique	37	_myalloc		same
 011948	_dosret0		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
 011950	_dosreturn		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
 01195D	_dosretax		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
 01196A	_maperror		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
 011970			C600	MLIBCE.LIB	dos\dosret.asm	unique	85	sub_11970		library
-01199E	fclose		C600	MLIBCE.LIB	fclose.c	unique	186	sub_1199E		rename
-011A58	_fsopen		C600	MLIBCE.LIB	fopen.c	unique	186	sub_11A58		rename
-011A84	fopen		C600	MLIBCE.LIB	fopen.c	unique	66	sub_11A84		rename
-011A9A	fread		C600	MLIBCE.LIB	fread.asm	unique	66	sub_11A9A		rename
-011B7E	fwrite		C600	MLIBCE.LIB	fwrite.asm	unique	261	sub_11B7E		rename
-011C84	printf		C600	MLIBCE.LIB	printf.c	unique	62	sub_11C84		rename
-011CC2	_filbuf		C600	MLIBCE.LIB	_filbuf.asm	unique	62	sub_11CC2		rename
-011D58	_flsbuf		C600	MLIBCE.LIB	_flsbuf.asm	unique	227	sub_11D58		rename
-011E3C	_freebuf		C600	MLIBCE.LIB	_freebuf.asm	unique	44	sub_11E3C		rename
-011E68	_getbuf		C600	MLIBCE.LIB	_getbuf.asm	unique	44	sub_11E68		rename
-011EAC	_openfile		C600	MLIBCE.LIB	_open.c	unique	232	sub_11EAC		rename
-011F94	_stbuf		C600	MLIBCE.LIB	_sftbuf.asm	unique	232	sub_11F94		rename
-012007	_ftbuf		C600	MLIBCE.LIB	_sftbuf.asm	unique	178	sub_12007		rename
-012046	fflush		C600	MLIBCE.LIB	fflush.c	unique	178	sub_12046		rename
+01199E	fclose		C600	MLIBCE.LIB	fclose.c	unique	186	fclose		same
+011A58	_fsopen		C600	MLIBCE.LIB	fopen.c	unique	186	_fsopen		same
+011A84	fopen		C600	MLIBCE.LIB	fopen.c	unique	66	fopen		same
+011A9A	fread		C600	MLIBCE.LIB	fread.asm	unique	66	fread		same
+011B7E	fwrite		C600	MLIBCE.LIB	fwrite.asm	unique	261	fwrite		same
+011C84	printf		C600	MLIBCE.LIB	printf.c	unique	62	printf		same
+011CC2	_filbuf		C600	MLIBCE.LIB	_filbuf.asm	unique	62	_filbuf		same
+011D58	_flsbuf		C600	MLIBCE.LIB	_flsbuf.asm	unique	227	_flsbuf		same
+011E3C	_freebuf		C600	MLIBCE.LIB	_freebuf.asm	unique	44	_freebuf		same
+011E68	_getbuf		C600	MLIBCE.LIB	_getbuf.asm	unique	44	_getbuf		same
+011EAC	_openfile		C600	MLIBCE.LIB	_open.c	unique	232	_openfile		same
+011F94	_stbuf		C600	MLIBCE.LIB	_sftbuf.asm	unique	232	_stbuf		same
+012007	_ftbuf		C600	MLIBCE.LIB	_sftbuf.asm	unique	178	_ftbuf		same
+012046	fflush		C600	MLIBCE.LIB	fflush.c	unique	178	fflush		same
 0120BA	flushall		C600	MLIBCE.LIB	fflush.c	unique	200			create
-0120C2	flsall		C600	MLIBCE.LIB	fflush.c	unique	200	sub_120C2		rename
-01211E	_output		C600	MLIBCE.LIB	output.asm	unique	1255	sub_1211E		rename
+0120C2	flsall		C600	MLIBCE.LIB	fflush.c	unique	200	flsall		same
+01211E	_output		C600	MLIBCE.LIB	output.asm	unique	1255	_output		same
 012529			C600	MLIBCE.LIB	output.asm	unique	1255	sub_12529		library
 012531			C600	MLIBCE.LIB	output.asm	unique	1255	sub_12531		library
 01253D			C600	MLIBCE.LIB	output.asm	unique	1255	sub_1253D		library
@@ -49,54 +49,54 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 012584			C600	MLIBCE.LIB	output.asm	unique	1255	sub_12584		library
 0125A2			C600	MLIBCE.LIB	output.asm	unique	1255	sub_125A2		library
 0125BE			C600	MLIBCE.LIB	output.asm	unique	1255	sub_125BE		library
-0125F6	_getstream		C600	MLIBCE.LIB	stream.c	unique	52	sub_125F6		rename
-01262A	close		C600	MLIBCE.LIB	dos\close.asm	unique	52	sub_1262A		rename
-01264A	lseek		C600	MLIBCE.LIB	dos\lseek.asm	unique	32	sub_1264A		rename
-0126C4	sopen		C600	MLIBCE.LIB	dos\open.asm	unique	122	sub_126C4		rename
+0125F6	_getstream		C600	MLIBCE.LIB	stream.c	unique	52	_getstream		same
+01262A	close		C600	MLIBCE.LIB	dos\close.asm	unique	52	close		same
+01264A	lseek		C600	MLIBCE.LIB	dos\lseek.asm	unique	32	lseek		same
+0126C4	sopen		C600	MLIBCE.LIB	dos\open.asm	unique	122	sopen		same
 0126DE	open		C600	MLIBCE.LIB	dos\open.asm	unique	444		0126C4	inside
-01286F	_cXENIXtoDOSmode		C600	MLIBCE.LIB	dos\open.asm	unique	444	sub_1286F		rename
-012880	read		C600	MLIBCE.LIB	dos\read.asm	unique	444	sub_12880		rename
-01296A	write		C600	MLIBCE.LIB	write.asm	unique	320	sub_1296A		rename
+01286F	_cXENIXtoDOSmode		C600	MLIBCE.LIB	dos\open.asm	unique	444	_cXENIXtoDOSmode		same
+012880	read		C600	MLIBCE.LIB	dos\read.asm	unique	444	read		same
+01296A	write		C600	MLIBCE.LIB	write.asm	unique	320	write		same
 012A1E			C600	MLIBCE.LIB	write.asm	unique	320	sub_12A1E		library
-012AAA	stackavail		C600	MLIBCE.LIB	stackava.asm	adjacent	320	sub_12AAA		rename
-012ABE	malloc		C600	MLIBCE.LIB	malloc.asm	jump	5	sub_12ABE		rename
-012AC4	free		C600	MLIBCE.LIB	free.asm	jump	5	sub_12AC4		rename
-012ACA	_nfree		C600	MLIBCE.LIB	nmalloc.asm	unique	73	sub_12ACA		rename
-012AEB	_nmalloc		C600	MLIBCE.LIB	nmalloc.asm	unique	73	sub_12AEB		rename
-012B14	_searchseg		C600	MLIBCE.LIB	searchsg.asm	unique	124	sub_12B14		rename
-012B90	_growseg		C600	MLIBCE.LIB	growseg.asm	unique	124	sub_12B90		rename
-012C1C	_incseg		C600	MLIBCE.LIB	growseg.asm	unique	253	sub_12C1C		rename
-012C6D	_findlast		C600	MLIBCE.LIB	growseg.asm	unique	253	sub_12C6D		rename
-012C8E	strcat		C600	MLIBCE.LIB	strcat.asm	unique	63	sub_12C8E		rename
-012CCE	strcpy		C600	MLIBCE.LIB	strcpy.asm	unique	50	sub_12CCE		rename
-012D00	strlen		C600	MLIBCE.LIB	strlen.asm	unique	50	sub_12D00		rename
-012D1C	strncmp		C600	MLIBCE.LIB	strncmp.asm	unique	58	sub_12D1C		rename
-012D56	atoi	atol	C600	MLIBCE.LIB	atoi.asm	jump	3	sub_12D56		rename
-012D5A	_catox		C600	MLIBCE.LIB	atox.asm	unique	84	sub_12D5A		rename
-012DAE	itoa		C600	MLIBCE.LIB	itoa.asm	unique	84	sub_12DAE		rename
-012DCA	ltoa		C600	MLIBCE.LIB	ltoa.asm	adjacent	10	sub_12DCA		rename
-012DD4	getenv		C600	MLIBCE.LIB	getenv.c	unique	10	sub_12DD4		rename
-012E34	_memavl	_nmemavl	C600	MLIBCE.LIB	nmemavl.asm	adjacent	96	sub_12E34		rename
-012E4E	_scanseg		C600	MLIBCE.LIB	scanseg.asm	unique	74	sub_12E4E		rename
-012E98	_growscan		C600	MLIBCE.LIB	growscan.asm	adjacent	74	sub_12E98		rename
-012EAE	inp		C600	MLIBCE.LIB	dos\inp.asm	adjacent	13	sub_12EAE		rename
-012EBC	strchr		C600	MLIBCE.LIB	strchr.asm	unique	42	sub_12EBC		rename
-012EE6	strcmpi	stricmp	C600	MLIBCE.LIB	stricmp.asm	unique	42	sub_12EE6		rename
-012F28	strrchr		C600	MLIBCE.LIB	strrchr.asm	unique	66	sub_12F28		rename
-012F54	memcpy		C600	MLIBCE.LIB	memcpy.asm	unique	44	sub_12F54		rename
+012AAA	stackavail		C600	MLIBCE.LIB	stackava.asm	adjacent	320	stackavail		same
+012ABE	malloc		C600	MLIBCE.LIB	malloc.asm	jump	5	malloc		same
+012AC4	free		C600	MLIBCE.LIB	free.asm	jump	5	free		same
+012ACA	_nfree		C600	MLIBCE.LIB	nmalloc.asm	unique	73	_nfree		same
+012AEB	_nmalloc		C600	MLIBCE.LIB	nmalloc.asm	unique	73	_nmalloc		same
+012B14	_searchseg		C600	MLIBCE.LIB	searchsg.asm	unique	124	_searchseg		same
+012B90	_growseg		C600	MLIBCE.LIB	growseg.asm	unique	124	_growseg		same
+012C1C	_incseg		C600	MLIBCE.LIB	growseg.asm	unique	253	_incseg		same
+012C6D	_findlast		C600	MLIBCE.LIB	growseg.asm	unique	253	_findlast		same
+012C8E	strcat		C600	MLIBCE.LIB	strcat.asm	unique	63	strcat		same
+012CCE	strcpy		C600	MLIBCE.LIB	strcpy.asm	unique	50	strcpy		same
+012D00	strlen		C600	MLIBCE.LIB	strlen.asm	unique	50	strlen		same
+012D1C	strncmp		C600	MLIBCE.LIB	strncmp.asm	unique	58	strncmp		same
+012D56	atoi	atol	C600	MLIBCE.LIB	atoi.asm	jump	3	atoi		same
+012D5A	_catox		C600	MLIBCE.LIB	atox.asm	unique	84	_catox		same
+012DAE	itoa		C600	MLIBCE.LIB	itoa.asm	unique	84	itoa		same
+012DCA	ltoa		C600	MLIBCE.LIB	ltoa.asm	adjacent	10	ltoa		same
+012DD4	getenv		C600	MLIBCE.LIB	getenv.c	unique	10	getenv		same
+012E34	_memavl	_nmemavl	C600	MLIBCE.LIB	nmemavl.asm	adjacent	96	_memavl		same
+012E4E	_scanseg		C600	MLIBCE.LIB	scanseg.asm	unique	74	_scanseg		same
+012E98	_growscan		C600	MLIBCE.LIB	growscan.asm	adjacent	74	_growscan		same
+012EAE	inp		C600	MLIBCE.LIB	dos\inp.asm	adjacent	13	inp		same
+012EBC	strchr		C600	MLIBCE.LIB	strchr.asm	unique	42	strchr		same
+012EE6	strcmpi	stricmp	C600	MLIBCE.LIB	stricmp.asm	unique	42	strcmpi		same
+012F28	strrchr		C600	MLIBCE.LIB	strrchr.asm	unique	66	strrchr		same
+012F54	memcpy		C600	MLIBCE.LIB	memcpy.asm	unique	44	memcpy		same
 012F80	_cltoasub		C600	MLIBCE.LIB	xtoa.asm	unique	44			create
 012F8C	_cxtoa		C600	MLIBCE.LIB	xtoa.asm	unique	95			create
-012FE0	srand		C600	MLIBCE.LIB	rand.c	unique	58	sub_12FE0		rename
-012FF2	rand		C600	MLIBCE.LIB	rand.c	unique	58	sub_12FF2		rename
-01301A	_cenvarg		C600	MLIBCE.LIB	dos\cenvarg.c	unique	58	sub_1301A		rename
-013292	_doexec		C600	MLIBCE.LIB	dos\doexec.asm	unique	632	sub_13292		rename
-013616	execl		C600	MLIBCE.LIB	execl.c	adjacent	900	sub_13616		rename
-01362E	comexebat		C600	MLIBCE.LIB	dos\execve.c	unique	24	sub_1362E		rename
-0137C2	execve		C600	MLIBCE.LIB	dos\execve.c	unique	678	sub_137C2		rename
-0138D4	access		C600	MLIBCE.LIB	dos\access.asm	unique	678	sub_138D4		rename
-0138F4	remove	unlink	C600	MLIBCE.LIB	dos\unlink.asm	adjacent	13	sub_138F4		rename
-013902	_aFldiv		C600	MLIBCE.LIB	ldiv.asm	unique	154	sub_13902		rename
-01399C	_aFlmul	_aFulmul	C600	MLIBCE.LIB	lmul.asm	unique	154	sub_1399C		rename
-0139CE	_aFlrem		C600	MLIBCE.LIB	lrem.asm	unique	50	sub_139CE		rename
-013A6E	_aFlshl		C600	MLIBCE.LIB	lshl.asm	adjacent	160	sub_13A6E		rename
-013A7A	_fmemcpy		C600	MLIBCE.LIB	hmemcpy.asm	unique	94	sub_13A7A		rename
+012FE0	srand		C600	MLIBCE.LIB	rand.c	unique	58	srand		same
+012FF2	rand		C600	MLIBCE.LIB	rand.c	unique	58	rand		same
+01301A	_cenvarg		C600	MLIBCE.LIB	dos\cenvarg.c	unique	58	_cenvarg		same
+013292	_doexec		C600	MLIBCE.LIB	dos\doexec.asm	unique	632	_doexec		same
+013616	execl		C600	MLIBCE.LIB	execl.c	adjacent	900	execl		same
+01362E	comexebat		C600	MLIBCE.LIB	dos\execve.c	unique	24	comexebat		same
+0137C2	execve		C600	MLIBCE.LIB	dos\execve.c	unique	678	execve		same
+0138D4	access		C600	MLIBCE.LIB	dos\access.asm	unique	678	access		same
+0138F4	remove	unlink	C600	MLIBCE.LIB	dos\unlink.asm	adjacent	13	remove		same
+013902	_aFldiv		C600	MLIBCE.LIB	ldiv.asm	unique	154	_aFldiv		same
+01399C	_aFlmul	_aFulmul	C600	MLIBCE.LIB	lmul.asm	unique	154	_aFlmul		same
+0139CE	_aFlrem		C600	MLIBCE.LIB	lrem.asm	unique	50	_aFlrem		same
+013A6E	_aFlshl		C600	MLIBCE.LIB	lshl.asm	adjacent	160	_aFlshl		same
+013A7A	_fmemcpy		C600	MLIBCE.LIB	hmemcpy.asm	unique	94	_fmemcpy		same
