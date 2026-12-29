@@ -2,7 +2,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 00255E	Midi_Init		1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	52	Midi_Init		same
 002592	Midi_Play		1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	109	Midi_Play		same
 0025FF	Midi_End		1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	25	Midi_End		same
-002642	Volume_OnOff		1990	AD-PROG.ZIP	MIDIMAIN.C	read	132	sub_2642		rename
+002642	Volume_OnOff		1990	AD-PROG.ZIP	MIDIMAIN.C	read	132	Volume_OnOff		same
 0026C6	Get_Word		1990	AD-PROG.ZIP	MIDIPLAY.C	read	42	Get_Word		same
 0026F0	Get_Long		1990	AD-PROG.ZIP	MIDIPLAY.C	read	50	Get_Long		same
 002722	SetUp_Tracks		1990	AD-PROG.ZIP	MIDIPLAY.C	read	92	SetUp_Tracks		same
@@ -18,7 +18,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 002DEC	AdLib_Specific		1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	170	AdLib_Specific		same
 002E96	Meta_Event		1990	AD-PROG.ZIP	MIDIPLAY.C	read	457	Meta_Event		same
 00305F	Sysex_Event		1990	AD-PROG.ZIP	MIDIPLAY.C	read	38	Sysex_Event		same
-003085	TimeOut		1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	44	sub_3085		rename
+003085	TimeOut		1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	44	TimeOut		same
 0030B1			1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	225	sub_30B1		rename
 003192	SoundColdInit		1990	AD-PROG.ZIP	ADLIB.C	read	40	SoundColdInit		same
 0031BA	SoundWarmInit		1990	AD-PROG.ZIP	ADLIB.C	read	201	SoundWarmInit		same
@@ -32,7 +32,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 00355D	NoteOn		1990	AD-PROG.ZIP	ADLIB.C	read	226	NoteOn		same
 00363F	NoteOff		1990	AD-PROG.ZIP	ADLIB.C	read	131	NoteOff		same
 0036C2	InitSlotParams		1990	AD-PROG.ZIP	ADLIB.C	read	225	InitSlotParams		same
-0037A3	SetASlotParam		1990	AD-PROG.ZIP	ADLIB.C	read	56	sub_37A3		rename
+0037A3	SetASlotParam		1990	AD-PROG.ZIP	ADLIB.C	read	56	SetASlotParam		same
 0037DB	SetSlotParam		1990	AD-PROG.ZIP	ADLIB.C	read	94	SetSlotParam		same
 003839	SetCharSlotParam		1990	AD-PROG.ZIP	ADLIB.C	read	79	SetCharSlotParam		same
 003888	SndSetPrm		1990	AD-PROG.ZIP	ADLIB.C	read	177	SndSetPrm		same
@@ -48,11 +48,11 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 003D4D	UpdateFNums		1990	AD-PROG.ZIP	ADLIB.C	read	60	UpdateFNums		same
 003D89	BoardInstalled		1990	AD-PROG.ZIP	ADLIB.C	read	215	BoardInstalled		same
 0041DF	clkrate		1990	AD-PROG.ZIP	TIMER.ASM	read, changed by SimTex	17	clkrate		same
-0041F0	SetInt		1990	AD-PROG.ZIP	TIMER.ASM	read	16	sub_41F0		rename
+0041F0	SetInt		1990	AD-PROG.ZIP	TIMER.ASM	read	16	SetInt		same
 004200	SetClkRate		1990	AD-PROG.ZIP	TIMER.ASM	read	36	SetClkRate		same
 004224	Clk_install		1990	AD-PROG.ZIP	TIMER.ASM	read, changed by SimTex	83	Clk_install		same
 004277	Clk_uninstall		1990	AD-PROG.ZIP	TIMER.ASM	read, changed by SimTex				likely
 00427D	StartTimeOut		1990	AD-PROG.ZIP	TIMER.ASM	read	15	StartTimeOut		same
-00428C	clkint		1990	AD-PROG.ZIP	TIMER.ASM	read, changed by SimTex	164	sub_428C		rename
+00428C	clkint		1990	AD-PROG.ZIP	TIMER.ASM	read, changed by SimTex	164	clkint		same
 004330	SndOutput		1990	AD-PROG.ZIP	OUTCHIP.ASM	read	60	SndOutput		same
 00436C	SetFreq		1990	AD-PROG.ZIP	SETFREQ.ASM	read	208	SetFreq		same

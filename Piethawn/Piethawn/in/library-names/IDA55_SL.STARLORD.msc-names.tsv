@@ -1,14 +1,14 @@
 address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 049C40	_astart		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_astart		same
 049D02			C600	MLIBCE.LIB	dos\crt0.asm	unique	247	nullsub_1		library
-049D03	_cintDIV		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
-049D13	_amsg_exit		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
+049D03	_cintDIV		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_cintDIV		same
+049D13	_amsg_exit		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_amsg_exit		same
 049D35	_dataseg		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
 049D38	_cinit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_cinit		same
 049DFD	exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	exit		same
 049E04	_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_exit		same
-049E0C	_cexit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392		049E04	inside
-049E16	_c_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392		049E04	inside
+049E0C	_cexit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_cexit		same
+049E16	_c_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_c_exit		same
 049E80	_ctermsub		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_ctermsub		same
 049EAD			C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_49EAD		library
 049EC0	_FF_MSGBANNER		C600	MLIBCE.LIB	dos\crt0msg.asm	unique	392	_FF_MSGBANNER		same
@@ -20,10 +20,10 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04A140	_NMSG_TEXT		C600	MLIBCE.LIB	dos\nmsghdr.asm	unique	97	_NMSG_TEXT		same
 04A16B	_NMSG_WRITE		C600	MLIBCE.LIB	dos\nmsghdr.asm	unique	97	_NMSG_WRITE		same
 04A1A2	_myalloc		C600	MLIBCE.LIB	dos\stdalloc.asm	unique	37	_myalloc		same
-04A1C8	_dosret0		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
-04A1D0	_dosreturn		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
-04A1DD	_dosretax		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
-04A1EA	_maperror		C600	MLIBCE.LIB	dos\dosret.asm	unique	85			create
+04A1C8	_dosret0		C600	MLIBCE.LIB	dos\dosret.asm	unique	85	_dosret0		same
+04A1D0	_dosreturn		C600	MLIBCE.LIB	dos\dosret.asm	unique	85	_dosreturn		same
+04A1DD	_dosretax		C600	MLIBCE.LIB	dos\dosret.asm	unique	85	_dosretax		same
+04A1EA	_maperror		C600	MLIBCE.LIB	dos\dosret.asm	unique	85	_maperror		same
 04A1F0			C600	MLIBCE.LIB	dos\dosret.asm	unique	85	sub_4A1F0		library
 04A21E	fclose		C600	MLIBCE.LIB	fclose.c	unique	186	fclose		same
 04A2D8	_fsopen		C600	MLIBCE.LIB	fopen.c	unique	186	_fsopen		same
@@ -39,7 +39,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04A814	_stbuf		C600	MLIBCE.LIB	_sftbuf.asm	unique	232	_stbuf		same
 04A887	_ftbuf		C600	MLIBCE.LIB	_sftbuf.asm	unique	178	_ftbuf		same
 04A8C6	fflush		C600	MLIBCE.LIB	fflush.c	unique	178	fflush		same
-04A93A	flushall		C600	MLIBCE.LIB	fflush.c	unique	200			create
+04A93A	flushall		C600	MLIBCE.LIB	fflush.c	unique	200	flushall		same
 04A942	flsall		C600	MLIBCE.LIB	fflush.c	unique	200	flsall		same
 04A99E	_output		C600	MLIBCE.LIB	output.asm	unique	1255	_output		same
 04ADA9			C600	MLIBCE.LIB	output.asm	unique	1255	sub_4ADA9		library
@@ -53,7 +53,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04AEAA	close		C600	MLIBCE.LIB	dos\close.asm	unique	52	close		same
 04AECA	lseek		C600	MLIBCE.LIB	dos\lseek.asm	unique	32	lseek		same
 04AF44	sopen		C600	MLIBCE.LIB	dos\open.asm	unique	122	sopen		same
-04AF5E	open		C600	MLIBCE.LIB	dos\open.asm	unique	444		04AF44	inside
+04AF5E	open		C600	MLIBCE.LIB	dos\open.asm	unique	444	open		same
 04B0EF	_cXENIXtoDOSmode		C600	MLIBCE.LIB	dos\open.asm	unique	444	_cXENIXtoDOSmode		same
 04B100	read		C600	MLIBCE.LIB	dos\read.asm	unique	444	read		same
 04B1EA	write		C600	MLIBCE.LIB	write.asm	unique	320	write		same
@@ -94,11 +94,11 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04B8F8	memmove		C600	MLIBCE.LIB	memcpy.asm	unique	72	memmove		same
 04B940	memcpy		C600	MLIBCE.LIB	memcpy.asm	unique	72	memcpy		same
 04B96C	memset		C600	MLIBCE.LIB	memset.asm	unique	44	memset		same
-04B99A	_cltoasub		C600	MLIBCE.LIB	xtoa.asm	unique	95			create
-04B9A6	_cxtoa		C600	MLIBCE.LIB	xtoa.asm	unique	95			create
+04B99A	_cltoasub		C600	MLIBCE.LIB	xtoa.asm	unique	95	_cltoasub		same
+04B9A6	_cxtoa		C600	MLIBCE.LIB	xtoa.asm	unique	95	_cxtoa		same
 04B9FA	srand		C600	MLIBCE.LIB	rand.c	unique	58	srand		same
 04BA0C	rand		C600	MLIBCE.LIB	rand.c	unique	58	rand		same
-04BA34	_wrt2err		C600	MLIBCE.LIB	dos\wrt2err.asm	adjacent	58			create
+04BA34	_wrt2err		C600	MLIBCE.LIB	dos\wrt2err.asm	adjacent	58	_wrt2err		same
 04BA50	_cenvarg		C600	MLIBCE.LIB	dos\cenvarg.c	unique	632	_cenvarg		same
 04BCC8	_doexec		C600	MLIBCE.LIB	dos\doexec.asm	unique	632	_doexec		same
 04C04C	execl		C600	MLIBCE.LIB	execl.c	adjacent	900	execl		same
@@ -109,7 +109,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04C338	_aFldiv		C600	MLIBCE.LIB	ldiv.asm	unique	154	_aFldiv		same
 04C3D2	_aFlmul	_aFulmul	C600	MLIBCE.LIB	lmul.asm	unique	154	_aFlmul		same
 04C404	_aFlrem		C600	MLIBCE.LIB	lrem.asm	unique	50	_aFlrem		same
-04C4A4	_aFlshl		C600	MLIBCE.LIB	lshl.asm	adjacent	160			create
+04C4A4	_aFlshl		C600	MLIBCE.LIB	lshl.asm	adjacent	160	_aFlshl		same
 04C4B0	_fmemcpy		C600	MLIBCE.LIB	hmemcpy.asm	unique	94	_fmemcpy		same
 04C50E	_fmemset		C600	MLIBCE.LIB	hmemset.asm	unique	94	_fmemset		same
 04C5A4	$i8_output		C600	MLIBCE.LIB	\mrt\common\x8fout.ASM	unique	403	$i8_output		same
@@ -121,27 +121,27 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04D088			C600	MLIBCE.LIB	\mrt\common\mantold.asm	unique	185	sub_4D088		library
 04D094	_STRINGTOD		C600	MLIBCE.LIB	\mrt\common\strgtod.asm	unique	104	_STRINGTOD		same
 04D0FC	_STRINGTOLD		C600	MLIBCE.LIB	\mrt\common\strgtold.asm	unique	104	_STRINGTOLD		same
-04D364	_forcdecpt		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	616			create
-04D3CC	_cropzeros		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264			create
-04D43A	_positive		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264			create
-04D468	_fassign		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264			create
+04D364	_forcdecpt		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	616	_forcdecpt		same
+04D3CC	_cropzeros		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	_cropzeros		same
+04D43A	_positive		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	_positive		same
+04D468	_fassign		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	_fassign		same
 04D4C4	_cftoe		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	_cftoe		same
 04D5EE	cftoe_g		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	cftoe_g		same
 04D612	_cftof		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	_cftof		same
 04D706	cftof_g		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	cftof_g		same
 04D728	_cftog		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	_cftog		same
-04D7DA	_cfltcvt		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264			create
+04D7DA	_cfltcvt		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	_cfltcvt		same
 04D82A	shift		C600	MLIBCE.LIB	\mrt\c\cvt.c	unique	1264	shift		same
 04D854	_aFftol	_ftol	C600	MLIBCE.LIB	\mrt\c\87ftol.ASM	unique	1264	_aFftol		same
 04D888	_fltin		C600	MLIBCE.LIB	\mrt\c\cfinn.c	unique	86	_fltin		same
 04D8DE	_fltout		C600	MLIBCE.LIB	\mrt\c\cfout.ASM	unique	86	_fltout		same
-04D924	_fpsignal		C600	MLIBCE.LIB	\mrt\c\cfpsig.ASM	unique	70			create
+04D924	_fpsignal		C600	MLIBCE.LIB	\mrt\c\cfpsig.ASM	unique	70	_fpsignal		same
 04D97C	_cldtoe		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	20	_cldtoe		same
 04D9C0	cldtoe_helper		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	cldtoe_helper		same
 04DB0A	_cldtof		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	_cldtof		same
 04DB48	cldtof_helper		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	cldtof_helper		same
 04DC48	_cldtog		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	_cldtog		same
-04DCB6	_cldcvt		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912			create
+04DCB6	_cldcvt		C600	MLIBCE.LIB	\mrt\c\cvtld.c	unique	912	_cldcvt		same
 04DD0C	_atold		C600	MLIBCE.LIB	\mrt\c\atold.c	unique	912	_atold		same
 04DD40	_fpemulatorbegin		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823			create
 04DD6A	_fpmath		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	_fpmath		same
