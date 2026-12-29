@@ -30,7 +30,8 @@ DEFAULT_IDA_EXE = r"C:\STU_DASM\IDA55\idaw.exe"
 # Shared IDA launcher, relative to the Piethawn repo root (STU-Extras/Piethawn/Piethawn -> STU-Extras/IDA55-Py).
 DEFAULT_IDAW_WRAPPER = Path("..") / ".." / "IDA55-Py" / "ida55py" / "idaw.py"
 DEFAULT_GAMES = ("MAGIC", "WIZARDS")
-GAMES = DEFAULT_GAMES + ("ORION", "STARMAP")   # MoO1 1.3: --idb-dir C:/STU_DASM/IDA55_MOO1130 --out-dir in/moo1
+GAMES = DEFAULT_GAMES + ("ORION", "STARMAP",   # MoO1 1.3: --idb-dir C:/STU_DASM/IDA55_MOO1130 --out-dir in/moo1
+                         "STARLORD", "VORTEX")  # Star Lords: --idb-dir J:/STU_DASM/IDA55_SL --out-dir J:/STU_DASM/IDA55_SL
 OUTPUT_SUFFIXES = (".map", ".asm", ".inc", ".lst")
 SETTINGS_DUMP_SUFFIXES = (".ida55-clean-export-before.txt", ".ida55-clean-export-active.txt", ".ida55-clean-export-after.txt")
 REGISTRY_KEY = r"HKCU\Software\Hex-Rays\IDA"
