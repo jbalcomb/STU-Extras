@@ -2685,8 +2685,7 @@ MOO1.STARLORD@IDA55_SL.0193C0	MOO1	STARLORD	0193C0	019462	cseg04		code					activ
 MOO1.STARLORD@IDA55_SL.019462	MOO1	STARLORD	019462	019584	cseg04		code					active	
 MOO1.STARLORD@IDA55_SL.019584	MOO1	STARLORD	019584	01960E	cseg04		code					active	
 MOO1.STARLORD@IDA55_SL.01960E	MOO1	STARLORD	01960E	019718	cseg04		code					active	
-MOO1.STARLORD@IDA55_SL.019737	MOO1	STARLORD	019737	019756	cseg04		code					active	tier-3 review: held
-MOO1.STARLORD@IDA55_SL.019756	MOO1	STARLORD	019756	019775	cseg04		code					active	tier-3 review: held; placement on MOO1.STARMAP.0145A6 refused (routine placed)
+MOO1.STARLORD@IDA55_SL.019718	MOO1	STARLORD	019718	019737	cseg04		code					active	tier-3 review: held
 MOO1.STARLORD@IDA55_SL.0198E6	MOO1	STARLORD	0198E6	019A57	cseg04		code					active	
 MOO1.STARLORD@IDA55_SL.019EE8	MOO1	STARLORD	019EE8	01A02B	cseg04		code					active	
 MOO1.STARLORD@IDA55_SL.01A02B	MOO1	STARLORD	01A02B	01A062	cseg04		code					active	
@@ -2735,7 +2734,7 @@ MOO1.STARLORD@IDA55_SL.01F74C	MOO1	STARLORD	01F74C	01F7F6	cseg05		library					ac
 MOO1.STARLORD@IDA55_SL.01F7F6	MOO1	STARLORD	01F7F6	01F9BF	cseg05		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.01F9BF	MOO1	STARLORD	01F9BF	01F9E5	cseg05		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.01F9E5	MOO1	STARLORD	01F9E5	01FA11	cseg05		library					active	Ad Lib MIDIPLAY.C, changed by SimTex
-MOO1.STARLORD@IDA55_SL.01FA11	MOO1	STARLORD	01FA11	01FAF2	cseg05		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.01FA11	MOO1	STARLORD	01FA11	01FAF2	cseg05		code					active	
 MOO1.STARLORD@IDA55_SL.01FAF2	MOO1	STARLORD	01FAF2	01FB1A	cseg05		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.01FB1A	MOO1	STARLORD	01FB1A	01FBE3	cseg05		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.01FBE3	MOO1	STARLORD	01FBE3	01FC53	cseg05		library					active	tier-3 review: library
@@ -2963,7 +2962,7 @@ MOO1.STARLORD@IDA55_SL.049AB8	MOO1	STARLORD	049AB8	049B4E	cseg23		code					activ
 MOO1.STARLORD@IDA55_SL.049B4E	MOO1	STARLORD	049B4E	049BB2	cseg23		code					active	
 MOO1.STARLORD@IDA55_SL.049C1A	MOO1	STARLORD	049C1A	049C23	cseg23		code					active	
 MOO1.STARLORD@IDA55_SL.049C40	MOO1	STARLORD	049C40	049D02	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0.asm
-MOO1.STARLORD@IDA55_SL.049D02	MOO1	STARLORD	049D02	049D03	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB dos\crt0.asm, no public
+MOO1.STARLORD@IDA55_SL.049D02	MOO1	STARLORD	049D02	049D03	cseg24		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.049D03	MOO1	STARLORD	049D03	049D13	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0.asm
 MOO1.STARLORD@IDA55_SL.049D13	MOO1	STARLORD	049D13	049D35	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0.asm
 MOO1.STARLORD@IDA55_SL.049D38	MOO1	STARLORD	049D38	049DFD	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm
@@ -2972,7 +2971,7 @@ MOO1.STARLORD@IDA55_SL.049E04	MOO1	STARLORD	049E04	049E0C	cseg24		library					ac
 MOO1.STARLORD@IDA55_SL.049E0C	MOO1	STARLORD	049E0C	049E16	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm
 MOO1.STARLORD@IDA55_SL.049E16	MOO1	STARLORD	049E16	049E80	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm
 MOO1.STARLORD@IDA55_SL.049E80	MOO1	STARLORD	049E80	049EAD	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm
-MOO1.STARLORD@IDA55_SL.049EAD	MOO1	STARLORD	049EAD	049EC0	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm, no public
+MOO1.STARLORD@IDA55_SL.049EAD	MOO1	STARLORD	049EAD	049EC0	cseg24		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.049EC0	MOO1	STARLORD	049EC0	049EE2	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0msg.asm
 MOO1.STARLORD@IDA55_SL.049EE2	MOO1	STARLORD	049EE2	049EE8	cseg24		library					active	Microsoft C C600 MLIBCE.LIB crt0fp.asm
 MOO1.STARLORD@IDA55_SL.049EE8	MOO1	STARLORD	049EE8	049F0C	cseg24		library					active	Microsoft C C600 MLIBCE.LIB chkstk.asm
@@ -2986,7 +2985,7 @@ MOO1.STARLORD@IDA55_SL.04A1C8	MOO1	STARLORD	04A1C8	04A1D0	cseg24		library					ac
 MOO1.STARLORD@IDA55_SL.04A1D0	MOO1	STARLORD	04A1D0	04A1DD	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\dosret.asm
 MOO1.STARLORD@IDA55_SL.04A1DD	MOO1	STARLORD	04A1DD	04A1EA	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\dosret.asm
 MOO1.STARLORD@IDA55_SL.04A1EA	MOO1	STARLORD	04A1EA	04A1F0	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\dosret.asm
-MOO1.STARLORD@IDA55_SL.04A1F0	MOO1	STARLORD	04A1F0	04A21D	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB dos\dosret.asm, no public
+MOO1.STARLORD@IDA55_SL.04A1F0	MOO1	STARLORD	04A1F0	04A21D	cseg24		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.04A21E	MOO1	STARLORD	04A21E	04A2D8	cseg24		library					active	Microsoft C C600 MLIBCE.LIB fclose.c
 MOO1.STARLORD@IDA55_SL.04A2D8	MOO1	STARLORD	04A2D8	04A303	cseg24		library					active	Microsoft C C600 MLIBCE.LIB fopen.c
 MOO1.STARLORD@IDA55_SL.04A304	MOO1	STARLORD	04A304	04A319	cseg24		library					active	Microsoft C C600 MLIBCE.LIB fopen.c
@@ -3004,13 +3003,13 @@ MOO1.STARLORD@IDA55_SL.04A8C6	MOO1	STARLORD	04A8C6	04A93A	cseg24		library					ac
 MOO1.STARLORD@IDA55_SL.04A93A	MOO1	STARLORD	04A93A	04A942	cseg24		library					active	Microsoft C C600 MLIBCE.LIB fflush.c
 MOO1.STARLORD@IDA55_SL.04A942	MOO1	STARLORD	04A942	04A98D	cseg24		library					active	Microsoft C C600 MLIBCE.LIB fflush.c
 MOO1.STARLORD@IDA55_SL.04A99E	MOO1	STARLORD	04A99E	04ADA9	cseg24		library					active	Microsoft C C600 MLIBCE.LIB output.asm
-MOO1.STARLORD@IDA55_SL.04ADA9	MOO1	STARLORD	04ADA9	04ADB1	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.STARLORD@IDA55_SL.04ADB1	MOO1	STARLORD	04ADB1	04ADBD	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.STARLORD@IDA55_SL.04ADBD	MOO1	STARLORD	04ADBD	04ADDA	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.STARLORD@IDA55_SL.04ADDA	MOO1	STARLORD	04ADDA	04AE04	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.STARLORD@IDA55_SL.04AE04	MOO1	STARLORD	04AE04	04AE22	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.STARLORD@IDA55_SL.04AE22	MOO1	STARLORD	04AE22	04AE3E	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.STARLORD@IDA55_SL.04AE3E	MOO1	STARLORD	04AE3E	04AE6F	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
+MOO1.STARLORD@IDA55_SL.04ADA9	MOO1	STARLORD	04ADA9	04ADB1	cseg24		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ADB1	MOO1	STARLORD	04ADB1	04ADBD	cseg24		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ADBD	MOO1	STARLORD	04ADBD	04ADDA	cseg24		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ADDA	MOO1	STARLORD	04ADDA	04AE04	cseg24		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04AE04	MOO1	STARLORD	04AE04	04AE22	cseg24		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04AE22	MOO1	STARLORD	04AE22	04AE3E	cseg24		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04AE3E	MOO1	STARLORD	04AE3E	04AE6F	cseg24		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.04AE76	MOO1	STARLORD	04AE76	04AEAA	cseg24		library					active	Microsoft C C600 MLIBCE.LIB stream.c
 MOO1.STARLORD@IDA55_SL.04AEAA	MOO1	STARLORD	04AEAA	04AECA	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\close.asm
 MOO1.STARLORD@IDA55_SL.04AECA	MOO1	STARLORD	04AECA	04AF44	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\lseek.asm
@@ -3019,7 +3018,7 @@ MOO1.STARLORD@IDA55_SL.04AF5E	MOO1	STARLORD	04AF5E	04B0EF	cseg24		library					ac
 MOO1.STARLORD@IDA55_SL.04B0EF	MOO1	STARLORD	04B0EF	04B100	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\open.asm
 MOO1.STARLORD@IDA55_SL.04B100	MOO1	STARLORD	04B100	04B1E9	cseg24		library					active	Microsoft C C600 MLIBCE.LIB dos\read.asm
 MOO1.STARLORD@IDA55_SL.04B1EA	MOO1	STARLORD	04B1EA	04B29E	cseg24		library					active	Microsoft C C600 MLIBCE.LIB write.asm
-MOO1.STARLORD@IDA55_SL.04B29E	MOO1	STARLORD	04B29E	04B2F6	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB write.asm, no public
+MOO1.STARLORD@IDA55_SL.04B29E	MOO1	STARLORD	04B29E	04B2F6	cseg24		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.04B32A	MOO1	STARLORD	04B32A	04B33E	cseg24		library					active	Microsoft C C600 MLIBCE.LIB stackava.asm
 MOO1.STARLORD@IDA55_SL.04B33E	MOO1	STARLORD	04B33E	04B341	cseg24		library					active	Microsoft C C600 MLIBCE.LIB malloc.asm
 MOO1.STARLORD@IDA55_SL.04B344	MOO1	STARLORD	04B344	04B347	cseg24		library					active	Microsoft C C600 MLIBCE.LIB free.asm
@@ -3080,7 +3079,7 @@ MOO1.STARLORD@IDA55_SL.04C8BA	MOO1	STARLORD	04C8BA	04CAC8	cseg24		library					ac
 MOO1.STARLORD@IDA55_SL.04CD80	MOO1	STARLORD	04CD80	04CE14	cseg24		library					active	Microsoft C C600 MLIBCE.LIB \mrt\common\tenpow.asm
 MOO1.STARLORD@IDA55_SL.04CE55	MOO1	STARLORD	04CE55	04CFD9	cseg24		library					active	Microsoft C C600 MLIBCE.LIB \mrt\common\tenpow.asm
 MOO1.STARLORD@IDA55_SL.04CFDA	MOO1	STARLORD	04CFDA	04D088	cseg24		library					active	Microsoft C C600 MLIBCE.LIB \mrt\common\mantold.asm
-MOO1.STARLORD@IDA55_SL.04D088	MOO1	STARLORD	04D088	04D093	cseg24		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\common\mantold.asm, no public
+MOO1.STARLORD@IDA55_SL.04D088	MOO1	STARLORD	04D088	04D093	cseg24		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.04D094	MOO1	STARLORD	04D094	04D0FC	cseg24		library					active	Microsoft C C600 MLIBCE.LIB \mrt\common\strgtod.asm
 MOO1.STARLORD@IDA55_SL.04D0FC	MOO1	STARLORD	04D0FC	04D364	cseg24		library					active	Microsoft C C600 MLIBCE.LIB \mrt\common\strgtold.asm
 MOO1.STARLORD@IDA55_SL.04D364	MOO1	STARLORD	04D364	04D3CB	cseg24		library					active	Microsoft C C600 MLIBCE.LIB \mrt\c\cvt.c
@@ -3106,124 +3105,124 @@ MOO1.STARLORD@IDA55_SL.04DC48	MOO1	STARLORD	04DC48	04DCB6	cseg24		library					ac
 MOO1.STARLORD@IDA55_SL.04DCB6	MOO1	STARLORD	04DCB6	04DD0C	cseg24		library					active	Microsoft C C600 MLIBCE.LIB \mrt\c\cvtld.c
 MOO1.STARLORD@IDA55_SL.04DD0C	MOO1	STARLORD	04DD0C	04DD2F	cseg24		library					active	Microsoft C C600 MLIBCE.LIB \mrt\c\atold.c
 MOO1.STARLORD@IDA55_SL.04DD6A	MOO1	STARLORD	04DD6A	04DD85	cseg25		library					active	Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm
-MOO1.STARLORD@IDA55_SL.04DD8C	MOO1	STARLORD	04DD8C	04DEDE	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DEDE	MOO1	STARLORD	04DEDE	04DEFF	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DEFF	MOO1	STARLORD	04DEFF	04DF0E	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DF0E	MOO1	STARLORD	04DF0E	04DF20	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DF20	MOO1	STARLORD	04DF20	04DF28	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DF28	MOO1	STARLORD	04DF28	04DF70	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DF70	MOO1	STARLORD	04DF70	04DF86	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DF86	MOO1	STARLORD	04DF86	04DFC5	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DFC5	MOO1	STARLORD	04DFC5	04DFCA	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DFCA	MOO1	STARLORD	04DFCA	04DFCE	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DFCE	MOO1	STARLORD	04DFCE	04DFDE	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04DFDE	MOO1	STARLORD	04DFDE	04DFE4	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04E334	MOO1	STARLORD	04E334	04E349	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04E41E	MOO1	STARLORD	04E41E	04E437	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04E437	MOO1	STARLORD	04E437	04E43B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04E43B	MOO1	STARLORD	04E43B	04E459	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04E459	MOO1	STARLORD	04E459	04E49E	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04E49E	MOO1	STARLORD	04E49E	04E504	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04E504	MOO1	STARLORD	04E504	04E52E	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EB65	MOO1	STARLORD	04EB65	04EB83	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EC56	MOO1	STARLORD	04EC56	04EC60	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EC60	MOO1	STARLORD	04EC60	04EC6A	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EC6A	MOO1	STARLORD	04EC6A	04EC8B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EC8B	MOO1	STARLORD	04EC8B	04EC95	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EC95	MOO1	STARLORD	04EC95	04EC9F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EC9F	MOO1	STARLORD	04EC9F	04ECAB	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ECAB	MOO1	STARLORD	04ECAB	04ECF3	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ECF3	MOO1	STARLORD	04ECF3	04ECFF	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ECFF	MOO1	STARLORD	04ECFF	04ED0B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED0B	MOO1	STARLORD	04ED0B	04ED17	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED17	MOO1	STARLORD	04ED17	04ED20	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED20	MOO1	STARLORD	04ED20	04ED2F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED2F	MOO1	STARLORD	04ED2F	04ED39	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED39	MOO1	STARLORD	04ED39	04ED3F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED40	MOO1	STARLORD	04ED40	04ED45	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED46	MOO1	STARLORD	04ED46	04ED4B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED4C	MOO1	STARLORD	04ED4C	04ED53	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED54	MOO1	STARLORD	04ED54	04ED5D	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED5E	MOO1	STARLORD	04ED5E	04ED65	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED66	MOO1	STARLORD	04ED66	04ED89	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED89	MOO1	STARLORD	04ED89	04ED8D	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED8D	MOO1	STARLORD	04ED8D	04ED94	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED94	MOO1	STARLORD	04ED94	04ED9B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED9B	MOO1	STARLORD	04ED9B	04ED9D	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04ED9D	MOO1	STARLORD	04ED9D	04EDA4	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDA4	MOO1	STARLORD	04EDA4	04EDB3	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDB3	MOO1	STARLORD	04EDB3	04EDB8	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDB8	MOO1	STARLORD	04EDB8	04EDBD	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDBD	MOO1	STARLORD	04EDBD	04EDC2	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDC2	MOO1	STARLORD	04EDC2	04EDCA	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDCA	MOO1	STARLORD	04EDCA	04EDCE	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDCE	MOO1	STARLORD	04EDCE	04EDE1	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDE1	MOO1	STARLORD	04EDE1	04EDE9	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDE9	MOO1	STARLORD	04EDE9	04EDF6	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EDF6	MOO1	STARLORD	04EDF6	04EE03	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EE03	MOO1	STARLORD	04EE03	04EE1F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EE1F	MOO1	STARLORD	04EE1F	04EF4F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04EF4F	MOO1	STARLORD	04EF4F	04F0D0	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F0D0	MOO1	STARLORD	04F0D0	04F161	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F161	MOO1	STARLORD	04F161	04F1EB	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F3D9	MOO1	STARLORD	04F3D9	04F465	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F494	MOO1	STARLORD	04F494	04F56C	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F5C2	MOO1	STARLORD	04F5C2	04F68E	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F6F0	MOO1	STARLORD	04F6F0	04F7F8	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F830	MOO1	STARLORD	04F830	04F898	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F898	MOO1	STARLORD	04F898	04F8E5	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F8E5	MOO1	STARLORD	04F8E5	04F93B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F93B	MOO1	STARLORD	04F93B	04F947	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F947	MOO1	STARLORD	04F947	04F99D	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F99D	MOO1	STARLORD	04F99D	04F9F7	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04F9F7	MOO1	STARLORD	04F9F7	04FA09	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FA09	MOO1	STARLORD	04FA09	04FA6C	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FA6C	MOO1	STARLORD	04FA6C	04FA7F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FA7F	MOO1	STARLORD	04FA7F	04FAC2	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FAC2	MOO1	STARLORD	04FAC2	04FAE9	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FAE9	MOO1	STARLORD	04FAE9	04FB7A	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FB7A	MOO1	STARLORD	04FB7A	04FC11	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FC7A	MOO1	STARLORD	04FC7A	04FCAE	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FCC0	MOO1	STARLORD	04FCC0	04FCC9	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FCC9	MOO1	STARLORD	04FCC9	04FCD0	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FCD0	MOO1	STARLORD	04FCD0	04FCD7	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FCD7	MOO1	STARLORD	04FCD7	04FD1E	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD1E	MOO1	STARLORD	04FD1E	04FD23	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD23	MOO1	STARLORD	04FD23	04FD48	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD48	MOO1	STARLORD	04FD48	04FD6F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD6F	MOO1	STARLORD	04FD6F	04FD76	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD84	MOO1	STARLORD	04FD84	04FD8B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD8B	MOO1	STARLORD	04FD8B	04FD92	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD92	MOO1	STARLORD	04FD92	04FD98	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD98	MOO1	STARLORD	04FD98	04FD9F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FD9F	MOO1	STARLORD	04FD9F	04FDA6	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FDA6	MOO1	STARLORD	04FDA6	04FDB6	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FE04	MOO1	STARLORD	04FE04	04FE09	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FE09	MOO1	STARLORD	04FE09	04FE0E	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FE0E	MOO1	STARLORD	04FE0E	04FE13	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FE13	MOO1	STARLORD	04FE13	04FE18	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FE18	MOO1	STARLORD	04FE18	04FE1D	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FE1D	MOO1	STARLORD	04FE1D	04FE22	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FE22	MOO1	STARLORD	04FE22	04FE4C	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FEE8	MOO1	STARLORD	04FEE8	04FFC7	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FFC7	MOO1	STARLORD	04FFC7	04FFD9	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FFD9	MOO1	STARLORD	04FFD9	04FFF1	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FFF1	MOO1	STARLORD	04FFF1	04FFFE	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.04FFFE	MOO1	STARLORD	04FFFE	050006	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.050031	MOO1	STARLORD	050031	0500C9	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.0500C9	MOO1	STARLORD	0500C9	0500DE	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.0500E2	MOO1	STARLORD	0500E2	050141	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.050141	MOO1	STARLORD	050141	0501B9	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.0501B9	MOO1	STARLORD	0501B9	0501DE	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.0501DE	MOO1	STARLORD	0501DE	0501E5	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.0501E5	MOO1	STARLORD	0501E5	05020D	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.05020D	MOO1	STARLORD	05020D	050273	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.050273	MOO1	STARLORD	050273	05027B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.05027B	MOO1	STARLORD	05027B	05029B	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.05029B	MOO1	STARLORD	05029B	0502C3	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.0502C3	MOO1	STARLORD	0502C3	050341	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.050341	MOO1	STARLORD	050341	050369	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
-MOO1.STARLORD@IDA55_SL.050369	MOO1	STARLORD	050369	05039F	cseg25		library					active	in Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emulator.asm, no public
+MOO1.STARLORD@IDA55_SL.04DD8C	MOO1	STARLORD	04DD8C	04DEDE	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DEDE	MOO1	STARLORD	04DEDE	04DEFF	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DEFF	MOO1	STARLORD	04DEFF	04DF0E	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DF0E	MOO1	STARLORD	04DF0E	04DF20	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DF20	MOO1	STARLORD	04DF20	04DF28	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DF28	MOO1	STARLORD	04DF28	04DF70	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DF70	MOO1	STARLORD	04DF70	04DF86	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DF86	MOO1	STARLORD	04DF86	04DFC5	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DFC5	MOO1	STARLORD	04DFC5	04DFCA	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DFCA	MOO1	STARLORD	04DFCA	04DFCE	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DFCE	MOO1	STARLORD	04DFCE	04DFDE	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04DFDE	MOO1	STARLORD	04DFDE	04DFE4	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04E334	MOO1	STARLORD	04E334	04E349	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04E41E	MOO1	STARLORD	04E41E	04E437	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04E437	MOO1	STARLORD	04E437	04E43B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04E43B	MOO1	STARLORD	04E43B	04E459	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04E459	MOO1	STARLORD	04E459	04E49E	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04E49E	MOO1	STARLORD	04E49E	04E504	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04E504	MOO1	STARLORD	04E504	04E52E	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EB65	MOO1	STARLORD	04EB65	04EB83	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EC56	MOO1	STARLORD	04EC56	04EC60	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EC60	MOO1	STARLORD	04EC60	04EC6A	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EC6A	MOO1	STARLORD	04EC6A	04EC8B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EC8B	MOO1	STARLORD	04EC8B	04EC95	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EC95	MOO1	STARLORD	04EC95	04EC9F	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EC9F	MOO1	STARLORD	04EC9F	04ECAB	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ECAB	MOO1	STARLORD	04ECAB	04ECF3	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ECF3	MOO1	STARLORD	04ECF3	04ECFF	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ECFF	MOO1	STARLORD	04ECFF	04ED0B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED0B	MOO1	STARLORD	04ED0B	04ED17	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED17	MOO1	STARLORD	04ED17	04ED20	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED20	MOO1	STARLORD	04ED20	04ED2F	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED2F	MOO1	STARLORD	04ED2F	04ED39	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED39	MOO1	STARLORD	04ED39	04ED3F	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED40	MOO1	STARLORD	04ED40	04ED45	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED46	MOO1	STARLORD	04ED46	04ED4B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED4C	MOO1	STARLORD	04ED4C	04ED53	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED54	MOO1	STARLORD	04ED54	04ED5D	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED5E	MOO1	STARLORD	04ED5E	04ED65	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED66	MOO1	STARLORD	04ED66	04ED89	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED89	MOO1	STARLORD	04ED89	04ED8D	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED8D	MOO1	STARLORD	04ED8D	04ED94	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED94	MOO1	STARLORD	04ED94	04ED9B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED9B	MOO1	STARLORD	04ED9B	04ED9D	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04ED9D	MOO1	STARLORD	04ED9D	04EDA4	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDA4	MOO1	STARLORD	04EDA4	04EDB3	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDB3	MOO1	STARLORD	04EDB3	04EDB8	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDB8	MOO1	STARLORD	04EDB8	04EDBD	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDBD	MOO1	STARLORD	04EDBD	04EDC2	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDC2	MOO1	STARLORD	04EDC2	04EDCA	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDCA	MOO1	STARLORD	04EDCA	04EDCE	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDCE	MOO1	STARLORD	04EDCE	04EDE1	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDE1	MOO1	STARLORD	04EDE1	04EDE9	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDE9	MOO1	STARLORD	04EDE9	04EDF6	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EDF6	MOO1	STARLORD	04EDF6	04EE03	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EE03	MOO1	STARLORD	04EE03	04EE1F	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EE1F	MOO1	STARLORD	04EE1F	04EF4F	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04EF4F	MOO1	STARLORD	04EF4F	04F0D0	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F0D0	MOO1	STARLORD	04F0D0	04F161	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F161	MOO1	STARLORD	04F161	04F1EB	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F3D9	MOO1	STARLORD	04F3D9	04F465	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F494	MOO1	STARLORD	04F494	04F56C	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F5C2	MOO1	STARLORD	04F5C2	04F68E	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F6F0	MOO1	STARLORD	04F6F0	04F7F8	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F830	MOO1	STARLORD	04F830	04F898	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F898	MOO1	STARLORD	04F898	04F8E5	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F8E5	MOO1	STARLORD	04F8E5	04F93B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F93B	MOO1	STARLORD	04F93B	04F947	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F947	MOO1	STARLORD	04F947	04F99D	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F99D	MOO1	STARLORD	04F99D	04F9F7	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04F9F7	MOO1	STARLORD	04F9F7	04FA09	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FA09	MOO1	STARLORD	04FA09	04FA6C	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FA6C	MOO1	STARLORD	04FA6C	04FA7F	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FA7F	MOO1	STARLORD	04FA7F	04FAC2	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FAC2	MOO1	STARLORD	04FAC2	04FAE9	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FAE9	MOO1	STARLORD	04FAE9	04FB7A	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FB7A	MOO1	STARLORD	04FB7A	04FC11	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FC7A	MOO1	STARLORD	04FC7A	04FCAE	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FCC0	MOO1	STARLORD	04FCC0	04FCC9	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FCC9	MOO1	STARLORD	04FCC9	04FCD0	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FCD0	MOO1	STARLORD	04FCD0	04FCD7	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FCD7	MOO1	STARLORD	04FCD7	04FD1E	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD1E	MOO1	STARLORD	04FD1E	04FD23	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD23	MOO1	STARLORD	04FD23	04FD48	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD48	MOO1	STARLORD	04FD48	04FD6F	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD6F	MOO1	STARLORD	04FD6F	04FD76	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD84	MOO1	STARLORD	04FD84	04FD8B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD8B	MOO1	STARLORD	04FD8B	04FD92	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD92	MOO1	STARLORD	04FD92	04FD98	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD98	MOO1	STARLORD	04FD98	04FD9F	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FD9F	MOO1	STARLORD	04FD9F	04FDA6	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FDA6	MOO1	STARLORD	04FDA6	04FDB6	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FE04	MOO1	STARLORD	04FE04	04FE09	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FE09	MOO1	STARLORD	04FE09	04FE0E	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FE0E	MOO1	STARLORD	04FE0E	04FE13	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FE13	MOO1	STARLORD	04FE13	04FE18	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FE18	MOO1	STARLORD	04FE18	04FE1D	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FE1D	MOO1	STARLORD	04FE1D	04FE22	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FE22	MOO1	STARLORD	04FE22	04FE4C	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FEE8	MOO1	STARLORD	04FEE8	04FFC7	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FFC7	MOO1	STARLORD	04FFC7	04FFD9	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FFD9	MOO1	STARLORD	04FFD9	04FFF1	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FFF1	MOO1	STARLORD	04FFF1	04FFFE	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.04FFFE	MOO1	STARLORD	04FFFE	050006	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.050031	MOO1	STARLORD	050031	0500C9	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.0500C9	MOO1	STARLORD	0500C9	0500DE	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.0500E2	MOO1	STARLORD	0500E2	050141	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.050141	MOO1	STARLORD	050141	0501B9	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.0501B9	MOO1	STARLORD	0501B9	0501DE	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.0501DE	MOO1	STARLORD	0501DE	0501E5	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.0501E5	MOO1	STARLORD	0501E5	05020D	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.05020D	MOO1	STARLORD	05020D	050273	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.050273	MOO1	STARLORD	050273	05027B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.05027B	MOO1	STARLORD	05027B	05029B	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.05029B	MOO1	STARLORD	05029B	0502C3	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.0502C3	MOO1	STARLORD	0502C3	050341	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.050341	MOO1	STARLORD	050341	050369	cseg25		library					active	tier-3 review: library
+MOO1.STARLORD@IDA55_SL.050369	MOO1	STARLORD	050369	05039F	cseg25		library					active	tier-3 review: library
 MOO1.STARLORD@IDA55_SL.0503AA	MOO1	STARLORD	0503AA	0503D9	cseg25		library					active	Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emoem.asm
 MOO1.STARLORD@IDA55_SL.0503D9	MOO1	STARLORD	0503D9	0503EA	cseg25		library					active	Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emoem.asm
 MOO1.VORTEX@IDA55_SL.000000	MOO1	VORTEX	000000	0000E3	cseg01		code					active	
@@ -3261,7 +3260,7 @@ MOO1.VORTEX@IDA55_SL.002DEC	MOO1	VORTEX	002DEC	002E96	cseg03		library					active
 MOO1.VORTEX@IDA55_SL.002E96	MOO1	VORTEX	002E96	00305F	cseg03		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.00305F	MOO1	VORTEX	00305F	003085	cseg03		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.003085	MOO1	VORTEX	003085	0030B1	cseg03		library					active	Ad Lib MIDIPLAY.C, changed by SimTex
-MOO1.VORTEX@IDA55_SL.0030B1	MOO1	VORTEX	0030B1	003192	cseg03		library					active	tier-3 review: library
+MOO1.VORTEX@IDA55_SL.0030B1	MOO1	VORTEX	0030B1	003192	cseg03		code					active	
 MOO1.VORTEX@IDA55_SL.003192	MOO1	VORTEX	003192	0031BA	cseg03		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.0031BA	MOO1	VORTEX	0031BA	003283	cseg03		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.003283	MOO1	VORTEX	003283	0032F3	cseg03		library					active	tier-3 review: library
@@ -3390,7 +3389,7 @@ MOO1.VORTEX@IDA55_SL.0103C2	MOO1	VORTEX	0103C2	010666	cseg16		code					active
 MOO1.VORTEX@IDA55_SL.010EEC	MOO1	VORTEX	010EEC	0110BF	cseg17		code					active	
 MOO1.VORTEX@IDA55_SL.011182	MOO1	VORTEX	011182	0112BD	cseg17		code					active	
 MOO1.VORTEX@IDA55_SL.0113C0	MOO1	VORTEX	0113C0	011482	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0.asm
-MOO1.VORTEX@IDA55_SL.011482	MOO1	VORTEX	011482	011483	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB dos\crt0.asm, no public
+MOO1.VORTEX@IDA55_SL.011482	MOO1	VORTEX	011482	011483	cseg18		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.011483	MOO1	VORTEX	011483	011493	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0.asm
 MOO1.VORTEX@IDA55_SL.011493	MOO1	VORTEX	011493	0114B5	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0.asm
 MOO1.VORTEX@IDA55_SL.0114B8	MOO1	VORTEX	0114B8	01157D	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm
@@ -3399,7 +3398,7 @@ MOO1.VORTEX@IDA55_SL.011584	MOO1	VORTEX	011584	01158C	cseg18		library					active
 MOO1.VORTEX@IDA55_SL.01158C	MOO1	VORTEX	01158C	011596	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm
 MOO1.VORTEX@IDA55_SL.011596	MOO1	VORTEX	011596	011600	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm
 MOO1.VORTEX@IDA55_SL.011600	MOO1	VORTEX	011600	01162D	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm
-MOO1.VORTEX@IDA55_SL.01162D	MOO1	VORTEX	01162D	011640	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm, no public
+MOO1.VORTEX@IDA55_SL.01162D	MOO1	VORTEX	01162D	011640	cseg18		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.011640	MOO1	VORTEX	011640	011662	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\crt0msg.asm
 MOO1.VORTEX@IDA55_SL.011662	MOO1	VORTEX	011662	011668	cseg18		library					active	Microsoft C C600 MLIBCE.LIB crt0fp.asm
 MOO1.VORTEX@IDA55_SL.011668	MOO1	VORTEX	011668	01168C	cseg18		library					active	Microsoft C C600 MLIBCE.LIB chkstk.asm
@@ -3413,7 +3412,7 @@ MOO1.VORTEX@IDA55_SL.011948	MOO1	VORTEX	011948	011950	cseg18		library					active
 MOO1.VORTEX@IDA55_SL.011950	MOO1	VORTEX	011950	01195D	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\dosret.asm
 MOO1.VORTEX@IDA55_SL.01195D	MOO1	VORTEX	01195D	01196A	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\dosret.asm
 MOO1.VORTEX@IDA55_SL.01196A	MOO1	VORTEX	01196A	011970	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\dosret.asm
-MOO1.VORTEX@IDA55_SL.011970	MOO1	VORTEX	011970	01199D	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB dos\dosret.asm, no public
+MOO1.VORTEX@IDA55_SL.011970	MOO1	VORTEX	011970	01199D	cseg18		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.01199E	MOO1	VORTEX	01199E	011A58	cseg18		library					active	Microsoft C C600 MLIBCE.LIB fclose.c
 MOO1.VORTEX@IDA55_SL.011A58	MOO1	VORTEX	011A58	011A83	cseg18		library					active	Microsoft C C600 MLIBCE.LIB fopen.c
 MOO1.VORTEX@IDA55_SL.011A84	MOO1	VORTEX	011A84	011A99	cseg18		library					active	Microsoft C C600 MLIBCE.LIB fopen.c
@@ -3431,13 +3430,13 @@ MOO1.VORTEX@IDA55_SL.012046	MOO1	VORTEX	012046	0120BA	cseg18		library					active
 MOO1.VORTEX@IDA55_SL.0120BA	MOO1	VORTEX	0120BA	0120C2	cseg18		library					active	Microsoft C C600 MLIBCE.LIB fflush.c
 MOO1.VORTEX@IDA55_SL.0120C2	MOO1	VORTEX	0120C2	01210D	cseg18		library					active	Microsoft C C600 MLIBCE.LIB fflush.c
 MOO1.VORTEX@IDA55_SL.01211E	MOO1	VORTEX	01211E	012529	cseg18		library					active	Microsoft C C600 MLIBCE.LIB output.asm
-MOO1.VORTEX@IDA55_SL.012529	MOO1	VORTEX	012529	012531	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.VORTEX@IDA55_SL.012531	MOO1	VORTEX	012531	01253D	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.VORTEX@IDA55_SL.01253D	MOO1	VORTEX	01253D	01255A	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.VORTEX@IDA55_SL.01255A	MOO1	VORTEX	01255A	012584	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.VORTEX@IDA55_SL.012584	MOO1	VORTEX	012584	0125A2	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.VORTEX@IDA55_SL.0125A2	MOO1	VORTEX	0125A2	0125BE	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
-MOO1.VORTEX@IDA55_SL.0125BE	MOO1	VORTEX	0125BE	0125EF	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB output.asm, no public
+MOO1.VORTEX@IDA55_SL.012529	MOO1	VORTEX	012529	012531	cseg18		library					active	tier-3 review: library
+MOO1.VORTEX@IDA55_SL.012531	MOO1	VORTEX	012531	01253D	cseg18		library					active	tier-3 review: library
+MOO1.VORTEX@IDA55_SL.01253D	MOO1	VORTEX	01253D	01255A	cseg18		library					active	tier-3 review: library
+MOO1.VORTEX@IDA55_SL.01255A	MOO1	VORTEX	01255A	012584	cseg18		library					active	tier-3 review: library
+MOO1.VORTEX@IDA55_SL.012584	MOO1	VORTEX	012584	0125A2	cseg18		library					active	tier-3 review: library
+MOO1.VORTEX@IDA55_SL.0125A2	MOO1	VORTEX	0125A2	0125BE	cseg18		library					active	tier-3 review: library
+MOO1.VORTEX@IDA55_SL.0125BE	MOO1	VORTEX	0125BE	0125EF	cseg18		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.0125F6	MOO1	VORTEX	0125F6	01262A	cseg18		library					active	Microsoft C C600 MLIBCE.LIB stream.c
 MOO1.VORTEX@IDA55_SL.01262A	MOO1	VORTEX	01262A	01264A	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\close.asm
 MOO1.VORTEX@IDA55_SL.01264A	MOO1	VORTEX	01264A	0126C4	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\lseek.asm
@@ -3446,7 +3445,7 @@ MOO1.VORTEX@IDA55_SL.0126DE	MOO1	VORTEX	0126DE	01286F	cseg18		library					active
 MOO1.VORTEX@IDA55_SL.01286F	MOO1	VORTEX	01286F	012880	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\open.asm
 MOO1.VORTEX@IDA55_SL.012880	MOO1	VORTEX	012880	012969	cseg18		library					active	Microsoft C C600 MLIBCE.LIB dos\read.asm
 MOO1.VORTEX@IDA55_SL.01296A	MOO1	VORTEX	01296A	012A1E	cseg18		library					active	Microsoft C C600 MLIBCE.LIB write.asm
-MOO1.VORTEX@IDA55_SL.012A1E	MOO1	VORTEX	012A1E	012A76	cseg18		library					active	in Microsoft C C600 MLIBCE.LIB write.asm, no public
+MOO1.VORTEX@IDA55_SL.012A1E	MOO1	VORTEX	012A1E	012A76	cseg18		library					active	tier-3 review: library
 MOO1.VORTEX@IDA55_SL.012AAA	MOO1	VORTEX	012AAA	012ABE	cseg18		library					active	Microsoft C C600 MLIBCE.LIB stackava.asm
 MOO1.VORTEX@IDA55_SL.012ABE	MOO1	VORTEX	012ABE	012AC1	cseg18		library					active	Microsoft C C600 MLIBCE.LIB malloc.asm
 MOO1.VORTEX@IDA55_SL.012AC4	MOO1	VORTEX	012AC4	012AC7	cseg18		library					active	Microsoft C C600 MLIBCE.LIB free.asm
@@ -8516,10 +8515,10 @@ MOM.MAGIC.056240	MOM	MAGIC	056240	056413	ovr060	0499B0	code			MGC o060p01	MGC@04
 MOM.MAGIC.056413	MOM	MAGIC	056413	05644A	ovr060	049B83	code			MGC o060p02	MGC@049B83	active	
 MOM.MAGIC.056450	MOM	MAGIC	056450	0565F2	ovr061	049BD0	code			MGC o061p01	MGC@049BD0	active	
 MOM.MAGIC.0565F2	MOM	MAGIC	0565F2	056886	ovr061	049D72	code			MGC o061p02	MGC@049D72	active	
-MOM.MAGIC@IDA55_MOMDEM.01202B	MOM	MAGIC	01202B	01202D	seg000		library					active	in CM.LIB FBRK, no public
-MOM.MAGIC@IDA55_MOMDEM.01202D	MOM	MAGIC	01202D	012064	seg000		library					active	in CM.LIB FBRK, no public
+MOM.MAGIC@IDA55_MOMDEM.01202B	MOM	MAGIC	01202B	01202D	seg000		library					active	tier-3 review: library
+MOM.MAGIC@IDA55_MOMDEM.01202D	MOM	MAGIC	01202D	012064	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOMDEM.012064	MOM	MAGIC	012064	012068	seg000		library					active	in CM.LIB FBRK, no public
-MOM.MAGIC@IDA55_MOMDEM.012B43	MOM	MAGIC	012B43	012B4B	seg000		library					active	in CM.LIB EOF, no public
+MOM.MAGIC@IDA55_MOMDEM.012B43	MOM	MAGIC	012B43	012B4B	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOMDEM.01467E	MOM	MAGIC	01467E	01468D	seg001		code					active	
 MOM.MAGIC@IDA55_MOMDEM.01468D	MOM	MAGIC	01468D	01469C	seg001		code					active	
 MOM.MAGIC@IDA55_MOMDEM.0146C9	MOM	MAGIC	0146C9	0148EF	seg001		code					active	
@@ -8548,10 +8547,9 @@ MOM.MAGIC@IDA55_MOMDEM.0339D9	MOM	MAGIC	0339D9	0339DE	stub100		stub					active	s
 MOM.MAGIC@IDA55_MOMDEM.033A05	MOM	MAGIC	033A05	033A0A	stub101		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.070FD2
 MOM.MAGIC@IDA55_MOMDEM.033A0F	MOM	MAGIC	033A0F	033A14	stub101		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.071931
 MOM.MAGIC@IDA55_MOMDEM.033A14	MOM	MAGIC	033A14	033A19	stub101		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.072150
-MOM.MAGIC@IDA55_MOMDEM.033A19	MOM	MAGIC	033A19	033A1E	stub101		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.071FC3
+MOM.MAGIC@IDA55_MOMDEM.033A45	MOM	MAGIC	033A45	033A4A	stub102		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.072184
 MOM.MAGIC@IDA55_MOMDEM.033A68	MOM	MAGIC	033A68	033A6D	stub102		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0734FB
 MOM.MAGIC@IDA55_MOMDEM.033A7C	MOM	MAGIC	033A7C	033A81	stub102		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.073C6C
-MOM.MAGIC@IDA55_MOMDEM.033AC9	MOM	MAGIC	033AC9	033ACE	stub103		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.07573B
 MOM.MAGIC@IDA55_MOMDEM.033DE9	MOM	MAGIC	033DE9	033DEE	stub111		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.081A26
 MOM.MAGIC@IDA55_MOMDEM.033E39	MOM	MAGIC	033E39	033E3E	stub111		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.083F0A
 MOM.MAGIC@IDA55_MOMDEM.033E83	MOM	MAGIC	033E83	033E88	stub112		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0857FC
@@ -8567,7 +8565,6 @@ MOM.MAGIC@IDA55_MOMDEM.03437E	MOM	MAGIC	03437E	034383	stub126		stub					active	s
 MOM.MAGIC@IDA55_MOMDEM.03454A	MOM	MAGIC	03454A	03454F	stub130		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.09BAFA
 MOM.MAGIC@IDA55_MOMDEM.0347B1	MOM	MAGIC	0347B1	0347B6	stub136		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0A4214
 MOM.MAGIC@IDA55_MOMDEM.0347B6	MOM	MAGIC	0347B6	0347BB	stub136		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0A425F
-MOM.MAGIC@IDA55_MOMDEM.0348B8	MOM	MAGIC	0348B8	0348BD	stub139		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0A9753
 MOM.MAGIC@IDA55_MOMDEM.03493A	MOM	MAGIC	03493A	03493F	stub139		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0AA55F
 MOM.MAGIC@IDA55_MOMDEM.034967	MOM	MAGIC	034967	03496C	stub139		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0AB041
 MOM.MAGIC@IDA55_MOMDEM.034A05	MOM	MAGIC	034A05	034A0A	stub141		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0AE64E
@@ -8614,11 +8611,10 @@ MOM.MAGIC@IDA55_MOMDEM.06DF20	MOM	MAGIC	06DF20	06E0D2	ovr095		code					active	ti
 MOM.MAGIC@IDA55_MOMDEM.070E91	MOM	MAGIC	070E91	070EE2	ovr100		code					active	
 MOM.MAGIC@IDA55_MOMDEM.070FD2	MOM	MAGIC	070FD2	0710E7	ovr101		code					active	
 MOM.MAGIC@IDA55_MOMDEM.071931	MOM	MAGIC	071931	071FC3	ovr101		code					active	
-MOM.MAGIC@IDA55_MOMDEM.071FC3	MOM	MAGIC	071FC3	072150	ovr101		code					active	tier-3 review: held; placement on MOM.WIZARDS.090FE9 refused (routine placed)
 MOM.MAGIC@IDA55_MOMDEM.072150	MOM	MAGIC	072150	072159	ovr101		code					active	tier-3 review: held
+MOM.MAGIC@IDA55_MOMDEM.072184	MOM	MAGIC	072184	072671	ovr102		code					active	tier-3 review: held
 MOM.MAGIC@IDA55_MOMDEM.0734FB	MOM	MAGIC	0734FB	0737DB	ovr102		code					active	
 MOM.MAGIC@IDA55_MOMDEM.073C6C	MOM	MAGIC	073C6C	073C79	ovr102		code					active	tier-3 review: held
-MOM.MAGIC@IDA55_MOMDEM.07573B	MOM	MAGIC	07573B	075EAE	ovr103		code					active	tier-3 review: held; placement on MOM.WIZARDS.08BC8E refused (routine placed)
 MOM.MAGIC@IDA55_MOMDEM.081A26	MOM	MAGIC	081A26	081B89	ovr111		code					active	
 MOM.MAGIC@IDA55_MOMDEM.083F0A	MOM	MAGIC	083F0A	084117	ovr111		code					active	
 MOM.MAGIC@IDA55_MOMDEM.0857FC	MOM	MAGIC	0857FC	085857	ovr112		code					active	
@@ -8634,7 +8630,6 @@ MOM.MAGIC@IDA55_MOMDEM.0926BF	MOM	MAGIC	0926BF	092736	ovr126		code					active
 MOM.MAGIC@IDA55_MOMDEM.09BAFA	MOM	MAGIC	09BAFA	09BBD1	ovr130		code					active	
 MOM.MAGIC@IDA55_MOMDEM.0A4214	MOM	MAGIC	0A4214	0A425F	ovr136		code					active	
 MOM.MAGIC@IDA55_MOMDEM.0A425F	MOM	MAGIC	0A425F	0A42AA	ovr136		code					active	
-MOM.MAGIC@IDA55_MOMDEM.0A9753	MOM	MAGIC	0A9753	0A976F	ovr139		code					active	tier-3 review: held; placement on MOM.WIZARDS.0E6A7D refused (routine placed)
 MOM.MAGIC@IDA55_MOMDEM.0AA55F	MOM	MAGIC	0AA55F	0AA667	ovr139		code					active	
 MOM.MAGIC@IDA55_MOMDEM.0AB041	MOM	MAGIC	0AB041	0AB1EE	ovr139		code					active	
 MOM.MAGIC@IDA55_MOMDEM.0ABF18	MOM	MAGIC	0ABF18	0AC01D	ovr141		code					active	
@@ -8659,13 +8654,12 @@ MOM.MAGIC@IDA55_MOMDEM.0B04D2	MOM	MAGIC	0B04D2	0B05E4	ovr141		code					active
 MOM.MAGIC@IDA55_MOMDEM.0B05E4	MOM	MAGIC	0B05E4	0B0656	ovr141		code					active	
 MOM.MAGIC@IDA55_MOMDEM.0B090D	MOM	MAGIC	0B090D	0B0A29	ovr141		code					active	
 MOM.MAGIC@IDA55_MOMDEM.0B0B96	MOM	MAGIC	0B0B96	0B0C9D	ovr141		code					active	
-MOM.WIZARDS@IDA55_MOM100.01202B	MOM	WIZARDS	01202B	01202D	seg000		library					active	in CM.LIB FBRK, no public
-MOM.WIZARDS@IDA55_MOM100.01202D	MOM	WIZARDS	01202D	012064	seg000		library					active	in CM.LIB FBRK, no public
+MOM.WIZARDS@IDA55_MOM100.01202B	MOM	WIZARDS	01202B	01202D	seg000		library					active	tier-3 review: library
+MOM.WIZARDS@IDA55_MOM100.01202D	MOM	WIZARDS	01202D	012064	seg000		library					active	tier-3 review: library
 MOM.WIZARDS@IDA55_MOM100.012064	MOM	WIZARDS	012064	012068	seg000		library					active	in CM.LIB FBRK, no public
-MOM.WIZARDS@IDA55_MOM100.012A11	MOM	WIZARDS	012A11	012A39	seg000		library					active	in CM.LIB SETARGV, no public
+MOM.WIZARDS@IDA55_MOM100.012A11	MOM	WIZARDS	012A11	012A39	seg000		library					active	tier-3 review: library
 MOM.WIZARDS@IDA55_MOM100.0148F9	MOM	WIZARDS	0148F9	014908	seg001		code					active	
 MOM.WIZARDS@IDA55_MOM100.033A25	MOM	WIZARDS	033A25	033A2A	stub052		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.043BD7
-MOM.WIZARDS@IDA55_MOM100.034A7A	MOM	WIZARDS	034A7A	034A7F	stub098		stub					active	stub of MOM.WIZARDS@IDA55_MOM100.07C0B4
 MOM.WIZARDS@IDA55_MOM100.034BF3	MOM	WIZARDS	034BF3	034BF8	stub103		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.065960
 MOM.WIZARDS@IDA55_MOM100.034E46	MOM	WIZARDS	034E46	034E4B	stub109		stub					active	stub of MOM.WIZARDS@IDA55_MOM100.08660E
 MOM.WIZARDS@IDA55_MOM100.034EE7	MOM	WIZARDS	034EE7	034EEC	stub111		stub					active	stub of MOM.WIZARDS@IDA55_MOM100.08B56A
@@ -8698,7 +8692,6 @@ MOM.WIZARDS@IDA55_MOM100.036144	MOM	WIZARDS	036144	036149	stub154		stub					acti
 MOM.WIZARDS@IDA55_MOM100.036153	MOM	WIZARDS	036153	036158	stub154		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0AEE79
 MOM.WIZARDS@IDA55_MOM100.036158	MOM	WIZARDS	036158	03615D	stub154		stub					active	stub of MOM.WIZARDS@IDA55_MOM100.0E2D2C
 MOM.WIZARDS@IDA55_MOM100.03634D	MOM	WIZARDS	03634D	036352	stub158		stub					active	stub of MOM.MAGIC@IDA55_MOMDEM.0B090D
-MOM.WIZARDS@IDA55_MOM100.07C0B4	MOM	WIZARDS	07C0B4	07C184	ovr098		code					active	tier-3 review: held
 MOM.WIZARDS@IDA55_MOM100.08660E	MOM	WIZARDS	08660E	08661B	ovr109		code					active	tier-3 review: held
 MOM.WIZARDS@IDA55_MOM100.08B56A	MOM	WIZARDS	08B56A	08B5EE	ovr111		code					active	
 MOM.WIZARDS@IDA55_MOM100.0A00BD	MOM	WIZARDS	0A00BD	0A033C	ovr121		code					active	
@@ -8713,22 +8706,22 @@ MOM.WIZARDS@IDA55_MOM100.0C8CD0	MOM	WIZARDS	0C8CD0	0C8CD5	ovr142		code					activ
 MOM.WIZARDS@IDA55_MOM100.0DEC3F	MOM	WIZARDS	0DEC3F	0DEE90	ovr154		code					active	
 MOM.WIZARDS@IDA55_MOM100.0E2006	MOM	WIZARDS	0E2006	0E234B	ovr154		code					active	
 MOM.WIZARDS@IDA55_MOM100.0E2D2C	MOM	WIZARDS	0E2D2C	0E2E34	ovr154		code					active	
-MOM.MAGIC@IDA55_MOM100.010EDF	MOM	MAGIC	010EDF	010EE6	seg000		library					active	in CM.LIB VPRINTER, no public
-MOM.MAGIC@IDA55_MOM100.010EE6	MOM	MAGIC	010EE6	010EEF	seg000		library					active	in CM.LIB VPRINTER, no public
-MOM.MAGIC@IDA55_MOM100.010EEF	MOM	MAGIC	010EEF	010EF7	seg000		library					active	in CM.LIB VPRINTER, no public
+MOM.MAGIC@IDA55_MOM100.010EDF	MOM	MAGIC	010EDF	010EE6	seg000		library					active	tier-3 review: library
+MOM.MAGIC@IDA55_MOM100.010EE6	MOM	MAGIC	010EE6	010EEF	seg000		library					active	tier-3 review: library
+MOM.MAGIC@IDA55_MOM100.010EEF	MOM	MAGIC	010EEF	010EF7	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOM100.010EF7	MOM	MAGIC	010EF7	010F11	seg000		library					active	CM.LIB VPRINTER
-MOM.MAGIC@IDA55_MOM100.010F11	MOM	MAGIC	010F11	010F1E	seg000		library					active	in CM.LIB VPRINTER, no public
-MOM.MAGIC@IDA55_MOM100.010F1E	MOM	MAGIC	010F1E	010F27	seg000		library					active	in CM.LIB VPRINTER, no public
-MOM.MAGIC@IDA55_MOM100.010F27	MOM	MAGIC	010F27	010F57	seg000		library					active	in CM.LIB VPRINTER, no public
+MOM.MAGIC@IDA55_MOM100.010F11	MOM	MAGIC	010F11	010F1E	seg000		library					active	tier-3 review: library
+MOM.MAGIC@IDA55_MOM100.010F1E	MOM	MAGIC	010F1E	010F27	seg000		library					active	tier-3 review: library
+MOM.MAGIC@IDA55_MOM100.010F27	MOM	MAGIC	010F27	010F57	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOM100.0113AA	MOM	MAGIC	0113AA	0113CF	seg000		library					active	CM.LIB VRAM
 MOM.MAGIC@IDA55_MOM100.0113CF	MOM	MAGIC	0113CF	011449	seg000		library					active	CM.LIB VRAM
 MOM.MAGIC@IDA55_MOM100.0114F1	MOM	MAGIC	0114F1	011616	seg000		library					active	CM.LIB CPRINTF
 MOM.MAGIC@IDA55_MOM100.011624	MOM	MAGIC	011624	01163A	seg000		library					active	CM.LIB CPRINTF
-MOM.MAGIC@IDA55_MOM100.01163A	MOM	MAGIC	01163A	011664	seg000		library					active	in CM.LIB CRTINIT, no public
-MOM.MAGIC@IDA55_MOM100.011664	MOM	MAGIC	011664	011672	seg000		library					active	in CM.LIB CRTINIT, no public
+MOM.MAGIC@IDA55_MOM100.01163A	MOM	MAGIC	01163A	011664	seg000		library					active	tier-3 review: library
+MOM.MAGIC@IDA55_MOM100.011664	MOM	MAGIC	011664	011672	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOM100.011672	MOM	MAGIC	011672	0116FD	seg000		library					active	CM.LIB CRTINIT
 MOM.MAGIC@IDA55_MOM100.01171A	MOM	MAGIC	01171A	0117DB	seg000		library					active	CM.LIB CRTINIT
-MOM.MAGIC@IDA55_MOM100.0117DB	MOM	MAGIC	0117DB	0117FA	seg000		library					active	in CM.LIB CVTFAK, no public
+MOM.MAGIC@IDA55_MOM100.0117DB	MOM	MAGIC	0117DB	0117FA	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOM100.01210B	MOM	MAGIC	01210B	012124	seg000		library					active	CM.LIB GETCH
 MOM.MAGIC@IDA55_MOM100.01214B	MOM	MAGIC	01214B	012169	seg000		library					active	CM.LIB GETCH
 MOM.MAGIC@IDA55_MOM100.012169	MOM	MAGIC	012169	0121BD	seg000		library					active	CM.LIB GPTEXT
@@ -8737,17 +8730,17 @@ MOM.MAGIC@IDA55_MOM100.012238	MOM	MAGIC	012238	01224A	seg000		library					active
 MOM.MAGIC@IDA55_MOM100.0122E1	MOM	MAGIC	0122E1	01237E	seg000		library					active	CM.LIB MOVETEXT
 MOM.MAGIC@IDA55_MOM100.0125F9	MOM	MAGIC	0125F9	01260C	seg000		library					active	CM.LIB PUTCH
 MOM.MAGIC@IDA55_MOM100.01260C	MOM	MAGIC	01260C	012610	seg000		library					active	tier-3 review: library
-MOM.MAGIC@IDA55_MOM100.012610	MOM	MAGIC	012610	012648	seg000		library					active	in CM.LIB SCREEN, no public
-MOM.MAGIC@IDA55_MOM100.012648	MOM	MAGIC	012648	012676	seg000		library					active	in CM.LIB SCREEN, no public
-MOM.MAGIC@IDA55_MOM100.012676	MOM	MAGIC	012676	01273C	seg000		library					active	in CM.LIB SCREEN, no public
+MOM.MAGIC@IDA55_MOM100.012610	MOM	MAGIC	012610	012648	seg000		library					active	tier-3 review: library
+MOM.MAGIC@IDA55_MOM100.012648	MOM	MAGIC	012648	012676	seg000		library					active	tier-3 review: library
+MOM.MAGIC@IDA55_MOM100.012676	MOM	MAGIC	012676	01273C	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOM100.01273C	MOM	MAGIC	01273C	012778	seg000		library					active	CM.LIB SCREEN
 MOM.MAGIC@IDA55_MOM100.012778	MOM	MAGIC	012778	0127CD	seg000		library					active	CM.LIB SCREEN
-MOM.MAGIC@IDA55_MOM100.0127CD	MOM	MAGIC	0127CD	0127EF	seg000		library					active	in CM.LIB SCROLL, no public
+MOM.MAGIC@IDA55_MOM100.0127CD	MOM	MAGIC	0127CD	0127EF	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOM100.0127EF	MOM	MAGIC	0127EF	012955	seg000		library					active	CM.LIB SCROLL
 MOM.MAGIC@IDA55_MOM100.012AE7	MOM	MAGIC	012AE7	012AF1	seg000		library					active	CM.LIB WHEREXY
 MOM.MAGIC@IDA55_MOM100.012AF1	MOM	MAGIC	012AF1	012B00	seg000		library					active	CM.LIB WHEREXY
 MOM.MAGIC@IDA55_MOM100.012B00	MOM	MAGIC	012B00	012B13	seg000		library					active	CM.LIB WHEREXY
-MOM.MAGIC@IDA55_MOM100.012B43	MOM	MAGIC	012B43	012B56	seg000		library					active	in CM.LIB CLOSE, no public
+MOM.MAGIC@IDA55_MOM100.012B43	MOM	MAGIC	012B43	012B56	seg000		library					active	tier-3 review: library
 MOM.MAGIC@IDA55_MOM100.012F19	MOM	MAGIC	012F19	012F2F	seg000		library					active	CM.LIB FPRINTF
 MOM.MAGIC@IDA55_MOM100.031F7D	MOM	MAGIC	031F7D	031F82	stub050		stub					active	stub of MOM.MAGIC@IDA55_MOM100.042904
 MOM.MAGIC@IDA55_MOM100.042904	MOM	MAGIC	042904	0429A8	ovr050		code					active	
@@ -8767,10 +8760,10 @@ MOM.WIZARDS@IDA55_MOM101.0354F2	MOM	WIZARDS	0354F2	0354F7	stub158		stub					acti
 MOM.WIZARDS@IDA55_MOM101.085D93	MOM	WIZARDS	085D93	085DA0	ovr109		code					active	tier-3 review: held
 MOM.WIZARDS@IDA55_MOM101.0C8440	MOM	WIZARDS	0C8440	0C8445	ovr142		code					active	tier-3 review: held
 MOM.WIZARDS@IDA55_MOM101.0E1A24	MOM	WIZARDS	0E1A24	0E1BAE	ovr154		code					active	
-MOM.WIZARDS@IDA55_MOM110.01202B	MOM	WIZARDS	01202B	01202D	seg000		library					active	in CM.LIB FBRK, no public
-MOM.WIZARDS@IDA55_MOM110.01202D	MOM	WIZARDS	01202D	012064	seg000		library					active	in CM.LIB FBRK, no public
+MOM.WIZARDS@IDA55_MOM110.01202B	MOM	WIZARDS	01202B	01202D	seg000		library					active	tier-3 review: library
+MOM.WIZARDS@IDA55_MOM110.01202D	MOM	WIZARDS	01202D	012064	seg000		library					active	tier-3 review: library
 MOM.WIZARDS@IDA55_MOM110.012064	MOM	WIZARDS	012064	012068	seg000		library					active	in CM.LIB FBRK, no public
-MOM.WIZARDS@IDA55_MOM110.012B43	MOM	WIZARDS	012B43	012B4B	seg000		library					active	in CM.LIB EOF, no public
+MOM.WIZARDS@IDA55_MOM110.012B43	MOM	WIZARDS	012B43	012B4B	seg000		library					active	tier-3 review: library
 MOM.WIZARDS@IDA55_MOM110.035B36	MOM	WIZARDS	035B36	035B3B	stub141		stub					active	stub of MOM.WIZARDS@IDA55_MOM100.0C8A67
 MOM.WIZARDS@IDA55_MOM110.035B3B	MOM	WIZARDS	035B3B	035B40	stub141		stub					active	stub of MOM.WIZARDS@IDA55_MOM100.0C8B28
 MOM.WIZARDS@IDA55_MOM110.035B70	MOM	WIZARDS	035B70	035B75	stub142		stub					active	stub of MOM.WIZARDS@IDA55_MOM110.0CD6A0
@@ -8796,10 +8789,10 @@ MOM.WIZARDS@IDA55_MOM110.036318	MOM	WIZARDS	036318	03631D	stub158		stub					acti
 MOM.WIZARDS@IDA55_MOM110.0CD6A0	MOM	WIZARDS	0CD6A0	0CD6A5	ovr142		code					active	tier-3 review: held
 MOM.WIZARDS@IDA55_MOM120.033870	MOM	WIZARDS	033870	033875	stub085		stub					active	stub of MOM.WIZARDS@IDA55_MOM120.0701E0
 MOM.WIZARDS@IDA55_MOM120.0701E0	MOM	WIZARDS	0701E0	0701E5	ovr085		code					active	tier-3 review: held
-MOM.WIZARDS@IDA55_MOM130.01202B	MOM	WIZARDS	01202B	01202D	seg000		library					active	in CM.LIB FBRK, no public
-MOM.WIZARDS@IDA55_MOM130.01202D	MOM	WIZARDS	01202D	012064	seg000		library					active	in CM.LIB FBRK, no public
+MOM.WIZARDS@IDA55_MOM130.01202B	MOM	WIZARDS	01202B	01202D	seg000		library					active	tier-3 review: library
+MOM.WIZARDS@IDA55_MOM130.01202D	MOM	WIZARDS	01202D	012064	seg000		library					active	tier-3 review: library
 MOM.WIZARDS@IDA55_MOM130.012064	MOM	WIZARDS	012064	012068	seg000		library					active	in CM.LIB FBRK, no public
-MOM.WIZARDS@IDA55_MOM130.012B43	MOM	WIZARDS	012B43	012B4B	seg000		library					active	in CM.LIB EOF, no public
+MOM.WIZARDS@IDA55_MOM130.012B43	MOM	WIZARDS	012B43	012B4B	seg000		library					active	tier-3 review: library
 MOM.WIZARDS@IDA55_MOM130.035DB6	MOM	WIZARDS	035DB6	035DBB	stub142		stub					active	stub of MOM.WIZARDS@IDA55_MOM100.0BFFB6
 MOM.WIZARDS@IDA55_CMK.8007C970	MOM	WIZARDS	8007C970	8007C978	TEXT		library					active	Psy-Q 340 2MBYTE.OBJ 2MBYTE.OBJ
 MOM.WIZARDS@IDA55_CMK.8007C978	MOM	WIZARDS	8007C978	8007CAD4	TEXT		library					active	Psy-Q 340 2MBYTE.OBJ 2MBYTE.OBJ
@@ -8935,7 +8928,6 @@ MOM.WIZARDS@IDA55_CMK.800DA834	MOM	WIZARDS	800DA834	800DA880	TEXT		port					acti
 MOM.WIZARDS@IDA55_CMK.800DA900	MOM	WIZARDS	800DA900	800DA9A4	TEXT		code					active	
 MOM.WIZARDS@IDA55_CMK.800E3530	MOM	WIZARDS	800E3530	800E35B0	TEXT		code					active	
 MOM.WIZARDS@IDA55_CMK.800E4170	MOM	WIZARDS	800E4170	800E44C8	TEXT		code					active	
-MOM.WIZARDS@IDA55_CMK.800E4508	MOM	WIZARDS	800E4508	800E4528	TEXT		code					active	tier-3 review: held
 MOM.WIZARDS@IDA55_CMK.800E4528	MOM	WIZARDS	800E4528	800E4600	TEXT		port					active	
 MOM.WIZARDS@IDA55_CMK.800E8F08	MOM	WIZARDS	800E8F08	800E9030	TEXT		code					active	
 MOM.WIZARDS@IDA55_CMK.800E9030	MOM	WIZARDS	800E9030	800E90F8	TEXT		code					active	
@@ -9007,8 +8999,8 @@ MOM.WIZARDS@IDA55_CMK.80127D0C	MOM	WIZARDS	80127D0C	80127D18	TEXT		code					acti
 MOM.WIZARDS@IDA55_CMK.80127D18	MOM	WIZARDS	80127D18	80127D80	TEXT		port					active	
 MOM.WIZARDS@IDA55_CMK.80127D80	MOM	WIZARDS	80127D80	80127DA4	TEXT		code					active	
 MOM.WIZARDS@IDA55_CMK.8012802C	MOM	WIZARDS	8012802C	801284CC	TEXT		port					active	
-MOM.WIZARDS@IDA55_CMK.801284CC	MOM	WIZARDS	801284CC	801284EC	TEXT		code					active	tier-3 review: held
-MOM.WIZARDS@IDA55_CMK.801284EC	MOM	WIZARDS	801284EC	8012850C	TEXT		code					active	tier-3 review: held
+MOM.WIZARDS@IDA55_CMK.801284CC	MOM	WIZARDS	801284CC	801284EC	TEXT		port					active	
+MOM.WIZARDS@IDA55_CMK.801284EC	MOM	WIZARDS	801284EC	8012850C	TEXT		port					active	
 MOM.WIZARDS@IDA55_CMK.80128630	MOM	WIZARDS	80128630	80128954	TEXT		port					active	
 MOM.WIZARDS@IDA55_CMK.80128954	MOM	WIZARDS	80128954	80128C20	TEXT		port					active	
 MOM.WIZARDS@IDA55_CMK.80128CF0	MOM	WIZARDS	80128CF0	80128D64	TEXT		code					active	
@@ -9499,7 +9491,7 @@ MOM.WIZARDS@IDA55_CMK.80149080	MOM	WIZARDS	80149080	80149088	TEXT		code					acti
 MOM.WIZARDS@IDA55_CMK.80149088	MOM	WIZARDS	80149088	80149090	TEXT		code					active	tier-3 review: held
 MOM.WIZARDS@IDA55_CMK.80149090	MOM	WIZARDS	80149090	801493BC	TEXT		port					active	
 MOM.WIZARDS@IDA55_CMK.801493BC	MOM	WIZARDS	801493BC	801494F0	TEXT		port					active	
-MOM.WIZARDS@IDA55_CMK.801494F0	MOM	WIZARDS	801494F0	80149C20	TEXT		code					active	tier-3 review: held
+MOM.WIZARDS@IDA55_CMK.801494F0	MOM	WIZARDS	801494F0	80149C20	TEXT		port					active	
 MOM.WIZARDS@IDA55_CMK.80149C20	MOM	WIZARDS	80149C20	80149E30	TEXT		code					active	tier-3 review: held
 MOM.WIZARDS@IDA55_CMK.80149E30	MOM	WIZARDS	80149E30	80149EE4	TEXT		port					active	
 MOM.WIZARDS@IDA55_CMK.80149EE4	MOM	WIZARDS	80149EE4	80149FA4	TEXT		code					active	tier-3 review: held
@@ -9702,7 +9694,6 @@ MOM.DEAD@IDA55_CMK.800105C8	MOM	DEAD	800105C8	800106CC	TEXT		code					active
 MOM.DIPLO@IDA55_CMK.8005586C	MOM	DIPLO	8005586C	80055A44	TEXT		code					active	
 MOM.DIPLO@IDA55_CMK.80055A44	MOM	DIPLO	80055A44	80055B14	TEXT		code					active	
 MOM.DIPLO@IDA55_CMK.80055B14	MOM	DIPLO	80055B14	80055B4C	TEXT		code					active	
-MOM.DIPLO@IDA55_CMK.80056218	MOM	DIPLO	80056218	80056220	TEXT		code					active	tier-3 review: held
 MOM.DIPLO@IDA55_CMK.80058298	MOM	DIPLO	80058298	800585B0	TEXT		code					active	
 MOM.DIPLO@IDA55_CMK.800585B0	MOM	DIPLO	800585B0	80058640	TEXT		port					active	
 MOM.DIPLO@IDA55_CMK.80058640	MOM	DIPLO	80058640	80058AD8	TEXT		port					active	

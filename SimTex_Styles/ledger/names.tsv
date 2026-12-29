@@ -1345,6 +1345,7 @@ MOO1.STARLORD@IDA55_SL.01F74C	AdLib_Specific	1	Ad Lib MIDIPLAY.C, changed by Sim
 MOO1.STARLORD@IDA55_SL.01F7F6	Meta_Event	1	Ad Lib MIDIPLAY.C		2026-12-28
 MOO1.STARLORD@IDA55_SL.01F9BF	Sysex_Event	1	Ad Lib MIDIPLAY.C		2026-12-28
 MOO1.STARLORD@IDA55_SL.01F9E5	TimeOut	1	Ad Lib MIDIPLAY.C, changed by SimTex		2026-12-28
+MOO1.STARLORD@IDA55_SL.01FA11	Do_Midi_Events	3	SimTex_Styles	library, Ad Lib MIDIPLAY.C changed by SimTex: SimTex split the event loop out of TimeOut (the musRunning guard at 01F9E5 stayed); no Ad Lib identifier covers the split part, so it takes a SimTex-style name like Get_Music_Byte	2026-12-27
 MOO1.STARLORD@IDA55_SL.01FAF2	SoundColdInit	1	Ad Lib ADLIB.C		2026-12-28
 MOO1.STARLORD@IDA55_SL.01FB1A	SoundWarmInit	1	Ad Lib ADLIB.C		2026-12-28
 MOO1.STARLORD@IDA55_SL.01FBE3	SetMode	1	Ad Lib ADLIB.C		2026-12-28
@@ -4486,6 +4487,8 @@ MOM.WIZARDS@IDA55_CMK.80127D0C	Pointer_Y	3	SimTex_Styles	MoO2 Pointer_Y: returns
 MOM.WIZARDS@IDA55_CMK.80127D18	Move_Pointer	3	SimTex_Styles	port: moves the pointer by an x,y step clamped to 320x240, for the pad direction buttons; Pointer_X / Set_Pointer_Position family	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80127D80	Set_Pointer_Position	3	SimTex_Styles	MoO2 Set_Pointer_Position: x and y, -1 keeps a coordinate	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012802C	Do_Grid_Menu	3	SimTex_Styles	port: pad selection through an item table by rows and columns, pointer moved, sounds; returns the item, -1 or -2 - item	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801284CC	Grid_Menu	3	SimTex_Styles	port: Do_Grid_Menu with the alternate flag off (Circle selects, Cross cancels)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801284EC	Grid_Menu_With_Alt	3	SimTex_Styles	port: Do_Grid_Menu with the alternate flag on (Triangle returns -2 - index)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128630	Slide_Window_In	3	SimTex_Styles	port: camera offset from 7 screen heights to 0 while the window box is drawn, pointer hidden	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128954	Slide_Window_Out	3	SimTex_Styles	port: camera offset from 0 to 7 screen heights while the window box is drawn, pointer hidden	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128CF0	Get_String_Width	3	SimTex_Styles	MoO2 Get_String_Width: small-font pixel width, 6 per character, 2 per accent byte	2026-12-27
@@ -4942,6 +4945,7 @@ MOM.WIZARDS@IDA55_CMK.80148B80	Clip_Sprite_Quad	3	SimTex_Styles	port: clips a fo
 MOM.WIZARDS@IDA55_CMK.80148F28	Clip_Sprite	3	SimTex_Styles	port: trims a sprite primitive and its texture offsets to the clip window, 1 = fully outside; mode 2 uses Clip_Sprite2	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80149090	Draw_Tiled_Picture	3	SimTex_Styles	port: picture of tiles from a tile map and tile set ('#', '"' headers), each tile a sprite or a scaled quad	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801493BC	Uncompress_LZSS_Data	3	SimTex_Styles	port: LZSS with a 4096-byte ring, 12-bit offset, 4-bit length; MoO2 Uncompress_Data words	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801494F0	Do_Add_Sprite_Quad	3	SimTex_Styles	port: the worker behind Add_Sprite_Quad, in the Do_X form used for Do_Sliding_Popup	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80149E30	Add_Sprite_Quad	3	SimTex_Styles	port: the public forwarder to _Add_Sprite_Quad used by every sprite draw	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014A124	Project_Screen_Point	3	SimTex_Styles	port: screen point centred on 160, 120 through RotTransPers, writes back x, y	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014A378	RotTransPers	1	Psy-Q 340 LIBGTE.LIB SMP.OBJ		2026-12-28

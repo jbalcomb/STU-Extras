@@ -19,7 +19,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 002E96	Meta_Event		1990	AD-PROG.ZIP	MIDIPLAY.C	read	457	Meta_Event		same
 00305F	Sysex_Event		1990	AD-PROG.ZIP	MIDIPLAY.C	read	38	Sysex_Event		same
 003085	TimeOut		1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	44	TimeOut		same
-0030B1			1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	225	sub_30B1		rename
+0030B1			1990	AD-PROG.ZIP	MIDIPLAY.C	read, changed by SimTex	225	Do_Midi_Events		rename
 003192	SoundColdInit		1990	AD-PROG.ZIP	ADLIB.C	read	40	SoundColdInit		same
 0031BA	SoundWarmInit		1990	AD-PROG.ZIP	ADLIB.C	read	201	SoundWarmInit		same
 003283	SetMode		1990	AD-PROG.ZIP	ADLIB.C	read	112	SetMode		same

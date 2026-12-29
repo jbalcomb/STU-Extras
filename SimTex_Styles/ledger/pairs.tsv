@@ -3906,6 +3906,7 @@ MOO1.STARLORD@IDA55_SL.01EE1B	MOO1.VORTEX@IDA55_SL.0024BB	same	accepted	tier-3 r
 MOO1.STARLORD@IDA55_SL.01EE35	MOO1.VORTEX@IDA55_SL.0024D5	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Music_On); bytes changed 0.90	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EE4A	MOO1.VORTEX@IDA55_SL.0024EA	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Sound_Volume); bytes changed 0.90	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EE5F	MOO1.VORTEX@IDA55_SL.0024FF	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Test_For_Adlib); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.01FA11	MOO1.VORTEX@IDA55_SL.0030B1	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Do_Midi_Events); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0207C0	MOO1.VORTEX@IDA55_SL.003E60	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Stop_All_Adlib_Voices); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0207FE	MOO1.VORTEX@IDA55_SL.003E9E	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Play_Adlib_Sound_Effect); bytes changed 0.93	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0209C5	MOO1.VORTEX@IDA55_SL.004065	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Play_Adlib_Voice_Notes); bytes same	SimTex_Styles	2026-12-27
