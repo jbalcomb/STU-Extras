@@ -17,6 +17,8 @@ rewrote, on work copies only, from a spec (release, exe, action, start, end, [ow
              and made a function, with no wait for IDA's analysis in between (a wait lets the functions that
              jump to the code take it as a tail); one wait at the end, before the save
   label      the name column at start, an item head in no function (a library's data or emulator label)
+  unname     the function at start loses its name (IDA's sub_ comes back): a name SimTex_Styles took off it,
+             held by another function now
   xref       start is a far call IDA could not resolve (no relocation entry); a user code xref goes to the
              function at end, the one at the address as written goes, and a comment tells the call's target
 
@@ -53,7 +55,7 @@ OUT = ROOT / "out" / "function-mesh" / "patch-fix"
 DASM = Path("J:/STU_DASM")
 MAKES = ("make", "make-auto", "code", "split")
 CODE = {"IDA55_MOM140n": "140N", "IDA55_MOM15000": "15000", "IDA55_MOM15100": "15100", "IDA55_MOM15203": "15203",
-        "IDA55_MOM16000": "16000", "IDA55_SL": "SL"}
+        "IDA55_MOM16000": "16000", "IDA55_SL": "SL", "IDA55_MOMDEM": "DEM"}
 
 
 def read_spec(path=SPEC):
@@ -64,7 +66,7 @@ def read_spec(path=SPEC):
 def idc(label: str, rows) -> str:
     made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
     calls = []
-    for act in ("delete", "end", "make", "make-auto", "code", "split", "tail", "label", "xref"):
+    for act in ("delete", "end", "make", "make-auto", "code", "split", "tail", "label", "unname", "xref"):
         for r in rows:
             if r["action"] != act:
                 continue
@@ -83,6 +85,8 @@ def idc(label: str, rows) -> str:
                 calls.append(f"    ok = ok + split_fn({s:#x}, {int(r['end'], 16):#x});")
             elif act == "label":
                 calls.append(f'    ok = ok + label_fn({s:#x}, "{r["name"]}");')
+            elif act == "unname":
+                calls.append(f"    ok = ok + unname_fn({s:#x});")
             elif act == "xref":
                 calls.append(f"    ok = ok + xref_fn({s:#x}, {int(r['end'], 16):#x});")
             else:
@@ -224,6 +228,16 @@ static label_fn(s, name)
     if ( isTail(GetFlags(s)) ) {{ Message("label-not-head,%a\\n", s); return 0; }}
     if ( !MakeNameEx(s, name, SN_NOWARN) ) {{ Message("label-failed,%s,%a\\n", name, s); return 0; }}
     Message("labeled,%s,%a\\n", name, s);
+    return 1;
+}}
+
+static unname_fn(s)
+{{
+    auto old;
+    if ( GetFunctionAttr(s, FUNCATTR_START) != s ) {{ Message("not-start,%a\\n", s); return 0; }}
+    old = GetTrueName(s);
+    if ( !MakeNameEx(s, "", SN_NOWARN) ) {{ Message("unname-failed,%s,%a\\n", old, s); return 0; }}
+    Message("unnamed,%s,%a,%s\\n", old, s, GetTrueName(s));
     return 1;
 }}
 
