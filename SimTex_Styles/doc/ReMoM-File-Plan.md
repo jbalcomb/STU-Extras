@@ -96,6 +96,22 @@ The same scan on main finds the plan done but for one function. 156 files are ea
   2026-12-28). The form follows MoO2's `D:\MOX\OTHERS\ESTRINGS.C`, SimTex's own string-data file (`_string_data`,
   `_strings`, `Load_E_Strings`). MoO2's `F:\WLIBS\memory\strings.c` is a library of string functions, so plain
   `STRINGS` is not used. The arrays' names come in the later data-names pass.
+- **Shared headers** (2026-12-29). MoX and MoM each have three:
+
+  | set | types | constants | globals |
+  |---|---|---|---|
+  | MoX | `MOX_Types.h` | `MOX_Defs.h` | `MOX_Data.h` |
+  | MoM | `MOM_Types.h` | `MOM_Defs.h` | `MOM_Data.h` |
+
+  - The form is `<SET>_<Word>`, as with `MOX_Strings.c`.
+  - SimTex's own headers are not known: ORION2.EXE's debug info names only `.C`/`.ASM` modules.
+  - `Data` is SimTex's word for a file of data. MoO2 has `L:\MOX\TECHDATA.C` (technology_fields, buildings, weapons)
+    and `D:\MOX\OTHERS\AIDATA.C`, both data only.
+  - `Def` is SimTex's word for a file of fixed values. MoO2 has `D:\MOX\DIPLODEF.C`: personality_* modifiers and
+    threat_demand_chance, data only.
+  - `Types` is our choice in SimTex's style; MoO2 shows no file for types. Its `memory\struct.asm` is a routine
+    library, and `STRUCT` is a ledger stem.
+  - MoO2 put its game globals in `L:\MOX\MOX.C` itself. Plain `MOX.h` is not used, because ReMoM has no `MOX.c`.
 
 ## Open items
 
