@@ -1,5 +1,0 @@
-address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
-01202B			BC31	CM.LIB	FBRK	unique	320	sub_1202B		library
-01202D			BC31	CM.LIB	FBRK	unique	320	sub_1202D		library
-012064			BC31	CM.LIB	FBRK	unique	320	sub_12064		library
-012B43			BC31	CM.LIB	EOF	unique	119	sub_12B43		library

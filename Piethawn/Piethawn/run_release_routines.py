@@ -87,7 +87,8 @@ STUB_RELEASES = ("IDA55_MOO1_1993-09-10", "IDA55_MOO1_1993-09-27", "IDA55_MOO1_1
 # the fix deleted is withdrawn
 PATCH_FIXES = (OUT / "patch-function-fix.tsv", OUT / "patch-function-fix-2.tsv",   # rel-04 fix; the re-layout;
                OUT / "patch-function-fix-3.tsv",   # the re-layout's two helpers that held a block of their caller
-               OUT / "patch-function-fix-4.tsv")   # rel-06: 1.60 MAGIC 01458A, the overlapping entry
+               OUT / "patch-function-fix-4.tsv",   # rel-06: 1.60 MAGIC 01458A, the overlapping entry
+               OUT / "patch-function-fix-12.tsv")  # Borland RTL pieces IDA cut off (normalize, eof, close)
 # a patch's code copied unchanged into a later patch release (release, exe, address, of_release, of_address,
 # similarity): the row takes the decision SimTex_Styles gave the code it copies
 LATER_COPIES = (T3 / "rel-04.later-copies.tsv", T3 / "rel-05.later-copies.tsv",

@@ -64,6 +64,7 @@ MAKES = ("make", "make-auto", "code", "split")
 CODE = {"IDA55_MOM140n": "140N", "IDA55_MOM15000": "15000", "IDA55_MOM15100": "15100", "IDA55_MOM15203": "15203",
         "IDA55_MOM16000": "16000", "IDA55_SL": "SL", "IDA55_MOMDEM": "DEM",
         "IDA55_MOM100": "100", "IDA55_MOM101": "101", "IDA55_MOM110": "110", "IDA55_MOM120": "120",
+        "IDA55_MOM130": "130",
         "IDA55_CMK": "CMK"}
 
 

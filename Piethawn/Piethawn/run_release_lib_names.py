@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from library_names import lib_match  # noqa: E402
-from run_lib_match import LIBS  # noqa: E402
+from run_lib_match import LIBS, LOCAL_LABELS  # noqa: E402
 
 DASM = Path("J:/STU_DASM")
 LEDGER = Path("C:/STU/devel/STU-Extras/SimTex_Styles/ledger")
@@ -51,8 +51,10 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     mods = lib_match.modules(LIBS["borland31m"])
     with open(LEDGER / "releases.tsv", encoding="utf-8", newline="") as fh:
+        # a release's own routines (key <GAME>.<EXE>@<release>.<addr>, made from these files) are not placements
         placed_rows = {(r["release"], r["exe"], int(r["addr"], 16))
-                       for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE)}
+                       for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE)
+                       if f"@{r['release']}." not in r["routine"]}
     for rel in args.release:
         for exe in EXES:
             ep, dp = DASM / rel / f"{exe}.EXE", DASM / rel / f"{exe}.idb.ida55-functions.json"
@@ -81,11 +83,23 @@ def main(argv=None) -> int:
                     if c_name(h.name) not in names:
                         names.append(c_name(h.name))
                 name = names[0] if names else ""
+                inside = ""
+                if not name:
+                    # a routine with no symbol in its module: the RTL source's name at its offset (LOCAL_LABELS,
+                    # borland31m.locals.tsv); at no listed offset, the routine it falls in (a piece IDA cut off)
+                    off = a - lin(p.start)
+                    locs = LOCAL_LABELS.get(p.module.name.upper(), [])
+                    name = next((n for o, n, _ in locs if o == off), "")
+                    if not name:
+                        starts = [(lin(h.file_offset), c_name(h.name)) for h in lib_match.hits(placed)
+                                  if lin(p.start) <= lin(h.file_offset) <= a]
+                        starts += [(lin(p.start) + o, n) for o, n, _ in locs if o <= off]
+                        inside = max(starts)[1] if starts else ""
                 action = ("library" if not name else "same" if f["name"] in names else
                           "rename" if DUMMY.match(f["name"]) else "differs")
                 rows.append({"address": f"{a:06X}", "name": name, "aliases": " ".join(names[1:]), "version": "BC31",
                              "library": p.module.library, "object": p.module.name, "how": p.how,
-                             "bytes": str(p.length), "ida_name": f["name"], "inside": "", "action": action})
+                             "bytes": str(p.length), "ida_name": f["name"], "inside": inside, "action": action})
             if not rows:
                 continue
             path = OUT / f"{rel}.{exe}.bc31-names.tsv"
