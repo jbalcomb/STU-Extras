@@ -72,7 +72,8 @@ PLACEMENTS = T3 / "placements.review.tsv"
 # an answer naming a library routine from its SDK ("library, tier 1: Psy-Q LIBSND SsUtKeyOnV; ..."): a library
 # routine with that tier 1 name, the source what follows "tier 1:" (SimTex_Styles cmk-15)
 LIB_TIER1 = re.compile(r"library, tier 1: ([^;]+)")
-READ_LAST = ("cmk-11.SimTex_Styles-names.tsv", "cmk-12.SimTex_Styles-names.tsv", "cmk-15.SimTex_Styles-names.tsv")
+READ_LAST = ("cmk-11.SimTex_Styles-names.tsv", "cmk-12.SimTex_Styles-names.tsv", "cmk-15.SimTex_Styles-names.tsv",
+             "ctx-16.SimTex_Styles-names.tsv")
 ENTRY = re.compile(r"the key belongs on the real entry ([0-9A-F]{6,8})")
 PAIR_MOVES = T3 / "pair-moves.review.tsv"           # release-map rows SimTex_Styles' pair review withdrew
 PSYQ = HERE / "in" / "library-names" / "IDA55_CMK.WIZARDS.psyq-names.tsv"
