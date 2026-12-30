@@ -4291,6 +4291,7 @@ MOM.MAGIC@IDA55_MOM100.042904	Set_Premade_Wizard_Profile	3	SimTex_Styles	copies 
 MOM.WIZARDS@IDA55_MOM101.0E1A24	AI_Target_Weak_Stacks	3	SimTex_Styles	AI: idle stacks attack an enemy stack within 2 at a third of their strength	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8007C970	__main	1	Psy-Q 340 2MBYTE.OBJ 2MBYTE.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8007C978	start	1	Psy-Q 340 2MBYTE.OBJ 2MBYTE.OBJ		2026-12-28
+MOM.WIZARDS@IDA55_CMK.8007CA34	Print_Event_Labels	3	SimTex_Styles	port: prints four event names (Conjunction, Bad Moon / Good Moon, Mana Short; decoded with the Civizard font table) in two lines into VRAM text slot 2 at rows 120 and 132; six callers	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8007CAD4	Reload_Main_Screen_Pictures	3	SimTex_Styles	port: main screen BMF pictures LZSS-decoded and uploaded to VRAM plus terrain; called after overlays (Combat, Banish_Wizard); MoM Load_Main_Screen_Pictures / Reload_ family	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8007CF5C	Load_Map_Terrain_Pictures	3	SimTex_Styles	port: WORLD0 / WORLD1 palettes and tile sheet into VRAM, four tile blocks decoded, reduced map rebuilt	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8007D150	Move_Pointer_To_Map_Cursor	3	SimTex_Styles	port: puts the pad pointer on the map cursor square (24 px squares)	2026-12-27
@@ -4590,8 +4591,10 @@ MOM.WIZARDS@IDA55_CMK.8012DF4C	Memory_Card_Screen_Redraw	3	SimTex_Styles	port: h
 MOM.WIZARDS@IDA55_CMK.8012DF8C	Check_Memory_Cards	3	SimTex_Styles	port: both slots checked with checking / no card / unformatted messages	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012E29C	Find_Memory_Card_Saves	3	SimTex_Styles	port: the two BISLPS-00618X0n files looked up, headers read and their descriptions printed	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012E58C	Show_Message_Box	3	SimTex_Styles	message count set, Draw_Message_Box, frame shown	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8012E5BC	Show_Loading_Data_Message	3	SimTex_Styles	port: Show_Message_Box with "Loading data...%" (80068552); Show_Loading_Message (8012E628) is taken by the load screen's message	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012E5E8	Show_Formatting_Message	3	SimTex_Styles	port: "formatting, please wait" message shown for two frames before MemCard_Format; for Load_Screen; Show_Message_Box family; code read (text read as likely)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012E628	Show_Loading_Message	3	SimTex_Styles	port: 80116DC0, then the "loading, please wait" message for two frames before the save is copied in; for Load_Screen; Show_Message_Box family; code read (text read as likely)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8012E66C	Show_Saving_Data_Message	3	SimTex_Styles	port: Show_Message_Box with "Saving data...%" (80068530); Show_Loading_Data_Message is its pair	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012E698	Fade_Into_Screen	3	SimTex_Styles	MoO2 Fade_Into_Screen: fade from black over the screen draw callback	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012E720	Fade_To_Black	3	SimTex_Styles	MoO2 Fade_To_Black: fade to black over the screen draw callback	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012F298	Init_Loaded_Game	3	SimTex_Styles	city areas, roads, units compacted, AI wizard fields and per-player tables reset after a load; MoM Update_Loaded_Game family (taken)	2026-12-27
@@ -4816,6 +4819,7 @@ MOM.WIZARDS@IDA55_CMK.8013C3AC	SpuVmSetProgVol	1	Psy-Q 330 LIBSND.LIB VMANAGER.O
 MOM.WIZARDS@IDA55_CMK.8013C420	SpuVmGetProgVol	1	Psy-Q 330 LIBSND.LIB VMANAGER.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8013C474	SpuVmSetProgPan	1	Psy-Q 330 LIBSND.LIB VMANAGER.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8013C4E8	SpuVmGetProgPan	1	Psy-Q 330 LIBSND.LIB VMANAGER.OBJ		2026-12-28
+MOM.WIZARDS@IDA55_CMK.8013D058	SsUtKeyOnV	1	Psy-Q LIBSND SsUtKeyOnV		2026-12-29
 MOM.WIZARDS@IDA55_CMK.8013D570	SsUtPitchBend	1	Psy-Q 330 LIBSND.LIB VMANAGER.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8013D854	SsUtGetDetVVol	1	Psy-Q 330 LIBSND.LIB VMANAGER.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8013D8AC	SsUtSetDetVVol	1	Psy-Q 330 LIBSND.LIB VMANAGER.OBJ		2026-12-28

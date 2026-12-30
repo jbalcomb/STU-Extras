@@ -24,7 +24,8 @@ Rules (ledger README, Keys; SimTex_Styles 2026-12-27):
   second EXE of the oldest release (STARLORD and VORTEX) is a routine of its own, joined to the first by an accepted
   same pair (reviewer SimTex_Styles, source "tier-3 review"); the tier 3 name sits on the first only.
 - kind: port for Civizard rows whose reason starts "port", patch for the community patches' rows (1.40n-1.60), code
-  otherwise; library for decision library (no name).
+  otherwise; library for decision library (no name), and for a name whose reason starts "library, tier 1: <source>"
+  (a tier 1 name from that SDK).
 - The community patches (rel-04, SimTex_Styles and Jim 2026-12-28): a hold "placement: the patch's rewrite of X (<key>)"
   is an accepted placement, a releases row on <key> with code rewritten; a row "same as <release> <addr>" takes that
   row's decision; the patch's code copied into later patch releases (rel-04.later-copies.tsv) does too. A release-map
@@ -68,7 +69,10 @@ T3 = HERE / "out" / "tier3-release"
 OUT = HERE / "out" / "release-maps"
 DASM = Path("J:/STU_DASM")
 PLACEMENTS = T3 / "placements.review.tsv"
-READ_LAST = ("cmk-11.SimTex_Styles-names.tsv", "cmk-12.SimTex_Styles-names.tsv")
+# an answer naming a library routine from its SDK ("library, tier 1: Psy-Q LIBSND SsUtKeyOnV; ..."): a library
+# routine with that tier 1 name, the source what follows "tier 1:" (SimTex_Styles cmk-15)
+LIB_TIER1 = re.compile(r"library, tier 1: ([^;]+)")
+READ_LAST = ("cmk-11.SimTex_Styles-names.tsv", "cmk-12.SimTex_Styles-names.tsv", "cmk-15.SimTex_Styles-names.tsv")
 ENTRY = re.compile(r"the key belongs on the real entry ([0-9A-F]{6,8})")
 PAIR_MOVES = T3 / "pair-moves.review.tsv"           # release-map rows SimTex_Styles' pair review withdrew
 PSYQ = HERE / "in" / "library-names" / "IDA55_CMK.WIZARDS.psyq-names.tsv"
@@ -260,6 +264,7 @@ def main() -> int:
             rows[(r["release"], r["exe"], r["address"].upper())] = r   # (rel-05's code read of rel-04's holds)
     rows = list(rows.values())
     log = []
+    review_tier1 = []
     rows, patch_place, copy_of = patch_rows(rows, log)
     rank = lambda r: (RELEASES_IN_ORDER.index(r["release"]), r["exe"] != "STARLORD", r["exe"], int(r["address"], 16))
 
@@ -291,7 +296,7 @@ def main() -> int:
     # named: one routine per (game, name)
     by_name = defaultdict(list)
     for r in rows:
-        if r["decision"] == "name":
+        if r["decision"] == "name" and not LIB_TIER1.match(r["reason"]):
             by_name[(game_of(r["release"]), r["name"])].append(r)
     for (game, name), rs in sorted(by_name.items()):
         rs.sort(key=rank)
@@ -339,7 +344,11 @@ def main() -> int:
     NOT_PLACE = re.compile(r"not a placement|placement only if|placement or a new name is still open")  # as place.py
     for r in sorted(rows, key=rank):
         k3 = (r["release"], r["exe"], r["address"].upper())
-        if r["decision"] == "library":
+        if r["decision"] == "name" and (m := LIB_TIER1.match(r["reason"])):
+            k = new_routine(r, "library", "tier-3 review: library")
+            if k:
+                review_tier1.append({"routine": k, "name": r["name"], "source": m.group(1)})
+        elif r["decision"] == "library":
             new_routine(r, "library", "tier-3 review: library")
         elif r["decision"] == "hold":
             p = place.get(k3)
@@ -444,7 +453,7 @@ def main() -> int:
     # Star Lords' Microsoft C 6.00 run-time (run_starlords_lib_names.py) the same way: a function inside a placed
     # module with no public at its start (action library) is library code with no name; an address where IDA has
     # no function yet (create, inside) waits for the function to be made in the IDB
-    tier1 = []
+    tier1 = list(review_tier1)
     # an accepted placement is a releases row on its reference routine, not a library routine of the release (the
     # MoO1 releases' c0.ASM start, placed on STARTX: SimTex_Styles 2026-12-29)
     taken = {(r["release"], r["exe"], r["addr"]) for r in routines} | \
