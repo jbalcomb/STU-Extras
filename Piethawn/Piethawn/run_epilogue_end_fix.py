@@ -197,6 +197,12 @@ def databases(registry: Dict, which: List[str]) -> List[Tuple]:
             idb, exe_path, dump, game, exe = PORTS[code]
             out.append((code, Path(idb), Path(exe_path), Path(dump), game, exe, Path(idb).parent.name))
             continue
+        if code in COPIES:                                  # asked for by name only, never by "releases"
+            of, idb = COPIES[code]
+            e = registry["binaries"][of]
+            g, x = by_exe[of]
+            out.append((code, Path(idb), resolve(e["path"]), Path(idb + ".ida55-functions.json"), g, x, None))
+            continue
         if code != "releases" and code in by_exe:
             e = registry["binaries"][code]
             g, x = by_exe[code]
@@ -216,6 +222,11 @@ def databases(registry: Dict, which: List[str]) -> List[Tuple]:
                         idb.parent.name))
     return out
 
+
+# Other copies of a production database (its EXE, its address frame): code -> (production code, idb); named by
+# code only. J:'s MoO1 1.3 databases are copies of the C: ones (moo1_130's frame, 0x10000 below the official 1.3's).
+COPIES = {"ORI130J": ("ORI", "J:/STU_DASM/IDA55_MOO1130/orion.idb"),
+          "STM130J": ("STM", "J:/STU_DASM/IDA55_MOO1130/starmap.idb")}
 
 # Releases that are not Borland MZ EXEs (Star Lords: MS C, NE; Civizard: PS-X, MIPS): not in the registry, so the
 # mesh and the end fix never see them; run_ledger_apply_idb.py names them by code. (idb, exe, dump, game, exe)
