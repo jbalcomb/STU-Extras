@@ -3,7 +3,11 @@
 rewrote, on work copies only, from a spec (release, exe, action, start, end, [owner,] note):
 
   delete     the function at start goes; its name goes too unless a make starts there
+  noret      the function at start loses IDA's no-return flag (a routine that returns: IDA cut its callers at the
+             call, Civizard's MIPS code)
   end        the function at start ends at end (the byte before end must be retf); its old tail is undefined
+  end-code   like end with no retf check (MIPS): a longer end makes the added bytes code first, a shorter one
+             leaves the cut bytes undefined
   make       start..end is undefined, made code instruction by instruction and made a function (start must be
              push bp / mov bp,sp, the byte before end retf or ret); names strictly inside with no references go
   make-auto  a function at start with IDA's own end and chunks (Main_Screen's patch hooks)
@@ -69,13 +73,17 @@ def read_spec(path=SPEC):
 def idc(label: str, rows) -> str:
     made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
     calls = []
-    for act in ("delete", "end", "make", "make-auto", "code", "split", "tail", "label", "unname", "xref", "comment"):
+    for act in ("noret", "delete", "end", "end-code", "make", "make-auto", "code", "split", "tail", "label", "unname", "xref", "comment"):
         for r in rows:
             if r["action"] != act:
                 continue
             s = int(r["start"], 16)
             if act == "delete":
                 calls.append(f"    ok = ok + del_fn({s:#x}, {int(s not in made)});")
+            elif act == "noret":
+                calls.append(f"    ok = ok + noret_fn({s:#x});")
+            elif act == "end-code":
+                calls.append(f"    ok = ok + end_code_fn({s:#x}, {int(r['end'], 16):#x});")
             elif act == "end":
                 calls.append(f"    ok = ok + end_fn({s:#x}, {int(r['end'], 16):#x});")
             elif act == "make":
@@ -105,6 +113,37 @@ static del_fn(s, drop_name)
     if ( !DelFunction(s) ) {{ Message("del-failed,%a\\n", s); return 0; }}
     if ( drop_name && GetTrueName(s) != "" ) {{ Message("name-removed,%s,%a\\n", GetTrueName(s), s); MakeNameEx(s, "", SN_NOWARN); }}
     Message("deleted,%a\\n", s);
+    return 1;
+}}
+
+static noret_fn(s)
+{{
+    if ( GetFunctionAttr(s, FUNCATTR_START) != s ) {{ Message("not-start,%a\\n", s); return 0; }}
+    SetFunctionFlags(s, GetFunctionFlags(s) & ~FUNC_NORET);
+    if ( GetFunctionFlags(s) & FUNC_NORET ) {{ Message("noret-kept,%a\\n", s); return 0; }}
+    Message("noret-cleared,%a\\n", s);
+    return 1;
+}}
+
+static end_code_fn(s, e)
+{{
+    auto old, ea;
+    if ( GetFunctionAttr(s, FUNCATTR_START) != s ) {{ Message("not-start,%a\\n", s); return 0; }}
+    old = GetFunctionAttr(s, FUNCATTR_END);
+    if ( e > old ) {{
+        for ( ea = old; ea < e; ea = ea + 1 )
+            if ( GetFunctionAttr(ea, FUNCATTR_START) != BADADDR ) {{ Message("owned,%a,%a\\n", ea, GetFunctionAttr(ea, FUNCATTR_START)); return 0; }}
+        MakeUnknown(old, e - old, DOUNK_SIMPLE);
+        for ( ea = old; ea < e; ) {{
+            if ( !MakeCode(ea) ) {{ Message("code-failed,%a\\n", ea); return 0; }}
+            ea = ea + ItemSize(ea);
+        }}
+        if ( ea != e ) {{ Message("code-overran,%a,%a\\n", s, ea); return 0; }}
+    }}
+    if ( !SetFunctionEnd(s, e) ) {{ Message("end-failed,%a\\n", s); return 0; }}
+    if ( old > e ) MakeUnknown(e, old - e, DOUNK_SIMPLE);
+    if ( GetFunctionAttr(s, FUNCATTR_END) != e ) {{ Message("end-differs,%a,%a\\n", s, GetFunctionAttr(s, FUNCATTR_END)); return 0; }}
+    Message("ended,%a,%a\\n", s, e);
     return 1;
 }}
 
@@ -301,6 +340,7 @@ static main(void)
 def check(rows, new_dump: Path):
     """(ok, problems) of the copy's dump against the spec."""
     funcs = json.loads(new_dump.read_text())["functions"]
+    flags = {int(f["start_linear"], 16): f["flags"] for f in funcs}
     fs = {int(f["start_linear"], 16): int(f["end_linear"], 16) for f in funcs}
     chunk_of = {}
     for f in funcs:
@@ -318,7 +358,9 @@ def check(rows, new_dump: Path):
         elif r["action"] == "tail" and not any(a <= s and int(r["end"], 16) <= e and o == int(r["owner"], 16)
                                                for a, (e, o) in chunk_of.items()):
             bad.append(f"{s:06X}..{r['end']} not in a chunk of {r['owner']}")
-        elif r["action"] in ("make", "end", "code", "split") and fs.get(s) != int(r["end"], 16):
+        elif r["action"] == "noret" and flags.get(s, 1) & 1:
+            bad.append(f"{s:06X} still no-return")
+        elif r["action"] in ("make", "end", "end-code", "code", "split") and fs.get(s) != int(r["end"], 16):
             bad.append(f"{s:06X} ends {fs.get(s, 0):06X}, want {r['end']}")
         elif r["action"] == "make-auto" and s not in fs:
             bad.append(f"{s:06X} no function")
@@ -338,7 +380,7 @@ def main(argv=None) -> int:
     stamp = datetime.now().strftime("%Y%m%d%H%M%S")
     results = []
     for (rel, exe), rows in sorted(by_idb.items()):
-        code = f"{exe[:3]}{CODE[rel]}"
+        code = f"{exe if rel == 'IDA55_CMK' and exe.startswith('WIZ') else exe[:3]}{CODE[rel]}"
         idb = DASM / rel / f"{exe}.idb"
         label = f"{code.lower()}-patchfix"
         work = OUT / f"{code}-{stamp}"
