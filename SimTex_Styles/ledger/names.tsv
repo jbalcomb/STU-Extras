@@ -4505,6 +4505,9 @@ MOM.WIZARDS@IDA55_CMK.801294C4	Add_Text_Line_String	3	SimTex_Styles	16-bit strin
 MOM.WIZARDS@IDA55_CMK.8012957C	Decode_Text_Lines	3	SimTex_Styles	message template to wrapped lines, placeholder codes replaced by city, wizard, unit, spell names and numbers; MoO2 Decode_Text_* family	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80129B24	Decode_Centered_Text_Lines	3	SimTex_Styles	Decode_Text_Lines, then each new line centred with leading spaces	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80129C4C	Add_Empty_Text_Line	3	SimTex_Styles	empty line added to the text line buffer, count + 1	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80129C8C	Print_Shadowed_Text_Lines	3	SimTex_Styles	port, new routine: Decode_Text_Lines, then Print_Shadowed_Text per line; callers ARTIF, DIPLO	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80129D54	Print_Plain_Text_Lines	3	SimTex_Styles	port, new routine: Decode_Text_Lines, then Print_Plain_Text per line; caller SPELLS Print_Research_Spellbook_Text (spell value > 0)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80129E1C	Print_Blurred_Text_Lines	3	SimTex_Styles	port, new routine: Decode_Text_Lines, then Print_Blurred_Text per line; caller SPELLS Print_Research_Spellbook_Text (spell value <= 0)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80129EE4	CIV_main	3	SimTex_Styles	port: the C main of Civizard; it merges MoM MAGIC main (menu loop) and WIZARDS main (game) in one EXE, so it is neither; named as ReMoM's MOM_main is (README: one EXE, the reference mains keep main) (Jim, 2026-12-28)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A14C	Play_Game	3	SimTex_Styles	new or loaded game: state reset, overland next, Screen_Control loop repeated on restart; from main	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A3AC	Load_Main_Menu_Overlay	3	SimTex_Styles	port: MAGIC.BMF menu / new-game code decoded into the overlay areas	2026-12-27
@@ -4956,7 +4959,11 @@ MOM.WIZARDS@IDA55_CMK.80148F28	Clip_Sprite	3	SimTex_Styles	port: trims a sprite 
 MOM.WIZARDS@IDA55_CMK.80149090	Draw_Tiled_Picture	3	SimTex_Styles	port: picture of tiles from a tile map and tile set ('#', '"' headers), each tile a sprite or a scaled quad	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801493BC	Uncompress_LZSS_Data	3	SimTex_Styles	port: LZSS with a 4096-byte ring, 12-bit offset, 4-bit length; MoO2 Uncompress_Data words	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801494F0	Do_Add_Sprite_Quad	3	SimTex_Styles	port: the worker behind Add_Sprite_Quad, in the Do_X form used for Do_Sliding_Popup	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80149C20	Add_Corner_Sprite_Quad	3	SimTex_Styles	port: POLY_FT4 from four free corners (x0,y0..x3,y3), u,v, tw,th, tpage, clut, semi, shade; no clip, flip or projection, AddPrim directly; no callers	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80149E30	Add_Sprite_Quad	3	SimTex_Styles	port: the public forwarder to _Add_Sprite_Quad used by every sprite draw	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80149EE4	Add_Sprite_Quad_Flip_H	3	SimTex_Styles	port: Add_Sprite_Quad with flipH 1, flipV 0; no callers	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80149FA4	Add_Sprite_Quad_Flip_V	3	SimTex_Styles	port: Add_Sprite_Quad with flipH 0, flipV 1; no callers	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014A064	Add_Sprite_Quad_Flip_HV	3	SimTex_Styles	port: Add_Sprite_Quad with flipH 1, flipV 1; no callers	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014A124	Project_Screen_Point	3	SimTex_Styles	port: screen point centred on 160, 120 through RotTransPers, writes back x, y	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014A378	RotTransPers	1	Psy-Q 340 LIBGTE.LIB SMP.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8014A3A4	RotTransPers3	1	Psy-Q 340 LIBGTE.LIB SMP.OBJ		2026-12-28
@@ -4981,7 +4988,9 @@ MOM.WIZARDS@IDA55_CMK.8014A96C	Draw_Unscaled_Sprite_16	3	SimTex_Styles	port: 16-
 MOM.WIZARDS@IDA55_CMK.8014AA70	Print_Glyph_To_Buffer	3	SimTex_Styles	port: one 12 x 12 font glyph into the 4-bit text pixel buffer (6 x 12 byte cells, 21 per row), optional drop shadow; MoO2 Print_Character_To_Bitmap words	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014AC24	Print_Text_String	3	SimTex_Styles	port: -1 terminated 16-bit string composed into the text buffer as 12-pixel text sprites, new sprite past 256 pixels, VRAM slot and palette	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B240	Print_Shadowed_Text	3	SimTex_Styles	port: Print_Text_String with the drop-shadow flag on (stack args 0, 1)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014B278	Print_Shadowed_Blurred_Text	3	SimTex_Styles	port, new routine: Print_Text_String with flag1 and the shadow flag; no callers	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B2B0	Print_Plain_Text	3	SimTex_Styles	port: Print_Text_String with both flags off (stack args 0, 0)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014B2E4	Print_Blurred_Text	3	SimTex_Styles	port: Print_Text_String with flag1 (each text sprite samples a quarter-width, 3-row strip stretched over the box: a blurred bar), no shadow; Print_Shadowed_Text / Print_Plain_Text family; called by Print_Blurred_Text_Lines	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B594	Upload_Text_Buffer_XY	3	SimTex_Styles	port: LoadImage of the composed text buffer to a VRAM slot plus x, y offsets, waits; worker behind Upload_Text_Buffer	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B658	Upload_Text_Buffer	3	SimTex_Styles	port: Upload_Text_Buffer_XY at the slot start	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B67C	Upload_Text_Buffer_Y	3	SimTex_Styles	port: Upload_Text_Buffer_XY at a vertical offset	2026-12-27
@@ -5060,6 +5069,8 @@ MOM.WIZARDS@IDA55_CMK.8014E938	Read_Pad	3	SimTex_Styles	port: both pads' held an
 MOM.MAGIC@IDA55_CMK.80012AF8	Load_Resident_Pictures	3	SimTex_Styles	port: CD file 5 entries into the resident picture tables of the WIZARDS screens (Info_Menu_Popup and Army_List_Screen windows and others); called once by main at start-up; no 1.31 counterpart; code read	2026-12-27
 MOM.MAGIC@IDA55_CMK.80012BE0	Load_Item_Data	3	SimTex_Styles	port: the prefab item table (ITEMDATA, 250 records of 0x3C bytes) copied from the overlay for Item_Create_From_ITEMDATA / Item_Create_Prefab; where 1.31 reads single ITEMDATA.LBX records; for Main_Menu_Screen_Control; code read	2026-12-27
 MOM.MAGIC@IDA55_CMK.80012C10	Newgame_Control	3	SimTex_Styles	sets the new game defaults, clears the six wizard records, loads the art and runs the new game state machine; beside Main_Menu_Screen_Control	2026-12-27
+MOM.MAGIC@IDA55_CMK.80012FA4	Draw_Newgame_Plate_Left	3	SimTex_Styles	port: Draw_Sprite_16 of the left blank 72x16 button plate (u 18h, v 78h) on GRPH/NEWGAME.BMF page 20, clut 74h; no callers; read MoO2_Debug 2026-12-29	2026-12-27
+MOM.MAGIC@IDA55_CMK.80013014	Draw_Newgame_Plate_Right	3	SimTex_Styles	port: as Draw_Newgame_Plate_Left with the right plate (u 70h); no callers	2026-12-27
 MOM.MAGIC@IDA55_CMK.80013084	Print_Newgame_Options_Text	3	SimTex_Styles	prints the new game options title, labels, current values and the help line	2026-12-27
 MOM.MAGIC@IDA55_CMK.8001338C	Update_Newgame_Option	3	SimTex_Styles	draws the selected option's highlight and cycles its value when activated, then reprints the text	2026-12-27
 MOM.MAGIC@IDA55_CMK.80013818	Get_Newgame_Options_Choice	3	SimTex_Styles	port: pad selection loop over the six option positions with a redraw callback; returns the choice or -1	2026-12-27
