@@ -1575,6 +1575,7 @@ MOO1.STARLORD@IDA55_SL.049AB8	Play_Speaker_Sample	3	SimTex_Styles	plays a digiti
 MOO1.STARLORD@IDA55_SL.049B4E	Hook_Speaker_Sample_Timer	3	SimTex_Styles	PIT/speaker to sample mode, hooks int 8 and int 9; same as VORTEX 004BBE	2026-12-27
 MOO1.STARLORD@IDA55_SL.049C1A	Sound_Play_Mode	3	SimTex_Styles	returns the playback mode (0 silent, 1-3); noun-first accessor; same as VORTEX 004C8A	2026-12-27
 MOO1.STARLORD@IDA55_SL.049C40	_astart	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-28
+MOO1.STARLORD@IDA55_SL.049D02	___aDBretaddr	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-30
 MOO1.STARLORD@IDA55_SL.049D03	_cintDIV	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-29
 MOO1.STARLORD@IDA55_SL.049D13	_amsg_exit	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-29
 MOO1.STARLORD@IDA55_SL.049D38	_cinit	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-28
@@ -1583,6 +1584,7 @@ MOO1.STARLORD@IDA55_SL.049E04	_exit	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.as
 MOO1.STARLORD@IDA55_SL.049E0C	_cexit	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-29
 MOO1.STARLORD@IDA55_SL.049E16	_c_exit	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-29
 MOO1.STARLORD@IDA55_SL.049E80	_ctermsub	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-28
+MOO1.STARLORD@IDA55_SL.049EAD	initterm	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-30
 MOO1.STARLORD@IDA55_SL.049EC0	_FF_MSGBANNER	1	Microsoft C C600 MLIBCE.LIB dos\crt0msg.asm		2026-12-28
 MOO1.STARLORD@IDA55_SL.049EE2	_fptrap	1	Microsoft C C600 MLIBCE.LIB crt0fp.asm		2026-12-28
 MOO1.STARLORD@IDA55_SL.049EE8	_aFchkstk	1	Microsoft C C600 MLIBCE.LIB chkstk.asm		2026-12-28
@@ -1781,6 +1783,7 @@ MOO1.VORTEX@IDA55_SL.00E5C3	Add_Button_Field	3	SimTex_Styles	same routine as STA
 MOO1.VORTEX@IDA55_SL.00E8C5	Clear_Fields	3	SimTex_Styles	same routine as STARLORD Clear_Fields (42BA5, 31 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.00EC6F	Add_Hidden_Field	3	SimTex_Styles	same routine as STARLORD Add_Hidden_Field (42F4F, 345 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.0113C0	_astart	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-28
+MOO1.VORTEX@IDA55_SL.011482	___aDBretaddr	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-30
 MOO1.VORTEX@IDA55_SL.011483	_cintDIV	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-29
 MOO1.VORTEX@IDA55_SL.011493	_amsg_exit	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-29
 MOO1.VORTEX@IDA55_SL.0114B8	_cinit	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-28
@@ -1789,6 +1792,7 @@ MOO1.VORTEX@IDA55_SL.011584	_exit	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm	
 MOO1.VORTEX@IDA55_SL.01158C	_cexit	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-29
 MOO1.VORTEX@IDA55_SL.011596	_c_exit	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-29
 MOO1.VORTEX@IDA55_SL.011600	_ctermsub	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-28
+MOO1.VORTEX@IDA55_SL.01162D	initterm	1	Microsoft C C600 MLIBCE.LIB dos\crt0dat.asm		2026-12-30
 MOO1.VORTEX@IDA55_SL.011640	_FF_MSGBANNER	1	Microsoft C C600 MLIBCE.LIB dos\crt0msg.asm		2026-12-28
 MOO1.VORTEX@IDA55_SL.011662	_fptrap	1	Microsoft C C600 MLIBCE.LIB crt0fp.asm		2026-12-28
 MOO1.VORTEX@IDA55_SL.011668	_aFchkstk	1	Microsoft C C600 MLIBCE.LIB chkstk.asm		2026-12-28

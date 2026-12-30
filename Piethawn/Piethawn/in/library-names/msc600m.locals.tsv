@@ -1,0 +1,3 @@
+module	offset	name	label	source	how
+dos\crt0.asm	C2	___aDBretaddr	___aDBretaddr	SOURCE\STARTUP\DOS\CRT0.ASM	label, no PUBLIC: the RET before _cintDIV (default dbdata address)
+dos\crt0dat.asm	175	initterm	initterm	SOURCE\STARTUP\DOS\CRT0DAT.ASM	label, no PUBLIC (called): runs a list of initializers or terminators (sizeC)

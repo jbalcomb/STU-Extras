@@ -19,7 +19,7 @@ version C600; object the module (dos\\crt0dat.asm); how unique / adjacent (lib_m
 malloc / free / atoi / atol, told by where it jumps: see table()); bytes the module's code
 length. action: same, rename (an IDA dummy name), differs (IDA has another name), create (no function starts
 there), inside (the address is inside another function: inside gives its start), or library (an IDA function inside
-a placed module with no public at its start: library code with no name).
+a placed module with no public at its start: library code with no name, unless msc600m.locals.tsv names its offset from the startup sources).
 Nothing is written to any database.
 """
 
@@ -42,8 +42,21 @@ SL = Path("J:/STU_DASM/IDA55_SL")
 C600 = Path("J:/STU_J/STU/DBWD/C600/LIB")
 LIBS = [C600 / "MLIBCE.LIB", C600 / "EM.LIB", C600 / "87.LIB"]
 OUT = HERE / "in" / "library-names"
+# routines with no symbol in their module, at a fixed offset in it, named from Microsoft C 6.00's startup sources
+# (J:\\STU_WD\\MSC\\C600\\SOURCE\\STARTUP; the run-time's other sources were not shipped): (module, offset, name, label,
+# source, how), as borland31m.locals.tsv
+LOCALS = OUT / "msc600m.locals.tsv"
 COLS = ["address", "name", "aliases", "version", "library", "object", "how", "bytes", "ida_name", "inside", "action"]
 DUMMY = re.compile(r"^(sub|nullsub|j_sub|loc|unknown_libname)_")
+
+
+def _locals():
+    import csv
+    with LOCALS.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+LOCAL_ROWS = _locals() if LOCALS.is_file() else []
 
 
 def image(exe: str):
@@ -106,9 +119,13 @@ def table(exe: str):
             continue
         p = next((p for s, e, p in spans if s <= a < e), None)
         if p:
-            rows.append({"address": f"{a:06X}", "name": "", "aliases": "", "version": "C600",
+            local = next((r["name"] for r in LOCAL_ROWS if r["module"] == p.module.name
+                          and int(r["offset"], 16) == a - p.start), "")
+            rows.append({"address": f"{a:06X}", "name": local, "aliases": "", "version": "C600",
                          "library": p.module.library, "object": p.module.name, "how": p.how,
-                         "bytes": str(p.length), "ida_name": f["name"], "inside": "", "action": "library"})
+                         "bytes": str(p.length), "ida_name": f["name"], "inside": "",
+                         "action": "library" if not local else "same" if f["name"] == local else
+                         "rename" if DUMMY.match(f["name"]) else "differs"})
     # jump-only modules (malloc.asm: jmp far _nmalloc; atoi.asm: jmp near __catox) have no fixed bytes but the
     # opcode, so the matcher cannot place them; LINK turns the far jump into E9 rel16, 90, 90. An IDA function
     # that is only such a jump, between placed modules, whose target is the one public a jump-only module jumps to,
