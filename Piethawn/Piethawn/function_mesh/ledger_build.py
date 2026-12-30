@@ -18,7 +18,8 @@ Schema: C:\\STU\\devel\\STU-Extras\\SimTex_Styles\\ledger\\README.md. Writes int
                  description cross-match (out/release-maps/IDA55_CMK.xmatch-map.tsv, run_cmk_xmatch_map.py), MoO1
                  from each release's address-map-vs-130 / changed-vs-130 (Part E); early MoM releases and the MoO1
                  betas also the accepted cross-match (out/release-maps/<EXE>.<release>.xmatch-map.tsv,
-                 run_release_xmatch_map.py); MoO2 from each version's own
+                 run_release_xmatch_map.py) and the functions made in
+                 their gaps since (moo1.gap-map.tsv, run_moo1_gap_map.py); MoO2 from each version's own
                  symbols (same symbol in the same module).
   names.tsv      tier 1 (compiler runtime: in/library-names) and tier 2 (ORION2's debug symbols) rewritten; tier 3
                  rows kept as they are.
@@ -840,6 +841,10 @@ def build_releases(refs) -> List[Dict]:
             # the description cross-match's pairs SimTex_Styles accepted (run_release_xmatch_map.py)
             for r in read_tsv(RELEASE_MAPS / f"{exe}.{rel}.xmatch-map.tsv"):
                 add(r["routine"], rel, exe, h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
+    # functions made after the Part E maps where IDA had left a 1.3 routine's code outside any function
+    # (run_moo1_gap_map.py: the OVERLAY.LIB slots)
+    for r in read_tsv(RELEASE_MAPS / "moo1.gap-map.tsv"):
+        add(r["routine"], r["release"], r["exe"], h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # Star Lords: run_starlords_map.py's pairs (MS C / NE; its own how, code and similarity)
     for exe in ("STARLORD", "VORTEX"):
         for r in read_tsv(DASM / "IDA55_SL" / f"{exe}.moo1-map.tsv"):
