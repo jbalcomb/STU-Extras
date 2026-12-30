@@ -5,6 +5,8 @@ rewrote, on work copies only, from a spec (release, exe, action, start, end, [ow
   delete     the function at start goes; its name goes too unless a make starts there
   noret      the function at start loses IDA's no-return flag (a routine that returns: IDA cut its callers at the
              call, Civizard's MIPS code)
+  unlabel    the name at start (a label in no function's entry: a false library signature hit) goes, before the
+             makes below take its bytes
   end        the function at start ends at end (the byte before end must be retf); its old tail is undefined
   end-code   like end with no retf check (MIPS): a longer end makes the added bytes code first, a shorter one
              leaves the cut bytes undefined
@@ -73,13 +75,15 @@ def read_spec(path=SPEC):
 def idc(label: str, rows) -> str:
     made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
     calls = []
-    for act in ("noret", "delete", "end", "end-code", "make", "make-auto", "code", "split", "tail", "label", "unname", "xref", "comment"):
+    for act in ("noret", "unlabel", "delete", "end", "end-code", "make", "make-auto", "code", "split", "tail", "label", "unname", "xref", "comment"):
         for r in rows:
             if r["action"] != act:
                 continue
             s = int(r["start"], 16)
             if act == "delete":
                 calls.append(f"    ok = ok + del_fn({s:#x}, {int(s not in made)});")
+            elif act == "unlabel":
+                calls.append(f"    ok = ok + unlabel_fn({s:#x});")
             elif act == "noret":
                 calls.append(f"    ok = ok + noret_fn({s:#x});")
             elif act == "end-code":
@@ -113,6 +117,17 @@ static del_fn(s, drop_name)
     if ( !DelFunction(s) ) {{ Message("del-failed,%a\\n", s); return 0; }}
     if ( drop_name && GetTrueName(s) != "" ) {{ Message("name-removed,%s,%a\\n", GetTrueName(s), s); MakeNameEx(s, "", SN_NOWARN); }}
     Message("deleted,%a\\n", s);
+    return 1;
+}}
+
+static unlabel_fn(s)
+{{
+    auto old;
+    old = GetTrueName(s);
+    if ( GetFunctionAttr(s, FUNCATTR_START) == s ) {{ Message("is-function,%a\\n", s); return 0; }}
+    if ( old == "" ) {{ Message("no-label,%a\\n", s); return 0; }}
+    if ( !MakeNameEx(s, "", SN_NOWARN) ) {{ Message("unlabel-failed,%s,%a\\n", old, s); return 0; }}
+    Message("unlabeled,%s,%a\\n", old, s);
     return 1;
 }}
 

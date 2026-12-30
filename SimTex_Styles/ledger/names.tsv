@@ -4308,8 +4308,13 @@ MOM.WIZARDS@IDA55_CMK.8007FC3C	Move_Drifting_Sprite	3	SimTex_Styles	port: one pi
 MOM.WIZARDS@IDA55_CMK.8007FC8C	Update_Drifting_Sprites	3	SimTex_Styles	port: per-type speed timers, moves both plane copies of the 30 sprites	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8007FD98	Draw_Drifting_Sprite	3	SimTex_Styles	port: one drifting sprite at its world position relative to the view, wrapping	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8007FE74	Draw_Drifting_Sprites	3	SimTex_Styles	port: two semi-transparent plane overlay panels, then the 30 drifting sprites	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8007FFF8	Main_Screen_Command_Popup_Redraw	3	SimTex_Styles	port: the Grid_Menu redraw callback Main_Screen_Command_Popup passes	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80080108	Main_Screen_Command_Popup	3	SimTex_Styles	port: pad menu standing in for the main screen buttons (cities, armies, magic, plane, spells, info, quit); debug cheat on select	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80080400	Unit_Command_Popup_Redraw	3	SimTex_Styles	port: the Grid_Menu redraw callback Unit_Command_Popup passes	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800805D4	Unit_Command_Popup_Alt_Redraw	3	SimTex_Styles	port: the Grid_Menu_With_Alt redraw callback Unit_Command_Popup passes; also the tail of Unit_Command_Popup_Redraw	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800806AC	Info_Menu_Popup_Redraw	3	SimTex_Styles	port: the Grid_Menu redraw callback Info_Menu_Popup passes	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8008083C	Draw_Info_Menu_Popup	3	SimTex_Styles	redraw callback of Info_Menu_Popup: highlight, popup background, main map	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80080904	Tax_Rate_Popup_Redraw	3	SimTex_Styles	port: the Grid_Menu redraw callback Tax_Rate_Popup passes; marks the current rate row	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800809E0	Unit_Command_Popup	3	SimTex_Styles	port: pad menu of stack orders (done, patrol, road / meld / purify / settle, unit selection) standing in for the main screen buttons	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80081248	Info_Menu_Popup	3	SimTex_Styles	info menu dispatch: surveyor, cartographer, advisors, histories, Chancellor_Screen, Tax_Rate_Popup, options	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80081634	Run_Astrologer_Overlay	3	SimTex_Styles	port: HISTORY.BMF overlay run at Astrologer_Screen (0x8004EC94, army / magic / research strength); Info_Menu_Popup item 4; code read	2026-12-27
@@ -4322,6 +4327,7 @@ MOM.WIZARDS@IDA55_CMK.80081DC0	Draw_Flat_Unit_Picture	3	SimTex_Styles	port: Draw
 MOM.WIZARDS@IDA55_CMK.80081DF8	Draw_Perspective_Unit_Picture	3	SimTex_Styles	port: Draw_Unit_Picture as Draw_Map_Unit_Picture but the figure also a full GTE-perspective quad; for Draw_City_Screen_Garrison and non-map screens; code read	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80083958	Set_Map_Window_Size	3	SimTex_Styles	stores the visible map area width and height (0x3c, 0x28)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80083CA4	Draw_Map_Window_Frame	3	SimTex_Styles	the map window frame picture at a position and size	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80086A34	Army_At_Square_5	3	SimTex_Styles	port: Army_At_Square_3 that also takes units with byte +13h set on any plane; uncalled; the Army_At_Square_2..4 family	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80086B1C	Can_Build_Outpost	3	SimTex_Styles	MoO2 Can_Build_Outpost: a unit with the create-outpost ability, then Check_City_Site; for Set_Special_Action_Flag	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80089FC4	Confirm_End_Turn	3	SimTex_Styles	confirmation when units lack orders, then pending go-tos and the active stack finished; returns 1 when the turn may end	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8008A690	Build_Outpost_Screen_Text	3	SimTex_Styles	port: text layer of Outpost_Screen: city name with event marks, race, up to two enchantments in caster colours	2026-12-27
@@ -4339,21 +4345,27 @@ MOM.WIZARDS@IDA55_CMK.80092938	Get_Stack_Panel_Slot_Coords	3	SimTex_Styles	recta
 MOM.WIZARDS@IDA55_CMK.80092D14	Draw_Map_Square_Markers	3	SimTex_Styles	24x24 marker on each listed square inside the 15x12 view (Square_To_Screen_Coords)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80094980	Draw_Unit_Movement_Step	3	SimTex_Styles	one movement step redraw for Draw_Unit_Movement: map window, the moving stack, frame shown	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80097648	Draw_Stack_Panel_Units	3	SimTex_Styles	stack panel unit pictures with shadow per slot (Get_Stack_Panel_Slot_Coords, Draw_Unit_Attributes), 4-step animation	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80097854	Select_Stack_At_Player_Square	3	SimTex_Styles	port: Select_Stack_At_Unit with the square taken from the human player record (+13h..+15h) in place of a unit	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80097A00	Draw_Spell_Casting_Map	3	SimTex_Styles	full overland map redraw for Spell_Casting_Screen: background, map window, frame, pointer, text	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800984A4	Square_To_Screen_Coords	3	SimTex_Styles	world square to pixel position in the 15x12 view with 60-column wrap; returns visible	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80098554	Clear_Selected_Square	3	SimTex_Styles	selected square x, y, plane = -1	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800985CC	Set_Selected_Square_From_Cursor	3	SimTex_Styles	cursor cell + view origin to a world square, rejected if unexplored; From converter shape	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800988AC	Build_City_Screen_Text	3	SimTex_Styles	port: text layer of the city screen: name with event marks, race, three enchantment lines, status line	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80098BB4	Set_City_Screen_Status	3	SimTex_Styles	stores the status line mode and rebuilds Build_City_Screen_Text	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8009950C	City_Screen_Menu_Redraw	3	SimTex_Styles	port: the Grid_Menu redraw callback City_Screen passes; pressed button and status	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80099674	City_Screen_Picture_Redraw	3	SimTex_Styles	port: redraw callback shape, one tiled picture then Draw_City_Screen; no reference found	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800996E8	Full_Draw_City_Screen	3	SimTex_Styles	city background picture, then Draw_City_Screen; MoM Full_Draw_Main_Screen shape	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80099748	City_Screen_Redraw	3	SimTex_Styles	port: redraw callback: Draw_City_Screen and Show_Frame; passed by City_Screen, Pick_City_Farmers, Pick_City_Garrison_Unit	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80099EB0	Draw_City_Screen_Garrison	3	SimTex_Styles	garrison figures in the city screen grid (Army_At_City, Get_City_Garrison_Slot_Coords); MoM Draw_City_Garrison_Window family (taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80099F70	Pick_City_Farmers	3	SimTex_Styles	port: pad cursor over the citizens sets the farmer count, then City_Calculation and costs	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009A234	Pick_City_Garrison_Unit	3	SimTex_Styles	port: pad cursor over the garrison grid; help opens the unit view, choice selects that stack (Select_Unit_Stack)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009A434	Pick_City_Enchantment_To_Cancel	3	SimTex_Styles	port: pad list of city enchantments; own one confirmed and Turn_Off_City_Enchantment	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009A774	Print_Sell_Building_List	3	SimTex_Styles	port: text layer page of up to 12 building names in two columns	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009A870	Sell_Building_Screen	3	SimTex_Styles	sell building list with checks (sold this turn, required, needed for product), Confirmation_Box, Sell_City_Building	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8009AE38	City_Race_Help_Popup_Redraw	3	SimTex_Styles	port: the Sliding_Popup_With_Draw callback City_Race_Help_Popup passes	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009AFFC	City_Race_Help_Popup	3	SimTex_Styles	race name, description and three attribute lines over the city screen	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009B370	City_Screen_Help_Popup	3	SimTex_Styles	city screen help entry: title and wrapped text in a sliding popup	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8009B4D0	Run_Level_Up_Overlay	3	SimTex_Styles	port: loads LVUP.BMF (Load_BMF 118h) and runs its Hero_Level_Up_Popup for a unit below level 8; Run_<X>_Overlay as Run_Ratio_Overlay	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009BEC4	Create_City	3	SimTex_Styles	next free city record initialised, city count + 1, fails at 99; for Make_New_Outpost	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009CAA8	City_Building_Can_Be_Removed	3	SimTex_Styles	-1 / 0 with the building that requires it / 1; MoM City_Building_Can_Be_Sold family (taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8009D808	Draw_Resource_Icon_Row	3	SimTex_Styles	big icon per 10, small per 1, squeezed to fit, x advanced; for Draw_City_Resource_Icons	2026-12-27
@@ -4361,6 +4373,7 @@ MOM.WIZARDS@IDA55_CMK.8009DAC8	Get_City_Garrison_Slot_Coords	3	SimTex_Styles	5-c
 MOM.WIZARDS@IDA55_CMK.8009DBF4	Get_Building_Sale_Price	3	SimTex_Styles	building cost / 3, halved for building 0x23, at least 1	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A3E5C	Run_Diplomacy_Overlay	3	SimTex_Styles	port: portrait and DIPLO.BMF backgrounds into VRAM, random diplomacy sound, overlay run	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A402C	Enter_Diplomacy_Screen	3	SimTex_Styles	from Screen_Control: Limit_Treaty_Modifiers, screen mode 6, Run_Diplomacy_Overlay unless state 0x36 or 1, music	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800A40A4	Copy_Unit_Type_Record	3	SimTex_Styles	port: copies one 22h-byte unit type entry (80154264) into a unit record and clears its working bytes; caller Draw_Production_Screen2	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A414C	Run_Production_Overlay	3	SimTex_Styles	port: three backgrounds into VRAM, BUILDS.BMF production overlay run	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A506C	Run_Wizard_Defeat_Overlay	3	SimTex_Styles	port: defeated wizard bit set for the human, DEAD.BMF overlay run	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A5114	All_Opponents_Defeated	3	SimTex_Styles	no other wizard returning from banishment or owning a city; for Resolve_Wizard_Conquest	2026-12-27
@@ -4368,16 +4381,21 @@ MOM.WIZARDS@IDA55_CMK.800A51E0	Run_Win_Overlay	3	SimTex_Styles	port: WIN.BMF vic
 MOM.WIZARDS@IDA55_CMK.800A5214	Run_Lose_Overlay	3	SimTex_Styles	port: LOSE.BMF defeat overlay run	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A5508	Run_Summon_Overlay	3	SimTex_Styles	port: three backgrounds into VRAM, summon sound, SUMMON2.BMF overlay run	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A562C	Run_Scores_Overlay	3	SimTex_Styles	port: SCORES.BMF final score overlay run	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800A602C	Unit_List_Window_Redraw	3	SimTex_Styles	port: the Grid_Menu_With_Alt redraw callback Unit_List_Window passes	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A6064	Load_Unit_View_Pictures	3	SimTex_Styles	port: UNITVIEW.BMF backgrounds, figure sheets, portrait, banner CLUT rows into VRAM; MoM Reload_Unit_View_Pictures family (taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A6390	Unit_View_Popup	3	SimTex_Styles	unit view for an overland or combat unit (combat moves and enchantments swapped in, restored after)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A6D0C	Get_Weapon_Melee_Icon	3	SimTex_Styles	weapon quality to melee icon 9-12; for Get_Combat_Unit_Melee_Icon	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800A6DE4	Draw_Unit_Stat_Icons2	3	SimTex_Styles	port: the second stat icon row drawer beside Draw_Unit_Stat_Icons (two rects per icon type, overflow row); callers Draw_Production_Unit_Info, Draw_Unit_View_Stats	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A7540	Get_Item_Icon_Cell	3	SimTex_Styles	port: item icon table entry to its 16x16 cell in the texture sheet and page flag	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A75AC	Build_Army_List_Text	3	SimTex_Styles	port: text layer of Army_List_Screen: wizard name title and help line	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800A80F4	Army_List_Screen_Redraw	3	SimTex_Styles	port: the Grid_Menu redraw callback Army_List_Screen passes	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A8508	Set_Army_List_Rows	3	SimTex_Styles	visible army list rows: 6 or fewer; for Update_Army_List (MoM Set_Army_List_Count taken, maybe the same job)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A85C0	Load_Ratio_Overlay	3	SimTex_Styles	port: RATIO.BMF archive, optional backgrounds, slider and panel images into VRAM	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800A8750	Upload_Ratio_Portraits	3	SimTex_Styles	port: Run_Ratio_Overlay's load callback: uploads the portrait of each wizard the human has met	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A8868	Run_Ratio_Overlay	3	SimTex_Styles	port: RATIO.BMF overlay run (Load_Ratio_Overlay callback, mode 1), main map pictures reloaded, music; from Screen_Control	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A894C	Run_Item_Overlay	3	SimTex_Styles	port: HEROVIEW.BMF overlay run at Item_Screen (0x8004F70C); Army_List_Screen item 1 (1.31 Items button); code read	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A89FC	Get_Item_Icon_Palette	3	SimTex_Styles	port: CLUT row of an item icon by the first matching power's realm, 0x24 for none	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800A9590	Upload_Mirror_Portrait	3	SimTex_Styles	port: Run_Mirror_Overlay's load callback: the one-wizard form of Upload_Ratio_Portraits	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A9604	Run_Mirror_Overlay	3	SimTex_Styles	port: RATIO.BMF overlay run at Mirror_Screen (player, 0, 1), main map pictures reloaded, music; Info_Menu_Popup item 8 (1.31 advisor Mirror); Run_<Screen>_Overlay family; code read	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800A9EEC	Print_Surveyor_Square	3	SimTex_Styles	terrain name (corruption text) and special / lair / node / city line; MoM Print_Surveyor_Terrain family (taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800AA844	Square_Has_Adjacent_Sea	3	SimTex_Styles	any of four neighbours is water (river mouth test); MoM Square_Has_Adjacent_Ocean family (taken)	2026-12-27
@@ -4385,8 +4403,12 @@ MOM.WIZARDS@IDA55_CMK.800AB020	Draw_Colored_Line	3	SimTex_Styles	port: line prim
 MOM.WIZARDS@IDA55_CMK.800AB728	Build_City_List_Text	3	SimTex_Styles	port: text layer of the cities list: title, headings, rows, enchantments of the selected city, help line	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800AC7AC	Set_City_List_Rows	3	SimTex_Styles	visible city list rows: 7 or fewer; for Update_Col_List (MoM Set_City_List_Count taken, maybe the same job)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800AC86C	Check_Stack_Move_Path	3	SimTex_Styles	0 no path, 1 path fits this turn, 2 longer (Build_Moveable_Stack, Make_Move_Path)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800ACC50	Hall_Of_Fame_Redraw	3	SimTex_Styles	port: redraw callback shape: Draw_Hall_Of_Fame_Screen and Show_Frame; no reference found	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800AF21C	Get_Combat_Unit_Move_Type	3	SimTex_Styles	movement code 1/2/4/5 from the combat unit flag bits; for Set_Movement_Cost_Map and the unit windows (meaning of each code not confirmed)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800B088C	Kill_Combat_Unit	3	SimTex_Styles	hero items freed (Remove_Item), then Kill_Unit mode 2 or 0; for Prepare_Combat_Unit_Summons	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800B10F4	Set_Combat_Unit_Visibility	3	SimTex_Styles	port: sets the battle unit draw mode +66h to 4 (seen) or 5 for invisible units, by side and nearness of enemies	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800B1320	Set_Combat_Unit_Airborne	3	SimTex_Styles	port: stores the airborne state (Combat_Unit_Is_Airborne, two flying types) in +62h and the 200h flag in +68h; caller Add_Battle_Unit_Entities	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800B141C	Get_Combat_Unit_Status_Icon	3	SimTex_Styles	port: the status icon index from the battle unit flags +22h (lowest bit 0..5, 6, 7, 8 or -1); caller Add_Battle_Unit_Entities	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800B1534	Run_Hero_Select_Overlay	3	SimTex_Styles	port: HEROVIEW.BMF overlay run at Hero_Select_Screen (0x8004E504) for the last hero; returns the hero's unit or -2 - unit; Army_List_Screen hero roster; code read	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800B15C8	Load_Spell_Effect_Overlay	3	SimTex_Styles	port: plane saved and switched, MEFFECT.BMF backgrounds into VRAM	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800B16B0	Restore_Map_Plane	3	SimTex_Styles	plane restored from the value Load_Spell_Effect_Overlay saved, redraw	2026-12-27
@@ -4406,6 +4428,7 @@ MOM.WIZARDS@IDA55_CMK.800C3ECC	Draw_Message_Scroll_Fill	3	SimTex_Styles	one fill
 MOM.WIZARDS@IDA55_CMK.800C3F30	Draw_Message_Scroll_Right_Side	3	SimTex_Styles	right piece of a middle row, by row parity	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800C3FB0	Draw_Message_Scroll_Bottom_Row	3	SimTex_Styles	left corner, edge pieces, right corner	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800C4030	Draw_Message_Scroll_Middle_Row	3	SimTex_Styles	left side, fill pieces, right side	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800C40B0	Set_Message_Scroll_Rows	3	SimTex_Styles	port: row count (at most 11) and the top offset that centres them in D0h	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800C40EC	Open_Message_Scroll	3	SimTex_Styles	opening animation one row taller per frame, line count capped at 11	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800C4218	Close_Message_Scroll	3	SimTex_Styles	closing animation one row shorter per frame	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800C434C	Message_Scroll_Popup	3	SimTex_Styles	runs the open scroll: arrows, line scrolling, closes on confirm at the end or cancel	2026-12-27
@@ -4418,11 +4441,14 @@ MOM.WIZARDS@IDA55_CMK.800CA370	Fade_In_Map_Units	3	SimTex_Styles	listed units dr
 MOM.WIZARDS@IDA55_CMK.800D3948	Set_Spell_Cast_Anim	3	SimTex_Styles	current spell and realm for the cast animation; returns 1 for the generic animation; MoM Load_Spell_Anim family	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800D3A10	Play_Overland_Cast_Anim	3	SimTex_Styles	map centred on the square, realm-coloured semi-transparent cast animation for 20 frames; MoM Play_Spell_Anim family (taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800D6274	Run_Artifact_Overlay	3	SimTex_Styles	port: ARTIF.BMF item overlay run for an item	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800D6E30	Run_Merchant_Overlay	3	SimTex_Styles	port: loads the MERCHANT overlay and runs Merchant_Popup; on a sale Process_Item_Pool; caller Check_For_Offers	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800DA834	Run_Start_Mastery_Overlay	3	SimTex_Styles	port: STSPLM.BMF Spell of Mastery announcement run	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800DA900	Hero_Name_List_Popup	3	SimTex_Styles	pick one of the given heroes by name (List_Selection_Popup), -1 on cancel; for Cast_Resurrection	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800E1374	Run_Combat_Spellbook_Overlay	3	SimTex_Styles	port: Load_Spellbook_Overlay then the SPELLS overlay's Combat_Spellbook_Screen; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800E3530	Add_Realm_Combat_Spells	3	SimTex_Styles	the 40 spells of a realm added to the list, class 1 skipped; for Build_Combat_Spellbook (MoM Add_Realm_Spells taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800E4170	Play_City_Spell_Anim	3	SimTex_Styles	city view hit by an overland spell: effect, city name and message, up to 120 frames, shake for spell 0x1a; for Play_City_Spell_Flic	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800E4528	Load_Wizard_Select_Pictures	3	SimTex_Styles	port: WIZSEL.BMF backgrounds and portraits into VRAM, 3-row CLUT; for Global_Enchantment_Screen	2026-12-27
+MOM.WIZARDS@IDA55_CMK.800E4600	Run_Target_Wizard_Overlay	3	SimTex_Styles	port: Load_Wizard_Select_Pictures then the WIZSEL overlay's Target_Wizard_Screen; caller Cast_Spell_Overland	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800E8F08	Play_Combat_Square_Anim	3	SimTex_Styles	24x24 spell effect on one battlefield square, 96 frames; for Combat_Spell_Animation	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800E9030	Play_Combat_Spell_Missile	3	SimTex_Styles	missile picture by spell, Ranged_Attack_Anim; MoM Combat_Spell_Animation_Bolt may be the same job (taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.800E90F8	Play_Combat_Cast_Anim	3	SimTex_Styles	realm-coloured semi-transparent cast animation on a battlefield square, 20 frames; pairs with Play_Overland_Cast_Anim	2026-12-27
@@ -4439,10 +4465,12 @@ MOM.WIZARDS@IDA55_CMK.80116918	Init_Message_Box	3	SimTex_Styles	text wrapped (16
 MOM.WIZARDS@IDA55_CMK.80116CC8	Picture_Confirmation_Box	3	SimTex_Styles	confirmation box with picture via Do_Warning_Box, returns yes / no; for Do_Lair_Confirm	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80116D7C	Warning_Box2	3	SimTex_Styles	plain warning box, no picture or buttons, via Do_Warning_Box; MoM Warning_Box0 / Warning_Box1 family	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80116DC8	Draw_Message_Box	3	SimTex_Styles	20-column box drawn without waiting: text wrapped, uploaded, Draw_Message_Box_Frame	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80116EB4	Message_Box_Redraw	3	SimTex_Styles	port: redraw callback shape: four nested outlines and the textured fill of the message box, then the text layer and frame callback; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80117318	List_Selection_Popup	3	SimTex_Styles	title and options sized to fit, centred, one field per option, Do_Grid_Menu	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801174F0	Get_Human_Main_Realm	3	SimTex_Styles	realm with the most spellbooks of the human, then a per-realm value	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801175E4	Load_Main_Realm_Picture	3	SimTex_Styles	port: picture of the human's main realm and its palette uploaded to VRAM; for Show_Event_Message	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801176A8	Draw_Realm_Picture_Panel	3	SimTex_Styles	panel strip at y 100 and the realm picture on it	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8011EAB0	Set_Unit_Settle	3	SimTex_Styles	port: unit status 10 (settle) and the target entry cleared; caller AI_Do_Settle; as Set_Unit_Road_Building beside it	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8011EB00	Set_Unit_Road_Building	3	SimTex_Styles	unit status 2 with destination and origin, per-player slot cleared; for AI_Do_Road_Build; MoM Set_Army_Road_Building family (taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012119C	Reset_Cityscape_Anim	3	SimTex_Styles	fade percent, fade step and frame counters 0; MoM Reset_Cityscape_Build_Anim family (taken)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801211B0	Reload_Cityscape_Palettes	3	SimTex_Styles	port: palettes flagged for reload, base cityscape CLUT uploaded at row 400	2026-12-27
@@ -4469,6 +4497,9 @@ MOM.WIZARDS@IDA55_CMK.80126DB4	Copy_Text_String_Max	3	SimTex_Styles	port: copies
 MOM.WIZARDS@IDA55_CMK.80126DF8	Append_Text_String	3	SimTex_Styles	port: strcat job for the port's -1 terminated 16-bit text; returns the new end	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80126E5C	Compare_Text_Strings	3	SimTex_Styles	port: compares two -1 terminated 16-bit text strings, 0 equal, 1 differ	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80126E90	Get_Text_String_Length	3	SimTex_Styles	port: length of a -1 terminated 16-bit text string; Get_ getter (MoO2 Get_String_Width)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80126EC0	Pack_Text_String	3	SimTex_Styles	port: 16-bit character codes (FFFFh end) to a byte string, high byte first for codes of 100h and up	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801270A0	Abs_Atan	3	SimTex_Styles	port: Atan of the absolute values; caller Make_Missiles	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801270EC	Wait_For_Button	3	SimTex_Styles	port: hides the pointer and runs a frame callback (or Wait_For_Next_Frame) until pad bits 60h are pressed	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012716C	Int_To_String	3	SimTex_Styles	port: itoa of an integer into a static decimal text buffer; To converter	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012718C	Int_To_Text_String	3	SimTex_Styles	port: Int_To_String (8012716C) copied into a -1 terminated 16-bit text string, returns the digit count; To converter	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801271EC	Sliding_Popup	3	SimTex_Styles	redraw callback stored, Do_Sliding_Popup without an extra draw	2026-12-27
@@ -4486,19 +4517,26 @@ MOM.WIZARDS@IDA55_CMK.80127B88	Hide_Pointer	3	SimTex_Styles	port: pointer visibl
 MOM.WIZARDS@IDA55_CMK.80127B94	Pointer_Is_Visible	3	SimTex_Styles	port: returns the pointer visible flag	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80127BA0	Draw_Pointer	3	SimTex_Styles	port: 24x24 pointer image at the pointer position when visible	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80127C0C	Draw_Current_Pointer	3	SimTex_Styles	port: Draw_Pointer, or the pointer with the other blend in the alternate mode	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80127C9C	Draw_Sprite_At_Pointer	3	SimTex_Styles	port: Draw_Sprite_16 at the pointer position when the pointer is shown; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80127D00	Pointer_X	3	SimTex_Styles	MoO2 Pointer_X: returns the pointer x	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80127D0C	Pointer_Y	3	SimTex_Styles	MoO2 Pointer_Y: returns the pointer y	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80127D18	Move_Pointer	3	SimTex_Styles	port: moves the pointer by an x,y step clamped to 320x240, for the pad direction buttons; Pointer_X / Set_Pointer_Position family	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80127D80	Set_Pointer_Position	3	SimTex_Styles	MoO2 Set_Pointer_Position: x and y, -1 keeps a coordinate	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80127DB4	Do_Hot_Area_Menu	3	SimTex_Styles	port: pointer menu over a list of hot areas with a draw callback; returns the chosen area; uncalled; beside Do_Grid_Menu	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012802C	Do_Grid_Menu	3	SimTex_Styles	port: pad selection through an item table by rows and columns, pointer moved, sounds; returns the item, -1 or -2 - item	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801284CC	Grid_Menu	3	SimTex_Styles	port: Do_Grid_Menu with the alternate flag off (Circle selects, Cross cancels)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801284EC	Grid_Menu_With_Alt	3	SimTex_Styles	port: Do_Grid_Menu with the alternate flag on (Triangle returns -2 - index)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8012850C	Move_Pointer_With_Pad	3	SimTex_Styles	port: moves the pointer 2 pixels per held d-pad bit; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801285A0	Pointer_In_Rect	3	SimTex_Styles	port: 1 when the pointer is inside x, y, w, h; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128630	Slide_Window_In	3	SimTex_Styles	port: camera offset from 7 screen heights to 0 while the window box is drawn, pointer hidden	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128954	Slide_Window_Out	3	SimTex_Styles	port: camera offset from 0 to 7 screen heights while the window box is drawn, pointer hidden	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80128C20	Load_Picture_File	3	SimTex_Styles	port: Load_BMF and Upload_TIM of a picture file, and its second part when asked; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128CF0	Get_String_Width	3	SimTex_Styles	MoO2 Get_String_Width: small-font pixel width, 6 per character, 2 per accent byte	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128D64	Print_Display	3	SimTex_Styles	MoO2 Print_Display: the plain small-font print worker behind Print and Print_Full (glyphs at x, y, two-byte codes and dakuten, returns the end x; last argument 0 flat, 1 GTE-projected); Print_Centered and Print_Right go through Print; code read	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128F00	Print	3	SimTex_Styles	MoO2 Print: Print_Display with last argument 0 (flat), the one Print_Centered and Print_Right use	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80128F30	Print_Full	3	SimTex_Styles	MoO2 Print_Full: Print_Display with last argument 1 (text position GTE-projected onto the 3D map), where Print passes 0; for Draw_Movement_Bar; code read	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801290E0	Print_Integer_Full	3	SimTex_Styles	port: Print_Integer through Print_Full; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80129248	Integer_String_Length	3	SimTex_Styles	port: the number of characters an integer prints as; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80129270	Add_Text_Line_Number	3	SimTex_Styles	decimal number added to the text line buffer, wrapping	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80129364	Add_Text_Line_Padded_Number	3	SimTex_Styles	number right-justified in 4 characters added, wrapping	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801294C4	Add_Text_Line_String	3	SimTex_Styles	16-bit string added to the text line buffer, wrapping	2026-12-27
@@ -4513,12 +4551,14 @@ MOM.WIZARDS@IDA55_CMK.8012A14C	Play_Game	3	SimTex_Styles	new or loaded game: sta
 MOM.WIZARDS@IDA55_CMK.8012A3AC	Load_Main_Menu_Overlay	3	SimTex_Styles	port: MAGIC.BMF menu / new-game code decoded into the overlay areas	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A42C	Load_Name_Entry_Screen	3	SimTex_Styles	port: loads the NAMEENT overlay graphics (BMF, TIM upload) and enters its name entry loop; Load_<X>_Screen family (Load_Magic_Screen)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A4C8	Load_Options_Screen	3	SimTex_Styles	port: loads the SETTING overlay and runs the PlayStation options screen (Options_Screen); called from Load_Screen	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8012A4FC	Draw_Busy_Anim_Frame	3	SimTex_Styles	port: one frame of the 4-frame 24x24 busy sprite at 280,200 and Show_Frame; beside the memory card routines; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A5B0	Build_Memory_Card_Header	3	SimTex_Styles	port: 'SC' header, icon flag 0x11, 7 blocks, icon palette and image, two-byte title	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A6F4	Write_Save_Short	3	SimTex_Styles	port: 16-bit value low byte first into the save buffer, counters + 2	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A73C	Write_Save_Byte	3	SimTex_Styles	port: one byte into the save buffer, counters + 1	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A760	Write_Save_Long	3	SimTex_Styles	port: 32-bit value low byte first into the save buffer, counters + 4	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A7B4	Write_Save_Bytes	3	SimTex_Styles	port: byte array into the save buffer	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A814	Write_Save_Shorts	3	SimTex_Styles	port: 16-bit array into the save buffer	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8012A874	Write_Save_Longs	3	SimTex_Styles	port: Write_Save_Long over an array; as Write_Save_Shorts; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A8D4	Write_Save_Wizard_Heroes	3	SimTex_Styles	port: a wizard's six hero slots (name, unit, Items[3], Item_Slots[3]) into the save buffer; for Write_Save_Wizards; code read	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012A954	Write_Save_Wizards	3	SimTex_Styles	port: wizard records bit-packed into the save buffer	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012B308	Write_Save_Terrain	3	SimTex_Styles	port: terrain map of both planes packed (low bytes and shared high nibbles)	2026-12-27
@@ -4533,6 +4573,7 @@ MOM.WIZARDS@IDA55_CMK.8012C3B4	Read_Save_Byte	3	SimTex_Styles	port: one byte fro
 MOM.WIZARDS@IDA55_CMK.8012C3C8	Read_Save_Long	3	SimTex_Styles	port: 32-bit value from the save buffer	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012C400	Read_Save_Bytes	3	SimTex_Styles	port: byte array from the save buffer	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012C460	Read_Save_Shorts	3	SimTex_Styles	port: 16-bit array from the save buffer	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8012C4C0	Read_Save_Longs	3	SimTex_Styles	port: Read_Save_Long over an array; as Read_Save_Shorts; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012C520	Read_Save_Wizard_Heroes	3	SimTex_Styles	port: a wizard's six hero slots read back, twin of Write_Save_Wizard_Heroes; for Read_Save_Wizards; code read	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012C5A0	Read_Save_Wizards	3	SimTex_Styles	port: wizard records unpacked	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012CDE8	Read_Save_Terrain	3	SimTex_Styles	port: terrain map of both planes unpacked	2026-12-27
@@ -4545,6 +4586,7 @@ MOM.WIZARDS@IDA55_CMK.8012DDA4	Load_Game	3	SimTex_Styles	MoO2 Load_Game: slot 8 
 MOM.WIZARDS@IDA55_CMK.8012DDEC	Draw_Memory_Card_Background	3	SimTex_Styles	port: pointer, backdrop image and frame sprite of the memory card screen	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012DEA8	Draw_Memory_Card_Screen	3	SimTex_Styles	port: Draw_Memory_Card_Background, text flushed, frame shown	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012DED8	Print_Memory_Card_Help_Line	3	SimTex_Styles	port: help message from a string table on the text layer; for Load_Screen	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8012DF4C	Memory_Card_Screen_Redraw	3	SimTex_Styles	port: help line for the hovered entry, then Draw_Memory_Card_Screen; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012DF8C	Check_Memory_Cards	3	SimTex_Styles	port: both slots checked with checking / no card / unformatted messages	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012E29C	Find_Memory_Card_Saves	3	SimTex_Styles	port: the two BISLPS-00618X0n files looked up, headers read and their descriptions printed	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8012E58C	Show_Message_Box	3	SimTex_Styles	message count set, Draw_Message_Box, frame shown	2026-12-27
@@ -4698,6 +4740,7 @@ MOM.WIZARDS@IDA55_CMK.80134CEC	Open_CD_File	3	SimTex_Styles	port: double speed, 
 MOM.WIZARDS@IDA55_CMK.80134D94	Read_BMF_Entries	3	SimTex_Styles	port: worker behind Load_BMF: entry count, size table, entries back to back, start addresses out; the console LBX_Load counterpart	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80134EA8	Load_BMF	3	SimTex_Styles	port: Read_BMF_Entries without the loading animation; MoM LBX_Load words for the port's BMF files	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80134ECC	Init_Loading_Anim	3	SimTex_Styles	port: clears the OT, resets the primitive pools, copies the shown 320 x 240 buffer to the other before Load_BMF_With_Anim	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80134F64	Loading_Anim_VSync	3	SimTex_Styles	port: the loading animation's per-frame call: the callback in 8015D974, then SsSeqCalledTbyT	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80134F90	Load_BMF_With_Anim	3	SimTex_Styles	port: Read_BMF_Entries with a vertical-blank loading animation	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8013500C	Read_More_BMF_Entries	3	SimTex_Styles	port: reads the next entries of the open BMF from an entry index; returns the next index	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801350C8	Load_More_BMF	3	SimTex_Styles	port: Read_More_BMF_Entries without the loading animation	2026-12-27
@@ -4873,6 +4916,8 @@ MOM.WIZARDS@IDA55_CMK.80144768	Start_Tint_Fade_Out	3	SimTex_Styles	port: fade mo
 MOM.WIZARDS@IDA55_CMK.801447A0	Tint_Fade_Out_Step	3	SimTex_Styles	port: one tint step: flagged channels +4, others -4; 1 while fading	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80144904	Start_Tint_Fade_In	3	SimTex_Styles	port: fade mode 4 from the tint (flagged 248, others 0) back to normal	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80144980	Tint_Fade_In_Step	3	SimTex_Styles	port: one step back from the tint: flagged -4, others +4, ends at 128; 1 while fading	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80144AB0	Save_Fade_State	3	SimTex_Styles	port: saves the fade-active word 8015DDFC and clears it	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80144ACC	Restore_Fade_State	3	SimTex_Styles	port: restores the fade-active word saved by Save_Fade_State	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80144AE4	Init_Sound	3	SimTex_Styles	port: SpuInit, CD audio mix and reverb on in the common attributes	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80144B30	Open_Sound_Bank	3	SimTex_Styles	port: SsVabOpenHead into a free slot, keeps the VAB id and data pointer for the sample uploads	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80144B58	Start_Sound_System	3	SimTex_Styles	port: SsStart, master / CD / reverb volumes, waits 240 frames	2026-12-27
@@ -4908,9 +4953,23 @@ MOM.WIZARDS@IDA55_CMK.801468B8	Stop_Stream	3	SimTex_Styles	MoO2 Stop_Stream: mut
 MOM.WIZARDS@IDA55_CMK.80146920	Is_Stream_Playing	3	SimTex_Styles	MoO2 Is_Stream_Playing: whether the CD streamed music plays; for Play_Background_Music, Update_Background_Music	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014692C	Draw_Sprite_16	3	SimTex_Styles	port: 16-colour (4-bit) picture from a VRAM slot as a textured sprite at its own size, palette, flip, brightness	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80146A74	Draw_Sprite_256	3	SimTex_Styles	port: 256-colour (8-bit) picture from a VRAM slot as a textured sprite at its own size	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80146BBC	Draw_Sprite_16_Flip_H	3	SimTex_Styles	port: Draw_Sprite_16 through Add_Sprite_Quad_Flip_H	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80146D04	Draw_Sprite_16_Flip_V	3	SimTex_Styles	port: Draw_Sprite_16 through Add_Sprite_Quad_Flip_V	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80146E4C	Draw_Sprite_16_Flip_HV	3	SimTex_Styles	port: Draw_Sprite_16 through Add_Sprite_Quad_Flip_HV; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80146F94	Draw_Sprite_256_Flip_H	3	SimTex_Styles	port: Draw_Sprite_256 through Add_Sprite_Quad_Flip_H; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801470DC	Draw_Sprite_256_Flip_V	3	SimTex_Styles	port: Draw_Sprite_256 through Add_Sprite_Quad_Flip_V; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80147224	Draw_Sprite_256_Flip_HV	3	SimTex_Styles	port: Draw_Sprite_256 through Add_Sprite_Quad_Flip_HV; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014736C	Draw_Glassed_Sprite_16_Flip_H	3	SimTex_Styles	port: Draw_Glassed_Sprite_16 through Add_Sprite_Quad_Flip_H	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801474A8	Draw_Scaled_Sprite_16	3	SimTex_Styles	port: Draw_Sprite_16 scaled to a given width and height	2026-12-27
+MOM.WIZARDS@IDA55_CMK.801475F4	Draw_Scaled_Sprite_256	3	SimTex_Styles	port: Draw_Scaled_Sprite_16 with an 8-bit tpage	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80147740	Draw_Glassed_Sprite_16	3	SimTex_Styles	port: Draw_Sprite_16 semi-transparent with a blend mode; SimTex Glassed = blended (Draw_Glassed_Bitmap_Sprite)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014787C	Draw_Glassed_Sprite_256	3	SimTex_Styles	port: Draw_Glassed_Sprite_16 with an 8-bit tpage	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801479B8	Draw_Scaled_Glassed_Sprite_16	3	SimTex_Styles	port: Draw_Glassed_Sprite_16 scaled to a given width and height	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80147B00	Draw_Sprite_Direct	3	SimTex_Styles	port: Draw_Sprite_16 for a 15-bit direct-colour texture (tpage mode 2, no CLUT)	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80147C2C	Draw_Scaled_Sprite_Direct	3	SimTex_Styles	port: Draw_Scaled_Sprite_16 for a 15-bit direct-colour texture; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80147D60	Draw_Glassed_Sprite_Direct	3	SimTex_Styles	port: Draw_Glassed_Sprite_16 for a 15-bit direct-colour texture; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80147E88	Draw_Scaled_Glassed_Sprite_Direct	3	SimTex_Styles	port: Draw_Scaled_Glassed_Sprite_16 for a 15-bit direct-colour texture; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80147FB8	Draw_Glassed_Corner_Sprite_16	3	SimTex_Styles	port: the 16-colour glassed wrapper of Add_Corner_Sprite_Quad; caller Draw_After_Images	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801480F0	GetTPage	1	Psy-Q 340 LIBGPU.LIB PRIM.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.801481B8	GetClut	1	Psy-Q 340 LIBGPU.LIB PRIM.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.801481D0	DumpTPage	1	Psy-Q 340 LIBGPU.LIB PRIM.OBJ		2026-12-28
@@ -4965,6 +5024,7 @@ MOM.WIZARDS@IDA55_CMK.80149EE4	Add_Sprite_Quad_Flip_H	3	SimTex_Styles	port: Add_
 MOM.WIZARDS@IDA55_CMK.80149FA4	Add_Sprite_Quad_Flip_V	3	SimTex_Styles	port: Add_Sprite_Quad with flipH 0, flipV 1; no callers	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014A064	Add_Sprite_Quad_Flip_HV	3	SimTex_Styles	port: Add_Sprite_Quad with flipH 1, flipV 1; no callers	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014A124	Project_Screen_Point	3	SimTex_Styles	port: screen point centred on 160, 120 through RotTransPers, writes back x, y	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014A19C	Project_Screen_Quad	3	SimTex_Styles	port: the four-corner form of Project_Screen_Point (RotTransPers4); caller Add_After_Image	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014A378	RotTransPers	1	Psy-Q 340 LIBGTE.LIB SMP.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8014A3A4	RotTransPers3	1	Psy-Q 340 LIBGTE.LIB SMP.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8014A3F8	RotTrans	1	Psy-Q 340 LIBGTE.LIB SMP.OBJ		2026-12-28
@@ -4991,12 +5051,16 @@ MOM.WIZARDS@IDA55_CMK.8014B240	Print_Shadowed_Text	3	SimTex_Styles	port: Print_T
 MOM.WIZARDS@IDA55_CMK.8014B278	Print_Shadowed_Blurred_Text	3	SimTex_Styles	port, new routine: Print_Text_String with flag1 and the shadow flag; no callers	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B2B0	Print_Plain_Text	3	SimTex_Styles	port: Print_Text_String with both flags off (stack args 0, 0)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B2E4	Print_Blurred_Text	3	SimTex_Styles	port: Print_Text_String with flag1 (each text sprite samples a quarter-width, 3-row strip stretched over the box: a blurred bar), no shadow; Print_Shadowed_Text / Print_Plain_Text family; called by Print_Blurred_Text_Lines	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014B31C	Add_Glyph_Sprite	3	SimTex_Styles	port: one 12x12 glyph cell as its own text sprite; callers Print_Name_Entry_Text, Print_Wizard_Name_Screen_Text	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B594	Upload_Text_Buffer_XY	3	SimTex_Styles	port: LoadImage of the composed text buffer to a VRAM slot plus x, y offsets, waits; worker behind Upload_Text_Buffer	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B658	Upload_Text_Buffer	3	SimTex_Styles	port: Upload_Text_Buffer_XY at the slot start	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B67C	Upload_Text_Buffer_Y	3	SimTex_Styles	port: Upload_Text_Buffer_XY at a vertical offset	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B6A0	Draw_Text_Sprites	3	SimTex_Styles	port: walks the 22-byte text sprite list and draws each as a textured quad at an offset, shading off before the highlight limits	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B860	Draw_Text_Layer	3	SimTex_Styles	port: Draw_Text_Sprites at no offset, shading off; the per-frame text draw of most screens	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014B888	Draw_Text_Layer_X	3	SimTex_Styles	port: Draw_Text_Sprites shifted right by its argument; beside Draw_Text_Layer	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014B8AC	Draw_Text_Layer_Y	3	SimTex_Styles	port: Draw_Text_Sprites shifted down by its argument	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B8D4	Draw_Shaded_Text_Layer	3	SimTex_Styles	port: Draw_Text_Sprites at no offset, shading on	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014B8FC	Print_Shadowed_Text_To_Slot	3	SimTex_Styles	port: Reset_Text_Frame, Print_Shadowed_Text, Upload_Text_Buffer to the slot in the 2nd argument; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B984	Save_Text_State	3	SimTex_Styles	port: saves the text sprite and character counts, marks the saved state; MoO2 Save_Palette / Restore_Palette words	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B9B8	Restore_Text_State	3	SimTex_Styles	port: restores the saved text counts, clears the base offset and the saved flag	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014B9F0	Save_Text_State2	3	SimTex_Styles	port: Save_Text_State into the second slot, with the base offset	2026-12-27
@@ -5054,6 +5118,8 @@ MOM.WIZARDS@IDA55_CMK.8014D624	_card_info	1	Psy-Q 340 LIBCARD.LIB C171.OBJ		2026
 MOM.WIZARDS@IDA55_CMK.8014D634	InitCARD	1	Psy-Q 340 LIBCARD.LIB A74.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8014D644	StartCARD	1	Psy-Q 340 LIBCARD.LIB A75.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.8014D654	_bu_init	1	Psy-Q 340 LIBAPI.LIB C112.OBJ		2026-12-28
+MOM.WIZARDS@IDA55_CMK.8014D698	Do_Draw_Disc_Sprite	3	SimTex_Styles	port: a filled textured disc drawn as midpoint-circle spans through Do_Add_Sprite_Quad; worker under Draw_Disc_Sprite_16	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014DBD0	Draw_Disc_Sprite_16	3	SimTex_Styles	port: the 16-colour wrapper of Do_Draw_Disc_Sprite; caller Draw_Figure_Appear_Vanish_Effect	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014DD34	Show_Frame	3	SimTex_Styles	port: swaps display / draw buffers, waits, PutDispEnv / PutDrawEnv, DrawOTag unless faded black, clears the next OT; MoM Toggle_Pages' job on the console	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014DEC8	Reset_Text_Frame	3	SimTex_Styles	port: clears the frame's text unless a state is saved, keeping the saved text as the base	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014DF2C	Store_CLUT_Copy	3	SimTex_Styles	port: RAM copy of a palette (16 or 256 colours) for slots below 160; MoO2 Store_Palette_Block words	2026-12-27
@@ -5126,6 +5192,7 @@ MOM.COMBAT@IDA55_CMK.80015ED8	Add_Battle_Unit_Entities	3	SimTex_Styles	queues ev
 MOM.COMBAT@IDA55_CMK.80016578	Set_Combat_Cursor_Mode	3	SimTex_Styles	port: picks the cursor mode and hovered unit for the square under the pad cursor (move, invalid, melee, ranged, info)	2026-12-27
 MOM.COMBAT@IDA55_CMK.8001FA38	Smooth_Combat_Terrain	3	SimTex_Styles	10 passes: an empty square between two code-2 squares becomes code 2; called by Generate_Combat_Map	2026-12-27
 MOM.COMBAT@IDA55_CMK.8001FB28	Clear_Combat_Terrain_Edges	3	SimTex_Styles	8 passes: removes code-1 terrain next to code-2 terrain or on roads, and optionally from the city area	2026-12-27
+MOM.COMBAT@IDA55_CMK.800211D8	Get_Combat_Grid_Screen_XY2	3	SimTex_Styles	port: Get_Combat_Grid_Screen_XY with the Y offset 5Ah for 6Eh (20 pixels lower); uncalled	2026-12-27
 MOM.COMBAT@IDA55_CMK.800214C8	Load_All_Combat_Figures	3	SimTex_Styles	port: figures of every battle unit at once (shared per unit type, Bmf_Load type + 0x35, banner CLUTs), after Combat_Load_Armies; takes over the per-unit 1.31 Load_Combat_Figure calls, not Load_Combat_Unit_Figures (dead); code read	2026-12-27
 MOM.COMBAT@IDA55_CMK.80021F98	Load_Combat_Spell_Graphics	3	SimTex_Styles	port: loads a compressed combat effect file from CD in two parts, LZSS-decodes and uploads them to two VRAM pages	2026-12-27
 MOM.COMBAT@IDA55_CMK.80022050	Reload_Combat_Unit_Figures	3	SimTex_Styles	port: reloads one battle unit's figures and uploads its 18 colour tables to VRAM; Reload_ family (Reload_Unit_Figures)	2026-12-27
