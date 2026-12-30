@@ -115,12 +115,30 @@ The same scan on main finds the plan done but for one function. 156 files are ea
 
 ## Open items
 
-- **Tags with no definition found.** Eight tags have no definition the scan could find (the table's rows with no
-  function): AIMOVE `WZD o162p38`, MAPGEN `MGC o051p20`, NEXTTURN `WZD o121p14`, NewGame `MGC o050p01`, Terrain
-  `WZD o161p26`, UnitMove `WZD o148p07`, Mouse `WZD s035p05` and random `WZD s022p08`. Their target is known, and the
-  definition has to be found by hand.
-- **Routines missing from ReMoM's tags.** Four ledger routines carry a `remom_id` that ReMoM's tree has no tag for:
-  `MGC s007p04`, `MGC s033p16`, `MGC s033p17` and `MGC s034p22`.
+- **Tags with no definition found: closed 2026-12-30.** The scan missed eight definitions. Each sits below a long
+  comment that holds code-like lines, or inside an `#if` block. Found by hand at ReMoM 8a052fd0. Each one is already in
+  its target file:
+
+  | Tag | Definition | ReMoM file = target |
+  |---|---|---|
+  | `WZD o162p38` | Player_Clear_All_Unit_Orders | `MoM/src/AIORDER2.c` |
+  | `MGC o051p20` | Set_Edge_Terrain_Types | `MoM/src/MAPGEN.c` |
+  | `WZD o121p14` | Delete_City_Building_Messages | `MoM/src/PLAYER.c` |
+  | `MGC o050p01` | Start_New_Game | `MoM/src/NEWGAME.c` |
+  | `WZD o161p26` | Square_Is_Ocean | `MoM/src/TERRSTAT.c` |
+  | `WZD o148p07` | Invalidate_AI_Move_Path | `MoM/src/MOVEPATH.c` |
+  | `WZD s035p05` | Mouse_Button (the `__DOS16__` body and the ReMoM body) | `MoX/src/MOUSE.c` |
+  | `WZD s022p08` | Random (the `#if 0` copy and the live LFSR copy) | `MoX/src/STRUCT.c` |
+
+- **Routines missing from ReMoM's tags: closed 2026-12-30.** The four MAGIC ids are tagged, but only on header
+  prototypes. Each definition carries the WIZARDS id alone. The two copies are the same code, so one file holds
+  both ids (see "One file for both EXEs"). Each target matches:
+  - `MGC s007p04` is Block_Is_Valid, with `WZD s007p04`, in `FARMEM`.
+  - `MGC s033p16` is Keyboard_Status, with `WZD s035p16`, in `MOUSE`.
+  - `MGC s033p17` is Read_Key, with `WZD s035p17`, in `MOUSE`.
+  - `MGC s034p22` is Interpret_Keyboard_Input, with `WZD s036p22`, in `FIELDS`.
 - **Routines with no id of their own.** 543 MoM code routines have no `remom_id`. Every target file has at least one
   tagged ReMoM function. These routines are counted in the ledger, not in this plan.
-- **MoO1.** Its 67 proposed segment rows are not reviewed, so ReMoO1 has no plan yet.
+- **MoO1.** SimTex_Styles reviewed its segment rows on 2026-12-30. The 67 proposed rows stand. The four open rows
+  took `DOS3.ASM` and `STRUCT.C`, as in MoM. Jim confirmed all 71, and they are settled. ReMoO1's plan is not yet
+  written.

@@ -208,122 +208,122 @@ MOM	WIZARDS	ovr162	0F48F0	0F8FF7	AIORDER2.C	settled	digit: second file on the st
 MOM	WIZARDS	ovr163	0F9000	0F9778	CMBTLOAD.C	settled	ours, from the job	2026-12-25
 MOM	WIZARDS	ovr164	0F9780	0FAF09	NPC.C	settled	ours, from the job:  MoO2's word (NPCDIPLO)	2026-12-25
 MOO1	ORION	seg000	010000	013299	CM.LIB	library	library: Borland C++ 3.1 C0M.OBJ startup and CM.LIB runtime (CM.LIB 169, C0M.OBJ 10, OVERLAY.LIB 2), not SimTex's	2026-12-18
-MOO1	ORION	seg001	013299	014059	ORION.C	proposed	ours, from the job:  the program's main file, named for the EXE	2026-12-18
+MOO1	ORION	seg001	013299	014059	ORION.C	settled	ours, from the job:  the program's main file, named for the EXE	2026-12-30
 MOO1	ORION	seg002	01405A	01415B	TIMER.ASM	settled	3 of 4 carried into MoO2 timer\timer.asm; assembly in both	2026-12-18
 MOO1	ORION	seg003	01415C	0142F8	DOS.ASM	settled	4 of 5 carried into MoO2 dos\dos.c (Drive_Test into dos\drivet.asm); assembly here (rebuild), so .ASM; DOS stem shared with family 4, this one is the larger	2026-12-18
 MOO1	ORION	seg004	0142F8	01439A	DOS2.ASM	settled	both routines (DIR, Disk_Free) carried into MoO2 dos\dos.c; assembly here; second file on the DOS stem, digit as SimTex's mouse2.asm	2026-12-18
 MOO1	ORION	seg005	01439A	0145B0	EXIT.C	settled	all 3 carried routines in MoO2 dos\exit.c; C in both	2026-12-18
-MOO1	ORION	seg006	0145B0	01468C		open	Reset_Video (video.c), Dos_Free (allocate.c), 4 unpaired; assembly here	2026-12-18
-MOO1	ORION	seg007	01468C	0147A9	FARMEM.ASM	proposed	ours, from the job	2026-12-18
+MOO1	ORION	seg006	0145B0	01468C	DOS3.ASM	settled	open -> proposed: as MoM WIZARDS seg006 DOS3.ASM (same code, 10 pairs); Reset_Video (video.c), Dos_Free (allocate.c), 4 unpaired; assembly here	2026-12-30
+MOO1	ORION	seg007	01468C	0147A9	FARMEM.ASM	settled	ours, from the job	2026-12-30
 MOO1	ORION	seg008	0147A9	014D42	ALLOCATE.C	settled	8 of 8 carried into MoO2 allocate\allocate.c; C in both	2026-12-18
-MOO1	ORION	seg009	014D42	014E56	LBX.ASM	proposed	ours, from the job:  MoO2's lbx\ library word	2026-12-18
+MOO1	ORION	seg009	014D42	014E56	LBX.ASM	settled	ours, from the job:  MoO2's lbx\ library word	2026-12-30
 MOO1	ORION	seg010	014E56	015E2B	FARLOAD.C	settled	11 of 11 carried into MoO2 lbx\farload.c; C in both	2026-12-18
-MOO1	ORION	seg011	015E2B	015F23	GLOBFILE.C	proposed	ours, from the job	2026-12-18
-MOO1	ORION	seg012	015F26	0161AA	EMM.ASM	proposed	ours, from the job	2026-12-18
-MOO1	ORION	seg013	0161AA	01775B	EMMLOAD.C	proposed	ours, from the job:  after FARLOAD	2026-12-18
+MOO1	ORION	seg011	015E2B	015F23	GLOBFILE.C	settled	ours, from the job	2026-12-30
+MOO1	ORION	seg012	015F26	0161AA	EMM.ASM	settled	ours, from the job	2026-12-30
+MOO1	ORION	seg013	0161AA	01775B	EMMLOAD.C	settled	ours, from the job:  after FARLOAD	2026-12-30
 MOO1	ORION	seg014	01775B	017FE7	GRAPHICS.C	settled	4 of 8 carried into MoO2 graphics\graphics.c, the rest one each (init.c, fonts.c, line.c, fields.c); C in both	2026-12-18
-MOO1	ORION	seg015	018008	01804C	VGA.ASM	proposed	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here	2026-12-18
+MOO1	ORION	seg015	018008	01804C	VGA.ASM	settled	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here	2026-12-30
 MOO1	ORION	seg016	018060	0188B7	GRAPHIC2.ASM	settled	4 carried into MoO2 graphics\graphics.c, 2 into graphics\line.c; assembly here; GRAPHICS taken by family 36 (the C file), so the second file on the stem, cut to 8 as SimTex's CMBTFIR2	2026-12-18
 MOO1	ORION	seg017	0188B7	019E17	FONTS.C	settled	45 of 46 carried into MoO2 fonts\fonts.c; C in both	2026-12-18
 MOO1	ORION	seg018	019E80	01A2CE	FONTDRAW.ASM	settled	assembly; its two assembly routines carried into MoO2 fonts\fontdraw.asm (the rest into fonts.c, which is family 9)	2026-12-18
 MOO1	ORION	seg019	01A2CE	01B0CD	PARAGRPH.C	settled	9 of 10 carried into MoO2 fonts\paragrph.c; C in both	2026-12-18
 MOO1	ORION	seg020	01B0D6	01B327	PALETTE.C	settled	9 of 11 carried into MoO2 palette\palette.c; C in both	2026-12-18
 MOO1	ORION	seg021	01B354	01B9F8	PALSTORE.ASM	settled	4 of 7 carried into MoO2 palette\palstore.asm; assembly in both	2026-12-18
-MOO1	ORION	seg022	01B9F8	01C36C		open	MoO2 split it three ways: 7 memory\struct.asm, 5 memory\strings.c, 4 special\random.c; C here (rebuild)	2026-12-18
+MOO1	ORION	seg022	01B9F8	01C36C	STRUCT.C	settled	open -> proposed: as MoM WIZARDS seg022 STRUCT.C (same code, 53 pairs); MoO2 split it three ways: 7 memory\struct.asm, 5 memory\strings.c, 4 special\random.c; C here (rebuild)	2026-12-30
 MOO1	ORION	seg023	01C36C	01C871	SPECIAL.C	settled	5 of 5 carried into MoO2 special\special.c; C in both	2026-12-18
 MOO1	ORION	seg024	01C871	01CD18	CAPTURE.C	settled	3 of 6 carried into MoO2 flicplay\capture.c, the rest one each; C in both	2026-12-18
-MOO1	ORION	seg025	01CE9E	01D86B	FADE2.ASM	proposed	digit: second file on the stem: FADE (family 33)	2026-12-18
-MOO1	ORION	seg026	01D86B	01DB1B	FADE.C	proposed	its one carried routine (Blinds_Fade) is MoO2 graphics\fade.c; 7 others unpaired	2026-12-18
+MOO1	ORION	seg025	01CE9E	01D86B	FADE2.ASM	settled	digit: second file on the stem: FADE (family 33)	2026-12-30
+MOO1	ORION	seg026	01D86B	01DB1B	FADE.C	settled	its one carried routine (Blinds_Fade) is MoO2 graphics\fade.c; 7 others unpaired	2026-12-30
 MOO1	ORION	seg027	01DB1C	01DDCA	VIDEO.ASM	settled	4 of 4 carried into MoO2 video\video.c; assembly here (rebuild), so .ASM	2026-12-18
-MOO1	ORION	seg028	01DDCA	01E49A	ANIMATE.ASM	proposed	MoO1's copy of family 16: the same two routines carried into MoO2 animate\animate.c	2026-12-18
-MOO1	ORION	seg029	01E49A	020D4E	BITMAP.C	proposed	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both	2026-12-18
-MOO1	ORION	seg030	020D56	021275	CLIPPED.ASM	proposed	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c	2026-12-18
-MOO1	ORION	seg031	021284	021896	CLIPPED2.ASM	proposed	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws	2026-12-18
-MOO1	ORION	seg032	021896	0220F7	SHEAR.ASM	proposed	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c	2026-12-18
+MOO1	ORION	seg028	01DDCA	01E49A	ANIMATE.ASM	settled	MoO1's copy of family 16: the same two routines carried into MoO2 animate\animate.c	2026-12-30
+MOO1	ORION	seg029	01E49A	020D4E	BITMAP.C	settled	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both	2026-12-30
+MOO1	ORION	seg030	020D56	021275	CLIPPED.ASM	settled	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c	2026-12-30
+MOO1	ORION	seg031	021284	021896	CLIPPED2.ASM	settled	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws	2026-12-30
+MOO1	ORION	seg032	021896	0220F7	SHEAR.ASM	settled	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c	2026-12-30
 MOO1	ORION	seg033	0222E7	022886	ANGLE.ASM	settled	3 of 4 carried into MoO2 special\angle.c; assembly here, so .ASM	2026-12-18
 MOO1	ORION	seg034	0228EE	0235EC	MOUSE.ASM	settled	28 of 33 carried into MoO2 mouse\mouse.c (3 into mouse\mouse2.asm); assembly here, so .ASM	2026-12-18
 MOO1	ORION	seg035	0235EC	02B214	FIELDS.C	settled	56 of 57 carried into MoO2 fields\fields.c; C in both	2026-12-18
-MOO1	ORION	seg036	02B214	02BA7A	HELP.C	proposed	SimTex's own LBX word: HELP.LBX	2026-12-18
+MOO1	ORION	seg036	02B214	02BA7A	HELP.C	settled	SimTex's own LBX word: HELP.LBX	2026-12-30
 MOO1	ORION	seg037	02BE34	02D36F	AIL.ASM	library	library: Miles AIL 2.14's AIL.OBJ (John Miles' AIL.ASM), not SimTex's	2026-12-18
 MOO1	ORION	seg038	02D37E	02E291	SOUND.C	settled	7 of 7 carried into MoO2 sound\sound.c; C in both	2026-12-18
 MOO1	ORION	seg039	02E2BE	02EBF6	OVERLAY.LIB	library	library: Borland C++ 3.1 OVERLAY.LIB (? 25, OVERLAY.LIB 8), not SimTex's	2026-12-18
-MOO1	ORION	ovr050	038E40	039805	INTRO.C	proposed	SimTex's own LBX word: INTRO.LBX (MoO2 JIM.C 2 analogues: a person's file)	2026-12-18
-MOO1	ORION	ovr051	039810	03B077	WINLOSE.C	proposed	SimTex's own LBX word: WINLOSE.LBX (ERIC.C 4 analogues are fades)	2026-12-18
-MOO1	ORION	ovr052	03B080	03CEC5	RACESEL.C	proposed	MoO2 analogues name the module: RACESEL.C 3	2026-12-18
-MOO1	ORION	ovr053	03CF20	03DFBA	NEWGAME.C	proposed	MoO2 analogues name the module: NEWGAME.C holds Newgame_Screen	2026-12-18
-MOO1	ORION	ovr054	03DFC0	040B17	HOMEGEN.C	proposed	MoO2 analogues name the module: HOMEGEN.C holds Generate_Home_Worlds	2026-12-18
+MOO1	ORION	ovr050	038E40	039805	INTRO.C	settled	SimTex's own LBX word: INTRO.LBX (MoO2 JIM.C 2 analogues: a person's file)	2026-12-30
+MOO1	ORION	ovr051	039810	03B077	WINLOSE.C	settled	SimTex's own LBX word: WINLOSE.LBX (ERIC.C 4 analogues are fades)	2026-12-30
+MOO1	ORION	ovr052	03B080	03CEC5	RACESEL.C	settled	MoO2 analogues name the module: RACESEL.C 3	2026-12-30
+MOO1	ORION	ovr053	03CF20	03DFBA	NEWGAME.C	settled	MoO2 analogues name the module: NEWGAME.C holds Newgame_Screen	2026-12-30
+MOO1	ORION	ovr054	03DFC0	040B17	HOMEGEN.C	settled	MoO2 analogues name the module: HOMEGEN.C holds Generate_Home_Worlds	2026-12-30
 MOO1	STARMAP	seg000	010000	013209	CM.LIB	library	library: Borland C++ 3.1 C0M.OBJ startup and CM.LIB runtime (CM.LIB 167, C0M.OBJ 10, OVERLAY.LIB 1), not SimTex's	2026-12-18
-MOO1	STARMAP	seg001	013209	014680	STARMAP.C	proposed	ours, from the job:  the program's main file, named for the EXE	2026-12-18
-MOO1	STARMAP	seg002	014680	019249	COLCALC.C	proposed	MoO2 analogues name the module: COLCALC.C 6	2026-12-18
-MOO1	STARMAP	seg003	019249	01C3A9	NEXTTURN.C	proposed	MoO2 analogues name the module: MOX\NEXTTURN.C holds Next_Turn (TURNSUM.C 3)	2026-12-18
-MOO1	STARMAP	seg004	01C3A9	01CE09	COLONIZE.C	proposed	MoO2 analogues name the module: COLONIZE.C	2026-12-18
-MOO1	STARMAP	seg005	01CE23	01DF40	COLBOMB.C	proposed	MoO2 analogues name the module: COLBOMB.C	2026-12-18
-MOO1	STARMAP	seg006	01DF40	01EA2F	INVASIO2.C	proposed	MoO2 analogues name the module: INVASION.C 2; D INVASION (family 35)	2026-12-18
-MOO1	STARMAP	seg007	01EA2F	021559	EVENTS2.C	proposed	MoO2 analogues name the module: MOX\EVENTS.C; D EVENTS	2026-12-18
-MOO1	STARMAP	seg008	021559	02375B	COMBFIND.C	proposed	MoO2 analogues name the module: COMBFIND.C 3	2026-12-18
-MOO1	STARMAP	seg009	02375B	02438B	AIPLAN.C	proposed	ours, from the job	2026-12-18
-MOO1	STARMAP	seg010	02438B	026313	TECH.C	proposed	MoO2 analogues name the module: MOX\TECH.C 2	2026-12-18
+MOO1	STARMAP	seg001	013209	014680	STARMAP.C	settled	ours, from the job:  the program's main file, named for the EXE	2026-12-30
+MOO1	STARMAP	seg002	014680	019249	COLCALC.C	settled	MoO2 analogues name the module: COLCALC.C 6	2026-12-30
+MOO1	STARMAP	seg003	019249	01C3A9	NEXTTURN.C	settled	MoO2 analogues name the module: MOX\NEXTTURN.C holds Next_Turn (TURNSUM.C 3)	2026-12-30
+MOO1	STARMAP	seg004	01C3A9	01CE09	COLONIZE.C	settled	MoO2 analogues name the module: COLONIZE.C	2026-12-30
+MOO1	STARMAP	seg005	01CE23	01DF40	COLBOMB.C	settled	MoO2 analogues name the module: COLBOMB.C	2026-12-30
+MOO1	STARMAP	seg006	01DF40	01EA2F	INVASIO2.C	settled	MoO2 analogues name the module: INVASION.C 2; D INVASION (family 35)	2026-12-30
+MOO1	STARMAP	seg007	01EA2F	021559	EVENTS2.C	settled	MoO2 analogues name the module: MOX\EVENTS.C; D EVENTS	2026-12-30
+MOO1	STARMAP	seg008	021559	02375B	COMBFIND.C	settled	MoO2 analogues name the module: COMBFIND.C 3	2026-12-30
+MOO1	STARMAP	seg009	02375B	02438B	AIPLAN.C	settled	ours, from the job	2026-12-30
+MOO1	STARMAP	seg010	02438B	026313	TECH.C	settled	MoO2 analogues name the module: MOX\TECH.C 2	2026-12-30
 MOO1	STARMAP	seg011	026313	026BC0	DIPLOMA2.C	settled	all carried routines in MoO2 D:\MOX\DIPLOMAC.C, which family 23 (WIZARDS) / 41 (STARMAP) holds; second file on the stem, cut to 8 as CMBTFIR2	2026-12-18
 MOO1	STARMAP	seg012	026BC0	026CC1	TIMER.ASM	settled	3 of 4 carried into MoO2 timer\timer.asm; assembly in both	2026-12-18
 MOO1	STARMAP	seg013	026CC2	026E5E	DOS.ASM	settled	4 of 5 carried into MoO2 dos\dos.c (Drive_Test into dos\drivet.asm); assembly here (rebuild), so .ASM; DOS stem shared with family 4, this one is the larger	2026-12-18
 MOO1	STARMAP	seg014	026E5E	026F00	DOS2.ASM	settled	both routines (DIR, Disk_Free) carried into MoO2 dos\dos.c; assembly here; second file on the DOS stem, digit as SimTex's mouse2.asm	2026-12-18
 MOO1	STARMAP	seg015	026F00	027116	EXIT.C	settled	all 3 carried routines in MoO2 dos\exit.c; C in both	2026-12-18
-MOO1	STARMAP	seg016	027116	0271F2		open	Reset_Video (video.c), Dos_Free (allocate.c), 4 unpaired; assembly here	2026-12-18
-MOO1	STARMAP	seg017	0271F2	02730F	FARMEM.ASM	proposed	ours, from the job	2026-12-18
+MOO1	STARMAP	seg016	027116	0271F2	DOS3.ASM	settled	open -> proposed: as MoM WIZARDS seg006 DOS3.ASM (same code, 8 pairs); Reset_Video (video.c), Dos_Free (allocate.c), 4 unpaired; assembly here	2026-12-30
+MOO1	STARMAP	seg017	0271F2	02730F	FARMEM.ASM	settled	ours, from the job	2026-12-30
 MOO1	STARMAP	seg018	02730F	0278A8	ALLOCATE.C	settled	8 of 8 carried into MoO2 allocate\allocate.c; C in both	2026-12-18
-MOO1	STARMAP	seg019	0278A8	0279BC	LBX.ASM	proposed	ours, from the job:  MoO2's lbx\ library word	2026-12-18
+MOO1	STARMAP	seg019	0278A8	0279BC	LBX.ASM	settled	ours, from the job:  MoO2's lbx\ library word	2026-12-30
 MOO1	STARMAP	seg020	0279BC	028991	FARLOAD.C	settled	11 of 11 carried into MoO2 lbx\farload.c; C in both	2026-12-18
-MOO1	STARMAP	seg021	028991	028A89	GLOBFILE.C	proposed	ours, from the job	2026-12-18
-MOO1	STARMAP	seg022	028A8C	028D10	EMM.ASM	proposed	ours, from the job	2026-12-18
-MOO1	STARMAP	seg023	028D10	02A2C1	EMMLOAD.C	proposed	ours, from the job:  after FARLOAD	2026-12-18
+MOO1	STARMAP	seg021	028991	028A89	GLOBFILE.C	settled	ours, from the job	2026-12-30
+MOO1	STARMAP	seg022	028A8C	028D10	EMM.ASM	settled	ours, from the job	2026-12-30
+MOO1	STARMAP	seg023	028D10	02A2C1	EMMLOAD.C	settled	ours, from the job:  after FARLOAD	2026-12-30
 MOO1	STARMAP	seg024	02A2C1	02AB4D	GRAPHICS.C	settled	4 of 8 carried into MoO2 graphics\graphics.c, the rest one each (init.c, fonts.c, line.c, fields.c); C in both	2026-12-18
-MOO1	STARMAP	seg025	02AB6E	02ABB2	VGA.ASM	proposed	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here	2026-12-18
+MOO1	STARMAP	seg025	02AB6E	02ABB2	VGA.ASM	settled	its one routine Set_Video_Mode carried into MoO2 video\video.c (taken by family 15); MoO2's Mode Y code (Set_Video_Mode_Mode_Y) is video\vga.c; assembly here	2026-12-30
 MOO1	STARMAP	seg026	02ABC6	02B41D	GRAPHIC2.ASM	settled	4 carried into MoO2 graphics\graphics.c, 2 into graphics\line.c; assembly here; GRAPHICS taken by family 36 (the C file), so the second file on the stem, cut to 8 as SimTex's CMBTFIR2	2026-12-18
 MOO1	STARMAP	seg027	02B41D	02C97D	FONTS.C	settled	45 of 46 carried into MoO2 fonts\fonts.c; C in both	2026-12-18
 MOO1	STARMAP	seg028	02C9E6	02CE34	FONTDRAW.ASM	settled	assembly; its two assembly routines carried into MoO2 fonts\fontdraw.asm (the rest into fonts.c, which is family 9)	2026-12-18
 MOO1	STARMAP	seg029	02CE34	02DC33	PARAGRPH.C	settled	9 of 10 carried into MoO2 fonts\paragrph.c; C in both	2026-12-18
 MOO1	STARMAP	seg030	02DC3C	02DE8D	PALETTE.C	settled	9 of 11 carried into MoO2 palette\palette.c; C in both	2026-12-18
 MOO1	STARMAP	seg031	02DEBA	02E55E	PALSTORE.ASM	settled	4 of 7 carried into MoO2 palette\palstore.asm; assembly in both	2026-12-18
-MOO1	STARMAP	seg032	02E55E	02EED2		open	MoO2 split it three ways: 7 memory\struct.asm, 5 memory\strings.c, 4 special\random.c; C here (rebuild)	2026-12-18
+MOO1	STARMAP	seg032	02E55E	02EED2	STRUCT.C	settled	open -> proposed: as MoM WIZARDS seg022 STRUCT.C (same code, 52 pairs); MoO2 split it three ways: 7 memory\struct.asm, 5 memory\strings.c, 4 special\random.c; C here (rebuild)	2026-12-30
 MOO1	STARMAP	seg033	02EED2	02F3D7	SPECIAL.C	settled	5 of 5 carried into MoO2 special\special.c; C in both	2026-12-18
 MOO1	STARMAP	seg034	02F3D7	02F87E	CAPTURE.C	settled	3 of 6 carried into MoO2 flicplay\capture.c, the rest one each; C in both	2026-12-18
-MOO1	STARMAP	seg035	02FA04	0303D1	FADE2.ASM	proposed	digit: second file on the stem: FADE (family 33)	2026-12-18
-MOO1	STARMAP	seg036	0303D1	030681	FADE.C	proposed	its one carried routine (Blinds_Fade) is MoO2 graphics\fade.c; 7 others unpaired	2026-12-18
+MOO1	STARMAP	seg035	02FA04	0303D1	FADE2.ASM	settled	digit: second file on the stem: FADE (family 33)	2026-12-30
+MOO1	STARMAP	seg036	0303D1	030681	FADE.C	settled	its one carried routine (Blinds_Fade) is MoO2 graphics\fade.c; 7 others unpaired	2026-12-30
 MOO1	STARMAP	seg037	030682	030930	VIDEO.ASM	settled	4 of 4 carried into MoO2 video\video.c; assembly here (rebuild), so .ASM	2026-12-18
-MOO1	STARMAP	seg038	030930	031000	ANIMATE.ASM	proposed	MoO1's copy of family 16: the same two routines carried into MoO2 animate\animate.c	2026-12-18
-MOO1	STARMAP	seg039	031000	0338B4	BITMAP.C	proposed	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both	2026-12-18
-MOO1	STARMAP	seg040	0338BC	033DDB	CLIPPED.ASM	proposed	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c	2026-12-18
-MOO1	STARMAP	seg041	033DEA	0343FC	CLIPPED2.ASM	proposed	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws	2026-12-18
-MOO1	STARMAP	seg042	0343FC	034C5D	SHEAR.ASM	proposed	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c	2026-12-18
+MOO1	STARMAP	seg038	030930	031000	ANIMATE.ASM	settled	MoO1's copy of family 16: the same two routines carried into MoO2 animate\animate.c	2026-12-30
+MOO1	STARMAP	seg039	031000	0338B4	BITMAP.C	settled	15 of 30 carried into MoO2 animate\bitmap.c, 5 animate.c, 4 file_ani.c (MoO2 split it); C in both	2026-12-30
+MOO1	STARMAP	seg040	0338BC	033DDB	CLIPPED.ASM	settled	assembly; Clipped_Draw_Animated_Sprite carried into MoO2 animate\clipped.c, its remap copy into animate.c	2026-12-30
+MOO1	STARMAP	seg041	033DEA	0343FC	CLIPPED2.ASM	settled	digit: second file on the stem: CLIPPED (family 43): the EMM copy of the clipped draws	2026-12-30
+MOO1	STARMAP	seg042	0343FC	034C5D	SHEAR.ASM	settled	assembly; 4 carried into MoO2 animate\shear.asm (assembly), 5 into bitmap.c (family 39), 1 replace.c	2026-12-30
 MOO1	STARMAP	seg043	034E4D	0353EC	ANGLE.ASM	settled	3 of 4 carried into MoO2 special\angle.c; assembly here, so .ASM	2026-12-18
 MOO1	STARMAP	seg044	035454	036152	MOUSE.ASM	settled	28 of 33 carried into MoO2 mouse\mouse.c (3 into mouse\mouse2.asm); assembly here, so .ASM	2026-12-18
 MOO1	STARMAP	seg045	036152	03DD7A	FIELDS.C	settled	56 of 57 carried into MoO2 fields\fields.c; C in both	2026-12-18
-MOO1	STARMAP	seg046	03DD7A	03E5E0	HELP.C	proposed	SimTex's own LBX word: HELP.LBX	2026-12-18
+MOO1	STARMAP	seg046	03DD7A	03E5E0	HELP.C	settled	SimTex's own LBX word: HELP.LBX	2026-12-30
 MOO1	STARMAP	seg047	03E99A	03FED5	AIL.ASM	library	library: Miles AIL 2.14's AIL.OBJ (John Miles' AIL.ASM), not SimTex's	2026-12-18
 MOO1	STARMAP	seg048	03FEE4	040DF7	SOUND.C	settled	7 of 7 carried into MoO2 sound\sound.c; C in both	2026-12-18
 MOO1	STARMAP	seg049	040E24	04175C	OVERLAY.LIB	library	library: Borland C++ 3.1 OVERLAY.LIB (? 25, OVERLAY.LIB 8), not SimTex's	2026-12-18
 MOO1	STARMAP	ovr060	051550	0526F7	DIPLOMA3.C	settled	all carried routines in MoO2 D:\MOX\DIPLOMAC.C; third file on the stem	2026-12-18
-MOO1	STARMAP	ovr061	052700	05309A	LOADSAVE.C	proposed	MoO2 analogues name the module: LOADSAVE.C 2	2026-12-18
-MOO1	STARMAP	ovr062	0530A0	056036	DESIGN.C	proposed	MoO2 analogues name the module: DESIGN.C 10	2026-12-18
-MOO1	STARMAP	ovr063	056050	05AED4	DESBOX.C	proposed	MoO2 analogues name the module: DESBOX.C 4 (DESIGN taken)	2026-12-18
-MOO1	STARMAP	ovr064	05AEE0	05E54E	COMBINIT.C	proposed	MoO2 analogues name the module: COMBINIT.C holds Load_Combat_Ship, Deploy_Ships	2026-12-18
-MOO1	STARMAP	ovr065	05E550	062271	COMBAT1.C	proposed	MoO2 analogues name the module: COMBAT1.C 7	2026-12-18
-MOO1	STARMAP	ovr066	062280	066EFB	CMBTFIRE.C	proposed	MoO2 analogues name the module: CMBTFIRE.C 4	2026-12-18
-MOO1	STARMAP	ovr067	066F00	06B592	CMBTAI.C	proposed	MoO2 analogues name the module: CMBTAI.C 8	2026-12-18
-MOO1	STARMAP	ovr068	06B5A0	06D2D2	GALAXY.C	proposed	ours, from the job	2026-12-18
-MOO1	STARMAP	ovr069	06D300	07048B	PLANETS.C	proposed	SimTex's own LBX word: PLANETS.LBX	2026-12-18
+MOO1	STARMAP	ovr061	052700	05309A	LOADSAVE.C	settled	MoO2 analogues name the module: LOADSAVE.C 2	2026-12-30
+MOO1	STARMAP	ovr062	0530A0	056036	DESIGN.C	settled	MoO2 analogues name the module: DESIGN.C 10	2026-12-30
+MOO1	STARMAP	ovr063	056050	05AED4	DESBOX.C	settled	MoO2 analogues name the module: DESBOX.C 4 (DESIGN taken)	2026-12-30
+MOO1	STARMAP	ovr064	05AEE0	05E54E	COMBINIT.C	settled	MoO2 analogues name the module: COMBINIT.C holds Load_Combat_Ship, Deploy_Ships	2026-12-30
+MOO1	STARMAP	ovr065	05E550	062271	COMBAT1.C	settled	MoO2 analogues name the module: COMBAT1.C 7	2026-12-30
+MOO1	STARMAP	ovr066	062280	066EFB	CMBTFIRE.C	settled	MoO2 analogues name the module: CMBTFIRE.C 4	2026-12-30
+MOO1	STARMAP	ovr067	066F00	06B592	CMBTAI.C	settled	MoO2 analogues name the module: CMBTAI.C 8	2026-12-30
+MOO1	STARMAP	ovr068	06B5A0	06D2D2	GALAXY.C	settled	ours, from the job	2026-12-30
+MOO1	STARMAP	ovr069	06D300	07048B	PLANETS.C	settled	SimTex's own LBX word: PLANETS.LBX	2026-12-30
 MOO1	STARMAP	ovr070	070490	0764C0	DIPLOMAC.C	settled	11 carried into MoO2 DIPLOMAC.C, 9 DIP-SCRN.C, 2 NPCDIPLO.C: the one MoO1 file MoM and MoO2 split three ways	2026-12-18
-MOO1	STARMAP	ovr071	0764C0	079A50	SHIPMOVE.C	proposed	MoO2 analogues name the module: SHIPMOVE.C 2	2026-12-18
-MOO1	STARMAP	ovr072	079A50	07CA63	FLT1.C	proposed	MoO2 analogues name the module: FLT1.C 3	2026-12-18
-MOO1	STARMAP	ovr073	07CA70	07E725	SPIES.C	proposed	SimTex's own LBX word: SPIES.LBX	2026-12-18
-MOO1	STARMAP	ovr074	07E730	082056	MAINSCR.C	proposed	MoO2 analogues name the module: MAINSCR.C 3	2026-12-18
-MOO1	STARMAP	ovr075	082060	084649	TRANSPRT.C	proposed	ours, from the job	2026-12-18
-MOO1	STARMAP	ovr076	084650	085CDA	MAINSCR2.C	proposed	digit: second file on the stem: MAINSCR, as MoO2's MAINSCR2	2026-12-18
-MOO1	STARMAP	ovr077	085CE0	088A1B	RACESCRN.C	proposed	MoO2 analogues name the module: L:\MOX\RACESCRN.C holds Race_Screen	2026-12-18
-MOO1	STARMAP	ovr078	088A20	08A903	COUNCIL.C	proposed	its one carried routine is MoO2 D:\MOX\COUNCIL.C	2026-12-18
-MOO1	STARMAP	ovr079	08A910	08C67F	INVASION.C	proposed	its one carried routine is MoO2 INVASION.C	2026-12-18
-MOO1	STARMAP	ovr080	08C680	08DA13	AIDESIGN.C	proposed	MoO2 analogues name the module: AIDESIGN.C	2026-12-18
-MOO1	STARMAP	ovr081	08DA20	08EC6E	EVENTS.C	proposed	MoO2 analogues name the module: MOX\EVENTS.C 2	2026-12-18
-MOO1	STARMAP	ovr082	08EC70	091DF5	AIMOVE.C	proposed	MoO2 analogues name the module: AIMOVE.C 4	2026-12-18
-MOO1	STARMAP	ovr083	091E00	09257B	SPY.C	proposed	ours, from the job	2026-12-18
-MOO1	STARMAP	ovr084	092580	0930EF	LOADER.C	proposed	MoO2 analogues name the module: MOX\LOADER.C	2026-12-18
+MOO1	STARMAP	ovr071	0764C0	079A50	SHIPMOVE.C	settled	MoO2 analogues name the module: SHIPMOVE.C 2	2026-12-30
+MOO1	STARMAP	ovr072	079A50	07CA63	FLT1.C	settled	MoO2 analogues name the module: FLT1.C 3	2026-12-30
+MOO1	STARMAP	ovr073	07CA70	07E725	SPIES.C	settled	SimTex's own LBX word: SPIES.LBX	2026-12-30
+MOO1	STARMAP	ovr074	07E730	082056	MAINSCR.C	settled	MoO2 analogues name the module: MAINSCR.C 3	2026-12-30
+MOO1	STARMAP	ovr075	082060	084649	TRANSPRT.C	settled	ours, from the job	2026-12-30
+MOO1	STARMAP	ovr076	084650	085CDA	MAINSCR2.C	settled	digit: second file on the stem: MAINSCR, as MoO2's MAINSCR2	2026-12-30
+MOO1	STARMAP	ovr077	085CE0	088A1B	RACESCRN.C	settled	MoO2 analogues name the module: L:\MOX\RACESCRN.C holds Race_Screen	2026-12-30
+MOO1	STARMAP	ovr078	088A20	08A903	COUNCIL.C	settled	its one carried routine is MoO2 D:\MOX\COUNCIL.C	2026-12-30
+MOO1	STARMAP	ovr079	08A910	08C67F	INVASION.C	settled	its one carried routine is MoO2 INVASION.C	2026-12-30
+MOO1	STARMAP	ovr080	08C680	08DA13	AIDESIGN.C	settled	MoO2 analogues name the module: AIDESIGN.C	2026-12-30
+MOO1	STARMAP	ovr081	08DA20	08EC6E	EVENTS.C	settled	MoO2 analogues name the module: MOX\EVENTS.C 2	2026-12-30
+MOO1	STARMAP	ovr082	08EC70	091DF5	AIMOVE.C	settled	MoO2 analogues name the module: AIMOVE.C 4	2026-12-30
+MOO1	STARMAP	ovr083	091E00	09257B	SPY.C	settled	ours, from the job	2026-12-30
+MOO1	STARMAP	ovr084	092580	0930EF	LOADER.C	settled	MoO2 analogues name the module: MOX\LOADER.C	2026-12-30
