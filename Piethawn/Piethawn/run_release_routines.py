@@ -68,6 +68,7 @@ T3 = HERE / "out" / "tier3-release"
 OUT = HERE / "out" / "release-maps"
 DASM = Path("J:/STU_DASM")
 PLACEMENTS = T3 / "placements.review.tsv"
+READ_LAST = ("cmk-11.SimTex_Styles-names.tsv",)
 ENTRY = re.compile(r"the key belongs on the real entry ([0-9A-F]{6,8})")
 PAIR_MOVES = T3 / "pair-moves.review.tsv"           # release-map rows SimTex_Styles' pair review withdrew
 PSYQ = HERE / "in" / "library-names" / "IDA55_CMK.WIZARDS.psyq-names.tsv"
@@ -250,7 +251,11 @@ def patch_fix_moves(rows, place, log):
 
 def main() -> int:
     rows = {}
-    for path in sorted(T3.glob("*.SimTex_Styles-names.tsv")):
+    # name order is batch order within a set; across sets, READ_LAST holds batches that answer rows a later-sorting
+    # set re-held (rel-07 re-held CMK 80143CA0 / 8014E8AC; cmk-11 named them, 2026-12-29)
+    paths = sorted(T3.glob("*.SimTex_Styles-names.tsv"))
+    paths = [p for p in paths if p.name not in READ_LAST] + [T3 / n for n in READ_LAST if (T3 / n).is_file()]
+    for path in paths:
         for r in read(path):                    # a later batch's answer at the same address replaces the earlier
             rows[(r["release"], r["exe"], r["address"].upper())] = r   # (rel-05's code read of rel-04's holds)
     rows = list(rows.values())
@@ -408,8 +413,9 @@ def main() -> int:
             if "@" in e:                            # a routine of an earlier patch release (rel-05)
                 e, ref_rel = e.split("@")
             code, sim = compare(fn(rel, p["exe"], int(p["address"], 16)), fn(ref_rel, e, int(a, 16)))
-            if rel in PATCH_RELEASES and code == "changed":
-                code = "rewritten"                  # the patch's rewrite in place of the 1.31 routine
+            if code == "changed" and (rel in PATCH_RELEASES or "code rewritten" in p.get("note", "")):
+                code = "rewritten"                  # the patch's rewrite in place of the 1.31 routine, or a body
+                                                    # the review says was removed (demo 085C6F, 2026-12-29)
         copies.append({"routine": rt, "release": rel, "exe": p["exe"],
                        "addr": f"{int(p['address'], 16):0{width(rel)}X}", "how": "review",
                        "code": code or "read", "similarity": sim})
@@ -439,7 +445,10 @@ def main() -> int:
     # module with no public at its start (action library) is library code with no name; an address where IDA has
     # no function yet (create, inside) waits for the function to be made in the IDB
     tier1 = []
-    taken = {(r["release"], r["exe"], r["addr"]) for r in routines}
+    # an accepted placement is a releases row on its reference routine, not a library routine of the release (the
+    # MoO1 releases' c0.ASM start, placed on STARTX: SimTex_Styles 2026-12-29)
+    taken = {(r["release"], r["exe"], r["addr"]) for r in routines} | \
+        {(rel, exe, f"{int(a, 16):0{width(rel)}X}") for rel, exe, a in placed_at}
     suffixed = {r["address"]: r["name"] for r in read(PSYQ_RESULTS) if r["outcome"] == "done"}
     lib_names = HERE / "in" / "library-names"
     tables = [("IDA55_CMK", "WIZARDS", PSYQ, "Psy-Q", ("same", "rename", "create", "differs", "alias"))] + \

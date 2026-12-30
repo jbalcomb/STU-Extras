@@ -1378,6 +1378,7 @@ MOO1.STARLORD@IDA55_SL.0207C0	Stop_All_Adlib_Voices	3	SimTex_Styles	volume 0 and
 MOO1.STARLORD@IDA55_SL.0207FE	Play_Adlib_Sound_Effect	3	SimTex_Styles	rhythm mode, two operators and volume per effect voice, timer playback; called by Play_Sound	2026-12-27
 MOO1.STARLORD@IDA55_SL.0209C5	Play_Adlib_Voice_Notes	3	SimTex_Styles	notes on voices 0-3 (-1 skip, 0 off, retrigger)	2026-12-27
 MOO1.STARLORD@IDA55_SL.020B10	Update_AI_Objectives	3	SimTex_Styles	every 10 turns may change an AI race objective and personality vs the human	2026-12-27
+MOO1.STARLORD@IDA55_SL.021066	Randomize_AI_Tuning	3	SimTex_Styles	each turn in Next_Turn re-rolls four AI tuning words (Random 35/25/12/40); only [3C28], field 1Ch of AI type 1 in the 7 x 1Eh table at DS:3BEE (AI_Set_Colony_Spending), is read; read MoO2_Debug 2026-12-29	2026-12-27
 MOO1.STARLORD@IDA55_SL.022EA7	Pick_Design_Picture	3	SimTex_Styles	ship picture index unused by any race in the size-class range; MoO1 AI_Pick_Design_Picture taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.023580	AI_Send_Colonists	3	SimTex_Styles	AI sends population transports to good unowned stars; MoO1 AI_Move_Colonists taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.023AD8	AI_Plan_Attacks	3	SimTex_Styles	AI picks target races and colonies and sends fleets; MoO1 Launch_Attacks / AI_Find_Targets taken	2026-12-27
@@ -4221,6 +4222,7 @@ MOM.MAGIC@IDA55_MOMDEM.085C42	Clear_Combat_Spell_Sound	3	SimTex_Styles	sets the 
 MOM.MAGIC@IDA55_MOMDEM.085C60	Dump_Screen_To_File	3	SimTex_Styles	debug: passes a file name to the text-screen dump routine	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.086E28	Build_Combat_Unit_Spell_List	3	SimTex_Styles	lists combat spells a caster unit or hero can cast; Build_* lists	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.087184	Cast_Summoning_Circle	3	SimTex_Styles	Summoning Circle spell: pick city, move the circle; Cast_<Spell>	2026-12-27
+MOM.MAGIC@IDA55_MOMDEM.088DA3	Pick_Combat_Unit_Teleport	3	SimTex_Styles	the human's unit hidden (status 4), a square picked with Combat_Spell_Target_Screen, Combat_Spell_Animation_Default, then cgx/cgy set and status 0; uncalled; not 1.31 Combat_Unit_Teleport (takes the square as arguments, draws its own frames, no bytes shared); read MoO2_Debug 2026-12-29	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.0905E8	Apply_City_Dispels	3	SimTex_Styles	each turn runs the per-city enchantment dispel for flagged cities	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.0926BF	City_Building_Upkeep	3	SimTex_Styles	sums the upkeep of built buildings in a city; accessor	2026-12-27
 MOM.MAGIC@IDA55_MOMDEM.09BAFA	Debug_Print_Main_Screen	3	SimTex_Styles	debug overlay for the main screen; Debug_Print_Known_Spells family	2026-12-27
@@ -4684,6 +4686,7 @@ MOM.WIZARDS@IDA55_CMK.801349C8	SetGeomOffset	1	Psy-Q 340 LIBGTE.LIB REG03.OBJ		2
 MOM.WIZARDS@IDA55_CMK.801349E0	SetGeomScreen	1	Psy-Q 340 LIBGTE.LIB REG03.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.801349EC	SetDQA	1	Psy-Q 340 LIBGTE.LIB REG03.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.801349F8	SetDQB	1	Psy-Q 340 LIBGTE.LIB REG03.OBJ		2026-12-28
+MOM.WIZARDS@IDA55_CMK.80134A10	Start_Sprite_Anim	3	SimTex_Styles	port, new routine (80134A10-80134A98): from a 21h-type record, frame count, frame table and data into 801EB770..8C, position a1/a2, loop flag 801EB76D = a3, playing flag 801EB76C = 1; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80134A98	Copy_Bytes2	3	SimTex_Styles	port: a second memcpy job in the CD module (dst, src, unsigned count), counts up; digit for a second version of Copy_Bytes (80127AEC)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80134ACC	Init_CD	3	SimTex_Styles	port: clears the 24-byte CD file location cache to -1, CdInit until it succeeds, CdSetDebug off, loading flags clear	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80134B30	Set_CD_File_Table	3	SimTex_Styles	port: stores the file id to CD path table (main passes 80153BD8) and a second file table value	2026-12-27
@@ -4848,12 +4851,17 @@ MOM.WIZARDS@IDA55_CMK.80143B5C	SpuInitMalloc	1	Psy-Q 340 LIBSPU.LIB S_M_INIT.OBJ
 MOM.WIZARDS@IDA55_CMK.80143BB0	_spu_setInTransfer	1	Psy-Q 340 LIBSPU.LIB S_IT.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.80143BDC	_spu_getInTransfer	1	Psy-Q 340 LIBSPU.LIB S_IT.OBJ		2026-12-28
 MOM.WIZARDS@IDA55_CMK.80143BEC	_SpuSetAnyVoice	1	Psy-Q 340 LIBSPU.LIB S_SAV.OBJ		2026-12-28
+MOM.WIZARDS@IDA55_CMK.80143CA0	Reset_Fade_Counters	3	SimTex_Styles	port: fade step 8015D978 and frame-delay countdown 8015D97C to 0; callers Slide_Window_In, Slide_Window_Out, Fade_In_All_CLUTs, Fade_Out_All_CLUTs	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80143CB0	Upload_All_CLUTs	3	SimTex_Styles	port: LoadImage of the whole 640 x 16 16-colour palette area (10 x 16 slots); Upload_CLUT family	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80143CFC	Upload_CLUT_Row	3	SimTex_Styles	port: LoadImage of one 64-colour row from the RAM palette copy into one of ten slot positions	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80143D90	Color_To_RGB	3	SimTex_Styles	port: splits a 15-bit colour into its 5-bit red, green, blue; To converter (XY_To_Star_Id)	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80143DB8	RGB_To_Color	3	SimTex_Styles	port: packs 5-bit red, green, blue into a 15-bit colour; the inverse of Color_To_RGB	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80143DD0	Brighten_Color	3	SimTex_Styles	port: one fade step of a 15-bit colour toward its target (+2 per channel, semi-transparency bit kept), for the palette fade-in; real end 80143EA4	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80143EA4	Fade_In_All_CLUTs	3	SimTex_Styles	port, new routine (80143EA4-80144088): blocking fade from black, Brighten_Color on the working copy 80196AB4 toward 801C013C every a1 frames, callback a0 and Show_Frame each frame, ends uploading 801C013C; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80144088	Darken_Color	3	SimTex_Styles	port: one fade step of a 15-bit colour toward black (-2 per channel, kept opaque), for the palette fade-outs; real end 80144158	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80144158	Fade_Out_All_CLUTs	3	SimTex_Styles	port, new routine (80144158-80144300): blocking fade to black in 9 steps, Darken_Color on 80196AB4 every a1 frames, callback a0 and Show_Frame each frame; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80144300	Fade_Out_CLUT_Ranges_Step	3	SimTex_Styles	port, new routine (80144300-80144524): one non-blocking fade-out step on two colour index ranges, saving 801C013C to 80196AB4 on step 0; 1 while fading; Fade_Out_Step is taken; uncalled	2026-12-27
+MOM.WIZARDS@IDA55_CMK.80144524	Restore_Faded_CLUTs	3	SimTex_Styles	port, new routine (80144524-801445F0): copies 80196AB4 back into 801C013C and uploads it, undoing Fade_Out_CLUT_Ranges_Step; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801445F0	Start_Fade_Out	3	SimTex_Styles	port: fade mode 1 to black, levels 128, step 0; MoM Start_Fade words	2026-12-27
 MOM.WIZARDS@IDA55_CMK.80144628	Fade_Out_Step	3	SimTex_Styles	port: one fade-out step, levels -8, 1 while fading; MoM Blocks_Fade_Step shape	2026-12-27
 MOM.WIZARDS@IDA55_CMK.801446B0	Start_Fade_In	3	SimTex_Styles	port: fade mode 2 from black, levels 0, step 0	2026-12-27
@@ -5043,8 +5051,10 @@ MOM.WIZARDS@IDA55_CMK.8014DF2C	Store_CLUT_Copy	3	SimTex_Styles	port: RAM copy of
 MOM.WIZARDS@IDA55_CMK.8014DF78	Upload_CLUT	3	SimTex_Styles	port: one or more 16 / 256-colour palettes to VRAM from a palette index, optional header check, Store_CLUT_Copy	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014E0E4	Add_Line_Primitive	3	SimTex_Styles	port: LINE_F2 single-colour line (550 per frame) into the OT at a depth	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014E1FC	Turn_On_Display	3	SimTex_Styles	port: SetDispMask on; MoO2 Turn_On_Palettes shape	2026-12-27
+MOM.WIZARDS@IDA55_CMK.8014E21C	Draw_Sprite_Anim_Frame	3	SimTex_Styles	port, new routine (8014E21C-8014E5A4): 0 unless playing (801EB76C); steps the frame counters and draws the frame (GetTPage, Add_Sprite_Quad, Add_Sprite_Primitive); clears playing at the end unless looping; uncalled	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014E5A4	Set_Camera	3	SimTex_Styles	port: GTE rotation / translation from the camera angles and position, light matrix	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014E61C	RotMatrix	1	Psy-Q 340 LIBGTE.LIB FGO_01.OBJ		2026-12-28
+MOM.WIZARDS@IDA55_CMK.8014E8AC	Stop_Sprite_Anim	3	SimTex_Styles	port: clears the sprite animation playing flag 801EB76C; only Init_System calls it	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014E8BC	Wait_For_Next_Frame	3	SimTex_Styles	port: VSync wait, frames passed since the last call, Read_Pad, Update_Stream; MoO2 Wait_For_Vsync words	2026-12-27
 MOM.WIZARDS@IDA55_CMK.8014E938	Read_Pad	3	SimTex_Styles	port: both pads' held and newly pressed buttons, D-pad auto-repeat after 30 frames, every 6th	2026-12-27
 MOM.MAGIC@IDA55_CMK.80012AF8	Load_Resident_Pictures	3	SimTex_Styles	port: CD file 5 entries into the resident picture tables of the WIZARDS screens (Info_Menu_Popup and Army_List_Screen windows and others); called once by main at start-up; no 1.31 counterpart; code read	2026-12-27
@@ -5263,6 +5273,7 @@ MOM.WIZARDS@IDA55_MOM15000.071088	Roll_Percent	3	SimTex_Styles	patch: Random(100
 MOM.WIZARDS@IDA55_MOM15000.071141	Reduce_Peace_Duration	3	SimTex_Styles	patch: cuts peace_duration by half a negative relation change	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.071457	Adjust_Diplomacy_Action	3	SimTex_Styles	patch: stores DA_Spell and returns the adjusted Dipl_Action message type for Change_Relations	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.071516	Offer_Ally_Gold	3	SimTex_Styles	patch: an allied wizard (Dipl_Status 2) offers the human part of its gold reserve	2026-12-28
+MOM.WIZARDS@IDA55_MOM15000.0715CE	Clear_War_Landmass_Targets	3	SimTex_Styles	patch: zeroes an AI player's war-target landmass on both planes (the two per-player arrays at word_3FA50/word_3FA52, DS:B916/B922); called by Declare_Peace and Break_Treaties for both players; AI_Move_Ocean_Stacks_To_War stops on 0; read MoO2_Debug 2026-12-29	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.072AAC	Has_Pending_Offer	3	SimTex_Styles	patch: 1 when the wizard has an offer_spell or offer_gold for the human	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.0731C1	Clear_Offer_Gold	3	SimTex_Styles	patch: zeroes the wizard's offer_gold	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.075C69	Drown_Unit	3	SimTex_Styles	patch: records the unit in the loss list, then Dismiss_Unit; Drown_Units' per-unit step	2026-12-28
@@ -5318,6 +5329,7 @@ MOM.MAGIC@IDA55_MOM15000.040617	Draw_Bookshelf_Books	3	SimTex_Styles	moved 1.31 
 MOM.MAGIC@IDA55_MOM15000.04D0DF	Fill_All_Enclosed_Seas	3	SimTex_Styles	patch: runs Fill_Enclosed_Seas for both planes; new code in Square_Is_River_Mouth's place, no releases row on Square_Is_River_Mouth	2026-12-28
 MOM.MAGIC@IDA55_MOM15000.04D0EF	Fill_Enclosed_Seas	3	SimTex_Styles	patch: for one plane, turns water not connected to row 3 into land (Build_Landmass)	2026-12-28
 MOM.MAGIC@IDA55_MOM15000.04D15B	Flood_Fill_Sea	3	SimTex_Styles	patch: recursive 4-way flood fill of the sea squares for Fill_Enclosed_Seas	2026-12-28
+MOM.MAGIC@IDA55_MOM15000.0533C9	AI_Replace_Myrran_Retort	3	SimTex_Styles	patch: in Init_Computer_Player_Profiles, an AI wizard with the Myrran retort (+6Dh) gets Channeler (+6Ch) in its place; 1.50 and 1.51 only; read MoO2_Debug 2026-12-29	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.0102D6	Format_Signed_Percent	3	SimTex_Styles	patch: formats a signed value with + and % into a string; new code in atexit's place, no releases row on atexit	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.010A9F	Build_Label_String	3	SimTex_Styles	patch: far string + near string + optional number into a buffer; new code in __tmpnam's place, no releases row on __tmpnam	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.0543BD	Check_Goto_Destination	3	SimTex_Styles	patch: redirects a settling unit whose destination holds another owner's unit (Build_Goto_Stack)	2026-12-28
