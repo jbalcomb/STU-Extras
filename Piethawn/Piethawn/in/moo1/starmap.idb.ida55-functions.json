@@ -1,6 +1,6 @@
 {
   "meta": {
-    "idb_path": "C:\\STU_DASM\\IDA55_MOO1130\\starmap.idb",
+    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\STM-20261230145009\\1-names\\starmap.idb",
     "input_file": "starmap.exe",
     "input_file_path": "C:\\moore\\starmap.exe",
     "input_md5": "6D109B0303589793432156839C0D3081",
@@ -10,8 +10,8 @@
     "default_color": -1,
     "default_color_hex": "FFFFFFFF",
     "segment_count": 103,
-    "function_count": 1714,
-    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\function-mesh\\fresh-moo1-20261228b\\work\\starmap-20261228190031\\starmap.idb"
+    "function_count": 1716,
+    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\STM-20261230145009\\verify\\work\\starmap-20261230145045\\starmap.idb"
   },
   "segments": [
     {
@@ -1810,7 +1810,7 @@
       "start_linear": "5C3",
       "end_linear": "5D2",
       "size": 15,
-      "flags": 599,
+      "flags": 87,
       "frame": -16777047,
       "frsize": 0,
       "frregs": 2,
@@ -1849,7 +1849,7 @@
       "start_linear": "5D2",
       "end_linear": "5E4",
       "size": 18,
-      "flags": 16983,
+      "flags": 16471,
       "frame": -16777044,
       "frsize": 0,
       "frregs": 2,
@@ -1888,7 +1888,7 @@
       "start_linear": "5E4",
       "end_linear": "5F2",
       "size": 14,
-      "flags": 16966,
+      "flags": 16454,
       "frame": -1,
       "frsize": 0,
       "frregs": 0,
@@ -1927,7 +1927,7 @@
       "start_linear": "5F2",
       "end_linear": "5FE",
       "size": 12,
-      "flags": 16966,
+      "flags": 16454,
       "frame": -1,
       "frsize": 0,
       "frregs": 0,
@@ -2161,8 +2161,8 @@
       "start_linear": "63B",
       "end_linear": "640",
       "size": 5,
-      "flags": 16454,
-      "frame": -16767020,
+      "flags": 16966,
+      "frame": -16767007,
       "frsize": 0,
       "frregs": 0,
       "argsize": 8,
@@ -36179,6 +36179,45 @@
       "is_default_color": true
     },
     {
+      "name": "__LinearToPara",
+      "segment": "seg049",
+      "entry_ea": "seg049:03DF",
+      "start_ea": "seg049:03DF",
+      "end_ea": "seg049:03EC",
+      "start_linear": "311EF",
+      "end_linear": "311FC",
+      "size": 13,
+      "flags": 16384,
+      "frame": -1,
+      "frsize": 0,
+      "frregs": 0,
+      "argsize": 0,
+      "fpd": 0,
+      "funcattr_color": -1,
+      "funcattr_color_hex": "FFFFFFFF",
+      "item_color": -1,
+      "item_color_hex": "FFFFFFFF",
+      "has_user_color": false,
+      "chunk_count": 1,
+      "tail_refqty": 0,
+      "chunks": [
+        {
+          "start": "seg049:03DF",
+          "end": "seg049:03EC",
+          "start_linear": "311EF",
+          "end_linear": "311FC",
+          "size": 13,
+          "bytes": "B104D3E8D3CA81E200F00BC2C3"
+        }
+      ],
+      "bytes_hex": "B104D3E8D3CA81E200F00BC2C3",
+      "bytes_sha256": "923ddf89d7ca931b033e456038b7246cefc9ef0b117a66ed786219ba7522fd28",
+      "chunk_bytes_sha256": [
+        "923ddf89d7ca931b033e456038b7246cefc9ef0b117a66ed786219ba7522fd28"
+      ],
+      "is_default_color": true
+    },
+    {
       "name": "__ReadOvrBlock",
       "segment": "seg049",
       "entry_ea": "seg049:03EC",
@@ -36331,6 +36370,45 @@
       "bytes_sha256": "27a0c78cce5bb6bbbd3b0171be3d32659cdd25d654220d15ab1617f050d0a25a",
       "chunk_bytes_sha256": [
         "27a0c78cce5bb6bbbd3b0171be3d32659cdd25d654220d15ab1617f050d0a25a"
+      ],
+      "is_default_color": true
+    },
+    {
+      "name": "__TrapHandler",
+      "segment": "seg049",
+      "entry_ea": "seg049:04F8",
+      "start_ea": "seg049:04F8",
+      "end_ea": "seg049:055E",
+      "start_linear": "31308",
+      "end_linear": "3136E",
+      "size": 102,
+      "flags": 18,
+      "frame": -16767011,
+      "frsize": 6,
+      "frregs": 2,
+      "argsize": 0,
+      "fpd": 0,
+      "funcattr_color": -1,
+      "funcattr_color_hex": "FFFFFFFF",
+      "item_color": -1,
+      "item_color_hex": "FFFFFFFF",
+      "has_user_color": false,
+      "chunk_count": 1,
+      "tail_refqty": 6,
+      "chunks": [
+        {
+          "start": "seg049:04F8",
+          "end": "seg049:055E",
+          "start_linear": "31308",
+          "end_linear": "3136E",
+          "size": 102,
+          "bytes": "558BECF7C501007405EAEB3100005053515256571E06B876318ED8FBC45E0226FF37836E02027505E88500EB1883C5068B46008746FA894600E874008B46008746FA8946005B26A01A0024082680261A00F7982E8E1E0900FF1E1600071F5F5E5A595B585DCF"
+        }
+      ],
+      "bytes_hex": "558BECF7C501007405EAEB3100005053515256571E06B876318ED8FBC45E0226FF37836E02027505E88500EB1883C5068B46008746FA894600E874008B46008746FA8946005B26A01A0024082680261A00F7982E8E1E0900FF1E1600071F5F5E5A595B585DCF",
+      "bytes_sha256": "455c1c048557bef16cfba5ca2ec8c94ba4dae4ec9f1526b786fbc9bac0e40b54",
+      "chunk_bytes_sha256": [
+        "455c1c048557bef16cfba5ca2ec8c94ba4dae4ec9f1526b786fbc9bac0e40b54"
       ],
       "is_default_color": true
     },

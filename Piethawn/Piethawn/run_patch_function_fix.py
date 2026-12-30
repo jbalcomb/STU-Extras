@@ -22,6 +22,8 @@ rewrote, on work copies only, from a spec (release, exe, action, start, end, [ow
              functions hold in start..end are taken off them, start..end is coded instruction by instruction
              and made a function, with no wait for IDA's analysis in between (a wait lets the functions that
              jump to the code take it as a tail); one wait at the end, before the save
+  split-last like split, after the wait: a function the analysis removes again (LUDIV@, which N_LUDIV@ falls
+             into)
   label      the name column at start, an item head in no function (a library's data or emulator label)
   unname     the function at start loses its name (IDA's sub_ comes back): a name SimTex_Styles took off it,
              held by another function now
@@ -60,11 +62,12 @@ from function_mesh.p6_apply import dump, run_step, with_marker  # noqa: E402
 SPEC = ROOT / "out" / "release-maps" / "patch-function-fix.tsv"
 OUT = ROOT / "out" / "function-mesh" / "patch-fix"
 DASM = Path("J:/STU_DASM")
-MAKES = ("make", "make-auto", "code", "split")
+MAKES = ("make", "make-auto", "code", "split", "split-last")
 CODE = {"IDA55_MOM140n": "140N", "IDA55_MOM15000": "15000", "IDA55_MOM15100": "15100", "IDA55_MOM15203": "15203",
         "IDA55_MOM16000": "16000", "IDA55_SL": "SL", "IDA55_MOMDEM": "DEM",
         "IDA55_MOM100": "100", "IDA55_MOM101": "101", "IDA55_MOM110": "110", "IDA55_MOM120": "120",
         "IDA55_MOM130": "130",
+        "IDA55_MOO1130_official": "130o", "IDA55_MOO1130": "130J",
         "IDA55_CMK": "CMK"}
 
 
@@ -75,8 +78,8 @@ def read_spec(path=SPEC):
 
 def idc(label: str, rows) -> str:
     made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
-    calls = []
-    for act in ("noret", "unlabel", "delete", "end", "end-code", "make", "make-auto", "code", "split", "tail", "label", "unname", "xref", "comment"):
+    calls, last = [], []
+    for act in ("noret", "unlabel", "delete", "end", "end-code", "make", "make-auto", "code", "split", "tail", "split-last", "label", "unname", "xref", "comment"):
         for r in rows:
             if r["action"] != act:
                 continue
@@ -99,6 +102,8 @@ def idc(label: str, rows) -> str:
                 calls.append(f"    ok = ok + tail_fn({s:#x}, {int(r['end'], 16):#x}, {int(r['owner'], 16):#x});")
             elif act == "split":
                 calls.append(f"    ok = ok + split_fn({s:#x}, {int(r['end'], 16):#x});")
+            elif act == "split-last":
+                last.append(f"    ok = ok + split_fn({s:#x}, {int(r['end'], 16):#x});")
             elif act == "label":
                 calls.append(f'    ok = ok + label_fn({s:#x}, "{r["name"]}");')
             elif act == "unname":
@@ -110,6 +115,8 @@ def idc(label: str, rows) -> str:
             else:
                 calls.append(f"    ok = ok + make_auto({s:#x});")
     body = "\n".join(calls)
+    tail = "\n".join(last)
+    calls = calls + last
     return f"""#include <idc.idc>
 
 static del_fn(s, drop_name)
@@ -343,6 +350,7 @@ static main(void)
     Batch(1);
 {body}
 {"    Wait();" if any(r["action"] == "split" for r in rows) else ""}
+{tail}
     Message("{label}-summary,planned={len(calls)},done=%d\\n", ok);
     if ( ok != attempted ) {{ Message("{label}-incomplete\\n"); Batch(0); Exit(3); }}
     if ( !SaveBase("", 0) ) {{ Message("{label}-save-failed\\n"); Batch(0); Exit(2); }}
@@ -376,7 +384,7 @@ def check(rows, new_dump: Path):
             bad.append(f"{s:06X}..{r['end']} not in a chunk of {r['owner']}")
         elif r["action"] == "noret" and flags.get(s, 1) & 1:
             bad.append(f"{s:06X} still no-return")
-        elif r["action"] in ("make", "end", "end-code", "code", "split") and fs.get(s) != int(r["end"], 16):
+        elif r["action"] in ("make", "end", "end-code", "code", "split", "split-last") and fs.get(s) != int(r["end"], 16):
             bad.append(f"{s:06X} ends {fs.get(s, 0):06X}, want {r['end']}")
         elif r["action"] == "make-auto" and s not in fs:
             bad.append(f"{s:06X} no function")
@@ -388,6 +396,7 @@ def main(argv=None) -> int:
     ap.add_argument("--spec", default=str(SPEC), help="the spec TSV (default: the rel-04 fix)")
     ap.add_argument("--only", action="append", help="a release (IDA55_MOM16000); repeatable")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--dasm", default=str(DASM), help="the folder that holds the release folders (default J:/STU_DASM)")
     args = ap.parse_args(argv)
     by_idb = defaultdict(list)
     for r in read_spec(args.spec):
@@ -397,7 +406,7 @@ def main(argv=None) -> int:
     results = []
     for (rel, exe), rows in sorted(by_idb.items()):
         code = f"{exe if rel == 'IDA55_CMK' and exe.startswith('WIZ') else exe[:3]}{CODE[rel]}"
-        idb = DASM / rel / f"{exe}.idb"
+        idb = Path(args.dasm) / rel / f"{exe}.idb"
         label = f"{code.lower()}-patchfix"
         work = OUT / f"{code}-{stamp}"
         try:

@@ -74,6 +74,8 @@ PLACEMENTS = T3 / "placements.review.tsv"
 LIB_TIER1 = re.compile(r"library, tier 1: ([^;]+)")
 READ_LAST = ("cmk-11.SimTex_Styles-names.tsv", "cmk-12.SimTex_Styles-names.tsv", "cmk-15.SimTex_Styles-names.tsv",
              "ctx-16.SimTex_Styles-names.tsv")
+# answers with no release-routine rows (address ranges of reference routines): not read
+NOT_READ = ("ovr-01.SimTex_Styles-names.tsv",)   # the OVERLAY.LIB copies: no change; MoO1's two gaps, now routines
 ENTRY = re.compile(r"the key belongs on the real entry ([0-9A-F]{6,8})")
 PAIR_MOVES = T3 / "pair-moves.review.tsv"           # release-map rows SimTex_Styles' pair review withdrew
 PSYQ = HERE / "in" / "library-names" / "IDA55_CMK.WIZARDS.psyq-names.tsv"
@@ -260,7 +262,7 @@ def main() -> int:
     # name order is batch order within a set; across sets, READ_LAST holds batches that answer rows a later-sorting
     # set re-held (rel-07 re-held CMK 80143CA0 / 8014E8AC; cmk-11 named them, 2026-12-29)
     paths = sorted(T3.glob("*.SimTex_Styles-names.tsv"))
-    paths = [p for p in paths if p.name not in READ_LAST] + [T3 / n for n in READ_LAST if (T3 / n).is_file()]
+    paths = [p for p in paths if p.name not in READ_LAST + NOT_READ] + [T3 / n for n in READ_LAST if (T3 / n).is_file()]
     for path in paths:
         for r in read(path):                    # a later batch's answer at the same address replaces the earlier
             rows[(r["release"], r["exe"], r["address"].upper())] = r   # (rel-05's code read of rel-04's holds)
