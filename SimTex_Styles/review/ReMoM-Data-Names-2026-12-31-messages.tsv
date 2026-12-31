@@ -1,0 +1,711 @@
+remom_file	address	og_file	module	current_name	text	name	reason
+src/Automation_Driver.c				driver_alias_points_path	tools/fields/alias_points.fwv		set aside: ReMoM's automation-driver path buffer, not the asm's
+src/MAGIC_Strings.c	MGC dseg:3067	NEWGAME.C	ovr050	load_screen_copyright__ovr050	Copyright  Simtex Software, 1995   V1.31	copyright_msg__MGC_ovr050	condensed from the text; Print_Centered
+src/MAGIC_Strings.c	MGC dseg:30AC	NEWGAME.C	ovr050	cnst_Wiz_Select	Select Wizard	select_wizard_msg__MGC_ovr050	the text; Print_Centered
+src/MAGIC_Strings.c	MGC dseg:30BA	NEWGAME.C	ovr050	cnst_Pic_Select	Select Picture	select_picture_msg__MGC_ovr050	the text; Print_Centered
+src/MAGIC_Strings.c	MGC dseg:30CB	NEWGAME.C	ovr050	cnst_Name_Select	Wizard's Name	wizards_name_msg__MGC_ovr050	the text; Print_Centered
+src/MAGIC_Strings.c	MGC dseg:30D9	NEWGAME.C	ovr050	cnst_Banner_Select	Select Banner	select_banner_msg__MGC_ovr050	the text; Print_Centered
+src/MAGIC_Strings.c	MGC dseg:30E7	NEWGAME.C	ovr050	cnst_Race_Error	You can not select a Myrran race unless you have the Myrran special.	myrran_race_needs_myrran_msg__MGC_ovr050	condensed from the text; Warning_Box0
+src/MAGIC_Strings.c	MGC dseg:312C	NEWGAME.C	ovr050	cnst_Race_Select	Select Race	select_race_msg__MGC_ovr050	the text; Print_Centered
+src/MAGIC_Strings.c	MGC dseg:3138	NEWGAME.C	ovr050	cnst_Arcanian_Races	Arcanian Races:	arcanian_races_msg__MGC_ovr050	the text; Print
+src/MAGIC_Strings.c	MGC dseg:3148	NEWGAME.C	ovr050	cnst_Myrran_Races	Myrran Races:	myrran_races_msg__MGC_ovr050	the text; Print
+src/MAGIC_Strings.c	MGC dseg:3156	NEWGAME.C	ovr050	cnst_Pick_Error_0	You need to make all your picks before you can continue	make_all_picks_msg__MGC_ovr050	condensed from the text; stu_strcpy
+src/MAGIC_Strings.c	MGC dseg:318E	NEWGAME.C	ovr050	cnst_Pick_Error_1	You may not select more than 6 special abilities	no_more_than_6_abilities_msg__MGC_ovr050	condensed from the text; stu_strcpy
+src/MAGIC_Strings.c	MGC dseg:31BF	NEWGAME.C	ovr050	cnst_Pick_Error_20	To·select·	to_select_msg__MGC_ovr050	the text; stu_strcpy
+src/MAGIC_Strings.c	MGC dseg:31CA	NEWGAME.C	ovr050	cnst_Pick_Error_21	·you·need:···	you_need_msg__MGC_ovr050	the text; stu_strcat
+src/MAGIC_Strings.c	MGC dseg:31D8	NEWGAME.C	ovr050	cnst_Pick_Error_22	·picks·in·	picks_in_msg__MGC_ovr050	the text; stu_strcat
+src/MAGIC_Strings.c	MGC dseg:31F0	NEWGAME.C	ovr050	cnst_Pick_Error_25	s·in·any·	s_in_any_msg__MGC_ovr050	the text; stu_strcat
+src/MAGIC_Strings.c	MGC dseg:31F1	NEWGAME.C	ovr050	cnst_Pick_Error_26	·in·any·	in_any_msg__MGC_ovr050	the text; stu_strcat
+src/MAGIC_Strings.c	MGC dseg:31FA	NEWGAME.C	ovr050	cnst_Pick_Error_27	·Realms·of·Magic	realms_of_magic_msg__MGC_ovr050	the text; stu_strcat
+src/MAGIC_Strings.c	MGC dseg:320B	NEWGAME.C	ovr050	cnst_Pick_Error_28	Realm of Magic	realm_of_magic_msg__MGC_ovr050	the text; stu_strcat
+src/MAGIC_Strings.c	MGC dseg:321D	NEWGAME.C	ovr050	cnst_Pick_Error_2A	·pick·in·	pick_in_msg__MGC_ovr050	the text; stu_strcat
+src/MAGIC_Strings.c	MGC dseg:3227	NEWGAME.C	ovr050	cnst_Pick_Error_3	You can not select both Life and Death magic	not_both_life_and_death_msg__MGC_ovr050	condensed from the text; stu_strcpy
+src/MAGIC_Strings.c	MGC dseg:3254	NEWGAME.C	ovr050	cnst_Pick_Error_4	You have already made all your picks	all_picks_made_msg__MGC_ovr050	condensed from the text; stu_strcpy
+src/MAGIC_Strings.c	MGC dseg:3279	NEWGAME.C	ovr050	cnst_Pick_Error_5	You don't have enough picks left to make this selection. You need 2 picks	not_enough_picks_left_msg__MGC_ovr050	condensed from the text; stu_strcpy
+src/MAGIC_Strings.c	MGC dseg:32D0	NEWGAME.C	ovr050	cnst_Pick_Error_6	You have no picks left in this area, to deselect click on a selected item	no_picks_left_in_area_msg__MGC_ovr050	condensed from the text; stu_strcpy
+src/MAGIC_Strings.c	MGC dseg:340F	MAPGEN.C	ovr051	str_BuildingTheWorlds	Building The Worlds...	building_the_worlds_msg__MGC_ovr051	the text; Print
+src/MAGIC_Strings.c	MGC dseg:389A	INTRO.C	ovr058	str_SIMTEX_COPYRIGHT_1995_V131__MGC_ovr058	Copyright  Simtex Software, 1995   V1.31	copyright_msg__MGC_ovr058	condensed from the text; Print_Centered
+src/MAGIC_Strings.c	MGC dseg:3CA0	SCORE.C	ovr061	cnst_HoF_String_C	Master	master_msg__MGC_ovr061	the text; Print_Right
+src/MAGIC_Strings.c	MGC dseg:3CA9	SCORE.C	ovr061	cnst_HoF_String_D	·of·the·	of_the_msg__MGC_ovr061	the text; stu_strcat
+src/MAGIC_Strings.c	MGC dseg:3CB4	SCORE.C	ovr061	cnst_HoF_String_E	%)	percent_rparen_str__MGC_ovr061	"""%)"" joined after the percentage"
+src/MOX_Strings.c	WZD dseg:288C	WIZARDS.C	seg001	str_CONFIG_MOM_ERROR	Run INSTALL to configure MASTER OF MAGIC.\n\n	run_install_msg	condensed from the text
+src/MOX_Strings.c	WZD dseg:28BB	WIZARDS.C	seg001	str_Initializing_Roland_Drivers	Initializing Roland Drivers...$	initializing_roland_drivers_msg	condensed from the text; Dos_Print_String
+src/MOX_Strings.c	WZD dseg:71F9	EXIT.C	seg005	str_bytes_Memory__seg005	·bytes···Memory	bytes_memory_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7209	EXIT.C	seg005	str_k_Worst__seg005	k   Worst	k_worst_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7213	EXIT.C	seg005	str_k_EMM__seg005	k···EMM:·	k_emm_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7225	EXIT.C	seg005	str_Error_game_file__seg005	Error-·game·file·	error_game_file_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:7237	EXIT.C	seg005	str_could_not_be_found__seg005	·could·not·be·found	could_not_be_found_msg__seg005	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:724E	EXIT.C	seg005	str_exit_newlines__seg005	\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n	newlines_str	"twenty ""\r\n"" pairs printed before the exit message"
+src/MOX_Strings.c	WZD dseg:727E	ALLOCATE.C	seg008	msg_near_allocation_error_1of2	Near·Allocation·too·large·by·	near_allocation_too_large_by_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:729C	ALLOCATE.C	seg008	msg_near_allocation_error_2of2	·bytes	bytes_msg	the text
+src/MOX_Strings.c	WZD dseg:72A3	ALLOCATE.C	seg008	str_Insufficient_memory__You_need_at_least___seg008	Insufficient·memory.·You·need·at·least·	insufficient_memory_you_need_at_least_msg__seg008	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:72CB	ALLOCATE.C	seg008	str_K_free__Try_removing_all_TSRs___seg008	K free. Try removing all TSR's.	k_free_try_removing_all_tsrs_msg__seg008	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:72EB	ALLOCATE.C	seg008	str_Dynamic_allocation_too_small_for_Allocate_Space	Dynamic allocation too small for Allocate_Space()	dynamic_allocation_too_small_msg	condensed from the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:732A	ALLOCATE.C	seg008	str_Failed_to_reload	Failed to reload	failed_to_reload_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:7352	ALLOCATE.C	seg008	str__Short_by_	:·Short·by·	short_by_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:735E	ALLOCATE.C	seg008	str_Allocation_space_has_been_corrupted_for	Allocation space has been corrupted for	allocation_space_has_been_corrupted_for_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:73DB	FARLOAD.C	seg010	str__could_not_be_found_	·could·not·be·found.	could_not_be_found_msg__seg010	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:73F0	FARLOAD.C	seg010	str__has_been_corrupted_	·has·been·corrupted.	has_been_corrupted_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7405	FARLOAD.C	seg010	str_Insufficient_memory__You_need_at_least___seg010	Insufficient·memory.·You·need·at·least·	insufficient_memory_you_need_at_least_msg__seg010	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:742D	FARLOAD.C	seg010	str_K_free__Try_removing_all_TSRs___seg010	K free. Try removing all TSR's.	k_free_try_removing_all_tsrs_msg__seg010	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:744D	FARLOAD.C	seg010	str__was_not_properly_allocated_or_has_been_corrupted_	·was·not·properly·allocated·or·has·been·corrupted.	not_properly_allocated_msg	condensed from the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7480	FARLOAD.C	seg010	str__failed_to_reload__Allocation_too_small_by_	·failed·to·reload.·Allocation·too·small·by·	failed_to_reload_too_small_by_msg	condensed from the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:74E6	FARLOAD.C	seg010	str__has_an_incorrect_record_size	·has·an·incorrect·record·size	has_incorrect_record_size_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7504	FARLOAD.C	seg010	str__exceeds_number_of_defined_records	·exceeds·number·of·defined·records	exceeds_number_of_defined_records_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7527	FARLOAD.C	seg010	str__cannot_be_reloaded_into_EMS_wo_being_first_released_	·cannot·be·reloaded·into·EMS·w/o·being·first·released.	cannot_be_reloaded_into_ems_msg	condensed from the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:755E	FARLOAD.C	seg010	str__EMM_loading_error__Insufficient_EMM_	·EMM·loading·error.·Insufficient·EMM.	emm_loading_error_insufficient_emm_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7584	FARLOAD.C	seg010	str__Only_pictures_may_be_loaded_into_reserved_EMM	·Only·pictures·may·be·loaded·into·reserved·EMM	only_pictures_in_reserved_emm_msg	condensed from the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:75B3	FARLOAD.C	seg010	str__Reserved_EMM_	·(Reserved·EMM)·	reserved_emm_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:75CC	FARLOAD.C	seg010	str__Vga_file_animation_frames_cannot_exceed_65536_bytes	·Vga·file·animation·frames·cannot·exceed·65536·bytes	vga_frames_exceed_65536_msg	condensed from the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:762C	EMMLOAD.C	seg013	str_YO_MOMA	YO MOMA	yo_moma_str	"""YO MOMA"", an EMM handle name, compared"
+src/MOX_Strings.c	WZD dseg:7634	EMMLOAD.C	seg013	str_YO_MOMA_2	YO MOMA	yo_moma_str_2	"""YO MOMA"", an EMM handle name"
+src/MOX_Strings.c	WZD dseg:7655	EMMLOAD.C	seg013	cnst_EMMErr_ResOut1	EMM·reserved·exceeded·by·	emm_reserved_exceeded_by_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:766F	EMMLOAD.C	seg013	cnst_EMMErr_ResOut2	·blocks·[	blocks_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:767F	EMMLOAD.C	seg013	cnst_EMMErr_Reload1	·reloaded·into·EMM,·diff·size·=	reloaded_into_emm_diff_size_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:76A2	EMMLOAD.C	seg013	str_EMM_2long__seg013	EMM 2long	emm_2long_msg	the text; Exit_With_Message
+src/MOX_Strings.c	WZD dseg:76AC	EMMLOAD.C	seg013	cnst_EMMErr_TooLow1	You·must·have·at·least·	you_must_have_at_least_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:76C4	EMMLOAD.C	seg013	cnst_EMMErr_TooLow2	K of expanded memory.	k_of_expanded_memory_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:7862	STRUCT.C	seg022	cnst_RND_Error	RND no 0's	rnd_no_0s_msg	the text; Exit_With_Message
+src/MOX_Strings.c	WZD dseg:8276			default_string	NOT IN USE		set aside: a char[12] global in MOX_Data.h, left for the other globals
+src/MOX_Strings.c	WZD dseg:8302	SOUND.C	seg038	str_You_selected_an_invalid_sound_driver_	You·selected·an·invalid·sound·driver,·	you_selected_invalid_sound_driver_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:8329	SOUND.C	seg038	str_reconfigure_hardware_options	reconfigure hardware options	reconfigure_hardware_options_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:8346	SOUND.C	seg038	str_You_selected_an_invalid_digi_driver_	You·selected·an·invalid·digi·driver,·	you_selected_invalid_digi_driver_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:836C	SOUND.C	seg038	str_Sound_driver_is_not_a_valid_XMIDI_driver_	Sound·driver·is·not·a·valid·XMIDI·driver,·	not_valid_xmidi_driver_msg	condensed from the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:8397	SOUND.C	seg038	str_Digi_driver_is_not_a_valid_DSP_driver_	Digi·driver·is·not·a·valid·DSP·driver,·	not_valid_dsp_driver_msg	condensed from the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:83C6	SOUND.C	seg038	str_IO_parameters_are_incorrect_	I/O·parameters·are·incorrect,·	io_parameters_are_incorrect_msg	condensed from the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:83E5	SOUND.C	seg038	str_Music_IO_parameters_are_incorrect_	Music·I/O·parameters·are·incorrect,·	music_io_parameters_are_incorrect_msg	condensed from the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:840A	SOUND.C	seg038	str_Digi_Driver_	Digi·Driver·	digi_driver_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:8417	SOUND.C	seg038	str_Not_a_valid_sound_file	Not a valid sound file	not_valid_sound_file_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:842E	SOUND.C	seg038	str_Couldnt_load_XMIDI_file	Couldn't load XMIDI file	couldnt_load_xmidi_file_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:8447	SOUND.C	seg038	str_Sequence_did_not_register	Sequence did not register	sequence_did_not_register_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:8461	SOUND.C	seg038	str_Timbre_not_found	Timbre not found	timbre_not_found_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:8472	SOUND.C	seg038	str_Could_not_load	Could not load	could_not_load_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:8481	SOUND.C	seg038	str_Not_a_valid	Not a valid	not_a_valid_msg	the text; stu_strcpy
+src/MOX_Strings.c	WZD dseg:848D	SOUND.C	seg038	str_Could_not_load_sound_file	Could not load sound file	could_not_load_sound_file_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2A8C	CITY.C	ovr054	aPopulation	population	population_msg	the text; PSTRM
+src/WIZARDS_Strings.c	WZD dseg:2A97	CITY.C	ovr054	aProduction	production	production_msg__ovr054	the text; PSTRM
+src/WIZARDS_Strings.c	WZD dseg:2AA2	CITY.C	ovr054	aCity_0	city	city_msg__ovr054	the text; PSTRM
+src/WIZARDS_Strings.c	WZD dseg:2AA7	CITY.C	ovr054	aWalls	walls	walls_msg	the text; PSTRM
+src/WIZARDS_Strings.c	WZD dseg:2AAD	CITY.C	ovr054	aDoYouWishToSpend	Do you wish to spend \x02	spend_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2ACA	CITY.C	ovr054	aByPurchasing	\x01·by·purchasing·	by_purchasing_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2ADD	CITY.C	ovr054	cnst_SpellCancel_Msg	Do you wish to turn off the \x02	turn_off_msg__ovr054	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2AFB	CITY.C	ovr054	cnst_SpellCnclMsg_12	\x01 spell?	spell_question_msg__ovr054	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2B04	CITY.C	ovr054	aYouCanOnlySellBackO	You can only sell back one building each turn.	one_sell_back_each_turn_msg	condensed from the text; Warning_Box0
+src/WIZARDS_Strings.c	WZD dseg:2B33	CITY.C	ovr054	aSellingBackYour	Selling back your \x02	selling_back_your_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2B47	CITY.C	ovr054	aWillCeaseProductionOfYour1	\x01 will cease production of your \x02	will_cease_production_of_your_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2B6C	CITY.C	ovr054	str_sell_back_1	Do you wish to sell back the \x02	sell_back_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2B8B	CITY.C	ovr054	str_sell_back_2	\x01·for·	for_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2B99	CITY.C	ovr054	str_cannot_sell_back_1	You·cannot·sell·back·the·	you_cannot_sell_back_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2BB3	CITY.C	ovr054	str_cannot_sell_back_2	·because·it·is·required·by·the·	because_it_is_required_by_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2BD3	CITY.C	ovr054	proddescr_tradegoods	Converts production to gold.	converts_production_to_gold_msg	the text; Print_Paragraph
+src/WIZARDS_Strings.c	WZD dseg:2BF0	CITY.C	ovr054	proddescr_housing	Increases population growth rate.	increases_population_growth_rate_msg	the text; Print_Paragraph
+src/WIZARDS_Strings.c	WZD dseg:2C21	CITY.C	ovr054	aPop_Boom	·(Pop.·Boom)	pop_boom_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2C45	CITY.C	ovr054	aTurns_0	Turns	turns_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2C4B	CITY.C	ovr054	aTurn_0	Turn	turn_msg__ovr054	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2C5D	CITY.C	ovr054	aHasCompletedTheCons	·has·completed·the·construction·of·	has_completed_construction_of_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2C87	CITY.C	ovr054	cstr_NameStartingCity	Name Starting City	name_starting_city_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:2CA5	CITY2.C	ovr055	str_City	city	city_msg__ovr055	the text; PSTRM
+src/WIZARDS_Strings.c	WZD dseg:2CAA	CITY2.C	ovr055	str_hotkey_Y__ovr055	Y	y_msg	the text; PSTRM
+src/WIZARDS_Strings.c	WZD dseg:2CAC	CITY2.C	ovr055	str_Plane	plane	plane_msg	the text; PSTRM
+src/WIZARDS_Strings.c	WZD dseg:2CB2	CITY2.C	ovr055	str_TurnOffSpell_1__ovr055	Do you wish to turn off the \x02	turn_off_msg__ovr055	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2CD0	CITY2.C	ovr055	str_TurnOffSpell_2__ovr055	\x01 spell?	spell_question_msg__ovr055	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2CDE	CITY2.C	ovr055	str_Units__ovr055	Units	units_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:2CE4	CITY2.C	ovr055	str_NoReport	No Report	no_report_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:2CEE	CITY2.C	ovr055	str_Destroyed	Destroyed	destroyed_msg__ovr055	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:2CF8	CITY2.C	ovr055	str_Nightshade	Nightshade	nightshade_msg__ovr055	the text; stu_stricmp
+src/WIZARDS_Strings.c	WZD dseg:2D17	CITY2.C	ovr055	str_Food__ovr055	Food	food_msg__ovr055	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:2D28	CITY2.C	ovr055	str_Production__ovr055	Production	production_msg__ovr055	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:2D33	CITY2.C	ovr055	str_BuildingMaintenance__ovr055	Building Maintenance	building_maintenance_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:2D48	CITY2.C	ovr055	str_More__ovr055	More	more_msg__ovr055	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:2D4D	CITY2.C	ovr055	str_Gold__ovr055	Gold	gold_msg__ovr055	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:2D52	CITY2.C	ovr055	str_MagicalPower__ovr055	Magical Power	magical_power_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:2D62	CITY2.C	ovr055	str_SpellResearch__ovr055	Spell Research	spell_research_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:2D7D	CITYBLDG.C	ovr056	aThereAreAlreadyTooM	There are already too many units currently in the city.	too_many_units_in_city_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2DB5	CITYBLDG.C	ovr056	aThereIsNotEnoughPop	There is not enough population to support new construction.	not_enough_population_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2DF1	CITYBLDG.C	ovr056	cnst_Cancel	Cancel	cancel_msg__ovr056	the text; Add_Button_Field
+src/WIZARDS_Strings.c	WZD dseg:2DF8	CITYBLDG.C	ovr056	cnst_Ok_BtnMsg	Ok	ok_msg__ovr056	the text
+src/WIZARDS_Strings.c	WZD dseg:2DFD	CITYBLDG.C	ovr056	cnst_Spearmen_2	Spearmen	spearmen_msg	the text; stu_stricmp
+src/WIZARDS_Strings.c	WZD dseg:2E06	CITYBLDG.C	ovr056	cnst_Swordsmen_2	Swordsmen	swordsmen_msg	the text; stu_stricmp
+src/WIZARDS_Strings.c	WZD dseg:2E52	MAINSCR.C	ovr057	aYouMayNotThrowAnySp	You·may·not·throw·any·spells·while·you·are·banished.··There·are·at·least·	no_spells_while_banished_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:2E9C	MAINSCR.C	ovr057	aTurnsRemainingUntil	·turns·remaining·until·you·may·return.	turns_until_return_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:2EC3	MAINSCR.C	ovr057	_msg_not_enough_food_units_will_die	Some units do not have enough food and will die unless you allocate more farmers in a city.  Do you wish to allow them to die?	units_will_die_no_food_msg	condensed from the text; Confirmation_Box
+src/WIZARDS_Strings.c	WZD dseg:2F42	MAINSCR.C	ovr057	cstrWarnNoPlaneMove	The selected units cannot move on this plane.	units_cannot_move_on_plane_msg	condensed from the text; Warning_Box0
+src/WIZARDS_Strings.c		MAINSCR.C	ovr057	cstr_Turn_DBG	turn	turn_msg__ovr057	the text; PSTRM
+src/WIZARDS_Strings.c	WZD dseg:2F8C	ARMIES.C	ovr059	_msg_planar_seal_prevents	Planar Seal prevents your units from changing planes.	planar_seal_prevents_msg	condensed from the text; Warning_Box0
+src/WIZARDS_Strings.c	WZD dseg:2FC2	ARMIES.C	ovr059	_msg_units_cant_planar_travel	The selected units cannot Planar Travel at this location.	units_cannot_planar_travel_msg	condensed from the text; Warning_Box0
+src/WIZARDS_Strings.c	WZD dseg:3006	NEXTTURN.C	ovr060	_msg_city_cant_produce_3	·can·no·longer·produce·	can_no_longer_produce_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3020	STACK.C	ovr061	_msg_guardian_kills_spirit	The Guardian Spirit occupying this node kills your spirit.	guardian_spirit_kills_spirit_msg	condensed from the text; Warning_Box0
+src/WIZARDS_Strings.c	WZD dseg:305B;WZD dseg:31A2	UNITDRAW.C	ovr063	cstr_GP	GP	gp_str__ovr063	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:31A3	UNITDRAW.C	ovr063	str_P__ovr063	P	p_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:31A3;WZD dseg:31A5	UNITDRAW.C	ovr063	cstr_MP	MP	mp_str__ovr063	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:31A8	UNITDRAW.C	ovr063	str_B__ovr063	B	b_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:31A8;WZD dseg:31AA	UNITDRAW.C	ovr063	str_status_G__MainScr	G	g_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:31AA;WZD dseg:31AC	UNITDRAW.C	ovr063	str_C__ovr063	C	c_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:31AC;WZD dseg:31AE	UNITDRAW.C	ovr063	cnst_Moves	Moves:	moves_msg__ovr063	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:31AE;WZD dseg:31B5;WZD dseg:31B6	REDMAP.C	ovr064	cstr_Gold	Gold	gold_msg__ovr064	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:31BB	REDMAP.C	ovr064	cstr_Food	Food	food_msg__ovr064	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:31C0	REDMAP.C	ovr064	cstr_Mana	Mana	mana_msg__ovr064	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:31C5	REDMAP.C	ovr064	cstr_Conjunction	Conjunction	conjunction_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:31D1	REDMAP.C	ovr064	cstr_Bad_Moon	Bad Moon	bad_moon_msg__ovr064	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:31DA	REDMAP.C	ovr064	cstr_Good_Moon	Good Moon	good_moon_msg__ovr064	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:31E4	REDMAP.C	ovr064	cstr_Mana_Short	Mana Short	mana_short_msg__ovr064	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:3209	COLSUM.C	ovr065	aTheCitiesOf	The·Cities·Of·	the_cities_of_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3218	COLSUM.C	ovr065	aName	Name	name_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:321D	COLSUM.C	ovr065	aRace	Race	race_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3222	COLSUM.C	ovr065	aPop	Pop	pop_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3226	COLSUM.C	ovr065	cnst_Gold_3	Gold	gold_msg__ovr065	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:322B	COLSUM.C	ovr065	aPrd	Prd	prd_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:322F	COLSUM.C	ovr065	aProducing	Producing	producing_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3239	COLSUM.C	ovr065	aTime	Time	time_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:323E	COLSUM.C	ovr065	cnst_GP_2	GP	gp_str__ovr065	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:3241	COLSUM.C	ovr065	cnst_MP_2	MP	mp_str__ovr065	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:324F	ARMYLIST.C	ovr066	aTheArmiesOf	The·Armies·Of·	the_armies_of_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3277;WZD dseg:3278;WZD dseg:325E	ARMYLIST.C	ovr066	cnst_Upkeep	UPKEEP	upkeep_msg__ovr066	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:3283	ROADBLD.C	ovr069	str_Road	Road	road_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:3288	ROADBLD.C	ovr069	str_Building	Building	building_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:3291	ROADBLD.C	ovr069	str_Blocked_RoadsCanNot	Blocked.  Roads can not be built across large bodies of water.	road_blocked_by_water_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:32D0	ROADBLD.C	ovr069	str_ItWillTake	It·will·take·	it_will_take_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:32E6	ROADBLD.C	ovr069	str_ToCompleteTheConstr	·to·complete·the·construction·of·this·road.	to_complete_construction_of_this_road_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3317	SPELLTGT.C	ovr070	str_SelectA	Select a	select_a_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3320	SPELLTGT.C	ovr070	str_FriendlyUnit	·friendly·unit·	friendly_unit_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3330	SPELLTGT.C	ovr070	str_FriendlyGroup	·friendly·group·	friendly_group_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3341	SPELLTGT.C	ovr070	str_NEnemyUnit	n·enemy·unit·	n_enemy_unit_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:334F	SPELLTGT.C	ovr070	str_NEnemyGroup	n·enemy·group·	n_enemy_group_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3366	SPELLTGT.C	ovr070	str_FriendlyCity	·friendly·city·	friendly_city_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3376	SPELLTGT.C	ovr070	str_NEnemyCity	n·enemy·city·	n_enemy_city_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3384	SPELLTGT.C	ovr070	str_MagicNode	·magic·node·	magic_node_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3391	SPELLTGT.C	ovr070	str_AsTheTargetFor	as·the·target·for·	as_target_for_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:33A7	SPELLTGT.C	ovr070	str_highlight_off_spell	\x01 spell.	spell_period_msg__ovr070	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:33B0	SPELLTGT.C	ovr070	str_Casting	Casting	casting_msg__ovr070	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:33CD	UNITVIEW.C	ovr072	cnst_Ok_BtnMsg_2	Ok	ok_msg__ovr072	the text; Add_Button_Field
+src/WIZARDS_Strings.c	WZD dseg:33D2	UNITVIEW.C	ovr072	cnst_Dismiss_BtnMsg	Dismiss	dismiss_msg	the text; Add_Button_Field
+src/WIZARDS_Strings.c	WZD dseg:33E0	UNITVIEW.C	ovr072	cnst_Disband_Msg1	Do you wish to disband the unit of \x02	disband_unit_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3408	UNITVIEW.C	ovr072	cnst_Dismiss_Msg	Do you wish to dismiss \x02	wish_to_dismiss_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3421	UNITVIEW.C	ovr072	cnst_Cost__UnitStat	Cost	cost_msg__ovr072	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:342A	UNITVIEW.C	ovr072	cnst_The__UnitStat	The	the_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:342E	UNITVIEW.C	ovr072	cnst_Moves__UnitStat	Moves	moves_msg__ovr072	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3434	UNITVIEW.C	ovr072	cnst_Heads__UnitStat	Heads	heads_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:343A	UNITVIEW.C	ovr072	cnst_Damage__UnitStat	Damage	damage_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3441	UNITVIEW.C	ovr072	cnst_Upkeep__UnitStat	Upkeep	upkeep_msg__ovr072	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3448	UNITVIEW.C	ovr072	cnst_Melee__UnitStat	Melee	melee_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:344E	UNITVIEW.C	ovr072	cnst_Range__UnitStat	Range	range_msg__ovr072	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3454	UNITVIEW.C	ovr072	cnst_Armor__UnitStat	Armor	armor_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:345A	UNITVIEW.C	ovr072	cnst_Resist__UnitStat	Resist	resist_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3461	UNITVIEW.C	ovr072	cnst_Hits__UnitStat	Hits	hits_msg__ovr072	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3466	UNITVIEW.C	ovr072	cnst_Maintenance__UnitStat	Maintenance	maintenance_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3472	UNITVIEW.C	ovr072	cnst_Allows__UnitStat	Allows	allows_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3493	MAGICSCR.C	ovr073	str_WriteItUpGiveMeASaveGame	Write it up, give me a save game.	write_it_up_msg	condensed from the text; Warning_Box1
+src/WIZARDS_Strings.c	WZD dseg:34B5	MAGICSCR.C	ovr073	aDoYouWishToCancelYour	Do you wish to cancel your \x02	cancel_your_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:34D2	MAGICSCR.C	ovr073	aSpell_1	\x01 spell.	spell_period_msg__ovr073	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:34DB	MAGICSCR.C	ovr073	aYouMayNotContactOth	You may not contact other wizards while you are banished.	no_contact_while_banished_msg	condensed from the text; Warning_Box1
+src/WIZARDS_Strings.c	WZD dseg:3519	MAGICSCR.C	ovr073	cnst_NoSpell	No Spell	no_spell_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:352A	MAGICSCR.C	ovr073	aCastingSkill	Casting Skill:	casting_skill_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:353D	MAGICSCR.C	ovr073	aMagicReserve	Magic Reserve:	magic_reserve_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:354C	MAGICSCR.C	ovr073	aPowerBase	Power Base:	power_base_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3558	MAGICSCR.C	ovr073	aCasting_0	Casting:	casting_msg__ovr073	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3561	MAGICSCR.C	ovr073	aResearching	Researching:	researching_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:356E	MAGICSCR.C	ovr073	aSummonTo	Summon To:	summon_to_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3579	MAGICSCR.C	ovr073	aNone	None	none_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:357E	MAGICSCR.C	ovr073	aMore___	More...	more_msg__ovr073	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:359B	MAGICSCR.C	ovr073	cnst_GP_3	GP	gp_str__ovr073	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:359E	MAGICSCR.C	ovr073	str_PP	PP	pp_str	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:3648	MIRROR.C	ovr074	str_Relations	Relations:	relations_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3653	MIRROR.C	ovr074	str_Treaties	Treaties:	treaties_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:365D	MIRROR.C	ovr074	str_Personality	Personality:	personality_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:366A	MIRROR.C	ovr074	str_Objective	Objective:	objective_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3675	MIRROR.C	ovr074	str_GP	GP	gp_str__ovr074	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:3678	MIRROR.C	ovr074	str_MP	MP	mp_str__ovr074	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:367B	MIRROR.C	ovr074	str_Fame__ovr074	Fame	fame_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3688	MIRROR.C	ovr074	str_Heroes	Heroes	heroes_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:36A2	ITEMS.C	ovr075	cnst_ItemLoc_Same	Same Location	same_location_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:36B0	ITEMS.C	ovr075	cnst_ItemLoc_Diff	Item Teleport	item_teleport_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:36BE	ITEMS.C	ovr075	cnst_GP_5	GP	gp_str__ovr075	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:36C1	ITEMS.C	ovr075	cnst_MP_4	MP	mp_str__ovr075	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:36D6	ITEMS.C	ovr075	cnst_ItemDestroyMsg1	Do you want to destroy your \x02	destroy_your_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:36F4	ITEMS.C	ovr075	cnst_ItemDestroyMsg2	\x01·and·gain·	and_gain_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3700	ITEMS.C	ovr075	cnst_ItemDestroyMsg3	·mana·crystals?	mana_crystals_question_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3710	ITEMS.C	ovr075	cnst_ItemPort_Msg_1	Do you wish to make this transfer at a cost of \x02	transfer_at_cost_of_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3741	ITEMS.C	ovr075	cnst_ItemPort_Msg_2	·mana·crystals\x01\x3F	mana_crystals_question_msg_2	condensed from the text; stu_strcat (a second mana_crystals_question_msg in the module; the text differs)
+src/WIZARDS_Strings.c	WZD dseg:3752	ITEMS.C	ovr075	cnst_ItemPort_Msg_3	You do not have enough mana crystals to transfer this item.	not_enough_mana_to_transfer_msg	condensed from the text; Warning_Box1
+src/WIZARDS_Strings.c	WZD dseg:3792	ITEMS.C	ovr075	cnst_DrownWarn_Msg	This unit will drown if the item is removed.	unit_will_drown_msg	condensed from the text; Warning_Box1
+src/WIZARDS_Strings.c	WZD dseg:37C4	ADVISORS.C	ovr076	cnst_Info_Msg_1	Surveyor	surveyor_msg__ovr076	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:37D3	ADVISORS.C	ovr076	cnst_Info_Msg_2	Cartographer	cartographer_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:37E3	ADVISORS.C	ovr076	cnst_Info_Msg_3	Apprentice	apprentice_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:37F1	ADVISORS.C	ovr076	cnst_Info_Msg_4	Historian	historian_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:37FE	ADVISORS.C	ovr076	cnst_Info_Msg_5	Astrologer	astrologer_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:380C	ADVISORS.C	ovr076	cnst_Info_Msg_6	Chancellor	chancellor_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:381A	ADVISORS.C	ovr076	cnst_Info_Msg_7	Tax Collector	tax_collector_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:382B	ADVISORS.C	ovr076	cnst_Info_Msg_8	Grand Vizier	grand_vizier_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:383D	ADVISORS.C	ovr076	cnst_Info_Msg_9	Mirror	mirror_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3847	ADVISORS.C	ovr076	cnst_Info_Msg_0_3	Select An Advisor	select_an_advisor_msg	the text; Generic_Replacement_Box
+src/WIZARDS_Strings.c	WZD dseg:3860	ADVISORS.C	ovr076	cnst_Info_Msg_7_4	% unrest	percent_unrest_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3897	ADVISORS.C	ovr076	str_TaxPerPopulation	·Tax·Per·Population·	tax_per_population_msg	the text; Generic_Replacement_Box
+src/WIZARDS_Strings.c	WZD dseg:38B5	ADVISORS.C	ovr076	str_January__ovr076	January	january_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38BD	ADVISORS.C	ovr076	str_February__ovr076	February	february_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38C6	ADVISORS.C	ovr076	str_March__ovr076	March	march_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38CC	ADVISORS.C	ovr076	str_April__ovr076	April	april_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38D2	ADVISORS.C	ovr076	str_May__ovr076	May	may_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38D6	ADVISORS.C	ovr076	str_June__ovr076	June	june_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38DB	ADVISORS.C	ovr076	str_July__ovr076	July	july_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38E0	ADVISORS.C	ovr076	str_August__ovr076	August	august_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38E7	ADVISORS.C	ovr076	str_September__ovr076	September	september_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38F1	ADVISORS.C	ovr076	str_October__ovr076	October	october_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:38F9	ADVISORS.C	ovr076	str_November__ovr076	November	november_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3902	ADVISORS.C	ovr076	str_December__ovr076	December	december_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:390B	ADVISORS.C	ovr076	str_HistoryOfWizardsPower__ovr076	History Of Wizards Power	history_of_wizards_power_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:3924	ADVISORS.C	ovr076	str_CurrentStatusOfWiza	Current Status Of Wizards	current_status_of_wizards_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:3965	ADVISORS.C	ovr076	str_Neutral__ovr076	Neutral	neutral_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:3983	ADVISORS.C	ovr076	aDoYouWishToAllowThe	Do you wish to allow the Grand Vizier to select what buildings your cities create?	allow_grand_vizier_msg	condensed from the text; Confirmation_Box
+src/WIZARDS_Strings.c	WZD dseg:39DC	OUTPOST.C	ovr077	str_NoMoreOutposts	No more outposts may be built.	no_more_outposts_may_be_built_msg	the text; Warning_Box0
+src/WIZARDS_Strings.c	WZD dseg:39FD	OUTPOST.C	ovr077	str_TurnOffSpell_1__ovr077	Do you wish to turn off the \x02	turn_off_msg__ovr077	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3A1B	OUTPOST.C	ovr077	str_TurnOffSpell_2__ovr077	\x01 spell?	spell_question_msg__ovr077	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:3A24	OUTPOST.C	ovr077	str_New_Outpost_Founded	New Outpost Founded	new_outpost_founded_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:3A38	OUTPOST.C	ovr077	str_Outpost_Of_	Outpost·Of·	outpost_of_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:3A44	OUTPOST.C	ovr077	str_NewOutpost	New Outpost	new_outpost_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:40B4	UNITSPEC.C	ovr078	cnst_Undead	Undead	undead_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:41C6	UNITSPEC.C	ovr078	cnst_Spell_2	Spell	spell_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:454A	UNITSPEC.C	ovr078	cnst_Rank_I	I	i_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:454C	UNITSPEC.C	ovr078	cnst_Rank_II	II	ii_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:454F	UNITSPEC.C	ovr078	cnst_Rank_III	III	iii_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4553	UNITSPEC.C	ovr078	cnst_Rank_IV	IV	iv_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:455E	UNITSPEC.C	ovr078	cnst_Leadership	Leadership	leadership_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:456B	UNITSPEC.C	ovr078	cnst_Legendary	Legendary	legendary_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4575	UNITSPEC.C	ovr078	cnst_Blademaster	Blademaster	blademaster_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4581	UNITSPEC.C	ovr078	cnst_Armsmaster	Armsmaster	armsmaster_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:458C	UNITSPEC.C	ovr078	cnst_Constitution	Constitution	constitution_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4599	UNITSPEC.C	ovr078	cnst_Might	Might	might_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:459F	UNITSPEC.C	ovr078	cnst_ArcanePower	Arcane Power	arcane_power_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45AC	UNITSPEC.C	ovr078	cnst_Sage_2	Sage	sage_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45B7	UNITSPEC.C	ovr078	cnst_Prayermaster	Prayermaster	prayermaster_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45C4	UNITSPEC.C	ovr078	cnst_Agility	Agility	agility_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45CC	UNITSPEC.C	ovr078	cnst_Charmed	Charmed	charmed_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45D4	UNITSPEC.C	ovr078	cnst_Noble	Noble	noble_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45DD	UNITSPEC.C	ovr078	cnst_Caster	Caster	caster_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45E8	UNITSPEC.C	ovr078	cnst_Rock	Rock	rock_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45ED	UNITSPEC.C	ovr078	cnst_Arrow	Arrow	arrow_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45F3	UNITSPEC.C	ovr078	cnst_Bullet	Bullet	bullet_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:45FD	UNITSPEC.C	ovr078	cnst_ToHit	·To·Hit	to_hit_msg__ovr078	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4605	UNITSPEC.C	ovr078	cnst_Construction	Construction	construction_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4612	UNITSPEC.C	ovr078	cnst_Scouting	Scouting	scouting_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:461B	UNITSPEC.C	ovr078	cnst_Teleporting	Teleporting	teleporting_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4633	UNITSPEC.C	ovr078	cnst_Mountaineer	Mountaineer	mountaineer_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:463F	UNITSPEC.C	ovr078	cnst_Forester	Forester	forester_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4648	UNITSPEC.C	ovr078	cnst_SummonDemons	Summon Demons	summon_demons_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4656	UNITSPEC.C	ovr078	cnst_Stasis	Stasis	stasis_msg__ovr078	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4666	UNITSPEC.C	ovr078	cnst_VampiricText	, life draining	life_draining_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4676	UNITSPEC.C	ovr078	cnst_LightningText	, armor piercing	armor_piercing_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4695	UNITSPEC.C	ovr078	cnst_CoF_Text	, as cloak of fear spell	as_cloak_of_fear_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:46AE	UNITSPEC.C	ovr078	cnst_DestructionText	, resist or be disintegrated	resist_or_be_disintegrated_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:46D6	UNITSPEC.C	ovr078	cnst_WraithformText	, as wraithform spell	as_wraithform_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:46EC	UNITSPEC.C	ovr078	cnst_RegenerateText	, as regeneration spell	as_regeneration_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4704	UNITSPEC.C	ovr078	cnst_PF_Text	, as pathfinding spell	as_pathfinding_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:471B	UNITSPEC.C	ovr078	cnst_WaterWalkText	, as water walking spell	as_water_walking_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4734	UNITSPEC.C	ovr078	cnst_ResistElemText	, as resist elements spell	as_resist_elements_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:474F	UNITSPEC.C	ovr078	cnst_ElemArmorText	, as elemental armor spell	as_elemental_armor_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:476F	UNITSPEC.C	ovr078	cnst_DoomText	, ignores armor	ignores_armor_msg	the text
+src/WIZARDS_Strings.c		UNITSPEC.C	ovr078	cnst_EnduranceText	, as swiftness spell	as_swiftness_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4794	UNITSPEC.C	ovr078	cnst_HasteText	, doubles attacks	doubles_attacks_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:47A6	UNITSPEC.C	ovr078	cnst_InvisText	, as the invisibility spell	as_invisibility_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:47C8	UNITSPEC.C	ovr078	cnst_DeathText	, save at -3 or die	save_at_minus_3_or_die_msg	condensed from the text
+src/WIZARDS_Strings.c	WZD dseg:47DC	UNITSPEC.C	ovr078	cnst_FlightText	, as flight spell	as_flight_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:47EE	UNITSPEC.C	ovr078	cnst_ResMagicText	, as resist magic spell	as_resist_magic_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4806	UNITSPEC.C	ovr078	cnst_MagicImmText	, as magic immunity spell	as_magic_immunity_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4820	UNITSPEC.C	ovr078	cnst_PDrainText	, target loses 2-20 mana	target_loses_2_20_mana_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4846	UNITSPEC.C	ovr078	cnst_HolyAvengerText	, as bless & dispel evil spell	as_bless_and_dispel_evil_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4865	UNITSPEC.C	ovr078	cnst_TrueSightText	, as true sight spell	as_true_sight_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4886	UNITSPEC.C	ovr078	cnst_PhantasmalText	, ignores armor & illusion attacks	ignores_armor_and_illusion_attacks_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:48B1	UNITSPEC.C	ovr078	cnst_FlamingText	, +3 attack strength	plus_3_attack_strength_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:48C6	UNITSPEC.C	ovr078	cnst_BlessText	, as bless spell	as_bless_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:48D7	UNITSPEC.C	ovr078	cnst_LionheartText	, as lion heart spell	as_lion_heart_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:48F5	UNITSPEC.C	ovr078	cnst_StoningText	, resist at -1 or be stoned	resist_at_minus_1_or_be_stoned_msg	condensed from the text
+src/WIZARDS_Strings.c	WZD dseg:4911	UNITSPEC.C	ovr078	cnst_PlanarTrvlText	, as planar travel spell	as_planar_travel_spell_msg	the text
+src/WIZARDS_Strings.c		UNITSPEC.C	ovr078	cnst_MergingText	, as merging spell	as_merging_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:493D	UNITSPEC.C	ovr078	cnst_RightsnssText	, as righteousness spell	as_righteousness_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4956	UNITSPEC.C	ovr078	cnst_InvulnText	, as invulnerability spell	as_invulnerability_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4971	UNITSPEC.C	ovr078	cnst_GWindText	, as guardian wind spell	as_guardian_wind_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:498A	UNITSPEC.C	ovr078	cnst_GStrText	, as giant strength spell	as_giant_strength_spell_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:49CB	UNITSPEC.C	ovr078	cnst_Space_Skill	·Spell·Skill	spell_skill_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:49DA	UNITSPEC.C	ovr078	cnst_Space_SAVE	·Spell·Save	spell_save_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:49E8	UNITLIST.C	ovr079	str_RampagingMonsters	Rampaging Monsters	rampaging_monsters_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4B71	LAIR.C	ovr083	cnst_EZ_Msg_1	You·have·found·	you_have_found_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4B83	LAIR.C	ovr083	cnst_EZ_Msg_3	··Scouts·have·spotted·	scouts_have_spotted_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4B9A	LAIR.C	ovr083	cnst_EZ_Msg_4	·within·the·	within_the_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4BA7	LAIR.C	ovr083	cnst_EZ_Msg_5	.  Do you wish to enter?	wish_to_enter_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4BD0	LAIR.C	ovr083	cnst_Reward_Msg_1	Inside·you·find·	inside_you_find_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4BE1	LAIR.C	ovr083	cnst_Reward_Msg_2	absolutely nothing	absolutely_nothing_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4BFA	LAIR.C	ovr083	cnst_Reward_Msg_4	·mana·crystals	mana_crystals_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4C09	LAIR.C	ovr083	cnst_Reward_Msg_5	a prisoner	a_prisoner_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4C1B	LAIR.C	ovr083	cnst_Reward_Msg_7	·spell·book	spell_book_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4C27	LAIR.C	ovr083	cnst_Reward_Msg_8	a·retort·of·	a_retort_of_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4C70	LAIR.C	ovr083	LBuff	[ Agree    \0[ Forget It\0	agree_forget_it_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4CA6	LAIR.C	ovr083	aProposeTreaty	[ Propose Treaty	propose_treaty_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4CB7	LAIR.C	ovr083	aThreatenBreakT	[ Threaten/Break Treaty	threaten_break_treaty_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4CCF	LAIR.C	ovr083	aOfferTribute	[ Offer Tribute	offer_tribute_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4CDF	LAIR.C	ovr083	aExchangeSpells	[ Exchange Spells	exchange_spells_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4CF1	LAIR.C	ovr083	aGoodBye	[ Good Bye	good_bye_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4CFC	LAIR.C	ovr083	aWizardPact	[ Wizard Pact	wizard_pact_msg__ovr083	the text
+src/WIZARDS_Strings.c	WZD dseg:4D0A	LAIR.C	ovr083	aAlliance	[ Alliance	alliance_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4D15	LAIR.C	ovr083	aPeaceTreaty	[ Peace Treaty	peace_treaty_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4D24	LAIR.C	ovr083	aDeclarationOfW	[ Declaration of War on Another Wizard	declaration_of_war_on_another_wizard_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4D4B	LAIR.C	ovr083	aBreakAllianceW	[ Break Alliance With Another Wizard	break_alliance_with_another_wizard_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4D70	LAIR.C	ovr083	aForgetIt	[ Forget It	forget_it_msg__ovr083	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4D7C	LAIR.C	ovr083	aBreakWizardPac	[ Break Wizard Pact	break_wizard_pact_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4D90	LAIR.C	ovr083	aBreakAlliance	[ Break Alliance	break_alliance_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4DA1	LAIR.C	ovr083	aThreatenToAtta	[ Threaten To Attack	threaten_to_attack_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4DB6	LAIR.C	ovr083	aHowMayIServeYo	How may I serve you:	how_may_i_serve_you_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4DCB	LAIR.C	ovr083	aYouProposeATre	You·propose·a·treaty:·	you_propose_treaty_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4DE2	LAIR.C	ovr083	aYourActions	Your·actions:·	your_actions_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4E01	LAIR.C	ovr083	aWhoShouldIDecl	Who should I declare war on?	who_should_i_declare_war_on_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4E1E	LAIR.C	ovr083	aWhoShouldIBrea	Who should I break my treaty with?	who_should_i_break_treaty_with_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4E41	LAIR.C	ovr083	aPerhapsIfYouWe	Perhaps·if·you·were·to·throw·in·	perhaps_if_you_throw_in_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4E62	LAIR.C	ovr083	aWeCouldDeal_	·we·could·deal.	we_could_deal_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4E72	LAIR.C	ovr083	aIfYouAlsoOffer	If·you·also·offer·me·	if_you_also_offer_me_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4E88	LAIR.C	ovr083	aIWouldAccept_	·I·would·accept.	i_would_accept_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4EC0	DIPLOMAC.C	ovr085	aWhatDoYouOffer	What do you offer as tribute?	what_do_you_offer_as_tribute_msg	the text; Get_List_Field
+src/WIZARDS_Strings.c	WZD dseg:4EDE	DIPLOMAC.C	ovr085	aWhatTypeOfSpel	What type of spell interests you?	what_type_of_spell_interests_you_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4F00	DIPLOMAC.C	ovr085	aWhatWillYouTra	What will you trade for it?	what_will_you_trade_for_it_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:4F25	DIPLOMAC.C	ovr085	aSpells	[ Spells	spells_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4F2E	DIPLOMAC.C	ovr085	aForgetIt_0	[ Forget It	forget_it_msg__ovr085	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4F3E	NPCDIPLO.C	ovr086	aAccept_0	Accept	accept_msg__ovr086	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4F45	NPCDIPLO.C	ovr086	aReject_0	Reject	reject_msg__ovr086	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4F4C	NPCDIPLO.C	ovr086	aAgree	Agree	agree_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4F52	NPCDIPLO.C	ovr086	aForgetIt_1	Forget It	forget_it_msg__ovr086	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4F5C	NPCDIPLO.C	ovr086	aInExchangeYouWillRe	In exchange you will receive:	in_exchange_you_will_receive_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:4F7A	NPCDIPLO.C	ovr086	aWhatIfWeWereToAlsoO	What·if·we·were·to·also·offer·	what_if_we_also_offer_msg	condensed from the text
+src/WIZARDS_Strings.c	WZD dseg:4F99	NPCDIPLO.C	ovr086	aPerhapsYouWouldReco	Perhaps·you·would·reconsider·if·we·also·provided·	perhaps_you_would_reconsider_msg	condensed from the text
+src/WIZARDS_Strings.c	WZD dseg:4FCB	NPCDIPLO.C	ovr086	aAsAnIncentive	·as·an·incentive	as_an_incentive_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4FF6	NPCDIPLO.C	ovr086	aWizardPact_0	Wizard Pact	wizard_pact_msg__ovr086	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5018	UNITFIG.C	ovr089	cnst_SpellCncl_Msg_4a	Do you wish to turn off the \x02	turn_off_msg__ovr089	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5036	UNITFIG.C	ovr089	cnst_SpellCnclMsg_4b	\x01 spell?	spell_question_msg__ovr089	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:503F	UNITFIG.C	ovr089	cnst_CnclDrown_Msg1	··This·unit·will·die·if·the·spell·is·removed!	unit_will_die_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:506D	UNITFIG.C	ovr089	cnst_CnclDrown_Msg2	··This·unit·and·other·units·will·die·if·the·spell·is·removed!	units_will_die_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5106	COMBAT.C	ovr090	cnst_FleeConfirm_Msg	Do you wish to flee?	flee_msg	the text; Confirmation_Box
+src/WIZARDS_Strings.c	WZD dseg:5256	CONQUEST.C	ovr093	cnst_WIN_Msg_1	Having conquered both the	having_conquered_both_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5270	CONQUEST.C	ovr093	cnst_WIN_Msg_2	world of Arcanus and Myrror,	world_of_arcanus_and_myrror_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:528D	CONQUEST.C	ovr093	cnst_WIN_Msg_3	I and only I, remain the one	i_and_only_i_remain_one_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:52AA	CONQUEST.C	ovr093	cnst_WIN_Msg_4	and true Master of Magic.	and_true_master_of_magic_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:52C9	CONQUEST.C	ovr093	cnst_SoReturn_Msg1	There·are·at·least·	there_are_at_least_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:52DD	CONQUEST.C	ovr093	cnst_SoReturn_Msg2	·turns·remaining·until·you·may·return.·Do·you·wish·to·resign?	turns_until_return_resign_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:531B	CONQUEST.C	ovr093	cnst_SoReturn_Msg3	·begins·casting·the·Spell·Of·Return.	begins_casting_spell_of_return_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5352	SURVEYOR.C	ovr094	str_Surveyor	Surveyor	surveyor_msg__ovr094	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:535B	SURVEYOR.C	ovr094	str_CityResources	City Resources	city_resources_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:536A	SURVEYOR.C	ovr094	str_MaximumPop	Maximum Pop	maximum_pop_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5376	SURVEYOR.C	ovr094	str_ProdBonus	Prod Bonus	prod_bonus_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5383	SURVEYOR.C	ovr094	str_PercentSign	%	percent_str	"""%"" joined after a number"
+src/WIZARDS_Strings.c	WZD dseg:5385	SURVEYOR.C	ovr094	str_GoldBonus	Gold Bonus	gold_bonus_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5390	SURVEYOR.C	ovr094	str_OnWater_	on water.	on_water_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:539A	SURVEYOR.C	ovr094	str_OnLairs_	on lairs.	on_lairs_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:53A4	SURVEYOR.C	ovr094	str_OnTowers_	on towers.	on_towers_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:53AF	SURVEYOR.C	ovr094	str_OnMagicNodes_	on magic nodes.	on_magic_nodes_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:53BF	SURVEYOR.C	ovr094	str_LessThan3SquaresFromAnyOtherCity	less than 3 squares from any other city.	less_than_3_squares_from_city_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:53E8	SURVEYOR.C	ovr094	str_CitiesCannotBe	Cities·cannot·be·built·	cities_cannot_be_built_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5400	SURVEYOR.C	ovr094	aRiver	River	river_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5406	SURVEYOR.C	ovr094	a2Food	2 food	two_food_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:540D	SURVEYOR.C	ovr094	a20Gold	+20% gold	plus_20_percent_gold_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5417	SURVEYOR.C	ovr094	aRiverMouth	River Mouth	river_mouth_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5423	SURVEYOR.C	ovr094	a12Food	1/2 food	half_food_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:542C	SURVEYOR.C	ovr094	a30Gold	+30% gold	plus_30_percent_gold_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5436	SURVEYOR.C	ovr094	aGrasslands	Grasslands	grasslands_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5441	SURVEYOR.C	ovr094	a112Food	1   1/2 food	one_and_half_food_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:544E	SURVEYOR.C	ovr094	aForest	Forest	forest_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5455	SURVEYOR.C	ovr094	a3Production	+3% production	plus_3_percent_production_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5464	SURVEYOR.C	ovr094	aMountain	Mountain	mountain_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:546D	SURVEYOR.C	ovr094	a5Production	+5% production	plus_5_percent_production_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5483	SURVEYOR.C	ovr094	aSwamp	Swamp	swamp_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5490	SURVEYOR.C	ovr094	aHills	Hills	hills_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5496	SURVEYOR.C	ovr094	aPlains	Plains	plains_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:549D	SURVEYOR.C	ovr094	a1Food	1 food	one_food_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:54A4	SURVEYOR.C	ovr094	aOcean	Ocean	ocean_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:54AA	SURVEYOR.C	ovr094	aShore	Shore	shore_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:54B0	SURVEYOR.C	ovr094	a10Gold	+10% gold	plus_10_percent_gold_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:54BA	SURVEYOR.C	ovr094	aVolcano	Volcano	volcano_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:54D1	SURVEYOR.C	ovr094	aGoldOre	Gold Ore	gold_ore_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:54DA	SURVEYOR.C	ovr094	a3Gold	+3 gold	plus_3_gold_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:54E2	SURVEYOR.C	ovr094	aSilverOre	Silver Ore	silver_ore_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:54ED	SURVEYOR.C	ovr094	a2Gold	+2 gold	plus_2_gold_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:54F5	SURVEYOR.C	ovr094	aGems	Gems	gems_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:54FA	SURVEYOR.C	ovr094	a5Gold	+5 gold	plus_5_gold_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5502	SURVEYOR.C	ovr094	aMithrilOre	Mithril Ore	mithril_ore_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:550E	SURVEYOR.C	ovr094	a1Power	+1 power	plus_1_power_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5517	SURVEYOR.C	ovr094	aAdamantiumOre	Adamantium Ore	adamantium_ore_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5526	SURVEYOR.C	ovr094	a2Power	+2 power	plus_2_power_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:552F	SURVEYOR.C	ovr094	aQuorkCrystals	Quork Crystals	quork_crystals_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:553E	SURVEYOR.C	ovr094	a3Power	+3 power	plus_3_power_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5547	SURVEYOR.C	ovr094	aCrysxCrystals	Crysx Crystals	crysx_crystals_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5556	SURVEYOR.C	ovr094	a5Power	+5 power	plus_5_power_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:555F	SURVEYOR.C	ovr094	aIronOre	Iron Ore	iron_ore_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5568	SURVEYOR.C	ovr094	aReducesNormalU	Reduces normal unit cost by 5%	reduces_unit_cost_5_percent_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5587	SURVEYOR.C	ovr094	aCoal	Coal	coal_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:558C	SURVEYOR.C	ovr094	aReducesNorma_0	Reduces normal unit cost by 10%	reduces_unit_cost_10_percent_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:55AC	SURVEYOR.C	ovr094	aWildGame	Wild Game	wild_game_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:55B6	SURVEYOR.C	ovr094	a2Food_0	+2 food	plus_2_food_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:55BE	SURVEYOR.C	ovr094	str_Nightshade__ovr094	Nightshade	nightshade_msg__ovr094	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:55C9	SURVEYOR.C	ovr094	aProtectsCityFr	Protects city from spells	protects_city_from_spells_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:55E3	SURVEYOR.C	ovr094	aTower	Tower	tower_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:55E9	SURVEYOR.C	ovr094	aCave	Cave	cave_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:55EE	SURVEYOR.C	ovr094	aDungeon	Dungeon	dungeon_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:55F6	SURVEYOR.C	ovr094	aTemple	Temple	temple_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:55FD	SURVEYOR.C	ovr094	aKeep	Keep	keep_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5602	SURVEYOR.C	ovr094	aLair	Lair	lair_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5607	SURVEYOR.C	ovr094	aRuins	Ruins	ruins_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:560D	SURVEYOR.C	ovr094	aUnexplored	Unexplored	unexplored_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5618	SURVEYOR.C	ovr094	aSorceryNode	Sorcery Node	sorcery_node_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5625	SURVEYOR.C	ovr094	aNatureNode	Nature Node	nature_node_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5631	SURVEYOR.C	ovr094	aChaosNode	Chaos Node	chaos_node_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:563C	SURVEYOR.C	ovr094	aWarped	Warped	warped_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5643	SURVEYOR.C	ovr094	aGuardianSpir_0	Guardian Spirit	guardian_spirit_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5653	SURVEYOR.C	ovr094	aMagicSpirit_0	Magic Spirit	magic_spirit_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5660	COMBAT2.C	ovr096	cnst_TreatyAtk_Msg1	You·have·a·treaty·with·	you_have_treaty_with_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5678	COMBAT2.C	ovr096	cnst_TreatyAtk_Msg2	.  Do you still wish to attack?	still_wish_to_attack_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:569B	MOVETEST.C	ovr097	str_prevents_entering_city__MainScr	·prevents·your·troops·from·entering·the·city.	prevents_your_troops_from_entering_city_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:56CD	CMBTTURN.C	ovr098	str_WhileFleeingYouLost	While·fleeing·you·lost:·	while_fleeing_you_lost_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5700	CMBTDRW1.C	ovr099	str_Monsters__ovr099	Monsters	monsters_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5709	CMBTDRW1.C	ovr099	str_Raiders__ovr099	Raiders	raiders_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5711	CMBTDRW1.C	ovr099	cnst_Cmbt_Immobile	All units are immobilized. Select an action.	all_units_are_immobilized_select_action_msg	the text; Print_Paragraph
+src/WIZARDS_Strings.c	WZD dseg:573E	CMBTDRW1.C	ovr099	cnst_VortexMove_1	Move	move_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5750	CMBTDRW1.C	ovr099	cnst_VortexMove_4	1 Space	one_space_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5758	CMBTDRW1.C	ovr099	cnst_CMB_Skill	Skill:	skill_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:575F	CMBTDRW1.C	ovr099	cnst_CMB_Mana	Mana:	mana_msg__ovr099	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5765	CMBTDRW1.C	ovr099	cnst_CMB_Range	Range:	range_msg__ovr099	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5784	LVUP.C	ovr102	str_HasMadeALevel__ovr102	·has·made·a·level.	has_made_level_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5797	LVUP.C	ovr102	str_Plus1HitPoints__ovr102	+1 Hit Points	plus_1_hit_points_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:57A5	LVUP.C	ovr102	str_Plus1Resistance__ovr102	+1 Resistance	plus_1_resistance_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:57B3	LVUP.C	ovr102	str_Plus1Attack__ovr102	+1 Attack	plus_1_attack_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:57C8	LVUP.C	ovr102	str_SPACE_ToHit__ovr102	·To·Hit	to_hit_msg__ovr102	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:57D0	LVUP.C	ovr102	str_Leadership__ovr102	Leadership	leadership_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:57DD	LVUP.C	ovr102	str_Legendary__ovr102	Legendary	legendary_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:57E7	LVUP.C	ovr102	str_Blademaster__ovr102	Blademaster	blademaster_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:57F3	LVUP.C	ovr102	str_Armsmaster__ovr102	Armsmaster	armsmaster_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:57FE	LVUP.C	ovr102	str_Constitution__ovr102	Constitution	constitution_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:580B	LVUP.C	ovr102	str_Might__ovr102	Might	might_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5811	LVUP.C	ovr102	str_ArcanePower__ovr102	Arcane Power	arcane_power_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:581E	LVUP.C	ovr102	str_Sage__ovr102	Sage	sage_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5829	LVUP.C	ovr102	str_Prayermaster__ovr102	Prayermaster	prayermaster_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5836	LVUP.C	ovr102	str_Agility__ovr102	Agility	agility_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5841	LVUP.C	ovr102	str_Caster__ovr102	Caster	caster_msg__ovr102	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5863	COMBINFO.C	ovr103	cnst_Crusade	Crusade	crusade_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:586B	COMBINFO.C	ovr103	cnst_HolyArms	Holy Arms	holy_arms_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5875	COMBINFO.C	ovr103	cnst_CharmofLife	Charm Of Life	charm_of_life_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5883	COMBINFO.C	ovr103	cnst_ZombieMastery	Zombie Mastery	zombie_mastery_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5892	COMBINFO.C	ovr103	cnst_SorcNodeDispel	Dispells Non-Sorcery	dispels_non_sorcery_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:58A7	COMBINFO.C	ovr103	cnst_ChaosNodeDispel	Dispells Non-Chaos	dispels_non_chaos_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:58BA	COMBINFO.C	ovr103	cnst_NatNodeDispel	Dispells Non-Nature	dispels_non_nature_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:58CE	COMBINFO.C	ovr103	cnst_SorceryAura	Sorcery Node Aura	sorcery_node_aura_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:58E0	COMBINFO.C	ovr103	cnst_NatureAura	Nature Node Aura	nature_node_aura_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:58F1	COMBINFO.C	ovr103	cnst_ChaosAura	Chaos Node Aura	chaos_node_aura_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5901	COMBINFO.C	ovr103	cnst_CloudOfDarkness	Cloud Of Darkness	cloud_of_darkness_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5913	COMBINFO.C	ovr103	cnst_HolyLight	Holy Light	holy_light_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:591E	COMBINFO.C	ovr103	cnst_ChaosSurge	Chaos Surge	chaos_surge_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:592A	COMBINFO.C	ovr103	cnst_EternalNight	Eternal Night	eternal_night_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5938	COMBINFO.C	ovr103	cnst_CmbCastError_2	You are unable to throw spells at this time.	unable_to_cast_now_msg	condensed from the text; Warning_Box1
+src/WIZARDS_Strings.c	WZD dseg:5965	COMBINFO.C	ovr103	cnst_CmbCastError_1	You may only cast once per turn.	only_cast_once_per_turn_msg	condensed from the text; Warning_Box1
+src/WIZARDS_Strings.c	WZD dseg:5986	COMBINFO.C	ovr103	str_cancel__ovr103	Cancel	cancel_msg__ovr103	the text
+src/WIZARDS_Strings.c	WZD dseg:598D	COMBINFO.C	ovr103	cnst_CasterSelectMsg	Who Will Cast	who_will_cast_msg	the text; Generic_Replacement_Box
+src/WIZARDS_Strings.c	WZD dseg:59A6	CMBTDRW2.C	ovr105	cnst_Hits_2	Hits	hits_msg__ovr105	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:59AB	CMBTDRW2.C	ovr105	cnst_mp	mp	mp_str__ovr105	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:59AE	CMBTDRW2.C	ovr105	cnst_Ammo	ammo	ammo_str	"the unit after a number, a piece (rule 3: ""GP"" after a number is gp_str)"
+src/WIZARDS_Strings.c	WZD dseg:5ADD	SCORE2.C	ovr107	cnst_HoF_String_A	Final Score:	final_score_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5AF2	CMBTSPEL.C	ovr112	cnst_Counter_Magic	Counter Magic	counter_magic_msg	the text; Combat_Spell_Counter_Message
+src/WIZARDS_Strings.c	WZD dseg:5B21	CMBTFIRE.C	ovr113	cnst_CmbSpellMsg1	Select·a·target·for·a·	select_target_for_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5B48	CMBTFIRE.C	ovr113	cnst_SpellError_1	That·unit·already·has·	that_unit_already_has_msg__ovr113	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5B5F	CMBTFIRE.C	ovr113	cnst_SpellError_2	·cast·on·it	cast_on_it_msg__ovr113	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5B6B	CMBTFIRE.C	ovr113	cnst_SpellError_3	That unit is immune to Death spells	immune_to_death_spells_msg	condensed from the text; Warning_Box1
+src/WIZARDS_Strings.c	WZD dseg:5BA3	CMBTFIRE.C	ovr113	cnst_CombatCast_1	·has·cast·	has_cast_msg__ovr113	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5BB3	CMBTFIRE.C	ovr113	cnst_CombatCast_3	·have·cast·	have_cast_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5BBF	CMBTFIRE.C	ovr113	cnst_CombatCast_4	summon demon	summon_demon_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5C4D	ITEMMAKE.C	ovr115	cnst_TimesSign_2	·x	x_str__ovr115	""" x"" before a count"
+src/WIZARDS_Strings.c	WZD dseg:5C50	ITEMMAKE.C	ovr115	cnst_Cost_Col	Cost:·	cost_msg__ovr115	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5D06	ITEMMAKE.C	ovr115	cnst_Charges	Charges	charges_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5D1D	BOOK.C	ovr117	cnst_Rsrch_Page1	Research	research_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5D35	BOOK.C	ovr117	cnst_Instant_Cast	Instant	instant_msg	the text; Get_String_Width, Print_To_Bitmap
+src/WIZARDS_Strings.c	WZD dseg:5D43	BOOK.C	ovr117	cnst_Item	Item	item_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5D4D	BOOK.C	ovr117	cnst_SpellGroup1	Summoning	summoning_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5D57	BOOK.C	ovr117	cnst_SpellGroup2	Special Spells	special_spells_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5D66	BOOK.C	ovr117	cnst_SpellGroup3	City Spells	city_spells_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5D72	BOOK.C	ovr117	cnst_SpellGroup4	Enchantment	enchantment_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5D7E	BOOK.C	ovr117	cnst_SpellGroup5	Unit Spells	unit_spells_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5D8A	BOOK.C	ovr117	cnst_SpellGroup6	Combat Spells	combat_spells_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5D98	BOOK.C	ovr117	cnst_SpellRealm1	Arcane	arcane_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5D9F	BOOK.C	ovr117	cnst_SpellRealm2	Chaos	chaos_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5DA5	BOOK.C	ovr117	cnst_SpellRealm3	Death	death_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5DAB	BOOK.C	ovr117	cnst_SpellRealm4	Life	life_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5DB0	BOOK.C	ovr117	cnst_SpellRealm5	Nature	nature_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5DB7	BOOK.C	ovr117	cnst_SpellRealm6	Sorcery	sorcery_msg	the text; Add_Spellbook_Page
+src/WIZARDS_Strings.c	WZD dseg:5DE4	WIZLAB.C	ovr118	cnst_ChooseResearch	Choose a new spell to research	choose_new_spell_to_research_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5E1E	WIZLAB.C	ovr118	cnst_SP_Cost	SP Cost :	sp_cost_msg	the text; Print_To_Bitmap
+src/WIZARDS_Strings.c	WZD dseg:5E31	WIZLAB.C	ovr118	cnst_NewSpell_Msg	You·have·mastered·the·spell·of·	you_have_mastered_spell_of_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5E61	WIZLAB.C	ovr118	cnst_Catsing_Cost	Casting Cost:	casting_cost_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5E81	WIZLAB.C	ovr118	cnst_Research_Cost	Research Cost:	research_cost_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5EA6	CMBTEND.C	ovr123	cnst_RazeCity_Msg	Do you wish to completely destroy this city?	destroy_this_city_msg__ovr123	condensed from the text; Raze_City_Popup
+src/WIZARDS_Strings.c	WZD dseg:5ED3	CMBTEND.C	ovr123	cnst_Zombie_Msg_1	·units·have	units_have_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5EDF	CMBTEND.C	ovr123	cnst_Zombie_Msg_2	·unit·has	unit_has_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5EE9	CMBTEND.C	ovr123	cnst_Zombie_Msg_3	·been·transformed·into·zombies.	been_transformed_into_zombies_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5F09	CMBTEND.C	ovr123	cnst_Undead_Msg_1	·units·rise·from·the·dead·to·serve·	units_rise_from_dead_to_serve_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5F2D	CMBTEND.C	ovr123	cnst_Undead_Msg_2	·unit·rises·from·the·dead·to·serve·	unit_rises_from_dead_to_serve_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5F56	CMBTEND.C	ovr123	cnst_Undead_Msg_4	·their·creator.	their_creator_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5F66	CMBTEND.C	ovr123	cnst_Undead_Msg_5	·its·creator.	its_creator_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5F8E	CMBTEND.C	ovr123	cnst_CityLost_Msg	·has·been·conquered	has_been_conquered_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5FA2	CMBTEND.C	ovr123	cnst_NewRuins_Msg	·has·been·reduced·to·ruins	has_been_reduced_to_ruins_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5FBD	CMBTEND.C	ovr123	cnst_CityRaided_Msg	·has·fallen·to·raiders	has_fallen_to_raiders_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5FD4	CMBTEND.C	ovr123	cnst_ScrlFame_Msg_1	You·have·	you_have_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:5FF3	CMBTEND.C	ovr123	cnst_ScrlGold_Msg	·gold·pieces·were·looted.	gold_pieces_were_looted_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:600D	CMBTEND.C	ovr123	cnst_ScrlRaze_Msg	The city has been completly destroyed.	city_has_been_completely_destroyed_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:6034	CMBTEND.C	ovr123	cnst_ScrlPop_Msg	·thousand·inhabitants·killed.	thousand_inhabitants_killed_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6052	CMBTEND.C	ovr123	cnst_ScrlBldng_Msg	Destroyed Buildings	destroyed_buildings_msg__ovr123	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:6090	CMBTUTIL.C	ovr124	cnst_RazeCity_Msg2	Do you wish to completely destroy this city?	destroy_this_city_msg__ovr124	condensed from the text; Raze_City_Popup
+src/WIZARDS_Strings.c	WZD dseg:611D	SETTING.C	ovr125	cnst_Settings_0	Sound Effects	sound_effects_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:612B	SETTING.C	ovr125	cnst_Settings_1	Background Music	background_music_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:613C	SETTING.C	ovr125	cnst_Settings_2	Event Music	event_music_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:6148	SETTING.C	ovr125	cnst_Settings_3	City Spell Events	city_spell_events_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:615A	SETTING.C	ovr125	cnst_Settings_4	Overland Spell Events	overland_spell_events_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:6170	SETTING.C	ovr125	cnst_Settings_5	Summoning Events	summoning_events_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:6181	SETTING.C	ovr125	cnst_Settings_6	End of Turn Summary	end_of_turn_summary_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:6195	SETTING.C	ovr125	cnst_Settings_7	Raze City	raze_city_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:619F	SETTING.C	ovr125	cnst_Settings_8	Random Events	random_events_msg__ovr125	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:61AD	SETTING.C	ovr125	cnst_Settings_9	End of Turn Wait	end_of_turn_wait_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:61BE	SETTING.C	ovr125	cnst_Settings_A	Strategic Combat Only	strategic_combat_only_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:61D4	SETTING.C	ovr125	cnst_Settings_B	Auto Unit Information	auto_unit_information_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:61EA	SETTING.C	ovr125	cnst_Settings_C	Movement Animations	movement_animations_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:61FE	SETTING.C	ovr125	cnst_Settings_D	Enemy Moves	enemy_moves_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:620A	SETTING.C	ovr125	cnst_Settings_E	Enemy Spells	enemy_spells_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:6217	SETTING.C	ovr125	cnst_Settings_F	Spell Book Ordering	spell_book_ordering_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:622B	SETTING.C	ovr125	cnst_Settings_10	Spell Animations	spell_animations_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:623C	SETTING.C	ovr125	cnst_Settings_11	Show Node Owners	show_node_owners_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:624D	SETTING.C	ovr125	cnst_Settings_12	Expanding Help	expanding_help_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:625C	SETTING.C	ovr125	cnst_SettingsGrp_1	Sound and Music	sound_and_music_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:626C	SETTING.C	ovr125	cnst_SettingsGrp_2	Messages	messages_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:627C	SETTING.C	ovr125	cnst_SettingsGrp_4	Display	display_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:6299	CHANCLR.C	ovr126	aTheOutpostOf	The·outpost·of·	the_outpost_of_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:62A9	CHANCLR.C	ovr126	aHasBeenDeserte	·has·been·deserted.	has_been_deserted_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:62BD	CHANCLR.C	ovr126	aHasGrownIntoAH	·has·grown·into·a·hamlet.	has_grown_into_hamlet_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:62E4	CHANCLR.C	ovr126	str_RANDOM_EVENTS	RANDOM EVENTS	random_events_msg__ovr126	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:62F2	CHANCLR.C	ovr126	str_Plague	Plague·in·	plague_in_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:62FD	CHANCLR.C	ovr126	aPopulationBoom	Population·Boom·in·	population_boom_in_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:6311	CHANCLR.C	ovr126	aGoodMoon	Good Moon	good_moon_msg__ovr126	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:631B	CHANCLR.C	ovr126	aBadMoon	Bad Moon	bad_moon_msg__ovr126	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:6324	CHANCLR.C	ovr126	aRedConjunction	Red Conjunction	red_conjunction_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:6334	CHANCLR.C	ovr126	aGreenConjuncti	Green Conjunction	green_conjunction_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:6346	CHANCLR.C	ovr126	aBlueConjunctio	Blue Conjunction	blue_conjunction_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:6357	CHANCLR.C	ovr126	aManaShort	Mana Short	mana_short_msg__ovr126	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:6362	CHANCLR.C	ovr126	aUnitsDisbanded	UNITS DISBANDED	units_disbanded_msg	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:6372	CHANCLR.C	ovr126	aDesertedLackOf	·-·deserted:·lack·of·food.	deserted_lack_of_food_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:638D	CHANCLR.C	ovr126	aDesertedLack_0	·-·deserted:·lack·of·gold.	deserted_lack_of_gold_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:63A8	CHANCLR.C	ovr126	aDispelledLackO	·-·dispelled:·lack·of·mana.	dispelled_lack_of_mana_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:63C4	CHANCLR.C	ovr126	aDesertedToMake	·deserted·to·make·room·for·new·units	deserted_to_make_room_msg	condensed from the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:63E9	CHANCLR.C	ovr126	aDrownedBecause	·drowned·because·unit·carrying·it·was·destroyed.	drowned_carrier_destroyed_msg	condensed from the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:641A	CHANCLR.C	ovr126	aUnitsKilled	UNITS KILLED	units_killed_msg	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:6427	CHANCLR.C	ovr126	aKilledBy	·killed·by·	killed_by_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6433	CHANCLR.C	ovr126	aCityGrowth	CITY GROWTH	city_growth_msg	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:643F	CHANCLR.C	ovr126	aHasGrownToAPop	·has·grown·to·a·population·of·	has_grown_to_population_of_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:645E	CHANCLR.C	ovr126	aCityDeaths	CITY DEATHS	city_deaths_msg	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:646A	CHANCLR.C	ovr126	aNowHasAPopulat	·now·has·a·population·of·	now_has_population_of_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:6484	CHANCLR.C	ovr126	aDestroyedBui_0	Destroyed Buildings	destroyed_buildings_msg__ovr126	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:6498	CHANCLR.C	ovr126	aHasLostIts	·has·lost·its·	has_lost_its_msg	the text; Clipped_Print
+src/WIZARDS_Strings.c	WZD dseg:64A7	CHANCLR.C	ovr126	aUnitSpellsDiss	UNIT SPELLS DISSIPATED	unit_spells_dissipated_msg	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:64BE	CHANCLR.C	ovr126	aCitySpellsDiss	CITY SPELLS DISSIPATED	city_spells_dissipated_msg	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:64D5	CHANCLR.C	ovr126	aGlobalSpellsDi	GLOBAL SPELLS DISSIPATED	global_spells_dissipated_msg	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:64EE	CHANCLR.C	ovr126	aNoEventsThisMo	NO EVENTS THIS MONTH	no_events_this_month_msg	the text; Clipped_Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:6509	HIRE.C	ovr127	cnst_Merchant_Msg_1	A·merchant·arrives·and·offers·a·magic·	merchant_arrives_and_offers_magic_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6530	HIRE.C	ovr127	cnst_Merchant_Msg_2	·for·sale.··The·price·is·only·	for_sale_price_is_only_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:654F	HIRE.C	ovr127	cnst_Merchant_Msg_3	·gold·pieces.	gold_pieces_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:655D	HIRE.C	ovr127	cnst_Merchant_Msg_4	Buy	buy_msg	the text; Add_Button_Field
+src/WIZARDS_Strings.c	WZD dseg:6561	HIRE.C	ovr127	cnst_Merchant_Msg_5	Reject	reject_msg__ovr127	the text; Add_Button_Field
+src/WIZARDS_Strings.c	WZD dseg:656E	HIRE.C	ovr127	cnst_Hire_Msg_1	Hero·for·Hire:·	hero_for_hire_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6584	HIRE.C	ovr127	cnst_Hire_Msg_3	Hero Summoned	hero_summoned_msg__ovr127	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6592	HIRE.C	ovr127	cnst_Hire_Msg_4	Champion Summoned	champion_summoned_msg__ovr127	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:65A4	HIRE.C	ovr127	cnst_Hire_Msg_5	A prisoner asks to join your army	prisoner_asks_to_join_your_army_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:65C6	HIRE.C	ovr127	cnst_Hire_Msg_6	Name Your Hero	name_your_hero_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:65DA	HIRE.C	ovr127	cnst_Hire_Msg_8	Accept	accept_msg__ovr127	the text; Add_Button_Field, Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:65EE	HIRE.C	ovr127	cnst_Hire_Msg_9	Mercenary·for·Hire:·	mercenary_for_hire_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6603	HIRE.C	ovr127	cnst_Hire_Msg_A	·Mercenaries·for·Hire:·	mercenaries_for_hire_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:661C	RESEARCH.C	ovr128	cnst_ConqSpell_Msg1	You find no new spells in the ruins.	no_new_spells_in_ruins_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6641	RESEARCH.C	ovr128	cnst_ConqSpell_Msg2	You·found·a·	you_found_a_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:664E	RESEARCH.C	ovr128	cnst_ConqSpell_Msg3	·spell·in·the·ruins.	spell_in_ruins_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6663	RESEARCH.C	ovr128	cnst_ConqSpell_Msg4	·spell·and·a·	spell_and_a_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6671	RESEARCH.C	ovr128	cnst_ConqSpell_Msg5	·spell,·a·	spell_a_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6686	SPELLS.C	ovr129	aCallTheVoid	Call the Void	call_the_void_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:6694	SPELLS.C	ovr129	str_Consecration__ovr129	Consecration	consecration_msg	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:66A1	SPELLS.C	ovr129	str_DeathWard__ovr129	Death Ward	death_ward_msg__ovr129	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:66AC	SPELLS.C	ovr129	str_LifeWard__ovr129	Life Ward	life_ward_msg__ovr129	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:66B6	SPELLS.C	ovr129	str_NatureWard__ovr129	Nature Ward	nature_ward_msg__ovr129	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:66C2	SPELLS.C	ovr129	str_ChaosWard__ovr129	Chaos Ward	chaos_ward_msg__ovr129	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:66CD	SPELLS.C	ovr129	str_SorceryWard__ovr129	Sorcery Ward	sorcery_ward_msg__ovr129	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:66DA	SPELLS.C	ovr129	str_Nightshade__ovr129	Nightshade	nightshade_msg__ovr129	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:66ED	SPELLS.C	ovr129	aChaosChannels	Chaos Channels	chaos_channels_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:66FC	SPELLS.C	ovr129	aWarpNode	Warp Node	warp_node_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:6706	SPELLS.C	ovr129	cnst_Stasis_2	Stasis	stasis_msg__ovr129	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:670D	SPELLS.C	ovr129	aNatureSCures	Nature's Cures	natures_cures_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:671C	SPELLS.C	ovr129	aMoveFortress	Move Fortress	move_fortress_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:672A	SPELLS.C	ovr129	aEarthquake	Earthquake	earthquake_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:673B	SPELLS.C	ovr129	aNatureSWrathSt	Nature's·Wrath·strikes·	natures_wrath_strikes_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6753	SPELLS.C	ovr129	aYou	you	you_msg	the text
+src/WIZARDS_Strings.c	WZD dseg:6768	SPELLS2.C	ovr130	aBlackWind	Black Wind	black_wind_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:6773	SPELLS2.C	ovr130	aEarthLore	Earth Lore	earth_lore_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:678D	SPELLS2.C	ovr130	aChangeTerrain	Change Terrain	change_terrain_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:67A4	SPELLS2.C	ovr130	aRaiseVolcano	Raise Volcano	raise_volcano_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:67B2	SPELLS2.C	ovr130	aTransmute	Transmute	transmute_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:67BC	SPELLS2.C	ovr130	aCorruption_0	Corruption	corruption_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:67C7	SPELLS2.C	ovr130	aWordOfRecall	Word of Recall	word_of_recall_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:67D6	SPELLS2.C	ovr130	aEnchantRoad	Enchant Road	enchant_road_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:67E3	SPELLS2.C	ovr130	cnst_NatureWard_3	Nature Ward	nature_ward_msg__ovr130	the text
+src/WIZARDS_Strings.c	WZD dseg:67EF	SPELLS2.C	ovr130	cnst_SorceryWard_3	Sorcery Ward	sorcery_ward_msg__ovr130	the text
+src/WIZARDS_Strings.c	WZD dseg:67FC	SPELLS2.C	ovr130	cnst_ChaosWard_3	Chaos Ward	chaos_ward_msg__ovr130	the text
+src/WIZARDS_Strings.c	WZD dseg:6807	SPELLS2.C	ovr130	cnst_LifeWard_3	Life Ward	life_ward_msg__ovr130	the text
+src/WIZARDS_Strings.c	WZD dseg:6811	SPELLS2.C	ovr130	cnst_DeathWard_3	Death Ward	death_ward_msg__ovr130	the text
+src/WIZARDS_Strings.c	WZD dseg:681C	SPELLS2.C	ovr130	aSpellWard	Spell Ward	spell_ward_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:6827	SPELLS2.C	ovr130	aSelectASpellWa	Select a Spell Ward To Cast	select_spell_ward_to_cast_msg	the text; Generic_Replacement_Box
+src/WIZARDS_Strings.c	WZD dseg:684B	CMBTSPE2.C	ovr131	cnst_Dispel_Msg	·has·been·dispelled.	has_been_dispelled_msg__ovr131	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:686F	CMBTSPE2.C	ovr131	cnst_RaiseDead_Msg	Select a unit to Raise	select_unit_to_raise_msg	the text; Generic_Replacement_Box
+src/WIZARDS_Strings.c	WZD dseg:6886	CMBTSPE2.C	ovr131	cnst_AnimDead_Msg	Select a unit to Animate	select_unit_to_animate_msg	the text; Generic_Replacement_Box
+src/WIZARDS_Strings.c	WZD dseg:68AE	SPELLS3.C	ovr132	cnst_PlaneShift_2	Plane Shift	plane_shift_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:68C2	SPELLS3.C	ovr132	str_Floating_Island__ovr132	Floating Island	floating_island_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:68D2	SPELLS3.C	ovr132	aLycanthropy	Lycanthropy	lycanthropy_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:68DE	SPELLS3.C	ovr132	aWallOfStone	Wall of Stone	wall_of_stone_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:68EC	SPELLS3.C	ovr132	aSpellOfReturn	Spell of Return	spell_of_return_msg	the text; Spell_Casting_Screen
+src/WIZARDS_Strings.c	WZD dseg:6909	CMBTFX.C	ovr133	cnst_CounterMsg2	·spell·has·caused·	spell_has_caused_msg__ovr133	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:691C	CMBTFX.C	ovr133	cnst_CounterMsg3	The·power·of·the·	power_of_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6943	CMBTFX.C	ovr133	cnst_CounterMsg4	·Node·has·caused·	node_has_caused_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:695B	CMBTFX.C	ovr133	cnst_CounterMsg6	·spell·to·fizzle.	spell_to_fizzle_msg__ovr133	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:69A1	SPELLSCR.C	ovr134	_msg_abort_1	Do·you·wish·to·abort·your·	abort_your_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:69E8	SPELLSCR.C	ovr134	cnst_CounterMsg2_2	·spell·has·caused·	spell_has_caused_msg__ovr134	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:69FB	SPELLSCR.C	ovr134	cnst_CounterMsg6_2	·spell·to·fizzle.	spell_to_fizzle_msg__ovr134	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6A49	CASTSPEL.C	ovr135	cnst_Dispel_Msg_2	·has·been·dispelled.	has_been_dispelled_msg__ovr135	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6A66	CASTSPEL.C	ovr135	str_SuppressMagic	Suppress Magic	suppress_magic_msg	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:6A75	CASTSPEL.C	ovr135	str_Tranquility	Tranquility	tranquility_msg	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:6A81	CASTSPEL.C	ovr135	str_LifeForce	Life Force	life_force_msg	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:6A8C	CASTSPEL.C	ovr135	cnst_SpellError_1_2	That·unit·already·has·	that_unit_already_has_msg__ovr135	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6AA3	CASTSPEL.C	ovr135	cnst_SpellError_2_2	·cast·on·it	cast_on_it_msg__ovr135	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6AAF	CASTSPEL.C	ovr135	aOnlyNormalUnit	Only·normal·units·may·have·	only_normal_units_may_have_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6ACB	CASTSPEL.C	ovr135	aCastOnThem	·cast·on·them	cast_on_them_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6AD9	CASTSPEL.C	ovr135	aOnlyNormalUn_0	Only·normal·units·and·created·undead·may·have·	only_normal_and_undead_may_have_msg	condensed from the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6B08	CASTSPEL.C	ovr135	aThatCityAlread	That·city·already·has·	that_city_already_has_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6B1F	CASTSPEL.C	ovr135	cnst_SpellError_4	·spell·has·failed.	spell_has_failed_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6B32	CASTSPEL.C	ovr135	aSpellBlast	Spell Blast	spell_blast_msg	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:6B3E	CASTSPEL.C	ovr135	aDisjunction	Disjunction	disjunction_msg	the text; Fizzle_Spell_Popup
+src/WIZARDS_Strings.c	WZD dseg:6B50	CASTPOP.C	ovr136	aSelectAHeroToR	Select a hero to Ressurect	select_hero_to_resurrect_msg	the text; Generic_Replacement_Box
+src/WIZARDS_Strings.c	WZD dseg:6B76	CASTPOP.C	ovr136	str_AdditionalPower__ovr136	Additional Power:	additional_power_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:6BA0	CASTPOP.C	ovr136	aSelectASpellTo	Select·a·spell·to·	select_spell_to_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6BC3	CASTPOP.C	ovr136	aSpellSuccesful	Spell succesfully dispelled.	spell_successfully_dispelled_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6BE0	CASTPOP.C	ovr136	aSpellSuccesf_0	Spell succesfully bound.	spell_successfully_bound_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6BF9	CASTPOP.C	ovr136	aDisjunctionUns	Disjunction unsuccesful	disjunction_unsuccessful_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6C11	CASTPOP.C	ovr136	aSpellBindingUn	Spell Binding unsuccesful	spell_binding_unsuccessful_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6C2B	CASTPOP.C	ovr136	aThereAreNoGlob	There·are·no·global·spells·to·	there_are_no_global_spells_to_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6C65	SPECFX.C	ovr137	aItemEnchanted	Item Enchanted	item_enchanted_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6C74	SPECFX.C	ovr137	aHeroSummoned_0	Hero Summoned	hero_summoned_msg__ovr137	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6C82	SPECFX.C	ovr137	aChampionSumm_0	Champion Summoned	champion_summoned_msg__ovr137	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6CA8	SPECFX.C	ovr137	aYouCast	You·cast·	you_cast_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6CBA	SPECFX.C	ovr137	aDestroyed	Destroyed	destroyed_msg__ovr137	the text; Print_Centered_Far
+src/WIZARDS_Strings.c	WZD dseg:6CE5	SPECFX.C	ovr137	cnst_Spellcast_Msg_1	You have completed casting...	you_have_completed_casting_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6D03	SPECFX.C	ovr137	cnst_Spellcast_Msg_2	·has·cast...	has_cast_msg__ovr137	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6D33	SPECFX.C	ovr137	aChooseTargetFo	Choose·target·for·a·	choose_target_for_msg	the text; stu_strcpy
+src/WIZARDS_Strings.c	WZD dseg:6D4F	SPECFX.C	ovr137	aHasBeenSpellBl	·has·been·spell·blasted	has_been_spell_blasted_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6D6F	SPECFX.C	ovr137	aPointsOfCastin	·points·of·casting·ability	points_of_casting_ability_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6D8A	SPECFX.C	ovr137	aPointsOfMana	·points·of·mana	points_of_mana_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6DA1	SPECFX.C	ovr137	aRelationsHaveB	·relations·have·been·subverted	relations_have_been_subverted_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6DD3	SPLMASTR.C	ovr138	strHasCastThe	·has·cast·the	has_cast_the_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6DE1	SPLMASTR.C	ovr138	strSpellOfMastery	Spell of Mastery	spell_of_mastery_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:6E08	SPLMASTR.C	ovr138	strHasStartedCastingThe	·has·started·casting·the	has_started_casting_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:6E54	CITYCALC.C	ovr140	cnst_TooManyUnits	. You must disband some units if you wish to build or summon any more.	must_disband_some_units_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:709E	CMBTMAP.C	ovr153	str_E1	E1	e1_msg	the text; Exit_With_Message
+src/WIZARDS_Strings.c	WZD dseg:70F8	AISPELL.C	ovr156	CRP_AI_SpellTargetError	·could·not·be·found·for·CP.	could_not_be_found_for_cp_msg	condensed from the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:7151	LOAD.C	ovr160	load_screen_copyright	Copyright  Simtex Software, 1995   V1.31	copyright_msg	condensed from the text; Print_Centered

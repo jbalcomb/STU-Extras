@@ -28,7 +28,7 @@ SimTex gave its named strings in MoO2.
 
 | Family | Form | MoO2 (distinct names) | ReMoM today -> SimTex form |
 |---|---|---|---|
-| a message: a sentence, a label, a button's text | `<what>_msg` | `_msg` 77 (`used_msg`, `command_summary_msg`), `_message` 20 | `cnst_Disband_Msg1` -> `disband_1_msg` |
+| a message: a sentence, a label, a button's text | `<what>_msg` | `_msg` 77 (`used_msg`, `command_summary_msg`), `_message` 20 | `cnst_Disband_Msg1` -> `disband_unit_msg` |
 | a format string (holds `%`) | `<what>_fmt` | `_fmt` 84 (`spy_bonus_fmt`, `msg_april1_fmt`) | a `"%d"`-style `cnst_`/`str_` -> `<what>_fmt` |
 | a piece: punctuation, a word joined into other text | `<text>_str` | `_str` 6 (`plural_s_str`, `plural_es_str`, `no_contact_str`) | `cnst_Space` -> `space_str`, `str_rparen__ovr054` -> `rparen_str__ovr054` |
 | the empty string `""` | `empty_str` | (none named) | `str_empty` -> `empty_str` |
@@ -54,7 +54,7 @@ message it shows, the field a hotkey is bound to, the screen a help list belongs
 This replaces AGENTS.md's rule that a string's name is `str_` and its text.
 
 1. **A string with a job is named for the job.** A message, a format, a hotkey, an LBX file name or a name-table entry
-   takes its family's form above: `disband_1_msg`, `spy_bonus_fmt`, `cancel_hot_key`, `cityscap_lbx_file`.
+   takes its family's form above: `disband_unit_msg`, `spy_bonus_fmt`, `cancel_hot_key`, `cityscap_lbx_file`.
 2. **A piece without a job of its own is named for its text, with `_str`.** Punctuation, a single word joined into
    other text, a file extension, a mode string: `space_str`, `comma_str`, `rparen_str`, `gam_str` (`".GAM"`),
    `wb_str` (`"wb"`). The text is spelled as AGENTS.md has it: each `.` or space written `_`, a leading `.` dropped.
@@ -108,6 +108,9 @@ Counted against ReMoM 13a710d6.
 |---|---|---|---|
 | hotkeys | [ReMoM-Data-Names-2026-12-31-hotkeys.tsv](../review/ReMoM-Data-Names-2026-12-31-hotkeys.tsv) | 148 | 0 |
 | LBX file names | [ReMoM-Data-Names-2026-12-31-lbx-files.tsv](../review/ReMoM-Data-Names-2026-12-31-lbx-files.tsv) | 219 | 17 |
+| pieces | [ReMoM-Data-Names-2026-12-31-pieces.tsv](../review/ReMoM-Data-Names-2026-12-31-pieces.tsv) | 334 | 4 |
+| messages | [ReMoM-Data-Names-2026-12-31-messages.tsv](../review/ReMoM-Data-Names-2026-12-31-messages.tsv) | 708 | 2 |
+| name-table entries | [ReMoM-Data-Names-2026-12-31-name-tables.tsv](../review/ReMoM-Data-Names-2026-12-31-name-tables.tsv) | 264 (133 more already the form) | 0 |
 
 How the forms were applied:
 
@@ -140,6 +143,85 @@ How the forms were applied:
   `"Spells"`, `"Hire"` ...), the LBX loader's error messages, which go to the messages list, and `MOM_FONT_FILE`, which
   is ReMoM's glue in `src/ReMoM.c` and `src/DeMoM.c`, not the asm's.
 
+The pieces list (`<text>_str`, `empty_str`):
+
+- **Which arrays are pieces.** Strings with no job of their own: the empty string (51); punctuation and numbers;
+  fopen modes (`rb_str`, `wb_str`); file names and parts of file names that are not LBX files (`magic_set_str`,
+  `config_mom_str`, `save_str` + `gam_str`, `figure_str` + `s_str`, `scrdmp_str` + `fli_str`); EMM handle names
+  (`vgafileh_str`, `figurex_str`); and words or fragments joined into other text with `strcpy`/`strcat` (`" of "`,
+  `" gold"`, `"The "`, `"Hall"` + `"Of"` + `"Fame"`).
+- **Not pieces, left for the later lists.** A whole word or label printed or stored on its own is a message
+  (`"Relations:"`, the advisor names, the months); a word that is an entry of a table of names is a name-table entry
+  (the realm names, the race and retort names, the event minerals `" coal"` ... `" crysx"`, the item and attribute
+  names).
+- **The spelling.** As AGENTS.md: the text in lower case, each `.` or space written `_`, a leading `.` dropped,
+  leading and trailing spaces dropped. Punctuation, which an identifier cannot hold, is spelled by its name:
+  `space`, `comma`, `period`, `colon`, `question`, `lparen`/`rparen`, `lbracket`/`rbracket`, `rbrace`, `plus`, `minus`,
+  `star`, `underscore` (`", "` is `comma_space_str`, `" ("` is `space_lparen_str`, `" (Plague)"` is
+  `lparen_plague_rparen_str`). Numbers are spelled as words (`"10"` is `ten_str`, `"1.5"` is `one_point_five_str`,
+  `"2)"` is `two_rparen_str`). The text-colour and tab codes are named for what they do: `"\x01."` is
+  `highlight_off_period_str`, `" \x02"` is `space_highlight_on_str`, `"\x1D\x3B"` is `tab_59_str`.
+- **Where a job shows, it goes in the name, as MoO2's `plural_s_str`:** `"s"` after a count is `plural_s_str`, and
+  `"'s "` / `"' "` after a name are `possessive_s_str` / `possessive_str`.
+- **Copies** follow rule 4 and the LBX list: the same text in one module, in either case or with different spacing,
+  takes `_2` by address (LAIR.C `" gold"` twice: `gold_str__ovr083`, `gold_str_2__ovr083`).
+- **Set aside (4).** `secondary_drive_path` and `remom_load_file` are buffers, not strings; `CONFIG_FILE` and
+  `str_SAVETEST_GAM__LOADSAVE` are ReMoM's glue, not the asm's.
+- In the list's text column, `·` marks a leading or trailing space, and `SPACE` a string that is only spaces.
+
+The messages list (`<what>_msg`):
+
+- **Which arrays are messages.** Every string left after the hotkeys, LBX file names, pieces and name-table entries:
+  sentences, labels, button texts, titles, the parts of a message built with `strcpy`/`strcat`, the spell names passed
+  to `Spell_Casting_Screen` and `Fizzle_Spell_Popup`, the advisor names and the months.
+- **No formats.** None of ReMoM's arrays holds a printf conversion: MoM builds its numbers into text with `itoa` and
+  `strcat`. The ten arrays with a `%` hold a percent sign (`"+20% gold"`), so there is no `_fmt` list.
+- **`<what>` is the text, as MoO2 names its messages** (`total_command_points_used_msg`, `you_have_following_treaties_msg`,
+  `really_risk_war_msg`, the COLCALC.C parts `from_imperium_msg`, `taxed_msg`): the words in lower case, joined by `_`;
+  `the`, `a` and `an` dropped when the text has more than three words, kept in a short title (`call_the_void_msg`);
+  a leading "Do you wish to" or "Do you want to" dropped (`"Do you wish to disband the unit of"` is `disband_unit_msg`);
+  at most six words. A longer sentence is condensed to its point (`"You can only sell back one building each turn."` is
+  `one_sell_back_each_turn_msg`); the reason column says *condensed from the text*.
+- **Spelling.** `+` is `plus`, `%` is `percent`, `-3` is `minus_3`, a leading number is a word (`"2 food"` is
+  `two_food_msg`); the game's misspellings are corrected in the name (`"Ressurect"`, `"succesfully"`, `"completly"`,
+  `"Dispells"`); a part that is only a highlight end and a word takes the punctuation (`"\x01 spell?"` is
+  `spell_question_msg`).
+- **Units after a number are pieces**, as rule 3 says: `"GP"`, `"MP"`, `"PP"`, `"mp"`, `"ammo"` printed after a value
+  are `gp_str`, `mp_str`, `pp_str`, `mp_str`, `ammo_str`. So are `"%"`, `"%)"`, `" x"` and the twenty `"\r\n"` printed
+  before the exit message (`newlines_str`), and `"YO MOMA"`, an EMM handle name (`yo_moma_str`). These are in the
+  messages list, not the pieces list, because they were found here.
+- **The module suffix counts across the lists.** ITEMMAKE.C's `" x"` and UNITSPEC.C's (pieces list) are `x_str__ovr115`
+  and `x_str__ovr078`; the pieces list now says so.
+- **Set aside (2).** `default_string` (`"NOT IN USE"`, a `char[12]` global in `MOX_Data.h`) goes with the other globals;
+  `driver_alias_points_path` is ReMoM's automation driver, not the asm's.
+
+The name-table entries list (`<what>_name_NNN`):
+
+- **Which arrays are name-table entries.** The entries of the tables of names in ReMoM's code: `_race_type_names`,
+  `_unit_type_names`, `_wizard_abilities_names`, `_city_enchantment_names`, `_magic_building_names`, `_city_size_names`,
+  the UNITFIG.C / UNITSPEC.C unit tables (`unit_enchantment_names`, `unit_ability_names`, `unit_attribute_1_names`,
+  `unit_attribute_2_names`, `unit_attack_flag_names`, `unit_sr_attack_names`, `unit_mutation_names`,
+  `battle_unit_combat_effect_names`, `USW_UnitLevels`, `USW_HeroLevels`), the item tables (`ITEM_ViewTexts`'s name
+  column, `USW_Item_UEs`, and ITEMMAKE.C's `Base_Item_Names`, `Misc_Item_Names`, `Attrib_Suffixes`), LAIR.C's
+  `TBL_EZ_Names`, EVENTS.C's `TBL_EVNT_OreNames`, MIRROR.C's `diplo_state` and `_treaty_type_names`, and WIZARDS.C's
+  `_personality_type_names` and `_objective_type_names`. `ITEM_ViewTexts`'s text column (`", as bless spell"`) is in the
+  messages list.
+- **`<what>` is the table's thing in the singular, `NNN` the entry's index**, the form `unit_type_name_006` and
+  `race_type_name_001` already have: `city_enchantment_name_000` (`"Wall of Fire"`), `unit_level_name_004`
+  (`"Ultra Elite"`). The table names that are ReMoM's or drake178's give the thing by what the table holds:
+  `diplo_state` is `relation_name_NNN`, `TBL_EZ_Names` `lair_name_NNN`, `TBL_EVNT_OreNames` `mineral_name_NNN`,
+  `ITEM_ViewTexts` `item_power_name_NNN`, `USW_Item_UEs` `item_enchantment_name_NNN`, `Attrib_Suffixes`
+  `attribute_suffix_name_NNN`, `USW_UnitLevels`/`USW_HeroLevels` `unit_level_name_NNN`/`hero_level_name_NNN`.
+- **One string in several tables** (the asm shares it: `"Bless"` is in `unit_enchantment_names`, `ITEM_ViewTexts` and
+  `USW_Item_UEs`) takes the first of its tables in the order above; the reason lists the others. An entry that already
+  has its form for one of its tables keeps it (`unit_type_name_001`, `"Barbarian"`, is also `_race_type_names[0]`).
+  The realm names are entries 15 to 20 of `_race_type_names` (`race_type_name_015`, `"Arcane"`), which is where
+  ReMoM's commented names already put them.
+- **MAGIC.EXE's copy of the retort names** (`cnst_Alchemy__NEWGAME` ..., the table at MGC dseg:1F96 that NEWGAME.c
+  keeps commented out) is `wizard_ability_name_NNN__MGC_seg001`: the module is ReMoM's MAGIC.C heading the strings sit
+  under, though the old names say NEWGAME.
+- 133 entries already have the form (121 `unit_type_name_NNN`, 12 `race_type_name_NNN`) and are not in the list.
+
 For the ReMoM sessions:
 
 - **One rename collides on the way.** `HELP_lbx_file__ovr159` becomes `help_lbx_file__ovr159`, the current name of
@@ -153,7 +235,7 @@ For the ReMoM sessions:
 
 ## Next
 
-1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: pieces (`_str`) next, then
-   messages and formats, then the other globals in `MOX_Data.h` / `MOM_Data.h`. Each family's list is handed to the
-   ReMoM sessions as it is finished.
+1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: hotkeys, LBX file names and
+   pieces, messages and name-table entries are done (no formats exist); the other globals in `MOX_Data.h` /
+   `MOM_Data.h` are next. Each family's list is handed to the ReMoM sessions as it is finished.
 2. **ReMoM's AGENTS.md string rule is rewritten to this rule**, and the arrays are renamed, by the ReMoM sessions.
