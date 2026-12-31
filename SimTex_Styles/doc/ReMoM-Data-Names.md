@@ -86,21 +86,74 @@ the `MUSIC_` names already have: `SFX_WallofFire` -> `SFX_Wall_Of_Fire`, `SFX_Ca
 - `TBL_`, `COL_`, `rscNN_` and the other kind prefixes, for the forms above.
 - drake178's markers (`UU_`, `RP_`, `CRP_`) in a data name. What they record goes in a comment.
 
-## ReMoM's strings today (a7d4c319)
+## ReMoM's strings today (13a710d6)
 
 | File | Arrays |
 |---|---|
-| `src/WIZARDS_Strings.c` | 1,320 |
-| `src/MAGIC_Strings.c` | 84 |
-| `src/MOX_Strings.c` | 291 |
-| all | 1,695 |
+| `src/WIZARDS_Strings.c` | 1,385 |
+| `src/MAGIC_Strings.c` | 100 |
+| `src/MOX_Strings.c` | 317 |
+| all | 1,802 |
 
-By prefix: 703 `cnst_`, 328 `str_`, 121 `unit_type_name_NNN` (already the form), 190 `_lbx_file` names (already the
-form, some with a module suffix), and 406 that carry a module suffix (`__ovrNNN`, `__segNNN`, `__MGC_`).
+By prefix: 750 `cnst_`, 381 `str_`, 121 `unit_type_name_NNN` (already the form), 550 others; 191 `_lbx_file` names
+(already the form, some with a module suffix), and 475 that carry a module suffix (`__ovrNNN`, `__segNNN`, `__MGC_`).
+The count first written here (1,695 at a7d4c319) missed every definition that starts with a `/* CLAUDE */` marker.
+
+## The lists
+
+One row per array, with its ReMoM file, address, OG file, module, current name, text, SimTex-style name and reason.
+Counted against ReMoM 13a710d6.
+
+| Family | List | Named | Set aside |
+|---|---|---|---|
+| hotkeys | [ReMoM-Data-Names-2026-12-31-hotkeys.tsv](../review/ReMoM-Data-Names-2026-12-31-hotkeys.tsv) | 148 | 0 |
+| LBX file names | [ReMoM-Data-Names-2026-12-31-lbx-files.tsv](../review/ReMoM-Data-Names-2026-12-31-lbx-files.tsv) | 219 | 17 |
+
+How the forms were applied:
+
+- **Which arrays are hotkeys.** Every array passed as the hotkey of a field call (`Add_Hot_Key`, `Add_Multi_Hot_Key_Field`,
+  `Add_Hidden_Field`, `Add_Button_Field` and the other `Add_*_Field` calls with a hotkey argument), with a key in it.
+  The empty string passed as "no hotkey" (`armylist_hotkey_NUL`, `str_empty_string__ovrNNN`) is `empty_str`, in the
+  pieces list. `str_hotkey_Y__ovr055` is set aside for the pieces list too: its only use is a debug print.
+- **The action** comes from the field the key is bound to: `city_screen_buy_button` gives `buy_hot_key`,
+  `hotkey_next` gives `next_hot_key`, the Magic screen's staff scroll fields give `mana_hot_key`, `research_hot_key`,
+  `skill_hot_key`.
+- **The key, where no action is named.** Where the field names only the key (`hotkey_X`, `hotkey_idx_F1`), or one
+  array serves fields with different actions (`cnst_HOTKEY_D_4`: Dismiss and the down arrow), the name is the key:
+  `x_hot_key`, `f1_hot_key`, `d_hot_key`. ESC is always `esc_hot_key`: on every screen it leaves, whatever the field
+  is called (quit, cancel, close).
+- **A typed sequence** (`Add_Multi_Hot_Key_Field`: `"RVL"`, `"PWR"`, `"DESTIN"`) is named for its text, as MoO2's
+  MAINSCR.C names its own (`jim_hot_key`, `ken_hot_key`, `harold_1_hot_key`).
+- **An array that is both a button's key and a debug Alt key** (MAINSCR.C `N`, `P`, `A`) is named for the button.
+- **An LBX file name** is `<file>_lbx_file`, with `<file>` the file's stem from the text, lower case: the stem is
+  the file's, whatever the old name said (`newfound_lbx_file__ovr134` holds `"NEWSOUND"`, so `newsound_lbx_file`).
+- **LOADER.C's reserved-EMM list** (the 15 names passed to `Load_LBX_Into_Reserved_EMM`, `"MAIN.LBX"` ...
+  `"CITYWALL.LBX"`) is `<FILE>_LBX`, MoO2's form for a run of file names in one module (COLONY.C). It also keeps those
+  apart from LOADER.C's `<file>_lbx_file` names for the same files.
+- **Copies.** Where one module holds the same file name twice, in any case or with or without `.LBX` (`"Scroll"` and
+  `"scroll"`, `"message"` and `"message.lbx"`), the later address adds `_2`, then `_3`, the way rule 4 numbers a
+  second copy. Both CMBTEND.C hotkeys `"r"` and `"R"` feed one test: `r_hot_key`, `r_hot_key_2`.
+- **The module suffix** is the overlay or segment the array sits in: the one in its old name where ReMoM recorded
+  one (`__ovr084` under the LAIR.C heading), else its heading's. MAGIC.EXE arrays take `__MGC_` and the MAGIC.EXE
+  module from the heading (`str_hotkey_ESC__ovr106` is in MAGIC.EXE's SCORE.C, ovr061: `esc_hot_key__MGC_ovr061`).
+- **Set aside from the LBX list (17).** Words that are also LBX stems but are printed text (`"Magic"`, `"Desert"`,
+  `"Spells"`, `"Hire"` ...), the LBX loader's error messages, which go to the messages list, and `MOM_FONT_FILE`, which
+  is ReMoM's glue in `src/ReMoM.c` and `src/DeMoM.c`, not the asm's.
+
+For the ReMoM sessions:
+
+- **One rename collides on the way.** `HELP_lbx_file__ovr159` becomes `help_lbx_file__ovr159`, the current name of
+  `"help"`, which becomes `help_lbx_file_2__ovr159`. Rename `"help"` first.
+- **Some arrays are used outside their own module** in ReMoM's code (`backgrnd_lbx_file` in HIRE.c, SPECFX.C's
+  `specfx_lbx_file__ovr137` in CASTPOP.c, SPLMASTR.C's `spellscr_lbx_file__ovr138` in EMMLOAD.c). In the original each
+  module has its own copy. The new names keep those uses as they are; which copy each use should take is the ReMoM
+  sessions' call.
+- The arrays in `MoM/src/MAINSCR.c` (`cnst_HOTKEY_Home` ... `cnst_HOTKEY_F9`, `{ ST_KEY_..., 0 }`) are hotkeys too
+  and are in the list.
 
 ## Next
 
-1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: hotkeys and LBX file names
-   first (the most mechanical), then pieces (`_str`), then messages and formats, then the other globals in
-   `MOX_Data.h` / `MOM_Data.h`. Each family's list is handed to the ReMoM sessions as it is finished.
+1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: pieces (`_str`) next, then
+   messages and formats, then the other globals in `MOX_Data.h` / `MOM_Data.h`. Each family's list is handed to the
+   ReMoM sessions as it is finished.
 2. **ReMoM's AGENTS.md string rule is rewritten to this rule**, and the arrays are renamed, by the ReMoM sessions.

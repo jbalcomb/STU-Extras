@@ -1,0 +1,237 @@
+remom_file	address	og_file	module	current_name	text	name	reason
+src/DeMoM.c				MOM_FONT_FILE	FONTS.LBX		not this family: ReMoM glue (src/ReMoM.c, src/DeMoM.c), not in the asm
+src/MAGIC_Strings.c	MGC dseg:2859;MGC dseg:285E;MGC dseg:2863;MGC dseg:286D;MGC dseg:2870;MGC dseg:287A	MAGIC.C	seg001	music_lbx__main	music	music_lbx_file__MGC_seg001	the MUSIC.LBX file name
+src/MAGIC_Strings.c	MGC dseg:28A7	MAGIC.C	seg001	mainscr_lbx_file__MGC_s001	MAINSCRN	mainscrn_lbx_file__MGC_seg001	the MAINSCRN.LBX file name
+src/MAGIC_Strings.c	MGC dseg:28B0	MAGIC.C	seg001	vortex_lbx_file__MGC_s001	VORTEX	vortex_lbx_file__MGC_seg001	the VORTEX.LBX file name
+src/MAGIC_Strings.c	MGC dseg:28B7	MAGIC.C	seg001	wizards_lbx_file__MGC_s001	WIZARDS	wizards_lbx_file__MGC_seg001	the WIZARDS.LBX file name
+src/MAGIC_Strings.c	MGC dseg:28BF	MAGIC.C	seg001	spelldat_lbx_file__MGC_s001	SPELLDAT	spelldat_lbx_file__MGC_seg001	the SPELLDAT.LBX file name
+src/MAGIC_Strings.c	MGC dseg:28D2	MAGIC.C	seg001	terrstat_lbx_file__MGC_s001	TERRSTAT	terrstat_lbx_file__MGC_seg001	the TERRSTAT.LBX file name
+src/MAGIC_Strings.c	MGC dseg:28DB	MAGIC.C	seg001	cnst_HLPENTRY_File	hlpentry	hlpentry_lbx_file__MGC_seg001	the HLPENTRY.LBX file name
+src/MAGIC_Strings.c	MGC dseg:304A;MGC dseg:3050	NEWGAME.C	ovr050	load_lbx_file__ovr050	LOAD.LBX	load_lbx_file__MGC_ovr050	the LOAD.LBX file name
+src/MAGIC_Strings.c	MGC dseg:3090	NEWGAME.C	ovr050	newgame_lbx_file__ovr050	NEWGAME.LBX	newgame_lbx_file__MGC_ovr050	the NEWGAME.LBX file name
+src/MAGIC_Strings.c	MGC dseg:32C3	NEWGAME.C	ovr050	hlpentry_lbx_file__MGC_ovr050	hlpentry.lbx	hlpentry_lbx_file__MGC_ovr050	the HLPENTRY.LBX file name
+src/MAGIC_Strings.c	MGC dseg:3406	MAPGEN.C	ovr051	builddat_lbx_file__MGC_ovr051	BUILDDAT	builddat_lbx_file__MGC_ovr051	the BUILDDAT.LBX file name
+src/MAGIC_Strings.c	MGC dseg:34AF	MAPGEN.C	ovr051	terrtype_lbx_file__MGC_ovr051	TERRTYPE	terrtype_lbx_file__MGC_ovr051	the TERRTYPE.LBX file name
+src/MAGIC_Strings.c	MGC dseg:34B8	MAPGEN.C	ovr051	cityname_lbx_file__MGC_ovr051	CITYNAME	cityname_lbx_file__MGC_ovr051	the CITYNAME.LBX file name
+src/MAGIC_Strings.c	WZD dseg:6EC7;MGC dseg:3878	INTRO.C	ovr058	music_lbx_file__MGC_ovr058	music.lbx	music_lbx_file__MGC_ovr058	the MUSIC.LBX file name
+src/MAGIC_Strings.c	MGC dseg:3882	INTRO.C	ovr058	soundfx_lbx_file__MGC_ovr058	soundfx.lbx	soundfx_lbx_file__MGC_ovr058	the SOUNDFX.LBX file name
+src/MAGIC_Strings.c	MGC dseg:3890	INTRO.C	ovr058	intro_lbx_file__MGC_ovr058	INTRO.LBX	intro_lbx_file__MGC_ovr058	the INTRO.LBX file name
+src/MAGIC_Strings.c	MGC dseg:3C87	SCORE.C	ovr061	halofam_lbx_file__ovr106	HALOFAM	halofam_lbx_file__MGC_ovr061	the HALOFAM.LBX file name
+src/MOX_Strings.c	WZD dseg:28F2	WIZARDS.C	seg001	fonts_lbx_file	FONTS.LBX	fonts_lbx_file__seg001	the FONTS.LBX file name
+src/MOX_Strings.c	WZD dseg:599C	HELP.C	ovr104	hlpentry_lbx_file	hlpentry	hlpentry_lbx_file__ovr104	the HLPENTRY.LBX file name
+src/MOX_Strings.c	WZD dseg:6FE4	NOTIFY.C	ovr149	resource_lbx_file__ovr149	RESOURCE	resource_lbx_file__ovr149	the RESOURCE.LBX file name
+src/MOX_Strings.c	WZD dseg:7122	HLPENTRY.C	ovr159	HELP_lbx_file__ovr159	HELP	help_lbx_file__ovr159	the HELP.LBX file name
+src/MOX_Strings.c	WZD dseg:7127	HLPENTRY.C	ovr159	help_lbx_file__ovr159	help	help_lbx_file_2__ovr159	the HELP.LBX file name
+src/MOX_Strings.c	WZD dseg:73C6	FARLOAD.C	seg010	lbxload_lbx_file_extension	.LBX	lbx_str__seg010	"the "".LBX"" extension, a piece: named for its text"
+src/MOX_Strings.c	WZD dseg:73CB			str_LBX_entry_	.LBX [entry 		not this family: an error message piece: pieces family
+src/MOX_Strings.c	WZD dseg:74B3			str__is_not_an_LBX_file	 is not an LBX file		not this family: an error message: messages family
+src/MOX_Strings.c	WZD dseg:74C7			str__exceeds_number_of_LBX_entries	 exceeds number of LBX entries		not this family: an error message: messages family
+src/MOX_Strings.c	WZD dseg:75C4			str__LBX_to	 LBX to		not this family: an error message piece: messages family
+src/MOX_Strings.c	WZD dseg:7650	EMMLOAD.C	seg013	str_LBX__seg013	.LBX	lbx_str__seg013	"the "".LBX"" extension, a piece: named for its text"
+src/MOX_Strings.c	WZD dseg:76E2	GRAPHICS.C	seg014	DEFAULT_FONT_FILE	FONTS.LBX	fonts_lbx_file__seg014	the FONTS.LBX file name
+src/MOX_Strings.c		SOUND.C	seg038	snddrv_lbx_file__seg038	SNDDRV.LBX	snddrv_lbx_file	the SNDDRV.LBX file name
+src/ReMoM.c				MOM_FONT_FILE	FONTS.LBX		not this family: ReMoM glue (src/ReMoM.c, src/DeMoM.c), not in the asm
+src/WIZARDS_Strings.c	WZD dseg:291E	LOADER.C	ovr052	rsc01_MAIN_LBX	MAIN.LBX	MAIN_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:2927	LOADER.C	ovr052	rsc02_BACKGRND_LBX	BACKGRND.LBX	BACKGRND_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:2934	LOADER.C	ovr052	rsc03_UNITS1_LBX	UNITS1.LBX	UNITS1_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:293F	LOADER.C	ovr052	rsc04_UNITS2_LBX	UNITS2.LBX	UNITS2_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:294A	LOADER.C	ovr052	rsc05_UNITVIEW_LBX	UNITVIEW.LBX	UNITVIEW_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:2957	LOADER.C	ovr052	rsc06_SPECIAL_LBX	SPECIAL.LBX	SPECIAL_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:2963	LOADER.C	ovr052	rsc07_SPECIAL2_LBX	SPECIAL2.LBX	SPECIAL2_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:2970	LOADER.C	ovr052	rsc08_ITEMS_LBX	ITEMS.LBX	ITEMS_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:297A	LOADER.C	ovr052	rsc09_CHRIVER_LBX	CHRIVER.LBX	CHRIVER_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:2986	LOADER.C	ovr052	rsc0A_ITEMISC_LBX	ITEMISC.LBX	ITEMISC_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:2992	LOADER.C	ovr052	rsc0B_CITYSCAP_LBX	CITYSCAP.LBX	CITYSCAP_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:299F	LOADER.C	ovr052	rsc0C_MAPBACK_LBX	MAPBACK.LBX	MAPBACK_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:29AB	LOADER.C	ovr052	rsc0D_CMBMAGIC_LBX	CMBMAGIC.LBX	CMBMAGIC_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:29B8	LOADER.C	ovr052	rsc0E_CMBTCITY_LBX	CMBTCITY.LBX	CMBTCITY_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:29C5	LOADER.C	ovr052	rsc0F_CITYWALL_LBX	CITYWALL.LBX	CITYWALL_LBX	LOADER.C's reserved-EMM list (Load_LBX_Into_Reserved_EMM), the run of file names MoO2 writes as <FILE>_LBX (COLONY.C)
+src/WIZARDS_Strings.c	WZD dseg:29D2	LOADER.C	ovr052	terrain_lbx_file	TERRAIN.LBX	terrain_lbx_file	the TERRAIN.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:29DE;MGC dseg:28D2	LOADER.C	ovr052	terrstat_lbx_file	TERRSTAT	terrstat_lbx_file	the TERRSTAT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:29E7	LOADER.C	ovr052	mapback_lbx_file	MAPBACK	mapback_lbx_file	the MAPBACK.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:29EF	LOADER.C	ovr052	main_lbx_file	MAIN	main_lbx_file	the MAIN.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:29F4	LOADER.C	ovr052	backgrnd_lbx_file	BACKGRND	backgrnd_lbx_file__ovr052	the BACKGRND.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:29FD	LOADER.C	ovr052	soundfx_lbx_file__ovr052	SOUNDFX	soundfx_lbx_file__ovr052	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A05;MGC dseg:28BF	LOADER.C	ovr052	spelldat_lbx_file	SPELLDAT.LBX	spelldat_lbx_file	the SPELLDAT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A12	LOADER.C	ovr052	builddat_lbx_file	BUILDDAT.LBX	builddat_lbx_file	the BUILDDAT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A1F	LOADER.C	ovr052	units1_lbx_file	UNITS1	units1_lbx_file	the UNITS1.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A26	LOADER.C	ovr052	units2_lbx_file	UNITS2	units2_lbx_file	the UNITS2.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A2D	LOADER.C	ovr052	cmbmagic_lbx_file__ovr052	CMBMAGIC	cmbmagic_lbx_file	the CMBMAGIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A36	LOADER.C	ovr052	cmbtcity_lbx_file__ovr052	CMBTCITY	cmbtcity_lbx_file	the CMBTCITY.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A3F	LOADER.C	ovr052	chriver_lbx_file__ovr052	CHRIVER	chriver_lbx_file	the CHRIVER.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A47	LOADER.C	ovr052	citywall_lbx_file__ovr052	CITYWALL	citywall_lbx_file	the CITYWALL.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A50	LOADER.C	ovr052	cityscap_lbx_file	CITYSCAP	cityscap_lbx_file	the CITYSCAP.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A59	LOADER.C	ovr052	unitview_lbx_file	UNITVIEW	unitview_lbx_file	the UNITVIEW.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A62	LOADER.C	ovr052	special_lbx_file	SPECIAL	special_lbx_file	the SPECIAL.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A6A	LOADER.C	ovr052	special2_lbx_file	SPECIAL2	special2_lbx_file	the SPECIAL2.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A73	LOADER.C	ovr052	items_lbx_file	ITEMS	items_lbx_file	the ITEMS.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A79	LOADER.C	ovr052	itemisc_lbx_file	ITEMISC	itemisc_lbx_file	the ITEMISC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2A81	LOADER.C	ovr052	spellbook_small__lbx_file	special2	special2_lbx_file_2	the SPECIAL2.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2C81	CITY.C	ovr054	music_lbx_file__ovr054	MUSIC	music_lbx_file__ovr054	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2C9A	CITY2.C	ovr055	reload_lbx_file__ovr055	RELOAD	reload_lbx_file__ovr055	the RELOAD.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2D08	CITY2.C	ovr055	help_lbx_file__ovr055	HELP	help_lbx_file__ovr055	the HELP.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2D0D	CITY2.C	ovr055	str_listdat_lbx_file__ovr055	LISTDAT	listdat_lbx_file	the LISTDAT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2D72	CITYBLDG.C	ovr056	buildesc_lbx_file	BUILDESC	buildesc_lbx_file	the BUILDESC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:2F86	UNITWIN.C	ovr058	music_lbx_file__ovr058	MUSIC	music_lbx_file__ovr058	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:31F9	COLSUM.C	ovr065	reload_lbx_file__ovr065	RELOAD	reload_lbx_file__ovr065	the RELOAD.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:3200	COLSUM.C	ovr065	armylist_lbx_file__ovr065	ARMYLIST	armylist_lbx_file__ovr065	the ARMYLIST.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:3265	ARMYLIST.C	ovr066	cnst_ARMYLIST_File2	ARMYLIST	armylist_lbx_file__ovr066	the ARMYLIST.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:326E	ARMYLIST.C	ovr066	cnst_PORTRAIT_File	PORTRAIT	portrait_lbx_file__ovr066	the PORTRAIT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:33C4	UNITVIEW.C	ovr072	portrait_lbx_file	PORTRAIT	portrait_lbx_file__ovr072	the PORTRAIT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:358E	MAGICSCR.C	ovr073	magic_lbx_file	MAGIC	magic_lbx_file__ovr073	the MAGIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:3594	MAGICSCR.C	ovr073	lilwiz_lbx_file	LILWIZ	lilwiz_lbx_file__ovr073	the LILWIZ.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:3693	MIRROR.C	ovr074	lilwiz_lbx_file__ovr074	LILWIZ	lilwiz_lbx_file__ovr074	the LILWIZ.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:369A	MIRROR.C	ovr074	magic_lbx_file__ovr074	MAGIC	magic_lbx_file__ovr074	the MAGIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:36C4	ITEMS.C	ovr075	cnst_ARMYLIST_File3	ARMYLIST	armylist_lbx_file__ovr075	the ARMYLIST.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:36CD	ITEMS.C	ovr075	cnst_PORTRAIT_File3	PORTRAIT	portrait_lbx_file__ovr075	the PORTRAIT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:38AC	ADVISORS.C	ovr076	reload_lbx_file__ovr076	RELOAD	reload_lbx_file__ovr076	the RELOAD.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:394C			str_Magic__ovr076	Magic		"not this family: a word (""Magic"") printed, not a file name: messages family"
+src/WIZARDS_Strings.c	WZD dseg:39D6	OUTPOST.C	ovr077	music_lbx_file__ovr077	MUSIC	music_lbx_file__ovr077	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4A8D	EVENTS.C	ovr081	music_lbx_file__ovr081	MUSIC	music_lbx_file__ovr081	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4A93	EVENTS.C	ovr081	events_lbx_file__ovr081	EVENTS	events_lbx_file	the EVENTS.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4A9A	EVENTS.C	ovr081	eventmsg_lbx_file__ovr081	EVENTMSG	eventmsg_lbx_file	the EVENTMSG.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4B6B	LAIR.C	ovr083	music_lbx_file__ovr083	MUSIC	music_lbx_file__ovr083	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4BC0	LAIR.C	ovr083	reload_lbx_file__ovr083	RELOAD	reload_lbx_file__ovr083	the RELOAD.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4BC7	LAIR.C	ovr083	cnst_RESOURCE_File	RESOURCE	resource_lbx_file__ovr083	the RESOURCE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4E99	LAIR.C	ovr084	music_lbx_file__ovr084	MUSIC	music_lbx_file__ovr084	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4E9F	LAIR.C	ovr084	diplomac_lbx_file__ovr084	DIPLOMAC	diplomac_lbx_file__ovr084	the DIPLOMAC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4EA8	LAIR.C	ovr084	moodwiz_lbx_file__ovr084	MOODWIZ	moodwiz_lbx_file__ovr084	the MOODWIZ.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4EB0	LAIR.C	ovr084	backgrnd_lbx_file__ovr084	BACKGRND	backgrnd_lbx_file__ovr084	the BACKGRND.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:4FDE	NPCDIPLO.C	ovr086	diplomsg_lbx_file__ovr86	DIPLOMSG	diplomsg_lbx_file	the DIPLOMSG.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5013	UNITFIG.C	ovr089	str_dot_LBX__ovr089	.LBX	lbx_str__ovr089	"the "".LBX"" extension, a piece: named for its text"
+src/WIZARDS_Strings.c	WZD dseg:50E8	COMBAT.C	ovr090	soundfx_lbx_file__ovr090	SOUNDFX	soundfx_lbx_file__ovr090	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:50F0	COMBAT.C	ovr090	music_lbx_file__ovr090	MUSIC	music_lbx_file__ovr090	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5206	CONQUEST.C	ovr093	wizlab_lbx_file__ovr093	WIZLAB	wizlab_lbx_file__ovr093	the WIZLAB.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5239	CONQUEST.C	ovr093	conquest_lbx_file__ovr093	CONQUEST	conquest_lbx_file	the CONQUEST.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5242	CONQUEST.C	ovr093	music_lbx_file__ovr093	MUSIC	music_lbx_file__ovr093	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:524A	CONQUEST.C	ovr093	soundfx_lbx_file__ovr093	SOUNDFX	soundfx_lbx_file__ovr093	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5252	CONQUEST.C	ovr093	win_lbx_file__ovr093	WIN	win_lbx_file	the WIN.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:52C4	CONQUEST.C	ovr093	lose_lbx_file__ovr093	LOSE	lose_lbx_file	the LOSE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5340	CONQUEST.C	ovr093	vortex_lbx_file__ovr093	VORTEX	vortex_lbx_file	the VORTEX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5347	CONQUEST.C	ovr093	cmbtfx_lbx_file__ovr093	CMBTFX	cmbtfx_lbx_file__ovr093	the CMBTFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:547C			aDesert	Desert		not this family: a word printed: messages family
+src/WIZARDS_Strings.c	WZD dseg:5489			aTundra	Tundra		not this family: a word printed: messages family
+src/WIZARDS_Strings.c	WZD dseg:5743			cnst_VortexMove_2	Magic		not this family: a word printed: messages family
+src/WIZARDS_Strings.c	WZD dseg:5749			cnst_VortexMove_3	Vortex		not this family: a word printed: messages family
+src/WIZARDS_Strings.c	WZD dseg:576C	LVUP.C	ovr102	reload_lbx_file__ovr102	RELOAD	reload_lbx_file__ovr102	the RELOAD.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5773	LVUP.C	ovr102	portrait_lbx_file__ovr102	PORTRAIT	portrait_lbx_file__ovr102	the PORTRAIT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:577C	LVUP.C	ovr102	music_lbx_file__ovr102	MUSIC	music_lbx_file__ovr102	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5852	COMBINFO.C	ovr103	compix_lbx_file__ovr103	COMPIX	compix_lbx_file__ovr103	the COMPIX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5A7E	SCORE2.C	ovr107	halofam_lbx_file__ovr107	HALOFAM	halofam_lbx_file	the HALOFAM.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5A9B			cnst_HoF_String_2	Spells		not this family: a word: messages family
+src/WIZARDS_Strings.c	WZD dseg:5AB8			cnst_HoF_String_6	Wizards		not this family: a word: messages family
+src/WIZARDS_Strings.c	WZD dseg:5AEA	HEROITEM.C	ovr109	str_message__ovr109	message	message_lbx_file__ovr109	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5B00	CMBTSPEL.C	ovr112	hlpentry_lbx_file__ovr112	hlpentry	hlpentry_lbx_file__ovr112	the HLPENTRY.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5B0F	CMBTSPEL.C	ovr112	message_lbx_file__ovr112	message	message_lbx_file__ovr112	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5B17;WZD dseg:5B18	CMBTFIRE.C	ovr113	cmbtfx_lbx_file__ovr113	cmbtfx	cmbtfx_lbx_file__ovr113	the CMBTFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5B40	CMBTFIRE.C	ovr113	message_lbx_file__ovr113__1of2	message	message_lbx_file__ovr113	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5B8F	CMBTFIRE.C	ovr113	message_lbx_file__ovr113__2of2	message.lbx	message_lbx_file_2__ovr113	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5B9B	CMBTFIRE.C	ovr113	soundfx_lbx_file__ovr113	soundfx	soundfx_lbx_file__ovr113	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5C3C	ITEMMAKE.C	ovr115	itempow_lbx_file__ovr115	ITEMPOW	itempow_lbx_file	the ITEMPOW.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5C44	ITEMMAKE.C	ovr115	spellscr_lbx_file__ovr115	SPELLSCR	spellscr_lbx_file__ovr115	the SPELLSCR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5CFE	ITEMMAKE.C	ovr115	message_lbx_file__ovr115	message	message_lbx_file__ovr115	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5D12	ITEMMAKE.C	ovr115	itemdata_lbx_file__ovr115	Itemdata	itemdata_lbx_file	the ITEMDATA.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5D26			cnst_Rsrch_Page2	Spells		not this family: a page title: messages family
+src/WIZARDS_Strings.c	WZD dseg:5D2D			cnst_Special_Cost	Special		not this family: a word printed: messages family
+src/WIZARDS_Strings.c	WZD dseg:5D48	BOOK.C	ovr117	book_lbx_file__ovr117	book	book_lbx_file__ovr117	the BOOK.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5DD8	WIZLAB.C	ovr118	book_lbx_file__ovr118	book	book_lbx_file__ovr118	the BOOK.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5DDD	WIZLAB.C	ovr118	scroll_lbx_file__ovr118__1	scroll	scroll_lbx_file__ovr118	the SCROLL.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E03	WIZLAB.C	ovr118	wizlab_lbx_file__ovr118	Wizlab	wizlab_lbx_file__ovr118	the WIZLAB.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E0A	WIZLAB.C	ovr118	music_lbx_file__ovr118	music	music_lbx_file__ovr118	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E10	WIZLAB.C	ovr118	scroll_lbx_file__ovr118__2	Scroll	scroll_lbx_file_2__ovr118	the SCROLL.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E17	WIZLAB.C	ovr118	specfx_lbx_file__ovr118	SPECFX	specfx_lbx_file__ovr118	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E28	WIZLAB.C	ovr118	spellscr_lbx_file__ovr118	Spellscr	spellscr_lbx_file__ovr118	the SPELLSCR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E51	WIZLAB.C	ovr118	desc_lbx_file__ovr118	Desc	desc_lbx_file	the DESC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E56	WIZLAB.C	ovr118	hlpentry_lbx_file__ovr118	hlpentry	hlpentry_lbx_file__ovr118	the HLPENTRY.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E96	PLAYER.C	ovr121	message_lbx_file	message	message_lbx_file__ovr121	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5E9E	CMBTFIR2.C	ovr122	message_lbx_file__ovr122	message	message_lbx_file__ovr122	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5F74	CMBTEND.C	ovr123	scroll_lbx_file__ovr123	scroll	scroll_lbx_file__ovr123	the SCROLL.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5F7B	CMBTEND.C	ovr123	help_lbx_file__ovr123	help	help_lbx_file__ovr123	the HELP.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:5F86	CMBTEND.C	ovr123	message_lbx_file__ovr123	message	message_lbx_file__ovr123	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6066	CMBTUTIL.C	ovr124	soundfx_lbx_file__ovr124__1of2	soundfx	soundfx_lbx_file__ovr124	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:606E	CMBTUTIL.C	ovr124	newsound_lbx_file__ovr124__1of2	newsound	newsound_lbx_file__ovr124	the NEWSOUND.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6077	CMBTUTIL.C	ovr124	cmbtsnd_lbx_file__ovr124	cmbtsnd	cmbtsnd_lbx_file	the CMBTSND.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:607F	CMBTUTIL.C	ovr124	soundfx_lbx_file__ovr124__2of2	SOUNDFX	soundfx_lbx_file_2__ovr124	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6087	CMBTUTIL.C	ovr124	newsound_lbx_file__ovr124__2of2	NEWSOUND	newsound_lbx_file_2__ovr124	the NEWSOUND.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:60BD	CMBTUTIL.C	ovr124	resource_lbx_file__ovr124	RESOURCE	resource_lbx_file__ovr124	the RESOURCE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:60C6	CMBTUTIL.C	ovr124	compix_lbx_file__ovr124	compix	compix_lbx_file__ovr124	the COMPIX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6100	SETTING.C	ovr125	load_lbx_file__ovr125	LOAD.LBX	load_lbx_file__ovr125	the LOAD.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6275			cnst_SettingsGrp_3	Combat		not this family: a word printed: messages family
+src/WIZARDS_Strings.c	WZD dseg:6284	SETTING.C	ovr125	helpentry_lbx_file__ovr125	hlpentry.lbx	hlpentry_lbx_file__ovr125	the HLPENTRY.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6292	CHANCLR.C	ovr126	scroll_lbx_file__ovr126__1	Scroll	scroll_lbx_file__ovr126	the SCROLL.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:62D7	CHANCLR.C	ovr126	scroll_lbx_file__ovr126__2	scroll	scroll_lbx_file_2__ovr126	the SCROLL.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6504	HIRE.C	ovr127	hire_lbx_file__ovr127	HIRE	hire_lbx_file	the HIRE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6568	HIRE.C	ovr127	names_lbx_file__ovr127	NAMES	names_lbx_file__ovr127	the NAMES.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:65D5			cnst_Hire_Msg_7	Hire		not this family: a button label: messages family
+src/WIZARDS_Strings.c	WZD dseg:65E5	HIRE.C	ovr127	hlpentry_lbx_file__ovr127	hlpentry	hlpentry_lbx_file__ovr127	the HLPENTRY.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:667C	RESEARCH.C	ovr128	spellscr_lbx_file__ovr128	Spellscr	spellscr_lbx_file__ovr128	the SPELLSCR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:66E5	SPELLS.C	ovr129	message_lbx_file__ovr129	message	message_lbx_file__ovr129	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6735	SPELLS.C	ovr129	music_lbx_file__ovr129	music	music_lbx_file__ovr129	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6757	SPELLS.C	ovr129	specfx_lbx_file__ovr129	Specfx	specfx_lbx_file__ovr129	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:675E	SPELLS.C	ovr129	backgrnd__ovr129	BACKGRND	backgrnd_lbx_file__ovr129	the BACKGRND.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:677E	SPELLS2.C	ovr130	soundfx_lbx_file__ovr130	soundfx	soundfx_lbx_file__ovr130	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6786	SPELLS2.C	ovr130	specfx_lbx_file__ovr130	specfx	specfx_lbx_file__ovr130	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:679C	SPELLS2.C	ovr130	message_lbx_file__ovr130	message	message_lbx_file__ovr130	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6844	CMBTSPE2.C	ovr131	specfx_lbx_file__ovr131__1of2	SPECFX	specfx_lbx_file__ovr131	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6860	CMBTSPE2.C	ovr131	message_lbx_file__ovr131	message	message_lbx_file__ovr131	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6868	CMBTSPE2.C	ovr131	specfx_lbx_file__ovr131__2of2	specfx	specfx_lbx_file_2__ovr131	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:68A0	SPELLS3.C	ovr132	message_lbx_file__ovr132	message	message_lbx_file__ovr132	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:68A8	SPELLS3.C	ovr132	names_lbx_file__ovr132	NAMES	names_lbx_file__ovr132	the NAMES.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:68BA	SPELLS3.C	ovr132	soundfx_lbx_file__ovr132	soundfx	soundfx_lbx_file__ovr132	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:696D	CMBTFX.C	ovr133	soundfx_lbx_file__ovr133__1of2	soundfx	soundfx_lbx_file__ovr133	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6975	CMBTFX.C	ovr133	soundfx_lbx_file__ovr133__2of2	SOUNDFX	soundfx_lbx_file_2__ovr133	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:697D	CMBTFX.C	ovr133	monster_lbx_file__ovr133	monster	monster_lbx_file__ovr133	the MONSTER.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6985	CMBTFX.C	ovr133	specfx_lbx_file__ovr133	specfx	specfx_lbx_file__ovr133	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:698C	CMBTFX.C	ovr133	cmbtfx_lbx_file__ovr133	cmbtfx	cmbtfx_lbx_file__ovr133	the CMBTFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6994	SPELLSCR.C	ovr134	hlpentry_lbx_file__ovr134	hlpentry	hlpentry_lbx_file__ovr134	the HLPENTRY.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:69C6	SPELLSCR.C	ovr134	message_lbx_file__ovr134	message	message_lbx_file__ovr134	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:69CE	SPELLSCR.C	ovr134	specfx_lbx_file__ovr134__1of3	Specfx	specfx_lbx_file__ovr134	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:69D5	SPELLSCR.C	ovr134	music_lbx_file__ovr134	MUSIC	music_lbx_file__ovr134	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A0D	SPELLSCR.C	ovr134	cmbtfx_lbx_file__ovr134__1of2	cmbtfx	cmbtfx_lbx_file__ovr134	the CMBTFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A14	SPELLSCR.C	ovr134	specfx_lbx_file__ovr134__2of3	specfx	specfx_lbx_file_2__ovr134	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A1B	SPELLSCR.C	ovr134	specfx_lbx_file__ovr134__3of3	SPECFX	specfx_lbx_file_3__ovr134	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A22	SPELLSCR.C	ovr134	cmbtfx_lbx_file__ovr134__2of2	CMBTFX	cmbtfx_lbx_file_2__ovr134	the CMBTFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A29	SPELLSCR.C	ovr134	soundfx_lbx_file__ovr134__1of2	SOUNDFX	soundfx_lbx_file__ovr134	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A31	SPELLSCR.C	ovr134	newfound_lbx_file__ovr134	NEWSOUND	newsound_lbx_file__ovr134	the NEWSOUND.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A3A	SPELLSCR.C	ovr134	soundfx_lbx_file__ovr134__2of2	soundfx	soundfx_lbx_file_2__ovr134	the SOUNDFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A42	CASTSPEL.C	ovr135	specfx_lbx_file__ovr135	SpEcFx	specfx_lbx_file__ovr135	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6A5E	CASTSPEL.C	ovr135	message_lbx_file__ovr135	message	message_lbx_file__ovr135	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6B6B	CASTPOP.C	ovr136	spellscr_lbx_file__ovr136	SPELLSCR	spellscr_lbx_file__ovr136	the SPELLSCR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6B8A	CASTPOP.C	ovr136	lilwiz_lbx_file__ovr136	Lilwiz	lilwiz_lbx_file__ovr136	the LILWIZ.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6B91	CASTPOP.C	ovr136	magic_lbx_file__ovr136	MAGIC	magic_lbx_file__ovr136	the MAGIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6B97	CASTPOP.C	ovr136	resource_lbx_file__ovr136	RESOURCE	resource_lbx_file__ovr136	the RESOURCE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6C4A	SPECFX.C	ovr137	spellscr_lbx_file__ovr137__1	Spellscr	spellscr_lbx_file__ovr137	the SPELLSCR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6C53	SPECFX.C	ovr137	monster_lbx_file__ovr137	Monster	monster_lbx_file__ovr137	the MONSTER.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6C94	SPECFX.C	ovr137	music_lbx_file__ovr137	Music	music_lbx_file__ovr137	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6C9A	SPECFX.C	ovr137	spellscr_lbx_file__ovr137__2	spellscr	spellscr_lbx_file_2__ovr137	the SPELLSCR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6CC4	SPECFX.C	ovr137	moodwiz_lbx_file__ovr137	moodwiz	moodwiz_lbx_file__ovr137	the MOODWIZ.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6CCC	SPECFX.C	ovr137	backgrnd_lbx_file__ovr137	BACKGRND	backgrnd_lbx_file__ovr137	the BACKGRND.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6CD5	SPECFX.C	ovr137	specfx_lbx_file__ovr137	Specfx	specfx_lbx_file__ovr137	the SPECFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6CDC	SPECFX.C	ovr137	diplomac_lbx_file__ovr137	Diplomac	diplomac_lbx_file__ovr137	the DIPLOMAC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6D10	SPECFX.C	ovr137	spellscr_lbx_file__ovr137__3	SPELLSCR	spellscr_lbx_file_3__ovr137	the SPELLSCR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6D19	SPECFX.C	ovr137	magic_lbx_file__ovr137	MAGIC	magic_lbx_file__ovr137	the MAGIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6D1F	SPECFX.C	ovr137	lilwiz_lbx_file__ovr137	Lilwiz	lilwiz_lbx_file__ovr137	the LILWIZ.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6D26	SPECFX.C	ovr137	hlpentry_lbx_file__ovr137	hlpentry	hlpentry_lbx_file__ovr137	the HLPENTRY.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6DC2	SPECFX.C	ovr137	message_lbx_file__ovr137	message	message_lbx_file__ovr137	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6DCA	SPLMASTR.C	ovr138	spellose_lbx_file__ovr138	spellose	spellose_lbx_file	the SPELLOSE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6DF2	SPLMASTR.C	ovr138	music_lbx_file__ovr138	music	music_lbx_file__ovr138	the MUSIC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6E21	SPLMASTR.C	ovr138	spellscr_lbx_file__ovr138	spellscr	spellscr_lbx_file__ovr138	the SPELLSCR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6E2C	SPLMASTR.C	ovr138	wizlab_lbx_file__ovr138	wizlab	wizlab_lbx_file__ovr138	the WIZLAB.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6E33	SPLMASTR.C	ovr138	splmastr_lbx_file__ovr138	splmastr	splmastr_lbx_file	the SPLMASTR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6E3C	SPLMASTR.C	ovr138	cmbtfx_lbx_file__ovr138	cmbtfx	cmbtfx_lbx_file__ovr138	the CMBTFX.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6E43	SPLMASTR.C	ovr138	monster_lbx_file__ovr138	Monster	monster_lbx_file__ovr138	the MONSTER.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6E4C	CITYCALC.C	ovr140	str_message__ovr140	message	message_lbx_file__ovr140	the MESSAGE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6E9B;WZD dseg:6E9C;WZD dseg:6E9D;WZD dseg:6EBE	TERRTYPE.C	ovr143	terrtype_lbx_file__ovr143	TERRTYPE	terrtype_lbx_file	the TERRTYPE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:6EC7	TERRTYPE.C	ovr143	cityname_lbx_file__ovr143	CITYNAME	cityname_lbx_file	the CITYNAME.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:712C	LOAD.C	ovr160	load_lbx_file__ovr160	LOAD.LBX	load_lbx_file__ovr160	the LOAD.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:717A	LOAD.C	ovr160	hlpentry_lbx_file__ovr160	hlpentry.lbx	hlpentry_lbx_file__ovr160	the HLPENTRY.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:7188	CMBTLOAD.C	ovr163	cmbgrass_lbx_file__ovr163	CMBGRASS	cmbgrass_lbx_file	the CMBGRASS.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:7191	CMBTLOAD.C	ovr163	cmbgrasc_lbx_file__ovr163	CMBGRASC	cmbgrasc_lbx_file	the CMBGRASC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:719A	CMBTLOAD.C	ovr163	cmbdesrt_lbx_file__ovr163	CMBDESRT	cmbdesrt_lbx_file	the CMBDESRT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:71A3	CMBTLOAD.C	ovr163	cmbdesrc_lbx_file__ovr163	CMBDESRC	cmbdesrc_lbx_file	the CMBDESRC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:71AC	CMBTLOAD.C	ovr163	cmbmount_lbx_file__ovr163	CMBMOUNT	cmbmount_lbx_file	the CMBMOUNT.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:71B5	CMBTLOAD.C	ovr163	cmbmounc_lbx_file__ovr163	CMBMOUNC	cmbmounc_lbx_file	the CMBMOUNC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:71BE	CMBTLOAD.C	ovr163	cmbtundr_lbx_file__ovr163	CMBTUNDR	cmbtundr_lbx_file	the CMBTUNDR.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:71C7	CMBTLOAD.C	ovr163	cmbtundc_lbx_file__ovr163	CMBTUNDC	cmbtundc_lbx_file	the CMBTUNDC.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:71D0	CMBTLOAD.C	ovr163	wallrise_lbx_file__ovr163	WALLRISE	wallrise_lbx_file	the WALLRISE.LBX file name
+src/WIZARDS_Strings.c	WZD dseg:71D9	CMBTLOAD.C	ovr163	figure_lbx_file__ovr163	FIGURE	figure_lbx_file	the FIGURE.LBX file name

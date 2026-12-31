@@ -1,0 +1,149 @@
+remom_file	address	og_file	module	current_name	text	name	reason
+MoM/src/MAINSCR.c	WZD dseg:2E16;WZD dseg:2E2A	MAINSCR.C	ovr057	cnst_HOTKEY_Home	{ ST_KEY_LEFTUP, 0 }	left_up_hot_key	moves the active stack up-left (hotkey_idx_LeftUp)
+MoM/src/MAINSCR.c	WZD dseg:2E2C	MAINSCR.C	ovr057	cnst_HOTKEY_Up	{ ST_KEY_UP, 0 }	up_hot_key__ovr057	moves the active stack up
+MoM/src/MAINSCR.c	WZD dseg:2E2E	MAINSCR.C	ovr057	cnst_HOTKEY_PgUp	{ ST_KEY_RIGHTUP, 0 }	right_up_hot_key	moves the active stack up-right
+MoM/src/MAINSCR.c	WZD dseg:2E30	MAINSCR.C	ovr057	cnst_HOTKEY_Left	{ ST_KEY_LEFT, 0 }	left_hot_key	moves the active stack left
+MoM/src/MAINSCR.c	WZD dseg:2E32	MAINSCR.C	ovr057	cnst_HOTKEY_Right	{ ST_KEY_RIGHT, 0 }	right_hot_key	moves the active stack right
+MoM/src/MAINSCR.c	WZD dseg:2E34	MAINSCR.C	ovr057	cnst_HOTKEY_End	{ ST_KEY_LEFTDOWN, 0 }	left_down_hot_key	moves the active stack down-left
+MoM/src/MAINSCR.c	WZD dseg:2E36	MAINSCR.C	ovr057	cnst_HOTKEY_Down	{ ST_KEY_DOWN, 0 }	down_hot_key	moves the active stack down
+MoM/src/MAINSCR.c	WZD dseg:2E38	MAINSCR.C	ovr057	cnst_HOTKEY_PgDn	{ ST_KEY_RIGHTDOWN, 0 }	right_down_hot_key	moves the active stack down-right
+MoM/src/MAINSCR.c	WZD dseg:2E3A	MAINSCR.C	ovr057	cnst_HOTKEY_F10	{ ST_KEY_F10, 0 }	f10_hot_key	F10 (saves to slot 8)
+MoM/src/MAINSCR.c	WZD dseg:2E3C	MAINSCR.C	ovr057	cnst_HOTKEY_F1	{ ST_KEY_F1, 0 }	f1_hot_key	F1 (advisor 0)
+MoM/src/MAINSCR.c	WZD dseg:2E3E	MAINSCR.C	ovr057	cnst_HOTKEY_F2	{ ST_KEY_F2, 0 }	f2_hot_key	F2 (advisor 1)
+MoM/src/MAINSCR.c	WZD dseg:2E40	MAINSCR.C	ovr057	cnst_HOTKEY_F3	{ ST_KEY_F3, 0 }	f3_hot_key	F3 (advisor 2)
+MoM/src/MAINSCR.c	WZD dseg:2E42	MAINSCR.C	ovr057	cnst_HOTKEY_F4	{ ST_KEY_F4, 0 }	f4_hot_key	F4 (advisor 3)
+MoM/src/MAINSCR.c	WZD dseg:2E44	MAINSCR.C	ovr057	cnst_HOTKEY_F5	{ ST_KEY_F5, 0 }	f5_hot_key	F5 (advisor 4)
+MoM/src/MAINSCR.c	WZD dseg:2E46	MAINSCR.C	ovr057	cnst_HOTKEY_F6	{ ST_KEY_F6, 0 }	f6_hot_key	F6 (advisor 5)
+MoM/src/MAINSCR.c	WZD dseg:2E48	MAINSCR.C	ovr057	cnst_HOTKEY_F7	{ ST_KEY_F7, 0 }	f7_hot_key	F7 (advisor 6)
+MoM/src/MAINSCR.c	WZD dseg:2E4A	MAINSCR.C	ovr057	cnst_HOTKEY_F8	{ ST_KEY_F8, 0 }	f8_hot_key	F8 (advisor 7)
+MoM/src/MAINSCR.c	WZD dseg:2E4C	MAINSCR.C	ovr057	cnst_HOTKEY_F9	{ ST_KEY_F9, 0 }	f9_hot_key	F9 (advisor 8)
+src/MAGIC_Strings.c	MGC dseg:28AE	MAGIC.C	seg001	str_hotkey_N__MainMenu	N	new_game_hot_key__MGC_seg001	the New Game item (_new_hotkey)
+src/MAGIC_Strings.c	MGC dseg:28C8	MAGIC.C	seg001	str_hotkey_C__MainMenu	C	continue_hot_key__MGC_seg001	the Continue item (_continue_hotkey)
+src/MAGIC_Strings.c	MGC dseg:28CA	MAGIC.C	seg001	str_hotkey_L__MainMenu	L	load_hot_key__MGC_seg001	the Load Game item (_load_hotkey)
+src/MAGIC_Strings.c	MGC dseg:28CC	MAGIC.C	seg001	str_hotkey_H__MainMenu	H	hall_of_fame_hot_key__MGC_seg001	the Hall of Fame item (_hof_hotkey)
+src/MAGIC_Strings.c	MGC dseg:28CE	MAGIC.C	seg001	str_hotkey_Q__MainMenu	Q	quit_hot_key__MGC_seg001	the Quit item (_quit_hotkey)
+src/MAGIC_Strings.c	MGC dseg:28D0	MAGIC.C	seg001	str_hotkey_ESC__MainMenu	ESC	esc_hot_key__MGC_seg001	ESC
+src/MAGIC_Strings.c	MGC dseg:3059	NEWGAME.C	ovr050	str_ESC__ovr050	ESC	esc_hot_key__MGC_ovr050	ESC: leaves six new-game screens
+src/MAGIC_Strings.c	MGC dseg:305B;MGC dseg:305D;MGC dseg:3062;MGC dseg:3067	NEWGAME.C	ovr050	cnst_HOTKEY_L_2	L	load_hot_key__MGC_ovr050	the load button (_load_button, Mainmenu_Load_Screen)
+src/MAGIC_Strings.c	MGC dseg:388E	INTRO.C	ovr058	str_ESC__MGC_ovr058	ESC	esc_hot_key__MGC_ovr058	ESC: skips the logos (Draw_Logos)
+src/MAGIC_Strings.c	MGC dseg:3C8F	SCORE.C	ovr061	str_hotkey_ESC__ovr106	ESC	esc_hot_key__MGC_ovr061	ESC: leaves the Hall of Fame
+src/MOX_Strings.c	WZD dseg:6FED	NOTIFY.C	ovr149	str_hotkey_Y__ovr149	Y	yes_hot_key__ovr149	the Yes button (Confirmation_Box)
+src/MOX_Strings.c	WZD dseg:6FEF	NOTIFY.C	ovr149	str_hotkey_N__ovr149	N	no_hot_key__ovr149	the No button (Confirmation_Box)
+src/MOX_Strings.c	WZD dseg:6FF1	NOTIFY.C	ovr149	str_hotkey_ESC__ovr149	ESC	esc_hot_key__ovr149	ESC
+src/MOX_Strings.c	WZD dseg:82A2	FIELDS.C	seg036	str_hotkey_up__seg036	\x05	up_arrow_hot_key	the scrolling list up arrow (up_arrow_field)
+src/MOX_Strings.c	WZD dseg:82A4	FIELDS.C	seg036	str_hotkey_down__seg036	\x06	down_arrow_hot_key	the scrolling list down arrow (down_arrow_field)
+src/WIZARDS_Strings.c	WZD dseg:2A8A	CITY.C	ovr054	str_hotkey_X	X	x_hot_key__ovr054	X; the field names only the key (hotkey_x_field_idx)
+src/WIZARDS_Strings.c	WZD dseg:2C50	CITY.C	ovr054	str_hotkey_B	B	buy_hot_key	the Buy button (city_screen_buy_button)
+src/WIZARDS_Strings.c	WZD dseg:2C52	CITY.C	ovr054	str_hotkey_C	C	change_hot_key	the Change button (city_screen_change_button)
+src/WIZARDS_Strings.c	WZD dseg:2C54	CITY.C	ovr054	str_hotkey_O	O	ok_hot_key__ovr054	the OK button (city_screen_ok_button)
+src/WIZARDS_Strings.c	WZD dseg:2C56	CITY.C	ovr054	str_hotkey_ESC	ESC	esc_hot_key__ovr054	ESC
+src/WIZARDS_Strings.c	WZD dseg:2CA1	CITY2.C	ovr055	str_hotkey_ESC__ovr055	ESC	esc_hot_key__ovr055	ESC
+src/WIZARDS_Strings.c	WZD dseg:2CA3	CITY2.C	ovr055	str_hotkey_X__ovr055	X	x_hot_key__ovr055	X (hotkey_X); also printed by a debug PSTRM, the hot key is its job
+src/WIZARDS_Strings.c	WZD dseg:2D15	CITY2.C	ovr055	str_hotkey_M__ovr055	M	more_hot_key	the More field (more_field_idx, Resource_Breakdown_Popup)
+src/WIZARDS_Strings.c	WZD dseg:2D79	CITYBLDG.C	ovr056	cnst_HOTKEY_C__ovr056	C	cancel_hot_key__ovr056	the Cancel button (production_screen_cancel_button)
+src/WIZARDS_Strings.c	WZD dseg:2D7B	CITYBLDG.C	ovr056	cnst_HOTKEY_Esc3	ESC	esc_hot_key__ovr056	ESC
+src/WIZARDS_Strings.c	WZD dseg:2DFB	CITYBLDG.C	ovr056	cnst_HOTKEY_O_2	O	ok_hot_key__ovr056	the OK button (production_screen_ok_button)
+src/WIZARDS_Strings.c	WZD dseg:2E16	MAINSCR.C	ovr057	str_hotkey_X__ovr057	X	x_hot_key__ovr057	X: added and tested, its handler is empty
+src/WIZARDS_Strings.c	WZD dseg:2E18	MAINSCR.C	ovr057	cnst_HOTKEY_S1	!	shift_1_hot_key	! (hotkey_idx_Shift_1)
+src/WIZARDS_Strings.c	WZD dseg:2E1A	MAINSCR.C	ovr057	cnst_HOTKEY_S2	@	shift_2_hot_key	@ (hotkey_idx_Shift_2)
+src/WIZARDS_Strings.c	WZD dseg:2E1C	MAINSCR.C	ovr057	cnst_HOTKEY_S3	#	shift_3_hot_key	# (hotkey_idx_Shift_3)
+src/WIZARDS_Strings.c	WZD dseg:2E1E	MAINSCR.C	ovr057	cnst_HOTKEY_C_2	C	center_hot_key	C: centers the map on the active stack
+src/WIZARDS_Strings.c	WZD dseg:2E20	MAINSCR.C	ovr057	cnst_HOTKEY_T	T	t_hot_key	Alt-T, a debug toggle (hotkey_idx_Alt_T)
+src/WIZARDS_Strings.c	WZD dseg:2E22	MAINSCR.C	ovr057	hotkey_NextTurn	N	next_turn_hot_key	the Next Turn field; also Alt-N, a debug toggle
+src/WIZARDS_Strings.c	WZD dseg:2E24	MAINSCR.C	ovr057	hotkey_PlaneButton	P	plane_hot_key	the Plane button; also Alt-P
+src/WIZARDS_Strings.c	WZD dseg:2E26	MAINSCR.C	ovr057	cnst_HOTKEY_Q	Q	q_hot_key	Q (with U: clears the active stack)
+src/WIZARDS_Strings.c	WZD dseg:2E28	MAINSCR.C	ovr057	cnst_HOTKEY_U	U	u_hot_key__ovr057	U (with Q: clears the active stack)
+src/WIZARDS_Strings.c	WZD dseg:2E4E	MAINSCR.C	ovr057	str_hotkey_K__ovr057	K	k_hot_key	Alt-K, a debug toggle (hotkey_idx_Alt_K)
+src/WIZARDS_Strings.c	WZD dseg:2E50	MAINSCR.C	ovr057	hotkey_ArmiesButton	A	armies_hot_key	the Armies button; also Alt-A
+src/WIZARDS_Strings.c	WZD dseg:2F75	MAINSCR.C	ovr057	str_hotkey_D__ovr057	D	done_hot_key__ovr057	the Done button (_done_button)
+src/WIZARDS_Strings.c	WZD dseg:2F77	MAINSCR.C	ovr057	str_hotkey_W__ovr057	W	wait_hot_key__ovr057	the Wait button (_wait_button)
+src/WIZARDS_Strings.c	WZD dseg:2F79	MAINSCR.C	ovr057	str_hotkey_B__ovr057	B	special_hot_key	the unit special-action button (_special_button)
+src/WIZARDS_Strings.c	WZD dseg:2F75;WZD dseg:2F77;WZD dseg:2F79;WZD dseg:2F7B	MAINSCR.C	ovr057	hotkey_GameButton	G	game_hot_key	the Game button
+src/WIZARDS_Strings.c	WZD dseg:2F7D	MAINSCR.C	ovr057	hotkey_SpellsButton	S	spells_hot_key	the Spells button
+src/WIZARDS_Strings.c	WZD dseg:2F7F	MAINSCR.C	ovr057	hotkey_MagicButton	M	magic_hot_key	the Magic button
+src/WIZARDS_Strings.c	WZD dseg:2F81	MAINSCR.C	ovr057	hotkey_InfoButton	I	info_hot_key__ovr057	the Info button
+src/WIZARDS_Strings.c	WZD dseg:31F1	COLSUM.C	ovr065	str_citylist_O	O	ok_hot_key__ovr065	the OK button (button_citylist_ok)
+src/WIZARDS_Strings.c	WZD dseg:31F3	COLSUM.C	ovr065	str_citylist_ESC	ESC	esc_hot_key__ovr065	ESC
+src/WIZARDS_Strings.c	WZD dseg:31F5	COLSUM.C	ovr065	str_citylist_U	U	u_hot_key__ovr065	U (hotkey_U)
+src/WIZARDS_Strings.c	WZD dseg:31F7	COLSUM.C	ovr065	str_citylist_D	D	d_hot_key__ovr065	D (hotkey_D)
+src/WIZARDS_Strings.c	WZD dseg:3245	ARMYLIST.C	ovr066	cnst_HOTKEY_I_2	I	items_hot_key	the Items button (button_armylist_items)
+src/WIZARDS_Strings.c	WZD dseg:3247	ARMYLIST.C	ovr066	cnst_HOTKEY_O_4	O	ok_hot_key__ovr066	the OK button (button_armylist_ok)
+src/WIZARDS_Strings.c	WZD dseg:3249	ARMYLIST.C	ovr066	cnst_HOTKEY_Esc5	ESC	esc_hot_key__ovr066	ESC
+src/WIZARDS_Strings.c	WZD dseg:324B	ARMYLIST.C	ovr066	cnst_HOTKEY_U_3	U	u_hot_key__ovr066	U (hotkey_u)
+src/WIZARDS_Strings.c	WZD dseg:324D	ARMYLIST.C	ovr066	cnst_HOTKEY_D_3	D	d_hot_key__ovr066	D (hotkey_d)
+src/WIZARDS_Strings.c	WZD dseg:327F	ROADBLD.C	ovr069	str_hotkey_C__ovr069	C	cancel_hot_key__ovr069	the Cancel button
+src/WIZARDS_Strings.c	WZD dseg:3281	ROADBLD.C	ovr069	str_hotkey_O__ovr069	O	ok_hot_key__ovr069	the OK button
+src/WIZARDS_Strings.c	WZD dseg:3315	SPELLTGT.C	ovr070	str_hotkey_C__ovr070	C	cancel_hot_key__ovr070	the Cancel button (_osc_cancel_button_field)
+src/WIZARDS_Strings.c	WZD dseg:33D0	UNITVIEW.C	ovr072	cnst_HOTKEY_O_6	O	ok_hot_key__ovr072	the OK button (unitview_ok_button)
+src/WIZARDS_Strings.c	WZD dseg:33DA	UNITVIEW.C	ovr072	cnst_HOTKEY_D_4	D	d_hot_key__ovr072	D: both the Dismiss button and the specials down arrow, so the key
+src/WIZARDS_Strings.c	WZD dseg:33DC	UNITVIEW.C	ovr072	cnst_HOTKEY_Esc6	ESC	esc_hot_key__ovr072	ESC
+src/WIZARDS_Strings.c	WZD dseg:33DE	UNITVIEW.C	ovr072	cnst_HOTKEY_X_4	X	x_hot_key__ovr072	X: added, its handler is empty (OGBUG)
+src/WIZARDS_Strings.c	WZD dseg:347B	UNITVIEW.C	ovr072	cnst_HOTKEY_U__UnitStat	U	up_hot_key__ovr072	the specials up arrow (unitview_up_button)
+src/WIZARDS_Strings.c	WZD dseg:3480	MAGICSCR.C	ovr073	str_RVL	RVL	rvl_hot_key	a typed key sequence (Add_Multi_Hot_Key_Field), named for its text as MoO2 names its own (jim_hot_key, ken_hot_key)
+src/WIZARDS_Strings.c	WZD dseg:3484	MAGICSCR.C	ovr073	str_PWR	PWR	pwr_hot_key	a typed key sequence, named for its text
+src/WIZARDS_Strings.c	WZD dseg:3486	MAGICSCR.C	ovr073	cnst_HOTKEY_R_ovr073	R	research_hot_key	the research staff (research_stave_pct_pos); the original passes pwr_hot_key + 2
+src/WIZARDS_Strings.c	WZD dseg:3488	MAGICSCR.C	ovr073	str_DESTIN	DESTIN	destin_hot_key	a typed key sequence, named for its text
+src/WIZARDS_Strings.c	WZD dseg:348F	MAGICSCR.C	ovr073	cnst_HOTKEY_X_5	X	x_hot_key__ovr073	X (hotkey_x)
+src/WIZARDS_Strings.c	WZD dseg:3491	MAGICSCR.C	ovr073	cnst_HOTKEY_Esc7	ESC	esc_hot_key__ovr073	ESC
+src/WIZARDS_Strings.c	WZD dseg:3586	MAGICSCR.C	ovr073	cnst_HOTKEY_M_3	M	mana_hot_key	the mana staff (mana_stave_pct_pos)
+src/WIZARDS_Strings.c	WZD dseg:3588	MAGICSCR.C	ovr073	cnst_HOTKEY_S_2	S	skill_hot_key	the skill staff (skill_stave_pct_pos)
+src/WIZARDS_Strings.c	WZD dseg:358A	MAGICSCR.C	ovr073	cnst_HOTKEY_O_7	O	ok_hot_key__ovr073	the OK buttons of the Magic screen and the Alchemy popup
+src/WIZARDS_Strings.c	WZD dseg:358C	MAGICSCR.C	ovr073	cnst_HOTKEY_A_2	A	alchemy_hot_key__ovr073	the Alchemy button and the Alchemy popup slider
+src/WIZARDS_Strings.c	WZD dseg:3592	MAGICSCR.C	ovr073	cnst_HOTKEY_C_5	C	cancel_hot_key__ovr073	the Alchemy popup Cancel button
+src/WIZARDS_Strings.c	WZD dseg:35A1	MAGICSCR.C	ovr073	cnst_HOTKEY_SPACE	SPACE	arrow_hot_key	the Alchemy popup arrow button (m_alchemy_arrow_button_field)
+src/WIZARDS_Strings.c	WZD dseg:363A;WZD dseg:3644	MIRROR.C	ovr074	str_hotkey_ESC__ovr074	ESC	esc_hot_key__ovr074	ESC
+src/WIZARDS_Strings.c	WZD dseg:36A0	ITEMS.C	ovr075	cnst_HOTKEY_Esc9	ESC	esc_hot_key__ovr075	ESC
+src/WIZARDS_Strings.c	WZD dseg:378E	ITEMS.C	ovr075	cnst_HOTKEY_A_3	A	alchemy_hot_key__ovr075	the Alchemy button (m_item_screen_alchemy_button_field)
+src/WIZARDS_Strings.c	WZD dseg:3790	ITEMS.C	ovr075	cnst_HOTKEY_O_8	O	ok_hot_key__ovr075	the OK button
+src/WIZARDS_Strings.c	WZD dseg:38B3	ADVISORS.C	ovr076	str_hotkey_esc__ovr076	ESC	esc_hot_key__ovr076	ESC
+src/WIZARDS_Strings.c	WZD dseg:3961	ADVISORS.C	ovr076	str_hotkey_N__ovr076	N	next_hot_key	the Next field (hotkey_next, Cartographer_Screen)
+src/WIZARDS_Strings.c	WZD dseg:3963	ADVISORS.C	ovr076	str_hotkey_C__ovr076	C	close_hot_key	the Close field (hotkey_close, Cartographer_Screen)
+src/WIZARDS_Strings.c	WZD dseg:39FB	OUTPOST.C	ovr077	str_ESC__ovr077	ESC	esc_hot_key__ovr077	ESC
+src/WIZARDS_Strings.c	WZD dseg:49E6	UNITLIST.C	ovr079	str_hotkey_X__ovr079	X	x_hot_key__ovr079	X (hotkey_X)
+src/WIZARDS_Strings.c	WZD dseg:4A0A	UNITLIST.C	ovr079	str_hotkey_ESC__ovr079	ESC	esc_hot_key__ovr079	ESC
+src/WIZARDS_Strings.c	WZD dseg:4AB2	ITEMPOP.C	ovr082	str_hotkey_ESC__ovr082	ESC	esc_hot_key__ovr082	ESC
+src/WIZARDS_Strings.c	WZD dseg:4C3D	LAIR.C	ovr083	cnst_HOTKEY_Y_2	Y	yes_hot_key__ovr083	the Yes button (Lair_Confirm_Popup)
+src/WIZARDS_Strings.c	WZD dseg:4C3F	LAIR.C	ovr083	cnst_HOTKEY_N_3	N	no_hot_key__ovr083	the No button
+src/WIZARDS_Strings.c	WZD dseg:4C41	LAIR.C	ovr083	cnst_HOTKEY_EscE	ESC	esc_hot_key__ovr083	ESC
+src/WIZARDS_Strings.c	WZD dseg:50F6	COMBAT.C	ovr090	str_hotkey_ESC__ovr090	ESC	esc_hot_key__ovr090	ESC
+src/WIZARDS_Strings.c	WZD dseg:50F8	COMBAT.C	ovr090	cnst_HOTKEY_S_3	S	spell_hot_key	the Spell button
+src/WIZARDS_Strings.c	WZD dseg:50FA	COMBAT.C	ovr090	cnst_HOTKEY_W_2	W	wait_hot_key__ovr090	the Wait button
+src/WIZARDS_Strings.c	WZD dseg:50FC	COMBAT.C	ovr090	cnst_HOTKEY_D_5	D	done_hot_key__ovr090	the Done button
+src/WIZARDS_Strings.c	WZD dseg:50FE	COMBAT.C	ovr090	cnst_HOTKEY_U_5	U	info_hot_key__ovr090	the Info button (U)
+src/WIZARDS_Strings.c	WZD dseg:5100	COMBAT.C	ovr090	cnst_HOTKEY_A_4	A	auto_hot_key	the Auto button
+src/WIZARDS_Strings.c	WZD dseg:5102	COMBAT.C	ovr090	cnst_HOTKEY_F	F	flee_hot_key	the Flee button
+src/WIZARDS_Strings.c	WZD dseg:5104	COMBAT.C	ovr090	cnst_HOTKEY_SPACE_4	SPACE	space_hot_key	SPACE (space_hotkey_field)
+src/WIZARDS_Strings.c	WZD dseg:5248	CONQUEST.C	ovr093	str_hotkey_ESC__ovr093	ESC	esc_hot_key__ovr093	ESC
+src/WIZARDS_Strings.c	WZD dseg:534E	SURVEYOR.C	ovr094	str_hotkey_ESC__ovr094	ESC	esc_hot_key__ovr094	ESC
+src/WIZARDS_Strings.c	WZD dseg:5350	SURVEYOR.C	ovr094	str_hotkey_C__ovr094	C	cancel_hot_key__ovr094	the Cancel button
+src/WIZARDS_Strings.c	WZD dseg:5782	LVUP.C	ovr102	str_hotkey_ESC__ovr102	ESC	esc_hot_key__ovr102	ESC
+src/WIZARDS_Strings.c	WZD dseg:5859	COMBINFO.C	ovr103	cnst_HOTKEY_Esc13	ESC	esc_hot_key__ovr103	ESC
+src/WIZARDS_Strings.c	WZD dseg:5A86	SCORE2.C	ovr107	str_hotkey_ESC__ovr107	ESC	esc_hot_key__ovr107	ESC
+src/WIZARDS_Strings.c	WZD dseg:5B09	CMBTSPEL.C	ovr112	str_hotkey_F__ovr112	F	f_hot_key__ovr112	F (hotkey_f)
+src/WIZARDS_Strings.c	WZD dseg:5B0B	CMBTSPEL.C	ovr112	str_hotkey_B__ovr112	B	b_hot_key__ovr112	B (hotkey_b)
+src/WIZARDS_Strings.c	WZD dseg:5B0D	CMBTSPEL.C	ovr112	str_hotkey_ESC__ovr112	ESC	esc_hot_key__ovr112	ESC
+src/WIZARDS_Strings.c	WZD dseg:5B1F	CMBTFIRE.C	ovr113	str_hotkey_ESC__ovr113	ESC	esc_hot_key__ovr113	ESC, on the Cancel button
+src/WIZARDS_Strings.c	WZD dseg:5CFC	ITEMMAKE.C	ovr115	cnst_HOTKEY_Esc18	ESC	esc_hot_key__ovr115	ESC, on the cost window OK button
+src/WIZARDS_Strings.c	WZD dseg:5D0E	ITEMMAKE.C	ovr115	cnst_HOTKEY_F_3	F	forward_hot_key	the page-forward field (forward_field)
+src/WIZARDS_Strings.c	WZD dseg:5D10	ITEMMAKE.C	ovr115	cnst_HOTKEY_B_4	B	backward_hot_key	the page-back field (backward_field)
+src/WIZARDS_Strings.c	WZD dseg:5E5F	WIZLAB.C	ovr118	str_hotkey_ESC__ovr118	ESC	esc_hot_key__ovr118	ESC
+src/WIZARDS_Strings.c	WZD dseg:5F80	CMBTEND.C	ovr123	cnst_HOTKEY_R	r	r_hot_key	r; with R, the same test (hotkey_r1_index)
+src/WIZARDS_Strings.c	WZD dseg:5F82	CMBTEND.C	ovr123	cnst_HOTKEY_R_2	R	r_hot_key_2	R; with r, the same test (hotkey_r2_index)
+src/WIZARDS_Strings.c	WZD dseg:5F84	CMBTEND.C	ovr123	cnst_HOTKEY_Esc1A	ESC	esc_hot_key__ovr123	ESC
+src/WIZARDS_Strings.c	WZD dseg:60CD	CMBTUTIL.C	ovr124	str_hotkey_N__ovr124	N	no_hot_key__ovr124	the No button (Raze_City_Popup)
+src/WIZARDS_Strings.c	WZD dseg:60CF	CMBTUTIL.C	ovr124	str_hotkey_R__ovr124	R	raze_hot_key	the Raze button
+src/WIZARDS_Strings.c	WZD dseg:60D1	CMBTUTIL.C	ovr124	str_hotkey_ESC__ovr124	ESC	esc_hot_key__ovr124	ESC
+src/WIZARDS_Strings.c	WZD dseg:6116	SETTING.C	ovr125	str_hotkey_ESC__ovr125	ESC	esc_hot_key__ovr125	ESC
+src/WIZARDS_Strings.c	WZD dseg:6118	SETTING.C	ovr125	str_hotkey_O__ovr125	O	ok_hot_key__ovr125	the OK field (loadsave_ok_button)
+src/WIZARDS_Strings.c	WZD dseg:62DE	CHANCLR.C	ovr126	str_hotkey_U__ovr126	U	u_hot_key__ovr126	U (hotkey_U)
+src/WIZARDS_Strings.c	WZD dseg:62E0	CHANCLR.C	ovr126	str_hotkey_D__ovr126	D	d_hot_key__ovr126	D (hotkey_D)
+src/WIZARDS_Strings.c	WZD dseg:62E2	CHANCLR.C	ovr126	str_hotkey_ESC__ovr126	ESC	esc_hot_key__ovr126	ESC
+src/WIZARDS_Strings.c	WZD dseg:65E1	HIRE.C	ovr127	str_hotkey_H__ovr127	H	hire_hot_key	the Hire button
+src/WIZARDS_Strings.c	WZD dseg:65E3	HIRE.C	ovr127	str_hotkey_A__ovr127	A	accept_hot_key	the Accept button
+src/WIZARDS_Strings.c	WZD dseg:699D	SPELLSCR.C	ovr134	hotkey_F__ovr134	F	f_hot_key__ovr134	F (hotkey_f)
+src/WIZARDS_Strings.c	WZD dseg:699F	SPELLSCR.C	ovr134	hotkey_b__ovr134	B	b_hot_key__ovr134	B (hotkey_b)
+src/WIZARDS_Strings.c	WZD dseg:69C4	SPELLSCR.C	ovr134	hotkey_ESC__ovr134	ESC	esc_hot_key__ovr134	ESC
+src/WIZARDS_Strings.c	WZD dseg:6B88	CASTPOP.C	ovr136	str_hotkey_O__ovr136	O	ok_hot_key__ovr136	the OK button
+src/WIZARDS_Strings.c	WZD dseg:6DC0	SPECFX.C	ovr137	str_hotkey_ESC__ovr137	ESC	esc_hot_key__ovr137	ESC, on the Cancel button
+src/WIZARDS_Strings.c	WZD dseg:6E2A	SPLMASTR.C	ovr138	str_hotkey_ESC__ovr138	ESC	esc_hot_key__ovr138	ESC
+src/WIZARDS_Strings.c	WZD dseg:713F	LOAD.C	ovr160	cnst_HOTKEY_Esc22	ESC	esc_hot_key__ovr160	ESC
