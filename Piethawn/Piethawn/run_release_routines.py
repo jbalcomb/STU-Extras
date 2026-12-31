@@ -76,6 +76,7 @@ READ_LAST = ("cmk-11.SimTex_Styles-names.tsv", "cmk-12.SimTex_Styles-names.tsv",
              "ctx-16.SimTex_Styles-names.tsv")
 # answers with no release-routine rows (address ranges of reference routines): not read
 NOT_READ = ("ovr-01.SimTex_Styles-names.tsv",)   # the OVERLAY.LIB copies: no change; MoO1's two gaps, now routines
+SL_PAIR = re.compile(r"same pair with (STARLORD|VORTEX) ([0-9A-F]{6})\b")
 ENTRY = re.compile(r"the key belongs on the real entry ([0-9A-F]{6,8})")
 PAIR_MOVES = T3 / "pair-moves.review.tsv"           # release-map rows SimTex_Styles' pair review withdrew
 PSYQ = HERE / "in" / "library-names" / "IDA55_CMK.WIZARDS.psyq-names.tsv"
@@ -106,6 +107,7 @@ PSYQ_RESULTS = HERE / "out" / "civizard-psyq" / "results.tsv"
 ROUTINE_COLS = ["routine", "game", "exe", "release", "addr", "end", "segment", "kind", "note"]
 DAY = "2026-12-27"   # the date of SimTex_Styles' answers
 DAY_PATCH = "2026-12-28"   # the date of its answers on the community patches (rel-04)
+DAY_SL18 = "2026-12-31"    # the date of its sl-18 / rel-17 answers
 
 
 def read(path: Path):
@@ -257,6 +259,39 @@ def patch_fix_moves(rows, place, log):
     return out
 
 
+def sl_same_pairs(rows, log):
+    """Star Lords answers "accept: same pair with STARLORD <addr> <name>" (sl-18, SimTex_Styles 2026-12-31): the
+    copy in the other EXE is one routine with that row. A named row: the copy takes the same name (one name in one
+    game is one routine; the oldest-first rule puts it on STARLORD, the copy joins by a same pair). A row placed on a
+    MoO1 routine: a placement of the copy on that routine (a second copy in another EXE). A held row: the copy is
+    held too, joined to it by a same pair. Returns the rows, the placements and the pairs (copy row, other row)."""
+    by = {(r["release"], r["exe"], r["address"].upper()): r for r in rows}
+    sl_rel = {(r["exe"], r["addr"].upper()): r["routine"] for r in read(LEDGER / "releases.tsv")
+              if r["release"] == "IDA55_SL" and r["how"] not in OWN_HOW}
+    out, place, held = [], {}, []
+    for r in rows:
+        m = SL_PAIR.match(r["reason"]) if r["release"] == "IDA55_SL" and r["decision"] == "accept" else None
+        if not m:
+            out.append(r)
+            continue
+        o = by.get(("IDA55_SL", m.group(1), m.group(2)))
+        if o is not None and o["decision"] == "name":
+            out.append({**r, "decision": "name", "name": o["name"]})
+        elif o is not None and o["decision"] == "hold":
+            out.append({**r, "decision": "hold"})
+            held.append((r, o))
+        elif (m.group(1), m.group(2)) in sl_rel:
+            k = sl_rel[(m.group(1), m.group(2))]
+            place[(r["release"], r["exe"], r["address"].upper())] = {
+                "release": r["release"], "exe": r["exe"], "address": r["address"], "routine": k, "target": r["name"],
+                "decision": "accept", "similarity": "", "note": f"SimTex_Styles sl-18: {r['reason']}"}
+            out.append({**r, "decision": "hold", "reason": "placement: " + r["reason"]})
+        else:
+            log.append(f"sl same pair with no answer row or placement: {r['exe']} {r['address']} {r['reason']}")
+            out.append(r)
+    return out, place, held
+
+
 def main() -> int:
     rows = {}
     # name order is batch order within a set; across sets, READ_LAST holds batches that answer rows a later-sorting
@@ -270,6 +305,7 @@ def main() -> int:
     log = []
     review_tier1 = []
     rows, patch_place, copy_of = patch_rows(rows, log)
+    rows, sl_place, sl_pairs = sl_same_pairs(rows, log)
     rank = lambda r: (RELEASES_IN_ORDER.index(r["release"]), r["exe"] != "STARLORD", r["exe"], int(r["address"], 16))
 
     routines, copies, pairs, tier3 = [], [], [], []
@@ -342,7 +378,7 @@ def main() -> int:
 
     # library and holds: a routine with no name; placement holds wait for placements.review.tsv
     place = {(p["release"], p["exe"], p["address"].upper()): p for p in read(PLACEMENTS)}
-    for k, p in patch_place.items():
+    for k, p in list(patch_place.items()) + list(sl_place.items()):
         place.setdefault(k, p)
     PLACE = re.compile(r"placement|place as its counterpart|a placement|demo copy of|compare before naming")
     NOT_PLACE = re.compile(r"not a placement|placement only if|placement or a new name is still open")  # as place.py
@@ -362,6 +398,14 @@ def main() -> int:
                 log.append(f"placement hold not yet reviewed: {' '.join(k3)}")
                 continue
             new_routine(r, kind_of(r), "tier-3 review: held")
+
+    # Star Lords copies held with the row they copy: joined by a same pair (sl-18)
+    for r, o in sl_pairs:
+        ka = f"MOO1.{o['exe']}@IDA55_SL.{int(o['address'], 16):06X}"
+        kb = f"MOO1.{r['exe']}@IDA55_SL.{int(r['address'], 16):06X}"
+        a, b = (ka, kb) if o["exe"] == "STARLORD" else (kb, ka)
+        pairs.append({"a": a, "b": b, "kind": "same", "status": "accepted", "source": "tier-3 review",
+                      "evidence": f"SimTex_Styles sl-18: {r['reason']}", "reviewer": "SimTex_Styles", "date": DAY_SL18})
 
     # placements accepted: releases rows on the reference routine
     have = defaultdict(set)                        # release -> routines with a row there

@@ -1304,9 +1304,11 @@ MOO1.STARLORD@IDA55_SL.00FE35	Capture_Colony_Techs	3	SimTex_Styles	new owner of 
 MOO1.STARLORD@IDA55_SL.010C0C	Set_Ship_Pictures	3	SimTex_Styles	copies 35 words into the ship design picture table BE62 (filled from SHIPS.LBX by Load_Pictures); code read, likely	2026-12-27
 MOO1.STARLORD@IDA55_SL.012043	Design_Weapon_Slot_Is_Empty	3	SimTex_Styles	predicate on the current design weapon slot; MoO1 Weapon_Slot_Is_Empty taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.0120C1	Change_Design_Maneuver	3	SimTex_Styles	steps the design speed/maneuver rating down or up within the engine limit	2026-12-27
+MOO1.STARLORD@IDA55_SL.012255	Get_Design_Weapon_Count	3	SimTex_Styles	returns the current design slot weapon count (dseg 9B8Ah), the table Change_Design_Weapon_Count changes (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.012273	Change_Design_Weapon_Count	3	SimTex_Styles	steps a weapon slot count 0-99, undoing a step that does not fit	2026-12-27
 MOO1.STARLORD@IDA55_SL.01280F	Clear_Design_First_Weapon	3	SimTex_Styles	clears the first weapon slot type; MoO1 Clear_First_Weapon_Slot taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.01414B	Change_Design_Engine	3	SimTex_Styles	cycles to the previous/next known engine that fits	2026-12-27
+MOO1.STARLORD@IDA55_SL.01499D	Print_Tenths_Right	3	SimTex_Styles	"value/10 ""."" value%10 printed with Print_Right; the drawing twin of Get_Tenths_String, named as Print_Integer_Right (code read)"	2026-12-27
 MOO1.STARLORD@IDA55_SL.016078	Max_Of_Two	3	SimTex_Styles	larger of two ints; SimTex-compiled frame (not MS C RTL); MoO1 Max taken, Max_Of_Three family	2026-12-27
 MOO1.STARLORD@IDA55_SL.0165B1	Set_Design_Hull_Size	3	SimTex_Styles	sets the current design hull index	2026-12-27
 MOO1.STARLORD@IDA55_SL.0165C6	Clear_Current_Design	3	SimTex_Styles	resets the working design to defaults; MoO1 Clear_Design taken	2026-12-27
@@ -1314,7 +1316,10 @@ MOO1.STARLORD@IDA55_SL.016784	Draw_Thick_Horizontal_Line	3	SimTex_Styles	three L
 MOO1.STARLORD@IDA55_SL.0167E8	Draw_Stat_Bar	3	SimTex_Styles	3-pixel bar of a given length for the race statistics chart	2026-12-27
 MOO1.STARLORD@IDA55_SL.01689A	Absolute_Value	3	SimTex_Styles	integer abs in seg 1010 beside Random/Copy_Structure; SimTex frame code, not the MS C RTL abs	2026-12-27
 MOO1.STARLORD@IDA55_SL.0168C3	Print_Integer_Right	3	SimTex_Styles	itoa then Print_Right (043C58); MoO2 Print_Integer_Right	2026-12-27
+MOO1.STARLORD@IDA55_SL.0168F7	Clear_And_Print_Integer	3	SimTex_Styles	clears a 25x10 box with Fill then prints an int at x,y (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.01695B	Clear_And_Print_Long	3	SimTex_Styles	the long twin of Clear_And_Print_Integer (40x10 box, ltoa) (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0169C2	Draw_Please_Wait_Box	3	SimTex_Styles	bevelled box with "Please Wait..."	2026-12-27
+MOO1.STARLORD@IDA55_SL.016B20	Load_Tech_Description2	3	SimTex_Styles	the stack-buffer form of Load_Tech_Description (same Load_Research_Text call, result dropped); 2 as in Player_Has_Tech2 (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.016B53	Get_Race_Name_Singular	3	SimTex_Styles	race name with the last letter cut for "<race> Ambassador"	2026-12-27
 MOO1.STARLORD@IDA55_SL.016BAB	Level_From_Points	3	SimTex_Styles	level from accumulated points, each level 100+10n, capped; beside Find_Level_Bracket	2026-12-27
 MOO1.STARLORD@IDA55_SL.016D74	Coord_Movement	3	SimTex_Styles	moves a point toward a target by at most one step; MoO2 Coord_Movement	2026-12-27
@@ -1327,6 +1332,7 @@ MOO1.STARLORD@IDA55_SL.0184E2	Add_Tech_To_List	3	SimTex_Styles	adds a value to a
 MOO1.STARLORD@IDA55_SL.018650	List_Has_Tech	3	SimTex_Styles	byte-list membership test for known techs; MoO1 Tech_Is_In_List taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.01869A	Pick_Random_Tech_Not_In_List	3	SimTex_Styles	random entry of one byte list absent from another, -1 if none	2026-12-27
 MOO1.STARLORD@IDA55_SL.018769	Draw_Spending_Ratios_Header	3	SimTex_Styles	"SPENDING RATIOS" with PLANETARY, MAINTENANCE, RELATIONS labels	2026-12-27
+MOO1.STARLORD@IDA55_SL.018840	Print_Missile_Sabotage_Failed	3	SimTex_Styles	"prints the five-line ""An unknown spy attempted to destroy your missile bases, but failed."" report (code read)"	2026-12-27
 MOO1.STARLORD@IDA55_SL.0188B3	Draw_Research_Field_Labels	3	SimTex_Styles	six research field descriptions plus their click fields	2026-12-27
 MOO1.STARLORD@IDA55_SL.0189E0	Exit_To_Vortex	3	SimTex_Styles	shuts down and runs VORTEX.EXE (the menu program); MoO1 Run_Game_Program taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.0193C0	Step_Tech_Selection	3	SimTex_Styles	steps the tech list selection with wrap, skipping entries without a page	2026-12-27
@@ -1335,6 +1341,8 @@ MOO1.STARLORD@IDA55_SL.019584	Init_Drivers_And_Settings	3	SimTex_Styles	loads ST
 MOO1.STARLORD@IDA55_SL.01960E	Load_Sound_Effects	3	SimTex_Styles	SOUND.LBX entries 0-0x19 into sound handles	2026-12-27
 MOO1.STARLORD@IDA55_SL.019718	Play_Error_Sound	3	SimTex_Styles	SOUND.LBX 12h; plays in place of Play_Click_Sound when a choice is refused (main, both sites) and on the Design_Screen button that leaves without the click; Click/Cancel/Warning taken; code read MoO2_Debug 2026-12-29	2026-12-27
 MOO1.STARLORD@IDA55_SL.0198E6	Adjust_Sliders2	3	SimTex_Styles	byte-identical second copy of placed Adjust_Sliders (cseg04:2C55)	2026-12-27
+MOO1.STARLORD@IDA55_SL.019AD1	Player_Has_Series_Tech	3	SimTex_Styles	Player_Has_Tech(field 0) when tech is in the start/step/max series, the series test of Best_Series_Tech2 (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.019B1D	Player_Has_Tech3	3	SimTex_Styles	Player_Has_Tech(field 0) when tech == wanted; the shape of Player_Has_Tech2, numbered as the game numbers its variants (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.019EE8	Draw_Bevelled_Box	3	SimTex_Styles	box with light/dark edges and optional fill; MoO1 Shaded_Box taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.01A02B	Load_Tech_Description	3	SimTex_Styles	reads the selected tech text via Load_Research_Text; MoO1 Get_Tech_Description taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.01ABAC	Draw_Sabotage_Victim_Choice	3	SimTex_Styles	"CHOOSE THE VICTIM RACE" dialog with two race buttons; Draw_Framed_Races sibling	2026-12-27
@@ -1354,6 +1362,7 @@ MOO1.STARLORD@IDA55_SL.01D3F2	N_Defensive_Spies	3	SimTex_Styles	spy count from t
 MOO1.STARLORD@IDA55_SL.01DA97	Do_Load_Game_Popup	3	SimTex_Styles	"Load saved game" dialog over six slots; MoO2 Do_Load_Game_Popup, pair of placed Do_Save_Game_Popup	2026-12-27
 MOO1.STARLORD@IDA55_SL.01E843	Restart_Game_Program	3	SimTex_Styles	saves GAME.TMP and re-runs STARLORD.EXE with an argument	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EBB0	Init_Sound_Driver	3	SimTex_Styles	picks the music driver (AdLib detect), stores enabled flag, sets volume 60	2026-12-27
+MOO1.STARLORD@IDA55_SL.01EC0F	Set_Sound_Driver	3	SimTex_Styles	sets the sound driver word (and Ad Lib port 388h for driver 2) and the music mode without testing the card; Init_Sound_Driver is the testing form (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EC50	Load_Sound_Entry	3	SimTex_Styles	LBX load of sound entry index*2+driver-1 into new memory (047CB0)	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EC90	Reload_Sound_Entry	3	SimTex_Styles	same entry into an existing allocation (047EE6 reload)	2026-12-27
 MOO1.STARLORD@IDA55_SL.01ECE7	Reload_Next_Sound_Entry	3	SimTex_Styles	same entry into the space after an allocation (048182 sub-allocation)	2026-12-27
@@ -1414,6 +1423,7 @@ MOO1.STARLORD@IDA55_SL.0207C0	Stop_All_Adlib_Voices	3	SimTex_Styles	volume 0 and
 MOO1.STARLORD@IDA55_SL.0207FE	Play_Adlib_Sound_Effect	3	SimTex_Styles	rhythm mode, two operators and volume per effect voice, timer playback; called by Play_Sound	2026-12-27
 MOO1.STARLORD@IDA55_SL.0209C5	Play_Adlib_Voice_Notes	3	SimTex_Styles	notes on voices 0-3 (-1 skip, 0 off, retrigger)	2026-12-27
 MOO1.STARLORD@IDA55_SL.020B10	Update_AI_Objectives	3	SimTex_Styles	every 10 turns may change an AI race objective and personality vs the human	2026-12-27
+MOO1.STARLORD@IDA55_SL.021006	Keep_Lowest_Ratio	3	SimTex_Styles	a*100/b (1000 when b is 0) kept with its id when below *best (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.021066	Randomize_AI_Tuning	3	SimTex_Styles	each turn in Next_Turn re-rolls four AI tuning words (Random 35/25/12/40); only [3C28], field 1Ch of AI type 1 in the 7 x 1Eh table at DS:3BEE (AI_Set_Colony_Spending), is read; read MoO2_Debug 2026-12-29	2026-12-27
 MOO1.STARLORD@IDA55_SL.022EA7	Pick_Design_Picture	3	SimTex_Styles	ship picture index unused by any race in the size-class range; MoO1 AI_Pick_Design_Picture taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.023580	AI_Send_Colonists	3	SimTex_Styles	AI sends population transports to good unowned stars; MoO1 AI_Move_Colonists taken	2026-12-27
@@ -1425,18 +1435,24 @@ MOO1.STARLORD@IDA55_SL.025B13	Player_Has_Colony_In_Range	3	SimTex_Styles	predica
 MOO1.STARLORD@IDA55_SL.0275AD	Draw_Galaxy_Map_Markers	3	SimTex_Styles	colony dots, ship icons, fleets, transports on the galaxy map	2026-12-27
 MOO1.STARLORD@IDA55_SL.027885	Draw_Galaxy_Background	3	SimTex_Styles	brings the saved galaxy background (Copy_Back_To_Off) onto the draw page at the start of each galaxy-map and scrap-design frame; named from its callers (ctx-16 read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.027899	Draw_Galaxy_Map	3	SimTex_Styles	map background, panel frames, 48 stars, markers; MoO1 Draw_Galaxy_Map_Screen / Draw_Main_Map taken	2026-12-27
+MOO1.STARLORD@IDA55_SL.027997	Get_Tech_Selection_Entry	3	SimTex_Styles	returns entry index of a research field's selection list (the six lists main passes to Step_Tech_Selection) (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.027A35	Draw_Race_Star_Panel	3	SimTex_Styles	panel in race colour with race name and selected star info	2026-12-27
 MOO1.STARLORD@IDA55_SL.027C88	Draw_Current_Star_Marker	3	SimTex_Styles	draws picture [F35A] at star [046E] x,y (bytes); MoO1 Draw_Star_Marker taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.027CBF	Get_Tech_Field_Progress	3	SimTex_Styles	0-8 progress toward the next level in a tech field; MoO1 Get_Research_Progress taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.028009	Raise_Common_Enemy_Relations	3	SimTex_Styles	races hating race A raise their opinion of race B by 10	2026-12-27
 MOO1.STARLORD@IDA55_SL.02807C	Player_Race2	3	SimTex_Styles	second copy of Player_Race (00DF9A) in another segment; digit for a second version	2026-12-27
 MOO1.STARLORD@IDA55_SL.0280A0	Get_Design_Name	3	SimTex_Styles	copies a player design name	2026-12-27
+MOO1.STARLORD@IDA55_SL.0280C8	Player_Has_Contact	3	SimTex_Styles	returns player's contact flag toward other (record +1Ch, the flags Compute_Contacts sets) (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0280F9	Relation_To_Text_Index	3	SimTex_Styles	(rel+100)/12 index into the relation word table used by Draw_Relations_Matrix	2026-12-27
 MOO1.STARLORD@IDA55_SL.028382	Pick_Random_Stealable_Tech	3	SimTex_Styles	random tech in a field that B knows and A does not; MoO1 Pick_Random_Exchange_Tech taken	2026-12-27
+MOO1.STARLORD@IDA55_SL.028B05	Sabotage_Missile_Bases	3	SimTex_Styles	destroys points/15 of the star's missile bases (capped) and keeps the count; the damage step of the sabotage report (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.028B64	Nearest_Player_Star_Distance	3	SimTex_Styles	shortest distance from the star to any star the player owns, /10, at least 1 (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.028C13	Set_Spending_Slider	3	SimTex_Styles	sets one spending slider and trims the others to the total	2026-12-27
 MOO1.STARLORD@IDA55_SL.028D1C	Compute_Contacts	3	SimTex_Styles	race pairs in contact by nearest-colony distance vs range; MoO2 Compute_Contacts	2026-12-27
 MOO1.STARLORD@IDA55_SL.029164	Check_Game_End	3	SimTex_Styles	win/loss tests (24 colonies, none left, 5x after turn 100); MoO1 Check_For_Game_Over taken	2026-12-27
+MOO1.STARLORD@IDA55_SL.02957F	Update_Relation_Marks	3	SimTex_Styles	per AI player, sets the +/-12 relation marks toward player 0 and clears the diplomacy message reason when the relation crosses them; job-level name, the tables' meaning is not settled (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.029C85	Record_Spy_Report	3	SimTex_Styles	saves turn and last 8 known techs per field of a race; MoO1 Update_Spy_Reports taken	2026-12-27
+MOO1.STARLORD@IDA55_SL.02A5B3	Random_Other_Player	3	SimTex_Styles	returns one of the two players 1-3 other than n, at random (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.02A65D	Create_Fleet	3	SimTex_Styles	new fleet from garrison ships between two stars; MoO1 Launch_Fleet taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.02AC79	Update_Explored_Stars	3	SimTex_Styles	marks stars explored by races with ships there, reports the human first find	2026-12-27
 MOO1.STARLORD@IDA55_SL.02B906	Player_Personality	3	SimTex_Styles	accessor: player personality (c1d6)	2026-12-27
@@ -1447,6 +1463,7 @@ MOO1.STARLORD@IDA55_SL.02CEAA	Build_Event_Message	3	SimTex_Styles	random event t
 MOO1.STARLORD@IDA55_SL.02EBEF	Pick_Strongest_Player_In_Contact	3	SimTex_Styles	AI empire in contact with the highest total production; Pick_Random_Player_In_Contact family	2026-12-27
 MOO1.STARLORD@IDA55_SL.02EC7D	Pick_Random_Human_Colony	3	SimTex_Styles	random planet owned by empire 0, -1 if none; MoO1 Pick_Random_Colony taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.02EE21	Event_Monster_Update	3	SimTex_Styles	monster hits its target planet, picks the next, leaves after ten; MoO2 Event_Monster_Update	2026-12-27
+MOO1.STARLORD@IDA55_SL.02F220	Selected_Star_Populated	3	SimTex_Styles	1 when the selected star (word_509FE) has population, else 0 (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.02F828	Remove_Transports_To_Planet	3	SimTex_Styles	drops transport records (list DAT_0048) bound for a planet	2026-12-27
 MOO1.STARLORD@IDA55_SL.02F8C1	AI_Consider_War	3	SimTex_Styles	after turn 150 weak AIs lower relations by 100 toward stronger contacts	2026-12-27
 MOO1.STARLORD@IDA55_SL.030F02	Retreat_Losing_Fleet	3	SimTex_Styles	losing ships leave for the owner nearest other planet as a fleet; MoO1 Retreat_Losing_Ships taken	2026-12-27
@@ -1488,8 +1505,10 @@ MOO1.STARLORD@IDA55_SL.03CC53	Set_No_Mouse_Flag	3	SimTex_Styles	sets the no-mous
 MOO1.STARLORD@IDA55_SL.03CC5A	Shut_Down_Mouse	3	SimTex_Styles	clears click state, keeps last position, INT 33h reset, marks mouse absent	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CC99	Disable_Mouse_Click_Events	3	SimTex_Styles	bytes: INT 33h AX=14h with mask 1 (movement only)	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CCC8	Enable_Mouse_Click_Events	3	SimTex_Styles	bytes: INT 33h AX=14h with mask 2Bh (movement and button presses)	2026-12-27
+MOO1.STARLORD@IDA55_SL.03CCF7	User_Mouse_Handler	3	SimTex_Styles	the INT 33h user event handler; MoO2 debug name User_Mouse_Handler for the same job (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CDC1	Suspend_Mouse_Drawing	3	SimTex_Styles	saves the cursor drawing flag and clears it	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CDD9	Resume_Mouse_Drawing	3	SimTex_Styles	restores the flag saved by Suspend_Mouse_Drawing	2026-12-27
+MOO1.STARLORD@IDA55_SL.03CDEB	Mouse_Active	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.022C48 Mouse_Active (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CE49	Draw_Mouse_Off_Page	3	SimTex_Styles	draws the cursor on the back page; MoO2 Draw_Mouse_Off_Page	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CE92	Set_Mouse_Position	3	SimTex_Styles	INT 33h AX=4 at x*2,y; under Set_Pointer_Position; MoO2 Set_Mouse_Position	2026-12-27
 MOO1.STARLORD@IDA55_SL.03D096	Pointer_X	3	SimTex_Styles	pointer x from driver or stored value; MoO2 Pointer_X	2026-12-27
@@ -1498,12 +1517,25 @@ MOO1.STARLORD@IDA55_SL.03D0F3	Mouse_Buffer_X	3	SimTex_Styles	x of the last click
 MOO1.STARLORD@IDA55_SL.03D0F7	Mouse_Buffer_Y	3	SimTex_Styles	y of the last click; MoO2 Mouse_Buffer_Y	2026-12-27
 MOO1.STARLORD@IDA55_SL.03D10F	Set_Mouse_Buffer	3	SimTex_Styles	records a click position and sets the event flag; Mouse_Buffer family	2026-12-27
 MOO1.STARLORD@IDA55_SL.03D126	Record_Mouse_Event	3	SimTex_Styles	INT 33h event callback: records a button event and sets pending flags	2026-12-27
+MOO1.STARLORD@IDA55_SL.03D155	Mouse_Driver_Present	3	SimTex_Styles	returns word_544A2, the mouse-driver-present flag Init_Mouse_Driver sets; VORTEX 008E75 is its copy. reject the pair with Get_Pointer_Offset: not that code (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.03D159	Disable_Mouse_Driver	3	SimTex_Styles	clears mouse drawing and INT 33h 1Fh (disable driver); VORTEX 008E79 is its copy (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.03D16B	Enable_Mouse_Driver	3	SimTex_Styles	INT 33h 20h (enable driver), the partner of Disable_Mouse_Driver; VORTEX 008E8B is its copy (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.03D180	Interpret_Mouse_Input	3	SimTex_Styles	main field input loop under Get_Input: keys, sliders, hover, click; MoO2 Interpret_Mouse_Input	2026-12-27
 MOO1.STARLORD@IDA55_SL.03E355	Scan_Input	3	SimTex_Styles	non-waiting pass over the field list (hotkeys, highlight), returns a field or 0; MoO2 Scan_Input	2026-12-27
+MOO1.STARLORD@IDA55_SL.040F0F	Scan_Field	3	SimTex_Styles	same pair with VORTEX 00CC2F Scan_Field (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.041002	Read_Character	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.025826 Read_Character (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04106F	Check_Key_Or_Click	3	SimTex_Styles	returns -1 if a key or button is waiting (reading the key), else 0	2026-12-27
 MOO1.STARLORD@IDA55_SL.04147E	Print_Paragraph	3	SimTex_Styles	word-wrapped text print for help, ambassador, event text; MoO2 Print_Paragraph	2026-12-27
 MOO1.STARLORD@IDA55_SL.042065	Add_Icon_Field	3	SimTex_Styles	icon button field (type 3) sized from the icon table; MoO1 Add_Picture_Field taken	2026-12-27
+MOO1.STARLORD@IDA55_SL.04223E	Set_Icon_Field	3	SimTex_Styles	rewrites an existing field as an icon field (rectangle from the icon, type 3) and draws it; the existing-field form of Add_Icon_Field (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.042349	Disable_Icon_Field	3	SimTex_Styles	sets a field to type 9 (inert, as Add_Hidden_Field), state 0; partner of Enable_Icon_Field (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.04238C	Enable_Icon_Field	3	SimTex_Styles	sets a field back to type 3, state -1 (as Add_Icon_Field) (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0423CF	Add_Input_Field	3	SimTex_Styles	text-entry field (type 4); MoO2 Add_Input_Field	2026-12-27
+MOO1.STARLORD@IDA55_SL.042606	Add_Picture_Field	3	SimTex_Styles	adds a type-5 field with one picture, drawn; Add_Button_Field is the two-picture type 6 (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0427E0	Set_Picture_Field	3	SimTex_Styles	rewrites an existing field's rectangle and picture and draws it (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.042A97	Set_Button_Field	3	SimTex_Styles	rewrites an existing field as Add_Button_Field lays one out (two pictures) (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.042BC4	Clear_Fields_After	3	SimTex_Styles	field count = n + 1 and the scanned field -1: drops every field after the first n, as Clear_Fields drops all (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.042BE6	Get_Field_Count	3	SimTex_Styles	returns the field count word (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.042BFF	Draw_All_Fields	3	SimTex_Styles	redraws every field by type, highlighted one selected; MoO2 Draw_All_Fields	2026-12-27
 MOO1.STARLORD@IDA55_SL.0430A8	Add_Slider_Field	3	SimTex_Styles	slider field (type 7) over a 0-100 variable; MoO2 Add_Slider_Fields family	2026-12-27
 MOO1.STARLORD@IDA55_SL.043235	Evaluate_Slider_Input	3	SimTex_Styles	slider value from the mouse as 0-100 along its box; MoO2 Evaluate_Slider_Input	2026-12-27
@@ -1513,6 +1545,7 @@ MOO1.STARLORD@IDA55_SL.04350F	Get_Scroll_Bar_Value	3	SimTex_Styles	reads the sli
 MOO1.STARLORD@IDA55_SL.043529	Set_Scroll_Bar_Value	3	SimTex_Styles	writes the slider variable	2026-12-27
 MOO1.STARLORD@IDA55_SL.0436D3	Set_Input_Delay	3	SimTex_Styles	input delay counter for Get_Input	2026-12-27
 MOO1.STARLORD@IDA55_SL.0436EC	Draw_Field	3	SimTex_Styles	one field by type (button, text field, icon toggle); MoO2 Draw_Field	2026-12-27
+MOO1.STARLORD@IDA55_SL.043A85	Segment_To_Far_Pointer	3	SimTex_Styles	returns seg:0000 as a far pointer; the job of MoO1 1.3 Segment_To_Far_Pointer (other code) (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.043AC0	Load_Font_File	3	SimTex_Styles	LBX entry 1 (font) of the graphics file; MoO2 Load_Font_File	2026-12-27
 MOO1.STARLORD@IDA55_SL.043B45	Print_Character	3	SimTex_Styles	one character via the glyph drawer; MoO2 Print_Character	2026-12-27
 MOO1.STARLORD@IDA55_SL.043B72	Print	3	SimTex_Styles	string at x,y with control codes, returns end x; MoO2 Print	2026-12-27
@@ -1520,6 +1553,7 @@ MOO1.STARLORD@IDA55_SL.043C26	Print_Centered	3	SimTex_Styles	bytes: x - width/2 
 MOO1.STARLORD@IDA55_SL.043C58	Print_Right	3	SimTex_Styles	bytes: x - width then Print; called by Print_Integer_Right2; MoO2 Print_Right	2026-12-27
 MOO1.STARLORD@IDA55_SL.043C85	Get_String_Width	3	SimTex_Styles	pixel width with codes 6 and 7; MoO2 Get_String_Width	2026-12-27
 MOO1.STARLORD@IDA55_SL.043CDF	Get_Character_Width	3	SimTex_Styles	pixel width of one character in the current font	2026-12-27
+MOO1.STARLORD@IDA55_SL.043D03	Get_Font_Color	3	SimTex_Styles	returns entry index of the current font colour set (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.043D19	Wrap_Paragraph	3	SimTex_Styles	inserts line-break codes to a width, returns height and widest line	2026-12-27
 MOO1.STARLORD@IDA55_SL.043E94	Get_Font_Width	3	SimTex_Styles	returns the current font's per-character cell width (font segment byte +0Ah), used to size a text-input field; MoO2 Get_Font_Height family; code read	2026-12-27
 MOO1.STARLORD@IDA55_SL.043ED2	Copy_Highlighted_String	3	SimTex_Styles	copies a string turning code-6 pairs into color codes 1/2	2026-12-27
@@ -1533,29 +1567,40 @@ MOO1.STARLORD@IDA55_SL.0440E0	Get_Icon_Height	3	SimTex_Styles	icon height byte a
 MOO1.STARLORD@IDA55_SL.0440F7	Draw_Icon	3	SimTex_Styles	draws an icon and steps its 0-2 state byte	2026-12-27
 MOO1.STARLORD@IDA55_SL.0441ED	Slow_Fade_In	3	SimTex_Styles	palette fade in 12 steps, one tick each; MoO2 Slow_Fade_In (MoO1 Fade_In taken)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04424A	Fast_Fade_Out	3	SimTex_Styles	fade to black in 5 steps of 8; MoO2 Fast_Fade_Out (Slow_Fade_In is the 12-step fade in)	2026-12-27
+MOO1.STARLORD@IDA55_SL.044296	Fast_Fade_In	3	SimTex_Styles	same pair with VORTEX 005496 Fast_Fade_In (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0442E2	Draw_Burst_Rings	3	SimTex_Styles	colour-cycled rings between two radius percentages; under Draw_Weapon_Hit	2026-12-27
 MOO1.STARLORD@IDA55_SL.04435F	Draw_Color_Circle	3	SimTex_Styles	midpoint circle coloured from a rotating 32-entry table	2026-12-27
 MOO1.STARLORD@IDA55_SL.044743	Draw_Pattern_Line_Segment	3	SimTex_Styles	short patterned segment a percentage along a line; MoO1 Draw_Beam_Segment taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.0447ED	Draw_Pattern_Beam	3	SimTex_Styles	beam as patterned segments with a shifting pattern offset	2026-12-27
+MOO1.STARLORD@IDA55_SL.044DF1	Draw_Wide_Line_Segment	3	SimTex_Styles	the part of a line between two percentages drawn as up to five parallel Lines spread by direction, with a colour list (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0452A0	Draw_Picture_Frame	3	SimTex_Styles	column-run blit of a picture frame to the draw page (Draw's worker)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04545D	Draw_Dithered_Line	3	SimTex_Styles	line in a four-colour dither pattern	2026-12-27
 MOO1.STARLORD@IDA55_SL.0455C4	Draw_Picture	3	SimTex_Styles	current frame of a picture at x,y, advancing its frame counter; core draw	2026-12-27
 MOO1.STARLORD@IDA55_SL.0456A7	Draw_Picture_To_Frame	3	SimTex_Styles	draws frames from 0 to a frame so deltas accumulate	2026-12-27
+MOO1.STARLORD@IDA55_SL.045752	Get_Animation_Frame_Count	3	SimTex_Styles	returns picture header +6, the frame count (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.045762	Get_Animation_Frame	3	SimTex_Styles	returns picture header +4, the current frame (the word Reset_/Set_Animation_Frame write) (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.045798	Set_Picture_Zero_Color	3	SimTex_Styles	one-time replacement of zero pixels with a value in plain picture data	2026-12-27
 MOO1.STARLORD@IDA55_SL.04581B	Scaled_Draw	3	SimTex_Styles	draws a frame scaled by a ratio; Clipped_Draw / Remap_Draw pattern	2026-12-27
+MOO1.STARLORD@IDA55_SL.045961	Scaled_Draw_To_Frame	3	SimTex_Styles	Scaled_Draw from frame 0 through the given frame, as Draw_Picture_To_Frame does for Draw (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04599C	Draw_Picture_Dissolved	3	SimTex_Styles	current frame with a random dissolve of a percentage of pixels	2026-12-27
 MOO1.STARLORD@IDA55_SL.045AE6	Build_Dissolve_Column	3	SimTex_Styles	decodes picture pixels into a buffer keeping each by a random threshold	2026-12-27
 MOO1.STARLORD@IDA55_SL.045B69	Get_Dissolve_Random	3	SimTex_Styles	shift-register random seeded from BIOS ticks	2026-12-27
 MOO1.STARLORD@IDA55_SL.045CE0	Flipped_Draw	3	SimTex_Styles	frame mirrored left to right; Clipped_Draw / Remap_Draw pattern	2026-12-27
+MOO1.STARLORD@IDA55_SL.045D5B	Draw_Flipped_Picture	3	SimTex_Styles	the Draw_Picture frame/clip logic drawn mirrored through Flipped_Draw (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.045E33	Draw_Compressed_Frame	3	SimTex_Styles	planar blit of a run-length-compressed frame	2026-12-27
+MOO1.STARLORD@IDA55_SL.045EC8	Draw_Stream_Frame	3	SimTex_Styles	reads the next frame of a file-streamed animation (Dos_Read) and draws it (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.045F2B	Set_Compressed_Picture_Zero_Color	3	SimTex_Styles	zero pixels to a value in compressed data, skipping run codes	2026-12-27
 MOO1.STARLORD@IDA55_SL.045FD5	Flip_Picture_Frame	3	SimTex_Styles	rebuilds a picture as one frame with columns reversed; MoO2 Flip_Bitmap family	2026-12-27
 MOO1.STARLORD@IDA55_SL.0460F4	Picture_Height	3	SimTex_Styles	accessor: header word 2; MoO1 Get_Picture_Height taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.04610A	Picture_Width	3	SimTex_Styles	accessor: header word 0; MoO1 Get_Picture_Width taken	2026-12-27
 MOO1.STARLORD@IDA55_SL.046120	Draw_Pattern_Line	3	SimTex_Styles	line in colours from the pattern buffer, zero transparent	2026-12-27
 MOO1.STARLORD@IDA55_SL.046223	Set_Line_Pattern	3	SimTex_Styles	fills the 360-byte pattern buffer from 8 colours, forward or reversed	2026-12-27
+MOO1.STARLORD@IDA55_SL.046270	Init_Graphics	3	SimTex_Styles	sets unchained mode 13h, loads the palette from the file and its fonts, buttons, icons and mouse pictures (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04634A	Init_Drivers	3	SimTex_Styles	graphics startup: font file, video segment, font, icons, mouse cursors; MoO2/MoM Init_Drivers shape	2026-12-27
+MOO1.STARLORD@IDA55_SL.0463D9	Set_Upper_Palette	3	SimTex_Styles	loads DAC colours 192-255 from a far buffer (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0463F9	Set_Page_On	3	SimTex_Styles	draw segment = displayed page; MoO2 Set_Page_On, pair of placed Set_Page_Off	2026-12-27
+MOO1.STARLORD@IDA55_SL.04648D	Flip_Shown_Page	3	SimTex_Styles	flips the shown page (CRTC start) with mouse drawing held off; no retrace wait, unlike Toggle_Pages (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.046593	Copy_On_To_Off	3	SimTex_Styles	copies the on page to the off page in one pass; Copy_On_To_Off_With_Mouse is the form that redraws the pointer (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0465FB	Copy_Off_To_Back	3	SimTex_Styles	bytes: off page -> A800, four planes; MoO2 Copy_Off_To_Back	2026-12-27
 MOO1.STARLORD@IDA55_SL.04664B	Copy_Back_To_Off	3	SimTex_Styles	bytes: A800 -> off page; MoO2 Copy_Back_To_Off	2026-12-27
 MOO1.STARLORD@IDA55_SL.04669B	Copy_Off_To_Spare	3	SimTex_Styles	bytes: off page -> AC00; MoO1 Copy_Off_To_Back2 taken	2026-12-27
@@ -1563,14 +1608,34 @@ MOO1.STARLORD@IDA55_SL.0466EB	Copy_Spare_To_Off	3	SimTex_Styles	bytes: AC00 -> o
 MOO1.STARLORD@IDA55_SL.0467EA	Print_Character_ASM	3	SimTex_Styles	glyph drawer behind Print_Character and Print; MoO2 Print_Character_ASM	2026-12-27
 MOO1.STARLORD@IDA55_SL.0468A0	Clipped_Draw_Icon	3	SimTex_Styles	column-encoded icon/cursor clipped at right and bottom; Clipped_Draw pattern	2026-12-27
 MOO1.STARLORD@IDA55_SL.046B42	Restore_Mouse_Off_Page	3	SimTex_Styles	bytes: placed Restore_Mouse_On_Page on page 1-[4390]; MoO2 Restore_Mouse_Off_Page	2026-12-27
+MOO1.STARLORD@IDA55_SL.046BC2	Restore_Mouse_Back_Page	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.023375 Restore_Mouse_Back_Page (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.046C33	Get_Line_Steps	3	SimTex_Styles	8.8 fixed-point x/y steps and the step count for a line, in registers (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.046C7B	Is_Drawing_Off_Page	3	SimTex_Styles	1 if the draw page is not A000; predicate	2026-12-27
+MOO1.STARLORD@IDA55_SL.046C8A	Random_Dither_Fill	3	SimTex_Styles	Fill, then colour2 over about half the pixels by a shift-register seed (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.046E1C	Dither_Fill	3	SimTex_Styles	rectangle in a two-colour dither; MoO2 Tint_Fill / Darken_Fill shape	2026-12-27
 MOO1.STARLORD@IDA55_SL.046F23	Fill_Three_Color_Dither	3	SimTex_Styles	fills a rectangle with a 3-color dither pattern; Fill family (STARLORD 046E1C is the 2-color one)	2026-12-27
 MOO1.STARLORD@IDA55_SL.047093	Copy_Off_To_On_Dissolve	3	SimTex_Styles	copies the back page to the display in scrambled block order; MoO2 Copy_Off_To_On family	2026-12-27
+MOO1.STARLORD@IDA55_SL.0472C3	Copy_Screen_Block	3	SimTex_Styles	copies a 4x3 planar block between two screen segments (their words are never set) (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.047347	Set_Palette	3	SimTex_Styles	copies a palette into the working palette (as Copy_Palette) and writes all 256 DAC entries (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0473AD	Copy_Palette	3	SimTex_Styles	same pair with VORTEX 0085AD Copy_Palette (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0473D5	Cycle_Palette	3	SimTex_Styles	same pair with VORTEX 0085D5 Cycle_Palette (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04745C	Set_Palette_Fade_Step	3	SimTex_Styles	writes the palette darkened by a fade level on vsync; called by Fade_Out; MoO2 Set_Palette_Changes family	2026-12-27
+MOO1.STARLORD@IDA55_SL.0474BB	Tint_Palette	3	SimTex_Styles	blends the whole palette toward one of its colours by level/32 and writes the DAC (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.04759B	Get_On_Page_Index	3	SimTex_Styles	returns the shown page index word_54920 (the word Set_Page_On / Toggle_Pages keep); reject the pair with Get_Pointer_Offset (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0475F3	Release_Time_Or_Click	3	SimTex_Styles	waits ticks since Mark_Time, returns early on a mouse button; MoO2 Release_Time family	2026-12-27
+MOO1.STARLORD@IDA55_SL.047650	Ignore_Critical_Error	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.01415C Ignore_Critical_Error (INT 24h, AL=0) (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.047653	Drive_Ready	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.01415F Drive_Ready (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0476AD	Current_Drive	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.0141B9 Current_Drive; VORTEX 00F8ED is its copy (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0476BC	Set_Disk_Transfer_Address	3	SimTex_Styles	single int 21h before DIR-style file search (caller sub_8DB8); DOS set DTA	2026-12-27
+MOO1.STARLORD@IDA55_SL.04778A	Time_Stamp	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.014246 Time_Stamp, less its mouse save (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0477C8	Drive_Test	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.014294 Drive_Test (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0477FF	Current_Dir	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.0142CB Current_Dir (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.04782C	Disk_Free	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.014378 Disk_Free; VORTEX 00FA6C is its copy (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0478AD	lbx_lof	3	SimTex_Styles	same code as MoO1 1.3 MOO1.ORION.014D9F lbx_lof (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0479F9	Open_Stream_File	3	SimTex_Styles	opens a streamed animation file into a header block (handle at +12h, frame table at +14h) (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.047A6E	Dos_Read	3	SimTex_Styles	INT 21h AH=3Fh read (handle es:[12h], count es:[bx*4+14h], to ax:0000) with mouse drawing suspended; beside the LBX open/close/seek routines; MoO2 Dos_Free family; no callers; code read	2026-12-27
+MOO1.STARLORD@IDA55_SL.047AB8	Close_Stream_File	3	SimTex_Styles	closes the stream handle and frees its block (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.047AE1	Rewind_Stream_File	3	SimTex_Styles	frame 0 and the handle back to the first frame after the header (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.047B68	Allocate_EMM_Space	3	SimTex_Styles	same routine as VORTEX Allocate_EMM_Space (FDA8, 60 bytes; int 67h allocate, called by the EMM cache init)	2026-12-27
 MOO1.STARLORD@IDA55_SL.047BA4	Get_EMM_Handle_Name	3	SimTex_Styles	reads an EMS handle's 8-char name (int 67h); MoM Get_EMM_Handle_Name shape; same as VORTEX 00FDE4	2026-12-27
 MOO1.STARLORD@IDA55_SL.047BEE	Copy_EMM_To_Far	3	SimTex_Styles	same routine as VORTEX Copy_EMM_To_Far (FE2E, 95 bytes)	2026-12-27
@@ -1579,34 +1644,48 @@ MOO1.STARLORD@IDA55_SL.047CB0	Farload_Library	3	SimTex_Styles	same routine as VO
 MOO1.STARLORD@IDA55_SL.047EE6	Far_Reload	3	SimTex_Styles	reloads an LBX entry into an existing allocation with header/size checks; MoO2 Far_Reload; same as VORTEX 010126	2026-12-27
 MOO1.STARLORD@IDA55_SL.048182	Far_Reload_Next	3	SimTex_Styles	loads an LBX entry into the free space after an allocation's used part; MoO2 Far_Reload_Next; same as VORTEX 0103C2	2026-12-27
 MOO1.STARLORD@IDA55_SL.048426	Get_Free_Space_Segment	3	SimTex_Styles	returns the first free segment after an allocation's used part, SPACE ALLOC error; Allocate_Space / Update_Worst_Free vocabulary	2026-12-27
+MOO1.STARLORD@IDA55_SL.048486	Exit_With_Memory_Report	3	SimTex_Styles	Data/Memory/Worst Free report passed to Exit_With_Message (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.048760	Cache_LBX_File_In_EMM	3	SimTex_Styles	reads an LBX file into EMS pages and adds it to the EMM cache table Init_EMM_LBX_Cache sets up (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.048967	Farload_EMM_Library	3	SimTex_Styles	same routine as VORTEX Farload_EMM_Library (10BA7, 383 bytes; LBX entry from the EMS cache into a new allocation)	2026-12-27
 MOO1.STARLORD@IDA55_SL.048AE6	Far_Reload_EMM	3	SimTex_Styles	EMS-cache path of Far_Reload (called only by 047EE6); Farload_EMM_Library pattern	2026-12-27
 MOO1.STARLORD@IDA55_SL.048CAC	Far_Reload_Next_EMM	3	SimTex_Styles	EMS-cache path of Far_Reload_Next (called only by 048182); same as VORTEX 010EEC	2026-12-27
 MOO1.STARLORD@IDA55_SL.048E7F	Is_EMM_Handle_Open	3	SimTex_Styles	same routine as VORTEX Is_EMM_Handle_Open (110BF, 195 bytes; finds the LBX name in the EMS cache table)	2026-12-27
 MOO1.STARLORD@IDA55_SL.048F42	Init_EMM_LBX_Cache	3	SimTex_Styles	detects EMS, finds/allocates the game handle, lists named handles into the LBX cache table; same as VORTEX 011182	2026-12-27
+MOO1.STARLORD@IDA55_SL.0490BD	Release_EMM_LBX_File	3	SimTex_Styles	releases a cached LBX file's EMS handle when the file is on disk (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.04913F	Is_EMM_Present	3	SimTex_Styles	1 when the EMS-present flag is set, as Is_EMM_Handle_Open (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.049193	Set_Timer_Word	3	SimTex_Styles	SimTex's addition to the Ad Lib TIMER.ASM module: Midi_Init calls it with 0 before Clk_install; stores into timer-segment word [000E], which nothing reads (ctx-16 read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04919F	clkrate	1	Ad Lib TIMER.ASM, changed by SimTex		2026-12-28
 MOO1.STARLORD@IDA55_SL.0491B0	SetInt	1	Ad Lib TIMER.ASM		2026-12-28
 MOO1.STARLORD@IDA55_SL.0491C0	SetClkRate	1	Ad Lib TIMER.ASM		2026-12-28
 MOO1.STARLORD@IDA55_SL.0491E4	Clk_install	1	Ad Lib TIMER.ASM, changed by SimTex		2026-12-28
+MOO1.STARLORD@IDA55_SL.049237	Stop_Sound_Far	3	SimTex_Styles	a far pass-through from the FM timer segment to Stop_Sound (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04923D	StartTimeOut	1	Ad Lib TIMER.ASM		2026-12-28
 MOO1.STARLORD@IDA55_SL.04924C	clkint	1	Ad Lib TIMER.ASM, changed by SimTex		2026-12-28
 MOO1.STARLORD@IDA55_SL.0492ED	SndOutput	1	Ad Lib OUTCHIP.ASM		2026-12-28
 MOO1.STARLORD@IDA55_SL.049329	SetFreq	1	Ad Lib SETFREQ.ASM		2026-12-28
+MOO1.STARLORD@IDA55_SL.0493F8	Get_Clock_Int_State	3	SimTex_Styles	returns the word clkint sets to 1 before and 2 after chaining INT 08h (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.049404	Save_Timer_Vector	3	SimTex_Styles	saves the original int 8 vector once for the sound driver; same as VORTEX 004474	2026-12-27
+MOO1.STARLORD@IDA55_SL.049432	Is_Timer_Vector_Saved	3	SimTex_Styles	returns the flag Save_Timer_Vector sets (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.049443	Clear_Sound_Effect_Data	3	SimTex_Styles	clears the sound-effect data pointer (set by 049699) before music starts; same as VORTEX 0044B3	2026-12-27
 MOO1.STARLORD@IDA55_SL.04945D	Stop_Sound	3	SimTex_Styles	restores timer vector/rate, silences FM, speaker off, restores keyboard vector; called by Stop_Music; MoO2 Stop_Sound; same as VORTEX 0044CD	2026-12-27
 MOO1.STARLORD@IDA55_SL.049513	Set_Sound_Timer_Divisor	3	SimTex_Styles	programs PIT channel 0 in the sound driver module (twin of Set_Music_Timer_Divisor); same as VORTEX 004583	2026-12-27
 MOO1.STARLORD@IDA55_SL.049526	Play_Speaker_Sound	3	SimTex_Styles	starts a PC-speaker effect from a tone table; called by Play_Sound; same as VORTEX 004596	2026-12-27
 MOO1.STARLORD@IDA55_SL.049593	Hook_Speaker_Timer	3	SimTex_Styles	hooks the timer for tone playback and turns on the speaker; same as VORTEX 004603	2026-12-27
+MOO1.STARLORD@IDA55_SL.0495CB	Speaker_Timer_Handler	3	SimTex_Styles	the INT 08h handler Hook_Speaker_Timer installs: PC-speaker tone playback (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04967F	Stop_Playing_Sound	3	SimTex_Styles	stops sound only if a mode is active; same as VORTEX 0046EF	2026-12-27
 MOO1.STARLORD@IDA55_SL.049699	Load_Sound_Effect_Header	3	SimTex_Styles	reads tempo, voice count and voice pointers of an AdLib effect; returns the voice count; same as VORTEX 004709	2026-12-27
 MOO1.STARLORD@IDA55_SL.049724	Hook_Sound_Effect_Timer	3	SimTex_Styles	hooks the timer for AdLib effect playback (mode 2); same as VORTEX 004794	2026-12-27
+MOO1.STARLORD@IDA55_SL.049759	Sound_Effect_Timer_Handler	3	SimTex_Styles	the INT 08h handler Hook_Sound_Effect_Timer installs; runs Play_Sound_Effect_Step on a private stack (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.0497E6	Play_Sound_Effect_Step	3	SimTex_Styles	one step of the Ad Lib tune/effect player: next note per voice to Play_Adlib_Voice_Notes (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0498F6	Get_Sound_Data_Word	3	SimTex_Styles	reads a word through a far pointer for the AdLib effect player; same as VORTEX 004966	2026-12-27
+MOO1.STARLORD@IDA55_SL.04990C	Get_Sound_Data_Byte	3	SimTex_Styles	the byte twin of Get_Sound_Data_Word (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.049924	Play_Repeated_Speaker_Sound	3	SimTex_Styles	second PC-speaker effect kind (repeat count, mode 2); called by Play_Sound; same as VORTEX 004994	2026-12-27
 MOO1.STARLORD@IDA55_SL.04999F	Hook_Repeated_Speaker_Timer	3	SimTex_Styles	hooks the timer for that effect and turns on the speaker; same as VORTEX 004A0F	2026-12-27
+MOO1.STARLORD@IDA55_SL.0499D7	Repeated_Speaker_Timer_Handler	3	SimTex_Styles	the INT 08h handler Hook_Repeated_Speaker_Timer installs: speaker tunes with note lengths (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.049AB8	Play_Speaker_Sample	3	SimTex_Styles	plays a digitized VOC sample through the PC speaker; called by Play_Sound; same as VORTEX 004B28	2026-12-27
 MOO1.STARLORD@IDA55_SL.049B4E	Hook_Speaker_Sample_Timer	3	SimTex_Styles	PIT/speaker to sample mode, hooks int 8 and int 9; same as VORTEX 004BBE	2026-12-27
+MOO1.STARLORD@IDA55_SL.049BB2	Speaker_Sample_Timer_Handler	3	SimTex_Styles	the INT 08h handler Hook_Speaker_Sample_Timer installs: digitized samples on the speaker (code read)	2026-12-27
+MOO1.STARLORD@IDA55_SL.049C19	Ignore_Keyboard_Interrupt	3	SimTex_Styles	a bare iret installed as INT 09h while a speaker sample plays; VORTEX 004C89 is its copy (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.049C1A	Sound_Play_Mode	3	SimTex_Styles	returns the playback mode (0 silent, 1-3); noun-first accessor; same as VORTEX 004C8A	2026-12-27
 MOO1.STARLORD@IDA55_SL.049C40	_astart	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-28
 MOO1.STARLORD@IDA55_SL.049D02	___aDBretaddr	1	Microsoft C C600 MLIBCE.LIB dos\crt0.asm		2026-12-30
@@ -1746,6 +1825,7 @@ MOO1.STARLORD@IDA55_SL.04E00E	_FPEXCEPTION87	1	Microsoft C C600 MLIBCE.LIB \mrt\
 MOO1.STARLORD@IDA55_SL.0503AA	_FPINSTALL87	1	Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emoem.asm		2026-12-28
 MOO1.STARLORD@IDA55_SL.0503D9	_FPTERMINATE87	1	Microsoft C C600 MLIBCE.LIB \mrt\emulator\386\emoem.asm		2026-12-28
 MOO1.VORTEX@IDA55_SL.000625	Options_Screen	3	SimTex_Styles	VORTEX options panel (music and second setting, saves STARLORD.CFG); <X>_Screen loop	2026-12-27
+MOO1.VORTEX@IDA55_SL.000C1A	Toggle_Music	3	SimTex_Styles	flips the music setting off/on (Music_Off/Music_On) and saves STARLORD.CFG; VORTEX-only (code read)	2026-12-27
 MOO1.VORTEX@IDA55_SL.0013F6	Run_Files_Program	3	SimTex_Styles	fades out and spawns FILES.EXE, error if it cannot run; Run_Game_Program family	2026-12-27
 MOO1.VORTEX@IDA55_SL.0014AA	Load_Main_Menu_Screen_Pictures	3	SimTex_Styles	palettes, VORTEX.LBX menu/options images, SOUND.LBX sound for Main_Menu_Screen; Load_<X>_Screen_Pictures	2026-12-27
 MOO1.VORTEX@IDA55_SL.00173D	Init_Vortex	3	SimTex_Styles	program init: STARLORD.CFG, missing save slots, VFONTS.LBX, input, sound, random seed	2026-12-27
@@ -1805,15 +1885,11 @@ MOO1.VORTEX@IDA55_SL.00427D	StartTimeOut	1	Ad Lib TIMER.ASM		2026-12-28
 MOO1.VORTEX@IDA55_SL.00428C	clkint	1	Ad Lib TIMER.ASM, changed by SimTex		2026-12-28
 MOO1.VORTEX@IDA55_SL.004330	SndOutput	1	Ad Lib OUTCHIP.ASM		2026-12-28
 MOO1.VORTEX@IDA55_SL.00436C	SetFreq	1	Ad Lib SETFREQ.ASM		2026-12-28
-MOO1.VORTEX@IDA55_SL.005496	Fast_Fade_In	3	SimTex_Styles	fade in 24..0 step 8 with a frame wait; pairs with Fast_Fade_Out; MoO2 Fast_Fade_In	2026-12-27
 MOO1.VORTEX@IDA55_SL.006518	Dot	3	SimTex_Styles	same routine as STARLORD Dot (45318, 62 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.006556	Line	3	SimTex_Styles	same routine as STARLORD Line (45356, 263 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.006972	Reset_Animation_Frame	3	SimTex_Styles	same routine as STARLORD Reset_Animation_Frame (45772, 19 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.006985	Set_Animation_Frame	3	SimTex_Styles	same routine as STARLORD Set_Animation_Frame (45785, 19 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.007CAC	Copy_Mouse_Off_To_On	3	SimTex_Styles	same routine as STARLORD Copy_Mouse_Off_To_On (46AAC, 26 bytes; called by Toggle_Pages)	2026-12-27
-MOO1.VORTEX@IDA55_SL.0085AD	Copy_Palette	3	SimTex_Styles	copies a 768-byte palette block into the working palette	2026-12-27
-MOO1.VORTEX@IDA55_SL.0085D5	Cycle_Palette	3	SimTex_Styles	rotates a palette range and writes the DAC on vsync; MoO2 Cycle_Palette	2026-12-27
-MOO1.VORTEX@IDA55_SL.00CC2F	Scan_Field	3	SimTex_Styles	field under the pointer (hot-spot offset added) or 0; MoO2 Scan_Field	2026-12-27
 MOO1.VORTEX@IDA55_SL.00E5C3	Add_Button_Field	3	SimTex_Styles	same routine as STARLORD Add_Button_Field (428A3, 500 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.00E8C5	Clear_Fields	3	SimTex_Styles	same routine as STARLORD Clear_Fields (42BA5, 31 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.00EC6F	Add_Hidden_Field	3	SimTex_Styles	same routine as STARLORD Add_Hidden_Field (42F4F, 345 bytes)	2026-12-27

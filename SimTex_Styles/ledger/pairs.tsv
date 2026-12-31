@@ -2837,6 +2837,7 @@ MOO1.STARMAP.0131B1	MOM.MAGIC.0131B1	same	accepted	code compare	19 instructions,
 MOO1.STARMAP.0131EB	MOM.WIZARDS.013EA9	same	accepted	code compare; starmap_mom_match exact	14 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.0131EB	MOM.MAGIC.0131EB	same	accepted	code compare	14 instructions, bytes equal with relocations masked	rule	2026-12-16
 MOO1.STARMAP.0139CF	MOO2.ORION2.08238B	descendant	accepted	hand	reviewed by SimTex_Styles: Code: (x, y) view x = x - half the view width, view y = y - half the view height, then clamp x to 0 and to galaxy width - view width, then y the same, in that order. MoO2 MAINSCR.C Center_Map_ does the same four clamps in the same order with scaled sizes (Get_Up_Scaled_Value 0FDh / 0C8h, halves of 1FAh / 190h; MoO1 54 / 43 of 108 / 86). MoO2 added the parallax update (Get_New_Paralax_XYs) and a redraw flag; MoO1 also sets the scroll target.	SimTex_Styles	2026-12-16
+MOO1.STARMAP.0142BD	MOO1.VORTEX@IDA55_SL.005390	same	accepted	tier-3 review	SimTex_Styles' placement on MOO1.STARMAP.0142BD (Fade_Out); MOO1.STARMAP.0142BD has its row in IDA55_SL in another EXE	SimTex_Styles	2026-12-27
 MOO1.STARMAP.0142BD	MOM.WIZARDS.014438	descendant	accepted	code compare	26 instructions, same instructions; 6 differ only in addresses (data offsets, call targets, cs: variables); reviewed by SimTex_Styles: a constant differs (mov si, 0xa / mov si, 0x19 ; add si, 0xf / add si, 0x19), so a modified copy, not the same code	SimTex_Styles	2026-12-17
 MOO1.STARMAP.0142F5	MOM.WIZARDS.014470	descendant	accepted	code compare	26 instructions, same instructions; 6 differ only in addresses (data offsets, call targets, cs: variables); reviewed by SimTex_Styles: a constant differs (mov si, 0x5a / mov si, 0x4b ; sub si, 0xf / sub si, 0x19), so a modified copy, not the same code	SimTex_Styles	2026-12-17
 MOO1.STARMAP.0198B9	MOM.WIZARDS.0B8B3F	same	rejected	code compare	rejected by SimTex_Styles: the shape only (12 instructions). MoO1 draws the main screen, then a notice box with the text at DS:DF24 (args 4B1h, DF24h); MoM calls Copy_Back_To_Off, then draws the small spellbook at (16, 10). Different jobs. Earlier: 12 instructions, same instructions; 4 differ only in addresses (data offsets, call targets, cs: variables)	SimTex_Styles	2026-12-16
@@ -4051,11 +4052,21 @@ MOO1.STARMAP.076448	MOM.WIZARDS.070D27	same	accepted	code compare	52 instruction
 MOO1.STARMAP.08A137	MOO2.ORION2.0156D4	descendant	accepted	hand	reviewed by SimTex_Styles: Same code inside Reload_Main_Council_Screen_: votes per empire from population rounded up with the same idiom (v % n == 0 ? v / n : v / n + 1; MoO1 per 100, MoO2 per 10 via Calc_Council_Vote_), the total, then the same bubble sort (if v[j] < v[j + 1] Swap_Short both arrays) to take the two candidates. MoO2 merged this with the screen's loading (MoO1 Council_Load_Pics).	SimTex_Styles	2026-12-16
 MOO1.STARMAP.08B892	MOO2.ORION2.0EC4FE	descendant	accepted	hand	reviewed by SimTex_Styles: Same algorithm in the same module (INVASION.C) and job: Random(100) + one side's bonus against Random(100) + the other's, the lower side loses a soldier; the first side drawn loses on <= in both (MoO1 a <= b: troops_a--; MoO2 cmp si,cx / jg: first unit hit). MoO2 changed it: two unit records (eax, edx) with troop types, per-type hit and kill counters instead of two global soldier counts, and a tie now costs both sides (second test jl: the other side is hit on >=), where MoO1 takes one soldier from side a only	SimTex_Styles	2026-12-16
 MOO1.STARLORD@IDA55_SL.000000	MOO1.VORTEX@IDA55_SL.000000	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (main); bytes changed 0.03	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.009033	MOO1.VORTEX@IDA55_SL.001DFF	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Exit_Must_Run_Start); bytes changed 0.69	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.016784	MOO1.VORTEX@IDA55_SL.001EB4	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Thick_Horizontal_Line); bytes changed 0.94	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0167E8	MOO1.VORTEX@IDA55_SL.001F18	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Stat_Bar); bytes changed 0.96	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01689A	MOO1.VORTEX@IDA55_SL.001FCA	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Absolute_Value); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0168C3	MOO1.VORTEX@IDA55_SL.001FF3	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Print_Integer_Right); bytes changed 0.88	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0168F7	MOO1.VORTEX@IDA55_SL.002027	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Clear_And_Print_Integer); bytes changed 0.90	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.01695B	MOO1.VORTEX@IDA55_SL.00208B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Clear_And_Print_Long); bytes changed 0.91	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0169C2	MOO1.VORTEX@IDA55_SL.0020F2	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Please_Wait_Box); bytes changed 0.92	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01D346	MOO1.VORTEX@IDA55_SL.001E3A	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Stop_All_Sounds); bytes changed 0.90	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01D35A	MOO1.VORTEX@IDA55_SL.001E4E	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Stop_All_Sounds2); bytes changed 0.90	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EBB0	MOO1.VORTEX@IDA55_SL.002250	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Init_Sound_Driver); bytes changed 0.89	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.01EC0F	MOO1.VORTEX@IDA55_SL.0022AF	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Sound_Driver); bytes changed 0.85	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EC50	MOO1.VORTEX@IDA55_SL.0022F0	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Load_Sound_Entry); bytes changed 0.91	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.01EC90	MOO1.VORTEX@IDA55_SL.002330	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Reload_Sound_Entry); bytes changed 0.91	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.01ECE7	MOO1.VORTEX@IDA55_SL.002387	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Reload_Next_Sound_Entry); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EE1B	MOO1.VORTEX@IDA55_SL.0024BB	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Music_Off); bytes changed 0.92	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EE35	MOO1.VORTEX@IDA55_SL.0024D5	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Music_On); bytes changed 0.90	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.01EE4A	MOO1.VORTEX@IDA55_SL.0024EA	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Sound_Volume); bytes changed 0.90	SimTex_Styles	2026-12-27
@@ -4068,8 +4079,10 @@ MOO1.STARLORD@IDA55_SL.03CA80	MOO1.VORTEX@IDA55_SL.0087A0	same	accepted	tier-3 r
 MOO1.STARLORD@IDA55_SL.03CB84	MOO1.VORTEX@IDA55_SL.0088A4	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Mouse_Driver_X); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CBA1	MOO1.VORTEX@IDA55_SL.0088C1	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Mouse_Driver_Y); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CC53	MOO1.VORTEX@IDA55_SL.008973	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_No_Mouse_Flag); bytes changed 0.71	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.03CCF7	MOO1.VORTEX@IDA55_SL.008A17	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (User_Mouse_Handler); bytes changed 0.89	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CDC1	MOO1.VORTEX@IDA55_SL.008AE1	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Suspend_Mouse_Drawing); bytes changed 0.67	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CDD9	MOO1.VORTEX@IDA55_SL.008AF9	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Resume_Mouse_Drawing); bytes changed 0.67	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.03CDEB	MOO1.VORTEX@IDA55_SL.008B0B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Mouse_Active); bytes changed 0.71	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CE49	MOO1.VORTEX@IDA55_SL.008B69	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Mouse_Off_Page); bytes changed 0.78	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CE92	MOO1.VORTEX@IDA55_SL.008BB2	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Mouse_Position); bytes changed 0.93	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03D096	MOO1.VORTEX@IDA55_SL.008DB6	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Pointer_X); bytes changed 0.80	SimTex_Styles	2026-12-27
@@ -4077,11 +4090,32 @@ MOO1.STARLORD@IDA55_SL.03D0AF	MOO1.VORTEX@IDA55_SL.008DCF	same	accepted	tier-3 r
 MOO1.STARLORD@IDA55_SL.03D0F3	MOO1.VORTEX@IDA55_SL.008E13	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Mouse_Buffer_X); bytes changed 0.50	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03D0F7	MOO1.VORTEX@IDA55_SL.008E17	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Mouse_Buffer_Y); bytes changed 0.50	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03D10F	MOO1.VORTEX@IDA55_SL.008E2F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Mouse_Buffer); bytes changed 0.74	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.03D155	MOO1.VORTEX@IDA55_SL.008E75	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Mouse_Driver_Present); bytes changed 0.50	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.03D159	MOO1.VORTEX@IDA55_SL.008E79	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Disable_Mouse_Driver); bytes changed 0.89	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.03D16B	MOO1.VORTEX@IDA55_SL.008E8B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Enable_Mouse_Driver); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.03E355	MOO1.VORTEX@IDA55_SL.00A075	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Scan_Input); bytes changed 0.83	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.040F0F	MOO1.VORTEX@IDA55_SL.00CC2F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Scan_Field); bytes changed 0.87	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.041002	MOO1.VORTEX@IDA55_SL.00CD22	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Read_Character); bytes changed 0.86	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04106F	MOO1.VORTEX@IDA55_SL.00CD8F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Check_Key_Or_Click); bytes changed 0.86	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04147E	MOO1.VORTEX@IDA55_SL.00D19E	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Print_Paragraph); bytes changed 0.89	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.042065	MOO1.VORTEX@IDA55_SL.00DD85	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Add_Icon_Field); bytes changed 0.79	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04223E	MOO1.VORTEX@IDA55_SL.00DF5E	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Icon_Field); bytes changed 0.86	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.042349	MOO1.VORTEX@IDA55_SL.00E069	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Disable_Icon_Field); bytes changed 0.85	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04238C	MOO1.VORTEX@IDA55_SL.00E0AC	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Enable_Icon_Field); bytes changed 0.85	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0423CF	MOO1.VORTEX@IDA55_SL.00E0EF	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Add_Input_Field); bytes changed 0.79	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.042606	MOO1.VORTEX@IDA55_SL.00E326	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Add_Picture_Field); bytes changed 0.79	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0427E0	MOO1.VORTEX@IDA55_SL.00E500	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Picture_Field); bytes changed 0.86	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.042A97	MOO1.VORTEX@IDA55_SL.00E7B7	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Button_Field); bytes changed 0.85	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.042BC4	MOO1.VORTEX@IDA55_SL.00E8E4	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Clear_Fields_After); bytes changed 0.85	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.042BE6	MOO1.VORTEX@IDA55_SL.00E906	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Field_Count); bytes changed 0.84	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.042BFF	MOO1.VORTEX@IDA55_SL.00E91F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_All_Fields); bytes changed 0.85	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0430A8	MOO1.VORTEX@IDA55_SL.00EDC8	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Add_Slider_Field); bytes changed 0.78	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043235	MOO1.VORTEX@IDA55_SL.00EF55	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Evaluate_Slider_Input); bytes changed 0.88	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043477	MOO1.VORTEX@IDA55_SL.00F197	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Decrement_Scroll_Bar); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04350F	MOO1.VORTEX@IDA55_SL.00F22F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Scroll_Bar_Value); bytes changed 0.92	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043529	MOO1.VORTEX@IDA55_SL.00F249	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Scroll_Bar_Value); bytes changed 0.93	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0436D3	MOO1.VORTEX@IDA55_SL.00F3F3	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Input_Delay); bytes changed 0.84	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.043A85	MOO1.VORTEX@IDA55_SL.00F7A5	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Segment_To_Far_Pointer); bytes changed 0.88	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043AC0	MOO1.VORTEX@IDA55_SL.004CC0	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Load_Font_File); bytes changed 0.92	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043B45	MOO1.VORTEX@IDA55_SL.004D45	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Print_Character); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043B72	MOO1.VORTEX@IDA55_SL.004D72	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Print); bytes changed 0.98	SimTex_Styles	2026-12-27
@@ -4089,6 +4123,7 @@ MOO1.STARLORD@IDA55_SL.043C26	MOO1.VORTEX@IDA55_SL.004E26	same	accepted	tier-3 r
 MOO1.STARLORD@IDA55_SL.043C58	MOO1.VORTEX@IDA55_SL.004E58	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Print_Right); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043C85	MOO1.VORTEX@IDA55_SL.004E85	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_String_Width); bytes changed 0.96	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043CDF	MOO1.VORTEX@IDA55_SL.004EDF	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Character_Width); bytes changed 0.94	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.043D03	MOO1.VORTEX@IDA55_SL.004F03	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Font_Color); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043D19	MOO1.VORTEX@IDA55_SL.004F19	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Wrap_Paragraph); bytes changed 0.99	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043E94	MOO1.VORTEX@IDA55_SL.005094	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Font_Width); bytes changed 0.83	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043ED2	MOO1.VORTEX@IDA55_SL.0050D2	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Highlighted_String); bytes same	SimTex_Styles	2026-12-27
@@ -4100,45 +4135,110 @@ MOO1.STARLORD@IDA55_SL.0440B2	MOO1.VORTEX@IDA55_SL.0052B2	same	accepted	tier-3 r
 MOO1.STARLORD@IDA55_SL.0440C8	MOO1.VORTEX@IDA55_SL.0052C8	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Icon_Width); bytes changed 0.92	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0440E0	MOO1.VORTEX@IDA55_SL.0052E0	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Icon_Height); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0440F7	MOO1.VORTEX@IDA55_SL.0052F7	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Icon); bytes changed 0.96	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0441ED	MOO1.VORTEX@IDA55_SL.0053ED	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Slow_Fade_In); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04424A	MOO1.VORTEX@IDA55_SL.00544A	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Fast_Fade_Out); bytes changed 0.89	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.044296	MOO1.VORTEX@IDA55_SL.005496	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Fast_Fade_In); bytes changed 0.89	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0442E2	MOO1.VORTEX@IDA55_SL.0054E2	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Burst_Rings); bytes changed 0.98	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04435F	MOO1.VORTEX@IDA55_SL.00555F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Color_Circle); bytes changed 0.97	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.044743	MOO1.VORTEX@IDA55_SL.005943	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Pattern_Line_Segment); bytes changed 0.95	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0447ED	MOO1.VORTEX@IDA55_SL.0059ED	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Pattern_Beam); bytes changed 0.92	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.044DF1	MOO1.VORTEX@IDA55_SL.005FF1	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Wide_Line_Segment); bytes changed 0.99	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0452A0	MOO1.VORTEX@IDA55_SL.0064A0	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Picture_Frame); bytes changed 0.98	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04545D	MOO1.VORTEX@IDA55_SL.00665D	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Dithered_Line); bytes changed 0.96	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0456A7	MOO1.VORTEX@IDA55_SL.0068A7	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Picture_To_Frame); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.045752	MOO1.VORTEX@IDA55_SL.006952	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Animation_Frame_Count); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.045762	MOO1.VORTEX@IDA55_SL.006962	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Animation_Frame); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.045798	MOO1.VORTEX@IDA55_SL.006998	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Picture_Zero_Color); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04581B	MOO1.VORTEX@IDA55_SL.006A1B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Scaled_Draw); bytes changed 0.99	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.045961	MOO1.VORTEX@IDA55_SL.006B61	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Scaled_Draw_To_Frame); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04599C	MOO1.VORTEX@IDA55_SL.006B9C	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Picture_Dissolved); bytes changed 0.93	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.045AE6	MOO1.VORTEX@IDA55_SL.006CE6	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Build_Dissolve_Column); bytes changed 0.85	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.045B69	MOO1.VORTEX@IDA55_SL.006D69	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Dissolve_Random); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.045CE0	MOO1.VORTEX@IDA55_SL.006EE0	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Flipped_Draw); bytes changed 0.98	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.045D5B	MOO1.VORTEX@IDA55_SL.006F5B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Flipped_Picture); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.045EC8	MOO1.VORTEX@IDA55_SL.0070C8	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Stream_Frame); bytes changed 0.98	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.045F2B	MOO1.VORTEX@IDA55_SL.00712B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Compressed_Picture_Zero_Color); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.045FD5	MOO1.VORTEX@IDA55_SL.0071D5	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Flip_Picture_Frame); bytes changed 0.97	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0460F4	MOO1.VORTEX@IDA55_SL.0072F4	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Picture_Height); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04610A	MOO1.VORTEX@IDA55_SL.00730A	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Picture_Width); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.046120	MOO1.VORTEX@IDA55_SL.007320	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Pattern_Line); bytes changed 0.98	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.046223	MOO1.VORTEX@IDA55_SL.007423	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Line_Pattern); bytes changed 0.97	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.046270	MOO1.VORTEX@IDA55_SL.007470	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Init_Graphics); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04634A	MOO1.VORTEX@IDA55_SL.00754A	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Init_Drivers); bytes changed 0.86	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0463D9	MOO1.VORTEX@IDA55_SL.0075D9	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Upper_Palette); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04648D	MOO1.VORTEX@IDA55_SL.00768D	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Flip_Shown_Page); bytes changed 0.84	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.046593	MOO1.VORTEX@IDA55_SL.007793	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_On_To_Off); bytes changed 0.94	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0465FB	MOO1.VORTEX@IDA55_SL.0077FB	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Off_To_Back); bytes changed 0.97	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04664B	MOO1.VORTEX@IDA55_SL.00784B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Back_To_Off); bytes changed 0.97	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04669B	MOO1.VORTEX@IDA55_SL.00789B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Off_To_Spare); bytes changed 0.97	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0466EB	MOO1.VORTEX@IDA55_SL.0078EB	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Spare_To_Off); bytes changed 0.97	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0468A0	MOO1.VORTEX@IDA55_SL.007AA0	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Clipped_Draw_Icon); bytes changed 0.98	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.046BC2	MOO1.VORTEX@IDA55_SL.007DC2	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Restore_Mouse_Back_Page); bytes changed 0.93	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.046C33	MOO1.VORTEX@IDA55_SL.007E33	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Line_Steps); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.046C7B	MOO1.VORTEX@IDA55_SL.007E7B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Is_Drawing_Off_Page); bytes changed 0.87	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.046C8A	MOO1.VORTEX@IDA55_SL.007E8A	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Random_Dither_Fill); bytes changed 1.00	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.046E1C	MOO1.VORTEX@IDA55_SL.00801C	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Dither_Fill); bytes changed 0.97	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.046F23	MOO1.VORTEX@IDA55_SL.008123	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Fill_Three_Color_Dither); bytes changed 0.96	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.047093	MOO1.VORTEX@IDA55_SL.008293	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Off_To_On_Dissolve); bytes changed 0.95	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0472C3	MOO1.VORTEX@IDA55_SL.0084C3	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Screen_Block); bytes changed 0.97	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.047347	MOO1.VORTEX@IDA55_SL.008547	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Palette); bytes changed 0.92	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0473AD	MOO1.VORTEX@IDA55_SL.0085AD	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Palette); bytes changed 0.90	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0473D5	MOO1.VORTEX@IDA55_SL.0085D5	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Cycle_Palette); bytes changed 0.93	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04745C	MOO1.VORTEX@IDA55_SL.00865C	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Palette_Fade_Step); bytes changed 0.98	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0474BB	MOO1.VORTEX@IDA55_SL.0086BB	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Tint_Palette); bytes changed 0.99	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.047597	MOO1.VORTEX@IDA55_SL.008797	same	accepted	tier-3 review	SimTex_Styles sl-18: same pair with STARLORD 047597 (held); reject the pair with Get_Pointer_Offset	SimTex_Styles	2026-12-31
+MOO1.STARLORD@IDA55_SL.04759B	MOO1.VORTEX@IDA55_SL.00879B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_On_Page_Index); bytes changed 0.50	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0475F3	MOO1.VORTEX@IDA55_SL.00F833	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Release_Time_Or_Click); bytes changed 0.89	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.047650	MOO1.VORTEX@IDA55_SL.00F890	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Ignore_Critical_Error); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.047653	MOO1.VORTEX@IDA55_SL.00F893	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Drive_Ready); bytes changed 0.93	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0476AD	MOO1.VORTEX@IDA55_SL.00F8ED	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Current_Drive); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0476BC	MOO1.VORTEX@IDA55_SL.00F8FC	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Disk_Transfer_Address); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04778A	MOO1.VORTEX@IDA55_SL.00F9CA	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Time_Stamp); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0477C8	MOO1.VORTEX@IDA55_SL.00FA08	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Drive_Test); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0477FF	MOO1.VORTEX@IDA55_SL.00FA3F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Current_Dir); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04782C	MOO1.VORTEX@IDA55_SL.00FA6C	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Disk_Free); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0478AD	MOO1.VORTEX@IDA55_SL.00FAED	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (lbx_lof); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0479F9	MOO1.VORTEX@IDA55_SL.00FC39	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Open_Stream_File); bytes changed 0.90	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.047A6E	MOO1.VORTEX@IDA55_SL.00FCAE	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Dos_Read); bytes changed 0.95	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.047AB8	MOO1.VORTEX@IDA55_SL.00FCF8	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Close_Stream_File); bytes changed 0.90	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.047AE1	MOO1.VORTEX@IDA55_SL.00FD21	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Rewind_Stream_File); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.047BA4	MOO1.VORTEX@IDA55_SL.00FDE4	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_EMM_Handle_Name); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.047C4D	MOO1.VORTEX@IDA55_SL.00FE8D	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Copy_Far_To_EMM); bytes changed 0.98	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.047EE6	MOO1.VORTEX@IDA55_SL.010126	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Far_Reload); bytes changed 0.93	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.048182	MOO1.VORTEX@IDA55_SL.0103C2	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Far_Reload_Next); bytes changed 0.92	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.048426	MOO1.VORTEX@IDA55_SL.010666	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Free_Space_Segment); bytes changed 0.92	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.048486	MOO1.VORTEX@IDA55_SL.0106C6	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Exit_With_Memory_Report); bytes changed 0.81	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.048760	MOO1.VORTEX@IDA55_SL.0109A0	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Cache_LBX_File_In_EMM); bytes changed 0.89	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.048AE6	MOO1.VORTEX@IDA55_SL.010D26	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Far_Reload_EMM); bytes changed 0.94	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.048CAC	MOO1.VORTEX@IDA55_SL.010EEC	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Far_Reload_Next_EMM); bytes changed 0.94	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.048F42	MOO1.VORTEX@IDA55_SL.011182	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Init_EMM_LBX_Cache); bytes changed 0.84	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0490BD	MOO1.VORTEX@IDA55_SL.0112FD	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Release_EMM_LBX_File); bytes changed 0.88	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04913F	MOO1.VORTEX@IDA55_SL.01137F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Is_EMM_Present); bytes changed 0.93	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049193	MOO1.VORTEX@IDA55_SL.0041D3	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Timer_Word); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.049237	MOO1.VORTEX@IDA55_SL.004277	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Stop_Sound_Far); bytes changed 0.67	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0493F8	MOO1.VORTEX@IDA55_SL.00443C	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Clock_Int_State); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049404	MOO1.VORTEX@IDA55_SL.004474	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Save_Timer_Vector); bytes changed 0.76	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.049432	MOO1.VORTEX@IDA55_SL.0044A2	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Is_Timer_Vector_Saved); bytes changed 0.76	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049443	MOO1.VORTEX@IDA55_SL.0044B3	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Clear_Sound_Effect_Data); bytes changed 0.77	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04945D	MOO1.VORTEX@IDA55_SL.0044CD	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Stop_Sound); bytes changed 0.80	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049513	MOO1.VORTEX@IDA55_SL.004583	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Sound_Timer_Divisor); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049526	MOO1.VORTEX@IDA55_SL.004596	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Play_Speaker_Sound); bytes changed 0.83	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049593	MOO1.VORTEX@IDA55_SL.004603	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Hook_Speaker_Timer); bytes changed 0.86	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0495CB	MOO1.VORTEX@IDA55_SL.00463B	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Speaker_Timer_Handler); bytes changed 0.82	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04967F	MOO1.VORTEX@IDA55_SL.0046EF	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Stop_Playing_Sound); bytes changed 0.85	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049699	MOO1.VORTEX@IDA55_SL.004709	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Load_Sound_Effect_Header); bytes changed 0.78	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049724	MOO1.VORTEX@IDA55_SL.004794	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Hook_Sound_Effect_Timer); bytes changed 0.85	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.049759	MOO1.VORTEX@IDA55_SL.0047C9	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Sound_Effect_Timer_Handler); bytes changed 0.72	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0497E6	MOO1.VORTEX@IDA55_SL.004856	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Play_Sound_Effect_Step); bytes changed 0.80	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0498F6	MOO1.VORTEX@IDA55_SL.004966	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Sound_Data_Word); bytes same	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04990C	MOO1.VORTEX@IDA55_SL.00497C	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Sound_Data_Byte); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049924	MOO1.VORTEX@IDA55_SL.004994	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Play_Repeated_Speaker_Sound); bytes changed 0.82	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.04999F	MOO1.VORTEX@IDA55_SL.004A0F	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Hook_Repeated_Speaker_Timer); bytes changed 0.86	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.0499D7	MOO1.VORTEX@IDA55_SL.004A47	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Repeated_Speaker_Timer_Handler); bytes changed 0.81	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049AB8	MOO1.VORTEX@IDA55_SL.004B28	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Play_Speaker_Sample); bytes changed 0.87	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049B4E	MOO1.VORTEX@IDA55_SL.004BBE	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Hook_Speaker_Sample_Timer); bytes changed 0.86	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.049BB2	MOO1.VORTEX@IDA55_SL.004C22	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Speaker_Sample_Timer_Handler); bytes changed 0.81	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.049C19	MOO1.VORTEX@IDA55_SL.004C89	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Ignore_Keyboard_Interrupt); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.049C1A	MOO1.VORTEX@IDA55_SL.004C8A	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Sound_Play_Mode); bytes changed 0.56	SimTex_Styles	2026-12-27
 MOM.WIZARDS.010000	MOM.MAGIC.010000	same	accepted	code compare	135 instructions, same instructions; 14 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.010163	MOM.MAGIC.010163	same	accepted	code compare	9 instructions, same instructions; 2 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
