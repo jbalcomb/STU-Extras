@@ -110,7 +110,9 @@ Counted against ReMoM 13a710d6.
 | LBX file names | [ReMoM-Data-Names-2026-12-31-lbx-files.tsv](../review/ReMoM-Data-Names-2026-12-31-lbx-files.tsv) | 219 | 17 |
 | pieces | [ReMoM-Data-Names-2026-12-31-pieces.tsv](../review/ReMoM-Data-Names-2026-12-31-pieces.tsv) | 334 | 4 |
 | messages | [ReMoM-Data-Names-2026-12-31-messages.tsv](../review/ReMoM-Data-Names-2026-12-31-messages.tsv) | 708 | 2 |
+| messages, addendum (against ReMoM e769d2b4) | [ReMoM-Data-Names-2026-12-31-messages-addendum.tsv](../review/ReMoM-Data-Names-2026-12-31-messages-addendum.tsv) | 15, and `spells_msg` -> `spells_msg__ovr085` | 0 |
 | name-table entries | [ReMoM-Data-Names-2026-12-31-name-tables.tsv](../review/ReMoM-Data-Names-2026-12-31-name-tables.tsv) | 264 (133 more already the form) | 0 |
+| the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 443 (603 more already the form) | 10 held |
 
 How the forms were applied:
 
@@ -192,6 +194,9 @@ The messages list (`<what>_msg`):
   messages list, not the pieces list, because they were found here.
 - **The module suffix counts across the lists.** ITEMMAKE.C's `" x"` and UNITSPEC.C's (pieces list) are `x_str__ovr115`
   and `x_str__ovr078`; the pieces list now says so.
+- **The addendum** names the 15 words the LBX list set aside for the messages list, which the first messages list
+  missed (`"Magic"`, `"Desert"`, `"Spells"`, `"Hire"`, the LBX loader's error parts ...). Two more `"Spells"` put `spells_msg`
+  in three WIZARDS modules, so the applied `spells_msg` (DIPLOMAC.C) becomes `spells_msg__ovr085`.
 - **Set aside (2).** `default_string` (`"NOT IN USE"`, a `char[12]` global in `MOX_Data.h`) goes with the other globals;
   `driver_alias_points_path` is ReMoM's automation driver, not the asm's.
 
@@ -222,6 +227,40 @@ The name-table entries list (`<what>_name_NNN`):
   under, though the old names say NEWGAME.
 - 133 entries already have the form (121 `unit_type_name_NNN`, 12 `race_type_name_NNN`) and are not in the list.
 
+The other globals list (every `extern` in `MOX_Data.h` and `MOM_Data.h` that is not a string; columns header,
+address, current name, declaration, name, reason):
+
+- **603 already have the form** (lower_snake_case, no prefix, no marker) and are not in the list. The 116 strings
+  declared there are in the string lists.
+- **The leading `_` goes** (221). MoO2's debug names have none: the `_` is the compiler's, added to every C name.
+  `_screen_seg` is `screen_seg`, `_combat_turn` `combat_turn`.
+- **ReMoM's `m_` goes** (67). SimTex gave a module's own globals no mark. `m_diplomacy_message` is MoO2's
+  `diplomacy_message`, `m_current_font_style` MoO2's `current_font_style`.
+- **The `niu_`/`uu_`/`UU_`/`IDK_`/`DBG_` markers go**; what they say belongs in a comment.
+- 18 of the new names are MoO2's own names for the same global (`cursor_position`, `cursor_count`, `cursor_on` in the
+  field globals, `diplomacy_message`, `combat_turn`, `auto_combat_flag` ...); the reason says so.
+- **Where the bare name is already an identifier in ReMoM** (a local, a parameter or a function's name), the global takes
+  `g_`, MoO2's form for a global with a common name (`g_x`, `g_y`, `g_player_n`): `_map_x` is `g_map_x`, `_difficulty`
+  `g_difficulty`, `m_missile_count` `g_missile_count`.
+- **The game-data arrays are singular**, as MoO2's `planet`, `player`, `ship`, `star`: `_CITIES` is `city`, `_UNITS`
+  `unit`, `_players` `player`, `_ITEMS` `item`, `_HEROES2` `hero`, `_LAIRS` `lair`, `_TOWERS` `tower`, `_FORTRESSES`
+  `fortress`, `_NODES` `node`. Their counts take MoO2's `n_` (`n_planets`, `n_stars`): `_units` is `n_units`, `_cities`
+  `n_cities`, `_num_players` `n_players`. The active unit `_unit` is `cur_unit`, as MoO2's `cur_ship`. A few locals and
+  parameters already use the singular words and are renamed first: the local `city` in MOVETEST.c, the parameter
+  `player` in the prototypes of `AI_Update_Magic_Power()` and `o088p04_empty_function()`, the parameter `hero` of
+  `Generate_Lair_Treasure()`. Struct fields of the same name do not clash.
+- **The kind prefixes become the family forms above**: `COL_` is `<what>_colors` (`help_text_colors`), `IMG_` `<what>_seg`
+  (`combat_dirt_tile_seg`; the overland ones `map_<what>_seg`), `SND_` `_sfx` or `_seg`, `TBL_` `<what>_table` as MoO2's
+  `planet_size_table` (`experience_table`, `race_unrest_table`) or `<what>_names` for a table of names (`lair_names`,
+  `hero_level_names`), the EMM handles `<what>_emm_handle` as MoO2's `global_music_handle`, `MSG_` `msg_<what>`.
+- **The IDA names were read** where the code says what they hold: the `byte_42E..` arrays are the spell-exchange
+  lists (`exchange_ai_spells`, `exchange_offer_spells`, `exchange_counter_offer_spells` ...), `word_42E66` is
+  `reparations_amount`, `word_42E7E` `old_diplomacy_message_group`. `GUI_InHeroNaming` holds the item a merchant offers,
+  not a hero-naming flag: `hire_item_idx`.
+- **Held (10)**: `word_00EC`, `UU_IMG_NewG_OKBtn`, `IDK_Alchemy_Pict` (never used), the four `Wiz5_Spell_..` pointers and
+  `Some_AI_Turn_Var_2`/`_3` (only set, never read), and `GAME_MP_SpellVar_2` (SPECFX.LBX 54 or 55: what the pictures are
+  needs a look).
+
 For the ReMoM sessions:
 
 - **One rename collides on the way.** `HELP_lbx_file__ovr159` becomes `help_lbx_file__ovr159`, the current name of
@@ -236,6 +275,6 @@ For the ReMoM sessions:
 ## Next
 
 1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: hotkeys, LBX file names and
-   pieces, messages and name-table entries are done (no formats exist); the other globals in `MOX_Data.h` /
-   `MOM_Data.h` are next. Each family's list is handed to the ReMoM sessions as it is finished.
+   pieces, messages, name-table entries (no formats exist) and the other globals in `MOX_Data.h` / `MOM_Data.h`
+   are done. Left: the 10 held globals, and the module-static globals that are in no header. Each family's list is handed to the ReMoM sessions as it is finished.
 2. **ReMoM's AGENTS.md string rule is rewritten to this rule**, and the arrays are renamed, by the ReMoM sessions.

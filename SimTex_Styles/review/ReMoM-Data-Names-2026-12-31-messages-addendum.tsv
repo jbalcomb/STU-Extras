@@ -1,0 +1,17 @@
+remom_file	address	og_file	module	current_name	text	name	reason
+src/WIZARDS_Strings.c	WZD dseg:394C	ADVISORS.C	ovr076	str_Magic__ovr076	Magic	magic_msg__ovr076	the text; stu_strcpy; another WIZARDS module (CMBTDRW1.C) has magic_msg
+src/WIZARDS_Strings.c	WZD dseg:547C	SURVEYOR.C	ovr094	aDesert	Desert	desert_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5489	SURVEYOR.C	ovr094	aTundra	Tundra	tundra_msg	the text; Print_Centered
+src/WIZARDS_Strings.c	WZD dseg:5743	CMBTDRW1.C	ovr099	cnst_VortexMove_2	Magic	magic_msg__ovr099	the text; Print; another WIZARDS module (ADVISORS.C) has magic_msg
+src/WIZARDS_Strings.c	WZD dseg:5749	CMBTDRW1.C	ovr099	cnst_VortexMove_3	Vortex	vortex_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:5A9B	SCORE2.C	ovr107	cnst_HoF_String_2	Spells	spells_msg__ovr107	the text; stu_strcat; spells_msg is in three WIZARDS modules now
+src/WIZARDS_Strings.c	WZD dseg:5AB8	SCORE2.C	ovr107	cnst_HoF_String_6	Wizards	wizards_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:5D26	BOOK.C	ovr117	cnst_Rsrch_Page2	Spells	spells_msg__ovr117	the text; Add_Spellbook_Page; spells_msg is in three WIZARDS modules now
+src/WIZARDS_Strings.c	WZD dseg:5D2D	BOOK.C	ovr117	cnst_Special_Cost	Special	special_msg	the text; Get_String_Width, Print_To_Bitmap
+src/WIZARDS_Strings.c	WZD dseg:6275	SETTING.C	ovr125	cnst_SettingsGrp_3	Combat	combat_msg	the text; Print
+src/WIZARDS_Strings.c	WZD dseg:65D5	HIRE.C	ovr127	cnst_Hire_Msg_7	Hire	hire_msg	the text; Add_Button_Field, Print_Centered
+src/MOX_Strings.c	WZD dseg:73CB	FARLOAD.C	seg010	str_LBX_entry_	.LBX·[entry·	lbx_entry_msg	the text, the leading . dropped; stu_strcat
+src/MOX_Strings.c	WZD dseg:74B3	FARLOAD.C	seg010	str__is_not_an_LBX_file	·is·not·an·LBX·file	is_not_lbx_file_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:74C7	FARLOAD.C	seg010	str__exceeds_number_of_LBX_entries	·exceeds·number·of·LBX·entries	exceeds_number_of_lbx_entries_msg	the text; stu_strcat
+src/MOX_Strings.c	WZD dseg:75C4	FARLOAD.C	seg010	str__LBX_to	·LBX·to	lbx_to_msg	the text; stu_strcat
+src/WIZARDS_Strings.c	WZD dseg:4F25	DIPLOMAC.C	ovr085	spells_msg	[ Spells	spells_msg__ovr085	rename of an applied name: spells_msg is now in three WIZARDS modules, so each takes its module (rule 4)

@@ -1,0 +1,454 @@
+header	address	current_name	declaration	name	reason
+MOX_Data.h	WZD dseg:6F78;MGC dseg:34C4	COL_ConfirmShadows	uint8_t COL_ConfirmShadows[5]	confirm_shadow_colors	the same words in the SimTex form
+MOX_Data.h	WZD dseg:6F7D;MGC dseg:34C9	COL_Dialog_Text	uint8_t COL_Dialog_Text[5]	dialog_text_colors	the same words in the SimTex form
+MOX_Data.h	WZD dseg:7118;MGC dseg:38C4	COL_HLP_Titles	uint8_t COL_HLP_Titles[]	help_title_colors	the same words in the SimTex form
+MOX_Data.h	WZD dseg:711D;MGC dseg:38C9	COL_HLP_Text	uint8_t COL_HLP_Text[]	help_text_colors	the same words in the SimTex form
+MOX_Data.h	WZD dseg:7628;MGC dseg:4100	EMM_Pages_Reserved	int16_t EMM_Pages_Reserved	emm_pages_reserved	the same words in the SimTex form
+MOX_Data.h	WZD dseg:762A;MGC dseg:4102	EMM_Open_Handles	int16_t EMM_Open_Handles	emm_open_handles	the same words in the SimTex form
+MOX_Data.h	WZD dseg:8282;MGC dseg:4D54	GUI_Edit_Position	int16_t GUI_Edit_Position	cursor_position	MoO2 fields.c cursor_position, the same place in the field globals; MoO2 has the same name
+MOX_Data.h	WZD dseg:8284;MGC dseg:4D56	GUI_EditAnimStage	int16_t GUI_EditAnimStage	cursor_count	MoO2 fields.c cursor_count, the same place in the field globals; MoO2 has the same name
+MOX_Data.h	WZD dseg:8286;MGC dseg:4D58	GUI_EditCursorOn	int16_t GUI_EditCursorOn	cursor_on	MoO2 fields.c cursor_on, the same place in the field globals; MoO2 has the same name
+MOX_Data.h	WZD dseg:8290;MGC dseg:4D62	GUI_EditTimeOutType	int16_t GUI_EditTimeOutType	edit_timeout_type	the same words in the SimTex form
+MOX_Data.h	WZD dseg:CA8E;MGC dseg:904E	_draw_expanding_box	int16_t _draw_expanding_box	g_draw_expanding_box	leading _ dropped; draw_expanding_box is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOX_Data.h	WZD dseg:CB06;MGC dseg:90C6	m_warning_box_bottom_seg	SAMB_ptr m_warning_box_bottom_seg	warning_box_bottom_seg	ReMoM's m_ dropped
+MOX_Data.h	WZD dseg:CB08;MGC dseg:90C8	m_warning_box_top_seg	SAMB_ptr m_warning_box_top_seg	warning_box_top_seg	ReMoM's m_ dropped
+MOX_Data.h	WZD dseg:E5CA;MGC dseg:A5C0	tmp_SAMB_head	SAMB_ptr tmp_SAMB_head	tmp_samb_head	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5CE	RAM_MinKbytes	int16_t RAM_MinKbytes	ram_min_kbytes	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5E8;MGC dseg:A5DE	_gf_fhandle	FILE * _gf_fhandle	gf_fhandle	leading _ dropped
+MOX_Data.h	WZD dseg:E5EC;MGC dseg:A5E2	g_EmmHndl_OVERXYZ	SAMB_ptr g_EmmHndl_OVERXYZ	overxyz_emm_handle	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5EE;MGC dseg:A5E4	EMM_Data_Level	int16_t EMM_Data_Level	emm_data_level	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5F0;MGC dseg:A5E6	_EMMDATAH_seg	SAMB_ptr _EMMDATAH_seg	emmdatah_seg	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5F4;MGC dseg:A5EA	_VGAFILEH_seg	byte_ptr _VGAFILEH_seg	vgafileh_seg	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5F6;MGC dseg:A5EC	EMM_Handle_Reserved	int16_t EMM_Handle_Reserved	emm_handle_reserved	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5F8;MGC dseg:A5EE	EmmHndlNbr_YOMOMA	int16_t EmmHndlNbr_YOMOMA	yomoma_emm_handle_number	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5FA;MGC dseg:A5F0	EMM_OK	int16_t EMM_OK	emm_ok	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E5FC;MGC dseg:A5F2	EMM_Table	struct s_EMM_RECORD EMM_Table[40]	emm_table	the same words in the SimTex form
+MOX_Data.h	WZD dseg:E814;MGC dseg:A80A	m_current_special_color	int16_t m_current_special_color	current_special_color	ReMoM's m_ dropped
+MOX_Data.h	WZD dseg:E816;MGC dseg:A80C	m_current_highlight_color	int16_t m_current_highlight_color	current_highlight_color	ReMoM's m_ dropped
+MOX_Data.h	WZD dseg:E818;MGC dseg:A80E	m_current_normal_color	int16_t m_current_normal_color	current_normal_color	ReMoM's m_ dropped
+MOX_Data.h	WZD dseg:E81A;MGC dseg:A810	m_current_font_style	int16_t m_current_font_style	current_font_style	ReMoM's m_ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:00EC	word_00EC	int16_t word_00EC		hold: defined, never used: nothing to read
+MOM_Data.h	WZD dseg:011E;WZD dseg:0130	_wizard_abilities_names	char * _wizard_abilities_names[18]	wizard_abilities_names	leading _ dropped
+MOM_Data.h	WZD dseg:0156	_city_size_names	char * _city_size_names[7]	city_size_names	leading _ dropped
+MOM_Data.h	WZD dseg:0162	_magic_building_names	char * _magic_building_names[7]	magic_building_names	leading _ dropped
+MOM_Data.h	WZD dseg:019C;MGC dseg:020C	_unit_type_table	struct s_UNIT_TYPE _unit_type_table[NUM_UNIT_TYPES]	unit_type_table	leading _ dropped
+MOM_Data.h	WZD dseg:1D74	TBL_Experience	int16_t TBL_Experience[9]	experience_table	the same words in the SimTex form
+MOM_Data.h	WZD dseg:1D86;MGC dseg:1DF6	_race_type_table	struct s_RACE_TYPE _race_type_table[14]	race_type_table	leading _ dropped
+MOM_Data.h	WZD dseg:1EE4	_city_enchantment_names	char * _city_enchantment_names[26]	city_enchantment_names	leading _ dropped
+MOM_Data.h		_personality_type_names	char * _personality_type_names[6]	personality_type_names	leading _ dropped
+MOM_Data.h	WZD dseg:1FC8	TBL_AI_PRS_IDK_Mod	int16_t TBL_AI_PRS_IDK_Mod[6]	personality_relation_table	added to the relation by personality
+MOM_Data.h	WZD dseg:1FD4	_objective_type_names	char * _objective_type_names[5]	objective_type_names	leading _ dropped
+MOM_Data.h	WZD dseg:1FDE	TBL_AI_PRS_War_Mod	int16_t TBL_AI_PRS_War_Mod[6]	personality_war_table	added to the war chance by personality
+MOM_Data.h	WZD dseg:2E12	DBG_Alt_A_State	int16_t DBG_Alt_A_State	alt_a_debug_toggle	Alt-A debug toggle: turns random events off
+MOM_Data.h	WZD dseg:2E14	_given_chance_to_rename_home_city	int16_t _given_chance_to_rename_home_city	given_chance_to_rename_home_city	leading _ dropped
+MOM_Data.h	WZD dseg:35BA	_treaty_type_names	char * _treaty_type_names[5]	treaty_type_names	leading _ dropped
+MOM_Data.h	WZD dseg:3A50	USW_HeroAbilities	struct USW_HeroAbl USW_HeroAbilities[23]	hero_abilities	the same words in the SimTex form
+MOM_Data.h	WZD dseg:3C68	_unit_mutation_data	struct s_UNIT_MUTATION _unit_mutation_data[NUM_UNIT_MUTATIONS]	unit_mutation_data	leading _ dropped
+MOM_Data.h	WZD dseg:3C9E	_unit_enchantment_data	struct s_UNIT_ENCHANTMENT _unit_enchantment_data[NUM_UNIT_ENCHANTMENTS]	unit_enchantment_data	leading _ dropped
+MOM_Data.h	WZD dseg:3F52	USW_HeroLevels	char * USW_HeroLevels[9]	hero_level_names	the table of hero level names
+MOM_Data.h	WZD dseg:4A0C	m_event_good_array	int16_t m_event_good_array[NUM_EVENT_TYPES]	event_good_array	ReMoM's m_ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:4AB4	TBL_EZ_Names	char * TBL_EZ_Names[]	lair_names	the table of lair names
+MOM_Data.h	WZD dseg:6F76	_ai_move_path_idx	int16_t _ai_move_path_idx	ai_move_path_idx	leading _ dropped
+MOM_Data.h	WZD dseg:706E	_combat_wall_sprite_bank	int16_t _combat_wall_sprite_bank	combat_wall_sprite_bank	leading _ dropped
+MOM_Data.h	WZD dseg:7070	_combat_magic_wall_anim_skip	int16_t _combat_magic_wall_anim_skip	combat_magic_wall_anim_skip	leading _ dropped
+MOM_Data.h	WZD dseg:7074	_combat_magic_wall_anim_frame	int16_t _combat_magic_wall_anim_frame	combat_magic_wall_anim_frame	leading _ dropped
+MOM_Data.h	WZD dseg:7076	_combat_road_anim_frame	int16_t _combat_road_anim_frame	combat_road_anim_frame	leading _ dropped
+MOM_Data.h	WZD dseg:7078	_combat_water_anim_frame	int16_t _combat_water_anim_frame	combat_water_anim_frame	leading _ dropped
+MOM_Data.h	WZD dseg:707A	_combat_mud_anim_phase	int16_t _combat_mud_anim_phase	combat_mud_anim_phase	leading _ dropped
+MOM_Data.h	WZD dseg:707E	_combat_chaos_node_anim_frame	int16_t _combat_chaos_node_anim_frame	combat_chaos_node_anim_frame	leading _ dropped
+MOM_Data.h	WZD dseg:7082	uu_combat_movement_variable	int16_t uu_combat_movement_variable	combat_movement_variable	the uu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:7084	niu_projectile_anim_frame_2	int16_t niu_projectile_anim_frame_2	projectile_anim_frame_2	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:7088	_combat_vortex_anim_frame	int16_t _combat_vortex_anim_frame	combat_vortex_anim_frame	leading _ dropped
+MOM_Data.h	WZD dseg:7090	_combat_curse_anim_frame	int16_t _combat_curse_anim_frame	combat_curse_anim_frame	leading _ dropped
+MOM_Data.h	WZD dseg:7098	_combat_unit_attack_anim_frame	int16_t _combat_unit_attack_anim_frame	combat_unit_attack_anim_frame	leading _ dropped
+MOM_Data.h	WZD dseg:709A	_combat_unit_defend_anim_frame	int16_t _combat_unit_defend_anim_frame	combat_unit_defend_anim_frame	leading _ dropped
+MOM_Data.h	WZD dseg:709C	_combat_skip_map_generation	int16_t _combat_skip_map_generation	combat_skip_map_generation	leading _ dropped
+MOM_Data.h	WZD dseg:8890	_ai_continents	struct s_AI_CONTINENTS _ai_continents	ai_continents	leading _ dropped
+MOM_Data.h	WZD dseg:8F98	_ai_reevaluate_summoning_circle_countdown	int16_t * _ai_reevaluate_summoning_circle_countdown	ai_reevaluate_summoning_circle_countdown	leading _ dropped
+MOM_Data.h	WZD dseg:8F9A	_ai_landmass_settler_targets_wy_array	int16_t * _ai_landmass_settler_targets_wy_array[NUM_PLANES]	ai_landmass_settler_targets_wy_array	leading _ dropped
+MOM_Data.h	WZD dseg:8F9E	_ai_landmass_settler_targets_wx_array	int16_t * _ai_landmass_settler_targets_wx_array[NUM_PLANES]	ai_landmass_settler_targets_wx_array	leading _ dropped
+MOM_Data.h	WZD dseg:8FA2	Wiz5_Spell_50h	uint8_t * Wiz5_Spell_50h		hold: only set (pointers into player 5's spell list), never read
+MOM_Data.h	WZD dseg:8FA4	Wiz5_Spell_64h	uint8_t * Wiz5_Spell_64h		hold: only set, never read
+MOM_Data.h	WZD dseg:8FA6	Wiz5_Spell_28h	uint8_t * Wiz5_Spell_28h		hold: only set, never read
+MOM_Data.h	WZD dseg:8FA8	Wiz5_Spell_3Ch	uint8_t * Wiz5_Spell_3Ch		hold: only set, never read
+MOM_Data.h	WZD dseg:8FAA	_ai_reevaluate_continents_countdown	int16_t * _ai_reevaluate_continents_countdown	ai_reevaluate_continents_countdown	leading _ dropped
+MOM_Data.h	WZD dseg:8FAC	_ai_landmass_settler_targets	int16_t * _ai_landmass_settler_targets[NUM_PLANES]	ai_landmass_settler_targets	leading _ dropped
+MOM_Data.h	WZD dseg:8FB0	_ai_landmass_war_targets	int16_t * _ai_landmass_war_targets[NUM_PLANES]	ai_landmass_war_targets	leading _ dropped
+MOM_Data.h	WZD dseg:8FB4	_ai_landmass_bit_field	char _ai_landmass_bit_field[NUM_PLANES][8]	ai_landmass_bit_field	leading _ dropped
+MOM_Data.h	WZD dseg:8FC4	Some_AI_Turn_Var_2	int16_t Some_AI_Turn_Var_2		hold: only set to 0, never read
+MOM_Data.h	WZD dseg:8FC6	Some_AI_Turn_Var_3	int16_t Some_AI_Turn_Var_3		hold: only set to 0, never read
+MOM_Data.h	WZD dseg:8FC8	_ai_targets_value	int16_t _ai_targets_value[25]	ai_targets_value	leading _ dropped
+MOM_Data.h	WZD dseg:8FFA	_ai_targets_strength	int16_t _ai_targets_strength[25]	ai_targets_strength	leading _ dropped
+MOM_Data.h	WZD dseg:902C	_ai_targets_wy	int16_t _ai_targets_wy[25]	ai_targets_wy	leading _ dropped
+MOM_Data.h	WZD dseg:905E	_ai_targets_wx	int16_t _ai_targets_wx[25]	ai_targets_wx	leading _ dropped
+MOM_Data.h	WZD dseg:9092	_ai_targets_count	int16_t _ai_targets_count	ai_targets_count	leading _ dropped
+MOM_Data.h	WZD dseg:9096	_ai_ferry_count	int16_t _ai_ferry_count	ai_ferry_count	leading _ dropped
+MOM_Data.h	WZD dseg:9098	_ai_ferry_wp_array	int16_t _ai_ferry_wp_array[MAX_AI_FERRIES]	ai_ferry_wp_array	leading _ dropped
+MOM_Data.h	WZD dseg:90B6	_ai_ferry_wy_array	int16_t _ai_ferry_wy_array[MAX_AI_FERRIES]	ai_ferry_wy_array	leading _ dropped
+MOM_Data.h	WZD dseg:90D4	_ai_ferry_wx_array	int16_t _ai_ferry_wx_array[MAX_AI_FERRIES]	ai_ferry_wx_array	leading _ dropped
+MOM_Data.h	WZD dseg:90F2	_ai_landmass_strength_ratios	int16_t * _ai_landmass_strength_ratios[NUM_PLANES]	ai_landmass_strength_ratios	leading _ dropped
+MOM_Data.h		_ai_landmass_enemy_values	int16_t * _ai_landmass_enemy_values[NUM_PLANES]	ai_landmass_enemy_values	leading _ dropped
+MOM_Data.h		_ai_landmass_own_values	int16_t * _ai_landmass_own_values[NUM_PLANES]	ai_landmass_own_values	leading _ dropped
+MOM_Data.h	WZD dseg:90FE	_ai_landmass_enemy_strengths	int16_t * _ai_landmass_enemy_strengths[NUM_PLANES]	ai_landmass_enemy_strengths	leading _ dropped
+MOM_Data.h	WZD dseg:9102	_ai_landmass_own_strengths	int16_t * _ai_landmass_own_strengths[NUM_PLANES]	ai_landmass_own_strengths	leading _ dropped
+MOM_Data.h	WZD dseg:9106	_ai_all_enemy_stacks	struct s_AI_TARGET * _ai_all_enemy_stacks	ai_all_enemy_stacks	leading _ dropped
+MOM_Data.h	WZD dseg:9108	_ai_all_own_stacks	struct s_AI_STACK_DATA * _ai_all_own_stacks	ai_all_own_stacks	leading _ dropped
+MOM_Data.h	WZD dseg:910A	_ai_all_enemy_stack_count	int16_t _ai_all_enemy_stack_count	ai_all_enemy_stack_count	leading _ dropped
+MOM_Data.h	WZD dseg:910C	_ai_all_own_stack_count	int16_t _ai_all_own_stack_count	ai_all_own_stack_count	leading _ dropped
+MOM_Data.h	WZD dseg:910E	_cp_hostile_opponents	int16_t _cp_hostile_opponents[NUM_PLAYERS]	cp_hostile_opponents	leading _ dropped
+MOM_Data.h	WZD dseg:911A	_cp_hostile_opponent_count	int16_t _cp_hostile_opponent_count	cp_hostile_opponent_count	leading _ dropped
+MOM_Data.h	WZD dseg:911C	g_niu_ai_spell_info_list	SAMB_ptr g_niu_ai_spell_info_list	g_ai_spell_info_list	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:911E	g_niu_ai_spell_info_count	int16_t g_niu_ai_spell_info_count	g_ai_spell_info_count	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:9122	_ai_all_enemy_garrison_strengths	int16_t * _ai_all_enemy_garrison_strengths	ai_all_enemy_garrison_strengths	leading _ dropped
+MOM_Data.h	WZD dseg:9124	_ai_all_own_garrison_strengths	int16_t * _ai_all_own_garrison_strengths	ai_all_own_garrison_strengths	leading _ dropped
+MOM_Data.h	WZD dseg:9126	_ai_all_enemy_city_values	int16_t * _ai_all_enemy_city_values	ai_all_enemy_city_values	leading _ dropped
+MOM_Data.h	WZD dseg:9128	_ai_all_own_city_values	int16_t * _ai_all_own_city_values	ai_all_own_city_values	leading _ dropped
+MOM_Data.h	WZD dseg:9132	SND_SpellCast	SAMB_ptr SND_SpellCast	spell_cast_sfx	a loaded sound effect
+MOM_Data.h	WZD dseg:9134	SND_Spell_Music	SAMB_ptr SND_Spell_Music	spell_music_seg	the loaded spell music
+MOM_Data.h	WZD dseg:9136	_ITEMS	struct s_ITEM * _ITEMS	item	MoO2 names its game-data arrays in the singular: planet, player, ship, star
+MOM_Data.h	WZD dseg:913A	_prefab_item_table	SAMB_ptr _prefab_item_table	prefab_item_table	leading _ dropped
+MOM_Data.h	WZD dseg:9232	_HEROES2	struct s_HEROES ** const _HEROES2	hero	MoO2 singular; the per-player hero tables; ReMoM also has hero as a struct field or a local/parameter: rename the locals/parameters first (see the doc)
+MOM_Data.h	WZD dseg:924A	_computer_player_did_flee	int16_t _computer_player_did_flee	computer_player_did_flee	leading _ dropped
+MOM_Data.h	WZD dseg:9270	_wall_rise_frame	int16_t _wall_rise_frame	wall_rise_frame	leading _ dropped
+MOM_Data.h	WZD dseg:9272	_wall_rise_on	int16_t _wall_rise_on	wall_rise_on	leading _ dropped
+MOM_Data.h	WZD dseg:9284;WZD dseg:9286	_combat_environ	int16_t _combat_environ	combat_environ	leading _ dropped
+MOM_Data.h		_combat_environ_idx	int16_t _combat_environ_idx	combat_environ_idx	leading _ dropped
+MOM_Data.h	WZD dseg:9390	SND_Music_Segment	SAMB_ptr SND_Music_Segment	music_seg	the buffer music is loaded into
+MOM_Data.h	WZD dseg:939A	_combat_terrain_pict_segs	SAMB_ptr _combat_terrain_pict_segs[55]	combat_terrain_pict_segs	leading _ dropped
+MOM_Data.h	WZD dseg:9452	_spellbook_small_text	SAMB_ptr _spellbook_small_text	spellbook_small_text	leading _ dropped
+MOM_Data.h	WZD dseg:9454	_spellbook_small_symbols	SAMB_ptr _spellbook_small_symbols[NUM_MAGIC_REALMS]	spellbook_small_symbols	leading _ dropped
+MOM_Data.h	WZD dseg:9460	_spellbook_big_seg	SAMB_ptr _spellbook_big_seg	spellbook_big_seg	leading _ dropped
+MOM_Data.h	WZD dseg:9464	_spellbook_big_right_corner_seg	SAMB_ptr _spellbook_big_right_corner_seg	spellbook_big_right_corner_seg	leading _ dropped
+MOM_Data.h	WZD dseg:9466	_spellbook_big_left_corner_seg	SAMB_ptr _spellbook_big_left_corner_seg	spellbook_big_left_corner_seg	leading _ dropped
+MOM_Data.h	WZD dseg:9468	_spellbook_small_right_corner_seg	SAMB_ptr _spellbook_small_right_corner_seg	spellbook_small_right_corner_seg	leading _ dropped
+MOM_Data.h	WZD dseg:946A	_spellbook_small_left_corner_seg	SAMB_ptr _spellbook_small_left_corner_seg	spellbook_small_left_corner_seg	leading _ dropped
+MOM_Data.h	WZD dseg:946E	_spellbook_small_seg	SAMB_ptr _spellbook_small_seg	spellbook_small_seg	leading _ dropped
+MOM_Data.h	WZD dseg:9470	_combat_results_scroll_bottom_seg	SAMB_ptr _combat_results_scroll_bottom_seg	combat_results_scroll_bottom_seg	leading _ dropped
+MOM_Data.h	WZD dseg:9484	m_alchemy_pow2gold_seg	SAMB_ptr m_alchemy_pow2gold_seg	alchemy_pow2gold_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:9486	m_alchemy_bar_pict_seg	SAMB_ptr m_alchemy_bar_pict_seg	alchemy_bar_pict_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:9488	m_alchemy_right_arrow_button_seg	SAMB_ptr m_alchemy_right_arrow_button_seg	alchemy_right_arrow_button_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:948A	m_alchemy_left_arrow_button_seg	SAMB_ptr m_alchemy_left_arrow_button_seg	alchemy_left_arrow_button_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:948C	m_alchemy_cancel_button_seg	SAMB_ptr m_alchemy_cancel_button_seg	alchemy_cancel_button_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:948E	m_alchemy_ok_button_seg	SAMB_ptr m_alchemy_ok_button_seg	alchemy_ok_button_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:9490	UU_IMG_NewG_OKBtn	SAMB_ptr UU_IMG_NewG_OKBtn		hold: never used
+MOM_Data.h	WZD dseg:9492	IDK_Alchemy_Pict	SAMB_ptr IDK_Alchemy_Pict		hold: never used
+MOM_Data.h	WZD dseg:9494	m_alchemy_star_seg	SAMB_ptr m_alchemy_star_seg	alchemy_star_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:9496	m_alchemy_background_seg	SAMB_ptr m_alchemy_background_seg	alchemy_background_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:949A	IMG_CTY_RightBldTab	SAMB_ptr IMG_CTY_RightBldTab	city_right_building_tab_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:949C	IMG_CTY_LeftBldTab	SAMB_ptr IMG_CTY_LeftBldTab	city_left_building_tab_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:949E	_enemy_city_seg	SAMB_ptr _enemy_city_seg	enemy_city_seg	leading _ dropped
+MOM_Data.h	WZD dseg:9548	IMG_OVL_BuildBtn_BG	SAMB_ptr IMG_OVL_BuildBtn_BG	build_button_background_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9644	_city_idx	int16_t _city_idx	g_city_idx	leading _ dropped; city_idx is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:9648	UnitDraw_WorkArea	SAMB_ptr UnitDraw_WorkArea	unit_draw_work_area	the same words in the SimTex form
+MOM_Data.h	WZD dseg:973E	_minimap_grid_field	int16_t _minimap_grid_field	minimap_grid_field	leading _ dropped
+MOM_Data.h	WZD dseg:9740	_main_map_grid_field	int16_t _main_map_grid_field	main_map_grid_field	leading _ dropped
+MOM_Data.h	WZD dseg:9742	_minimap_grid_x	int64_t _minimap_grid_x	minimap_grid_x	leading _ dropped
+MOM_Data.h	WZD dseg:9744	_minimap_grid_y	int64_t _minimap_grid_y	minimap_grid_y	leading _ dropped
+MOM_Data.h	WZD dseg:974A	_prev_world_y	int16_t _prev_world_y	prev_world_y	leading _ dropped
+MOM_Data.h	WZD dseg:974C	_prev_world_x	int16_t _prev_world_x	prev_world_x	leading _ dropped
+MOM_Data.h	WZD dseg:974E	_main_map_grid_x	int64_t _main_map_grid_x	main_map_grid_x	leading _ dropped
+MOM_Data.h	WZD dseg:9750	_main_map_grid_y	int64_t _main_map_grid_y	main_map_grid_y	leading _ dropped
+MOM_Data.h	WZD dseg:9754	_unitlist_bottom_seg	SAMB_ptr _unitlist_bottom_seg	unitlist_bottom_seg	leading _ dropped
+MOM_Data.h	WZD dseg:9756	_unitlist_background_seg	SAMB_ptr _unitlist_background_seg	unitlist_background_seg	leading _ dropped
+MOM_Data.h	WZD dseg:979A	m_diplomac_mood_portrait_seg	SAMB_ptr m_diplomac_mood_portrait_seg	diplomac_mood_portrait_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:979E	IMG_USW_Portrt_Brdr	SAMB_ptr IMG_USW_Portrt_Brdr	unit_view_portrait_border_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9920	DBG_Alt_T_State	int16_t DBG_Alt_T_State	alt_t_debug_toggle	Alt-T debug toggle; nothing reads it
+MOM_Data.h	WZD dseg:998E	_screen_seg	SAMB_ptr _screen_seg	screen_seg	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:9992	_page_flip_grow_out_frames	int16_t _page_flip_grow_out_frames	page_flip_grow_out_frames	leading _ dropped
+MOM_Data.h	WZD dseg:9994	_page_flip_grow_out_y	int16_t _page_flip_grow_out_y	page_flip_grow_out_y	leading _ dropped
+MOM_Data.h	WZD dseg:9996	_page_flip_grow_out_x	int16_t _page_flip_grow_out_x	page_flip_grow_out_x	leading _ dropped
+MOM_Data.h	WZD dseg:999C	_unit_stack_count	int16_t _unit_stack_count	unit_stack_count	leading _ dropped
+MOM_Data.h	WZD dseg:999E	_unit_stack	struct s_STACK _unit_stack[MAX_STACK]	unit_stack	leading _ dropped
+MOM_Data.h	WZD dseg:99C2	MSG_CityLost_Count	int8_t MSG_CityLost_Count	msg_city_lost_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:99C3	MSG_CityLost_Names	char MSG_CityLost_Names[(20 * 20)]	msg_city_lost_names	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9ADB	MSG_CityGained_Count	int8_t MSG_CityGained_Count	msg_city_gained_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9ADC	MSG_CityGained_Array	int8_t MSG_CityGained_Array[20]	msg_city_gained_array	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9AF2	MSG_Building_Complete	struct s_MSG_BUILDING_COMPLETE MSG_Building_Complete[20]	msg_building_complete	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9B42	MSG_BldLost_Count	int8_t MSG_BldLost_Count	msg_building_lost_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9B44	MSG_BldLost_Array	struct s_MSG_BUILDING_LOST MSG_BldLost_Array[20]	msg_building_lost_array	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9BE6	MSG_UnitKilled_Count	int8_t MSG_UnitKilled_Count	msg_unit_killed_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9BE8	MSG_UnitKilled_Array	struct s_MSG_UNIT_KILLED MSG_UnitKilled_Array[20]	msg_unit_killed_array	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C38	MSG_CityGrowth_Count	int8_t MSG_CityGrowth_Count	msg_city_growth_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C39	MSG_CityGrowth_Array	uint8_t MSG_CityGrowth_Array[20]	msg_city_growth_array	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C4D	MSG_CityDeath_Count	int8_t MSG_CityDeath_Count	msg_city_death_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C4E	MSG_CityDeath_Array	uint8_t MSG_CityDeath_Array[20]	msg_city_death_array	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C62	MSG_UEsLost_Count	int8_t MSG_UEsLost_Count	msg_unit_enchantments_lost_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C63	MSG_UEsLost_Array	uint8_t MSG_UEsLost_Array[20]	msg_unit_enchantments_lost_array	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C77	MSG_CEsLost_Count	int8_t MSG_CEsLost_Count	msg_city_enchantments_lost_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C78	MSG_CEsLost_Array	uint8_t MSG_CEsLost_Array[20]	msg_city_enchantments_lost_array	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C8C	MSG_GEs_Lost	int8_t MSG_GEs_Lost	msg_global_enchantments_lost	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9C8E	_page_flip_effect	int16_t _page_flip_effect	page_flip_effect	leading _ dropped
+MOM_Data.h	WZD dseg:9C90	_ai_move_path_table	struct s_AI_MOVE_PATH * _ai_move_path_table	ai_move_path_table	leading _ dropped
+MOM_Data.h	WZD dseg:9CB0	_square_explored	uint8_t * _square_explored	g_square_explored	leading _ dropped; square_explored is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:9CB4	_map_square_flags	uint8_t * _map_square_flags	map_square_flags	leading _ dropped
+MOM_Data.h	WZD dseg:9CB8	_map_square_terrain_specials	uint8_t * _map_square_terrain_specials	map_square_terrain_specials	leading _ dropped
+MOM_Data.h	WZD dseg:9CBC;WZD dseg:9CC0;WZD dseg:9CC4;WZD dseg:9CC8;WZD dseg:9CCC	_CITIES	struct s_CITY * _CITIES	city	MoO2 names its game-data arrays in the singular; ReMoM also has city as a struct field or a local/parameter: rename the locals/parameters first (see the doc)
+MOM_Data.h		_LAIRS	struct s_LAIR * _LAIRS	lair	MoO2 singular
+MOM_Data.h		_TOWERS	struct s_TOWER * _TOWERS	tower	MoO2 singular
+MOM_Data.h		_FORTRESSES	struct s_FORTRESS * _FORTRESSES	fortress	MoO2 singular
+MOM_Data.h		_NODES	struct s_NODE * _NODES	node	MoO2 singular
+MOM_Data.h		_landmasses	uint8_t * _landmasses	landmasses	leading _ dropped
+MOM_Data.h		_world_maps	uint8_t * _world_maps	world_maps	leading _ dropped
+MOM_Data.h	WZD dseg:9CE0	TBL_Unrest	int8_t * TBL_Unrest[NUM_RACES]	race_unrest_table	unrest by capital race and city race
+MOM_Data.h	WZD dseg:9D1A	tmp_World_Data_Paras	uint16_t tmp_World_Data_Paras	world_data_paragraphs	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9D1C	World_Data_Extra	SAMB_ptr World_Data_Extra	world_data_extra	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9D20	World_Data	SAMB_ptr World_Data	world_data	the same words in the SimTex form
+MOM_Data.h		_ai_landmass_dock_squares_heads	int16_t * _ai_landmass_dock_squares_heads[NUM_PLANES]	ai_landmass_dock_squares_heads	leading _ dropped
+MOM_Data.h		_ai_landmass_dock_squares_lists	int16_t * _ai_landmass_dock_squares_lists[NUM_PLANES]	ai_landmass_dock_squares_lists	leading _ dropped
+MOM_Data.h		_ai_landmass_dock_squares_wy_array	int8_t * _ai_landmass_dock_squares_wy_array[NUM_PLANES]	ai_landmass_dock_squares_wy_array	leading _ dropped
+MOM_Data.h		_ai_landmass_dock_squares_wx_array	int8_t * _ai_landmass_dock_squares_wx_array[NUM_PLANES]	ai_landmass_dock_squares_wx_array	leading _ dropped
+MOM_Data.h	WZD dseg:9D4A	_ai_own_stack_count	int16_t _ai_own_stack_count	ai_own_stack_count	leading _ dropped
+MOM_Data.h	WZD dseg:9D4C	_ai_own_stack_unit_list	int16_t * _ai_own_stack_unit_list[80]	ai_own_stack_unit_list	leading _ dropped
+MOM_Data.h	WZD dseg:9E8C	_ai_own_stack_unit_count	SAMB_ptr _ai_own_stack_unit_count	ai_own_stack_unit_count	leading _ dropped
+MOM_Data.h	WZD dseg:9E90	_ai_own_stack_type	SAMB_ptr _ai_own_stack_type	ai_own_stack_type	leading _ dropped
+MOM_Data.h	WZD dseg:9E94	_ai_own_stack_wp	SAMB_ptr _ai_own_stack_wp	ai_own_stack_wp	leading _ dropped
+MOM_Data.h	WZD dseg:9E98	_ai_own_stack_wy	SAMB_ptr _ai_own_stack_wy	ai_own_stack_wy	leading _ dropped
+MOM_Data.h	WZD dseg:9E9C	_ai_own_stack_wx	SAMB_ptr _ai_own_stack_wx	ai_own_stack_wx	leading _ dropped
+MOM_Data.h	WZD dseg:9EA0	_ai_landmass_land_squares_heads	int16_t * _ai_landmass_land_squares_heads[NUM_PLANES]	ai_landmass_land_squares_heads	leading _ dropped
+MOM_Data.h	WZD dseg:9EA8	_ai_landmass_land_squares_lists	int16_t * _ai_landmass_land_squares_lists[NUM_PLANES]	ai_landmass_land_squares_lists	leading _ dropped
+MOM_Data.h	WZD dseg:9EB0	_ai_landmass_land_squares_wy_array	int8_t * _ai_landmass_land_squares_wy_array[NUM_PLANES]	ai_landmass_land_squares_wy_array	leading _ dropped
+MOM_Data.h	WZD dseg:9EB8	_ai_landmass_land_squares_wx_array	int8_t * _ai_landmass_land_squares_wx_array[NUM_PLANES]	ai_landmass_land_squares_wx_array	leading _ dropped
+MOM_Data.h	WZD dseg:9EC0	EmmHndl_CONTXXX	SAMB_ptr EmmHndl_CONTXXX	contxxx_emm_handle	the same words in the SimTex form
+MOM_Data.h	WZD dseg:9EC2	_UNITS	struct s_UNIT * _UNITS	unit	MoO2 names its game-data arrays in the singular
+MOM_Data.h	WZD dseg:9ECA	_players	struct s_WIZARD _players[NUM_PLAYERS]	player	MoO2 player; ReMoM also has player as a struct field or a local/parameter: rename the locals/parameters first (see the doc)
+MOM_Data.h	WZD dseg:BB7A	_help_entries	struct s_HELP_ENTRY _help_entries[50]	help_entries	leading _ dropped
+MOM_Data.h	WZD dseg:BD82	_active_world_y	int16_t _active_world_y	active_world_y	leading _ dropped
+MOM_Data.h	WZD dseg:BD84	_active_world_x	int16_t _active_world_x	active_world_x	leading _ dropped
+MOM_Data.h		_map_plane	int16_t _map_plane	g_map_plane	leading _ dropped; map_plane is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h		_map_y	int16_t _map_y	g_map_y	leading _ dropped; map_y is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h		_map_x	int16_t _map_x	g_map_x	leading _ dropped; map_x is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:BD8C	_current_player_idx	int16_t _current_player_idx	current_player_idx	leading _ dropped
+MOM_Data.h	WZD dseg:BD8E	_unit	int16_t _unit	cur_unit	the active unit, as MoO2 cur_ship
+MOM_Data.h		_turn	int16_t _turn	turn	leading _ dropped
+MOM_Data.h		_units	int16_t _units	n_units	the unit count, as MoO2 n_planets, n_stars
+MOM_Data.h		_cities	int16_t _cities	n_cities	the city count, as MoO2 n_planets
+MOM_Data.h		_difficulty	int16_t _difficulty	g_difficulty	leading _ dropped; difficulty is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h		_magic	int16_t _magic	g_magic	leading _ dropped; magic is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h		_landsize	int16_t _landsize	g_landsize	leading _ dropped; landsize is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h		_num_players	int16_t _num_players	n_players	the player count, as MoO2 n_planets
+MOM_Data.h	WZD dseg:BF80	m_city_no_buy	int16_t m_city_no_buy	city_no_buy	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFA2	_garrison_window_start_y	int16_t _garrison_window_start_y	garrison_window_start_y	leading _ dropped
+MOM_Data.h	WZD dseg:BFA4	_garrison_window_start_x	int16_t _garrison_window_start_x	garrison_window_start_x	leading _ dropped
+MOM_Data.h	WZD dseg:BFAE	m_city_screen_product_name	char * m_city_screen_product_name	city_screen_product_name	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFB0	m_city_production_cost	int16_t m_city_production_cost	city_production_cost	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFB2	m_city_n_turns_to_produce	int16_t m_city_n_turns_to_produce	city_n_turns_to_produce	ReMoM's m_ dropped
+MOM_Data.h		m_resource_line_labels	char * m_resource_line_labels[15]	resource_line_labels	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFDC	m_resource_breakdown	int16_t * m_resource_breakdown	resource_breakdown	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFDE	m_resource_line_count	int16_t m_resource_line_count	resource_line_count	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFE0	m_resource_first_line	int16_t m_resource_first_line	resource_first_line	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFE2	m_resource_window_bottom_seg	SAMB_ptr m_resource_window_bottom_seg	resource_window_bottom_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFE4	m_resource_window_top_seg	SAMB_ptr m_resource_window_top_seg	resource_window_top_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:BFE6	m_resource_id	int16_t m_resource_id	g_resource_id	ReMoM's m_ dropped; resource_id is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:C00E	_ulw_window_field	int16_t _ulw_window_field	ulw_window_field	leading _ dropped
+MOM_Data.h	WZD dseg:C010	_ulw_full_screen_ESC_field	int16_t _ulw_full_screen_ESC_field	ulw_full_screen_esc_field	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C03E	niu_overland_var_2	int16_t niu_overland_var_2	overland_var_2	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C040	niu_overland_flag_4	int16_t niu_overland_flag_4	overland_flag_4	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C042	_stack_selection_changed	int16_t _stack_selection_changed	stack_selection_changed	leading _ dropped
+MOM_Data.h	WZD dseg:C044	_move_stack_hook_called	int16_t _move_stack_hook_called	move_stack_hook_called	leading _ dropped
+MOM_Data.h	WZD dseg:C046	niu_map_screen_field_1	int16_t niu_map_screen_field_1	map_screen_field_1	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C048	niu_map_screen_field_2	int16_t niu_map_screen_field_2	map_screen_field_2	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C04A	niu_map_screen_field_3	int16_t niu_map_screen_field_3	map_screen_field_3	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C04C	niu_map_screen_field_4	int16_t niu_map_screen_field_4	map_screen_field_4	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C064	niu_next_stack_has_goto	int16_t niu_next_stack_has_goto	next_stack_has_goto	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C066	_active_stack_path_length	int16_t _active_stack_path_length	active_stack_path_length	leading _ dropped
+MOM_Data.h	WZD dseg:C068	_active_stack_has_path	int16_t _active_stack_has_path	active_stack_has_path	leading _ dropped
+MOM_Data.h	WZD dseg:C072	_plane_button	int16_t _plane_button	plane_button	leading _ dropped
+MOM_Data.h	WZD dseg:C082	_unit_window_start_y	int16_t _unit_window_start_y	unit_window_start_y	leading _ dropped
+MOM_Data.h	WZD dseg:C084	_unit_window_start_x	int16_t _unit_window_start_x	unit_window_start_x	leading _ dropped
+MOM_Data.h	WZD dseg:C086	_reduced_map_seg	SAMB_ptr _reduced_map_seg	reduced_map_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C09A	m_citylist_first_item	int16_t m_citylist_first_item	citylist_first_item	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C09C	m_city_list_count	int16_t m_city_list_count	city_list_count	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C09E	m_cities_list_field_count	int16_t m_cities_list_field_count	cities_list_field_count	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C0A0	m_cities_list_fields	int16_t m_cities_list_fields[9]	cities_list_fields	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C0B2	UU_citylist_some_y	int16_t UU_citylist_some_y	citylist_y	set to 16, never read
+MOM_Data.h	WZD dseg:C0B4	UU_citylist_some_x	int16_t UU_citylist_some_x	citylist_x	set to 16, never read
+MOM_Data.h	WZD dseg:C0B6	m_city_list_array	int16_t * m_city_list_array	city_list_array	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C0C4	m_army_list_count	int16_t m_army_list_count	army_list_count	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C0CC	m_armies_list_field_count	int16_t m_armies_list_field_count	armies_list_field_count	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C0DC	m_armies_list_fields	int16_t * m_armies_list_fields	armies_list_fields	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C112	m_armies_wp	byte_ptr m_armies_wp	armies_wp	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C116	m_armies_wy	byte_ptr m_armies_wy	armies_wy	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C118	m_armies_wx	byte_ptr m_armies_wx	armies_wx	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C1E0	UV_item_icon_pict_seg	SAMB_ptr UV_item_icon_pict_seg	unit_view_item_icon_pict_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C25E	m_item_icon_workarea	SAMB_ptr m_item_icon_workarea	item_icon_workarea	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C2D8	EVNT_LostPopulation	int16_t EVNT_LostPopulation	event_lost_population	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C2DA	EVNT_LostUnitCount	int16_t EVNT_LostUnitCount	event_lost_unit_count	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C2DC	EVNT_DestroyedBldngs	int16_t EVNT_DestroyedBldngs	event_destroyed_buildings	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C2DE	m_event_player_idx	int16_t m_event_player_idx	event_player_idx	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C2E2	EVNT_MsgDataValue	int16_t EVNT_MsgDataValue	event_message_value	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C2E4	m_event_city_idx	int16_t m_event_city_idx	event_city_idx	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C2E6	m_current_event	int16_t m_current_event	current_event	ReMoM's m_ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C2E8	m_event_message_type	int16_t m_event_message_type	event_message_type	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C300	m_item_wp	int16_t m_item_wp	item_wp	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C302	m_item_wy	int16_t m_item_wy	item_wy	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C304	m_item_wx	int16_t m_item_wx	item_wx	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C30E	m_diplomacy_test_value	int16_t m_diplomacy_test_value	diplomacy_test_value	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C320	IDK_DIPLO_NIU	uint8_t IDK_DIPLO_NIU[100]	exchange_counter_offer_spells	ten counter-offer spells for each offer
+MOM_Data.h	WZD dseg:C384	byte_42E24	uint8_t byte_42E24[10]	exchange_counter_offer_counts	the number of counter-offers for each offer
+MOM_Data.h	WZD dseg:C38E	byte_42E2E	uint8_t byte_42E2E[10]	exchange_offer_spells	the AI spell of each offer
+MOM_Data.h	WZD dseg:C398	byte_42E38	uint8_t byte_42E38	exchange_offer_count	the number of AI spells the human can answer
+MOM_Data.h	WZD dseg:C399	byte_42E39	uint8_t byte_42E39[10]	exchange_ai_spell_values	the values of the spells the AI offers
+MOM_Data.h	WZD dseg:C3A3	byte_42E43	uint8_t byte_42E43[10]	exchange_ai_spells	the spells the AI offers in a spell exchange
+MOM_Data.h	WZD dseg:C3AD	byte_42E4D	uint8_t byte_42E4D	exchange_ai_spell_count	the number of spells the AI offers in a spell exchange (DIPLOMAC.C)
+MOM_Data.h	WZD dseg:C3AE	m_exchange_spell_values	uint8_t m_exchange_spell_values[10]	exchange_spell_values	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C3B8	m_exchange_spell_list	uint8_t m_exchange_spell_list[10]	exchange_spell_list	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C3C2	m_exchange_spell_count	uint8_t m_exchange_spell_count	exchange_spell_count	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C3C4	Target_Player	int16_t Target_Player	target_player	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C3C6	word_42E66	int16_t word_42E66	reparations_amount	the gold of the reparations, printed into message 69
+MOM_Data.h	WZD dseg:C3C8	Spell_Index	int16_t Spell_Index	spell_index	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C3D4	m_diplomacy_current_music	int16_t m_diplomacy_current_music	diplomacy_current_music	ReMoM's m_ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C3DE	word_42E7E	int16_t word_42E7E	old_diplomacy_message_group	the last diplomacy_message_group drawn, as MoO2 old_response_message
+MOM_Data.h	WZD dseg:C3E0	m_diplomacy_message_IDK_group	int16_t m_diplomacy_message_IDK_group	diplomacy_message_group	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C3E2	G_DIPL_ComposedMessage	char * G_DIPL_ComposedMessage	diplomacy_composed_message	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C3E4	m_diplomacy_message	char * m_diplomacy_message	diplomacy_message	ReMoM's m_ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C3E6	m_break_treaty_player3	int16_t m_break_treaty_player3	break_treaty_player3	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C3E8	m_IDK_old_diplomatic_order	int16_t m_IDK_old_diplomatic_order	old_diplomatic_order	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C3EA	m_diplomsg_1_record_sub_number	int16_t m_diplomsg_1_record_sub_number	diplomsg_1_record_sub_number	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C3EC	m_IDK_diplomatic_order	int16_t m_IDK_diplomatic_order	g_diplomatic_order	the same words in the SimTex form; diplomatic_order is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:C3EE	m_IDK_diplomatic_flag	int16_t m_IDK_diplomatic_flag	diplomatic_flag	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C3F0	G_Some_DIPL_Allocs_7	char * G_Some_DIPL_Allocs_7[7]	diplomacy_choice_list	the list of choices built for Get_List_Field
+MOM_Data.h	WZD dseg:C3FE	m_diplomac_player_idx	int16_t m_diplomac_player_idx	diplomac_player_idx	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C406	_human_handle_immobile	int16_t _human_handle_immobile	human_handle_immobile	leading _ dropped
+MOM_Data.h	WZD dseg:C408	_computer_player_city_seige	int16_t _computer_player_city_seige	computer_player_city_seige	leading _ dropped
+MOM_Data.h	WZD dseg:C40A	_combat_city_name	char _combat_city_name[LEN_CITY_NAME]	combat_city_name	leading _ dropped
+MOM_Data.h	WZD dseg:C418	_combat_city_damage	int16_t _combat_city_damage	combat_city_damage	leading _ dropped
+MOM_Data.h	WZD dseg:C41E	_defender_sees_illusions	int16_t _defender_sees_illusions	defender_sees_illusions	leading _ dropped
+MOM_Data.h	WZD dseg:C420	_attacker_sees_illusions	int16_t _attacker_sees_illusions	attacker_sees_illusions	leading _ dropped
+MOM_Data.h	WZD dseg:C422	_cmbt_cancel_button_seg	SAMB_ptr _cmbt_cancel_button_seg	cmbt_cancel_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C424	_cmbt_lock_info_button_seg	SAMB_ptr _cmbt_lock_info_button_seg	cmbt_lock_info_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C426	_cmbt_lock_flee_button_seg	SAMB_ptr _cmbt_lock_flee_button_seg	cmbt_lock_flee_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C428	_cmbt_lock_auto_button_seg	SAMB_ptr _cmbt_lock_auto_button_seg	cmbt_lock_auto_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C42A	_cmbt_lock_done_button_seg	SAMB_ptr _cmbt_lock_done_button_seg	cmbt_lock_done_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C42C	_cmbt_lock_wait_button_seg	SAMB_ptr _cmbt_lock_wait_button_seg	cmbt_lock_wait_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C42E	_cmbt_lock_spell_button_seg	SAMB_ptr _cmbt_lock_spell_button_seg	cmbt_lock_spell_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C430	m_cp_took_turn	int16_t m_cp_took_turn	cp_took_turn	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C432	_auto_combat_flag	int16_t _auto_combat_flag	auto_combat_flag	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C434	_combat_remote_player	int16_t _combat_remote_player	combat_remote_player	leading _ dropped
+MOM_Data.h	WZD dseg:C436	_combat_local_player	int16_t _combat_local_player	combat_local_player	leading _ dropped
+MOM_Data.h	WZD dseg:C438	m_wizard_cast_available	int16_t m_wizard_cast_available	wizard_cast_available	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C43E	_combat_ai_player	int16_t _combat_ai_player	combat_ai_player	leading _ dropped
+MOM_Data.h	WZD dseg:C47C	_combat_wp	int16_t _combat_wp	combat_wp	leading _ dropped
+MOM_Data.h	WZD dseg:C47E	_combat_wy	int16_t _combat_wy	combat_wy	leading _ dropped
+MOM_Data.h	WZD dseg:C480	_combat_wx	int16_t _combat_wx	combat_wx	leading _ dropped
+MOM_Data.h	WZD dseg:C486	_combat_enchantments_defender	struct s_COMBAT_ENCHANTMENT_ICON _combat_enchantments_defender[NUM_COMBAT_ENCHANTMENTS]	combat_enchantments_defender	leading _ dropped
+MOM_Data.h	WZD dseg:C4C2	_combat_enchantments_attacker	struct s_COMBAT_ENCHANTMENT_ICON _combat_enchantments_attacker[NUM_COMBAT_ENCHANTMENTS]	combat_enchantments_attacker	leading _ dropped
+MOM_Data.h	WZD dseg:C51C	_combat_turn	int16_t _combat_turn	combat_turn	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C51E	_human_out_of_moves	int16_t _human_out_of_moves	human_out_of_moves	leading _ dropped
+MOM_Data.h	WZD dseg:C520	_combat_structure	int16_t _combat_structure	g_combat_structure	leading _ dropped; combat_structure is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:C522	_combat_mouse_grid	struct s_mouse_list * _combat_mouse_grid	combat_mouse_grid	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C576	_cmbt_info_button_seg	SAMB_ptr _cmbt_info_button_seg	cmbt_info_button_seg	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C578	_cmbt_flee_button_seg	SAMB_ptr _cmbt_flee_button_seg	cmbt_flee_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C57A	_cmbt_auto_button_seg	SAMB_ptr _cmbt_auto_button_seg	cmbt_auto_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C57C	_cmbt_done_button_seg	SAMB_ptr _cmbt_done_button_seg	cmbt_done_button_seg	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C57E	_cmbt_wait_button_seg	SAMB_ptr _cmbt_wait_button_seg	cmbt_wait_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C580	_cmbt_spell_button_seg	SAMB_ptr _cmbt_spell_button_seg	cmbt_spell_button_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C582	_active_battle_unit	int16_t _active_battle_unit	active_battle_unit	leading _ dropped
+MOM_Data.h	WZD dseg:C584	_combat_defender_player	int16_t _combat_defender_player	combat_defender_player	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C586	_combat_attacker_player	int16_t _combat_attacker_player	combat_attacker_player	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:C588	_combat_total_unit_count	int16_t _combat_total_unit_count	combat_total_unit_count	leading _ dropped
+MOM_Data.h	WZD dseg:C58A	_scanned_battle_unit	int16_t _scanned_battle_unit	scanned_battle_unit	leading _ dropped
+MOM_Data.h	WZD dseg:C58C	_combat_info_effect_icon_segs	SAMB_ptr _combat_info_effect_icon_segs[14]	combat_info_effect_icon_segs	leading _ dropped
+MOM_Data.h	WZD dseg:C5DC	OVL_SWardTriggered	int16_t OVL_SWardTriggered	spell_ward_triggered	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C5DE	_combat_attacker_wy	int16_t _combat_attacker_wy	combat_attacker_wy	leading _ dropped
+MOM_Data.h	WZD dseg:C5E0	_combat_attacker_wx	int16_t _combat_attacker_wx	combat_attacker_wx	leading _ dropped
+MOM_Data.h	WZD dseg:C5EC	niu_move_defender_idx	int16_t niu_move_defender_idx	move_defender_idx	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C5EE	niu_move_attacker_unit_idx	int16_t niu_move_attacker_unit_idx	move_attacker_unit_idx	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C79A	m_turn_is_local	int16_t m_turn_is_local	turn_is_local	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C79C	niu_combat_screen_dirty	int16_t niu_combat_screen_dirty	combat_screen_dirty	the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C79E	m_hero_portrait_seg	SAMB_ptr m_hero_portrait_seg	hero_portrait_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C7C2	_combat_node_type	int16_t _combat_node_type	combat_node_type	leading _ dropped
+MOM_Data.h	WZD dseg:C7C6	_combat_total_battle_effect_count	int16_t _combat_total_battle_effect_count	combat_total_battle_effect_count	leading _ dropped
+MOM_Data.h	WZD dseg:C7FC	GUI_NearMsgString	char GUI_NearMsgString[154]	near_message_string	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C896	_battlefield_leadership	int16_t * _battlefield_leadership	battlefield_leadership	leading _ dropped
+MOM_Data.h	WZD dseg:C89A	_battlefield_resistall	int16_t * _battlefield_resistall	battlefield_resistall	leading _ dropped
+MOM_Data.h	WZD dseg:C89E	_battlefield_holybonus	int16_t * _battlefield_holybonus	battlefield_holybonus	leading _ dropped
+MOM_Data.h	WZD dseg:C8A2	_niu_battlefield_effect	int16_t * _niu_battlefield_effect	battlefield_effect	leading _ dropped; the niu_ marker dropped (say it in a comment)
+MOM_Data.h	WZD dseg:C8A6	_combat_spell_target_type	int16_t _combat_spell_target_type	combat_spell_target_type	leading _ dropped
+MOM_Data.h		_ai_immobile_counter	int16_t _ai_immobile_counter	ai_immobile_counter	leading _ dropped
+MOM_Data.h	WZD dseg:C8B0;WZD dseg:C8B2	_ai_stay_in_city	int16_t _ai_stay_in_city	ai_stay_in_city	leading _ dropped
+MOM_Data.h	WZD dseg:C8B4	_ai_battlefield_city_walls	int16_t _ai_battlefield_city_walls	ai_battlefield_city_walls	leading _ dropped
+MOM_Data.h	WZD dseg:C8DC	m_itemmake_item_icon_bitmap_seg	SAMB_ptr m_itemmake_item_icon_bitmap_seg	itemmake_item_icon_bitmap_seg	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C8FA	m_spellbook_pages	struct s_SPELL_BOOK_PAGE * m_spellbook_pages	g_spellbook_pages	ReMoM's m_ dropped; spellbook_pages is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:C90E	WIZ_ManaPerTurn	int16_t WIZ_ManaPerTurn	g_mana_per_turn	the same words in the SimTex form; mana_per_turn is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:C914	m_spellbook_page_count	int16_t m_spellbook_page_count	spellbook_page_count	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:C926	GUI_Multipurpose_Int	int16_t GUI_Multipurpose_Int	multipurpose_int	the same words in the SimTex form
+MOM_Data.h	WZD dseg:C972	_combat_winner	int16_t _combat_winner	combat_winner	leading _ dropped
+MOM_Data.h	WZD dseg:C9D0	_scroll_paper_seg	SAMB_ptr _scroll_paper_seg	scroll_paper_seg	leading _ dropped
+MOM_Data.h	WZD dseg:C9D4	_scroll_text_min_height	int16_t _scroll_text_min_height	scroll_text_min_height	leading _ dropped
+MOM_Data.h	WZD dseg:C9D6	_scroll_text_height	int16_t _scroll_text_height	scroll_text_height	leading _ dropped
+MOM_Data.h	WZD dseg:C9D8	_scroll_start_x	int16_t _scroll_start_x	scroll_start_x	leading _ dropped
+MOM_Data.h	WZD dseg:C9DC	_scroll_text_top	int16_t _scroll_text_top	scroll_text_top	leading _ dropped
+MOM_Data.h	WZD dseg:C9E0	GUI_InHeroNaming	int16_t GUI_InHeroNaming	hire_item_idx	holds the item made for the merchant (CITYCALC.C) and shown, bought or removed in HIRE.C; no hero naming
+MOM_Data.h	WZD dseg:CA14	_osc_anim_ctr	int16_t _osc_anim_ctr	osc_anim_ctr	leading _ dropped
+MOM_Data.h	WZD dseg:CA18	_xtra_mana_pos	int16_t _xtra_mana_pos	xtra_mana_pos	leading _ dropped
+MOM_Data.h	WZD dseg:CA28	GAME_MP_SpellVar_2	SAMB_ptr GAME_MP_SpellVar_2		hold: SPECFX.LBX 54 or 55 loaded; what the pictures show needs a look
+MOM_Data.h	WZD dseg:CA2A	IMG_OVL_TrgtWizCncl	SAMB_ptr IMG_OVL_TrgtWizCncl	target_wizard_cancel_button_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CA2C	_temp_sint_4	int16_t _temp_sint_4	temp_sint_4	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:CA32	IMG_OVL_TargetWizBG	SAMB_ptr IMG_OVL_TargetWizBG	target_wizard_background_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CA4C	_osc_leave_screen	int16_t _osc_leave_screen	osc_leave_screen	leading _ dropped
+MOM_Data.h	WZD dseg:CA4E	_osc_need_target_flag	int16_t _osc_need_target_flag	osc_need_target_flag	leading _ dropped
+MOM_Data.h	WZD dseg:CA50	_temp_sint_1	int16_t _temp_sint_1	temp_sint_1	leading _ dropped; MoO2 has the same name
+MOM_Data.h	WZD dseg:CA52	_ce_bldg_idx	int16_t _ce_bldg_idx	ce_bldg_idx	leading _ dropped
+MOM_Data.h		m_magic_winner_idx	int16_t m_magic_winner_idx	magic_winner_idx	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:CB64	IMG_OVL_Nightshade	SAMB_ptr IMG_OVL_Nightshade	map_nightshade_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CB66	IMG_OVL_WildGame	SAMB_ptr IMG_OVL_WildGame	map_wild_game_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CB6A	IMG_OVL_Corruption	SAMB_ptr IMG_OVL_Corruption	map_corruption_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CB92	_unit_colored_backgrounds_seg	SAMB_ptr _unit_colored_backgrounds_seg[6]	unit_colored_backgrounds_seg	leading _ dropped
+MOM_Data.h	WZD dseg:CBC4	IMG_OVL_EZ_Cave	SAMB_ptr IMG_OVL_EZ_Cave	map_cave_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CBC6	IMG_OVL_EZ_Dung	SAMB_ptr IMG_OVL_EZ_Dung	map_dungeon_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CBC8	IMG_OVL_EZ_ATmpl	SAMB_ptr IMG_OVL_EZ_ATmpl	map_ancient_temple_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CBCA	IMG_OVL_EZ_AKeep	SAMB_ptr IMG_OVL_EZ_AKeep	map_abandoned_keep_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CBCC	IMG_OVL_EZ_MLair	SAMB_ptr IMG_OVL_EZ_MLair	map_monster_lair_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CBCE	IMG_OVL_EZ_Ruins	SAMB_ptr IMG_OVL_EZ_Ruins	map_ruins_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CBD0	IMG_OVL_EZ_FTmpl	SAMB_ptr IMG_OVL_EZ_FTmpl	map_fallen_temple_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CBD8	IMG_OVL_Walled_City	SAMB_ptr IMG_OVL_Walled_City	map_walled_city_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CBDA	IMG_OVL_NoWall_City	SAMB_ptr IMG_OVL_NoWall_City	map_city_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CC22	m_terrain_lbx_001	uint16_t * m_terrain_lbx_001	terrain_lbx_001	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:CC26	m_terrain_001_1	byte_ptr m_terrain_001_1	terrain_001_1	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:CC28	EmmHndl_TERRAIN	SAMB_ptr EmmHndl_TERRAIN	terrain_emm_handle	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CF9A;MGC dseg:9484	EmmHndl_TILEXXX	SAMB_ptr EmmHndl_TILEXXX	tilexxx_emm_handle	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CF9C;MGC dseg:9486	EmmHndl_FIGUREX	SAMB_ptr EmmHndl_FIGUREX	figurex_emm_handle	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CFA0	CMB_Enchanted_Roads	int16_t CMB_Enchanted_Roads	combat_enchanted_roads	the same words in the SimTex form
+MOM_Data.h	WZD dseg:CFA2	_wallrise_seg	SAMB_ptr _wallrise_seg[14]	wallrise_seg	leading _ dropped
+MOM_Data.h	WZD dseg:CFDA	_combat_rock_pict_segs	SAMB_ptr _combat_rock_pict_segs[5]	combat_rock_pict_segs	leading _ dropped
+MOM_Data.h	WZD dseg:CFE4	_combat_tree_pict_segs	SAMB_ptr _combat_tree_pict_segs[5]	combat_tree_pict_segs	leading _ dropped
+MOM_Data.h	WZD dseg:D072	IMG_CMB_SorcNode	SAMB_ptr IMG_CMB_SorcNode	combat_sorcery_node_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D074	IMG_CMB_NatNode	SAMB_ptr IMG_CMB_NatNode	combat_nature_node_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D088	IMG_CMB_DarkWall	SAMB_ptr IMG_CMB_DarkWall[14]	combat_wall_of_darkness_segs	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D0A4	IMG_CMB_FireWall	SAMB_ptr IMG_CMB_FireWall[14]	combat_wall_of_fire_segs	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D0C0	IMG_CMB_StoneWalls	SAMB_ptr IMG_CMB_StoneWalls[3][12]	combat_stone_wall_segs	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D108	IMG_CMB_DirtTile	SAMB_ptr IMG_CMB_DirtTile	combat_dirt_tile_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D10A	IMG_CMB_RoadGrid	SAMB_ptr IMG_CMB_RoadGrid	combat_road_grid_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D10C	IMG_CMB_Fort	SAMB_ptr IMG_CMB_Fort	combat_fort_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D10E	IMG_CMB_Ruins	SAMB_ptr IMG_CMB_Ruins	combat_ruins_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D110	IMG_CMB_Temple	SAMB_ptr IMG_CMB_Temple	combat_temple_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D112	IMG_CMB_Dungeon	SAMB_ptr IMG_CMB_Dungeon	combat_dungeon_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D114	IMG_CMB_Tower	SAMB_ptr IMG_CMB_Tower	combat_tower_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D116	IMG_CMB_Cave	SAMB_ptr IMG_CMB_Cave	combat_cave_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D118	IMG_CMB_Outpost	SAMB_ptr IMG_CMB_Outpost	combat_outpost_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D11A	IMG_CMB_Fortress	SAMB_ptr IMG_CMB_Fortress	combat_fortress_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D11C	_combat_house_picts_segs	SAMB_ptr _combat_house_picts_segs[15]	combat_house_picts_segs	leading _ dropped
+MOM_Data.h	WZD dseg:D13E	_cmbt_mvpth_y	int16_t * _cmbt_mvpth_y	cmbt_mvpth_y	leading _ dropped
+MOM_Data.h	WZD dseg:D140	_cmbt_mvpth_x	int16_t * _cmbt_mvpth_x	cmbt_mvpth_x	leading _ dropped
+MOM_Data.h	WZD dseg:D144	_cmbt_path_data	int16_t * _cmbt_path_data	cmbt_path_data	leading _ dropped
+MOM_Data.h	WZD dseg:D146	_cmbt_mvpth_c	uint8_t * _cmbt_mvpth_c	cmbt_mvpth_c	leading _ dropped
+MOM_Data.h	WZD dseg:D148	_cmbt_movepath_cost_map	uint8_t * _cmbt_movepath_cost_map	cmbt_movepath_cost_map	leading _ dropped
+MOM_Data.h	WZD dseg:D14E	_vortexes	struct s_MAGIC_VORTEX * _vortexes	vortexes	leading _ dropped
+MOM_Data.h	WZD dseg:D152	_vortex_count	int16_t _vortex_count	vortex_count	leading _ dropped
+MOM_Data.h	WZD dseg:D154	_missiles	struct s_MISSILE * _missiles	missiles	leading _ dropped
+MOM_Data.h	WZD dseg:D158	m_missile_count	int16_t m_missile_count	g_missile_count	ReMoM's m_ dropped; missile_count is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
+MOM_Data.h	WZD dseg:D160	m_gibs_frames	int16_t m_gibs_frames[20]	gibs_frames	ReMoM's m_ dropped
+MOM_Data.h	WZD dseg:D18C	CMB_RangedAtx_GFX	SAMB_ptr CMB_RangedAtx_GFX[15][8]	combat_ranged_attack_segs	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D27C	CMB_Damage_GFX	SAMB_ptr CMB_Damage_GFX	combat_damage_seg	the same words in the SimTex form
+MOM_Data.h	WZD dseg:D27E	_wall_rise_type	int16_t _wall_rise_type	wall_rise_type	leading _ dropped
+MOM_Data.h	MGC dseg:287A;MGC dseg:2AD0	_wizard_presets_table	struct s_WIZARD_PRESET _wizard_presets_table[15]	wizard_presets_table	leading _ dropped
+MOM_Data.h	MGC dseg:2C6A	_default_spells	struct s_DEFAULT_SPELLS _default_spells[5]	default_spells	leading _ dropped
+MOM_Data.h	MGC dseg:354C	TBL_AI_Realm_PRS	int16_t TBL_AI_Realm_PRS[6][6]	realm_personality_table	the same words in the SimTex form
+MOM_Data.h	MGC dseg:3594	TBL_AI_Realm_OBJ	int16_t TBL_AI_Realm_OBJ[6][5]	realm_objective_table	the same words in the SimTex form
+MOM_Data.h	MGC dseg:35D0	_hero_premade_table	struct S_HERO_TEMPLATE _hero_premade_table[NUM_HERO_TYPES]	hero_premade_table	leading _ dropped
+MOM_Data.h	MGC dseg:52B6	_load_button	int16_t _load_button	load_button	leading _ dropped
+MOM_Data.h	MGC dseg:52C0	_quit_button	int16_t _quit_button	quit_button	leading _ dropped
+MOM_Data.h	MGC dseg:52F8	_load_inactive_seg	SAMB_ptr _load_inactive_seg	load_inactive_seg	leading _ dropped
+MOM_Data.h	MGC dseg:8A42	_player_start_spells	struct s_Init_Base_Realms _player_start_spells[PLAYER_COUNT_MAX]	player_start_spells	leading _ dropped
+MOM_Data.h	MGC dseg:8DD6	newgame_BUILDWOR_map_build_bar_seg	SAMB_ptr newgame_BUILDWOR_map_build_bar_seg	map_build_bar_seg	the BUILDWOR map build bar picture
+MOM_Data.h	MGC dseg:8E98;MGC dseg:8EA4	NEWG_Clicked_Race	int16_t NEWG_Clicked_Race	newgame_clicked_race	the same words in the SimTex form
