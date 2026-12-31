@@ -27,7 +27,7 @@ MOX_Data.h	WZD dseg:E814;MGC dseg:A80A	m_current_special_color	int16_t m_current
 MOX_Data.h	WZD dseg:E816;MGC dseg:A80C	m_current_highlight_color	int16_t m_current_highlight_color	current_highlight_color	ReMoM's m_ dropped
 MOX_Data.h	WZD dseg:E818;MGC dseg:A80E	m_current_normal_color	int16_t m_current_normal_color	current_normal_color	ReMoM's m_ dropped
 MOX_Data.h	WZD dseg:E81A;MGC dseg:A810	m_current_font_style	int16_t m_current_font_style	current_font_style	ReMoM's m_ dropped; MoO2 has the same name
-MOM_Data.h	WZD dseg:00EC	word_00EC	int16_t word_00EC		held: not a variable of its own; the 16th word of the table at dseg:00CE-00ED (banner_color_triples, declared with 15); fold it into that table rather than name it
+MOM_Data.h	WZD dseg:00EC	word_00EC	int16_t word_00EC	NPC_TRACE	a debug switch: 1.00 tests it == 1 in Make_Monsters (4x) and Make_Raiders (6x) and then clears the screen, shows "Rampage" / "Raid " with Disp_PSTR_Debug and waits for a key; 1.31 dropped the tests and kept the 0; MoO2 names such switches <MODULE>_TRACE (MAPGEN_TRACE), and these routines are NPC.C's
 MOM_Data.h	WZD dseg:011E;WZD dseg:0130	_wizard_abilities_names	char * _wizard_abilities_names[18]	wizard_abilities_names	leading _ dropped
 MOM_Data.h	WZD dseg:0156	_city_size_names	char * _city_size_names[7]	city_size_names	leading _ dropped
 MOM_Data.h	WZD dseg:0162	_magic_building_names	char * _magic_building_names[7]	magic_building_names	leading _ dropped
@@ -67,10 +67,10 @@ MOM_Data.h	WZD dseg:8890	_ai_continents	struct s_AI_CONTINENTS _ai_continents	ai
 MOM_Data.h	WZD dseg:8F98	_ai_reevaluate_summoning_circle_countdown	int16_t * _ai_reevaluate_summoning_circle_countdown	ai_reevaluate_summoning_circle_countdown	leading _ dropped
 MOM_Data.h	WZD dseg:8F9A	_ai_landmass_settler_targets_wy_array	int16_t * _ai_landmass_settler_targets_wy_array[NUM_PLANES]	ai_landmass_settler_targets_wy_array	leading _ dropped
 MOM_Data.h	WZD dseg:8F9E	_ai_landmass_settler_targets_wx_array	int16_t * _ai_landmass_settler_targets_wx_array[NUM_PLANES]	ai_landmass_settler_targets_wx_array	leading _ dropped
-MOM_Data.h	WZD dseg:8FA2	Wiz5_Spell_50h	uint8_t * Wiz5_Spell_50h		held: as Wiz5_Spell_28h, the second pair
-MOM_Data.h	WZD dseg:8FA4	Wiz5_Spell_64h	uint8_t * Wiz5_Spell_64h		held: as Wiz5_Spell_28h, the second pair, plane 1
-MOM_Data.h	WZD dseg:8FA6	Wiz5_Spell_28h	uint8_t * Wiz5_Spell_28h		held: one of four pointers into the neutral player spells_list (two per-plane pairs of 20-byte AI tables, 28h/3Ch and 50h/64h); set at allocation, never read in 1.31; nothing says what the tables are
-MOM_Data.h	WZD dseg:8FA8	Wiz5_Spell_3Ch	uint8_t * Wiz5_Spell_3Ch		held: as Wiz5_Spell_28h, its plane-1 partner
+MOM_Data.h	WZD dseg:8FA2	Wiz5_Spell_50h	uint8_t * Wiz5_Spell_50h	ai_landmass_war_targets_wy_array	[0] of int16_t * ai_landmass_war_targets_wy_array[NUM_PLANES] (Wiz5_Spell_64h plane 1): the war target y, as Wiz5_Spell_28h
+MOM_Data.h	WZD dseg:8FA4	Wiz5_Spell_64h	uint8_t * Wiz5_Spell_64h	ai_landmass_war_targets_wy_array	[1] of the wy pair: see Wiz5_Spell_50h
+MOM_Data.h	WZD dseg:8FA6	Wiz5_Spell_28h	uint8_t * Wiz5_Spell_28h	ai_landmass_war_targets_wx_array	[0] of int16_t * ai_landmass_war_targets_wx_array[NUM_PLANES] (this one plane 0, Wiz5_Spell_3Ch plane 1): 1.20 reads the pair in AI_Move_Ocean_Stacks_To_War and four more AI routines beside ai_landmass_war_targets, for the war target x; from 1.30 the AI takes x and y from ai_continents and the pair is only set; as the settler pair ai_landmass_settler_targets_wx_array
+MOM_Data.h	WZD dseg:8FA8	Wiz5_Spell_3Ch	uint8_t * Wiz5_Spell_3Ch	ai_landmass_war_targets_wx_array	[1] of the wx pair: see Wiz5_Spell_28h
 MOM_Data.h	WZD dseg:8FAA	_ai_reevaluate_continents_countdown	int16_t * _ai_reevaluate_continents_countdown	ai_reevaluate_continents_countdown	leading _ dropped
 MOM_Data.h	WZD dseg:8FAC	_ai_landmass_settler_targets	int16_t * _ai_landmass_settler_targets[NUM_PLANES]	ai_landmass_settler_targets	leading _ dropped
 MOM_Data.h	WZD dseg:8FB0	_ai_landmass_war_targets	int16_t * _ai_landmass_war_targets[NUM_PLANES]	ai_landmass_war_targets	leading _ dropped

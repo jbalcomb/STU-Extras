@@ -112,8 +112,8 @@ Counted against ReMoM 13a710d6.
 | messages | [ReMoM-Data-Names-2026-12-31-messages.tsv](../review/ReMoM-Data-Names-2026-12-31-messages.tsv) | 708 | 2 |
 | messages, addendum (against ReMoM e769d2b4) | [ReMoM-Data-Names-2026-12-31-messages-addendum.tsv](../review/ReMoM-Data-Names-2026-12-31-messages-addendum.tsv) | 15, and `spells_msg` -> `spells_msg__ovr085` | 0 |
 | name-table entries | [ReMoM-Data-Names-2026-12-31-name-tables.tsv](../review/ReMoM-Data-Names-2026-12-31-name-tables.tsv) | 264 (133 more already the form) | 0 |
-| the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 430 (603 more already the form) | 7 held, 16 kept (the game-data group) |
-| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 368 | 2 held, 1 kept (`_ITEM_POWERS`) |
+| the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 435 (603 more already the form) | 2 held, 16 kept (the game-data group) |
+| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 323 | 1 held, 1 kept (`_ITEM_POWERS`), 50 to delete (local initializers) |
 
 How the forms were applied:
 
@@ -257,11 +257,14 @@ address, current name, declaration, name, reason):
   lists (`exchange_ai_spells`, `exchange_offer_spells`, `exchange_counter_offer_spells` ...), `word_42E66` is
   `reparations_amount`, `word_42E7E` `old_diplomacy_message_group`. `GUI_InHeroNaming` holds the item a merchant offers,
   not a hero-naming flag: `hire_item_idx`.
-- **Held (7)**: `word_00EC` is not a variable of its own but the 16th word of the table at dseg:00CE-00ED
-  (`banner_color_triples`, declared with 15): fold it in. `UU_IMG_NewG_OKBtn` and `IDK_Alchemy_Pict` are two slots of
-  the alchemy picture block that no code in 1.00 or 1.31 touches. The four `Wiz5_Spell_..` pointers are two per-plane
-  pairs of AI tables in the neutral player's `spells_list`, set at allocation and never read. Nothing says what any of
-  these held.
+- **Held (2)**: `UU_IMG_NewG_OKBtn` and `IDK_Alchemy_Pict`, two slots of the alchemy picture block that no code in
+  1.00 or 1.31 touches (MAGIC.LBX 052-059 all go to the other eight).
+- **Named from older releases**: `word_00EC` is `NPC_TRACE`, a debug switch that 1.00 tests in `Make_Monsters` and
+  `Make_Raiders` (it shows "Rampage" / "Raid " and waits for a key) and 1.31 no longer reads; MoO2's form for such a
+  switch is `<MODULE>_TRACE` (`MAPGEN_TRACE`). The four `Wiz5_Spell_..` pointers are
+  `ai_landmass_war_targets_wx_array[NUM_PLANES]` (`_28h`, `_3Ch`) and `ai_landmass_war_targets_wy_array[NUM_PLANES]`
+  (`_50h`, `_64h`): 1.20 reads them beside `ai_landmass_war_targets` for the war target's x and y; from 1.30 the AI
+  takes those from `ai_continents`, and the pointers are only set.
 - **Named from their context**: `GAME_MP_SpellVar_2` is `global_spell_mask_seg` (SPECFX.LBX MASK1/MASK2);
   `Some_AI_Turn_Var_2`/`_3` are `ai_turn_var_2`/`_3` (zeroed each AI turn, never read).
 
@@ -282,7 +285,17 @@ fa3ad06c, after the globals list was applied):
   `spell_list_first`; CITYBLDG.C's production-screen values are `product_box_width`/`_height`, `product_offset_x`/`_y`.
 - Kept as they are: `AIL_mdi_driver`, `AIL_dig_driver` (MoO2's sound.c names, Miles AIL's), `GTL`, `GTL_filename` (AIL's
   timbre library).
-- Held (2): `m_niu_array` and `UU_selectbox`, never used, with nothing to say what they were.
+- Held (1): `UU_selectbox`, never used. Lead: MoO2's DESBOX.C holds the same box's statics
+  (`replacement_box_base_x`/`_y`, `replacement_box_width`/`_height`, `replacement_box_middle_height`,
+  `field_item_chosen`, `field_item_scanned`, `replacement_scroll_up_button`/`_dn_button`/`_field`); a code match could
+  name it and the whole `selectbox_` block.
+- **Local initializers, to delete (50)**: Borland keeps the starting values of an initialised local array (or a 2-4
+  byte one) in the data segment and copies them into the local when the function starts (`SCOPY@` or word moves).
+  ReMoM declares those stored values as globals as well as the locals. 50 of them, almost all MAGIC's new-game
+  screens (`MGC dseg:2E14`-`2FE4`, `TBL_Arcanian_Races`, the `COL_NEWG_..` colour sets, `m_niu_array`, `string_colors1`/`2`,
+  `realm_name_character_array`) and two in ITEMMAKE.C, are read by nothing in ReMoM: their rows say "delete, not
+  rename". 12 more are read by ReMoM in place of the local (`settings_tops`, `g_realm_order`,
+  `reduced_map_mark_cycle`, `movement_modes_array`, `load_screen_normal_colors` ...); they stay globals for now (the 6 with rows carry a note), and making them locals again is the ReMoM sessions' call.
 - Named from their screen: `UU_ProdScr_flag` `production_screen_flag`, `G_CTY_SomeVar_0` `outpost_screen_flag` (only
   cleared), `IDK_ProdScr_w42A94` `product_buffer` (only allocated).
 - PATHCOST.C's file-scope `itr`, `wx`, `move_cost` ... stand in for the asm's code-segment variables and registers; they
@@ -303,6 +316,6 @@ For the ReMoM sessions:
 
 1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: hotkeys, LBX file names and
    pieces, messages, name-table entries (no formats exist) and the other globals in `MOX_Data.h` / `MOM_Data.h`
-   are done, and the globals in no header. Left: the 9 held globals of the two lists, which nothing names, and the game-data group if
+   are done, and the globals in no header. Left: the 3 held globals of the two lists, and the game-data group if
    Jim ever lets it go. Each family's list is handed to the ReMoM sessions as it is finished.
 2. **ReMoM's AGENTS.md string rule is rewritten to this rule**, and the arrays are renamed, by the ReMoM sessions.
