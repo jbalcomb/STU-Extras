@@ -1498,7 +1498,6 @@ MOO1.STARLORD@IDA55_SL.03C92C	Load_Diplomacy_Message	3	SimTex_Styles	bytes: read
 MOO1.STARLORD@IDA55_SL.03C973	Load_Research_Text	3	SimTex_Styles	bytes: RESEARCH.LBX record field*600+tech*12, reads its two strings	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CA24	Get_Help_Entry	3	SimTex_Styles	copies a 24-byte help box header and its text from a loaded help segment	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CA80	Load_Mouse_Pictures	3	SimTex_Styles	loads the mouse cursor images (font-file entry 4)	2026-12-27
-MOO1.STARLORD@IDA55_SL.03CB46	Mouse_Button	3	SimTex_Styles	INT 33h button state; MoO2 Mouse_Button	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CB84	Get_Mouse_Driver_X	3	SimTex_Styles	int 33h x halved to 320	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CBA1	Get_Mouse_Driver_Y	3	SimTex_Styles	int 33h y	2026-12-27
 MOO1.STARLORD@IDA55_SL.03CC53	Set_No_Mouse_Flag	3	SimTex_Styles	sets the no-mouse flag [3F14]=1 (never read) on the no-mouse paths of Init_Mouse_Keyboard; same call places as MoO1 MOO1.ORION.022A7E, which has no ledger name; code read, likely	2026-12-27
@@ -1575,7 +1574,6 @@ MOO1.STARLORD@IDA55_SL.0447ED	Draw_Pattern_Beam	3	SimTex_Styles	beam as patterne
 MOO1.STARLORD@IDA55_SL.044DF1	Draw_Wide_Line_Segment	3	SimTex_Styles	the part of a line between two percentages drawn as up to five parallel Lines spread by direction, with a colour list (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.0452A0	Draw_Picture_Frame	3	SimTex_Styles	column-run blit of a picture frame to the draw page (Draw's worker)	2026-12-27
 MOO1.STARLORD@IDA55_SL.04545D	Draw_Dithered_Line	3	SimTex_Styles	line in a four-colour dither pattern	2026-12-27
-MOO1.STARLORD@IDA55_SL.0455C4	Draw_Picture	3	SimTex_Styles	current frame of a picture at x,y, advancing its frame counter; core draw	2026-12-27
 MOO1.STARLORD@IDA55_SL.0456A7	Draw_Picture_To_Frame	3	SimTex_Styles	draws frames from 0 to a frame so deltas accumulate	2026-12-27
 MOO1.STARLORD@IDA55_SL.045752	Get_Animation_Frame_Count	3	SimTex_Styles	returns picture header +6, the frame count (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.045762	Get_Animation_Frame	3	SimTex_Styles	returns picture header +4, the current frame (the word Reset_/Set_Animation_Frame write) (code read)	2026-12-27
@@ -1636,7 +1634,6 @@ MOO1.STARLORD@IDA55_SL.0479F9	Open_Stream_File	3	SimTex_Styles	opens a streamed 
 MOO1.STARLORD@IDA55_SL.047A6E	Dos_Read	3	SimTex_Styles	INT 21h AH=3Fh read (handle es:[12h], count es:[bx*4+14h], to ax:0000) with mouse drawing suspended; beside the LBX open/close/seek routines; MoO2 Dos_Free family; no callers; code read	2026-12-27
 MOO1.STARLORD@IDA55_SL.047AB8	Close_Stream_File	3	SimTex_Styles	closes the stream handle and frees its block (code read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.047AE1	Rewind_Stream_File	3	SimTex_Styles	frame 0 and the handle back to the first frame after the header (code read)	2026-12-27
-MOO1.STARLORD@IDA55_SL.047B68	Allocate_EMM_Space	3	SimTex_Styles	same routine as VORTEX Allocate_EMM_Space (FDA8, 60 bytes; int 67h allocate, called by the EMM cache init)	2026-12-27
 MOO1.STARLORD@IDA55_SL.047BA4	Get_EMM_Handle_Name	3	SimTex_Styles	reads an EMS handle's 8-char name (int 67h); MoM Get_EMM_Handle_Name shape; same as VORTEX 00FDE4	2026-12-27
 MOO1.STARLORD@IDA55_SL.047BEE	Copy_EMM_To_Far	3	SimTex_Styles	same routine as VORTEX Copy_EMM_To_Far (FE2E, 95 bytes)	2026-12-27
 MOO1.STARLORD@IDA55_SL.047C4D	Copy_Far_To_EMM	3	SimTex_Styles	buffer to EMS through the page frame; pair of Copy_EMM_To_Far; same as VORTEX 00FE8D	2026-12-27
@@ -1887,8 +1884,6 @@ MOO1.VORTEX@IDA55_SL.004330	SndOutput	1	Ad Lib OUTCHIP.ASM		2026-12-28
 MOO1.VORTEX@IDA55_SL.00436C	SetFreq	1	Ad Lib SETFREQ.ASM		2026-12-28
 MOO1.VORTEX@IDA55_SL.006518	Dot	3	SimTex_Styles	same routine as STARLORD Dot (45318, 62 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.006556	Line	3	SimTex_Styles	same routine as STARLORD Line (45356, 263 bytes)	2026-12-27
-MOO1.VORTEX@IDA55_SL.006972	Reset_Animation_Frame	3	SimTex_Styles	same routine as STARLORD Reset_Animation_Frame (45772, 19 bytes)	2026-12-27
-MOO1.VORTEX@IDA55_SL.006985	Set_Animation_Frame	3	SimTex_Styles	same routine as STARLORD Set_Animation_Frame (45785, 19 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.007CAC	Copy_Mouse_Off_To_On	3	SimTex_Styles	same routine as STARLORD Copy_Mouse_Off_To_On (46AAC, 26 bytes; called by Toggle_Pages)	2026-12-27
 MOO1.VORTEX@IDA55_SL.00E5C3	Add_Button_Field	3	SimTex_Styles	same routine as STARLORD Add_Button_Field (428A3, 500 bytes)	2026-12-27
 MOO1.VORTEX@IDA55_SL.00E8C5	Clear_Fields	3	SimTex_Styles	same routine as STARLORD Clear_Fields (42BA5, 31 bytes)	2026-12-27
