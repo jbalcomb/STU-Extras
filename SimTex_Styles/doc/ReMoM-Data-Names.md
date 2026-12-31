@@ -113,6 +113,7 @@ Counted against ReMoM 13a710d6.
 | messages, addendum (against ReMoM e769d2b4) | [ReMoM-Data-Names-2026-12-31-messages-addendum.tsv](../review/ReMoM-Data-Names-2026-12-31-messages-addendum.tsv) | 15, and `spells_msg` -> `spells_msg__ovr085` | 0 |
 | name-table entries | [ReMoM-Data-Names-2026-12-31-name-tables.tsv](../review/ReMoM-Data-Names-2026-12-31-name-tables.tsv) | 264 (133 more already the form) | 0 |
 | the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 443 (603 more already the form) | 10 held |
+| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 366 | 5 held |
 
 How the forms were applied:
 
@@ -261,6 +262,28 @@ address, current name, declaration, name, reason):
   `Some_AI_Turn_Var_2`/`_3` (only set, never read), and `GAME_MP_SpellVar_2` (SPECFX.LBX 54 or 55: what the pictures are
   needs a look).
 
+The no-header globals list (file-scope variables of MoM/src and MoX/src that `MOX_Data.h` and `MOM_Data.h` do not
+declare; columns file, line, address comment, current name, declaration, name, reason; counted against ReMoM
+fa3ad06c, after the globals list was applied):
+
+- 806 such globals, by a parse of the C files: 604 with an address comment, 135 without, 67 in `src/` (ReMoM's pool,
+  automation driver and video code, not the asm's, so not in the list). 363 already have the form.
+- The rules are the globals list's: the leading `_` and `m_` go, the markers go into comments, a bare name already
+  used in ReMoM takes `g_`, the kind prefixes become the family forms (`COL_` -> `_colors`, `IMG_` -> `_seg`, `TBL_` ->
+  `_table` or the plain thing for a list, `USW_`/`UV_` -> `unit_`/`unit_view_`). 8 land on MoO2's own names
+  (`game_button`, `done_button`, `current_mouse_list`, `event_message` ...).
+- The `CS0NN_`/`CS_` names are the asm's code-segment variables; they keep the segment as a lower-case prefix
+  (`cs031_width`, `cs032_emm_handle`), since each module's are separate. FONTDRAW.C's `_CS_height`/`_CS_width` are
+  `g_cs_height`/`g_cs_width`, apart from SHEAR.C's `cs_height`/`cs_width`.
+- The IDA names read from the code: the six `off_3B7..`/`off_3B9..` pointers are `<message>_msg_ptr`, `word_4336C` is
+  `spell_list_first`; CITYBLDG.C's production-screen values are `product_box_width`/`_height`, `product_offset_x`/`_y`.
+- Kept as they are: `AIL_mdi_driver`, `AIL_dig_driver` (MoO2's sound.c names, Miles AIL's), `GTL`, `GTL_filename` (AIL's
+  timbre library).
+- Held (5): `UU_ProdScr_flag`, `G_CTY_SomeVar_0` (only set), `IDK_ProdScr_w42A94` (only allocated), `m_niu_array`,
+  `UU_selectbox` (never used).
+- PATHCOST.C's file-scope `itr`, `wx`, `move_cost` ... stand in for the asm's code-segment variables and registers; they
+  already have the form and are not in the list.
+
 For the ReMoM sessions:
 
 - **One rename collides on the way.** `HELP_lbx_file__ovr159` becomes `help_lbx_file__ovr159`, the current name of
@@ -276,5 +299,5 @@ For the ReMoM sessions:
 
 1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: hotkeys, LBX file names and
    pieces, messages, name-table entries (no formats exist) and the other globals in `MOX_Data.h` / `MOM_Data.h`
-   are done. Left: the 10 held globals, and the module-static globals that are in no header. Each family's list is handed to the ReMoM sessions as it is finished.
+   are done, and the globals in no header. Left: the 15 held globals of the two lists. Each family's list is handed to the ReMoM sessions as it is finished.
 2. **ReMoM's AGENTS.md string rule is rewritten to this rule**, and the arrays are renamed, by the ReMoM sessions.

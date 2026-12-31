@@ -1,0 +1,372 @@
+file	line	address_comment	current_name	declaration	name	reason
+MoM/src/ADVISORS.c	76	yes	m_cartograph_x	int16_t m_cartograph_x;	cartograph_x	ReMoM's m_ dropped
+MoM/src/ADVISORS.c	78	yes	m_cartograph_y	int16_t m_cartograph_y;	cartograph_y	ReMoM's m_ dropped
+MoM/src/ADVISORS.c	84	yes	m_cartograph_plane	int16_t m_cartograph_plane;	g_cartograph_plane	ReMoM's m_ dropped; cartograph_plane is already an identifier in ReMoM, so g_
+MoM/src/AIMOVE.c	59	yes	niu_unknown_var	int16_t niu_unknown_var;	unknown_var	the niu_ marker dropped (say it in a comment)
+MoM/src/AIMOVE.c	66	yes	_ai_expedition_size_threshold	int16_t _ai_expedition_size_threshold;	ai_expedition_size_threshold	leading _ dropped
+MoM/src/AIMOVE.c	79	yes	G_Pushout_Unit_Indices	int16_t G_Pushout_Unit_Indices[MAX_STACK];	pushout_unit_indices	the same words in the SimTex form
+MoM/src/AIMOVE.c	82	yes	G_Seafaring_Unit_Indices	int16_t G_Seafaring_Unit_Indices[MAX_STACK];	seafaring_unit_indices	the same words in the SimTex form
+MoM/src/AIMOVE.c	85	yes	G_Pushout_UL_Indices	int16_t G_Pushout_UL_Indices[MAX_STACK];	pushout_unit_list_indices	the same words in the SimTex form
+MoM/src/AIMOVE.c	88	yes	G_Seafaring_UL_Indices	int16_t G_Seafaring_UL_Indices[MAX_STACK];	seafaring_unit_list_indices	the same words in the SimTex form
+MoM/src/AIMOVE.c	91	yes	G_Pushout_CX_IDs	int16_t G_Pushout_CX_IDs[MAX_STACK];	pushout_continent_ids	the same words in the SimTex form
+MoM/src/AIMOVE.c	94	yes	G_Seafaring_CX_IDs	int16_t G_Seafaring_CX_IDs[MAX_STACK];	seafaring_continent_ids	the same words in the SimTex form
+MoM/src/AIMOVE.c	97	yes	G_Pushout_Values	int16_t G_Pushout_Values[MAX_STACK];	pushout_values	the same words in the SimTex form
+MoM/src/AIMOVE.c	100	yes	G_Seafaring_Values	int16_t G_Seafaring_Values[MAX_STACK];	seafaring_values	the same words in the SimTex form
+MoM/src/AIMOVE.c	106	yes	G_Seafaring_Count	int16_t G_Seafaring_Count;	seafaring_count	the same words in the SimTex form
+MoM/src/AIMOVE.c	109	yes	G_Pushout_Lowest_Value	int16_t G_Pushout_Lowest_Value;	pushout_lowest_value	the same words in the SimTex form
+MoM/src/AIMOVE.c	140	no	G_Seafaring_Lowest_Value	int16_t G_Seafaring_Lowest_Value;	seafaring_lowest_value	the same words in the SimTex form
+MoM/src/AIMOVE.c	220	no	_ai_pushout_pool	struct s_AI_Excess_Pool _ai_pushout_pool;	ai_pushout_pool	leading _ dropped
+MoM/src/AIMOVE.c	221	no	_ai_seafaring_pool	struct s_AI_Excess_Pool _ai_seafaring_pool;	ai_seafaring_pool	leading _ dropped
+MoM/src/AISPELL.c	140	yes	AI_NodeOpportunity	int16_t AI_NodeOpportunity;	ai_node_opportunity	the same words in the SimTex form
+MoM/src/AISPELL.c	144	yes	AI_OVL_SplPriorities	int16_t AI_OVL_SplPriorities[50];	ai_overland_spell_priorities	the same words in the SimTex form
+MoM/src/BOOK.c	88	yes	SBK_Group_1_Count	int16_t SBK_Group_1_Count;	spellbook_group_1_count	the same words in the SimTex form
+MoM/src/BOOK.c	91	yes	SBK_Group_2_Count	int16_t SBK_Group_2_Count;	spellbook_group_2_count	the same words in the SimTex form
+MoM/src/BOOK.c	94	yes	SBK_Group_3_Count	int16_t SBK_Group_3_Count;	spellbook_group_3_count	the same words in the SimTex form
+MoM/src/BOOK.c	97	yes	SBK_Group_4_Count	int16_t SBK_Group_4_Count;	spellbook_group_4_count	the same words in the SimTex form
+MoM/src/BOOK.c	100	yes	SBK_Group_5_Count	int16_t SBK_Group_5_Count;	spellbook_group_5_count	the same words in the SimTex form
+MoM/src/BOOK.c	106	yes	SBK_Group_6_Count	int16_t SBK_Group_6_Count;	spellbook_group_6_count	the same words in the SimTex form
+MoM/src/BOOK.c	116	yes	m_spellbook_spell_list	int16_t * m_spellbook_spell_list;	spellbook_spell_list	ReMoM's m_ dropped
+MoM/src/BOOK.c	180	no	m_spell_list_count	int16_t m_spell_list_count;	spell_list_count	ReMoM's m_ dropped
+MoM/src/CASTPOP.c	137	yes	_mana_adder_caster_idx	int16_t _mana_adder_caster_idx;	mana_adder_caster_idx	leading _ dropped
+MoM/src/CHANCLR.c	63	yes	m_report_scroll_text_height	int16_t m_report_scroll_text_height = 0;	report_scroll_text_height	ReMoM's m_ dropped
+MoM/src/CHANCLR.c	86	yes	IDK_chancellor_screen_incr_mod_7	int16_t IDK_chancellor_screen_incr_mod_7 = 0;	chancellor_screen_frame	counts 0..6 as the screen redraws; the marker goes into a comment
+MoM/src/CHANCLR.c	95	yes	_scroll_up_arrow_seg	SAMB_ptr _scroll_up_arrow_seg = 0;	scroll_up_arrow_seg	leading _ dropped
+MoM/src/CHANCLR.c	100	yes	_scroll_dn_arrow_seg	SAMB_ptr _scroll_dn_arrow_seg = 0;	scroll_dn_arrow_seg	leading _ dropped
+MoM/src/CITY2.c	73	yes	m_troop_count	int16_t m_troop_count;	g_troop_count	ReMoM's m_ dropped; troop_count is already an identifier in ReMoM, so g_
+MoM/src/CITY2.c	76	yes	m_troops	int16_t * m_troops;	g_troops	ReMoM's m_ dropped; troops is already an identifier in ReMoM, so g_
+MoM/src/CITY2.c	79	yes	m_troop_fields	int16_t * m_troop_fields;	troop_fields	ReMoM's m_ dropped
+MoM/src/CITYBLDG.c	82	yes	UU_width_90	int16_t UU_width_90;	product_box_width	set to 90; x2 = xstart + it in Production_Screen_Draw, never read after; the marker goes into a comment
+MoM/src/CITYBLDG.c	85	yes	UU_height_28	int16_t UU_height_28;	product_box_height	set to 28; y2 = ystart + it, never read after; the marker goes into a comment
+MoM/src/CITYBLDG.c	88	yes	IDK_ProdScr_w42AC0	int16_t IDK_ProdScr_w42AC0;	product_offset_x	set to 102; offset_x = xstart + it, never read after; the marker goes into a comment
+MoM/src/CITYBLDG.c	91	yes	IDK_ProdScr_w42ABE	int16_t IDK_ProdScr_w42ABE;	product_offset_y	set to 55; offset_y = ystart + it, never read after; the marker goes into a comment
+MoM/src/CITYBLDG.c	126	yes	UU_ProdScr_flag	int16_t UU_ProdScr_flag;		hold: only set to false, never read
+MoM/src/CITYBLDG.c	129	yes	PS_product_pict_seg	SAMB_ptr PS_product_pict_seg;	production_screen_product_pict_seg	the same words in the SimTex form
+MoM/src/CITYBLDG.c	135	yes	G_CTY_ProducableCount2	int16_t G_CTY_ProducableCount2;	city_producable_count	the same words in the SimTex form
+MoM/src/CITYBLDG.c	138	yes	G_CTY_ProdUnitCount	int16_t G_CTY_ProdUnitCount;	city_product_unit_count	the same words in the SimTex form
+MoM/src/CITYBLDG.c	150	yes	IDK_ProdScr_w42A94	SAMB_ptr IDK_ProdScr_w42A94;		hold: only allocated (110 bytes), never used
+MoM/src/CITYSCAP.c	115	yes	m_cityscape_fortress_city	int16_t m_cityscape_fortress_city;	cityscape_fortress_city	ReMoM's m_ dropped
+MoM/src/CITYSCAP.c	118	yes	m_cityscape_summon_city	int16_t m_cityscape_summon_city;	cityscape_summon_city	ReMoM's m_ dropped
+MoM/src/CMBTAI.c	80	yes	_ai_disable_hero_melee_safety_check	int16_t _ai_disable_hero_melee_safety_check;	ai_disable_hero_melee_safety_check	leading _ dropped
+MoM/src/CMBTPATH.c	57	no	m_movement_path_grid_cell_index	int16_t * m_movement_path_grid_cell_index;	movement_path_grid_cell_index	ReMoM's m_ dropped
+MoM/src/COMBAT.c	388	yes	SND_CMB_Music	SAMB_ptr SND_CMB_Music;	combat_music_seg	the loaded combat music
+MoM/src/COMBINFO.c	98	yes	_combat_info_wnd_start_y	int16_t _combat_info_wnd_start_y;	combat_info_wnd_start_y	leading _ dropped
+MoM/src/COMBINFO.c	101	yes	_combat_info_effects	struct s_CMB_InfoItem * _combat_info_effects[14];	combat_info_effects	leading _ dropped
+MoM/src/COMBINFO.c	107	yes	_combat_info_item_count	int16_t _combat_info_item_count;	combat_info_item_count	leading _ dropped
+MoM/src/COMBINFO.c	114	yes	_combat_per_side_effect_rows	int16_t _combat_per_side_effect_rows;	combat_per_side_effect_rows	leading _ dropped
+MoM/src/COMBINFO.c	117	yes	_combat_info_wnd_top_seg	SAMB_ptr _combat_info_wnd_top_seg;	combat_info_wnd_top_seg	leading _ dropped
+MoM/src/COMBINFO.c	120	yes	_combat_info_wnd_mid_seg	SAMB_ptr _combat_info_wnd_mid_seg;	combat_info_wnd_mid_seg	leading _ dropped
+MoM/src/COMBINFO.c	123	yes	_combat_info_wnd_bot_seg	SAMB_ptr _combat_info_wnd_bot_seg;	combat_info_wnd_bot_seg	leading _ dropped
+MoM/src/COMBINFO.c	126	yes	_combat_info_wnd_box_seg	SAMB_ptr _combat_info_wnd_box_seg;	combat_info_wnd_box_seg	leading _ dropped
+MoM/src/COMBINFO.c	132	yes	_combat_info_cloud_of_shadow	int16_t _combat_info_cloud_of_shadow;	combat_info_cloud_of_shadow	leading _ dropped
+MoM/src/COMBINFO.c	135	yes	_combat_info_heavenly_light	int16_t _combat_info_heavenly_light;	combat_info_heavenly_light	leading _ dropped
+MoM/src/CONQUEST.c	123	yes	m_conquest_anim_stage	int16_t m_conquest_anim_stage;	conquest_anim_stage	ReMoM's m_ dropped
+MoM/src/CONQUEST.c	127	yes	m_conquered_idx	int16_t m_conquered_idx;	conquered_idx	ReMoM's m_ dropped
+MoM/src/CONQUEST.c	129	yes	m_conqueror_idx	int16_t m_conqueror_idx;	conqueror_idx	ReMoM's m_ dropped
+MoM/src/CONQUEST.c	135	yes	m_limbo_fall_stage	int16_t m_limbo_fall_stage;	limbo_fall_stage	ReMoM's m_ dropped
+MoM/src/CREDITS.c	37	yes	_credits_y	int16_t _credits_y = 0;	credits_y	leading _ dropped
+MoM/src/CREDITS.c	39	yes	_credits_timer	int16_t _credits_timer = 0;	credits_timer	leading _ dropped
+MoM/src/CREDITS.c	222	yes	_credits_pict_seg	SAMB_ptr _credits_pict_seg;	credits_pict_seg	leading _ dropped
+MoM/src/DIP-SCRN.c	156	yes	m_other_wizard_count_declare_war	int16_t m_other_wizard_count_declare_war = 0;	other_wizard_count_declare_war	ReMoM's m_ dropped
+MoM/src/DIP-SCRN.c	160	yes	IDK_Diplo_msg	char * IDK_Diplo_msg[19] = { propose_treaty_msg, threaten_break_treaty_msg, offer_tribute_msg, exchange_spells_msg, good	diplomacy_choice_msgs	the diplomacy menu choices (propose treaty ...); the marker goes into a comment
+MoM/src/DIP-SCRN.c	185	yes	off_3B740	char * off_3B740 = how_may_i_serve_you_msg;	how_may_i_serve_you_msg_ptr	the same words in the SimTex form
+MoM/src/DIP-SCRN.c	187	yes	off_3B742	char * off_3B742 = you_propose_treaty_msg;	you_propose_treaty_msg_ptr	the same words in the SimTex form
+MoM/src/DIP-SCRN.c	189	yes	off_3B744	char * off_3B744 = your_actions_msg;	your_actions_msg_ptr	the same words in the SimTex form
+MoM/src/DIP-SCRN.c	272	yes	m_diplomac_talk_portrait_seg	SAMB_ptr m_diplomac_talk_portrait_seg;	diplomac_talk_portrait_seg	ReMoM's m_ dropped
+MoM/src/DIP-SCRN.c	275	yes	m_diplomac_left_eyes_segs	SAMB_ptr * m_diplomac_left_eyes_segs;	diplomac_left_eyes_segs	ReMoM's m_ dropped
+MoM/src/DIP-SCRN.c	278	yes	m_diplomac_right_eyes_segs	SAMB_ptr * m_diplomac_right_eyes_segs;	diplomac_right_eyes_segs	ReMoM's m_ dropped
+MoM/src/DIP-SCRN.c	333	yes	G_Some_DIPL_Alloc_3	byte_ptr G_Some_DIPL_Alloc_3;	diplomacy_buffer_3	the same words in the SimTex form
+MoM/src/DIP-SCRN.c	336	yes	G_Some_DIPL_Allocs_6	byte_ptr G_Some_DIPL_Allocs_6[6];	diplomacy_buffers_6	the same words in the SimTex form
+MoM/src/DIP-SCRN.c	347	yes	m_other_wizard_list_declare_war	byte_ptr m_other_wizard_list_declare_war;	other_wizard_list_declare_war	ReMoM's m_ dropped
+MoM/src/DIP-SCRN.c	355	yes	m_other_wizard_list_break_alliance	byte_ptr m_other_wizard_list_break_alliance;	other_wizard_list_break_alliance	ReMoM's m_ dropped
+MoM/src/DIP-SCRN.c	358	yes	m_other_wizard_count_break_alliance	int16_t m_other_wizard_count_break_alliance;	other_wizard_count_break_alliance	ReMoM's m_ dropped
+MoM/src/DIPLOMAC.c	148	yes	off_3B95A	char * off_3B95A = &what_do_you_offer_as_tribute_msg[0];	what_do_you_offer_as_tribute_msg_ptr	the same words in the SimTex form
+MoM/src/DIPLOMAC.c	150	yes	off_3B95C	char * off_3B95C = &what_type_of_spell_interests_you_msg[0];	what_type_of_spell_interests_you_msg_ptr	the same words in the SimTex form
+MoM/src/DIPLOMAC.c	152	yes	off_3B95E	char * off_3B95E = &what_will_you_trade_for_it_msg[0];	what_will_you_trade_for_it_msg_ptr	the same words in the SimTex form
+MoM/src/EVENTS.c	85	yes	m_event_message	char * m_event_message;	event_message	ReMoM's m_ dropped; MoO2 has the same name
+MoM/src/EVENTS.c	88	yes	m_event_message_record	SAMB_ptr m_event_message_record;	event_message_record	ReMoM's m_ dropped
+MoM/src/EVENTS2.c	97	yes	_event_delay_count	int16_t _event_delay_count = 0;	event_delay_count	leading _ dropped; MoO2 has the same name
+MoM/src/EVENTS2.c	105	yes	niu_event_twiddle_flag	int16_t niu_event_twiddle_flag;	event_twiddle_flag	the niu_ marker dropped (say it in a comment)
+MoM/src/EVENTS2.c	123	yes	niu_event_twiddle_type_flag	int16_t niu_event_twiddle_type_flag;	event_twiddle_type_flag	the niu_ marker dropped (say it in a comment)
+MoM/src/HIRE.c	88	yes	CRP_EVNT_MercUnitType	int16_t CRP_EVNT_MercUnitType;	mercenary_unit_type	the unit type of the mercenaries for hire; the marker goes into a comment
+MoM/src/HIRE.c	91	yes	EVNT_MercUnitCount	int16_t EVNT_MercUnitCount;	mercenary_unit_count	the same words in the SimTex form
+MoM/src/HIRE.c	97	yes	IMG_MerchantBtns	SAMB_ptr IMG_MerchantBtns;	merchant_buttons_seg	the same words in the SimTex form
+MoM/src/HIRE.c	103	yes	GAME_HeroHireType	int16_t GAME_HeroHireType;	hero_hire_type	0 random, 1 summon, 2 prisoner, 3 champion
+MoM/src/ITEMMAKE.c	79	yes	COL_DeselectItemName	uint8_t COL_DeselectItemName[4] = { 17, 9, 8, 8 };	deselect_item_name_colors	the same words in the SimTex form
+MoM/src/ITEMMAKE.c	82	yes	m_itemmake_colors1	uint8_t m_itemmake_colors1[4] = { 0, 177, 178, 179};	itemmake_colors1	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	84	yes	m_itemmake_colors2	uint8_t m_itemmake_colors2[4] = { 0, 31, 29, 28};	itemmake_colors2	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	87	yes	m_item_type_base_cost	int16_t m_item_type_base_cost[10] = {100, 100, 100, 100, 300, 200, 50, 100, 100, 300};	g_item_type_base_cost	ReMoM's m_ dropped; item_type_base_cost is already an identifier in ReMoM, so g_
+MoM/src/ITEMMAKE.c	96	no	ITEM_IconRanges	struct s_ITEM_TYPE_ICONS_ENTRY ITEM_IconRanges[10] = { {0, 9}, {9, 11}, {20, 9}, {29, 9}, {38, 9}, {107, 9}, {72, 35}, {	item_icon_ranges	the same words in the SimTex form
+MoM/src/ITEMMAKE.c	110	yes	CRP_ITEM_IconRanges_2	struct s_ITEM_TYPE_ICONS_ENTRY CRP_ITEM_IconRanges_2[10] = { { 0, 9}, { 9, 11}, { 20, 9}, { 29, 9}, { 38, 9}, {107, 9}, 	item_icon_ranges_2	the second copy of item_icon_ranges, used by Create_Random_Item(); the marker goes into a comment
+MoM/src/ITEMMAKE.c	138	yes	m_itemmake_weapon_type_bits	int16_t m_itemmake_weapon_type_bits;	itemmake_weapon_type_bits	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	141	yes	m_itemmake_item_cost	int16_t m_itemmake_item_cost;	itemmake_item_cost	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	144	yes	m_itemmake_power_list_counts	int16_t m_itemmake_power_list_counts[3];	itemmake_power_list_counts	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	147	yes	m_itemmake_item_powers_array	int16_t m_itemmake_item_powers_array[MAX_ITEM_POWERS];	itemmake_item_powers_array	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	150	yes	m_itemmake_item_powers_count	int16_t m_itemmake_item_powers_count;	itemmake_item_powers_count	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	153	yes	m_itemmake_cost_window_ok_seg	SAMB_ptr m_itemmake_cost_window_ok_seg;	itemmake_cost_window_ok_seg	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	156	yes	m_itemmake_item_icon_idx	int16_t m_itemmake_item_icon_idx;	itemmake_item_icon_idx	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	159	yes	niu_did_select_spell	int16_t niu_did_select_spell;	g_did_select_spell	the niu_ marker dropped (say it in a comment); did_select_spell is already an identifier in ReMoM, so g_
+MoM/src/ITEMMAKE.c	162	yes	m_itemmake_spellbook_idx	int16_t m_itemmake_spellbook_idx;	itemmake_spellbook_idx	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	174	yes	m_itemmake_weapon_fields	int16_t * m_itemmake_weapon_fields;	itemmake_weapon_fields	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	176	yes	m_itemmake_cost_window_ok_button	int16_t m_itemmake_cost_window_ok_button;	itemmake_cost_window_ok_button	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	178	yes	m_itemmake_icon_window_right_arrow_button	int16_t m_itemmake_icon_window_right_arrow_button;	itemmake_icon_window_right_arrow_button	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	180	yes	m_itemmake_weapon_power_fields	int16_t * m_itemmake_weapon_power_fields;	itemmake_weapon_power_fields	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	182	yes	m_itemmake_item_name_field	int16_t m_itemmake_item_name_field;	itemmake_item_name_field	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	184	yes	m_itemmake_icon_window_left_arrow_button	int16_t m_itemmake_icon_window_left_arrow_button;	itemmake_icon_window_left_arrow_button	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	190	yes	m_itemmake_item_name_input_colors	uint8_t * m_itemmake_item_name_input_colors;	itemmake_item_name_input_colors	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	193	yes	word_4336C	int16_t word_4336C;	spell_list_first	the first spell shown in the item spell list (the arrows show when it is above 0 or 28 short of the end)
+MoM/src/ITEMMAKE.c	196	yes	_ITEM_POWERS	struct s_ITEM_POWER * _ITEM_POWERS;	ITEM_POWERS	leading _ dropped
+MoM/src/ITEMMAKE.c	198	yes	m_itemmake_weapon_type_powers_list	int16_t * m_itemmake_weapon_type_powers_list;	itemmake_weapon_type_powers_list	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	200	yes	ITEM_PwrLabel_States	int16_t * ITEM_PwrLabel_States;	item_power_label_states	the toggled state of each power label
+MoM/src/ITEMMAKE.c	202	yes	m_itemmake_weapon_buttons_seg	SAMB_ptr * m_itemmake_weapon_buttons_seg;	itemmake_weapon_buttons_seg	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	204	yes	m_itemmake_weapon_highlight_buttons_seg	SAMB_ptr * m_itemmake_weapon_highlight_buttons_seg;	itemmake_weapon_highlight_buttons_seg	ReMoM's m_ dropped
+MoM/src/ITEMMAKE.c	206	yes	Some_IC_Alloc_5	int16_t * Some_IC_Alloc_5;	item_spell_list	the spells listed for an item's charges
+MoM/src/ITEMMAKE.c	208	yes	IMG_IC_SpellCharges	SAMB_ptr IMG_IC_SpellCharges;	spell_charges_seg	the same words in the SimTex form
+MoM/src/ITEMMAKE.c	211	yes	m_itemmake_charges_segs	SAMB_ptr m_itemmake_charges_segs[4];	itemmake_charges_segs	ReMoM's m_ dropped
+MoM/src/ITEMS.c	59	yes	m_item_slot_idx	int16_t m_item_slot_idx;	g_item_slot_idx	ReMoM's m_ dropped; item_slot_idx is already an identifier in ReMoM, so g_
+MoM/src/ITEMS.c	62	yes	m_item_screen_anvil_field	int16_t m_item_screen_anvil_field;	item_screen_anvil_field	ReMoM's m_ dropped
+MoM/src/ITEMS.c	65	yes	_item_window_start_x	int16_t _item_window_start_x;	item_window_start_x	leading _ dropped
+MoM/src/ITEMS.c	68	yes	_item_window_start_y	int16_t _item_window_start_y;	item_window_start_y	leading _ dropped
+MoM/src/ITEMS.c	71	yes	m_item_screen_alchemy_button_field	int16_t m_item_screen_alchemy_button_field;	item_screen_alchemy_button_field	ReMoM's m_ dropped
+MoM/src/ITEMS.c	74	yes	m_item_screen_ok_button_field	int16_t m_item_screen_ok_button_field;	item_screen_ok_button_field	ReMoM's m_ dropped
+MoM/src/ITEMS.c	77	yes	m_item_screen_window_field	int16_t m_item_screen_window_field;	item_screen_window_field	ReMoM's m_ dropped
+MoM/src/ITEMS.c	80	yes	m_item_screen_exit_field	int16_t m_item_screen_exit_field;	item_screen_exit_field	ReMoM's m_ dropped
+MoM/src/ITEMS.c	83	yes	m_item_screen_vault_item_fields	int16_t * m_item_screen_vault_item_fields;	item_screen_vault_item_fields	ReMoM's m_ dropped
+MoM/src/ITEMS.c	86	yes	m_item_screen_hero_item_fields	int16_t * m_item_screen_hero_item_fields[NUM_HERO_SLOTS];	item_screen_hero_item_fields	ReMoM's m_ dropped
+MoM/src/ITEMS.c	89	yes	m_item_screen_hero_fields	int16_t * m_item_screen_hero_fields;	item_screen_hero_fields	ReMoM's m_ dropped
+MoM/src/LAIR.c	78	yes	TBL_EZ_Indefinites	char * TBL_EZ_Indefinites[] = { a_str__ovr083, a_str__ovr083, a_str__ovr083, a_str__ovr083, a_str__ovr083, a_str__ovr083	lair_articles	the article before each lair name
+MoM/src/LVUP.c	53	yes	LVLMAKE_pc_level_screen	SAMB_ptr LVLMAKE_pc_level_screen;	level_screen_seg	the same words in the SimTex form
+MoM/src/LVUP.c	56	yes	LVLMAKE_pc_level_bottom	SAMB_ptr LVLMAKE_pc_level_bottom;	level_bottom_seg	the same words in the SimTex form
+MoM/src/MAGIC.c	197	yes	_continue_button	int16_t _continue_button;	continue_button	leading _ dropped
+MoM/src/MAGIC.c	202	yes	_new_button	int16_t _new_button;	new_button	leading _ dropped
+MoM/src/MAGIC.c	225	yes	_hof_button	int16_t _hof_button;	hof_button	leading _ dropped
+MoM/src/MAGICSCR.c	66	yes	m_alchemy_conversion_direction	int16_t m_alchemy_conversion_direction = e_GoldToPower;	alchemy_conversion_direction	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	167	yes	m_alchemy_bar_bitm_seg	SAMB_ptr m_alchemy_bar_bitm_seg;	alchemy_bar_bitm_seg	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	169	yes	m_alchemy_popup_start_x	int16_t m_alchemy_popup_start_x;	alchemy_popup_start_x	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	171	yes	m_alchemy_popup_start_y	int16_t m_alchemy_popup_start_y;	alchemy_popup_start_y	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	173	yes	m_alchemy_amount	int16_t m_alchemy_amount;	alchemy_amount	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	175	yes	m_alchemy_arrowbar_pos	int16_t m_alchemy_arrowbar_pos;	alchemy_arrowbar_pos	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	177	yes	m_alchemy_arrowbar_cycle	int16_t m_alchemy_arrowbar_cycle;	alchemy_arrowbar_cycle	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	179	yes	m_alchemy_cancel_button_field	int16_t m_alchemy_cancel_button_field;	alchemy_cancel_button_field	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	181	yes	m_alchemy_ok_button_field	int16_t m_alchemy_ok_button_field;	alchemy_ok_button_field	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	183	yes	m_alchemy_arrow_button_field	int16_t m_alchemy_arrow_button_field;	alchemy_arrow_button_field	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	185	yes	m_alchemy_popup_window_field	int16_t m_alchemy_popup_window_field;	alchemy_popup_window_field	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	187	yes	m_alchemy_popup_exit_field	int16_t m_alchemy_popup_exit_field;	alchemy_popup_exit_field	ReMoM's m_ dropped
+MoM/src/MAGICSCR.c	199	yes	m_alchemy_divisor	int16_t m_alchemy_divisor;	alchemy_divisor	ReMoM's m_ dropped
+MoM/src/MAINSCR.c	222	yes	_game_button	int16_t _game_button;	game_button	leading _ dropped; MoO2 has the same name
+MoM/src/MAINSCR.c	225	yes	_spells_button	int16_t _spells_button;	spells_button	leading _ dropped
+MoM/src/MAINSCR.c	228	yes	_armies_button	int16_t _armies_button;	armies_button	leading _ dropped
+MoM/src/MAINSCR.c	231	yes	_cities_button	int16_t _cities_button;	cities_button	leading _ dropped
+MoM/src/MAINSCR.c	234	yes	_magic_button	int16_t _magic_button;	magic_button	leading _ dropped
+MoM/src/MAINSCR.c	237	yes	_info_button	int16_t _info_button;	info_button	leading _ dropped; MoO2 has the same name
+MoM/src/MAINSCR.c	243	yes	_special_button	int16_t _special_button;	special_button	leading _ dropped
+MoM/src/MAINSCR.c	246	yes	_patrol_button	int16_t _patrol_button;	patrol_button	leading _ dropped
+MoM/src/MAINSCR.c	249	yes	_wait_button	int16_t _wait_button;	wait_button	leading _ dropped; MoO2 has the same name
+MoM/src/MAINSCR.c	252	yes	_done_button	int16_t _done_button;	done_button	leading _ dropped; MoO2 has the same name
+MoM/src/MAINSCR.c	301	yes	_next_turn_button	int16_t _next_turn_button;	next_turn_button	leading _ dropped
+MoM/src/MAPDRAW2.c	144	yes	m_node_warp_shear_array	int8_t m_node_warp_shear_array[20] = {0};	node_warp_shear_array	ReMoM's m_ dropped
+MoM/src/MAPGEN.c	115	yes	TILE_River_Types	int16_t TILE_River_Types[16][4] = { { tte_Grasslands, tte_Grasslands, tte_Grasslands, tte_Grasslands }, { _River1000, _R	river_tile_types	the same words in the SimTex form
+MoM/src/MAPGEN.c	163	yes	m_landmasses_ctr	int16_t m_landmasses_ctr;	landmasses_ctr	ReMoM's m_ dropped
+MoM/src/MAPGEN.c	172	no	m_landmasses_default_race	int16_t m_landmasses_default_race[200];	landmasses_default_race	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	341	yes	m_select_count_common	int16_t m_select_count_common[10] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };	select_count_common	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	344	yes	m_select_count_uncommon	int16_t m_select_count_uncommon[10] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 };	select_count_uncommon	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	347	yes	m_select_count_rare	int16_t m_select_count_rare[10] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 };	select_count_rare	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	486	yes	RP_COL_NEWG_4Shadow	uint8_t RP_COL_NEWG_4Shadow[4] = { 31, 31, 31, 31 };	newgame_4_shadow_colors	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	489	yes	RP_COL_NEWG_4Font	uint8_t RP_COL_NEWG_4Font[4] = { 187, 187, 187, 187 };	newgame_4_font_colors	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	508	yes	_difficulty_names	struct s_DIFFICULTY_NAMES _difficulty_names[5] = { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 	g_difficulty_names	leading _ dropped; difficulty_names is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	527	yes	_land_size_names	struct s_LAND_SIZE_NAMES _land_size_names[3] = { { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0	g_land_size_names	leading _ dropped; land_size_names is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	544	yes	_magic_strength_names	struct s_MAGIC_STRENGTH_NAMES _magic_strength_names[3] = { { 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0 },	g_magic_strength_names	leading _ dropped; magic_strength_names is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	562	yes	_opponent_count_names	struct s_OPPONENT_COUNT_NAMES _opponent_count_names[4] = { { 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0 }, { 0, 	g_opponent_count_names	leading _ dropped; opponent_count_names is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	571	yes	COL_NEWG_FontShadow	uint8_t COL_NEWG_FontShadow[8] = { 31, 31, 31, 31, 31, 31, 31, 0 };	newgame_font_shadow_colors	the same words in the SimTex form
+MoM/src/NEWGAME.c	574	yes	COL_NEWG_Font	uint8_t COL_NEWG_Font[8] = { 187, 187, 187, 187, 187, 187, 187, 187 };	newgame_font_colors	the same words in the SimTex form
+MoM/src/NEWGAME.c	580	yes	RP_COL_NEWG_FontShadow2	uint8_t RP_COL_NEWG_FontShadow2[8] = { 31, 31, 31, 31, 31, 31, 31, 0 };	newgame_font_shadow_colors_2	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	583	yes	RP_COL_NEWG_Font2	uint8_t RP_COL_NEWG_Font2[8] = { 187, 187, 187, 187, 187, 187, 187, 187 };	newgame_font_colors_2	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	586	yes	RP_COL_NEWG_Font3	uint8_t RP_COL_NEWG_Font3[8] = { 187, 187, 187, 187, 187, 187, 187, 187 };	newgame_font_colors_3	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	594	yes	RP_COL_NEWG_5Shadow	uint8_t RP_COL_NEWG_5Shadow[5] = { 31, 31, 31, 31, 31 };	newgame_5_shadow_colors	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	597	yes	RP_COL_NEWG_5Font	uint8_t RP_COL_NEWG_5Font[5] = { 187, 187, 187, 187, 187 };	newgame_5_font_colors	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	600	yes	TBL_Arcanian_Races	int16_t TBL_Arcanian_Races[9] = { R_Barbarian, R_Gnoll, R_Halfling, R_High_Elf, R_High_Man, R_Klackon, R_Lizardman, R_No	arcanian_races	the same words in the SimTex form
+MoM/src/NEWGAME.c	603	yes	TBL_Myrran_Races	int16_t TBL_Myrran_Races[5] = { R_Beastman, R_Dark_Elf, R_Draconian, R_Dwarf, R_Troll };	g_myrran_races	the same words in the SimTex form; myrran_races is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	606	yes	RP_COL_NEWG_Font4	uint8_t RP_COL_NEWG_Font4[8] = { 187, 187, 187, 187, 187, 187, 187, 187 };	newgame_font_colors_4	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	609	yes	COL_NEWG_Highlight	uint8_t COL_NEWG_Highlight[2] = { 20, 176 };	newgame_highlight_colors	the same words in the SimTex form
+MoM/src/NEWGAME.c	612	yes	COL_Available	uint8_t COL_Available[2] = { 25, 50 };	g_available_colors	the same words in the SimTex form; available_colors is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	615	yes	COL_NEWG_RacesShadow	uint8_t COL_NEWG_RacesShadow[2] = { 2, 2 };	newgame_races_shadow_colors	the same words in the SimTex form
+MoM/src/NEWGAME.c	618	yes	RP_TBL_Arcanian_Races_2	int16_t RP_TBL_Arcanian_Races_2[9] = { R_Barbarian, R_Gnoll, R_Halfling, R_High_Elf, R_High_Man, R_Klackon, R_Lizardman,	arcanian_races_2	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	621	yes	RP_TBL_Myrran_Races_2	int16_t RP_TBL_Myrran_Races_2[5] = { R_Beastman, R_Dark_Elf, R_Draconian, R_Dwarf, R_Troll };	myrran_races_2	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	624	yes	RP_COL_NEWG_5Shadow2	uint8_t RP_COL_NEWG_5Shadow2[5] = { 31, 31, 31, 31, 31 };	newgame_5_shadow_colors_2	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	627	yes	RP_COL_NEWG_5Font2	uint8_t RP_COL_NEWG_5Font2[5] = {187, 187, 187, 187, 187};	newgame_5_font_colors_2	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	630	yes	COL_NEWG_RaceTitles	uint8_t COL_NEWG_RaceTitles[5] = { 180, 180, 180, 180, 180 };	newgame_race_title_colors	the same words in the SimTex form
+MoM/src/NEWGAME.c	633	yes	COL_NEWG_Highlight2	uint8_t COL_NEWG_Highlight2[2] = { 20, 176 };	newgame_highlight_colors_2	the same words in the SimTex form
+MoM/src/NEWGAME.c	636	yes	COL_Available_2	uint8_t COL_Available_2[2] = { 25, 50 };	available_colors_2	the same words in the SimTex form
+MoM/src/NEWGAME.c	639	yes	COL_NEWG_NA	uint8_t COL_NEWG_NA[2] = { 25, 22 };	newgame_not_available_colors	the same words in the SimTex form
+MoM/src/NEWGAME.c	642	yes	COL_NEWG_RacesShdw2	uint8_t COL_NEWG_RacesShdw2[2] = { 2, 2};	newgame_races_shadow_colors_2	the same words in the SimTex form
+MoM/src/NEWGAME.c	651	yes	m_niu_array	uint8_t m_niu_array[12] = { 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 };		hold: defined, never used
+MoM/src/NEWGAME.c	664	yes	TBL_2pickRetort_Lbls	int16_t TBL_2pickRetort_Lbls[5] = { 1, 2, 8, 9, 15 };	two_pick_retort_labels	the same words in the SimTex form
+MoM/src/NEWGAME.c	667	yes	RP_TBL_2pickRet_Lbls	int16_t RP_TBL_2pickRet_Lbls[5] = { 1, 2, 8, 9, 15 };	two_pick_retort_labels_2	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	670	yes	COL_NEWG_5Shadow3	uint8_t COL_NEWG_5Shadow3[5] = { 31, 31, 31, 31, 31 };	newgame_5_shadow_colors_3	the same words in the SimTex form
+MoM/src/NEWGAME.c	673	yes	COL_NEWG_5Font3	uint8_t COL_NEWG_5Font3[5] = { 187, 187, 187, 187, 187 };	newgame_5_font_colors_3	the same words in the SimTex form
+MoM/src/NEWGAME.c	676	yes	COL_Available_3	uint8_t COL_Available_3[2] = { 25, 50};	available_colors_3	the same words in the SimTex form
+MoM/src/NEWGAME.c	679	yes	COL_NEWG_NA2	uint8_t COL_NEWG_NA2[2] = { 25, 22};	newgame_not_available_colors_2	the same words in the SimTex form
+MoM/src/NEWGAME.c	682	yes	COL_NewG_Ret_Known	uint8_t COL_NewG_Ret_Known[2] = { 22, 178};	newgame_retort_known_colors	the same words in the SimTex form
+MoM/src/NEWGAME.c	685	yes	COL_NewG_Ret_Shdw	uint8_t COL_NewG_Ret_Shdw[2] = { 16, 16 };	newgame_retort_shadow_colors	the same words in the SimTex form
+MoM/src/NEWGAME.c	698	yes	TBL_Realm_Order	int16_t TBL_Realm_Order[5] = { sbr_Life, sbr_Death, sbr_Chaos, sbr_Nature, sbr_Sorcery };	g_realm_order	the same words in the SimTex form; realm_order is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	704	yes	m_niu_title_start_y	int16_t m_niu_title_start_y[3] = { 26, 77, 128 };	title_start_y	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	710	yes	m_niu_box_start_y	int16_t m_niu_box_start_y[3] = { 37, 88, 139 };	box_start_y	the same words in the SimTex form; the marker goes into a comment
+MoM/src/NEWGAME.c	713	yes	m_dark_colors	uint8_t m_dark_colors[5] = { 31, 31, 31, 31, 31 };	dark_colors	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	716	yes	m_light_colors	uint8_t m_light_colors[5] = { 187, 187, 187, 187, 187 };	light_colors	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	719	yes	Label_Box_TitleTops2	int16_t Label_Box_TitleTops2[3] = { 26, 77, 128 };	label_box_title_tops_2	the same words in the SimTex form
+MoM/src/NEWGAME.c	722	yes	Label_Box_TextTops2	int16_t Label_Box_TextTops2[3] = { 37, 88, 139 };	label_box_text_tops_2	the same words in the SimTex form
+MoM/src/NEWGAME.c	725	yes	m_select_spells_deselected_colors	uint8_t m_select_spells_deselected_colors[2] = { 25, 50 };	select_spells_deselected_colors	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	728	yes	m_select_spells_selected_colors	uint8_t m_select_spells_selected_colors[2] = { 22, 178 };	select_spells_selected_colors	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	731	yes	m_select_spells_shadow_colors	uint8_t m_select_spells_shadow_colors[2] = { 16, 16 };	select_spells_shadow_colors	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	734	yes	m_rarity_strings	char m_rarity_strings[4][10] = { { 0,0,0,0,0,0, 0, 0, 0, 0 }, { 0,0,0,0,0,0,0,0, 0, 0 }, { 0,0,0,0, 0, 0, 0, 0, 0, 0 }, 	g_rarity_strings	ReMoM's m_ dropped; rarity_strings is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	743	yes	m_realm_strings	char m_realm_strings[5][10] = { { 0,0,0,0,0,0, 0, 0, 0, 0 }, { 0,0,0,0,0,0,0, 0, 0, 0 }, { 0,0,0,0,0, 0, 0, 0, 0, 0 }, {	g_realm_strings	ReMoM's m_ dropped; realm_strings is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	753	yes	_save_inactive_seg	SAMB_ptr _save_inactive_seg;	save_inactive_seg	leading _ dropped
+MoM/src/NEWGAME.c	759	yes	_ok_inactive_seg	SAMB_ptr _ok_inactive_seg;	ok_inactive_seg	leading _ dropped
+MoM/src/NEWGAME.c	762	yes	m_all_picks_made	int16_t m_all_picks_made;	all_picks_made	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	793	yes	_text_fill_seg	SAMB_ptr _text_fill_seg;	text_fill_seg	leading _ dropped
+MoM/src/NEWGAME.c	796	yes	_settings_button_seg	SAMB_ptr _settings_button_seg;	settings_button_seg	leading _ dropped
+MoM/src/NEWGAME.c	799	yes	_settings_button	int16_t _settings_button;	g_settings_button	leading _ dropped; settings_button is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	802	yes	m_select_spells_realm	int16_t m_select_spells_realm;	select_spells_realm	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	805	yes	_selection_marker_seg	SAMB_ptr _selection_marker_seg;	selection_marker_seg	leading _ dropped
+MoM/src/NEWGAME.c	812	yes	_ok_button	int16_t _ok_button = 0;	ok_button	leading _ dropped
+MoM/src/NEWGAME.c	815	yes	_load_active_seg	SAMB_ptr _load_active_seg;	load_active_seg	leading _ dropped
+MoM/src/NEWGAME.c	819	yes	_quit_active_seg	SAMB_ptr _quit_active_seg = 0;	quit_active_seg	leading _ dropped
+MoM/src/NEWGAME.c	835	no	IMG_NewG_RgtOverlay	SAMB_ptr IMG_NewG_RgtOverlay = 0;	newgame_right_overlay_seg	the same words in the SimTex form
+MoM/src/NEWGAME.c	838	yes	m_shared_pict_segs	SAMB_ptr m_shared_pict_segs[15] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };	shared_pict_segs	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	844	yes	m_displayed_wizard	int16_t m_displayed_wizard = 0;	displayed_wizard	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	851	yes	m_newgame_fields	int16_t m_newgame_fields[30] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 	newgame_fields	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	869	yes	m_spellbook_pict_segs	SAMB_ptr m_spellbook_pict_segs[15] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };	spellbook_pict_segs	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	882	no	m_right_column_rows	int16_t m_right_column_rows = 0;	g_right_column_rows	ReMoM's m_ dropped; right_column_rows is already an identifier in ReMoM, so g_
+MoM/src/NEWGAME.c	885	yes	m_bookshelf_life	int16_t m_bookshelf_life;	bookshelf_life	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	888	yes	m_bookshelf_death	int16_t m_bookshelf_death;	bookshelf_death	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	891	yes	m_bookshelf_chaos	int16_t m_bookshelf_chaos;	bookshelf_chaos	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	894	yes	m_bookshelf_nature	int16_t m_bookshelf_nature;	bookshelf_nature	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	897	yes	m_bookshelf_sorcery	int16_t m_bookshelf_sorcery;	bookshelf_sorcery	ReMoM's m_ dropped
+MoM/src/NEWGAME.c	910	yes	TBL_Realm4_Books	int16_t TBL_Realm4_Books[11] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };	realm_4_books	the same words in the SimTex form
+MoM/src/NEWGAME.c	913	yes	TBL_Realm3_Books	int16_t TBL_Realm3_Books[11] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };	realm_3_books	the same words in the SimTex form
+MoM/src/NEWGAME.c	916	yes	TBL_Realm2_Books	int16_t TBL_Realm2_Books[11] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };	realm_2_books	the same words in the SimTex form
+MoM/src/NEWGAME.c	919	yes	TBL_Realm1_Books	int16_t TBL_Realm1_Books[11] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };	realm_1_books	the same words in the SimTex form
+MoM/src/NEWGAME.c	922	yes	TBL_Realm0_Books	int16_t TBL_Realm0_Books[11] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };	realm_0_books	the same words in the SimTex form
+MoM/src/NEWGAME.c	926	yes	TBL_Bookshelf_Books	int16_t TBL_Bookshelf_Books[11] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };	bookshelf_books	the same words in the SimTex form
+MoM/src/NEWGAME.c	929	yes	NEWG_PickError	int16_t NEWG_PickError;	newgame_pick_error	the same words in the SimTex form
+MoM/src/NEWGAME.c	932	yes	NEWG_PickAttempt	int16_t NEWG_PickAttempt;	newgame_pick_attempt	the same words in the SimTex form
+MoM/src/NPCDIPLO.c	59	yes	m_diplomacy_message_record_data	struct s_DIPLOMSG_RECORD m_diplomacy_message_record_data = { 0, 0, 0 };	diplomacy_message_record_data	ReMoM's m_ dropped
+MoM/src/OUTPOST.c	56	yes	m_troop_count__ovr077	int16_t m_troop_count__ovr077;	troop_count__ovr077	ReMoM's m_ dropped
+MoM/src/OUTPOST.c	58	yes	m_new_outpost_flag	int16_t m_new_outpost_flag;	new_outpost_flag	ReMoM's m_ dropped
+MoM/src/OUTPOST.c	60	yes	G_CTY_SomeVar_0	int16_t G_CTY_SomeVar_0;		hold: only set to 0, never read
+MoM/src/ROADBLD.c	61	yes	m_road_dst_x	int16_t m_road_dst_x;	road_dst_x	ReMoM's m_ dropped
+MoM/src/ROADBLD.c	64	yes	m_road_dst_y	int16_t m_road_dst_y;	road_dst_y	ReMoM's m_ dropped
+MoM/src/ROADBLD.c	67	yes	m_turns_to_build_road	int16_t m_turns_to_build_road;	g_turns_to_build_road	ReMoM's m_ dropped; turns_to_build_road is already an identifier in ReMoM, so g_
+MoM/src/ROADBLD.c	70	yes	m_road_path_length	int16_t m_road_path_length;	road_path_length	ReMoM's m_ dropped
+MoM/src/ROADBLD.c	79	yes	m_multi_colored_line_start	int16_t m_multi_colored_line_start;	multi_colored_line_start	ReMoM's m_ dropped; MoO2 has the same name
+MoM/src/ROADBLD.c	85	yes	m_road_builder_unit_idx	int16_t m_road_builder_unit_idx;	g_road_builder_unit_idx	ReMoM's m_ dropped; road_builder_unit_idx is already an identifier in ReMoM, so g_
+MoM/src/ROADBLD.c	88	yes	m_construction_points	int16_t m_construction_points;	g_construction_points	ReMoM's m_ dropped; construction_points is already an identifier in ReMoM, so g_
+MoM/src/SCORE2.c	72	yes	IMG_GAME_HoF_Book	SAMB_ptr IMG_GAME_HoF_Book;	hall_of_fame_book_seg	the same words in the SimTex form
+MoM/src/SCORE2.c	74	yes	IMG_GAME_HoF_Time	SAMB_ptr IMG_GAME_HoF_Time;	hall_of_fame_time_seg	the same words in the SimTex form
+MoM/src/SCORE2.c	78	yes	IMG_GAME_HoF_Fame	SAMB_ptr IMG_GAME_HoF_Fame;	hall_of_fame_fame_seg	the same words in the SimTex form
+MoM/src/SCORE2.c	80	yes	IMG_GAME_HoF_SoM	SAMB_ptr IMG_GAME_HoF_SoM;	hall_of_fame_spell_of_mastery_seg	the same words in the SimTex form
+MoM/src/SCORE2.c	82	yes	m_new_score	int16_t m_new_score;	new_score	ReMoM's m_ dropped
+MoM/src/SETTING.c	108	yes	TBL_Settings_Tops	int16_t TBL_Settings_Tops[13] = { 53, 64, 75, 102, 113, 124, 135, 153, 146, 157, 167, 163, 174 };	settings_tops	the same words in the SimTex form
+MoM/src/SETTING.c	126	yes	COL_Settings	uint8_t COL_Settings[4] = {98, 98, 98, 98};	settings_colors	the same words in the SimTex form
+MoM/src/SETTING.c	250	yes	IMG_GUI_ChkBoxYes	SAMB_ptr IMG_GUI_ChkBoxYes[3];	check_box_yes_segs	the same words in the SimTex form
+MoM/src/SETTING.c	254	yes	IMG_GUI_ChkBoxNo	SAMB_ptr IMG_GUI_ChkBoxNo[3];	check_box_no_segs	the same words in the SimTex form
+MoM/src/SETTING.c	258	yes	IMG_GUI_ChkBoxDn	SAMB_ptr IMG_GUI_ChkBoxDn[2];	check_box_down_segs	the same words in the SimTex form
+MoM/src/SPELLTGT.c	63	yes	_osc_cancel_button_field	int16_t _osc_cancel_button_field;	osc_cancel_button_field	leading _ dropped
+MoM/src/SPELLTGT.c	65	yes	_osc_color_cycle_up	int16_t _osc_color_cycle_up;	osc_color_cycle_up	leading _ dropped
+MoM/src/SPELLTGT.c	67	yes	_osc_color_cycle_down	int16_t _osc_color_cycle_down;	osc_color_cycle_down	leading _ dropped
+MoM/src/SPELLTGT.c	69	yes	_scastscr_mouse_list	struct s_mouse_list * _scastscr_mouse_list;	scastscr_mouse_list	leading _ dropped
+MoM/src/SPELLTGT.c	71	yes	_osc_mouse_image_num	int16_t _osc_mouse_image_num;	osc_mouse_image_num	leading _ dropped
+MoM/src/SPELLTGT.c	76	yes	_osc_wx	int16_t _osc_wx;	osc_wx	leading _ dropped
+MoM/src/SPELLTGT.c	78	yes	_osc_wy	int16_t _osc_wy;	osc_wy	leading _ dropped
+MoM/src/SPELLTGT.c	80	yes	_osc_wp	int16_t _osc_wp;	osc_wp	leading _ dropped
+MoM/src/SPELLTGT.c	82	yes	_osc_spell_target_type	int16_t _osc_spell_target_type;	osc_spell_target_type	leading _ dropped
+MoM/src/SPELLTGT.c	84	yes	_osc_main_map_grid_x	int16_t _osc_main_map_grid_x;	osc_main_map_grid_x	leading _ dropped
+MoM/src/SPELLTGT.c	86	yes	_osc_main_map_grid_y	int16_t _osc_main_map_grid_y;	osc_main_map_grid_y	leading _ dropped
+MoM/src/SPELLTGT.c	88	yes	_osc_panel_title	char * _osc_panel_title;	osc_panel_title	leading _ dropped
+MoM/src/SPELLTGT.c	114	yes	niu_osc_word_C144	int16_t niu_osc_word_C144;	osc_word_C144	the niu_ marker dropped (say it in a comment)
+MoM/src/SPELLTGT.c	120	yes	niu_osc_word_C142	int16_t niu_osc_word_C142;	osc_word_C142	the niu_ marker dropped (say it in a comment)
+MoM/src/SPELLTGT.c	123	yes	_osc_map_plane	int16_t _osc_map_plane;	osc_map_plane	leading _ dropped
+MoM/src/SPELLTGT.c	126	yes	_osc_spell_idx	int16_t _osc_spell_idx;	osc_spell_idx	leading _ dropped
+MoM/src/UNITLIST.c	58	yes	m_ulw_start_y	int16_t m_ulw_start_y;	ulw_start_y	ReMoM's m_ dropped
+MoM/src/UNITLIST.c	61	yes	ULW_IDK_dim1	int16_t ULW_IDK_dim1;	ulw_dim_1	the same words in the SimTex form; the marker goes into a comment
+MoM/src/UNITLIST.c	64	yes	ULW_IDK_dim2	int16_t ULW_IDK_dim2;	ulw_dim_2	the same words in the SimTex form; the marker goes into a comment
+MoM/src/UNITLIST.c	67	yes	m_ulw_unit_idx	int16_t m_ulw_unit_idx;	ulw_unit_idx	ReMoM's m_ dropped
+MoM/src/UNITLIST.c	70	yes	m_ulw_troops	int16_t * m_ulw_troops;	ulw_troops	ReMoM's m_ dropped
+MoM/src/UNITLIST.c	73	yes	ULW_stack_fields	int16_t * ULW_stack_fields;	ulw_stack_fields	the same words in the SimTex form
+MoM/src/UNITLIST.c	76	yes	m_ulw_troop_count	int16_t m_ulw_troop_count;	ulw_troop_count	ReMoM's m_ dropped
+MoM/src/UNITLIST.c	79	yes	m_ulw_unit_owner_idx	int16_t m_ulw_unit_owner_idx;	ulw_unit_owner_idx	ReMoM's m_ dropped
+MoM/src/UNITLIST.c	82	yes	m_ulw_height	int16_t m_ulw_height;	ulw_height	ReMoM's m_ dropped
+MoM/src/UNITSPEC.c	318	yes	USW_Abilities	struct USW_Ability USW_Abilities[NUM_UNIT_ABILITIES] = { {&unit_ability_names[ 0], 0x0002, 14, 396}, {&unit_ability_name	unit_abilities	the same words in the SimTex form
+MoM/src/UNITSPEC.c	339	yes	USW_Attributes_1	struct USW_Attribute_1 USW_Attributes_1[NUM_UNIT_ATTRIBUTES_1] = { { &unit_attribute_1_names[0], 0x0400, 0x007F, 0x019B 	unit_attributes_1	the same words in the SimTex form
+MoM/src/UNITSPEC.c	354	yes	USW_Attributes_2	struct USW_Attribute_2 USW_Attributes_2[NUM_UNIT_ATTRIBUTES_2] = { { &unit_attribute_2_names[0], 0x0001, 0x0026, 0x01A5 	unit_attributes_2	the same words in the SimTex form
+MoM/src/UNITSPEC.c	367	yes	USW_ATK_Flags	struct USW_AttackFlag USW_ATK_Flags[NUM_UNIT_ATTACK_FLAGS] = { { &unit_attack_flag_names[ 0], 0x0001, 0x001C, 0x01AD }, 	unit_attack_flags	the same words in the SimTex form
+MoM/src/UNITSPEC.c	392	yes	USW_SR_Attacks	struct USW_SR_Attack USW_SR_Attacks[NUM_SPECIAL_RANGED_ATTACKS] = { { &unit_sr_attack_names[0], srat_Thrown, SPECIAL_ICO	unit_sr_attacks	the same words in the SimTex form
+MoM/src/UNITSPEC.c	452	yes	USW_Combat_FX	struct USW_CombatEffect USW_Combat_FX[NUM_COMBAT_EFFECTS] = { { &battle_unit_combat_effect_names[ 0], 0x0001, 0x65, HLP_	battle_unit_combat_effects	the same words in the SimTex form
+MoM/src/UNITSPEC.c	472	yes	USW_Item_UEs	struct USW_ItemPower USW_Item_UEs[NUM_ITEM_ENCHANTMENTS] = { { unit_enchantment_name_019, 0x00080000, 0, HLP_MAGIC_IMMUN	g_item_enchantments	the same words in the SimTex form; item_enchantments is already an identifier in ReMoM, so g_
+MoM/src/UNITSPEC.c	498	yes	USW_UnitLevels	char * USW_UnitLevels[6] = { unit_level_name_000, unit_level_name_001, unit_level_name_002, unit_level_name_003, unit_le	unit_level_names	the table of unit level names
+MoM/src/UNITVIEW.c	98	yes	UV_x_start	int16_t UV_x_start;	unit_view_x_start	the same words in the SimTex form
+MoM/src/UNITVIEW.c	101	yes	UV_y_start	int16_t UV_y_start;	unit_view_y_start	the same words in the SimTex form
+MoM/src/UNITWIN.c	99	yes	m_background_music_num	int16_t m_background_music_num;	g_background_music_num	ReMoM's m_ dropped; background_music_num is already an identifier in ReMoM, so g_
+MoM/src/WIZARDS.c	749	no	_unit_type_names	char * _unit_type_names[NUM_UNIT_TYPE_NAMES] = { unit_type_name_000, unit_type_name_001, unit_type_name_002, unit_type_n	unit_type_names	leading _ dropped
+MoM/src/WIZARDS.c	874	no	_race_type_names	char * _race_type_names[21] = { unit_type_name_001, race_type_name_001, race_type_name_002, unit_type_name_017, race_typ	race_type_names	leading _ dropped
+MoX/src/ANGLE.c	52	no	Tangents_45_89	const unsigned short Tangents_45_89[45] = { 256, 265, 274, 284, 294, 305, 316, 327, 339, 352, 365, 379, 394, 409, 426, 4	tangents_45_89	the same words in the SimTex form
+MoX/src/ANIMATE.c	35	no	CS029_emm_logical_page	static uint16_t CS029_emm_logical_page = 0;	cs029_emm_logical_page	the same words in the SimTex form
+MoX/src/ANIMATE.c	38	no	CS029_emm_handle	static uint16_t CS029_emm_handle = 0;	cs029_emm_handle	the same words in the SimTex form
+MoX/src/ANIMATE.c	41	no	CS029_width	static uint16_t CS029_width = 0;	cs029_width	the same words in the SimTex form
+MoX/src/BITMAP.c	60	yes	CS031_skip_x	int16_t CS031_skip_x;	cs031_skip_x	the same words in the SimTex form
+MoX/src/BITMAP.c	63	yes	CS_skip_add	int16_t CS_skip_add;	cs_skip_add	the same words in the SimTex form
+MoX/src/CLIPPED.c	38	no	CS031_height	int16_t CS031_height;	cs031_height	the same words in the SimTex form
+MoX/src/CLIPPED.c	41	no	CS031_width	int16_t CS031_width;	cs031_width	the same words in the SimTex form
+MoX/src/CLIPPED2.c	39	no	CS032_LBX_Image_Width	static uint16_t CS032_LBX_Image_Width = 0;	cs032_lbx_image_width	the same words in the SimTex form
+MoX/src/CLIPPED2.c	42	no	CS032_LBXIMG_EMM_LogPage	static uint16_t CS032_LBXIMG_EMM_LogPage = 0;	cs032_emm_logical_page	the same words in the SimTex form
+MoX/src/CLIPPED2.c	45	no	CS032_LBXIMG_EMM_Handle	static uint16_t CS032_LBXIMG_EMM_Handle = 0;	cs032_emm_handle	the same words in the SimTex form
+MoX/src/CLIPPED2.c	48	no	CS032_LBXIMG_TrimTop	static int16_t CS032_LBXIMG_TrimTop = 0;	cs032_trim_top	the same words in the SimTex form
+MoX/src/CLIPPED2.c	51	no	CS032_LBXIMG_DrawWidth	static int16_t CS032_LBXIMG_DrawWidth = 0;	cs032_draw_width	the same words in the SimTex form
+MoX/src/CLIPPED2.c	54	no	CS032_LBXIMG_DrawHeight	static int16_t CS032_LBXIMG_DrawHeight = 0;	cs032_draw_height	the same words in the SimTex form
+MoX/src/EMM.c	50	yes	EMM_Log2Phys_Map	struct s_EMM_L2P_MAP_RECORD EMM_Log2Phys_Map[4] = { { 0, 0 }, { 0, 1 }, { 0, 2 }, { 0, 3 } };	emm_logical_to_physical_map	the same words in the SimTex form
+MoX/src/EMMLOAD.c	50	yes	EMM_MinKB	int16_t EMM_MinKB = 0;	emm_min_kb	the same words in the SimTex form
+MoX/src/EMMLOAD.c	86	yes	EMM_Data_Prev_Level	static int16_t EMM_Data_Prev_Level = 0;	emm_data_prev_level	the same words in the SimTex form
+MoX/src/FADE2.c	74	no	Mosaic_Rnd50_Tbl	int8_t Mosaic_Rnd50_Tbl[50] = { 0, 3, 30, 18, 28, 22, 29, 12, 34, 47, 31, 32, 7, 49, 46, 14, 38, 43, 35, 40, 11, 9, 36, 	mosaic_random_50_table	the same words in the SimTex form
+MoX/src/FADE2.c	82	no	Mosaic_Rnd40_Tbl	int8_t Mosaic_Rnd40_Tbl[40] = { 2, 9, 30, 38, 13, 27, 31, 1, 19, 8, 24, 36, 37, 26, 0, 11, 23, 32, 22, 12, 16, 20, 29, 1	mosaic_random_40_table	the same words in the SimTex form
+MoX/src/FIELDS.c	264	yes	KD_prev_field_idx	int16_t KD_prev_field_idx = 0;	keyboard_prev_field_idx	the same words in the SimTex form
+MoX/src/FIELDS.c	316	yes	GUI_NoDialogWrap	int16_t GUI_NoDialogWrap = 0;	no_dialog_wrap	the same words in the SimTex form
+MoX/src/FIELDS.c	323	yes	GUI_NoTxtSelectColor	int16_t GUI_NoTxtSelectColor = 0;	no_text_select_color	the same words in the SimTex form
+MoX/src/FIELDS.c	327	yes	GUI_OnLastDialogLine	int16_t GUI_OnLastDialogLine = 0;	on_last_dialog_line	the same words in the SimTex form
+MoX/src/FIELDS.c	572	no	DBG_movement_map_grid_field_idx	int16_t DBG_movement_map_grid_field_idx = 0;	movement_map_grid_field_idx	the same words in the SimTex form; the marker goes into a comment
+MoX/src/FIELDS.c	573	no	DBG_reduced_map_grid_field_idx	int16_t DBG_reduced_map_grid_field_idx = 0;	reduced_map_grid_field_idx	the same words in the SimTex form; the marker goes into a comment
+MoX/src/FILEDEF.c	55	no	_save_gam	uint8_t _save_gam[LEN_SAVE_GAM_FILE];	save_gam	leading _ dropped
+MoX/src/FONTDRAW.c	84	no	_CS_height	int16_t _CS_height;	g_cs_height	leading _ dropped; cs_height is SHEAR.C's, so g_
+MoX/src/FONTDRAW.c	87	no	_CS_next_x	int16_t _CS_next_x;	CS_next_x	leading _ dropped
+MoX/src/FONTDRAW.c	90	no	_CS_bitmap_start	byte_ptr _CS_bitmap_start;	CS_bitmap_start	leading _ dropped
+MoX/src/FONTDRAW.c	93	no	_CS_width	int16_t _CS_width;	g_cs_width	leading _ dropped; cs_width is SHEAR.C's, so g_
+MoX/src/FONTDRAW.c	97	no	_CS_skip_y	int16_t _CS_skip_y;	CS_skip_y	leading _ dropped
+MoX/src/FONTDRAW.c	100	no	_CS_max_y	int16_t _CS_max_y;	CS_max_y	leading _ dropped
+MoX/src/FONTDRAW.c	103	no	_CS_draw_height	int16_t _CS_draw_height;	CS_draw_height	leading _ dropped
+MoX/src/FONTDRAW.c	106	no	_CS_screen_start	byte_ptr _CS_screen_start;	CS_screen_start	leading _ dropped
+MoX/src/FONTDRAW.c	109	no	_CS_glyph_buffer	uint8_t _CS_glyph_buffer[80];	CS_glyph_buffer	leading _ dropped
+MoX/src/FONTS.c	117	yes	VGA_AA_Color_3	uint8_t VGA_AA_Color_3;	aa_color_3	the same words in the SimTex form
+MoX/src/FONTS.c	122	yes	VGA_AA_Color_2	uint8_t VGA_AA_Color_2;	aa_color_2	the same words in the SimTex form
+MoX/src/FONTS.c	127	yes	VGA_AA_Color_1	uint8_t VGA_AA_Color_1;	aa_color_1	the same words in the SimTex form
+MoX/src/FONTS.c	132	yes	VGA_Current_AA_Color	uint8_t VGA_Current_AA_Color;	current_aa_color	the same words in the SimTex form
+MoX/src/GLOBFILE.c	35	yes	_gf_bsize	int16_t _gf_bsize;	gf_bsize	leading _ dropped
+MoX/src/MOUSE.c	140	yes	_current_mouse_list	struct s_mouse_list * _current_mouse_list;	current_mouse_list	leading _ dropped; MoO2 has the same name
+MoX/src/NOTIFY.c	67	yes	COL_ListSel_Shadows	uint8_t COL_ListSel_Shadows[5] = {0x14, 0xB2, 0xB3, 0xB4, 0xB4};	list_select_shadow_colors	the same words in the SimTex form
+MoX/src/NOTIFY.c	70	yes	COL_ListSel_Titles	uint8_t COL_ListSel_Titles[5] = {0x66, 0xFB, 0xFB, 0xFB, 0xFB};	list_select_title_colors	the same words in the SimTex form
+MoX/src/NOTIFY.c	79	yes	COL_Warning1	uint8_t COL_Warning1[5] = {228, 228, 228, 228, 228};	warning_colors_1	the same words in the SimTex form
+MoX/src/NOTIFY.c	83	yes	COL_Warning2	uint8_t COL_Warning2[5] = {45, 45, 45, 45, 45};	warning_colors_2	the same words in the SimTex form
+MoX/src/NOTIFY.c	129	yes	m_item_view_grow_stage	int16_t m_item_view_grow_stage = 1;	item_view_grow_stage	ReMoM's m_ dropped
+MoX/src/NOTIFY.c	152	yes	m_warning_type	int16_t m_warning_type;	warning_type	ReMoM's m_ dropped
+MoX/src/NOTIFY.c	240	yes	m_warning2_box_top_seg	SAMB_ptr m_warning2_box_top_seg;	warning2_box_top_seg	ReMoM's m_ dropped
+MoX/src/NOTIFY.c	243	yes	m_warning2_box_bottom_seg	SAMB_ptr m_warning2_box_bottom_seg;	warning2_box_bottom_seg	ReMoM's m_ dropped
+MoX/src/NOTIFY.c	327	yes	UU_selectbox	int16_t UU_selectbox;		hold: defined, never used
+MoX/src/SHEAR.c	46	no	CS_height	int16_t CS_height;	cs_height	the same words in the SimTex form
+MoX/src/SHEAR.c	49	no	CS_width	int16_t CS_width;	cs_width	the same words in the SimTex form
+MoX/src/SHEAR.c	54	no	CS_Horz_Remainder	int16_t CS_Horz_Remainder;	cs_horz_remainder	the same words in the SimTex form
+MoX/src/SHEAR.c	57	no	CS_Horz_Ratio	int16_t CS_Horz_Ratio;	cs_horz_ratio	the same words in the SimTex form
+MoX/src/SHEAR.c	60	no	CS_Orig_Height	int16_t CS_Orig_Height;	cs_orig_height	the same words in the SimTex form
+MoX/src/SHEAR.c	66	no	m_vanish_bitmap_dither_seed	static uint16_t m_vanish_bitmap_dither_seed = 0;	vanish_bitmap_dither_seed	ReMoM's m_ dropped
+MoX/src/SHEAR.c	69	no	m_dither_threshold_matrix	uint8_t m_dither_threshold_matrix[] = {42,68,35,1,70,25,79,59,63,65,6,46,82,28,62,92,96,43,28,37,92,5,3,54,93,83,22,17,1	dither_threshold_matrix	ReMoM's m_ dropped
+MoX/src/SHEAR.c	74	no	m_dither_random_seed	static uint32_t m_dither_random_seed = 665747UL;	dither_random_seed	ReMoM's m_ dropped
+MoX/src/STRUCT.c	166	yes	UU_DBG_OptionBoxColor	int16_t UU_DBG_OptionBoxColor = 100;	debug_option_box_color	the same words in the SimTex form; the marker goes into a comment
+MoX/src/STRUCT.c	169	yes	UU_DBG_UnknownOValue	int16_t UU_DBG_UnknownOValue= 50;	debug_option_value	the same words in the SimTex form; the marker goes into a comment
+MoX/src/STRUCT.c	172	yes	UU_DBG_OptionsFontColor	int16_t UU_DBG_OptionsFontColor = 0;	debug_options_font_color	the same words in the SimTex form; the marker goes into a comment
+MoX/src/STRUCT.c	175	yes	UU_DBG_OptionsFont	int16_t UU_DBG_OptionsFont = 0;	debug_options_font	the same words in the SimTex form; the marker goes into a comment
