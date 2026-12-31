@@ -4130,6 +4130,7 @@ MOO1.STARLORD@IDA55_SL.043ED2	MOO1.VORTEX@IDA55_SL.0050D2	same	accepted	tier-3 r
 MOO1.STARLORD@IDA55_SL.043F14	MOO1.VORTEX@IDA55_SL.005114	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Load_Button_Data); bytes same	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043F24	MOO1.VORTEX@IDA55_SL.005124	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Set_Button_Font); bytes changed 0.95	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.043F99	MOO1.VORTEX@IDA55_SL.005199	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Draw_Text_Button); bytes changed 0.95	SimTex_Styles	2026-12-27
+MOO1.STARLORD@IDA55_SL.04406D	MOO1.VORTEX@IDA55_SL.00526D	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Finish_Init_Drivers); bytes same	SimTex_Styles	2026-12-31
 MOO1.STARLORD@IDA55_SL.04407D	MOO1.VORTEX@IDA55_SL.00527D	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Load_Icons); bytes changed 0.92	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0440B2	MOO1.VORTEX@IDA55_SL.0052B2	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Clear_Icon_States); bytes changed 0.91	SimTex_Styles	2026-12-27
 MOO1.STARLORD@IDA55_SL.0440C8	MOO1.VORTEX@IDA55_SL.0052C8	same	accepted	tier-3 review	one name in SimTex_Styles' tier-3 review (Get_Icon_Width); bytes changed 0.92	SimTex_Styles	2026-12-27

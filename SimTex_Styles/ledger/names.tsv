@@ -1559,6 +1559,7 @@ MOO1.STARLORD@IDA55_SL.043ED2	Copy_Highlighted_String	3	SimTex_Styles	copies a s
 MOO1.STARLORD@IDA55_SL.043F14	Load_Button_Data	3	SimTex_Styles	empty; the graphics-init slot for FONTS.LBX entry 2, the button data that Set_Button_Font ([544C8]) and Draw_Text_Button ([544CA]) read and nothing writes, between Load_Font_File's and Load_Icons' words (ctx-16 read)	2026-12-27
 MOO1.STARLORD@IDA55_SL.043F24	Set_Button_Font	3	SimTex_Styles	button colour set from the second font table, then font and colour	2026-12-27
 MOO1.STARLORD@IDA55_SL.043F99	Draw_Text_Button	3	SimTex_Styles	filled box with light/dark edges, raised or pressed, plus label	2026-12-27
+MOO1.STARLORD@IDA55_SL.04406D	Finish_Init_Drivers	3	SimTex_Styles	called empty, named from its caller: the last call of Init_Drivers (04634A), after Load_Mouse_Pictures; saves registers, returns 0; the step it ended is not visible	2026-12-31
 MOO1.STARLORD@IDA55_SL.04407D	Load_Icons	3	SimTex_Styles	LBX entry 3 (icons) of the graphics file, clears the state table	2026-12-27
 MOO1.STARLORD@IDA55_SL.0440B2	Clear_Icon_States	3	SimTex_Styles	zeroes 0x20 words of the icon state table	2026-12-27
 MOO1.STARLORD@IDA55_SL.0440C8	Get_Icon_Width	3	SimTex_Styles	icon width byte at +0x80	2026-12-27
@@ -5638,6 +5639,7 @@ MOM.WIZARDS@IDA55_MOM15000.0731C1	Clear_Offer_Gold	3	SimTex_Styles	patch: zeroes
 MOM.WIZARDS@IDA55_MOM15000.075C69	Drown_Unit	3	SimTex_Styles	patch: records the unit in the loss list, then Dismiss_Unit; Drown_Units' per-unit step	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.075CD4	Unit_Can_Cross_Water	3	SimTex_Styles	patch: nonzero when the unit can fly, sail, swim, wind walk or is non-corporeal; new code in Get_Unit_Dependants's place, no releases row on Get_Unit_Dependants	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.075D33	Add_Lost_Unit_Message	3	SimTex_Styles	patch: appends a lost-unit entry (type 4) to the unit-loss message list	2026-12-28
+MOM.WIZARDS@IDA55_MOM15000.076575	Reset_Combat_Turn_Flags	3	SimTex_Styles	patch (kind patch): one routine in 1.50-1.60; sets the Draw_Main_Combat_Screen flag word_4323A to 1 and clears word_42FBE (read by Next_Combat_Unit) at the top of each Tactical_Combat turn pass	2026-12-31
 MOM.WIZARDS@IDA55_MOM15000.07A09A	Get_Banish_Relation_Change	3	SimTex_Styles	patch: relation change and message type for a wizard by its Dipl_Status toward the banished wizard	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.07EC81	Finish_Combat_Turn	3	SimTex_Styles	patch: moved 1.31 code: the last block of Combat_Next_Turn, made a near routine; new code in Who_Has_More_Leadership's place, no releases row on Who_Has_More_Leadership	2026-12-28
 MOM.WIZARDS@IDA55_MOM15000.08188A	Print_Spell_Info_Row	3	SimTex_Styles	patch: prints one label/value row of the combat spell information window	2026-12-28
@@ -5699,6 +5701,7 @@ MOM.WIZARDS@IDA55_MOM15100.080720	Remove_Battle_Unit	3	SimTex_Styles	patch: remo
 MOM.WIZARDS@IDA55_MOM15100.083D20	Draw_Combat_Info_Effect	3	SimTex_Styles	patch: draws one effect line of the combat information popup (frame, effect icon, text) and stores its 100x15 help rectangle; code read of 1.51.00 ovr103:0000; the IDB's Combat_Info_Popup/Combat_Information_Window name by address is wrong here	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.088F44	Scale_Unit_Strength	3	SimTex_Styles	patch: scales a strength by (bonus + 3) x 33 / 100	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.0933B6	AI_Score_Picked_Spell	3	SimTex_Styles	patch: scores the AI caster's picked combat spell	2026-12-28
+MOM.WIZARDS@IDA55_MOM15100.093518	AI_Best_Battle_Unit	3	SimTex_Styles	patch (kind patch): one routine in 1.51-1.60; scores player di's active battle units and returns the best one's index (0FFh = none); its caller zeroes a unit picked three passes running with no change, so it breaks AI combat stalls; record fields not settled, the name rests on the scan	2026-12-31
 MOM.WIZARDS@IDA55_MOM15100.093649	Get_Action_Mode_Battle_Unit	3	SimTex_Styles	patch: battle unit address for AI_Set_Unit_Action_Mode	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.0A1C3D	Get_Battle_Unit_Strength_Bonus	3	SimTex_Styles	patch: the new strength argument from two battle unit bytes	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.0C7175	Kill_Lame_Unit	3	SimTex_Styles	patch: Kill_Unit(unit, 0) for AI_Kill_Lame_Units	2026-12-28
@@ -5707,6 +5710,7 @@ MOM.WIZARDS@IDA55_MOM15100.0D4644	Get_City_Rebels	3	SimTex_Styles	patch: City_N_
 MOM.WIZARDS@IDA55_MOM15100.0D4650	Do_AI_City_Calculations	3	SimTex_Styles	patch: Do_Player_City_Calculations for the player being updated	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.0D4658	Get_Gold_Income_City	3	SimTex_Styles	patch: city record address for AI_Update_Gold_Income_And_Food_Income	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.0E9E69	Compare_Terrain_Target_Value	3	SimTex_Styles	patch: adds the food value and compares with the best so far	2026-12-28
+MOM.WIZARDS@IDA55_MOM15100.0F1933	Guard_Continent_Square_Count	3	SimTex_Styles	patch (kind patch): sets AI_Reevaluate_Continent's square count to 1 when it is 0, before the two idiv by it (1.31 divides unguarded); runs in the caller's frame	2026-12-31
 MOM.WIZARDS@IDA55_MOM15100.0F1944	Stop_Stack_At_Square	3	SimTex_Styles	patch: sets the owner's units on a square to status 3 with their own square as destination	2026-12-28
 MOM.WIZARDS@IDA55_MOM15100.0F6CAD	Get_Peace_And_Hostility	3	SimTex_Styles	patch: reads peace_duration and points at Hostility for the caller's test	2026-12-28
 MOM.MAGIC@IDA55_MOM15100.047247	Square_Near_Large_Landmass	3	SimTex_Styles	new code, kind patch, not Random_Racial_Unit_Type (no releases row on it): near routine on Generate_Landmasses' frame, tests the 3x3 squares around a candidate for a landmass of 200 or more squares (Check_Large_Landmass_Square)	2026-12-28
@@ -5764,6 +5768,7 @@ MOM.MAGIC@IDA55_MOM16000.029440	Draw_Newgame_Column	3	SimTex_Styles	patch: draws
 MOM.MAGIC@IDA55_MOM16000.029470	Add_Newgame_Button	3	SimTex_Styles	patch: adds a new-game screen button and hot key	2026-12-28
 MOM.MAGIC@IDA55_MOM16000.0294E0	Add_Newgame_Fields	3	SimTex_Styles	patch: adds the new-game screen's control fields	2026-12-28
 MOM.MAGIC@IDA55_MOM16000.029530	Add_Newgame_Option_Field	3	SimTex_Styles	patch: draws an option sprite and adds its hidden field	2026-12-28
+MOM.MAGIC@IDA55_MOM16000.029573	Add_Newgame_Option_Fields	3	SimTex_Styles	patch (kind patch, as the other 163): adds the current new-game option page's fields (Add_Far_Scroll_Field sliders on pages 2-3, Add_Hidden_Field per row, help-list entries) and the page buttons (Add_Newgame_Button); called by Newgame_Option_Pages; partial read, the name rests on the calls	2026-12-31
 MOM.MAGIC@IDA55_MOM16000.03D000	Build_Settings_File_Name	3	SimTex_Styles	same as IDA55_MOM16000 WIZARDS 0A9070; a same pair with it, if the ledger keeps the two EXEs' copies apart	2026-12-28
 MOM.MAGIC@IDA55_MOM16000.03D0F0	Save_Game_Settings	3	SimTex_Styles	same as IDA55_MOM16000 WIZARDS 0A9160 (same code in MAGIC, as the 1.31 settings overlay is in both EXEs); a same pair with it, if the ledger keeps the two EXEs' copies apart	2026-12-28
 MOM.MAGIC@IDA55_MOM16000.043B10	Place_Towers_Scored	3	SimTex_Styles	patch: places the towers by scored search with adjusted spacing	2026-12-28

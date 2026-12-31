@@ -73,7 +73,8 @@ PLACEMENTS = T3 / "placements.review.tsv"
 # routine with that tier 1 name, the source what follows "tier 1:" (SimTex_Styles cmk-15)
 LIB_TIER1 = re.compile(r"library, tier 1: ([^;]+)")
 READ_LAST = ("cmk-11.SimTex_Styles-names.tsv", "cmk-12.SimTex_Styles-names.tsv", "cmk-15.SimTex_Styles-names.tsv",
-             "ctx-16.SimTex_Styles-names.tsv")
+             "ctx-16.SimTex_Styles-names.tsv",
+             "rel-20.SimTex_Styles-names.tsv")   # rel-20 names two Star Lords rows ctx-16 held
 # answers with no release-routine rows (address ranges of reference routines): not read
 NOT_READ = ("ovr-01.SimTex_Styles-names.tsv",    # the OVERLAY.LIB copies: no change; MoO1's two gaps, now routines
             "sl-19.SimTex_Styles-names.tsv")    # its placements as holds in sl-19.placements; the rest no change
@@ -109,6 +110,7 @@ ROUTINE_COLS = ["routine", "game", "exe", "release", "addr", "end", "segment", "
 DAY = "2026-12-27"   # the date of SimTex_Styles' answers
 DAY_PATCH = "2026-12-28"   # the date of its answers on the community patches (rel-04)
 DAY_SL18 = "2026-12-31"    # the date of its sl-18 / rel-17 answers
+BATCH_DAY = {"rel-20.SimTex_Styles-names.tsv": "2026-12-31"}   # batches answered after DAY / DAY_PATCH
 
 
 def read(path: Path):
@@ -294,7 +296,7 @@ def sl_same_pairs(rows, log):
 
 
 def main() -> int:
-    rows = {}
+    rows, day_of = {}, {}
     # name order is batch order within a set; across sets, READ_LAST holds batches that answer rows a later-sorting
     # set re-held (rel-07 re-held CMK 80143CA0 / 8014E8AC; cmk-11 named them, 2026-12-29)
     paths = sorted(T3.glob("*.SimTex_Styles-names.tsv"))
@@ -302,6 +304,8 @@ def main() -> int:
     for path in paths:
         for r in read(path):                    # a later batch's answer at the same address replaces the earlier
             rows[(r["release"], r["exe"], r["address"].upper())] = r   # (rel-05's code read of rel-04's holds)
+            if path.name in BATCH_DAY:
+                day_of[(r["release"], r["exe"], r["address"].upper())] = BATCH_DAY[path.name]
     rows = list(rows.values())
     log = []
     review_tier1 = []
@@ -357,7 +361,8 @@ def main() -> int:
                                   "evidence": f"one name in SimTex_Styles' tier-3 review ({name}); bytes {code}"
                                               + (f" {sim}" if sim else ""),
                                   "reviewer": "SimTex_Styles",
-                                  "date": DAY_PATCH if first["release"] in PATCH_RELEASES else DAY})
+                                  "date": day_of.get((r["release"], r["exe"], r["address"].upper()))
+                                  or (DAY_PATCH if first["release"] in PATCH_RELEASES else DAY)})
                 head[r["exe"]] = k
             else:
                 if not head:
@@ -373,7 +378,9 @@ def main() -> int:
         if head:
             k0 = list(head.values())[0]
             tier3.append({"routine": k0, "name": name, "tier": "3", "source": "SimTex_Styles",
-                          "reason": first["reason"], "date": DAY_PATCH if first["release"] in PATCH_RELEASES else DAY})
+                          "reason": first["reason"],
+                          "date": day_of.get((first["release"], first["exe"], first["address"].upper()))
+                          or (DAY_PATCH if first["release"] in PATCH_RELEASES else DAY)})
         if len(kinds) > 1:
             log.append(f"port and code rows under one name: {name} ({', '.join(sorted(kinds))}); kind code")
 
