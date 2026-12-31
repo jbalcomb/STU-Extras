@@ -114,7 +114,7 @@ MoM/src/ITEMMAKE.c	182	yes	m_itemmake_item_name_field	int16_t m_itemmake_item_na
 MoM/src/ITEMMAKE.c	184	yes	m_itemmake_icon_window_left_arrow_button	int16_t m_itemmake_icon_window_left_arrow_button;	itemmake_icon_window_left_arrow_button	ReMoM's m_ dropped
 MoM/src/ITEMMAKE.c	190	yes	m_itemmake_item_name_input_colors	uint8_t * m_itemmake_item_name_input_colors;	itemmake_item_name_input_colors	ReMoM's m_ dropped
 MoM/src/ITEMMAKE.c	193	yes	word_4336C	int16_t word_4336C;	spell_list_first	the first spell shown in the item spell list (the arrows show when it is above 0 or 28 short of the end)
-MoM/src/ITEMMAKE.c	196	yes	_ITEM_POWERS	struct s_ITEM_POWER * _ITEM_POWERS;	ITEM_POWERS	leading _ dropped
+MoM/src/ITEMMAKE.c	196	yes	_ITEM_POWERS	struct s_ITEM_POWER * _ITEM_POWERS;	_ITEM_POWERS	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be ITEM_POWERS
 MoM/src/ITEMMAKE.c	198	yes	m_itemmake_weapon_type_powers_list	int16_t * m_itemmake_weapon_type_powers_list;	itemmake_weapon_type_powers_list	ReMoM's m_ dropped
 MoM/src/ITEMMAKE.c	200	yes	ITEM_PwrLabel_States	int16_t * ITEM_PwrLabel_States;	item_power_label_states	the toggled state of each power label
 MoM/src/ITEMMAKE.c	202	yes	m_itemmake_weapon_buttons_seg	SAMB_ptr * m_itemmake_weapon_buttons_seg;	itemmake_weapon_buttons_seg	ReMoM's m_ dropped

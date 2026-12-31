@@ -112,8 +112,8 @@ Counted against ReMoM 13a710d6.
 | messages | [ReMoM-Data-Names-2026-12-31-messages.tsv](../review/ReMoM-Data-Names-2026-12-31-messages.tsv) | 708 | 2 |
 | messages, addendum (against ReMoM e769d2b4) | [ReMoM-Data-Names-2026-12-31-messages-addendum.tsv](../review/ReMoM-Data-Names-2026-12-31-messages-addendum.tsv) | 15, and `spells_msg` -> `spells_msg__ovr085` | 0 |
 | name-table entries | [ReMoM-Data-Names-2026-12-31-name-tables.tsv](../review/ReMoM-Data-Names-2026-12-31-name-tables.tsv) | 264 (133 more already the form) | 0 |
-| the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 443 (603 more already the form) | 10 held |
-| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 366 | 5 held |
+| the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 427 (603 more already the form) | 10 held, 16 kept (the game-data group) |
+| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 365 | 5 held, 1 kept (`_ITEM_POWERS`) |
 
 How the forms were applied:
 
@@ -243,13 +243,12 @@ address, current name, declaration, name, reason):
 - **Where the bare name is already an identifier in ReMoM** (a local, a parameter or a function's name), the global takes
   `g_`, MoO2's form for a global with a common name (`g_x`, `g_y`, `g_player_n`): `_map_x` is `g_map_x`, `_difficulty`
   `g_difficulty`, `m_missile_count` `g_missile_count`.
-- **The game-data arrays are singular**, as MoO2's `planet`, `player`, `ship`, `star`: `_CITIES` is `city`, `_UNITS`
-  `unit`, `_players` `player`, `_ITEMS` `item`, `_HEROES2` `hero`, `_LAIRS` `lair`, `_TOWERS` `tower`, `_FORTRESSES`
-  `fortress`, `_NODES` `node`. Their counts take MoO2's `n_` (`n_planets`, `n_stars`): `_units` is `n_units`, `_cities`
-  `n_cities`, `_num_players` `n_players`. The active unit `_unit` is `cur_unit`, as MoO2's `cur_ship`. A few locals and
-  parameters already use the singular words and are renamed first: the local `city` in MOVETEST.c, the parameter
-  `player` in the prototypes of `AI_Update_Magic_Power()` and `o088p04_empty_function()`, the parameter `hero` of
-  `Generate_Lair_Treasure()`. Struct fields of the same name do not clash.
+- **The game-data group keeps its names, by Jim's choice (2026-12-31)**: `_CITIES`, `_UNITS`, `_players`, `_ITEMS`,
+  `_HEROES2`, `_LAIRS`, `_TOWERS`, `_FORTRESSES`, `_NODES`, their counts `_units`, `_cities`, `_num_players`, the active
+  unit `_unit`, the current stack `_unit_stack` and `_unit_stack_count`, `_turn`, and (no-header list) `_ITEM_POWERS`. Their rows give name = current name, "kept". The MoO2 forms
+  ([MoO2-Data-Naming-Rules.md](MoO2-Data-Naming-Rules.md) §4) would be the singular array (`city`, `unit`, as `planet`,
+  `ship`), the count `NUM_<PLURAL>` (`NUM_UNITS`, `NUM_CITIES`, `NUM_PLAYERS`) and `PLAYER_NUM` for the human player;
+  the singular names clash with ReMoM's common locals, which is one reason they wait.
 - **The kind prefixes become the family forms above**: `COL_` is `<what>_colors` (`help_text_colors`), `IMG_` `<what>_seg`
   (`combat_dirt_tile_seg`; the overland ones `map_<what>_seg`), `SND_` `_sfx` or `_seg`, `TBL_` `<what>_table` as MoO2's
   `planet_size_table` (`experience_table`, `race_unrest_table`) or `<what>_names` for a table of names (`lair_names`,
@@ -299,5 +298,6 @@ For the ReMoM sessions:
 
 1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: hotkeys, LBX file names and
    pieces, messages, name-table entries (no formats exist) and the other globals in `MOX_Data.h` / `MOM_Data.h`
-   are done, and the globals in no header. Left: the 15 held globals of the two lists. Each family's list is handed to the ReMoM sessions as it is finished.
+   are done, and the globals in no header. Left: the 15 held globals of the two lists, and the game-data group if
+   Jim ever lets it go. Each family's list is handed to the ReMoM sessions as it is finished.
 2. **ReMoM's AGENTS.md string rule is rewritten to this rule**, and the arrays are renamed, by the ReMoM sessions.

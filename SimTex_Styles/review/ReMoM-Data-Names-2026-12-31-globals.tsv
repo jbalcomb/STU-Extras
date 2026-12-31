@@ -105,9 +105,9 @@ MOM_Data.h	WZD dseg:9126	_ai_all_enemy_city_values	int16_t * _ai_all_enemy_city_
 MOM_Data.h	WZD dseg:9128	_ai_all_own_city_values	int16_t * _ai_all_own_city_values	ai_all_own_city_values	leading _ dropped
 MOM_Data.h	WZD dseg:9132	SND_SpellCast	SAMB_ptr SND_SpellCast	spell_cast_sfx	a loaded sound effect
 MOM_Data.h	WZD dseg:9134	SND_Spell_Music	SAMB_ptr SND_Spell_Music	spell_music_seg	the loaded spell music
-MOM_Data.h	WZD dseg:9136	_ITEMS	struct s_ITEM * _ITEMS	item	MoO2 names its game-data arrays in the singular: planet, player, ship, star
+MOM_Data.h	WZD dseg:9136	_ITEMS	struct s_ITEM * _ITEMS	_ITEMS	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be item
 MOM_Data.h	WZD dseg:913A	_prefab_item_table	SAMB_ptr _prefab_item_table	prefab_item_table	leading _ dropped
-MOM_Data.h	WZD dseg:9232	_HEROES2	struct s_HEROES ** const _HEROES2	hero	MoO2 singular; the per-player hero tables; ReMoM also has hero as a struct field or a local/parameter: rename the locals/parameters first (see the doc)
+MOM_Data.h	WZD dseg:9232	_HEROES2	struct s_HEROES ** const _HEROES2	_HEROES2	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be hero
 MOM_Data.h	WZD dseg:924A	_computer_player_did_flee	int16_t _computer_player_did_flee	computer_player_did_flee	leading _ dropped
 MOM_Data.h	WZD dseg:9270	_wall_rise_frame	int16_t _wall_rise_frame	wall_rise_frame	leading _ dropped
 MOM_Data.h	WZD dseg:9272	_wall_rise_on	int16_t _wall_rise_on	wall_rise_on	leading _ dropped
@@ -157,8 +157,8 @@ MOM_Data.h	WZD dseg:998E	_screen_seg	SAMB_ptr _screen_seg	screen_seg	leading _ d
 MOM_Data.h	WZD dseg:9992	_page_flip_grow_out_frames	int16_t _page_flip_grow_out_frames	page_flip_grow_out_frames	leading _ dropped
 MOM_Data.h	WZD dseg:9994	_page_flip_grow_out_y	int16_t _page_flip_grow_out_y	page_flip_grow_out_y	leading _ dropped
 MOM_Data.h	WZD dseg:9996	_page_flip_grow_out_x	int16_t _page_flip_grow_out_x	page_flip_grow_out_x	leading _ dropped
-MOM_Data.h	WZD dseg:999C	_unit_stack_count	int16_t _unit_stack_count	unit_stack_count	leading _ dropped
-MOM_Data.h	WZD dseg:999E	_unit_stack	struct s_STACK _unit_stack[MAX_STACK]	unit_stack	leading _ dropped
+MOM_Data.h	WZD dseg:999C	_unit_stack_count	int16_t _unit_stack_count	_unit_stack_count	kept: the game-data group, as Jim chose (2026-12-31); the current stack, with _unit; the SimTex form would be unit_stack_count
+MOM_Data.h	WZD dseg:999E	_unit_stack	struct s_STACK _unit_stack[MAX_STACK]	_unit_stack	kept: the game-data group, as Jim chose (2026-12-31); the current stack, with _unit; the SimTex form would be unit_stack
 MOM_Data.h	WZD dseg:99C2	MSG_CityLost_Count	int8_t MSG_CityLost_Count	msg_city_lost_count	the same words in the SimTex form
 MOM_Data.h	WZD dseg:99C3	MSG_CityLost_Names	char MSG_CityLost_Names[(20 * 20)]	msg_city_lost_names	the same words in the SimTex form
 MOM_Data.h	WZD dseg:9ADB	MSG_CityGained_Count	int8_t MSG_CityGained_Count	msg_city_gained_count	the same words in the SimTex form
@@ -182,11 +182,11 @@ MOM_Data.h	WZD dseg:9C90	_ai_move_path_table	struct s_AI_MOVE_PATH * _ai_move_pa
 MOM_Data.h	WZD dseg:9CB0	_square_explored	uint8_t * _square_explored	g_square_explored	leading _ dropped; square_explored is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
 MOM_Data.h	WZD dseg:9CB4	_map_square_flags	uint8_t * _map_square_flags	map_square_flags	leading _ dropped
 MOM_Data.h	WZD dseg:9CB8	_map_square_terrain_specials	uint8_t * _map_square_terrain_specials	map_square_terrain_specials	leading _ dropped
-MOM_Data.h	WZD dseg:9CBC;WZD dseg:9CC0;WZD dseg:9CC4;WZD dseg:9CC8;WZD dseg:9CCC	_CITIES	struct s_CITY * _CITIES	city	MoO2 names its game-data arrays in the singular; ReMoM also has city as a struct field or a local/parameter: rename the locals/parameters first (see the doc)
-MOM_Data.h		_LAIRS	struct s_LAIR * _LAIRS	lair	MoO2 singular
-MOM_Data.h		_TOWERS	struct s_TOWER * _TOWERS	tower	MoO2 singular
-MOM_Data.h		_FORTRESSES	struct s_FORTRESS * _FORTRESSES	fortress	MoO2 singular
-MOM_Data.h		_NODES	struct s_NODE * _NODES	node	MoO2 singular
+MOM_Data.h	WZD dseg:9CBC;WZD dseg:9CC0;WZD dseg:9CC4;WZD dseg:9CC8;WZD dseg:9CCC	_CITIES	struct s_CITY * _CITIES	_CITIES	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be city
+MOM_Data.h		_LAIRS	struct s_LAIR * _LAIRS	_LAIRS	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be lair
+MOM_Data.h		_TOWERS	struct s_TOWER * _TOWERS	_TOWERS	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be tower
+MOM_Data.h		_FORTRESSES	struct s_FORTRESS * _FORTRESSES	_FORTRESSES	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be fortress
+MOM_Data.h		_NODES	struct s_NODE * _NODES	_NODES	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be node
 MOM_Data.h		_landmasses	uint8_t * _landmasses	landmasses	leading _ dropped
 MOM_Data.h		_world_maps	uint8_t * _world_maps	world_maps	leading _ dropped
 MOM_Data.h	WZD dseg:9CE0	TBL_Unrest	int8_t * TBL_Unrest[NUM_RACES]	race_unrest_table	unrest by capital race and city race
@@ -209,8 +209,8 @@ MOM_Data.h	WZD dseg:9EA8	_ai_landmass_land_squares_lists	int16_t * _ai_landmass_
 MOM_Data.h	WZD dseg:9EB0	_ai_landmass_land_squares_wy_array	int8_t * _ai_landmass_land_squares_wy_array[NUM_PLANES]	ai_landmass_land_squares_wy_array	leading _ dropped
 MOM_Data.h	WZD dseg:9EB8	_ai_landmass_land_squares_wx_array	int8_t * _ai_landmass_land_squares_wx_array[NUM_PLANES]	ai_landmass_land_squares_wx_array	leading _ dropped
 MOM_Data.h	WZD dseg:9EC0	EmmHndl_CONTXXX	SAMB_ptr EmmHndl_CONTXXX	contxxx_emm_handle	the same words in the SimTex form
-MOM_Data.h	WZD dseg:9EC2	_UNITS	struct s_UNIT * _UNITS	unit	MoO2 names its game-data arrays in the singular
-MOM_Data.h	WZD dseg:9ECA	_players	struct s_WIZARD _players[NUM_PLAYERS]	player	MoO2 player; ReMoM also has player as a struct field or a local/parameter: rename the locals/parameters first (see the doc)
+MOM_Data.h	WZD dseg:9EC2	_UNITS	struct s_UNIT * _UNITS	_UNITS	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be unit
+MOM_Data.h	WZD dseg:9ECA	_players	struct s_WIZARD _players[NUM_PLAYERS]	_players	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be player
 MOM_Data.h	WZD dseg:BB7A	_help_entries	struct s_HELP_ENTRY _help_entries[50]	help_entries	leading _ dropped
 MOM_Data.h	WZD dseg:BD82	_active_world_y	int16_t _active_world_y	active_world_y	leading _ dropped
 MOM_Data.h	WZD dseg:BD84	_active_world_x	int16_t _active_world_x	active_world_x	leading _ dropped
@@ -218,14 +218,14 @@ MOM_Data.h		_map_plane	int16_t _map_plane	g_map_plane	leading _ dropped; map_pla
 MOM_Data.h		_map_y	int16_t _map_y	g_map_y	leading _ dropped; map_y is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
 MOM_Data.h		_map_x	int16_t _map_x	g_map_x	leading _ dropped; map_x is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
 MOM_Data.h	WZD dseg:BD8C	_current_player_idx	int16_t _current_player_idx	current_player_idx	leading _ dropped
-MOM_Data.h	WZD dseg:BD8E	_unit	int16_t _unit	cur_unit	the active unit, as MoO2 cur_ship
-MOM_Data.h		_turn	int16_t _turn	turn	leading _ dropped
-MOM_Data.h		_units	int16_t _units	n_units	the unit count, as MoO2 n_planets, n_stars
-MOM_Data.h		_cities	int16_t _cities	n_cities	the city count, as MoO2 n_planets
+MOM_Data.h	WZD dseg:BD8E	_unit	int16_t _unit	_unit	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be cur_unit
+MOM_Data.h		_turn	int16_t _turn	_turn	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be turn
+MOM_Data.h		_units	int16_t _units	_units	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be NUM_UNITS
+MOM_Data.h		_cities	int16_t _cities	_cities	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be NUM_CITIES
 MOM_Data.h		_difficulty	int16_t _difficulty	g_difficulty	leading _ dropped; difficulty is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
 MOM_Data.h		_magic	int16_t _magic	g_magic	leading _ dropped; magic is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
 MOM_Data.h		_landsize	int16_t _landsize	g_landsize	leading _ dropped; landsize is already an identifier in ReMoM, so g_, MoO2's form for such a global (g_x, g_player_n)
-MOM_Data.h		_num_players	int16_t _num_players	n_players	the player count, as MoO2 n_planets
+MOM_Data.h		_num_players	int16_t _num_players	_num_players	kept: the game-data group, as Jim chose (2026-12-31); the MoO2 form would be NUM_PLAYERS
 MOM_Data.h	WZD dseg:BF80	m_city_no_buy	int16_t m_city_no_buy	city_no_buy	ReMoM's m_ dropped
 MOM_Data.h	WZD dseg:BFA2	_garrison_window_start_y	int16_t _garrison_window_start_y	garrison_window_start_y	leading _ dropped
 MOM_Data.h	WZD dseg:BFA4	_garrison_window_start_x	int16_t _garrison_window_start_x	garrison_window_start_x	leading _ dropped
