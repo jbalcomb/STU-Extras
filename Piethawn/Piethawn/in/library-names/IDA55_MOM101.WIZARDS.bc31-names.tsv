@@ -1,5 +1,5 @@
 address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
-01063B	F_LUDIV@	LUDIV@	BC31	CM.LIB	H_LDIV	unique	174	F_LUDIV@		same
+01063B	F_LUDIV@	LUDIV@	BC31	CM.LIB	H_LDIV	unique	174	sub_1063B		rename
 010805	isascii		BC31	CM.LIB	IS	unique	409	isascii		same
 010818	isalpha		BC31	CM.LIB	IS	unique	409	isalpha		same
 01082A	iscntrl		BC31	CM.LIB	IS	unique	409	iscntrl		same

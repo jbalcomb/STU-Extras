@@ -62,9 +62,9 @@ MOO1.ORION.010541	MOM.MAGIC.010541	same	accepted	code compare	12 instructions, b
 MOO1.ORION.010554	MOO1.STARMAP.010554	same	accepted	code compare	13 instructions, bytes equal with relocations masked	rule	2026-12-16
 MOO1.ORION.010554	MOM.WIZARDS.010554	same	accepted	code compare; orion_mom_match exact	13 instructions, bytes equal with relocations masked	rule	2026-12-16
 MOO1.ORION.010554	MOM.MAGIC.010554	same	accepted	code compare	13 instructions, bytes equal with relocations masked	rule	2026-12-16
-MOO1.ORION.01056B	MOO1.STARMAP.01056B	same	accepted	code compare	1 instructions, same instructions as 4 / 4 look-alikes; addresses differ; next to the pair 01056C/01056C	rule	2026-12-30
-MOO1.ORION.01056B	MOM.WIZARDS.01056B	same	accepted	code compare; orion_mom_match position	1 instructions, same instructions as 4 / 3 look-alikes; addresses differ; between the pairs 01056C/01056C and 010554/010554	rule	2026-12-30
-MOO1.ORION.01056B	MOM.MAGIC.01056B	same	accepted	code compare	1 instructions, same instructions as 4 / 4 look-alikes; addresses differ; between the pairs 01056C/01056C and 010554/010554	rule	2026-12-30
+MOO1.ORION.01056B	MOO1.STARMAP.01056B	same	accepted	code compare	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; next to the pair 01056C/01056C	rule	2026-12-31
+MOO1.ORION.01056B	MOM.WIZARDS.01056B	same	accepted	code compare; orion_mom_match position	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; between the pairs 01056C/01056C and 010554/010554	rule	2026-12-31
+MOO1.ORION.01056B	MOM.MAGIC.01056B	same	accepted	code compare	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; between the pairs 01056C/01056C and 010554/010554	rule	2026-12-31
 MOO1.ORION.01056C	MOO1.STARMAP.01056C	same	accepted	code compare	38 instructions, same instructions; 7 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01056C	MOM.WIZARDS.01056C	same	accepted	code compare; orion_mom_match exact	38 instructions, same instructions; 7 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01056C	MOM.MAGIC.01056C	same	accepted	code compare	38 instructions, same instructions; 7 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
@@ -528,7 +528,7 @@ MOO1.ORION.013241	MOM.MAGIC.0131B1	same	accepted	code compare	19 instructions, s
 MOO1.ORION.01327B	MOO1.STARMAP.0131EB	same	accepted	code compare	14 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01327B	MOM.WIZARDS.013EA9	same	accepted	code compare; orion_mom_match exact	14 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01327B	MOM.MAGIC.0131EB	same	accepted	code compare	14 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
-MOO1.ORION.013298	MOO1.STARMAP.013208	same	accepted	code compare	1 instructions, same instructions as 4 / 4 look-alikes; addresses differ; next to the pair 01327B/0131EB	rule	2026-12-30
+MOO1.ORION.013298	MOO1.STARMAP.013208	same	accepted	code compare	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; next to the pair 01327B/0131EB	rule	2026-12-31
 MOO1.ORION.014008	MOM.MAGIC.03DB5F	descendant	accepted	hand	reviewed by SimTex_Styles: MoO1 ORION's launcher carried into MAGIC: fade out, stop the music, if the slot is not the continue slot load it and save it as the continue slot (6 in MoO1, 8 in MoM), then run the game program (STARMAP.EXE / WIZARDS.EXE) with its arguments. Code compare: O:014008(35) M:03DB5F(31) ratio 0.79 . The group takes a name that fits both games: Run_Game_Program (Jim, 2026-12-17).	SimTex_Styles	2026-12-17
 MOO1.ORION.01405A	MOO1.STARMAP.026BC0	same	accepted	code compare	9 instructions, same instructions; 2 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01405A	MOM.WIZARDS.014846	same	accepted	code compare; orion_mom_match exact	9 instructions, same instructions; 2 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
@@ -930,10 +930,9 @@ MOO1.ORION.0183C9	MOM.MAGIC.018A25	same	accepted	code compare	30 instructions, s
 MOO1.ORION.018400	MOO1.STARMAP.02AF66	same	accepted	code compare	115 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.018400	MOM.WIZARDS.019380	same	accepted	code compare	115 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.018400	MOM.MAGIC.018A5C	same	accepted	code compare	115 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
-MOO1.ORION.01850D	MOO1.STARMAP.02B073	same	accepted	code compare	30 instructions, same instructions; one IDB's function has 1 dead instruction(s) more after the flow ends	rule	2026-12-16
-MOO1.ORION.01850D	MOM.WIZARDS.01948D	same	accepted	code compare; orion_mom_match exact	30 instructions, same instructions; one IDB's function has 1 dead instruction(s) more after the flow ends	rule	2026-12-16
-MOO1.ORION.01850D	MOM.MAGIC.018B69	same	accepted	code compare	30 instructions, bytes equal with relocations masked	rule	2026-12-16
-MOO1.ORION.018545	MOM.MAGIC.018BA1	same	accepted	code compare	1 instructions, same instructions as 4 / 4 look-alikes; addresses differ; between the pairs 018546/018BA2 and 01850D/018B69	rule	2026-12-30
+MOO1.ORION.01850D	MOO1.STARMAP.02B073	same	accepted	code compare	31 instructions, bytes equal with relocations masked	rule	2026-12-31
+MOO1.ORION.01850D	MOM.WIZARDS.01948D	same	accepted	code compare; orion_mom_match exact	31 instructions, bytes equal with relocations masked	rule	2026-12-31
+MOO1.ORION.01850D	MOM.MAGIC.018B69	same	accepted	code compare	31 instructions, bytes equal with relocations masked	rule	2026-12-31
 MOO1.ORION.018546	MOO1.STARMAP.02B0AC	same	accepted	code compare	207 instructions, same instructions; 41 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.018546	MOM.WIZARDS.0194C6	same	accepted	code compare	207 instructions, same instructions; 2 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.018546	MOM.MAGIC.018BA2	same	accepted	code compare	207 instructions, same instructions; 41 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
@@ -1385,7 +1384,7 @@ MOO1.ORION.01D921	MOO1.STARMAP.030487	same	accepted	code compare	39 instructions
 MOO1.ORION.01D921	MOM.WIZARDS.01FB7E	same	accepted	code compare; orion_mom_match exact	39 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01D979	MOO1.STARMAP.0304DF	same	accepted	code compare	56 instructions, same instructions; 4 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01D979	MOM.WIZARDS.01FBD6	same	accepted	code compare; orion_mom_match exact	56 instructions, same instructions; 4 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
-MOO1.ORION.01D9FB	MOO1.STARMAP.030561	same	accepted	code compare	22 instructions, same instructions; one IDB ends the function before its last retf	rule	2026-12-16
+MOO1.ORION.01D9FB	MOO1.STARMAP.030561	same	accepted	code compare	23 instructions, same instructions; 6 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-31
 MOO1.ORION.01D9FB	MOM.WIZARDS.01FC58	same	accepted	code compare; orion_mom_match position	23 instructions, same instructions; 6 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01DA30	MOO1.STARMAP.030596	same	accepted	code compare	58 instructions, same instructions; 6 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.ORION.01DA30	MOM.WIZARDS.01FC8D	same	accepted	code compare; orion_mom_match exact	58 instructions, same instructions; 6 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
@@ -2418,7 +2417,7 @@ MOO1.ORION.02EB99	MOM.MAGIC.03145D	same	accepted	code compare	46 instructions, s
 MOO1.ORION.02EBF4	MOO1.STARMAP.04175A	same	accepted	code compare	1 instructions, bytes equal with relocations masked	rule	2026-12-30
 MOO1.ORION.02EBF4	MOM.WIZARDS.033686	same	accepted	code compare	1 instructions, bytes equal with relocations masked	rule	2026-12-30
 MOO1.ORION.02EBF4	MOM.MAGIC.0314B8	same	accepted	code compare	1 instructions, bytes equal with relocations masked	rule	2026-12-30
-MOO1.ORION.02EBF5	MOO1.STARMAP.04175B	same	accepted	code compare	1 instructions, same instructions as 4 / 4 look-alikes; addresses differ; next to the pair 02EBF4/04175A	rule	2026-12-30
+MOO1.ORION.02EBF5	MOO1.STARMAP.04175B	same	accepted	code compare	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; next to the pair 02EBF4/04175A	rule	2026-12-31
 MOO1.ORION.02EBF5	MOM.WIZARDS.033687	same	accepted	code compare	reviewed by SimTex_Styles: 1 byte, RETF in both	SimTex_Styles	2026-12-22
 MOO1.ORION.02EF00	MOO1.STARMAP.041B50	same	accepted	code compare	1 instructions, same instructions as 52 / 394 look-alikes; addresses differ; next to the pair 02EBF5/04175B	rule	2026-12-16
 MOO1.ORION.02EF05	MOO1.STARMAP.041B55	same	accepted	code compare	1 instructions, same instructions as 52 / 394 look-alikes; addresses differ; next to the pair 02EF00/041B50	rule	2026-12-16
@@ -2525,8 +2524,8 @@ MOO1.STARMAP.010541	MOM.WIZARDS.010541	same	accepted	code compare; starmap_mom_m
 MOO1.STARMAP.010541	MOM.MAGIC.010541	same	accepted	code compare	12 instructions, bytes equal with relocations masked	rule	2026-12-16
 MOO1.STARMAP.010554	MOM.WIZARDS.010554	same	accepted	code compare; starmap_mom_match exact	13 instructions, bytes equal with relocations masked	rule	2026-12-16
 MOO1.STARMAP.010554	MOM.MAGIC.010554	same	accepted	code compare	13 instructions, bytes equal with relocations masked	rule	2026-12-16
-MOO1.STARMAP.01056B	MOM.WIZARDS.01056B	same	accepted	code compare; starmap_mom_match position	1 instructions, same instructions as 4 / 3 look-alikes; addresses differ; between the pairs 01056C/01056C and 010554/010554	rule	2026-12-30
-MOO1.STARMAP.01056B	MOM.MAGIC.01056B	same	accepted	code compare	1 instructions, same instructions as 4 / 4 look-alikes; addresses differ; between the pairs 01056C/01056C and 010554/010554	rule	2026-12-30
+MOO1.STARMAP.01056B	MOM.WIZARDS.01056B	same	accepted	code compare; starmap_mom_match position	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; between the pairs 01056C/01056C and 010554/010554	rule	2026-12-31
+MOO1.STARMAP.01056B	MOM.MAGIC.01056B	same	accepted	code compare	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; between the pairs 01056C/01056C and 010554/010554	rule	2026-12-31
 MOO1.STARMAP.01056C	MOM.WIZARDS.01056C	same	accepted	code compare; starmap_mom_match exact	38 instructions, same instructions; 7 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.01056C	MOM.MAGIC.01056C	same	accepted	code compare	38 instructions, same instructions; 7 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.0105C3	MOM.WIZARDS.0105C3	same	accepted	code compare; starmap_mom_match exact	9 instructions, bytes equal with relocations masked	rule	2026-12-16
@@ -3090,7 +3089,7 @@ MOO1.STARMAP.02AF2F	MOM.MAGIC.018A25	same	accepted	code compare	30 instructions,
 MOO1.STARMAP.02AF66	MOM.WIZARDS.019380	same	accepted	code compare	115 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.02AF66	MOM.MAGIC.018A5C	same	accepted	code compare	115 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.02B073	MOM.WIZARDS.01948D	same	accepted	code compare; starmap_mom_match exact	31 instructions, bytes equal with relocations masked	rule	2026-12-16
-MOO1.STARMAP.02B073	MOM.MAGIC.018B69	same	accepted	code compare	30 instructions, same instructions; one IDB's function has 1 dead instruction(s) more after the flow ends	rule	2026-12-16
+MOO1.STARMAP.02B073	MOM.MAGIC.018B69	same	accepted	code compare	31 instructions, bytes equal with relocations masked	rule	2026-12-31
 MOO1.STARMAP.02B0AC	MOM.WIZARDS.0194C6	same	accepted	code compare	207 instructions, same instructions; 41 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.02B0AC	MOM.MAGIC.018BA2	same	accepted	code compare	207 instructions, same instructions; 41 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.02B2A9	MOM.WIZARDS.0199DA	same	accepted	code compare; starmap_mom_match exact	173 instructions, same instructions; 13 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
@@ -3353,7 +3352,7 @@ MOO1.STARMAP.03033E	MOM.WIZARDS.01FA46	same	accepted	code compare; starmap_mom_m
 MOO1.STARMAP.030434	MOM.WIZARDS.01FB2B	same	accepted	code compare; starmap_mom_match exact	41 instructions, same instructions; 4 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.030487	MOM.WIZARDS.01FB7E	same	accepted	code compare; starmap_mom_match exact	39 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.0304DF	MOM.WIZARDS.01FBD6	same	accepted	code compare; starmap_mom_match exact	56 instructions, same instructions; 4 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
-MOO1.STARMAP.030561	MOM.WIZARDS.01FC58	same	accepted	code compare; starmap_mom_match exact	22 instructions, same instructions; one IDB ends the function before its last retf	rule	2026-12-16
+MOO1.STARMAP.030561	MOM.WIZARDS.01FC58	same	accepted	code compare; starmap_mom_match exact	23 instructions, same instructions; 6 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-31
 MOO1.STARMAP.030596	MOM.WIZARDS.01FC8D	same	accepted	code compare; starmap_mom_match exact	58 instructions, same instructions; 6 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.030682	MOM.WIZARDS.01FD78	same	accepted	code compare; starmap_mom_match exact	8 instructions, same instructions; 2 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOO1.STARMAP.030682	MOM.MAGIC.01E4BA	same	accepted	code compare	8 instructions, same instructions; 2 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
@@ -4162,7 +4161,7 @@ MOM.WIZARDS.0104E1	MOM.MAGIC.0104E1	same	accepted	code compare	31 instructions, 
 MOM.WIZARDS.010514	MOM.MAGIC.010514	same	accepted	code compare	29 instructions, same instructions; 1 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.010541	MOM.MAGIC.010541	same	accepted	code compare	12 instructions, bytes equal with relocations masked	rule	2026-12-16
 MOM.WIZARDS.010554	MOM.MAGIC.010554	same	accepted	code compare	13 instructions, bytes equal with relocations masked	rule	2026-12-16
-MOM.WIZARDS.01056B	MOM.MAGIC.01056B	same	accepted	code compare	1 instructions, same instructions as 3 / 4 look-alikes; addresses differ; next to the pair 01056C/01056C	rule	2026-12-30
+MOM.WIZARDS.01056B	MOM.MAGIC.01056B	same	accepted	code compare	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; next to the pair 01056C/01056C	rule	2026-12-31
 MOM.WIZARDS.01056C	MOM.MAGIC.01056C	same	accepted	code compare	38 instructions, same instructions; 7 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.0105C3	MOM.MAGIC.0105C3	same	accepted	code compare	9 instructions, bytes equal with relocations masked	rule	2026-12-16
 MOM.WIZARDS.0105D2	MOM.MAGIC.0105D2	same	accepted	code compare	10 instructions, bytes equal with relocations masked	rule	2026-12-16
@@ -4322,7 +4321,7 @@ MOM.WIZARDS.013E0D	MOM.MAGIC.01314F	same	accepted	code compare	25 instructions, 
 MOM.WIZARDS.013E47	MOM.MAGIC.013189	same	accepted	code compare	20 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.013E6F	MOM.MAGIC.0131B1	same	accepted	code compare	19 instructions, same instructions; 1 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.013EA9	MOM.MAGIC.0131EB	same	accepted	code compare	14 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
-MOM.WIZARDS.013EC6	MOM.MAGIC.013208	same	accepted	code compare	1 instructions, same instructions as 3 / 4 look-alikes; addresses differ; next to the pair 013EA9/0131EB	rule	2026-12-30
+MOM.WIZARDS.013EC6	MOM.MAGIC.013208	same	accepted	code compare	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; next to the pair 013EA9/0131EB	rule	2026-12-31
 MOM.WIZARDS.013EC7	MOO2.ORION2.010057	analogue	accepted	hand	reviewed by SimTex_Styles: program skeleton: config, drivers, data space, load, screen control (MoO2 main2_)	SimTex_Styles	2026-12-17
 MOM.WIZARDS.0142CF	MOO2.ORION2.01049B	analogue	accepted	moo2_names review	accepted by SimTex_Styles: the same job, written for each game (a cross-reference only). the top-level screen dispatcher: one call per game screen. Proposal: ReMoM WZD s1p02 (ReMoM name, MoM/src/MOM_SCR.c) names MoO2 Screen_Control	SimTex_Styles	2026-12-15
 MOM.WIZARDS.014438	MOM.MAGIC.043349	same	accepted	hand	reviewed by SimTex_Styles: code compare by hand: W:014438(26) M:043349(26) ratio 0.96 ; the instructions differ only in addresses or a handler offset.	SimTex_Styles	2026-12-17
@@ -4530,7 +4529,7 @@ MOM.WIZARDS.019227	MOM.MAGIC.018903	same	accepted	code compare	131 instructions,
 MOM.WIZARDS.019227	MOO2.ORION2.135870	same	accepted	mesh MATCH	same name as WLIBS routine Multi_Colored_Line_; mesh MATCH; calls agree 0/0; ReMoM WZD s16p04 (ReMoM name, MoX/src/Graphics.c) names MoO2 line Multi_Colored_Line	rule	2026-12-16
 MOM.WIZARDS.019349	MOM.MAGIC.018A25	same	accepted	code compare	30 instructions, same instructions; 1 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.019380	MOM.MAGIC.018A5C	same	accepted	code compare	115 instructions, same instructions; 3 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
-MOM.WIZARDS.01948D	MOM.MAGIC.018B69	same	accepted	code compare	30 instructions, same instructions; one IDB's function has 1 dead instruction(s) more after the flow ends	rule	2026-12-16
+MOM.WIZARDS.01948D	MOM.MAGIC.018B69	same	accepted	code compare	31 instructions, bytes equal with relocations masked	rule	2026-12-31
 MOM.WIZARDS.0194C6	MOM.MAGIC.018BA2	same	accepted	code compare	207 instructions, same instructions; 41 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.0194C6	MOO2.ORION2.12991D	same	accepted	mesh MATCH	same name as WLIBS routine Tint_Fill_; mesh MATCH; calls agree 0/0; ReMoM WZD s16p08 (SimTex-MoO2-Counterparts.fwv, MoX/src/Graphics.c:1141 Tint_Fill) names MoO2 graphics Tint_Fill	rule	2026-12-16
 MOM.WIZARDS.0196C3	MOM.MAGIC.018D9F	same	accepted	code compare	232 instructions, same instructions; 43 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
@@ -5336,7 +5335,7 @@ MOM.WIZARDS.032C2B	MOM.MAGIC.03136D	same	accepted	code compare	62 instructions, 
 MOM.WIZARDS.032CC3	MOM.MAGIC.031405	same	accepted	code compare	32 instructions, same instructions; 4 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.033157	MOM.MAGIC.03145D	same	accepted	code compare	46 instructions, same instructions; 9 differ only in addresses (data offsets, call targets, cs: variables)	rule	2026-12-16
 MOM.WIZARDS.033686	MOM.MAGIC.0314B8	same	accepted	code compare	1 instructions, bytes equal with relocations masked	rule	2026-12-16
-MOM.WIZARDS.033687	MOM.MAGIC.0314B9	same	accepted	code compare	1 instructions, same instructions as 3 / 4 look-alikes; addresses differ; next to the pair 033686/0314B8	rule	2026-12-30
+MOM.WIZARDS.033687	MOM.MAGIC.0314B9	same	accepted	code compare	1 instructions, same instructions as 3 / 3 look-alikes; addresses differ; next to the pair 033686/0314B8	rule	2026-12-31
 MOM.WIZARDS.036657	MOM.MAGIC.031800	same	accepted	code compare	1 instructions, same instructions as 1414 / 159 look-alikes; addresses differ; next to the pair 03665C/031805	rule	2026-12-16
 MOM.WIZARDS.03665C	MOM.MAGIC.031805	same	accepted	code compare	1 instructions, same instructions as 1414 / 159 look-alikes; addresses differ; next to the pair 036661/031830	rule	2026-12-16
 MOM.WIZARDS.036661	MOM.MAGIC.031830	same	accepted	code compare	1 instructions, same instructions as 1414 / 159 look-alikes; addresses differ; next to the pair 036666/031835	rule	2026-12-16

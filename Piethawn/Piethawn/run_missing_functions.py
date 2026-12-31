@@ -5,6 +5,8 @@ that makes them functions.
 
 Per gap (zero / nop padding skipped; a gap whose bytes do not decode to instructions ending in a return or jump is
 data and left alone):
+  tail/end  a lone jmp or return the compiler left dead after a function's jmp (Borland's jmp after a jmp between
+            two chunks of one function; a dead retf after a function's last jmp): the function's own
   split     a routine: the gap cut at each push bp / mov bp,sp, each piece running to the next and ending in a
             return or jump (a piece that runs into the next with no return joins it); a lone ret / retf / iret (an
             empty routine); or code with no frame after a function that ends in a return or jump, one routine per
@@ -150,9 +152,11 @@ def plan(d, gaps):
     """(make, extend, review) rows: (segment, start, end, why)."""
     # every chunk's end: the function that owns it, whether it is the function's own end, and the chunk's last
     # instruction (decoded from the chunk's own bytes)
-    ends, last, main_end = {}, {}, set()
+    ends, last, main_end, starts = {}, {}, set(), {}
     for f in d["functions"]:
         start = int(f["start_linear"], 16)
+        for c in (f.get("chunks") or [f]):
+            starts[int(c["start_linear"], 16)] = start
         if len(f.get("chunks") or []) <= 1:            # a function with chunks takes a tail chunk, not a new end
             main_end.add(int(f["end_linear"], 16))
         for c in (f.get("chunks") or [{**f, "bytes": f["bytes_hex"]}]):
@@ -192,7 +196,15 @@ def plan(d, gaps):
         if sum(k.size for k in ins) != e - i or not ins or ins[-1].mnemonic not in ENDS:
             continue                                                    # data
         m = [k.mnemonic for k in ins]
-        if len(ins) == 1 and m[0] in RETS:
+        if len(ins) == 1 and p in ends and i == 0 and last.get(p) in ENDS and starts.get(x) == ends[p]:
+            # a lone jmp or return between two chunks of one function, after its jmp: dead code the compiler
+            # emitted inside the routine (Borland's jmp after a jmp), the routine's own
+            tails.append((seg, p, p + e, ends[p], f"a dead {m[0]} inside the routine, after its {last.get(p)}"))
+        elif len(ins) == 1 and m[0] in RETS and p in ends and i == 0 and last.get(p) == "jmp" and p in main_end:
+            # a lone return right after a function's last jmp: the compiler's dead epilogue, the routine's own
+            # (Next_Noise_Seed, Interlaced_Fade)
+            extend.append((seg, ends[p], p + e, "its dead return after its last jmp (the compiler's epilogue)"))
+        elif len(ins) == 1 and m[0] in RETS:
             make.append((seg, p + i, p + e, "empty routine (a lone return)"))
         elif p in ends and i == 0 and m[-1] in RETS and last.get(p) not in ENDS and p in main_end:
             extend.append((seg, ends[p], p + e, f"its own code after its last instruction ({last.get(p)})"))

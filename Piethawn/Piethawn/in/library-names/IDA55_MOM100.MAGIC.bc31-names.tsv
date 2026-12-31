@@ -14,7 +14,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 01163A	system		BC31	CM.LIB	CRTINIT	unique	417	system		differs
 011664	egainstalled		BC31	CM.LIB	CRTINIT	unique	417	egainstalled		differs
 011672	_VideoInt		BC31	CM.LIB	CRTINIT	unique	417	_VideoInt		same
-0116FD	_c0crtinit		BC31	CM.LIB	CRTINIT	unique	417	__c0crtinit		differs
+0116FD	_c0crtinit		BC31	CM.LIB	CRTINIT	unique	417	_c0crtinit		same
 01171A	_crtinit		BC31	CM.LIB	CRTINIT	unique	417	_crtinit		same
 0117DB	_FakRealCvt		BC31	CM.LIB	CVTFAK	adjacent	31	_FakRealCvt		differs
 0117E0	_FakScanTod		BC31	CM.LIB	CVTFAK	adjacent	31	_FakScanTod		differs
@@ -33,7 +33,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 012778	_VALIDATEXY		BC31	CM.LIB	SCREEN	unique	445	_VALIDATEXY		same
 0127CD	zapline		BC31	CM.LIB	SCROLL	unique	392	zapline		differs
 0127EF	_SCROLL		BC31	CM.LIB	SCROLL	unique	392	_SCROLL		same
-012957	__setargv		BC31	CM.LIB	SETARGV	unique	281	unknown_libname_2		rename
+012957	__setargv		BC31	CM.LIB	SETARGV	unique	281	__setargv		differs
 012AE7	_wherexy		BC31	CM.LIB	WHEREXY	unique	44	_wherexy		same
 012AF1	wherex		BC31	CM.LIB	WHEREXY	unique	44	wherex		same
 012B00	wherey		BC31	CM.LIB	WHEREXY	unique	44	wherey		same

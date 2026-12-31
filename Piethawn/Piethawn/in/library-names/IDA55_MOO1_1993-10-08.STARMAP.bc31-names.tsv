@@ -1,5 +1,5 @@
 address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
-0101A7	ZeroDivision		BC31	C0M.OBJ	c0.ASM	unique	712	sub_101A7		rename
+0101A7	ZeroDivision		BC31	C0M.OBJ	c0.ASM	unique	712	ZeroDivision		differs
 01063B	F_LUDIV@	LUDIV@	BC31	CM.LIB	H_LDIV	unique	174	F_LUDIV@		same
-011BD3	__setargv		BC31	CM.LIB	SETARGV	unique	281	unknown_libname_1		rename
+011BD3	__setargv		BC31	CM.LIB	SETARGV	unique	281	__setargv		differs
 04112C			BC31	OVERLAY.LIB	OVRDATA	adjacent	2	nullsub_6		library

@@ -11,5 +11,5 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 0108A4	isspace		BC31	CM.LIB	IS	unique	409	isspace		same
 0108B6	isupper		BC31	CM.LIB	IS	unique	409	isupper		same
 0108C8	isxdigit		BC31	CM.LIB	IS	unique	409	isxdigit		same
-01297E	__setargv		BC31	CM.LIB	SETARGV	unique	281	unknown_libname_2		rename
+01297E	__setargv		BC31	CM.LIB	SETARGV	unique	281	__setargv		differs
 012A11	NextChar		BC31	CM.LIB	SETARGV	unique	281	NextChar		differs

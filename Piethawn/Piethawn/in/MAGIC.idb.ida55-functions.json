@@ -1,6 +1,6 @@
 {
   "meta": {
-    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\function-mesh\\patch-fix\\MAG131-20261230212117\\1-patchfix\\MAGIC.idb",
+    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\function-mesh\\patch-fix\\MAG131-20261231080125\\1-patchfix\\MAGIC.idb",
     "input_file": "MAGIC.EXE",
     "input_file_path": "C:\\moo\\MAGICDV\\MAGIC.EXE",
     "input_md5": "AABF5C934234A70885DEA7A0C8B3B5DE",
@@ -10,8 +10,8 @@
     "default_color": -1,
     "default_color_hex": "FFFFFFFF",
     "segment_count": 71,
-    "function_count": 1212,
-    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\function-mesh\\patch-fix\\MAG131-20261230212117\\verify\\work\\MAGIC-20261230212128\\MAGIC.idb"
+    "function_count": 1211,
+    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\function-mesh\\patch-fix\\MAG131-20261231080125\\verify\\work\\MAGIC-20261231080135\\MAGIC.idb"
   },
   "segments": [
     {
@@ -14163,10 +14163,10 @@
       "segment": "seg016",
       "entry_ea": "186A:04C9",
       "start_ea": "186A:04C9",
-      "end_ea": "186A:0501",
+      "end_ea": "186A:0502",
       "start_linear": "18B69",
-      "end_linear": "18BA1",
-      "size": 56,
+      "end_linear": "18BA2",
+      "size": 57,
       "flags": 2,
       "frame": -16776468,
       "frsize": 0,
@@ -14183,58 +14183,19 @@
       "chunks": [
         {
           "start": "186A:04C9",
-          "end": "186A:0501",
+          "end": "186A:0502",
           "start_linear": "18B69",
-          "end_linear": "18BA1",
-          "size": 56,
-          "bytes": "5351523D0000742BB908008BD08BD8D1EB33C3D1EB33C3D1EBD1EB33C3D1EBD1EB33C3D1EB32C7D1E8D1DA8BC2E2DC5A595BCBB8C835EBD0"
+          "end_linear": "18BA2",
+          "size": 57,
+          "bytes": "5351523D0000742BB908008BD08BD8D1EB33C3D1EB33C3D1EBD1EB33C3D1EBD1EB33C3D1EB32C7D1E8D1DA8BC2E2DC5A595BCBB8C835EBD0CB"
         }
       ],
-      "bytes_hex": "5351523D0000742BB908008BD08BD8D1EB33C3D1EB33C3D1EBD1EB33C3D1EBD1EB33C3D1EB32C7D1E8D1DA8BC2E2DC5A595BCBB8C835EBD0",
-      "bytes_sha256": "6a66bed925651d907c404f08f5c34e7e48ccbdbb78f9bd2b8c44aaecf9adc2ab",
+      "bytes_hex": "5351523D0000742BB908008BD08BD8D1EB33C3D1EB33C3D1EBD1EB33C3D1EBD1EB33C3D1EB32C7D1E8D1DA8BC2E2DC5A595BCBB8C835EBD0CB",
+      "bytes_sha256": "e19fd1b71da70f6385482508ec01fdd3bad9f6fecf7729a45097789249af0685",
       "chunk_bytes_sha256": [
-        "6a66bed925651d907c404f08f5c34e7e48ccbdbb78f9bd2b8c44aaecf9adc2ab"
+        "e19fd1b71da70f6385482508ec01fdd3bad9f6fecf7729a45097789249af0685"
       ],
       "is_default_color": false
-    },
-    {
-      "name": "nullsub_7",
-      "segment": "seg016",
-      "entry_ea": "186A:0501",
-      "start_ea": "186A:0501",
-      "end_ea": "186A:0502",
-      "start_linear": "18BA1",
-      "end_linear": "18BA2",
-      "size": 1,
-      "flags": 17474,
-      "frame": -1,
-      "frsize": 0,
-      "frregs": 0,
-      "argsize": 0,
-      "fpd": 0,
-      "funcattr_color": -1,
-      "funcattr_color_hex": "FFFFFFFF",
-      "item_color": -1,
-      "item_color_hex": "FFFFFFFF",
-      "has_user_color": false,
-      "chunk_count": 1,
-      "tail_refqty": 0,
-      "chunks": [
-        {
-          "start": "186A:0501",
-          "end": "186A:0502",
-          "start_linear": "18BA1",
-          "end_linear": "18BA2",
-          "size": 1,
-          "bytes": "CB"
-        }
-      ],
-      "bytes_hex": "CB",
-      "bytes_sha256": "383e5d7d58caa41ce723cf16af471b38f6ee9065c032d07fa6bef1678cb72f1d",
-      "chunk_bytes_sha256": [
-        "383e5d7d58caa41ce723cf16af471b38f6ee9065c032d07fa6bef1678cb72f1d"
-      ],
-      "is_default_color": true
     },
     {
       "name": "Tint_Fill",

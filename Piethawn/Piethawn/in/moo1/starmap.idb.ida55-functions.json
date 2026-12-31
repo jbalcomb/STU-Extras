@@ -1,6 +1,6 @@
 {
   "meta": {
-    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\STM-20261230223110\\1-names\\starmap.idb",
+    "idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\function-mesh\\patch-fix\\STA130J-20261231080125\\1-patchfix\\STARMAP.idb",
     "input_file": "starmap.exe",
     "input_file_path": "C:\\moore\\starmap.exe",
     "input_md5": "6D109B0303589793432156839C0D3081",
@@ -10,8 +10,8 @@
     "default_color": -1,
     "default_color_hex": "FFFFFFFF",
     "segment_count": 103,
-    "function_count": 1735,
-    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\ledger-apply\\STM-20261230223110\\verify\\work\\starmap-20261230223145\\starmap.idb"
+    "function_count": 1734,
+    "work_idb_path": "C:\\STU\\devel\\STU-Extras\\Piethawn\\Piethawn\\out\\function-mesh\\patch-fix\\STA130J-20261231080125\\verify\\work\\STARMAP-20261231080217\\STARMAP.idb"
   },
   "segments": [
     {
@@ -24435,10 +24435,10 @@
       "segment": "seg036",
       "entry_ea": "seg036:0191",
       "start_ea": "seg036:0191",
-      "end_ea": "seg036:01C5",
+      "end_ea": "seg036:01C6",
       "start_linear": "20561",
-      "end_linear": "20595",
-      "size": 52,
+      "end_linear": "20596",
+      "size": 53,
       "flags": 18,
       "frame": -16767224,
       "frsize": 4,
@@ -24455,56 +24455,17 @@
       "chunks": [
         {
           "start": "seg036:0191",
-          "end": "seg036:01C5",
-          "start_linear": "20561",
-          "end_linear": "20595",
-          "size": 52,
-          "bytes": "558BEC5633F6EB0D9ACA03871F569A5D04871F594683FE287CEE9A390068209A6D063E25509A62063E25509A54073E2559595E5D"
-        }
-      ],
-      "bytes_hex": "558BEC5633F6EB0D9ACA03871F569A5D04871F594683FE287CEE9A390068209A6D063E25509A62063E25509A54073E2559595E5D",
-      "bytes_sha256": "088da8a4702e7d429a25fc2b478734925a13fa6e19932919f04ff4d0d6367358",
-      "chunk_bytes_sha256": [
-        "088da8a4702e7d429a25fc2b478734925a13fa6e19932919f04ff4d0d6367358"
-      ],
-      "is_default_color": true
-    },
-    {
-      "name": "nullsub_4",
-      "segment": "seg036",
-      "entry_ea": "seg036:01C5",
-      "start_ea": "seg036:01C5",
-      "end_ea": "seg036:01C6",
-      "start_linear": "20595",
-      "end_linear": "20596",
-      "size": 1,
-      "flags": 16450,
-      "frame": -1,
-      "frsize": 0,
-      "frregs": 0,
-      "argsize": 0,
-      "fpd": 0,
-      "funcattr_color": -1,
-      "funcattr_color_hex": "FFFFFFFF",
-      "item_color": -1,
-      "item_color_hex": "FFFFFFFF",
-      "has_user_color": false,
-      "chunk_count": 1,
-      "tail_refqty": 0,
-      "chunks": [
-        {
-          "start": "seg036:01C5",
           "end": "seg036:01C6",
-          "start_linear": "20595",
+          "start_linear": "20561",
           "end_linear": "20596",
-          "size": 1,
-          "bytes": "CB"
+          "size": 53,
+          "bytes": "558BEC5633F6EB0D9ACA03871F569A5D04871F594683FE287CEE9A390068209A6D063E25509A62063E25509A54073E2559595E5DCB"
         }
       ],
-      "bytes_hex": "CB",
-      "bytes_sha256": "383e5d7d58caa41ce723cf16af471b38f6ee9065c032d07fa6bef1678cb72f1d",
+      "bytes_hex": "558BEC5633F6EB0D9ACA03871F569A5D04871F594683FE287CEE9A390068209A6D063E25509A62063E25509A54073E2559595E5DCB",
+      "bytes_sha256": "a3f4abb9169133cd2aacbee2dbe52f3867c4d3324637954d245ea02f5a9cb86e",
       "chunk_bytes_sha256": [
-        "383e5d7d58caa41ce723cf16af471b38f6ee9065c032d07fa6bef1678cb72f1d"
+        "a3f4abb9169133cd2aacbee2dbe52f3867c4d3324637954d245ea02f5a9cb86e"
       ],
       "is_default_color": true
     },
