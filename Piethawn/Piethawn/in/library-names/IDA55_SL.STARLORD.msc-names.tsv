@@ -1,6 +1,6 @@
 address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 049C40	_astart		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_astart		same
-049D02	___aDBretaddr		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	nullsub_1		rename
+049D02	___aDBretaddr		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	___aDBretaddr		same
 049D03	_cintDIV		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_cintDIV		same
 049D13	_amsg_exit		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_amsg_exit		same
 049D35	_dataseg		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
@@ -10,7 +10,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 049E0C	_cexit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_cexit		same
 049E16	_c_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_c_exit		same
 049E80	_ctermsub		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_ctermsub		same
-049EAD	initterm		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_49EAD		rename
+049EAD	initterm		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	initterm		same
 049EC0	_FF_MSGBANNER		C600	MLIBCE.LIB	dos\crt0msg.asm	unique	392	_FF_MSGBANNER		same
 049EE2	_fptrap		C600	MLIBCE.LIB	crt0fp.asm	adjacent	34	_fptrap		same
 049EE8	_aFchkstk	_chkstk	C600	MLIBCE.LIB	chkstk.asm	unique	6	_aFchkstk		same
@@ -101,6 +101,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04BA34	_wrt2err		C600	MLIBCE.LIB	dos\wrt2err.asm	adjacent	58	_wrt2err		same
 04BA50	_cenvarg		C600	MLIBCE.LIB	dos\cenvarg.c	unique	632	_cenvarg		same
 04BCC8	_doexec		C600	MLIBCE.LIB	dos\doexec.asm	unique	632	_doexec		same
+04BF81			C600	MLIBCE.LIB	dos\doexec.asm	unique	900	sub_4BF81		library
 04C04C	execl		C600	MLIBCE.LIB	execl.c	adjacent	900	execl		same
 04C064	comexebat		C600	MLIBCE.LIB	dos\execve.c	unique	24	comexebat		same
 04C1F8	execve		C600	MLIBCE.LIB	dos\execve.c	unique	678	execve		same
@@ -116,6 +117,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04C865	$i8_tpwr10		C600	MLIBCE.LIB	\mrt\common\x8tmul.ASM	unique	442	$i8_tpwr10		same
 04C8BA	$I10_OUTPUT		C600	MLIBCE.LIB	\mrt\common\x10fout.ASM	unique	548	$I10_OUTPUT		same
 04CD80	_LD12MULTTENPOWER		C600	MLIBCE.LIB	\mrt\common\tenpow.asm	unique	1297	_LD12MULTTENPOWER		same
+04CE14			C600	MLIBCE.LIB	\mrt\common\tenpow.asm	unique	1297	sub_4CE14		library
 04CE55	_LD12MULT		C600	MLIBCE.LIB	\mrt\common\tenpow.asm	unique	1297	_LD12MULT		same
 04CFDA	_MANTOLD12		C600	MLIBCE.LIB	\mrt\common\mantold.asm	unique	185	_MANTOLD12		same
 04D088			C600	MLIBCE.LIB	\mrt\common\mantold.asm	unique	185	sub_4D088		library
@@ -157,16 +159,27 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 04DFCA			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DFCA		library
 04DFCE			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DFCE		library
 04DFDE			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4DFDE		library
-04E00E	_FPEXCEPTION87		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823			create
+04DFE4			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	nullsub_2		library
+04E00E	_FPEXCEPTION87		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	_FPEXCEPTION87		same
+04E21A			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E21A		library
+04E307			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E307		library
 04E334			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E334		library
+04E349			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E349		library
 04E41E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E41E		library
 04E437			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E437		library
 04E43B			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E43B		library
 04E459			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E459		library
 04E49E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E49E		library
 04E504			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E504		library
+04E52E			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E52E		library
 04E5AF	_fpemulator		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823			create
+04E958			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E958		library
+04E975			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E975		library
+04E9F6			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4E9F6		library
 04EB65			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EB65		library
+04EB83			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EB83		library
+04EB97			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EB97		library
+04EBC8			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EBC8		library
 04EC56			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC56		library
 04EC60			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC60		library
 04EC6A			C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823	sub_4EC6A		library
@@ -268,3 +281,4 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 05039F	_fpemulatorend		C600	MLIBCE.LIB	\mrt\emulator\386\emulator.asm	unique	9823			create
 0503AA	_FPINSTALL87		C600	MLIBCE.LIB	\mrt\emulator\386\emoem.asm	unique	128	_FPINSTALL87		same
 0503D9	_FPTERMINATE87		C600	MLIBCE.LIB	\mrt\emulator\386\emoem.asm	unique	128	_FPTERMINATE87		same
+0503EA			C600	MLIBCE.LIB	\mrt\emulator\386\emoem.asm	unique	128	sub_503EA		library

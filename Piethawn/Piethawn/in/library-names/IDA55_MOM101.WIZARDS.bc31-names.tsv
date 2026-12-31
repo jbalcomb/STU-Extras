@@ -1,0 +1,13 @@
+address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
+01063B	F_LUDIV@	LUDIV@	BC31	CM.LIB	H_LDIV	unique	174	F_LUDIV@		same
+010805	isascii		BC31	CM.LIB	IS	unique	409	isascii		same
+010818	isalpha		BC31	CM.LIB	IS	unique	409	isalpha		same
+01082A	iscntrl		BC31	CM.LIB	IS	unique	409	iscntrl		same
+01083C	isdigit		BC31	CM.LIB	IS	unique	409	isdigit		same
+01084E	isgraph		BC31	CM.LIB	IS	unique	409	isgraph		same
+010867	islower		BC31	CM.LIB	IS	unique	409	islower		same
+010879	isprint		BC31	CM.LIB	IS	unique	409	isprint		same
+010892	ispunct		BC31	CM.LIB	IS	unique	409	ispunct		same
+0108A4	isspace		BC31	CM.LIB	IS	unique	409	isspace		same
+0108B6	isupper		BC31	CM.LIB	IS	unique	409	isupper		same
+0108C8	isxdigit		BC31	CM.LIB	IS	unique	409	isxdigit		same

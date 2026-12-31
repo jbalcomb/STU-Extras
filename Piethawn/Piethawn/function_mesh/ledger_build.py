@@ -784,7 +784,8 @@ def build_releases(refs) -> List[Dict]:
     """releases.tsv rows."""
     release_only = read_tsv(RELEASE_ROUTINES)
     known = {ref.key(a) for ref in refs.values() for a in ref.fns} | {r["routine"] for r in release_only}
-    withdrawn = {(r["routine"], r["release"], r["exe"], r["addr"]) for r in read_tsv(RELEASE_WITHDRAWN)}
+    withdrawn = {(r["routine"], r["release"], r["exe"], r["addr"])
+                 for r in read_tsv(RELEASE_WITHDRAWN) + read_tsv(RELEASE_MAPS / "release.gap-withdrawn.tsv")}
     rows = []
     taken = set()    # a later map that fills what an earlier one left can repeat a row the earlier one now has
 
@@ -843,7 +844,8 @@ def build_releases(refs) -> List[Dict]:
                 add(r["routine"], rel, exe, h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # functions made after the Part E maps where IDA had left a 1.3 routine's code outside any function
     # (run_moo1_gap_map.py: the OVERLAY.LIB slots)
-    for r in read_tsv(RELEASE_MAPS / "moo1.gap-map.tsv"):
+    # and the same for every MoM and MoO1 release since (run_release_gap_map.py: patch-function-fix-19)
+    for r in read_tsv(RELEASE_MAPS / "moo1.gap-map.tsv") + read_tsv(RELEASE_MAPS / "release.gap-map.tsv"):
         add(r["routine"], r["release"], r["exe"], h6(int(r["linear_start"], 16)), r["how"], r["code"], r["similarity"])
     # Star Lords: run_starlords_map.py's pairs (MS C / NE; its own how, code and similarity)
     for exe in ("STARLORD", "VORTEX"):

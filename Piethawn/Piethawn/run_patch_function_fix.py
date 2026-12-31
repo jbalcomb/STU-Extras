@@ -24,6 +24,8 @@ rewrote, on work copies only, from a spec (release, exe, action, start, end, [ow
              jump to the code take it as a tail); one wait at the end, before the save
   split-last like split, after the wait: a function the analysis removes again (LUDIV@, which N_LUDIV@ falls
              into)
+  undefine   start..end, code in no function (a community patch's dead leftover after its nops), becomes
+             undefined bytes, after the wait, like the patch's other leftovers IDA already left as data
   label      the name column at start, an item head in no function (a library's data or emulator label)
   unname     the function at start loses its name (IDA's sub_ comes back): a name SimTex_Styles took off it,
              held by another function now
@@ -50,6 +52,7 @@ import argparse
 import ast
 import csv
 import json
+import subprocess
 import sys
 from collections import defaultdict
 from datetime import datetime
@@ -63,7 +66,7 @@ SPEC = ROOT / "out" / "release-maps" / "patch-function-fix.tsv"
 OUT = ROOT / "out" / "function-mesh" / "patch-fix"
 DASM = Path("J:/STU_DASM")
 MAKES = ("make", "make-auto", "code", "split", "split-last")
-CODE = {"IDA55_MOM140n": "140N", "IDA55_MOM15000": "15000", "IDA55_MOM15100": "15100", "IDA55_MOM15203": "15203",
+CODE = {"IDA55_MOM131": "131", "IDA55_MOM140n": "140N", "IDA55_MOM15000": "15000", "IDA55_MOM15100": "15100", "IDA55_MOM15203": "15203",
         "IDA55_MOM16000": "16000", "IDA55_SL": "SL", "IDA55_MOMDEM": "DEM",
         "IDA55_MOM100": "100", "IDA55_MOM101": "101", "IDA55_MOM110": "110", "IDA55_MOM120": "120",
         "IDA55_MOM130": "130",
@@ -80,7 +83,7 @@ def read_spec(path=SPEC):
 def idc(label: str, rows) -> str:
     made = {int(r["start"], 16) for r in rows if r["action"] in MAKES}
     calls, last = [], []
-    for act in ("noret", "unlabel", "delete", "end", "end-code", "make", "make-auto", "code", "split", "tail", "split-last", "label", "unname", "xref", "comment"):
+    for act in ("noret", "unlabel", "delete", "end", "end-code", "make", "make-auto", "code", "split", "tail", "split-last", "undefine", "label", "unname", "xref", "comment"):
         for r in rows:
             if r["action"] != act:
                 continue
@@ -105,6 +108,8 @@ def idc(label: str, rows) -> str:
                 calls.append(f"    ok = ok + split_fn({s:#x}, {int(r['end'], 16):#x});")
             elif act == "split-last":
                 last.append(f"    ok = ok + split_fn({s:#x}, {int(r['end'], 16):#x});")
+            elif act == "undefine":
+                last.append(f"    ok = ok + undefine_fn({s:#x}, {int(r['end'], 16):#x});")
             elif act == "label":
                 calls.append(f'    ok = ok + label_fn({s:#x}, "{r["name"]}");')
             elif act == "unname":
@@ -248,7 +253,7 @@ static code_fn(s, e)
 
 static tail_fn(s, e, owner)
 {{
-    auto ea, f, n;
+    auto ea, f, n, cs, ne, ok;
     if ( GetFunctionAttr(owner, FUNCATTR_START) != owner ) {{ Message("no-owner,%a,%a\\n", s, owner); return 0; }}
     n = 0;
     for ( ea = s; ea < e; ea = ea + 1 ) {{
@@ -261,9 +266,31 @@ static tail_fn(s, e, owner)
     if ( !isCode(GetFlags(s)) ) {{ MakeCode(s); Wait(); }}
     for ( ea = s; ea < e && ea != BADADDR; ea = NextFunction(ea) )
         if ( ea > s && ea < e ) {{ Message("tail-auto-removed,%a\\n", ea); DelFunction(ea); }}
-    if ( !AppendFchunk(owner, s, e) ) {{ Message("tail-failed,%a,%a\\n", s, owner); return 0; }}
+    cs = GetFchunkAttr(s - 1, FUNCATTR_START);  /* next to its own chunks: one run, so they merge (AppendFchunk refuses) */
+    if ( GetFunctionAttr(s - 1, FUNCATTR_START) != owner || GetFchunkAttr(s - 1, FUNCATTR_END) != s ) cs = BADADDR;
+    ne = e;
+    if ( GetFunctionAttr(e, FUNCATTR_START) == owner && GetFchunkAttr(e, FUNCATTR_START) == e ) {{
+        ne = GetFchunkAttr(e, FUNCATTR_END);
+        RemoveFchunk(owner, e);
+    }}
+    if ( cs == owner ) ok = SetFunctionEnd(owner, ne);
+    else if ( cs != BADADDR ) {{ RemoveFchunk(owner, cs); ok = AppendFchunk(owner, cs, ne); }}
+    else ok = AppendFchunk(owner, s, ne);
+    if ( !ok ) {{ Message("tail-failed,%a,%a\\n", s, owner); return 0; }}
     if ( GetFunctionAttr(s, FUNCATTR_START) != owner ) {{ Message("tail-differs,%a,%a\\n", s, owner); return 0; }}
     Message("tailed,%a,%a,%a\\n", s, e, owner);
+    return 1;
+}}
+
+static undefine_fn(s, e)
+{{
+    auto ea;
+    for ( ea = s; ea < e; ea = ea + 1 )
+        if ( GetFunctionAttr(ea, FUNCATTR_START) != BADADDR ) {{ Message("undefine-owned,%a,%a\\n", s, ea); return 0; }}
+    MakeUnknown(s, e - s, DOUNK_SIMPLE);
+    for ( ea = s; ea < e; ea = ea + 1 )
+        if ( isCode(GetFlags(ea)) ) {{ Message("undefine-failed,%a,%a\\n", s, ea); return 0; }}
+    Message("undefined,%a,%a\\n", s, e);
     return 1;
 }}
 
@@ -387,6 +414,8 @@ def check(rows, new_dump: Path):
             bad.append(f"{s:06X} still no-return")
         elif r["action"] in ("make", "end", "end-code", "code", "split", "split-last") and fs.get(s) != int(r["end"], 16):
             bad.append(f"{s:06X} ends {fs.get(s, 0):06X}, want {r['end']}")
+        elif r["action"] == "undefine" and any(a < int(r["end"], 16) and s < e for a, (e, o) in chunk_of.items()):
+            bad.append(f"{s:06X}..{r['end']} in a function")
         elif r["action"] == "make-auto" and s not in fs:
             bad.append(f"{s:06X} no function")
     return not bad, bad
@@ -397,6 +426,8 @@ def main(argv=None) -> int:
     ap.add_argument("--spec", default=str(SPEC), help="the spec TSV (default: the rel-04 fix)")
     ap.add_argument("--only", action="append", help="a release (IDA55_MOM16000); repeatable")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--timeout", type=int, default=1800, help="seconds for each IDA run (an IDC that does not "
+                    "finish never exits)")
     ap.add_argument("--dasm", default=str(DASM), help="the folder that holds the release folders (default J:/STU_DASM)")
     args = ap.parse_args(argv)
     by_idb = defaultdict(list)
@@ -411,8 +442,8 @@ def main(argv=None) -> int:
         label = f"{code.lower()}-patchfix"
         work = OUT / f"{code}-{stamp}"
         try:
-            result = run_step(idb, with_marker(idc(label, rows), label), work / "1-patchfix", label, args.dry_run, 1800)
-        except RuntimeError as e:
+            result = run_step(idb, with_marker(idc(label, rows), label), work / "1-patchfix", label, args.dry_run, args.timeout)
+        except (RuntimeError, subprocess.TimeoutExpired) as e:    # a timeout: the IDC did not finish (incomplete)
             print(f"{code}: FAILED: {e}")
             continue
         if args.dry_run:

@@ -1,6 +1,6 @@
 address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 0113C0	_astart		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_astart		same
-011482	___aDBretaddr		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	nullsub_1		rename
+011482	___aDBretaddr		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	___aDBretaddr		same
 011483	_cintDIV		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_cintDIV		same
 011493	_amsg_exit		C600	MLIBCE.LIB	dos\crt0.asm	unique	247	_amsg_exit		same
 0114B5	_dataseg		C600	MLIBCE.LIB	dos\crt0.asm	unique	247			create
@@ -10,7 +10,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 01158C	_cexit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_cexit		same
 011596	_c_exit		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_c_exit		same
 011600	_ctermsub		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	_ctermsub		same
-01162D	initterm		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	sub_1162D		rename
+01162D	initterm		C600	MLIBCE.LIB	dos\crt0dat.asm	unique	392	initterm		same
 011640	_FF_MSGBANNER		C600	MLIBCE.LIB	dos\crt0msg.asm	unique	392	_FF_MSGBANNER		same
 011662	_fptrap		C600	MLIBCE.LIB	crt0fp.asm	adjacent	34	_fptrap		same
 011668	_aFchkstk	_chkstk	C600	MLIBCE.LIB	chkstk.asm	unique	6	_aFchkstk		same
@@ -90,6 +90,7 @@ address	name	aliases	version	library	object	how	bytes	ida_name	inside	action
 012FF2	rand		C600	MLIBCE.LIB	rand.c	unique	58	rand		same
 01301A	_cenvarg		C600	MLIBCE.LIB	dos\cenvarg.c	unique	58	_cenvarg		same
 013292	_doexec		C600	MLIBCE.LIB	dos\doexec.asm	unique	632	_doexec		same
+01354B			C600	MLIBCE.LIB	dos\doexec.asm	unique	900	sub_1354B		library
 013616	execl		C600	MLIBCE.LIB	execl.c	adjacent	900	execl		same
 01362E	comexebat		C600	MLIBCE.LIB	dos\execve.c	unique	24	comexebat		same
 0137C2	execve		C600	MLIBCE.LIB	dos\execve.c	unique	678	execve		same
