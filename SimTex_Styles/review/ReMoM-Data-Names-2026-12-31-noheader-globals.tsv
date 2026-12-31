@@ -39,11 +39,11 @@ MoM/src/CITYBLDG.c	82	yes	UU_width_90	int16_t UU_width_90;	product_box_width	set
 MoM/src/CITYBLDG.c	85	yes	UU_height_28	int16_t UU_height_28;	product_box_height	set to 28; y2 = ystart + it, never read after; the marker goes into a comment
 MoM/src/CITYBLDG.c	88	yes	IDK_ProdScr_w42AC0	int16_t IDK_ProdScr_w42AC0;	product_offset_x	set to 102; offset_x = xstart + it, never read after; the marker goes into a comment
 MoM/src/CITYBLDG.c	91	yes	IDK_ProdScr_w42ABE	int16_t IDK_ProdScr_w42ABE;	product_offset_y	set to 55; offset_y = ystart + it, never read after; the marker goes into a comment
-MoM/src/CITYBLDG.c	126	yes	UU_ProdScr_flag	int16_t UU_ProdScr_flag;		hold: only set to false, never read
+MoM/src/CITYBLDG.c	126	yes	UU_ProdScr_flag	int16_t UU_ProdScr_flag;	production_screen_flag	cleared by the production screen routine and its draw routine, never read; named from its screen, beside production_screen_ok_button; the marker goes into a comment
 MoM/src/CITYBLDG.c	129	yes	PS_product_pict_seg	SAMB_ptr PS_product_pict_seg;	production_screen_product_pict_seg	the same words in the SimTex form
 MoM/src/CITYBLDG.c	135	yes	G_CTY_ProducableCount2	int16_t G_CTY_ProducableCount2;	city_producable_count	the same words in the SimTex form
 MoM/src/CITYBLDG.c	138	yes	G_CTY_ProdUnitCount	int16_t G_CTY_ProdUnitCount;	city_product_unit_count	the same words in the SimTex form
-MoM/src/CITYBLDG.c	150	yes	IDK_ProdScr_w42A94	SAMB_ptr IDK_ProdScr_w42A94;		hold: only allocated (110 bytes), never used
+MoM/src/CITYBLDG.c	150	yes	IDK_ProdScr_w42A94	SAMB_ptr IDK_ProdScr_w42A94;	product_buffer	a 110-byte block Load_Production_Screen allocates between prod_specials_list and product_indexes, never used; named from its neighbours product_indexes, product_fields; the marker goes into a comment
 MoM/src/CITYSCAP.c	115	yes	m_cityscape_fortress_city	int16_t m_cityscape_fortress_city;	cityscape_fortress_city	ReMoM's m_ dropped
 MoM/src/CITYSCAP.c	118	yes	m_cityscape_summon_city	int16_t m_cityscape_summon_city;	cityscape_summon_city	ReMoM's m_ dropped
 MoM/src/CMBTAI.c	80	yes	_ai_disable_hero_melee_safety_check	int16_t _ai_disable_hero_melee_safety_check;	ai_disable_hero_melee_safety_check	leading _ dropped
@@ -198,7 +198,7 @@ MoM/src/NEWGAME.c	633	yes	COL_NEWG_Highlight2	uint8_t COL_NEWG_Highlight2[2] = {
 MoM/src/NEWGAME.c	636	yes	COL_Available_2	uint8_t COL_Available_2[2] = { 25, 50 };	available_colors_2	the same words in the SimTex form
 MoM/src/NEWGAME.c	639	yes	COL_NEWG_NA	uint8_t COL_NEWG_NA[2] = { 25, 22 };	newgame_not_available_colors	the same words in the SimTex form
 MoM/src/NEWGAME.c	642	yes	COL_NEWG_RacesShdw2	uint8_t COL_NEWG_RacesShdw2[2] = { 2, 2};	newgame_races_shadow_colors_2	the same words in the SimTex form
-MoM/src/NEWGAME.c	651	yes	m_niu_array	uint8_t m_niu_array[12] = { 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 };		hold: defined, never used
+MoM/src/NEWGAME.c	651	yes	m_niu_array	uint8_t m_niu_array[12] = { 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255 };		held: 12 bytes of 255 in MAGIC new-game data between string_colors2 and realm_name_character_array; never used; nothing says what it is
 MoM/src/NEWGAME.c	664	yes	TBL_2pickRetort_Lbls	int16_t TBL_2pickRetort_Lbls[5] = { 1, 2, 8, 9, 15 };	two_pick_retort_labels	the same words in the SimTex form
 MoM/src/NEWGAME.c	667	yes	RP_TBL_2pickRet_Lbls	int16_t RP_TBL_2pickRet_Lbls[5] = { 1, 2, 8, 9, 15 };	two_pick_retort_labels_2	the same words in the SimTex form; the marker goes into a comment
 MoM/src/NEWGAME.c	670	yes	COL_NEWG_5Shadow3	uint8_t COL_NEWG_5Shadow3[5] = { 31, 31, 31, 31, 31 };	newgame_5_shadow_colors_3	the same words in the SimTex form
@@ -252,7 +252,7 @@ MoM/src/NEWGAME.c	932	yes	NEWG_PickAttempt	int16_t NEWG_PickAttempt;	newgame_pic
 MoM/src/NPCDIPLO.c	59	yes	m_diplomacy_message_record_data	struct s_DIPLOMSG_RECORD m_diplomacy_message_record_data = { 0, 0, 0 };	diplomacy_message_record_data	ReMoM's m_ dropped
 MoM/src/OUTPOST.c	56	yes	m_troop_count__ovr077	int16_t m_troop_count__ovr077;	troop_count__ovr077	ReMoM's m_ dropped
 MoM/src/OUTPOST.c	58	yes	m_new_outpost_flag	int16_t m_new_outpost_flag;	new_outpost_flag	ReMoM's m_ dropped
-MoM/src/OUTPOST.c	60	yes	G_CTY_SomeVar_0	int16_t G_CTY_SomeVar_0;		hold: only set to 0, never read
+MoM/src/OUTPOST.c	60	yes	G_CTY_SomeVar_0	int16_t G_CTY_SomeVar_0;	outpost_screen_flag	cleared when the outpost screen starts, never read; named from its screen, beside new_outpost_flag
 MoM/src/ROADBLD.c	61	yes	m_road_dst_x	int16_t m_road_dst_x;	road_dst_x	ReMoM's m_ dropped
 MoM/src/ROADBLD.c	64	yes	m_road_dst_y	int16_t m_road_dst_y;	road_dst_y	ReMoM's m_ dropped
 MoM/src/ROADBLD.c	67	yes	m_turns_to_build_road	int16_t m_turns_to_build_road;	g_turns_to_build_road	ReMoM's m_ dropped; turns_to_build_road is already an identifier in ReMoM, so g_
@@ -357,7 +357,7 @@ MoX/src/NOTIFY.c	129	yes	m_item_view_grow_stage	int16_t m_item_view_grow_stage =
 MoX/src/NOTIFY.c	152	yes	m_warning_type	int16_t m_warning_type;	warning_type	ReMoM's m_ dropped
 MoX/src/NOTIFY.c	240	yes	m_warning2_box_top_seg	SAMB_ptr m_warning2_box_top_seg;	warning2_box_top_seg	ReMoM's m_ dropped
 MoX/src/NOTIFY.c	243	yes	m_warning2_box_bottom_seg	SAMB_ptr m_warning2_box_bottom_seg;	warning2_box_bottom_seg	ReMoM's m_ dropped
-MoX/src/NOTIFY.c	327	yes	UU_selectbox	int16_t UU_selectbox;		hold: defined, never used
+MoX/src/NOTIFY.c	327	yes	UU_selectbox	int16_t UU_selectbox;		held: between selectbox_y2 and selectbox_highlight_item, never used; nothing says which select-box value it was
 MoX/src/SHEAR.c	46	no	CS_height	int16_t CS_height;	cs_height	the same words in the SimTex form
 MoX/src/SHEAR.c	49	no	CS_width	int16_t CS_width;	cs_width	the same words in the SimTex form
 MoX/src/SHEAR.c	54	no	CS_Horz_Remainder	int16_t CS_Horz_Remainder;	cs_horz_remainder	the same words in the SimTex form
