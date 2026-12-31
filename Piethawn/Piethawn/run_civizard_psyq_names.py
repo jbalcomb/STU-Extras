@@ -17,7 +17,11 @@ For each EXE (J:\\STU_DASM\\IDA55_CMK\\<EXE>.EXE, a PS-X EXE: load address at 0x
      16 fixed bytes to be searched for (a getter of 8 matches every getter), 8 of them outside the stack frame, nops,
      jals and jr ra (a wrapper of three calls matches every such wrapper). At an address, names from the library's version win, then whole objects
      over pieces, then the version nearest to it.
-  3. names that the chosen version gives at the same address are aliases: the same bytes under several names (BIOS
+  3. an object the table places by two or more of its labels names the functions between them in label order (how
+     order) when IDA has exactly as many functions there as the object has labels, none of them named otherwise:
+     the object is linked whole from a build the signatures do not hold byte for byte (Civizard's LIBSND
+     VMANAGER.OBJ, between 3.30's and 3.50's).
+  4. names that the chosen version gives at the same address are aliases: the same bytes under several names (BIOS
      call stubs differing only in a table entry, LIBCARD's InitCARD / InitCARD2). An address with aliases is listed,
      never named.
 Labels the signatures name after their section (loc_1C, text_B4) are not names.
@@ -151,6 +155,50 @@ def choose(cands, cover):
     return out
 
 
+def by_order(chosen, spans):
+    """Labels of an object between two of its labels the table already places: when the functions IDA has between
+    those two addresses are as many as the labels between them, each takes its label in order (how order). The
+    object is linked whole, in its own label order, from a build the signatures do not hold byte for byte (Civizard's
+    LIBSND VMANAGER.OBJ sits between 3.30's and 3.50's). The placed labels may come from any version of the same
+    library object; the first and last labels run to the nearest address the table places. Only labels no address has
+    yet, only functions with no name of their own."""
+    objs = {}
+    for f in glob.glob(str(SIGS / "*" / "*.json")):
+        v, lib = Path(f).parent.name, Path(f).name[:-5]
+        for o in json.load(open(f, encoding="utf-8")):
+            if "sig" in o:
+                objs[(v, lib, o["name"])] = [n for _off, n in sorted((l["offset"], l["name"]) for l in o["labels"]
+                                                                    if not SECTION_LABEL.match(l["name"]))]
+    starts = [s for s, _e, _n in spans]
+    names = {s: n for s, _e, n in spans}
+    placed = {c[0]: a for a, c in chosen.items() if not c[1] and not c[2]}
+    out = {}
+    for (v, lib, obj), labs in objs.items():
+        at = [(i, placed[n]) for i, n in enumerate(labs) if n in placed and chosen[placed[n]][4:6] == (lib, obj)]
+        if len(at) < 2:                     # an object placed by two of its labels at least
+            continue
+        # the object's first and last labels end at the nearest address the table places for anything else
+        prev = max((a for a in chosen if a < at[0][1]), default=None)
+        nxt = min((a for a in chosen if a > at[-1][1]), default=None)
+        if prev is not None:
+            at.insert(0, (-1, prev))
+        if nxt is not None:
+            at.append((len(labs), nxt))
+        for (i, a), (j, b) in zip(at, at[1:]):
+            between = [s for s in starts if a < s < b]
+            if j - i < 2 or len(between) != j - i - 1 or b <= a:
+                continue
+            pair = list(zip(between, labs[i + 1:j]))
+            # a function IDA already gives the label's own name (a FLIRT match the table has no bytes for) agrees
+            if any(not (names[s].startswith(("sub_", "nullsub_")) or names[s] == n) or s in chosen
+                   or n in placed for s, n in pair):
+                continue
+            for s, n in pair:
+                if names[s] != n:
+                    out[s] = (n, [], [], v, lib, obj, "order", 0)
+    return out
+
+
 def table(exe: str):
     data = (CMK_DIR / f"{exe}.EXE").read_bytes()
     base, text = int.from_bytes(data[0x18:0x1C], "little"), data[0x800:]
@@ -158,8 +206,10 @@ def table(exe: str):
     spans = sorted((int(f["start_linear"], 16), int(f["end_linear"], 16), f["name"]) for f in fns)
     names = {s: n for s, _e, n in spans}
     cands, cover = candidates(text, base)
+    chosen = choose(cands, cover)
+    chosen.update(by_order(chosen, spans))
     rows = []
-    for a, (name, aliases, others, v, lib, obj, how, size) in sorted(choose(cands, cover).items()):
+    for a, (name, aliases, others, v, lib, obj, how, size) in sorted(chosen.items()):
         inside = next((f"{s:08X}" for s, e, _n in spans if s < a < e), "")
         cur = names.get(a, "")
         if others:

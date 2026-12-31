@@ -507,7 +507,15 @@ def main() -> int:
     # MoO1 releases' c0.ASM start, placed on STARTX: SimTex_Styles 2026-12-29)
     taken = {(r["release"], r["exe"], r["addr"]) for r in routines} | \
         {(rel, exe, f"{int(a, 16):0{width(rel)}X}") for rel, exe, a in placed_at}
+    # the object-suffixed names run_civizard_psyq_apply.py writes (memset_SYS, memclr_INTR): the IDB's name where it
+    # is the table's name with its object's stem, so a later apply run's results.tsv (only its own rows) loses none
     suffixed = {r["address"]: r["name"] for r in read(PSYQ_RESULTS) if r["outcome"] == "done"}
+    cmk_names = {int(f["start_linear"], 16): f["name"] for f in
+                 json.load(open(DASM / "IDA55_CMK" / "WIZARDS.idb.ida55-functions.json", encoding="utf-8"))["functions"]}
+    for p in read(PSYQ):
+        n = cmk_names.get(int(p["address"], 16), "")
+        if n == f"{p['name']}_{p['object'].rsplit('.', 1)[0]}":
+            suffixed[p["address"]] = n
     lib_names = HERE / "in" / "library-names"
     tables = [("IDA55_CMK", "WIZARDS", PSYQ, "Psy-Q", ("same", "rename", "create", "differs", "alias"))] + \
         [("IDA55_SL", exe, lib_names / f"IDA55_SL.{exe}.msc-names.tsv", "Microsoft C",
