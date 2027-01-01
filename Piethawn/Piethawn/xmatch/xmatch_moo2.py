@@ -130,6 +130,28 @@ def moo1_index():
     return fwd, back
 
 
+def same_group_names(names):
+    """names.tsv holds one name per same-code group; give every MoM copy in the group that name."""
+    adj = collections.defaultdict(set)
+    for r in tsv(os.path.join(LEDGER, 'pairs.tsv')):
+        if r['status'] == 'accepted' and r['kind'] == 'same':
+            adj[r['a']].add(r['b'])
+            adj[r['b']].add(r['a'])
+    out = dict(names)
+    for k in adj:
+        if k.startswith('MOM.') and not out.get(k):
+            seen, todo = {k}, [k]
+            while todo:
+                for n in adj[todo.pop()]:
+                    if n not in seen:
+                        seen.add(n)
+                        todo.append(n)
+            found = sorted({names[n] for n in seen if names.get(n) and not n.startswith('MOO2.')})
+            if len(found) == 1:
+                out[k] = found[0]
+    return out
+
+
 def ledger_pairs(names):
     """MoO2 C name -> [(partner routine, partner name, kind, status)] from pairs.tsv."""
     out = collections.defaultdict(list)
@@ -145,7 +167,7 @@ def ledger_pairs(names):
 def main():
     eval_mode = '--eval' in sys.argv
     names = {r['routine']: r['name'] for r in tsv(os.path.join(LEDGER, 'names.tsv'))}
-    mo2, mom, mo1 = load_moo2(), load_mom(names), load_moo1()
+    mo2, mom, mo1 = load_moo2(), load_mom(same_group_names(names)), load_moo1()
     allf = {**mo2, **mom, **mo1}
     vt = Vec({k: v['words'] for k, v in allf.items()})
     vs = Vec({k: string_words(v['strs']) for k, v in allf.items()})
@@ -181,6 +203,11 @@ def main():
     for a, n in names.items():
         if a.startswith('MOM.') and '@' not in a and n:
             to_mom[n].add(a)
+    momsame = collections.defaultdict(set)                  # MoM routine -> its accepted same-code MoM copies
+    for r in tsv(os.path.join(LEDGER, 'pairs.tsv')):
+        if r['status'] == 'accepted' and r['kind'] == 'same' and r['a'].startswith('MOM.') and r['b'].startswith('MOM.'):
+            momsame[r['a']].add(r['b'])
+            momsame[r['b']].add(r['a'])
     m2nb = collections.defaultdict(set)
     for k, v in mo2.items():
         for c in v['calls']:
@@ -233,7 +260,7 @@ def main():
                         continue
                     sc = table.get(s, [])
                     keyset = [x for _, x in sc]
-                    want = [x for x in keyset if (game == 'MOM' and x[1] == partner) or
+                    want = [x for x in keyset if (game == 'MOM' and (x[1] == partner or x[1] in momsame[partner])) or
                             (game == 'MOO1' and x == m1fwd.get(partner))]
                     r = keyset.index(want[0]) + 1 if want else None
                     ranks.append((r, kind))
