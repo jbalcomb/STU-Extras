@@ -113,7 +113,7 @@ Counted against ReMoM 13a710d6.
 | messages, addendum (against ReMoM e769d2b4) | [ReMoM-Data-Names-2026-12-31-messages-addendum.tsv](../review/ReMoM-Data-Names-2026-12-31-messages-addendum.tsv) | 15, and `spells_msg` -> `spells_msg__ovr085` | 0 |
 | name-table entries | [ReMoM-Data-Names-2026-12-31-name-tables.tsv](../review/ReMoM-Data-Names-2026-12-31-name-tables.tsv) | 264 (133 more already the form) | 0 |
 | the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 435 (603 more already the form) | 2 held, 16 kept (the game-data group) |
-| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 335 | 1 held, 1 kept (`_ITEM_POWERS`), 50 to delete (local initializers) |
+| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 336 | 1 kept (`_ITEM_POWERS`), 50 to delete (local initializers) |
 
 How the forms were applied:
 
@@ -291,8 +291,10 @@ fa3ad06c, after the globals list was applied):
   `repl_fields[10]`, `replacement_box_base_x`, `replacement_box_base_y`. The other nine have no MoO2 counterpart, or
   only a related one, and take DESBOX.C's `replacement_box_` prefix on their ReMoM word: `_x2`, `_y2`,
   `_highlight_item`, `_first_item`, `_items`, `_list_count`, `_list`, `_title`, `_multi`.
-- Held (1): `UU_selectbox`. No instruction in 1.31 WIZARDS or MAGIC reads or writes it, so there is nothing to name it
-  from.
+- `UU_selectbox` becomes `replacement_box_item_chosen`, a guessed job: no SimTex release uses it (only the 1.60
+  community patch stores a box width there). It is a real global, not padding, and sits in the list group beside the
+  highlight item, as MoO2 DESBOX.C keeps `field_item_chosen` beside `field_item_scanned`; MoM returns the pick from a
+  local instead.
 - **Local initializers, to delete (50)**: Borland keeps the starting values of an initialised local array (or a 2-4
   byte one) in the data segment and copies them into the local when the function starts (`SCOPY@` or word moves).
   ReMoM declares those stored values as globals as well as the locals. 50 of them, almost all MAGIC's new-game
@@ -320,6 +322,6 @@ For the ReMoM sessions:
 
 1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: hotkeys, LBX file names and
    pieces, messages, name-table entries (no formats exist) and the other globals in `MOX_Data.h` / `MOM_Data.h`
-   are done, and the globals in no header. Left: the 3 held globals of the two lists, and the game-data group if
+   are done, and the globals in no header. Left: the 2 held globals (the alchemy picture slots), and the game-data group if
    Jim ever lets it go. Each family's list is handed to the ReMoM sessions as it is finished.
 2. **ReMoM's AGENTS.md string rule is rewritten to this rule**, and the arrays are renamed, by the ReMoM sessions.
