@@ -112,7 +112,7 @@ Counted against ReMoM 13a710d6.
 | messages | [ReMoM-Data-Names-2026-12-31-messages.tsv](../review/ReMoM-Data-Names-2026-12-31-messages.tsv) | 708 | 2 |
 | messages, addendum (against ReMoM e769d2b4) | [ReMoM-Data-Names-2026-12-31-messages-addendum.tsv](../review/ReMoM-Data-Names-2026-12-31-messages-addendum.tsv) | 15, and `spells_msg` -> `spells_msg__ovr085` | 0 |
 | name-table entries | [ReMoM-Data-Names-2026-12-31-name-tables.tsv](../review/ReMoM-Data-Names-2026-12-31-name-tables.tsv) | 264 (133 more already the form) | 0 |
-| the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 435 (603 more already the form) | 2 held, 16 kept (the game-data group) |
+| the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 437 (603 more already the form) | 16 kept (the game-data group) |
 | the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 336 | 1 kept (`_ITEM_POWERS`), 50 to delete (local initializers) |
 
 How the forms were applied:
@@ -257,8 +257,11 @@ address, current name, declaration, name, reason):
   lists (`exchange_ai_spells`, `exchange_offer_spells`, `exchange_counter_offer_spells` ...), `word_42E66` is
   `reparations_amount`, `word_42E7E` `old_diplomacy_message_group`. `GUI_InHeroNaming` holds the item a merchant offers,
   not a hero-naming flag: `hire_item_idx`.
-- **Held (2)**: `UU_IMG_NewG_OKBtn` and `IDK_Alchemy_Pict`, two slots of the alchemy picture block that no code in
-  1.00 or 1.31 touches (MAGIC.LBX 052-059 all go to the other eight).
+- **The two unused alchemy slots, guessed jobs**: `UU_IMG_NewG_OKBtn` (dseg:9490) becomes `alchemy_gold2pow_seg` and
+  `IDK_Alchemy_Pict` (dseg:9492) `alchemy_bar_flipped_seg`. No build from the demo to 1.60 uses them and MAGIC.LBX
+  never had their pictures. The popup lacks exactly two pictures: the label for the gold-to-power direction (only
+  "alchemy pow2gold" exists) and a reversed bar (it flips `alchemy_bar_pict_seg` at run time). Which slot held which is
+  a guess too.
 - **Named from older releases**: `word_00EC` is `NPC_TRACE`, a debug switch that 1.00 tests in `Make_Monsters` and
   `Make_Raiders` (it shows "Rampage" / "Raid " and waits for a key) and 1.31 no longer reads; MoO2's form for such a
   switch is `<MODULE>_TRACE` (`MAPGEN_TRACE`). The four `Wiz5_Spell_..` pointers are
@@ -322,6 +325,6 @@ For the ReMoM sessions:
 
 1. **The per-item names, by SimTex_Styles**, one row per data item, family by family: hotkeys, LBX file names and
    pieces, messages, name-table entries (no formats exist) and the other globals in `MOX_Data.h` / `MOM_Data.h`
-   are done, and the globals in no header. Left: the 2 held globals (the alchemy picture slots), and the game-data group if
+   are done, and the globals in no header. Left: the game-data group, if
    Jim ever lets it go. Each family's list is handed to the ReMoM sessions as it is finished.
 2. **ReMoM's AGENTS.md string rule is rewritten to this rule**, and the arrays are renamed, by the ReMoM sessions.

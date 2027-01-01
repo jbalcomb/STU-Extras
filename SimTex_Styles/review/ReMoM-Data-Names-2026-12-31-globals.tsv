@@ -130,8 +130,8 @@ MOM_Data.h	WZD dseg:9488	m_alchemy_right_arrow_button_seg	SAMB_ptr m_alchemy_rig
 MOM_Data.h	WZD dseg:948A	m_alchemy_left_arrow_button_seg	SAMB_ptr m_alchemy_left_arrow_button_seg	alchemy_left_arrow_button_seg	ReMoM's m_ dropped
 MOM_Data.h	WZD dseg:948C	m_alchemy_cancel_button_seg	SAMB_ptr m_alchemy_cancel_button_seg	alchemy_cancel_button_seg	ReMoM's m_ dropped
 MOM_Data.h	WZD dseg:948E	m_alchemy_ok_button_seg	SAMB_ptr m_alchemy_ok_button_seg	alchemy_ok_button_seg	ReMoM's m_ dropped
-MOM_Data.h	WZD dseg:9490	UU_IMG_NewG_OKBtn	SAMB_ptr UU_IMG_NewG_OKBtn		held: dseg:9490, a slot in the alchemy picture block (between alchemy_ok_button_seg and alchemy_star_seg) that no code in 1.00 or 1.31 touches; MAGIC.LBX 052-059 all go to other slots; nothing says what it held
-MOM_Data.h	WZD dseg:9492	IDK_Alchemy_Pict	SAMB_ptr IDK_Alchemy_Pict		held: dseg:9492, the other untouched slot of the alchemy picture block, as UU_IMG_NewG_OKBtn
+MOM_Data.h	WZD dseg:9490	UU_IMG_NewG_OKBtn	SAMB_ptr UU_IMG_NewG_OKBtn	alchemy_gold2pow_seg	unused in every build (demo, 1.00-1.60) and MAGIC.LBX never had a picture for it; a real global, not padding; job guessed: the gold-to-power label, the other direction of alchemy_pow2gold_seg (MAGIC.LBX has only "alchemy pow2gold", drawn for one direction only); which of the two slots held which is also a guess
+MOM_Data.h	WZD dseg:9492	IDK_Alchemy_Pict	SAMB_ptr IDK_Alchemy_Pict	alchemy_bar_flipped_seg	unused in every build (demo, 1.00-1.60) and MAGIC.LBX never had a picture for it; a real global, not padding; job guessed: a reversed alchemy_bar_pict_seg, which Alchemy_Popup makes at run time with Flip_Bitmap instead; which of the two slots held which is also a guess
 MOM_Data.h	WZD dseg:9494	m_alchemy_star_seg	SAMB_ptr m_alchemy_star_seg	alchemy_star_seg	ReMoM's m_ dropped
 MOM_Data.h	WZD dseg:9496	m_alchemy_background_seg	SAMB_ptr m_alchemy_background_seg	alchemy_background_seg	ReMoM's m_ dropped
 MOM_Data.h	WZD dseg:949A	IMG_CTY_RightBldTab	SAMB_ptr IMG_CTY_RightBldTab	city_right_building_tab_seg	the same words in the SimTex form
