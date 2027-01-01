@@ -120,6 +120,16 @@ def load_moo1():
     return fns
 
 
+def moo1_index():
+    """moo1_130 re/function_index.tsv: ledger routine <-> ('MOO1', source file, name)."""
+    fwd, back = {}, collections.defaultdict(list)
+    for r in tsv(os.path.join(X.MOO1, 're', 'function_index.tsv')):
+        k = ('MOO1', r['file'][4:] if r['file'].startswith('src/') else r['file'], r['name'])
+        fwd[r['routine']] = k
+        back[k].append(r['routine'])
+    return fwd, back
+
+
 def ledger_pairs(names):
     """MoO2 C name -> [(partner routine, partner name, kind, status)] from pairs.tsv."""
     out = collections.defaultdict(list)
@@ -141,6 +151,7 @@ def main():
     vs = Vec({k: string_words(v['strs']) for k, v in allf.items()})
     vn = Vec({k: v['nums'] for k, v in allf.items()})
     lp = ledger_pairs(names)
+    m1fwd, m1back = moo1_index()
     mcall = mom_calls(names)
     mnb = collections.defaultdict(set)
     for a, cs in mcall.items():
@@ -223,7 +234,7 @@ def main():
                     sc = table.get(s, [])
                     keyset = [x for _, x in sc]
                     want = [x for x in keyset if (game == 'MOM' and x[1] == partner) or
-                            (game == 'MOO1' and side[x]['name'] == pname)]
+                            (game == 'MOO1' and x == m1fwd.get(partner))]
                     r = keyset.index(want[0]) + 1 if want else None
                     ranks.append((r, kind))
             for kind in ('same', 'descendant', 'analogue'):
@@ -248,7 +259,8 @@ def main():
                     continue
                 how, top, margin, t, alts = results[s, game]
                 w.writerow([v['file'], v['name'], v['kind'], led, game, how, top, margin,
-                            t[1] if t else '', side[t]['name'] if t else '', v['desc'],
+                            (t[1] if game == 'MOM' else '/'.join(m1back.get(t, [])) or t[1]) if t else '',
+                            side[t]['name'] if t else '', v['desc'],
                             side[t]['desc'] if t else '', *(alts + ['', ''])[:2]])
     print('wrote', out)
     c = collections.Counter((g, r[0]) for (s, g), r in results.items())
