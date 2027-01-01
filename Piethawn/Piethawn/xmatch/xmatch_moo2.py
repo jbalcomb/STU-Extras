@@ -16,6 +16,8 @@ in/descriptions/moo1_130.MOO1.descriptions.tsv. Per MoO2 function the score agai
 Runtime is not matched. A pair is kept when it is mutual best with a margin and above a floor, per target game.
 MoO2 functions the ledger already pairs with MoM or MoO1 (pairs.tsv, any kind and status) are left out of the
 pairing and listed with how "ledger"; --eval scores them instead and reports where their accepted partner ranks.
+A pair whose target's same-code group already has an accepted pair with another MoO2 routine is listed with how
+"taken", not "paired". A MoM routine shows its same-code group's name, a MoO2 name only when the group has no other.
 """
 import collections
 import math
@@ -147,9 +149,37 @@ def same_group_names(names):
                         seen.add(n)
                         todo.append(n)
             found = sorted({names[n] for n in seen if names.get(n) and not n.startswith('MOO2.')})
+            if not found:
+                found = sorted({names[n] for n in seen if names.get(n)})
             if len(found) == 1:
                 out[k] = found[0]
     return out
+
+
+def taken_routines():
+    """Routines whose same-code group already has an accepted pair (any kind) with a MoO2 routine."""
+    same, to_moo2 = collections.defaultdict(set), set()
+    for r in tsv(os.path.join(LEDGER, 'pairs.tsv')):
+        if r['status'] != 'accepted':
+            continue
+        if r['kind'] == 'same':
+            same[r['a']].add(r['b'])
+            same[r['b']].add(r['a'])
+        for a, b in ((r['a'], r['b']), (r['b'], r['a'])):
+            if b.startswith('MOO2.') and not a.startswith('MOO2.'):
+                to_moo2.add(a)
+    taken = set()
+    for k in to_moo2:
+        if k in taken:
+            continue
+        seen, todo = {k}, [k]
+        while todo:
+            for n in same[todo.pop()]:
+                if n not in seen and not n.startswith('MOO2.'):
+                    seen.add(n)
+                    todo.append(n)
+        taken |= seen
+    return taken
 
 
 def ledger_pairs(names):
@@ -174,6 +204,7 @@ def main():
     vn = Vec({k: v['nums'] for k, v in allf.items()})
     lp = ledger_pairs(names)
     m1fwd, m1back = moo1_index()
+    taken = taken_routines()
     mcall = mom_calls(names)
     mnb = collections.defaultdict(set)
     for a, cs in mcall.items():
@@ -250,6 +281,9 @@ def main():
             second = sc[1][0] if len(sc) > 1 else 0
             mutual = best_of.get(t, (0, None))[1] == s
             how = 'paired' if mutual and top - second >= MARGIN and top >= MIN_SCORE else 'candidate'
+            tkeys = [t[1]] if game == 'MOM' else m1back.get(t, [])
+            if how == 'paired' and any(x in taken for x in tkeys):
+                how = 'taken'                               # already paired with another MoO2 routine
             results[s, game] = (how, round(top, 3), round(top - second, 3), t,
                                 [f'{side[x]["name"] or x[1]} {y:.3f}' for y, x in sc[1:3]])
         if eval_mode:
