@@ -114,14 +114,14 @@ src/ail/AIL.ASM	DP_start_d_pb	asm-proc	2638		agreed	2			2638	-	2638	-	-
 src/ail/AIL.ASM	DP_stop_d_pb	asm-proc	2667		agreed	2			2667	-	2667	-	-
 src/ail/AIL.ASM	DP_get_VOC_status	asm-proc	2686		agreed	2			2686	-	2686	-	-
 src/engine/DOSEXIT.ASM	Reset_Video	asm-proc	21		agreed	2			21	-	21	-	-
-src/engine/DOSEXIT.ASM	Text_Add_CRLF_Print	asm-proc	32		agreed	2			32	-	32	-	-
-src/engine/DOSEXIT.ASM	Text_Add_CRLF_Print2	asm-proc	60		agreed	2			60	-	60	-	-
+src/engine/DOSEXIT.ASM	Dos_Exit_With_Message	asm-proc	32		agreed	2			32	-	32	-	-
+src/engine/DOSEXIT.ASM	Dos_Print_Message	asm-proc	60		agreed	2			60	-	60	-	-
 src/engine/DOSEXIT.ASM	Dos_Free	asm-proc	86		agreed	2			86	-	86	-	-
-src/engine/DOSEXIT.ASM	Error_Hook_Init	asm-proc	105		agreed	2			105	-	105	-	-
-src/engine/DOSEXIT.ASM	Error_Hook_Exit	asm-proc	127		agreed	2			127	-	127	-	-
+src/engine/DOSEXIT.ASM	Open_Error_Log	asm-proc	105		agreed	2			105	-	105	-	-
+src/engine/DOSEXIT.ASM	Close_Error_Log	asm-proc	127		agreed	2			127	-	127	-	-
 src/engine/DOSFILE.C	fopen_global_file	c-def	18	38	agreed	5			18	18	18	18	18
-src/engine/DOSFILE.C	DOS_File_Read_Far	c-def	42	58	agreed	5			42	42	42	42	42
-src/engine/DOSFILE.C	DOS_File_Write_Far	c-def	62	78	agreed	5			62	62	62	62	62
+src/engine/DOSFILE.C	fread_global_file	c-def	42	58	agreed	5			42	42	42	42	42
+src/engine/DOSFILE.C	fwrite_global_file	c-def	62	78	agreed	5			62	62	62	62	62
 src/engine/DOSFILE.C	fseek_global_file	c-def	82	90	agreed	5			82	82	82	82	82
 src/engine/DOSFILE.C	fclose_global_file	c-def	94	99	agreed	5			94	94	94	94	94
 src/engine/DOSFIND.ASM	DIR	asm-proc	20		agreed	2			20	-	20	-	-
@@ -133,23 +133,23 @@ src/engine/DOSIO.ASM	lbx_lof	asm-proc	56		agreed	2			56	-	56	-	-
 src/engine/DOSIO.ASM	lbx_read_sgmt	asm-proc	74		agreed	2			74	-	74	-	-
 src/engine/DOSIO.ASM	lbx_read_ofst	asm-proc	93		agreed	2			93	-	93	-	-
 src/engine/DOSIO.ASM	far_strcpy	asm-proc	112		agreed	2			112	-	112	-	-
-src/engine/DOSUTIL.ASM	DOS_Crit_Error_Ignore	asm-proc	19		agreed	2			19	-	19	-	-
-src/engine/DOSUTIL.ASM	DOS_Drive_Ready	asm-proc	34		agreed	2			34	-	34	-	-
-src/engine/DOSUTIL.ASM	DOS_Get_Drive	asm-proc	75		agreed	2			75	-	75	-	-
-src/engine/DOSUTIL.ASM	DOS_Delete_File	asm-proc	86		agreed	2			86	-	86	-	-
+src/engine/DOSUTIL.ASM	Ignore_Critical_Error	asm-proc	19		agreed	2			19	-	19	-	-
+src/engine/DOSUTIL.ASM	Drive_Ready	asm-proc	34		agreed	2			34	-	34	-	-
+src/engine/DOSUTIL.ASM	Current_Drive	asm-proc	75		agreed	2			75	-	75	-	-
+src/engine/DOSUTIL.ASM	Delete_File	asm-proc	86		agreed	2			86	-	86	-	-
 src/engine/DOSUTIL.ASM	LOF	asm-proc	99		agreed	2			99	-	99	-	-
-src/engine/DOSUTIL.ASM	DOS_Find_First	asm-proc	146		agreed	2			146	-	146	-	-
-src/engine/DOSUTIL.ASM	DOS_Drive_Exists	asm-proc	182		agreed	2			182	-	182	-	-
-src/engine/DOSUTIL.ASM	DOS_Current_Path	asm-proc	215		single	1	ctags		215	-		-	-
+src/engine/DOSUTIL.ASM	Time_Stamp	asm-proc	146		agreed	2			146	-	146	-	-
+src/engine/DOSUTIL.ASM	Drive_Test	asm-proc	182		agreed	2			182	-	182	-	-
+src/engine/DOSUTIL.ASM	Current_Dir	asm-proc	215		single	1	ctags		215	-		-	-
 src/engine/DRAW.ASM	Fill	asm-proc	60		agreed	2			60	-	60	-	-
 src/engine/DRAW.ASM	Dot	asm-proc	179		agreed	2			179	-	179	-	-
 src/engine/DRAW.ASM	Line	asm-proc	211		agreed	2			211	-	211	-	-
 src/engine/DRAW.ASM	Multi_Colored_Line	asm-proc	332		agreed	2			332	-	332	-	-
-src/engine/DRAW.ASM	Gradient_Pingpong_Run	asm-proc	463		agreed	2			463	-	463	-	-
-src/engine/DRAW.ASM	Gradient_Fill_Remap	asm-proc	501		agreed	2			501	-	501	-	-
-src/engine/DRAW.ASM	Random_LFSR8	asm-proc	615		agreed	2			615	-	615	-	-
+src/engine/DRAW.ASM	Create_Gradient_Colors	asm-proc	463		agreed	2			463	-	463	-	-
+src/engine/DRAW.ASM	Diagonal_Gradient_Fill	asm-proc	501		agreed	2			501	-	501	-	-
+src/engine/DRAW.ASM	Next_Noise_Seed	asm-proc	615		agreed	2			615	-	615	-	-
 src/engine/DRAW.ASM	Tint_Fill	asm-proc	657		agreed	2			657	-	657	-	-
-src/engine/DRAW.ASM	Gradient_Fill_Noise	asm-proc	878		agreed	2			878	-	878	-	-
+src/engine/DRAW.ASM	Noise_Fill	asm-proc	878		agreed	2			878	-	878	-	-
 src/engine/EMS.ASM	Test_For_EMM	asm-proc	29		agreed	2			29	-	29	-	-
 src/engine/EMS.ASM	Get_Open_EMM_Handle_Count	asm-proc	69		agreed	2			69	-	69	-	-
 src/engine/EMS.ASM	Get_Remaining_EMM_Blocks	asm-proc	84		agreed	2			84	-	84	-	-
@@ -161,7 +161,7 @@ src/engine/EMS.ASM	Copy_EMM_To_Far	asm-proc	179		agreed	2			179	-	179	-	-
 src/engine/EMS.ASM	Copy_Far_To_EMM	asm-proc	232		agreed	2			232	-	232	-	-
 src/engine/EMS.ASM	Get_EMM_Frame_Seg	asm-proc	284		agreed	2			284	-	284	-	-
 src/engine/EMS.ASM	Map_EMM_Frame	asm-proc	295		agreed	2			295	-	295	-	-
-src/engine/EMSLBX.C	EMS_Startup	c-def	53	89	agreed	5			53	53	53	53	53
+src/engine/EMSLBX.C	Init_EMS	c-def	53	89	agreed	5			53	53	53	53	53
 src/engine/EMSLBX.C	Cache_Load_LBX	c-def	93	96	agreed	5			93	93	93	93	93
 src/engine/EMSLBX.C	Load_LBX_Into_Reserved_EMM	c-def	100	103	agreed	5			100	100	100	100	100
 src/engine/EMSLBX.C	Load_LBX_Into_EMM	c-def	109	176	agreed	5			109	109	109	109	109
@@ -171,89 +171,89 @@ src/engine/EMSLBX.C	Load_LBX_Record_Into_EMM	c-def	195	251	agreed	5			195	195	19
 src/engine/EMSLBX.C	Load_Partial_Record_Into_EMM	c-def	255	258	agreed	5			255	255	255	255	255
 src/engine/EMSLBX.C	Load_Partial_Record_Into_EMM_2	c-def	262	265	agreed	5			262	262	262	262	262
 src/engine/EMSLBX.C	Load_Partial_LBX_Record_Into_EMM	c-def	271	333	agreed	5			271	271	271	271	271
-src/engine/EMSLBX.C	EMS_LBX_Load_Entry	c-def	342	418	agreed	5			342	342	342	342	342
+src/engine/EMSLBX.C	Farload_EMM_Library	c-def	342	418	agreed	5			342	342	342	342	342
 src/engine/EMSLBX.C	Load_Picture_Header_From_EMM	c-def	424	471	agreed	5			424	424	424	424	424
 src/engine/EMSLBX.C	Farload_EMM_Library_Data	c-def	477	552	agreed	5			477	477	477	477	477
 src/engine/EMSLBX.C	Farload_EMM_Data_Static	c-def	557	597	agreed	5			557	557	557	557	557
 src/engine/EMSLBX.C	Is_EMM_Handle_Open	c-def	601	613	agreed	5			601	601	601	601	601
-src/engine/EMSLBX.C	EMS_Free_All	c-def	617	623	agreed	5			617	617	617	617	617
+src/engine/EMSLBX.C	Release_All_EMM_Handles	c-def	617	623	agreed	5			617	617	617	617	617
 src/engine/EMSLBX.C	Release_Reserved_EMM	c-def	627	634	agreed	5			627	627	627	627	627
 src/engine/EMSLBX.C	Release_LBX_From_EMM	c-def	639	662	agreed	5			639	639	639	639	639
 src/engine/EMSLBX.C	EMM_Active	c-def	666	669	agreed	5			666	666	666	666	666
 src/engine/EMSLBX.C	Open_EMM_Handle	c-def	676	732	agreed	5			676	676	676	676	676
-src/engine/EMSLBX.C	EMS_Backup_Save	c-def	736	739	agreed	5			736	736	736	736	736
-src/engine/EMSLBX.C	EMS_Backup_Restore	c-def	743	746	agreed	5			743	743	743	743	743
-src/engine/EMSLBX.C	EMS_Backup_Save_Buf	c-def	750	757	agreed	5			750	750	750	750	750
-src/engine/EMSLBX.C	EMS_Backup_Restore_Buf	c-def	761	768	agreed	5			761	761	761	761	761
+src/engine/EMSLBX.C	Save_Block_To_EMM	c-def	736	739	agreed	5			736	736	736	736	736
+src/engine/EMSLBX.C	Restore_Block_From_EMM	c-def	743	746	agreed	5			743	743	743	743	743
+src/engine/EMSLBX.C	Save_Near_Block_To_EMM	c-def	750	757	agreed	5			750	750	750	750	750
+src/engine/EMSLBX.C	Restore_Near_Block_From_EMM	c-def	761	768	agreed	5			761	761	761	761	761
 src/engine/ERROR.C	Exit_With_Size	c-def	38	66	agreed	5			38	38	38	38	38
-src/engine/ERROR.C	Fatal_Exit	c-def	71	80	agreed	5			71	71	71	71	71
-src/engine/ERROR.C	Exec_Program	c-def	85	109	agreed	5			85	85	85	85	85
-src/engine/ERROR.C	Mem_Track_Min_Free	c-def	113	120	agreed	5			113	113	113	113	113
-src/engine/FARMEM.ASM	Far_Block_Alloc	asm-proc	19		agreed	2			19	-	19	-	-
-src/engine/FARMEM.ASM	Far_Block_Alloc_Raw	asm-proc	46		agreed	2			46	-	46	-	-
-src/engine/FARMEM.ASM	Far_Block_Free_Header	asm-proc	60		agreed	2			60	-	60	-	-
-src/engine/FARMEM.ASM	Heap_Block_Valid	asm-proc	75		agreed	2			75	-	75	-	-
+src/engine/ERROR.C	Exit_With_Message	c-def	71	80	agreed	5			71	71	71	71	71
+src/engine/ERROR.C	Execute_Program	c-def	85	109	agreed	5			85	85	85	85	85
+src/engine/ERROR.C	Update_Worst_Free	c-def	113	120	agreed	5			113	113	113	113	113
+src/engine/FARMEM.ASM	Allocate_Dos_Block	asm-proc	19		agreed	2			19	-	19	-	-
+src/engine/FARMEM.ASM	Allocate_Dos_Block_No_Header	asm-proc	46		agreed	2			46	-	46	-	-
+src/engine/FARMEM.ASM	Release_Dos_Block	asm-proc	60		agreed	2			60	-	60	-	-
+src/engine/FARMEM.ASM	Block_Is_Valid	asm-proc	75		agreed	2			75	-	75	-	-
 src/engine/FARMEM.ASM	Far_Peek_Byte	asm-proc	95		agreed	2			95	-	95	-	-
 src/engine/FARMEM.ASM	Far_Peek_Word	asm-proc	107		agreed	2			107	-	107	-	-
-src/engine/FARMEM.ASM	Far_Peek_DWord	asm-proc	118		agreed	2			118	-	118	-	-
+src/engine/FARMEM.ASM	Far_Peek_Long	asm-proc	118		agreed	2			118	-	118	-	-
 src/engine/FARMEM.ASM	Far_Poke_Byte	asm-proc	133		agreed	2			133	-	133	-	-
 src/engine/FARMEM.ASM	Far_Poke_Word	asm-proc	145		agreed	2			145	-	145	-	-
-src/engine/FARMEM.ASM	Far_Ptr_Store	asm-proc	158		agreed	2			158	-	158	-	-
+src/engine/FARMEM.ASM	Far_Poke_Long	asm-proc	158		agreed	2			158	-	158	-	-
 src/engine/FONT.ASM	Set_Font_Style	asm-proc	45		single	1	ctags		45	-		-	-
 src/engine/FONT.ASM	Print_Character	asm-proc	172		single	1	ctags		172	-		-	-
 src/engine/FONT.ASM	Print_Character_To_Bitmap	asm-proc	214		single	1	ctags		214	-		-	-
 src/engine/FONT.ASM	Print_Character_ASM	asm-proc	287		single	1	ctags		287	-		-	-
 src/engine/FONT.ASM	Get_String_Width	asm-proc	363		single	1	ctags		363	-		-	-
-src/engine/FONT.ASM	Print_Clipped_Character	asm-proc	408		single	1	ctags		408	-		-	-
-src/engine/FONT.ASM	Print_Clipped_Letter	asm-proc	446		single	1	ctags		446	-		-	-
-src/engine/GFX.ASM	VGA_Present_Dissolve	asm-proc	75		agreed	2			75	-	75	-	-
-src/engine/GFX.ASM	VGA_Present_Wipe_LR	asm-proc	232		agreed	2			232	-	232	-	-
-src/engine/GFX.ASM	VGA_Interlace_Shift	asm-proc	303		agreed	2			303	-	303	-	-
-src/engine/GFX.ASM	VGA_Interlace_Fill_Edges	asm-proc	370		agreed	2			370	-	370	-	-
-src/engine/GFX.ASM	VGA_Interlace_Shift_Band	asm-proc	442		agreed	2			442	-	442	-	-
-src/engine/GFX.ASM	VGA_Interlace_Fill_Band_Edges	asm-proc	517		agreed	2			517	-	517	-	-
-src/engine/GFX.ASM	VGA_Present_Wipe_Centre	asm-proc	600		agreed	2			600	-	600	-	-
-src/engine/GFX.ASM	VGA_Reveal_Line	asm-proc	693		agreed	2			693	-	693	-	-
-src/engine/GFX.ASM	VGA_Present_Begin	asm-proc	863		agreed	2			863	-	863	-	-
-src/engine/GFX.ASM	VGA_Present_End	asm-proc	876		agreed	2			876	-	876	-	-
-src/engine/GFX.ASM	VGA_Push_Left_Step	asm-proc	901		agreed	2			901	-	901	-	-
-src/engine/GFX.ASM	VGA_Push_Right_Step	asm-proc	975		agreed	2			975	-	975	-	-
-src/engine/GFX.ASM	VGA_Effect_Column_Copy	asm-proc	1054		agreed	2			1054	-	1054	-	-
+src/engine/FONT.ASM	Print_Clipped_Letter	asm-proc	408		single	1	ctags		408	-		-	-
+src/engine/FONT.ASM	Print_Clipped_Letter_ASM	asm-proc	446		single	1	ctags		446	-		-	-
+src/engine/GFX.ASM	Dissolve_Fade	asm-proc	75		agreed	2			75	-	75	-	-
+src/engine/GFX.ASM	Wipe_Right_Fade	asm-proc	232		agreed	2			232	-	232	-	-
+src/engine/GFX.ASM	Interlaced_Fade_Out	asm-proc	303		agreed	2			303	-	303	-	-
+src/engine/GFX.ASM	Interlaced_Fade_In	asm-proc	370		agreed	2			370	-	370	-	-
+src/engine/GFX.ASM	Band_Fade_Out	asm-proc	442		agreed	2			442	-	442	-	-
+src/engine/GFX.ASM	Band_Fade_In	asm-proc	517		agreed	2			517	-	517	-	-
+src/engine/GFX.ASM	Center_Wipe_Fade	asm-proc	600		agreed	2			600	-	600	-	-
+src/engine/GFX.ASM	Copy_Off_To_On_Line	asm-proc	693		agreed	2			693	-	693	-	-
+src/engine/GFX.ASM	Start_Fade	asm-proc	863		agreed	2			863	-	863	-	-
+src/engine/GFX.ASM	End_Fade	asm-proc	876		agreed	2			876	-	876	-	-
+src/engine/GFX.ASM	Push_Left_Fade_Step	asm-proc	901		agreed	2			901	-	901	-	-
+src/engine/GFX.ASM	Push_Right_Fade_Step	asm-proc	975		agreed	2			975	-	975	-	-
+src/engine/GFX.ASM	Copy_Back_To_Off_Shifted	asm-proc	1054		agreed	2			1054	-	1054	-	-
 src/engine/GRAPHICS.C	Init_Drivers	c-def	61	78	agreed	5			61	61	61	61	61
-src/engine/GRAPHICS.C	Engine_Init_Short	c-def	82	96	agreed	5			82	82	82	82	82
-src/engine/GRAPHICS.C	Font_And_Palette_Init	c-def	101	119	agreed	5			101	101	101	101	101
+src/engine/GRAPHICS.C	Init_Drivers_No_Video	c-def	82	96	agreed	5			82	82	82	82	82
+src/engine/GRAPHICS.C	Load_Font_File	c-def	101	119	agreed	5			101	101	101	101	101
 src/engine/GRAPHICS.C	Set_Window	c-def	124	150	agreed	5			124	124	124	124	124
 src/engine/GRAPHICS.C	Reset_Window	c-def	155	161	agreed	5			155	155	155	155	155
-src/engine/GRAPHICS.C	Fill_Rect_Clipped	c-def	165	184	agreed	5			165	165	165	165	165
+src/engine/GRAPHICS.C	Clipped_Fill	c-def	165	184	agreed	5			165	165	165	165	165
 src/engine/GRAPHICS.C	Clipped_Dot	c-def	188	199	agreed	5			188	188	188	188	188
-src/engine/GRAPHICS.C	Draw_Line_Clipped	c-def	203	206	agreed	5			203	203	203	203	203
-src/engine/GRAPHICS.C	Draw_Line_Dashed	c-def	211	214	agreed	5			211	211	211	211	211
+src/engine/GRAPHICS.C	Clipped_Line	c-def	203	206	agreed	5			203	203	203	203	203
+src/engine/GRAPHICS.C	Clipped_Multi_Colored_Line	c-def	211	214	agreed	5			211	211	211	211	211
 src/engine/GRAPHICS.C	Clip_Line	c-def	222	333	agreed	5			222	222	222	222	222
-src/engine/GRAPHICS.C	Draw_Bevel_Box	c-def	337	343	agreed	5			337	337	337	337	337
+src/engine/GRAPHICS.C	Shaded_Box	c-def	337	343	agreed	5			337	337	337	337	337
 src/engine/GRAPHICS.C	Box	c-def	347	358	agreed	5			347	347	347	347	347
-src/engine/GRAPHICS.C	Draw_Box_Clipped	c-def	362	373	agreed	5			362	362	362	362	362
-src/engine/GRAPHICS.C	Draw_Double_Bevel_Box	c-def	377	391	agreed	5			377	377	377	377	377
+src/engine/GRAPHICS.C	Clipped_Box	c-def	362	373	agreed	5			362	362	362	362	362
+src/engine/GRAPHICS.C	Double_Shaded_Box	c-def	377	391	agreed	5			377	377	377	377	377
 src/engine/GRAPHICS.C	Gradient_Fill	c-def	399	420	agreed	5			399	399	399	399	399
-src/engine/HEAP.C	Near_Alloc_Mark	c-def	40	43	agreed	5			40	40	40	40	40
-src/engine/HEAP.C	Near_Alloc_Release	c-def	47	50	agreed	5			47	47	47	47	47
-src/engine/HEAP.C	Near_Alloc_Reset	c-def	54	61	agreed	5			54	54	54	54	54
-src/engine/HEAP.C	Near_Alloc	c-def	65	74	agreed	5			65	65	65	65	65
-src/engine/HEAP.C	Near_Alloc_Error	c-def	79	86	agreed	5			79	79	79	79	79
+src/engine/HEAP.C	Mark_Block_Near	c-def	40	43	agreed	5			40	40	40	40	40
+src/engine/HEAP.C	Release_Block_Near	c-def	47	50	agreed	5			47	47	47	47	47
+src/engine/HEAP.C	Allocate_First_Block_Near	c-def	54	61	agreed	5			54	54	54	54	54
+src/engine/HEAP.C	Allocate_Next_Block_Near	c-def	65	74	agreed	5			65	65	65	65	65
+src/engine/HEAP.C	Allocation_Error_Near	c-def	79	86	agreed	5			79	79	79	79	79
 src/engine/HEAP.C	Allocate_Space	c-def	92	106	agreed	5			92	92	92	92	92
 src/engine/HEAP.C	Allocate_Space_No_Header	c-def	112	122	agreed	5			112	112	112	112	112
-src/engine/HEAP.C	Heap_Alloc_Raw	c-def	126	136	agreed	5			126	126	126	126	126
+src/engine/HEAP.C	Allocate_Space_No_Header2	c-def	126	136	agreed	5			126	126	126	126	126
 src/engine/HEAP.C	Mark_Block	c-def	141	147	agreed	5			141	141	141	141	141
 src/engine/HEAP.C	Release_Block	c-def	152	158	agreed	5			152	152	152	152	152
 src/engine/HEAP.C	Allocate_First_Block	c-def	165	184	agreed	5			165	165	165	165	165
 src/engine/HEAP.C	Allocate_Next_Block	c-def	190	206	agreed	5			190	190	190	190	190
 src/engine/HEAP.C	Get_Remaining_Block_Space	c-def	210	216	agreed	5			210	210	210	210	210
-src/engine/HEAP.C	Seg_To_Far_Ptr	c-def	220	228	agreed	5			220	220	220	220	220
-src/engine/HEAP.C	Heap_Make_Far_Ptr	c-def	232	242	agreed	5			232	232	232	232	232
-src/engine/HEAP.C	Heap_Free_Raw	c-def	246	250	agreed	5			246	246	246	246	246
+src/engine/HEAP.C	Segment_To_Far_Pointer	c-def	220	228	agreed	5			220	220	220	220	220
+src/engine/HEAP.C	Make_Far_Pointer	c-def	232	242	agreed	5			232	232	232	232	232
+src/engine/HEAP.C	Release_Space	c-def	246	250	agreed	5			246	246	246	246	246
 src/engine/HEAP.C	Allocation_Error	c-def	255	283	agreed	5			255	255	255	255	255
-src/engine/HELPBOX.C	Help_Show_Page	c-def	51	130	agreed	5			51	51	51	51	51
-src/engine/HELPBOX.C	Help_Draw_Box	c-def	138	224	agreed	5			138	138	138	138	138
-src/engine/HELPBOX.C	Help_Nearest_Color	c-def	228	251	agreed	5			228	228	228	228	228
+src/engine/HELPBOX.C	Help_Popup	c-def	51	130	agreed	5			51	51	51	51	51
+src/engine/HELPBOX.C	Draw_Help_Box	c-def	138	224	agreed	5			138	138	138	138	138
+src/engine/HELPBOX.C	Find_Closest_Color	c-def	228	251	agreed	5			228	228	228	228	228
 src/engine/INPUT.ASM	Set_Mouse_List	asm-proc	81		agreed	2			81	-	81	-	-
 src/engine/INPUT.ASM	Check_Mouse_Shape	asm-proc	116		agreed	2			116	-	116	-	-
 src/engine/INPUT.ASM	Get_Pointer_Image_Number	asm-proc	156		agreed	2			156	-	156	-	-
@@ -261,14 +261,14 @@ src/engine/INPUT.ASM	Get_Pointer_Offset	asm-proc	167		agreed	2			167	-	167	-	-
 src/engine/INPUT.ASM	Mouse_Button	asm-proc	180		agreed	2			180	-	180	-	-
 src/engine/INPUT.ASM	Mouse_Wait	asm-proc	205		agreed	2			205	-	205	-	-
 src/engine/INPUT.ASM	Init_Mouse_Driver	asm-proc	233		agreed	2			233	-	233	-	-
-src/engine/INPUT.ASM	Mouse_Enable	asm-proc	280		agreed	2			280	-	280	-	-
+src/engine/INPUT.ASM	Enable_Mouse	asm-proc	280		agreed	2			280	-	280	-	-
 src/engine/INPUT.ASM	Reset_System_Mouse	asm-proc	292		agreed	2			292	-	292	-	-
 src/engine/INPUT.ASM	Mouse_Movement_Handler	asm-proc	325		agreed	2			325	-	325	-	-
 src/engine/INPUT.ASM	Mouse_Button_Handler	asm-proc	357		agreed	2			357	-	357	-	-
 src/engine/INPUT.ASM	User_Mouse_Handler	asm-proc	390		agreed	2			390	-	390	-	-
 src/engine/INPUT.ASM	Save_Mouse_State	asm-proc	499		agreed	2			499	-	499	-	-
 src/engine/INPUT.ASM	Restore_Mouse_State	asm-proc	515		agreed	2			515	-	515	-	-
-src/engine/INPUT.ASM	Mouse_Available	asm-proc	529		agreed	2			529	-	529	-	-
+src/engine/INPUT.ASM	Mouse_Active	asm-proc	529		agreed	2			529	-	529	-	-
 src/engine/INPUT.ASM	Keyboard_Status	asm-proc	547		agreed	2			547	-	547	-	-
 src/engine/INPUT.ASM	Read_Key	asm-proc	572		agreed	2			572	-	572	-	-
 src/engine/INPUT.ASM	Pointer_X	asm-proc	961		agreed	2			961	-	961	-	-
@@ -282,16 +282,16 @@ src/engine/INPUT.ASM	Mouse_Buffer	asm-proc	1049		agreed	2			1049	-	1049	-	-
 src/engine/INPUT.ASM	Mouse_Buffer2	asm-proc	1062		agreed	2			1062	-	1062	-	-
 src/engine/INPUT.ASM	Set_Buffer_2	asm-proc	1075		agreed	2			1075	-	1075	-	-
 src/engine/INPUT.ASM	Check_Mouse_Buffer	asm-proc	1089		agreed	2			1089	-	1089	-	-
-src/engine/INPUT.ASM	Mouse_Save_Under	asm-proc	1116		agreed	2			1116	-	1116	-	-
+src/engine/INPUT.ASM	Save_Mouse_On_Page	asm-proc	1116		agreed	2			1116	-	1116	-	-
 src/engine/INPUT.ASM	Save_Mouse_Off_Page	asm-proc	1202		agreed	2			1202	-	1202	-	-
-src/engine/INPUT.ASM	Mouse_Cursor_Setup	asm-proc	1291		agreed	2			1291	-	1291	-	-
-src/engine/INPUT.ASM	Mouse_Copy_Save_Buffer	asm-proc	1368		agreed	2			1368	-	1368	-	-
-src/engine/INPUT.ASM	Mouse_Restore_Under	asm-proc	1389		agreed	2			1389	-	1389	-	-
+src/engine/INPUT.ASM	Save_Mouse_On_Page2	asm-proc	1291		agreed	2			1291	-	1291	-	-
+src/engine/INPUT.ASM	Copy_Mouse_Off_To_On	asm-proc	1368		agreed	2			1368	-	1368	-	-
+src/engine/INPUT.ASM	Restore_Mouse_On_Page	asm-proc	1389		agreed	2			1389	-	1389	-	-
 src/engine/INPUT.ASM	Restore_Mouse_Off_Page	asm-proc	1449		agreed	2			1449	-	1449	-	-
-src/engine/INPUT.ASM	Mouse_Restore_Under_Alt	asm-proc	1509		agreed	2			1509	-	1509	-	-
-src/engine/INPUT.ASM	Mouse_Draw_Pointer	asm-proc	1562		agreed	2			1562	-	1562	-	-
+src/engine/INPUT.ASM	Restore_Mouse_Back_Page	asm-proc	1509		agreed	2			1509	-	1509	-	-
+src/engine/INPUT.ASM	Draw_Mouse_On_Page	asm-proc	1562		agreed	2			1562	-	1562	-	-
 src/engine/INPUT.ASM	Draw_Mouse_Off_Page	asm-proc	1577		agreed	2			1577	-	1577	-	-
-src/engine/INPUT.ASM	Mouse_Pointer_Blit	asm-proc	1593		agreed	2			1593	-	1593	-	-
+src/engine/INPUT.ASM	Draw_Mouse_On_Page_Buffer	asm-proc	1593		agreed	2			1593	-	1593	-	-
 src/engine/INPUT.ASM	Draw_Mouse_Off_Page_Buffer	asm-proc	1695		agreed	2			1695	-	1695	-	-
 src/engine/LBX.C	Farload	c-def	42	45	agreed	5			42	42	42	42	42
 src/engine/LBX.C	Far_Reload	c-def	49	52	agreed	5			49	49	49	49	49
@@ -299,127 +299,127 @@ src/engine/LBX.C	Far_Reload_Next	c-def	56	59	agreed	5			56	56	56	56	56
 src/engine/LBX.C	Farload_Data	c-def	64	67	agreed	5			64	64	64	64	64
 src/engine/LBX.C	Far_Reload_Data	c-def	71	74	agreed	5			71	71	71	71	71
 src/engine/LBX.C	Far_Reload_Next_Data	c-def	79	83	agreed	5			79	79	79	79	79
-src/engine/LBX.C	LBX_Load_Alt_Header	c-def	87	90	agreed	5			87	87	87	87	87
-src/engine/LBX.C	LBX_Reload_Alt_Header	c-def	94	97	agreed	5			94	94	94	94	94
-src/engine/LBX.C	LBX_Reload_Next_Alt_Header	c-def	101	104	agreed	5			101	101	101	101	101
+src/engine/LBX.C	Farload_Alternate_Header	c-def	87	90	agreed	5			87	87	87	87	87
+src/engine/LBX.C	Far_Reload_Alternate_Header	c-def	94	97	agreed	5			94	94	94	94	94
+src/engine/LBX.C	Far_Reload_Next_Alternate_Header	c-def	101	104	agreed	5			101	101	101	101	101
 src/engine/LBX.C	Farload_Library	c-def	109	206	agreed	5			109	109	109	109	109
 src/engine/LBX.C	Farload_Library_Data	c-def	211	315	agreed	5			211	211	211	211	211
 src/engine/LBX.C	Farload_Data_Static	c-def	320	386	agreed	5			320	320	320	320	320
-src/engine/LBX.C	LBX_Entry_Locate	c-def	391	439	agreed	5			391	391	391	391	391
+src/engine/LBX.C	Open_Farload_Entry	c-def	391	439	agreed	5			391	391	391	391	391
 src/engine/LBX.C	Error_Handler	c-def	446	510	agreed	5			446	446	446	446	446
-src/engine/LBX.C	LBX_Normalize_Name	c-def	514	524	agreed	5			514	514	514	514	514
+src/engine/LBX.C	Strip_File_Extension	c-def	514	524	agreed	5			514	514	514	514	514
 src/engine/LINEPATH.C	Interpolate_Line	c-def	16	48	agreed	5			16	16	16	16	16
 src/engine/LINEPATH.C	Range	c-def	53	70	agreed	5			53	53	53	53	53
 src/engine/LINEPATH.C	Delta_XY_With_Wrap	c-def	75	98	agreed	5			75	75	75	75	75
 src/engine/LINEPATH.C	Path	c-def	104	204	agreed	5			104	104	104	104	104
-src/engine/LINEPATH.C	Map_Line_Path	c-def	210	317	agreed	5			210	210	210	210	210
+src/engine/LINEPATH.C	Path_Wrap	c-def	210	317	agreed	5			210	210	210	210	210
 src/engine/MODEY.ASM	Set_Video_Mode	asm-proc	21		agreed	2			21	-	21	-	-
 src/engine/PALETTE.C	Load_Palette	c-def	39	98	agreed	5			39	39	39	39	39
-src/engine/PALETTE.C	Remap_Build_All	c-def	103	114	agreed	5			103	103	103	103	103
+src/engine/PALETTE.C	Update_Glass_Remap_Colors	c-def	103	114	agreed	5			103	103	103	103	103
 src/engine/PALETTE.C	Set_Palette_Changes	c-def	119	125	agreed	5			119	119	119	119	119
 src/engine/PALETTE.C	Clear_Palette_Changes	c-def	129	135	agreed	5			129	129	129	129	129
-src/engine/PALETTE.C	Palette_Clear_Range	c-def	140	161	agreed	5			140	140	140	140	140
+src/engine/PALETTE.C	Clear_Palette_Colors	c-def	140	161	agreed	5			140	140	140	140	140
 src/engine/PALETTE.C	Save_Palette	c-def	165	168	agreed	5			165	165	165	165	165
 src/engine/PALETTE.C	Restore_Palette	c-def	172	176	agreed	5			172	172	172	172	172
-src/engine/PALETTE.C	Palette_Set_Range	c-def	180	188	agreed	5			180	180	180	180	180
-src/engine/PALUPLD.ASM	Palette_Upload	asm-proc	51		agreed	2			51	-	51	-	-
-src/engine/PALUPLD.ASM	Cycle_Palette	asm-proc	110		agreed	2			110	-	110	-	-
+src/engine/PALETTE.C	Set_Palette_Colors	c-def	180	188	agreed	5			180	180	180	180	180
+src/engine/PALUPLD.ASM	Refresh_Palette	asm-proc	51		agreed	2			51	-	51	-	-
+src/engine/PALUPLD.ASM	Darken_Palette	asm-proc	110		agreed	2			110	-	110	-	-
 src/engine/PALUPLD.ASM	Tint_Palette	asm-proc	236		agreed	2			236	-	236	-	-
-src/engine/PALUPLD.ASM	Palette_Rotate_Upload	asm-proc	387		agreed	2			387	-	387	-	-
-src/engine/PALUPLD.ASM	Palette_Rotate	asm-proc	484		agreed	2			484	-	484	-	-
-src/engine/PALUPLD.ASM	Remap_Build_Table	asm-proc	561		agreed	2			561	-	561	-	-
+src/engine/PALUPLD.ASM	Cycle_Palette	asm-proc	387		agreed	2			387	-	387	-	-
+src/engine/PALUPLD.ASM	Dual_Cycle_Palette	asm-proc	484		agreed	2			484	-	484	-	-
+src/engine/PALUPLD.ASM	Update_Glass_Remap_Color_Range	asm-proc	561		agreed	2			561	-	561	-	-
 src/engine/PALUPLD.ASM	Set_Animation_Palette	asm-proc	783		agreed	2			783	-	783	-	-
 src/engine/PARAGRPH.C	Print_Paragraph	c-def	49	77	agreed	5			49	49	49	49	49
-src/engine/PARAGRPH.C	Paragraph_Print_Clipped	c-def	82	103	agreed	5			82	82	82	82	82
-src/engine/PARAGRPH.C	Paragraph_Add_Hotkey_Regions	c-def	112	214	agreed	5			112	112	112	112	112
-src/engine/PARAGRPH.C	Paragraph_Layout_Lines	c-def	221	343	agreed	5			221	221	221	221	221
+src/engine/PARAGRPH.C	Clipped_Print_Paragraph	c-def	82	103	agreed	5			82	82	82	82	82
+src/engine/PARAGRPH.C	Add_Paragraph_Fields	c-def	112	214	agreed	5			112	112	112	112	112
+src/engine/PARAGRPH.C	Mark_Paragraph	c-def	221	343	agreed	5			221	221	221	221	221
 src/engine/PARAGRPH.C	Get_Paragraph_Max_Height	c-def	348	358	agreed	5			348	348	348	348	348
 src/engine/PARAGRPH.C	Get_Paragraph_Max_Width	c-def	363	406	agreed	5			363	363	363	363	363
 src/engine/PARAGRPH.C	Reset_Paragraph_Exclusions	c-def	411	414	agreed	5			411	411	411	411	411
 src/engine/PARAGRPH.C	Set_Paragraph_Exclusion_Area	c-def	419	428	agreed	5			419	419	419	419	419
-src/engine/PARAGRPH.C	Paragraph_Exclude_Pic	c-def	432	446	agreed	5			432	432	432	432	432
+src/engine/PARAGRPH.C	Set_Paragraph_Exclusion_Picture	c-def	432	446	agreed	5			432	432	432	432	432
 src/engine/PARAGRPH.C	Remove_Paragraph_Marks	c-def	450	457	agreed	5			450	450	450	450	450
 src/engine/PARAGRPH.C	Get_Font_Height	c-def	462	468	agreed	5			462	462	462	462	462
-src/engine/PARAGRPH.C	Font_Max_Width	c-def	472	486	agreed	5			472	472	472	472	472
+src/engine/PARAGRPH.C	Get_Font_Max_Width	c-def	472	486	agreed	5			472	472	472	472	472
 src/engine/PARAGRPH.C	Print_Paragraph_To_Bitmap	c-def	492	522	agreed	5			492	492	492	492	492
 src/engine/PIC.C	Copy_Bitmap_To_Bitmap	c-def	39	45	agreed	5			39	39	39	39	39
-src/engine/PIC.C	Pic_Create_Blank	c-def	50	70	agreed	5			50	50	50	50	50
-src/engine/PIC.C	Pic_Create	c-def	74	94	agreed	5			74	74	74	74	74
-src/engine/PIC.C	Pic_Add_Rect	c-def	98	146	agreed	5			98	98	98	98	98
-src/engine/PIC.C	Pic_Replace_Color_Rect	c-def	150	205	agreed	5			150	150	150	150	150
+src/engine/PIC.C	Create_Blank_Bitmap	c-def	50	70	agreed	5			50	50	50	50	50
+src/engine/PIC.C	Create_Filled_Bitmap	c-def	74	94	agreed	5			74	74	74	74	74
+src/engine/PIC.C	Shift_Bitmap_Block_Colors	c-def	98	146	agreed	5			98	98	98	98	98
+src/engine/PIC.C	Replace_Bitmap_Block_Color	c-def	150	205	agreed	5			150	150	150	150	150
 src/engine/PIC.C	Replace_Color_All	c-def	209	243	agreed	5			209	209	209	209	209
 src/engine/PIC.C	Draw_Palette	c-def	247	254	agreed	5			247	247	247	247	247
 src/engine/PIC.C	Draw	c-def	259	314	agreed	5			259	259	259	259	259
-src/engine/PIC.C	Draw_Pic_Clipped	c-def	318	405	agreed	5			318	318	318	318	318
+src/engine/PIC.C	Clipped_Draw	c-def	318	405	agreed	5			318	318	318	318	318
 src/engine/PIC.C	Draw_Picture_To_Bitmap	c-def	411	505	agreed	5			411	411	411	411	411
 src/engine/PIC.C	Set_Animation_Frame	c-def	510	523	agreed	5			510	510	510	510	510
 src/engine/PIC.C	Reset_Animation_Frame	c-def	528	531	agreed	5			528	528	528	528	528
-src/engine/PIC.C	Pic_Get_Frame	c-def	535	538	agreed	5			535	535	535	535	535
-src/engine/PIC.C	Pic_Frame_Count	c-def	542	545	agreed	5			542	542	542	542	542
-src/engine/PIC.C	Pic_Width	c-def	549	552	agreed	5			549	549	549	549	549
-src/engine/PIC.C	Pic_Height	c-def	556	559	agreed	5			556	556	556	556	556
+src/engine/PIC.C	Get_Animation_Frame	c-def	535	538	agreed	5			535	535	535	535	535
+src/engine/PIC.C	Get_Animation_Total_Frames	c-def	542	545	agreed	5			542	542	542	542	542
+src/engine/PIC.C	Get_Picture_Width	c-def	549	552	agreed	5			549	549	549	549	549
+src/engine/PIC.C	Get_Picture_Height	c-def	556	559	agreed	5			556	556	556	556	556
 src/engine/PIC.C	Draw_Bitmap_Rotated	c-def	563	578	agreed	5			563	563	563	563	563
 src/engine/PIC.C	Draw_Bitmap_Animation_Block	c-def	587	1010	agreed	5			587	587	587	587	587
-src/engine/PIC.C	Pic_Draw_Along_Line	c-def	1014	1050	agreed	5			1014	1014	1014	1014	1014
+src/engine/PIC.C	Draw_Bitmap_Line	c-def	1014	1050	agreed	5			1014	1014	1014	1014	1014
 src/engine/PIC.C	Get_Rotated_Pixels	c-def	1055	1082	agreed	5			1055	1055	1055	1055	1055
-src/engine/PIC.C	Draw_Bitmap	c-def	1086	1089	agreed	5			1086	1086	1086	1086	1086
-src/engine/PIC.C	Draw_Bitmap_Clipped	c-def	1093	1143	agreed	5			1093	1093	1093	1093	1093
-src/engine/PIC.C	Pic_Draw_Into_Pic	c-def	1148	1202	agreed	5			1148	1148	1148	1148	1148
-src/engine/PIC.C	Pic_Cut_To_Mask	c-def	1207	1261	agreed	5			1207	1207	1207	1207	1207
-src/engine/PIC.C	Pic_Keep_Rect	c-def	1268	1300	agreed	5			1268	1268	1268	1268	1268
-src/engine/PIC.C	Pic_Recolor_By_Brightness_All	c-def	1304	1307	agreed	5			1304	1304	1304	1304	1304
-src/engine/PIC.C	Pic_Recolor_By_Brightness_Range	c-def	1311	1318	agreed	5			1311	1311	1311	1311	1311
-src/engine/PIC.C	Pic_Recolor_By_Brightness	c-def	1323	1362	agreed	5			1323	1323	1323	1323	1323
+src/engine/PIC.C	Draw_Bitmap_Sprite	c-def	1086	1089	agreed	5			1086	1086	1086	1086	1086
+src/engine/PIC.C	Clipped_Draw_Bitmap_Sprite	c-def	1093	1143	agreed	5			1093	1093	1093	1093	1093
+src/engine/PIC.C	Draw_Bitmap_To_Bitmap	c-def	1148	1202	agreed	5			1148	1148	1148	1148	1148
+src/engine/PIC.C	Mask_Out_Bitmap_With_Bitmap	c-def	1207	1261	agreed	5			1207	1207	1207	1207	1207
+src/engine/PIC.C	Clip_Bitmap	c-def	1268	1300	agreed	5			1268	1268	1268	1268	1268
+src/engine/PIC.C	Gradient_Scale_Bitmap_All	c-def	1304	1307	agreed	5			1304	1304	1304	1304	1304
+src/engine/PIC.C	Gradient_Scale_Bitmap_Range	c-def	1311	1318	agreed	5			1311	1311	1311	1311	1311
+src/engine/PIC.C	Gradient_Scale_Bitmap	c-def	1323	1362	agreed	5			1323	1323	1323	1323	1323
 src/engine/PIC.C	Scale_Bitmap	c-def	1368	1395	agreed	5			1368	1368	1368	1368	1368
 src/engine/PIC.C	Open_File_Animation	c-def	1400	1408	agreed	5			1400	1400	1400	1400	1400
-src/engine/PIC.C	Anim_EMS_Next_Frame	c-def	1413	1440	agreed	5			1413	1413	1413	1413	1413
-src/engine/PIC.C	Anim_EMS_Read_Frame	c-def	1447	1488	agreed	5			1447	1447	1447	1447	1447
+src/engine/PIC.C	Draw_File_Animation	c-def	1413	1440	agreed	5			1413	1413	1413	1413	1413
+src/engine/PIC.C	Load_File_Animation_Frame	c-def	1447	1488	agreed	5			1447	1447	1447	1447	1447
 src/engine/PIC.C	Get_File_Animation_Frame	c-def	1493	1496	agreed	5			1493	1493	1493	1493	1493
 src/engine/PIC.C	Set_File_Animation_Frame	c-def	1500	1503	agreed	5			1500	1500	1500	1500	1500
 src/engine/PIC.C	Get_Full_Store_Flag	c-def	1508	1524	agreed	5			1508	1508	1508	1508	1508
-src/engine/PIC.C	Pic_Set_Remap_Flag	c-def	1528	1531	agreed	5			1528	1528	1528	1528	1528
+src/engine/PIC.C	Set_Picture_Glassed	c-def	1528	1531	agreed	5			1528	1528	1528	1528	1528
 src/engine/PICCLIP.ASM	Clipped_Draw_Animated_Sprite	asm-proc	33		agreed	2			33	-	33	-	-
 src/engine/PICCLIP.ASM	Remap_Clipped_Draw_Animated_Sprite	asm-proc	328		agreed	2			328	-	328	-	-
 src/engine/PICDEC.ASM	Create_Multi_Frame_Blank_Bitmap	asm-proc	35		agreed	2			35	-	35	-	-
 src/engine/PICDEC.ASM	Add_Picture_To_Bitmap	asm-proc	73		agreed	2			73	-	73	-	-
-src/engine/PICDEC.ASM	Pic_Decode_Frame_EMS	asm-proc	160		agreed	2			160	-	160	-	-
-src/engine/PICDEC.ASM	Pic_EMS_Next_Pages	asm-proc	313		agreed	2			313	-	313	-	-
-src/engine/PICDEC.ASM	Pic_Blit_Planar	asm-proc	341		agreed	2			341	-	341	-	-
-src/engine/PICDEC.ASM	Pic_Blit_Planar_Inner	asm-proc	426		agreed	2			426	-	426	-	-
+src/engine/PICDEC.ASM	Add_EMM_Picture_To_Bitmap	asm-proc	160		agreed	2			160	-	160	-	-
+src/engine/PICDEC.ASM	Map_Next_EMM_Frame_2	asm-proc	313		agreed	2			313	-	313	-	-
+src/engine/PICDEC.ASM	Draw_Bitmap_Sprite_ASM	asm-proc	341		agreed	2			341	-	341	-	-
+src/engine/PICDEC.ASM	Draw_Glassed_Bitmap_Sprite_ASM	asm-proc	426		agreed	2			426	-	426	-	-
 src/engine/PICDEC.ASM	Mask_Bitmap_Pixels	asm-proc	531		agreed	2			531	-	531	-	-
 src/engine/PICDEC.ASM	Flip_Bitmap	asm-proc	565		agreed	2			565	-	565	-	-
 src/engine/PICDEC.ASM	Replace_Color	asm-proc	599		agreed	2			599	-	599	-	-
-src/engine/PICDEC.ASM	Pic_Brightness_Table	asm-proc	627		agreed	2			627	-	627	-	-
+src/engine/PICDEC.ASM	Get_Bitmap_Color_Values	asm-proc	627		agreed	2			627	-	627	-	-
 src/engine/PICDEC.ASM	Mask_Bitmap_Pixels_Inverse	asm-proc	685		agreed	2			685	-	685	-	-
-src/engine/PICDEC.ASM	Pic_Mem_Clear_Far	asm-proc	718		agreed	2			718	-	718	-	-
+src/engine/PICDEC.ASM	Clear_Memory2	asm-proc	718		agreed	2			718	-	718	-	-
 src/engine/PICDEC.ASM	Reduce_Bitmap	asm-proc	735		agreed	2			735	-	735	-	-
 src/engine/PICDEC.ASM	Enlarge_Bitmap	asm-proc	797		agreed	2			797	-	797	-	-
-src/engine/PICDEC.ASM	Pic_Dissolve	asm-proc	888		agreed	2			888	-	888	-	-
-src/engine/PICEMS.ASM	Pic_Draw_Clipped_EMS	asm-proc	33		agreed	2			33	-	33	-	-
-src/engine/PICEMS.ASM	Pic_Clipped_EMS_Map	asm-proc	410		agreed	2			410	-	410	-	-
+src/engine/PICDEC.ASM	Vanish_Bitmap	asm-proc	888		agreed	2			888	-	888	-	-
+src/engine/PICEMS.ASM	Clipped_Draw_EMM_Animated_Sprite	asm-proc	33		agreed	2			33	-	33	-	-
+src/engine/PICEMS.ASM	Clipped_Map_Next_EMM_Frame	asm-proc	410		agreed	2			410	-	410	-	-
 src/engine/PICEMS.ASM	Clipped_Draw_Glassed_EMM_Animated_Sprite	asm-proc	433		agreed	2			433	-	433	-	-
 src/engine/PICRLE.ASM	Draw_No_Glassed_Animated_Sprite	asm-proc	26		agreed	2			26	-	26	-	-
 src/engine/PICRLE.ASM	Draw_Glassed_Animated_Sprite	asm-proc	167		agreed	2			167	-	167	-	-
-src/engine/PICRLE.ASM	Pic_Draw_EMS_Frame	asm-proc	422		agreed	2			422	-	422	-	-
-src/engine/PICRLE.ASM	Pic_EMS_Map_Next	asm-proc	649		agreed	2			649	-	649	-	-
-src/engine/PICRLE.ASM	Pic_Draw_EMS_Frame_Remap	asm-proc	671		agreed	2			671	-	671	-	-
+src/engine/PICRLE.ASM	Draw_EMM_Animated_Sprite_2	asm-proc	422		agreed	2			422	-	422	-	-
+src/engine/PICRLE.ASM	Map_File_Animation_Frame_ASM	asm-proc	649		agreed	2			649	-	649	-	-
+src/engine/PICRLE.ASM	Draw_Glassed_File_Animation_Frame_ASM	asm-proc	671		agreed	2			671	-	671	-	-
 src/engine/SCRDUMP.C	F11_Key	c-def	33	38	agreed	5			33	33	33	33	33
 src/engine/SCRDUMP.C	Screen_Flic_Capture	c-def	44	134	agreed	5			44	44	44	44	44
-src/engine/SCRDUMP.C	VGA_Read_DAC_Block	c-def	138	153	agreed	5			138	138	138	138	138
-src/engine/SCRDUMP.C	VGA_Copy_Row	c-def	157	210	agreed	5			157	157	157	157	157
+src/engine/SCRDUMP.C	Get_Palette_Block	c-def	138	153	agreed	5			138	138	138	138	138
+src/engine/SCRDUMP.C	Get_Screen_Row	c-def	157	210	agreed	5			157	157	157	157	157
 src/engine/SCRDUMP.C	Release_Version	c-def	215	218	agreed	5			215	215	215	215	215
-src/engine/SOUND.C	Timbre_Load	c-def	101	116	agreed	5			101	101	101	101	101
+src/engine/SOUND.C	load_global_timbre	c-def	101	116	agreed	5			101	101	101	101	101
 src/engine/SOUND.C	Audio_Init	c-def	125	351	agreed	5			125	125	125	125	125
 src/engine/SOUND.C	Play_Sound	c-def	358	443	agreed	5			358	358	358	358	358
 src/engine/SOUND.C	Set_Music_Volume	c-def	447	461	agreed	5			447	447	447	447	447
 src/engine/SOUND.C	Get_Music_Volume	c-def	465	476	agreed	5			465	465	465	465	465
 src/engine/SOUND.C	Stop_All_Sounds	c-def	480	493	agreed	5			480	480	480	480	480
-src/engine/SOUND.C	Music_Sequence_Status	c-def	497	505	agreed	5			497	497	497	497	497
-src/engine/SOUND.C	Music_Release_Sequence	c-def	510	529	agreed	5			510	510	510	510	510
+src/engine/SOUND.C	Is_Music_Playing	c-def	497	505	agreed	5			497	497	497	497	497
+src/engine/SOUND.C	Stop_Music	c-def	510	529	agreed	5			510	510	510	510	510
 src/engine/SOUND.C	Audio_Uninit	c-def	533	540	agreed	5			533	533	533	533	533
-src/engine/SOUND.C	Sound_Set_Mode	c-def	544	571	agreed	5			544	544	544	544	544
-src/engine/SOUND.C	Sound_Parse_Blaster	c-def	576	620	agreed	5			576	576	576	576	576
-src/engine/SOUND.C	Sound_Fatal_Error	c-def	626	699	agreed	5			626	626	626	626	626
+src/engine/SOUND.C	Set_Sound_Mode	c-def	544	571	agreed	5			544	544	544	544	544
+src/engine/SOUND.C	AIL_board_ID	c-def	576	620	agreed	5			576	576	576	576	576
+src/engine/SOUND.C	Audio_Error	c-def	626	699	agreed	5			626	626	626	626	626
 src/engine/TEXT.C	Set_Font_Style_Shadow_Down	c-def	53	57	agreed	5			53	53	53	53	53
 src/engine/TEXT.C	Set_Font_Style_Shadow_Up	c-def	62	66	agreed	5			62	62	62	62	62
 src/engine/TEXT.C	Set_Font_Style_Shadow_Heavy	c-def	71	75	agreed	5			71	71	71	71	71
@@ -428,27 +428,27 @@ src/engine/TEXT.C	Set_Font_Style_Outline_Heavy	c-def	89	93	agreed	5			89	89	89	8
 src/engine/TEXT.C	Set_Outline_Color	c-def	98	101	agreed	5			98	98	98	98	98
 src/engine/TEXT.C	Set_Font_LF	c-def	106	109	agreed	5			106	106	106	106	106
 src/engine/TEXT.C	Set_Font_Spacing_Width	c-def	114	117	agreed	5			114	114	114	114	114
-src/engine/TEXT.C	Set_Text_Char_Gap	c-def	121	124	agreed	5			121	121	121	121	121
-src/engine/TEXT.C	Font_Set_Shade_Table	c-def	128	134	majority	4	rx_line		128		128	128	128
-src/engine/TEXT.C	Font_Select_Palette	c-def	138	147	majority	4	rx_line		138		138	138	138
-src/engine/TEXT.C	Print_Far_Text	c-def	154	158	agreed	5			154	154	154	154	154
-src/engine/TEXT.C	Print_Far_Text_Centered	c-def	162	166	agreed	5			162	162	162	162	162
-src/engine/TEXT.C	Print_Far_Text_Right	c-def	170	174	agreed	5			170	170	170	170	170
-src/engine/TEXT.C	Print_Far_Text_Clipped	c-def	178	182	agreed	5			178	178	178	178	178
-src/engine/TEXT.C	Print_Far_Text_Clipped_Centered	c-def	186	190	agreed	5			186	186	186	186	186
-src/engine/TEXT.C	Print_Far_Text_Clipped_Right	c-def	194	198	agreed	5			194	194	194	194	194
+src/engine/TEXT.C	Set_Font_Spacing	c-def	121	124	agreed	5			121	121	121	121	121
+src/engine/TEXT.C	Set_Font_Highlight_Colors	c-def	128	134	agreed	5			128	128	128	128	128
+src/engine/TEXT.C	Set_Font_Style_Colors	c-def	138	147	agreed	5			138	138	138	138	138
+src/engine/TEXT.C	Print_Far	c-def	154	158	agreed	5			154	154	154	154	154
+src/engine/TEXT.C	Print_Centered_Far	c-def	162	166	agreed	5			162	162	162	162	162
+src/engine/TEXT.C	Print_Right_Far	c-def	170	174	agreed	5			170	170	170	170	170
+src/engine/TEXT.C	Clipped_Print_Far	c-def	178	182	agreed	5			178	178	178	178	178
+src/engine/TEXT.C	Clipped_Print_Centered_Far	c-def	186	190	agreed	5			186	186	186	186	186
+src/engine/TEXT.C	Clipped_Print_Right_Far	c-def	194	198	agreed	5			194	194	194	194	194
 src/engine/TEXT.C	Print_Integer	c-def	203	211	agreed	5			203	203	203	203	203
 src/engine/TEXT.C	Print_Long	c-def	215	223	agreed	5			215	215	215	215	215
 src/engine/TEXT.C	Print_Right	c-def	228	236	agreed	5			228	228	228	228	228
 src/engine/TEXT.C	Print_Centered	c-def	241	249	agreed	5			241	241	241	241	241
 src/engine/TEXT.C	Print_Integer_Right	c-def	254	262	agreed	5			254	254	254	254	254
 src/engine/TEXT.C	Print_Long_Right	c-def	266	274	agreed	5			266	266	266	266	266
-src/engine/TEXT.C	Print_Number_Clipped	c-def	278	286	agreed	5			278	278	278	278	278
-src/engine/TEXT.C	Print_Long_Clipped	c-def	290	298	agreed	5			290	290	290	290	290
-src/engine/TEXT.C	Print_Text_Clipped_Right	c-def	302	310	agreed	5			302	302	302	302	302
-src/engine/TEXT.C	Print_Text_Clipped_Centered	c-def	314	322	agreed	5			314	314	314	314	314
-src/engine/TEXT.C	Print_Number_Clipped_Right	c-def	326	334	agreed	5			326	326	326	326	326
-src/engine/TEXT.C	Print_Long_Clipped_Right	c-def	338	346	agreed	5			338	338	338	338	338
+src/engine/TEXT.C	Clipped_Print_Integer	c-def	278	286	agreed	5			278	278	278	278	278
+src/engine/TEXT.C	Clipped_Print_Long	c-def	290	298	agreed	5			290	290	290	290	290
+src/engine/TEXT.C	Clipped_Print_Right	c-def	302	310	agreed	5			302	302	302	302	302
+src/engine/TEXT.C	Clipped_Print_Centered	c-def	314	322	agreed	5			314	314	314	314	314
+src/engine/TEXT.C	Clipped_Print_Integer_Right	c-def	326	334	agreed	5			326	326	326	326	326
+src/engine/TEXT.C	Clipped_Print_Long_Right	c-def	338	346	agreed	5			338	338	338	338	338
 src/engine/TEXT.C	Print_Full	c-def	351	356	agreed	5			351	351	351	351	351
 src/engine/TEXT.C	Print	c-def	362	365	agreed	5			362	362	362	362	362
 src/engine/TEXT.C	Print_Display	c-def	371	406	agreed	5			371	371	371	371	371
@@ -456,21 +456,21 @@ src/engine/TEXT.C	Print_String	c-def	412	486	agreed	5			412	412	412	412	412
 src/engine/TEXT.C	Set_Normal_Colors_On	c-def	491	494	agreed	5			491	491	491	491	491
 src/engine/TEXT.C	Set_Highlight_Colors_On	c-def	499	502	agreed	5			499	499	499	499	499
 src/engine/TEXT.C	Set_Special_Colors_On	c-def	507	510	agreed	5			507	507	507	507	507
-src/engine/TEXT.C	Font_Use_Color_Set	c-def	514	523	agreed	5			514	514	514	514	514
-src/engine/TEXT.C	Debug_Print_Labeled_Number	c-def	528	540	agreed	5			528	528	528	528	528
-src/engine/TEXT.C	Debug_Print	c-def	544	547	agreed	5			544	544	544	544	544
-src/engine/TEXT.C	Debug_Print_Number	c-def	551	557	agreed	5			551	551	551	551	551
+src/engine/TEXT.C	Set_Colors_On	c-def	514	523	agreed	5			514	514	514	514	514
+src/engine/TEXT.C	PSTRM	c-def	528	540	agreed	5			528	528	528	528	528
+src/engine/TEXT.C	PSTRS	c-def	544	547	agreed	5			544	544	544	544	544
+src/engine/TEXT.C	PSTR	c-def	551	557	agreed	5			551	551	551	551	551
 src/engine/TEXT.C	PSTRL	c-def	561	567	agreed	5			561	561	561	561	561
 src/engine/TEXT.C	PSTRU	c-def	572	580	agreed	5			572	572	572	572	572
 src/engine/TEXT.C	Disp_PSTR	c-def	586	616	agreed	5			586	586	586	586	586
-src/engine/TEXT.C	Print_Text_Clipped	c-def	620	655	agreed	5			620	620	620	620	620
+src/engine/TEXT.C	Clipped_Print	c-def	620	655	agreed	5			620	620	620	620	620
 src/engine/TEXT.C	Clipped_Print_String	c-def	660	711	agreed	5			660	660	660	660	660
-src/engine/TEXT.C	Print_Char_Clipped	c-def	715	767	agreed	5			715	715	715	715	715
+src/engine/TEXT.C	Print_Clipped_Character	c-def	715	767	agreed	5			715	715	715	715	715
 src/engine/TEXT.C	Get_Current_Font_Style	c-def	772	778	agreed	5			772	772	772	772	772
 src/engine/TEXT.C	Get_Current_Font_Color	c-def	782	788	agreed	5			782	782	782	782	782
 src/engine/TEXT.C	Get_Current_Highlight_Color	c-def	792	798	agreed	5			792	792	792	792	792
 src/engine/TEXT.C	Get_Current_Special_Color	c-def	802	808	agreed	5			802	802	802	802	802
-src/engine/TEXT.C	Text_Buffer_Load_Far	c-def	812	815	agreed	5			812	812	812	812	812
+src/engine/TEXT.C	Copy_Far_String	c-def	812	815	agreed	5			812	812	812	812	812
 src/engine/TEXT.C	Get_Font_Vertical_Spacing	c-def	820	826	agreed	5			820	820	820	820	820
 src/engine/TEXT.C	Trim	c-def	833	849	agreed	5			833	833	833	833	833
 src/engine/TEXT.C	Print_To_Bitmap	c-def	854	857	agreed	5			854	854	854	854	854
@@ -480,711 +480,711 @@ src/engine/TEXT.C	Print_Right_To_Bitmap	c-def	981	989	agreed	5			981	981	981	981
 src/engine/TEXT.C	Print_Centered_To_Bitmap	c-def	994	1002	agreed	5			994	994	994	994	994
 src/engine/TEXT.C	Print_Full_To_Bitmap	c-def	1007	1012	agreed	5			1007	1007	1007	1007	1007
 src/engine/TIMER.ASM	Mark_Time	asm-proc	20		agreed	2			20	-	20	-	-
-src/engine/TIMER.ASM	Timer_Elapsed	asm-proc	33		agreed	2			33	-	33	-	-
+src/engine/TIMER.ASM	Time_Passed	asm-proc	33		agreed	2			33	-	33	-	-
 src/engine/TIMER.ASM	Release_Time	asm-proc	50		agreed	2			50	-	50	-	-
-src/engine/TIMER.ASM	Wait_Ticks_Or_Input	asm-proc	93		agreed	2			93	-	93	-	-
-src/engine/TIMER.ASM	Wait_Vertical_Retrace	asm-proc	130		agreed	2			130	-	130	-	-
-src/engine/TRANSIT.C	Transition_Wipe_Left	c-def	27	34	agreed	5			27	27	27	27	27
-src/engine/TRANSIT.C	Transition_Blinds	c-def	39	48	agreed	5			39	39	39	39	39
-src/engine/TRANSIT.C	Transition_Blocks	c-def	52	63	agreed	5			52	52	52	52	52
-src/engine/TRANSIT.C	Transition_Block_Step	c-def	67	82	agreed	5			67	67	67	67	67
-src/engine/TRANSIT.C	Transition_Interlace_Push	c-def	86	96	agreed	5			86	86	86	86	86
-src/engine/TRANSIT.C	Transition_Interlace_Band_Push	c-def	100	125	agreed	5			100	100	100	100	100
-src/engine/TRANSIT.C	Transition_Push_Left	c-def	129	137	agreed	5			129	129	129	129	129
-src/engine/TRANSIT.C	Transition_Push_Right	c-def	141	149	agreed	5			141	141	141	141	141
+src/engine/TIMER.ASM	Timed_Wait_For_Input	asm-proc	93		agreed	2			93	-	93	-	-
+src/engine/TIMER.ASM	Wait_For_Vsync	asm-proc	130		agreed	2			130	-	130	-	-
+src/engine/TRANSIT.C	Shake_Screen	c-def	27	34	agreed	5			27	27	27	27	27
+src/engine/TRANSIT.C	Blinds_Fade	c-def	39	48	agreed	5			39	39	39	39	39
+src/engine/TRANSIT.C	Blocks_Fade	c-def	52	63	agreed	5			52	52	52	52	52
+src/engine/TRANSIT.C	Blocks_Fade_Step	c-def	67	82	agreed	5			67	67	67	67	67
+src/engine/TRANSIT.C	Interlaced_Fade	c-def	86	96	agreed	5			86	86	86	86	86
+src/engine/TRANSIT.C	Band_Fade	c-def	100	125	agreed	5			100	100	100	100	100
+src/engine/TRANSIT.C	Push_Left_Fade	c-def	129	137	agreed	5			129	129	129	129	129
+src/engine/TRANSIT.C	Push_Right_Fade	c-def	141	149	agreed	5			141	141	141	141	141
 src/engine/TRIG.ASM	Get_Angle	asm-proc	50		agreed	2			50	-	50	-	-
-src/engine/TRIG.ASM	Atan_Deg_Core	asm-proc	88		agreed	2			88	-	88	-	-
+src/engine/TRIG.ASM	Atan	asm-proc	88		agreed	2			88	-	88	-	-
 src/engine/TRIG.ASM	Cos	asm-proc	176		agreed	2			176	-	176	-	-
 src/engine/TRIG.ASM	Sin	asm-proc	240		agreed	2			240	-	240	-	-
 src/engine/TRIG.ASM	Texture_Map_Block	asm-proc	322		agreed	2			322	-	322	-	-
-src/engine/TRIG.ASM	Pic_Warp_Span2	asm-proc	466		agreed	2			466	-	466	-	-
+src/engine/TRIG.ASM	Texture_Map_Glassed_Block	asm-proc	466		agreed	2			466	-	466	-	-
 src/engine/UI.C	Interpret_Mouse_Input	c-def	95	383	agreed	5			95	95	95	95	95
 src/engine/UI.C	Disable_Cancel	c-def	388	391	agreed	5			388	388	388	388	388
 src/engine/UI.C	Enable_Cancel	c-def	395	398	agreed	5			395	395	395	395	395
 src/engine/UI.C	Disable_Mouse_Wait	c-def	403	406	agreed	5			403	403	403	403	403
 src/engine/UI.C	Enable_Mouse_Wait	c-def	411	414	agreed	5			411	411	411	411	411
-src/engine/UI.C	UI_Get_Pressed_Control	c-def	418	421	agreed	5			418	418	418	418	418
+src/engine/UI.C	Get_Pressed_Field	c-def	418	421	agreed	5			418	418	418	418	418
 src/engine/UI.C	Auto_Input	c-def	429	562	agreed	5			429	429	429	429	429
-src/engine/UI.C	UI_Handle_Nav_Key	c-def	569	690	agreed	5			569	569	569	569	569
-src/engine/UI.C	UI_Find_Control_In_Direction	c-def	698	963	agreed	5			698	698	698	698	698
-src/engine/UI.C	UI_Warp_Mouse_To_Control	c-def	967	988	agreed	5			967	967	967	967	967
+src/engine/UI.C	Interpret_Keyboard_Input	c-def	569	690	agreed	5			569	569	569	569	569
+src/engine/UI.C	Find_Field_In_Direction	c-def	698	963	agreed	5			698	698	698	698	698
+src/engine/UI.C	Move_Pointer_To_Field	c-def	967	988	agreed	5			967	967	967	967	967
 src/engine/UI.C	Scan_Field	c-def	993	1021	agreed	5			993	993	993	993	993
 src/engine/UI.C	Scan_Input	c-def	1027	1047	agreed	5			1027	1027	1027	1027	1027
 src/engine/UI.C	Read_Character	c-def	1052	1057	agreed	5			1052	1052	1052	1052	1052
 src/engine/UI.C	Reset_Wait_For_Input	c-def	1063	1072	agreed	5			1063	1063	1063	1063	1063
 src/engine/UI.C	Wait_For_Input	c-def	1079	1117	agreed	5			1079	1079	1079	1079	1079
-src/engine/UI.C	UI_Nav_Move	c-def	1122	1218	agreed	5			1122	1122	1122	1122	1122
+src/engine/UI.C	Move_Field_Cursor	c-def	1122	1218	agreed	5			1122	1122	1122	1122	1122
 src/engine/UI.C	Input_String	c-def	1227	1385	agreed	5			1227	1227	1227	1227	1227
 src/engine/UI.C	Get_Input_String	c-def	1393	1555	agreed	5			1393	1393	1393	1393	1393
 src/engine/UI.C	Display_Input_Field	c-def	1563	1617	agreed	5			1563	1563	1563	1563	1563
 src/engine/UI.C	Add_Input_Field	c-def	1623	1646	agreed	5			1623	1623	1623	1623	1623
-src/engine/UI.C	UI_Control_Shrink_Bottom	c-def	1650	1653	agreed	5			1650	1650	1650	1650	1650
+src/engine/UI.C	Shrink_Field_Bottom	c-def	1650	1653	agreed	5			1650	1650	1650	1650	1650
 src/engine/UI.C	Add_String_List_Field	c-def	1659	1685	agreed	5			1659	1659	1659	1659	1659
 src/engine/UI.C	Add_Multi_Hot_Key_Field	c-def	1690	1712	agreed	5			1690	1690	1690	1690	1690
-src/engine/UI.C	UI_Add_Picture	c-def	1716	1730	agreed	5			1716	1716	1716	1716	1716
-src/engine/UI.C	UI_Add_Picture_Clipped	c-def	1734	1769	agreed	5			1734	1734	1734	1734	1734
+src/engine/UI.C	Add_Picture_Field	c-def	1716	1730	agreed	5			1716	1716	1716	1716	1716
+src/engine/UI.C	Add_Clipped_Picture_Field	c-def	1734	1769	agreed	5			1734	1734	1734	1734	1734
 src/engine/UI.C	Set_Button_Down_Offsets	c-def	1774	1778	agreed	5			1774	1774	1774	1774	1774
 src/engine/UI.C	Add_Button_Info	c-def	1783	1798	agreed	5			1783	1783	1783	1783	1783
 src/engine/UI.C	Add_Button_Field	c-def	1803	1809	agreed	5			1803	1803	1803	1803	1803
-src/engine/UI.C	UI_Add_Toggle_Button	c-def	1813	1820	agreed	5			1813	1813	1813	1813	1813
+src/engine/UI.C	Add_Radio_Button_Field	c-def	1813	1820	agreed	5			1813	1813	1813	1813	1813
 src/engine/UI.C	Add_Locked_Button_Field	c-def	1824	1831	agreed	5			1824	1824	1824	1824	1824
 src/engine/UI.C	Add_Multi_Button_Field	c-def	1836	1844	agreed	5			1836	1836	1836	1836	1836
 src/engine/UI.C	Add_Hidden_Field	c-def	1849	1862	agreed	5			1849	1849	1849	1849	1849
 src/engine/UI.C	Add_Clipped_Hidden_Field	c-def	1866	1895	agreed	5			1866	1866	1866	1866	1866
 src/engine/UI.C	Add_Hot_Key	c-def	1899	1912	agreed	5			1899	1899	1899	1899	1899
-src/engine/UI.C	UI_Add_Value_Region	c-def	1917	1933	agreed	5			1917	1917	1917	1917	1917
-src/engine/UI.C	UI_Add_Grid_Control	c-def	1939	1956	agreed	5			1939	1939	1939	1939	1939
+src/engine/UI.C	Add_Hidden_Value_Field	c-def	1917	1933	agreed	5			1917	1917	1917	1917	1917
+src/engine/UI.C	Add_Grid_Field	c-def	1939	1956	agreed	5			1939	1939	1939	1939	1939
 src/engine/UI.C	Add_Scroll_Field	c-def	1961	1965	agreed	5			1961	1961	1961	1961	1961
-src/engine/UI.C	UI_Add_Slider	c-def	1970	1998	agreed	5			1970	1970	1970	1970	1970
+src/engine/UI.C	Add_Far_Scroll_Field	c-def	1970	1998	agreed	5			1970	1970	1970	1970	1970
 src/engine/UI.C	Find_Bar_Position	c-def	2004	2048	agreed	5			2004	2004	2004	2004	2004
 src/engine/UI.C	Increment_Scroll_Bar	c-def	2052	2089	agreed	5			2052	2052	2052	2052	2052
 src/engine/UI.C	Decrement_Scroll_Bar	c-def	2093	2130	agreed	5			2093	2093	2093	2093	2093
 src/engine/UI.C	Clear_Fields	c-def	2135	2140	agreed	5			2135	2135	2135	2135	2135
-src/engine/UI.C	UI_Set_Style	c-def	2145	2151	agreed	5			2145	2145	2145	2145	2145
-src/engine/UI.C	UI_Text_List_Select_Scrolling	c-def	2157	2472	agreed	5			2157	2157	2157	2157	2157
+src/engine/UI.C	Set_List_Highlight_Color	c-def	2145	2151	agreed	5			2145	2145	2145	2145	2145
+src/engine/UI.C	Get_Scrolling_List_Field	c-def	2157	2472	agreed	5			2157	2157	2157	2157	2157
 src/engine/UI.C	Get_List_Field	c-def	2478	2572	agreed	5			2478	2478	2478	2478	2478
-src/engine/UI.C	UI_List_Hit_Disable	c-def	2576	2579	agreed	5			2576	2576	2576	2576	2576
-src/engine/UI.C	UI_List_Step_Selection	c-def	2585	2714	agreed	5			2585	2585	2585	2585	2585
+src/engine/UI.C	Disable_List_Field_Scan	c-def	2576	2579	agreed	5			2576	2576	2576	2576	2576
+src/engine/UI.C	Move_List_Field_Selection	c-def	2585	2714	agreed	5			2585	2585	2585	2585	2585
 src/engine/UI.C	Clear_Fields_Above	c-def	2719	2723	agreed	5			2719	2719	2719	2719	2719
 src/engine/UI.C	Get_Field_Counter	c-def	2728	2731	agreed	5			2728	2728	2728	2728	2728
 src/engine/UI.C	Init_Mouse_Keyboard	c-def	2736	2774	agreed	5			2736	2736	2736	2736	2736
 src/engine/UI.C	Get_Input	c-def	2779	2797	agreed	5			2779	2779	2779	2779	2779
 src/engine/UI.C	Set_Input_Delay	c-def	2802	2807	agreed	5			2802	2802	2802	2802	2802
-src/engine/UI.C	UI_Text_Button_Clear_State	c-def	2811	2815	agreed	5			2811	2811	2811	2811	2811
-src/engine/UI.C	UI_Text_Button_Set_State	c-def	2819	2823	agreed	5			2819	2819	2819	2819	2819
-src/engine/UI.C	UI_Draw_Controls	c-def	2829	2983	agreed	5			2829	2829	2829	2829	2829
+src/engine/UI.C	Disable_String_List_Field	c-def	2811	2815	agreed	5			2811	2811	2811	2811	2811
+src/engine/UI.C	Enable_String_List_Field	c-def	2819	2823	agreed	5			2819	2819	2819	2819	2819
+src/engine/UI.C	Draw_Visible_Fields	c-def	2829	2983	agreed	5			2829	2829	2829	2829	2829
 src/engine/UI.C	Draw_Field	c-def	2993	3147	agreed	5			2993	2993	2993	2993	2993
 src/engine/UI.C	Push_Field_Down	c-def	3152	3203	agreed	5			3152	3152	3152	3152	3152
-src/engine/UI.C	UI_Set_List_Title_Help	c-def	3207	3210	agreed	5			3207	3207	3207	3207	3207
-src/engine/UI.C	UI_Clear_List_Title_Help	c-def	3214	3217	agreed	5			3214	3214	3214	3214	3214
+src/engine/UI.C	Set_List_Field_Title_Help	c-def	3207	3210	agreed	5			3207	3207	3207	3207	3207
+src/engine/UI.C	Clear_List_Field_Title_Help	c-def	3214	3217	agreed	5			3214	3214	3214	3214	3214
 src/engine/UI.C	Assign_Auto_Function	c-def	3223	3231	agreed	5			3223	3223	3223	3223	3223
 src/engine/UI.C	Deactivate_Auto_Function	c-def	3236	3239	agreed	5			3236	3236	3236	3236	3236
-src/engine/UI.C	UI_Enable_Redraw_Fn	c-def	3243	3246	agreed	5			3243	3243	3243	3243	3243
+src/engine/UI.C	Activate_Auto_Function	c-def	3243	3246	agreed	5			3243	3243	3243	3243	3243
 src/engine/UI.C	Invoke_Auto_Function	c-def	3251	3255	agreed	5			3251	3251	3251	3251	3251
 src/engine/UI.C	Quick_Call_Auto_Function	c-def	3260	3273	agreed	5			3260	3260	3260	3260	3260
 src/engine/UI.C	Call_Auto_Function	c-def	3278	3291	agreed	5			3278	3278	3278	3278	3278
-src/engine/UI.C	UI_Reset	c-def	3295	3299	agreed	5			3295	3295	3295	3295	3295
+src/engine/UI.C	Reset_Fields	c-def	3295	3299	agreed	5			3295	3295	3295	3295	3295
 src/engine/UI.C	Toggle_Pages	c-def	3304	3320	agreed	5			3304	3304	3304	3304	3304
 src/engine/UTIL.C	Beep	c-def	27	32	agreed	5			27	27	27	27	27
-src/engine/UTIL.C	Wait_Key_BIOS	c-def	36	40	agreed	5			36	36	36	36	36
+src/engine/UTIL.C	Wait_For_Key	c-def	36	40	agreed	5			36	36	36	36	36
 src/engine/UTIL.C	Wait_30_Ticks	c-def	44	48	agreed	5			44	44	44	44	44
-src/engine/UTIL.C	Screen_Clear_Both_Pages	c-def	52	58	agreed	5			52	52	52	52	52
+src/engine/UTIL.C	Cls_Both	c-def	52	58	agreed	5			52	52	52	52	52
 src/engine/UTIL.C	Set_Random_Seed	c-def	64	68	agreed	5			64	64	64	64	64
 src/engine/UTIL.C	Get_Random_Seed	c-def	73	81	agreed	5			73	73	73	73	73
 src/engine/UTIL.C	Randomize	c-def	86	101	agreed	5			86	86	86	86	86
 src/engine/UTIL.C	Random	c-def	108	162	agreed	5			108	108	108	108	108
 src/engine/UTIL.C	String_To_Upper	c-def	166	173	agreed	5			166	166	166	166	166
 src/engine/UTIL.C	String_To_Lower	c-def	177	184	agreed	5			177	177	177	177	177
-src/engine/UTIL.C	Mem_Copy	c-def	191	207	agreed	5			191	191	191	191	191
-src/engine/UTIL.C	Bytes_Min_Near	c-def	211	235	agreed	5			211	211	211	211	211
-src/engine/UTIL.C	Mem_Zero	c-def	239	255	agreed	5			239	239	239	239	239
-src/engine/UTIL.C	Mem_Fill	c-def	259	275	agreed	5			259	259	259	259	259
-src/engine/UTIL.C	Clear_Structure	c-def	279	325	agreed	5			279	279	279	279	279
+src/engine/UTIL.C	Copy_Structure	c-def	191	207	agreed	5			191	191	191	191	191
+src/engine/UTIL.C	Copy_Memory_Less_Than_Near	c-def	211	235	agreed	5			211	211	211	211	211
+src/engine/UTIL.C	Clear_Structure	c-def	239	255	agreed	5			239	239	239	239	239
+src/engine/UTIL.C	Set_Structure	c-def	259	275	agreed	5			259	259	259	259	259
+src/engine/UTIL.C	Delete_Structure_Near	c-def	279	325	agreed	5			279	279	279	279	279
 src/engine/UTIL.C	Delete_Structure	c-def	330	362	agreed	5			330	330	330	330	330
-src/engine/UTIL.C	Bytes_Min_Far	c-def	366	402	agreed	5			366	366	366	366	366
-src/engine/UTIL.C	Mem_Clear_Far	c-def	406	429	agreed	5			406	406	406	406	406
+src/engine/UTIL.C	Copy_Memory_Less_Than	c-def	366	402	agreed	5			366	366	366	366	366
+src/engine/UTIL.C	Clear_Memory	c-def	406	429	agreed	5			406	406	406	406	406
 src/engine/UTIL.C	Set_Memory	c-def	434	457	agreed	5			434	434	434	434	434
 src/engine/UTIL.C	Swap_Short	c-def	461	468	agreed	5			461	461	461	461	461
 src/engine/UTIL.C	Swap_Char	c-def	472	494	agreed	5			472	472	472	472	472
-src/engine/UTIL.C	Mem_Copy_Far	c-def	499	527	agreed	5			499	499	499	499	499
-src/engine/UTIL.C	Bit_Test_Near	c-def	531	555	agreed	5			531	531	531	531	531
-src/engine/UTIL.C	Bit_Set_Near	c-def	559	579	agreed	5			559	559	559	559	559
-src/engine/UTIL.C	Bit_Toggle_Near	c-def	583	603	agreed	5			583	583	583	583	583
-src/engine/UTIL.C	Dev_Choice_Box_Style	c-def	607	613	agreed	5			607	607	607	607	607
-src/engine/UTIL.C	Dev_Choice_Box	c-def	619	670	agreed	5			619	619	619	619	619
-src/engine/UTIL.C	Screen_Transition_Zoom	c-def	675	714	agreed	5			675	675	675	675	675
-src/engine/UTIL.C	Screen_Transition_Grab	c-def	718	759	agreed	5			718	718	718	718	718
+src/engine/UTIL.C	Copy_Memory	c-def	499	527	agreed	5			499	499	499	499	499
+src/engine/UTIL.C	Test_Bit_Field_Near	c-def	531	555	agreed	5			531	531	531	531	531
+src/engine/UTIL.C	Set_Bit_Field_Near	c-def	559	579	agreed	5			559	559	559	559	559
+src/engine/UTIL.C	Toggle_Bit_Field_Near	c-def	583	603	agreed	5			583	583	583	583	583
+src/engine/UTIL.C	Set_Choice_Box_Style	c-def	607	613	agreed	5			607	607	607	607	607
+src/engine/UTIL.C	Choice_Box	c-def	619	670	agreed	5			619	619	619	619	619
+src/engine/UTIL.C	Zoom_Fade	c-def	675	714	agreed	5			675	675	675	675	675
+src/engine/UTIL.C	Full_Screen_Capture	c-def	718	759	agreed	5			718	718	718	718	718
 src/engine/VGAPAGE.ASM	Set_Page_On	asm-proc	26		agreed	2			26	-	26	-	-
 src/engine/VGAPAGE.ASM	Set_Page_Off	asm-proc	41		agreed	2			41	-	41	-	-
-src/engine/VGAPAGE.ASM	VGA_Front_Page_Check	asm-proc	56		agreed	2			56	-	56	-	-
+src/engine/VGAPAGE.ASM	Get_Draw_Page_Num	asm-proc	56		agreed	2			56	-	56	-	-
 src/engine/VGAPAGE.ASM	Page_Flip	asm-proc	72		agreed	2			72	-	72	-	-
-src/engine/VGAPAGE.ASM	Screen_Copy_Front	asm-proc	97		agreed	2			97	-	97	-	-
-src/engine/VGAPAGE.ASM	VGA_Copy_Front_With_Cursor	asm-proc	116		agreed	2			116	-	116	-	-
-src/engine/VGAPAGE.ASM	VGA_Copy_Front	asm-proc	191		agreed	2			191	-	191	-	-
+src/engine/VGAPAGE.ASM	Copy_On_To_Off	asm-proc	97		agreed	2			97	-	97	-	-
+src/engine/VGAPAGE.ASM	Copy_On_To_Off_With_Mouse	asm-proc	116		agreed	2			116	-	116	-	-
+src/engine/VGAPAGE.ASM	Copy_On_To_Off_No_Mouse	asm-proc	191		agreed	2			191	-	191	-	-
 src/engine/VGAPAGE.ASM	Copy_Off_To_Back	asm-proc	230		agreed	2			230	-	230	-	-
 src/engine/VGAPAGE.ASM	Copy_Back_To_Off	asm-proc	266		agreed	2			266	-	266	-	-
-src/engine/VGAPAGE.ASM	Screen_Save_AC00	asm-proc	301		agreed	2			301	-	301	-	-
-src/engine/VGAPAGE.ASM	Screen_Restore_AC00	asm-proc	336		agreed	2			336	-	336	-	-
-src/orion/INITSHIP.C	Init_Stars	c-def	75	90	agreed	5			75	75	75	75	75
+src/engine/VGAPAGE.ASM	Copy_Off_To_Back2	asm-proc	301		agreed	2			301	-	301	-	-
+src/engine/VGAPAGE.ASM	Copy_Back2_To_Off	asm-proc	336		agreed	2			336	-	336	-	-
+src/orion/INITSHIP.C	Assign_Star_Names	c-def	75	90	agreed	5			75	75	75	75	75
 src/orion/INITSHIP.C	Init_Empires	c-def	94	163	agreed	5			94	94	94	94	94
-src/orion/INITSHIP.C	Init_Home_Worlds	c-def	173	583	agreed	5			173	173	173	173	173
+src/orion/INITSHIP.C	Generate_Home_Worlds	c-def	173	583	agreed	5			173	173	173	173	173
 src/orion/INITSHIP.C	Init_Game_State	c-def	587	626	agreed	5			587	587	587	587	587
 src/orion/INITSHIP.C	Init_Research	c-def	633	770	agreed	5			633	633	633	633	633
-src/orion/INITSHIP.C	In_Nebula	c-def	774	796	agreed	5			774	774	774	774	774
-src/orion/INITSHIP.C	Init_Empire_Name	c-def	800	824	agreed	5			800	800	800	800	800
-src/orion/INTRO.C	Intro_Play	c-def	60	425	agreed	5			60	60	60	60	60
+src/orion/INITSHIP.C	Point_Is_In_Nebula	c-def	774	796	agreed	5			774	774	774	774	774
+src/orion/INITSHIP.C	Assign_Emperor_Name	c-def	800	824	agreed	5			800	800	800	800	800
+src/orion/INTRO.C	Play_Intro	c-def	60	425	agreed	5			60	60	60	60	60
 src/orion/INTRO.C	Intro_Fade_Out	c-def	429	440	agreed	5			429	429	429	429	429
 src/orion/INTRO.C	Intro_Fade_In	c-def	444	455	agreed	5			444	444	444	444	444
-src/orion/INTRO.C	Intro_Fade_Out_Slow	c-def	459	469	agreed	5			459	459	459	459	459
-src/orion/INTRO.C	Intro_Fade_In_Slow	c-def	473	483	agreed	5			473	473	473	473	473
-src/orion/LOADSAVE.C	New_Game_Menu	c-def	140	241	agreed	5			140	140	140	140	140
-src/orion/LOADSAVE.C	New_Game_Draw	c-def	245	250	agreed	5			245	245	245	245	245
-src/orion/LOADSAVE.C	Load_Game_Menu	c-def	255	322	agreed	5			255	255	255	255	255
-src/orion/LOADSAVE.C	Load_Game_Draw	c-def	326	347	agreed	5			326	326	326	326	326
+src/orion/INTRO.C	Intro_Slow_Fade_Out	c-def	459	469	agreed	5			459	459	459	459	459
+src/orion/INTRO.C	Intro_Slow_Fade_In	c-def	473	483	agreed	5			473	473	473	473	473
+src/orion/LOADSAVE.C	Newgame_Screen	c-def	140	241	agreed	5			140	140	140	140	140
+src/orion/LOADSAVE.C	Draw_Menu_Background	c-def	245	250	agreed	5			245	245	245	245	245
+src/orion/LOADSAVE.C	Mainmenu_Load_Game_Popup	c-def	255	322	agreed	5			255	255	255	255	255
+src/orion/LOADSAVE.C	Draw_Load_Game_Menu	c-def	326	347	agreed	5			326	326	326	326	326
 src/orion/LOADSAVE.C	Save_Game	c-def	352	410	agreed	5			352	352	352	352	352
 src/orion/LOADSAVE.C	Load_Game	c-def	414	465	agreed	5			414	414	414	414	414
 src/orion/LOADSAVE.C	Fade_Out	c-def	469	479	agreed	5			469	469	469	469	469
 src/orion/LOADSAVE.C	Fade_In	c-def	483	493	agreed	5			483	483	483	483	483
-src/orion/LOADSAVE.C	Sound_Click	c-def	497	500	agreed	5			497	497	497	497	497
-src/orion/LOADSAVE.C	Sound_Sfx6	c-def	504	507	agreed	5			504	504	504	504	504
-src/orion/NEWGAME.C	New_Game_Main	c-def	211	279	agreed	5			211	211	211	211	211
-src/orion/NEWGAME.C	New_Game_Draw_Race	c-def	283	292	agreed	5			283	283	283	283	283
-src/orion/NEWGAME.C	New_Game_Draw_Banner	c-def	296	307	agreed	5			296	296	296	296	296
-src/orion/NEWGAME.C	New_Game_Draw_Chosen	c-def	311	325	agreed	5			311	311	311	311	311
-src/orion/NEWGAME.C	New_Game_Generate	c-def	329	337	agreed	5			329	329	329	329	329
-src/orion/NEWGAME.C	New_Game_Names	c-def	342	384	agreed	5			342	342	342	342	342
-src/orion/NEWGAME.C	New_Game_Draw_Name	c-def	388	405	agreed	5			388	388	388	388	388
-src/orion/NEWGAME.C	New_Game_Draw_Home	c-def	409	426	agreed	5			409	409	409	409	409
-src/orion/NEWGAME.C	Galaxy_Generate	c-def	432	847	agreed	5			432	432	432	432	432
+src/orion/LOADSAVE.C	Play_Click_Sound	c-def	497	500	agreed	5			497	497	497	497	497
+src/orion/LOADSAVE.C	Play_Cancel_Sound	c-def	504	507	agreed	5			504	504	504	504	504
+src/orion/NEWGAME.C	Start_New_Game	c-def	211	279	agreed	5			211	211	211	211	211
+src/orion/NEWGAME.C	Draw_Race_Selection_Screen	c-def	283	292	agreed	5			283	283	283	283	283
+src/orion/NEWGAME.C	Draw_Flag_Screen	c-def	296	307	agreed	5			296	296	296	296	296
+src/orion/NEWGAME.C	Draw_Flag_Screen2	c-def	311	325	agreed	5			311	311	311	311	311
+src/orion/NEWGAME.C	Generate_New_Game	c-def	329	337	agreed	5			329	329	329	329	329
+src/orion/NEWGAME.C	Naming_Popup	c-def	342	384	agreed	5			342	342	342	342	342
+src/orion/NEWGAME.C	Draw_Player_Name_Input	c-def	388	405	agreed	5			388	388	388	388	388
+src/orion/NEWGAME.C	Draw_Home_Star_Name_Input	c-def	409	426	agreed	5			409	409	409	409	409
+src/orion/NEWGAME.C	Generate_Galaxy	c-def	432	847	agreed	5			432	432	432	432	432
 src/orion/ORION.C	main	c-def	196	451	agreed	5			196	196	196	196	196
-src/orion/ORION.C	Game_Alloc	c-def	456	500	agreed	5			456	456	456	456	456
-src/orion/ORION.C	Main_Menu	c-def	507	648	agreed	5			507	507	507	507	507
-src/orion/ORION.C	Main_Menu_Draw	c-def	653	671	agreed	5			653	653	653	653	653
-src/orion/ORION.C	Run_Starmap	c-def	676	686	agreed	5			676	676	676	676	676
-src/orion/WINLOSE.C	End_Screen_Elected	c-def	121	201	agreed	5			121	121	121	121	121
-src/orion/WINLOSE.C	End0_Draw_1	c-def	206	252	agreed	5			206	206	206	206	206
-src/orion/WINLOSE.C	End0_Draw_2	c-def	256	268	agreed	5			256	256	256	256	256
-src/orion/WINLOSE.C	End0_Draw_3	c-def	272	317	agreed	5			272	272	272	272	272
-src/orion/WINLOSE.C	End_Screen_Defeated	c-def	322	361	agreed	5			322	322	322	322	322
-src/orion/WINLOSE.C	End1_Draw	c-def	366	385	agreed	5			366	366	366	366	366
-src/orion/WINLOSE.C	End_Screen_Exiled	c-def	389	427	agreed	5			389	389	389	389	389
-src/orion/WINLOSE.C	End2_Draw	c-def	431	478	agreed	5			431	431	431	431	431
-src/orion/WINLOSE.C	End_Fade_Out_Slow	c-def	482	492	agreed	5			482	482	482	482	482
-src/orion/WINLOSE.C	End_Fade_In_Slow	c-def	496	506	agreed	5			496	496	496	496	496
-src/orion/WINLOSE.C	End_Fade_Out	c-def	510	520	agreed	5			510	510	510	510	510
-src/orion/WINLOSE.C	End_Fade_In	c-def	524	534	agreed	5			524	524	524	524	524
-src/orion/WINLOSE.C	End_Fade_In_Fast	c-def	538	548	agreed	5			538	538	538	538	538
-src/orion/WINLOSE.C	End_Newscast	c-def	554	625	agreed	5			554	554	554	554	554
-src/orion/WINLOSE.C	Newscast_Draw	c-def	629	651	agreed	5			629	629	629	629	629
-src/orion/WINLOSE.C	End_Screen_Tyrant	c-def	656	735	agreed	5			656	656	656	656	656
-src/orion/WINLOSE.C	End3_Draw_1	c-def	739	785	agreed	5			739	739	739	739	739
-src/orion/WINLOSE.C	End3_Draw_2	c-def	789	801	agreed	5			789	789	789	789	789
-src/orion/WINLOSE.C	End3_Draw_3	c-def	805	855	agreed	5			805	805	805	805	805
-src/orion/WINLOSE.C	End_Load_Name	c-def	859	866	agreed	5			859	859	859	859	859
-src/orion/WINLOSE.C	End_Present	c-def	870	886	agreed	5			870	870	870	870	870
-src/starmap/AIDESIGN.C	AI_Design_Turn	c-def	109	224	agreed	5			109	109	109	109	109
-src/starmap/AIDESIGN.C	AI_Design_Delete	c-def	229	244	agreed	5			229	229	229	229	229
-src/starmap/AIDESIGN.C	AI_Design_Ship	c-def	251	328	agreed	5			251	251	251	251	251
-src/starmap/AIDESIGN.C	AI_Design_Pic	c-def	333	358	agreed	5			333	333	333	333	333
-src/starmap/AIDESIGN.C	AI_Design_Specials_Extra	c-def	363	377	agreed	5			363	363	363	363	363
-src/starmap/AIDESIGN.C	AI_Design_Parts	c-def	383	486	agreed	5			383	383	383	383	383
-src/starmap/AIDESIGN.C	AI_Pick_Tier	c-def	490	502	agreed	5			490	490	490	490	490
-src/starmap/AIDESIGN.C	AI_List_Nth	c-def	506	514	agreed	5			506	506	506	506	506
-src/starmap/AIDESIGN.C	AI_List_Count	c-def	518	528	agreed	5			518	518	518	518	518
-src/starmap/AIDESIGN.C	AI_Design_Weapons	c-def	533	554	agreed	5			533	533	533	533	533
-src/starmap/AIDESIGN.C	AI_Design_Weapon	c-def	565	599	agreed	5			565	565	565	565	565
-src/starmap/AIDIPLO.C	AI_Diplo_Contacts	c-def	33	45	agreed	5			33	33	33	33	33
-src/starmap/AIDIPLO.C	AI_Diplo_Turn	c-def	54	114	agreed	5			54	54	54	54	54
-src/starmap/AIDIPLO.C	AI_Diplo_Consider	c-def	128	193	agreed	5			128	128	128	128	128
-src/starmap/AIDIPLO.C	AI_Diplo_Break	c-def	200	221	agreed	5			200	200	200	200	200
-src/starmap/AIDIPLO.C	AI_Diplo_Ally_Request	c-def	226	249	agreed	5			226	226	226	226	226
-src/starmap/AIMOVE.C	AI_Move_Turn	c-def	88	190	agreed	5			88	88	88	88	88
+src/orion/ORION.C	Allocate_Data_Space	c-def	456	500	agreed	5			456	456	456	456	456
+src/orion/ORION.C	Main_Menu_Screen	c-def	507	648	agreed	5			507	507	507	507	507
+src/orion/ORION.C	Draw_Main_Menu	c-def	653	671	agreed	5			653	653	653	653	653
+src/orion/ORION.C	Run_Game_Program	c-def	676	686	agreed	5			676	676	676	676	676
+src/orion/WINLOSE.C	Play_Diplomatic_Win_Flic	c-def	121	201	agreed	5			121	121	121	121	121
+src/orion/WINLOSE.C	Draw_Diplomatic_Win_Flic_1	c-def	206	252	agreed	5			206	206	206	206	206
+src/orion/WINLOSE.C	Draw_Diplomatic_Win_Flic_2	c-def	256	268	agreed	5			256	256	256	256	256
+src/orion/WINLOSE.C	Draw_Diplomatic_Win_Flic_3	c-def	272	317	agreed	5			272	272	272	272	272
+src/orion/WINLOSE.C	Play_Loose_Flic	c-def	322	361	agreed	5			322	322	322	322	322
+src/orion/WINLOSE.C	Draw_Defeat_Flic	c-def	366	385	agreed	5			366	366	366	366	366
+src/orion/WINLOSE.C	Play_Exile_Flic	c-def	389	427	agreed	5			389	389	389	389	389
+src/orion/WINLOSE.C	Draw_Exile_Flic	c-def	431	478	agreed	5			431	431	431	431	431
+src/orion/WINLOSE.C	Winlose_Slow_Fade_Out	c-def	482	492	agreed	5			482	482	482	482	482
+src/orion/WINLOSE.C	Winlose_Slow_Fade_In	c-def	496	506	agreed	5			496	496	496	496	496
+src/orion/WINLOSE.C	Fade_Out_20	c-def	510	520	agreed	5			510	510	510	510	510
+src/orion/WINLOSE.C	Winlose_Fade_In	c-def	524	534	agreed	5			524	524	524	524	524
+src/orion/WINLOSE.C	Winlose_Fast_Fade_In	c-def	538	548	agreed	5			538	538	538	538	538
+src/orion/WINLOSE.C	Play_Newscast_Flic	c-def	554	625	agreed	5			554	554	554	554	554
+src/orion/WINLOSE.C	Draw_Newscast_Flic	c-def	629	651	agreed	5			629	629	629	629	629
+src/orion/WINLOSE.C	Play_Normal_Win_Flic	c-def	656	735	agreed	5			656	656	656	656	656
+src/orion/WINLOSE.C	Draw_Normal_Win_Flic_1	c-def	739	785	agreed	5			739	739	739	739	739
+src/orion/WINLOSE.C	Draw_Normal_Win_Flic_2	c-def	789	801	agreed	5			789	789	789	789	789
+src/orion/WINLOSE.C	Draw_Normal_Win_Flic_3	c-def	805	855	agreed	5			805	805	805	805	805
+src/orion/WINLOSE.C	Restore_Name_Spaces	c-def	859	866	agreed	5			859	859	859	859	859
+src/orion/WINLOSE.C	Toggle_Pages_With_Fade	c-def	870	886	agreed	5			870	870	870	870	870
+src/starmap/AIDESIGN.C	AI_Update_Ship_Designs	c-def	109	224	agreed	5			109	109	109	109	109
+src/starmap/AIDESIGN.C	AI_Delete_Design	c-def	229	244	agreed	5			229	229	229	229	229
+src/starmap/AIDESIGN.C	Auto_Design_Ship	c-def	251	328	agreed	5			251	251	251	251	251
+src/starmap/AIDESIGN.C	AI_Pick_Design_Picture	c-def	333	358	agreed	5			333	333	333	333	333
+src/starmap/AIDESIGN.C	Add_Extra_Specials_To_Design	c-def	363	377	agreed	5			363	363	363	363	363
+src/starmap/AIDESIGN.C	Add_Parts_To_Design	c-def	383	486	agreed	5			383	383	383	383	383
+src/starmap/AIDESIGN.C	Pick_Random_Tier	c-def	490	502	agreed	5			490	490	490	490	490
+src/starmap/AIDESIGN.C	Nth_Choice	c-def	506	514	agreed	5			506	506	506	506	506
+src/starmap/AIDESIGN.C	N_Choices	c-def	518	528	agreed	5			518	518	518	518	518
+src/starmap/AIDESIGN.C	Add_Weapons_To_Design	c-def	533	554	agreed	5			533	533	533	533	533
+src/starmap/AIDESIGN.C	Add_Weapon_To_Design	c-def	565	599	agreed	5			565	565	565	565	565
+src/starmap/AIDIPLO.C	Determine_First_Contacts	c-def	33	45	agreed	5			33	33	33	33	33
+src/starmap/AIDIPLO.C	Determine_Diplomacy_Messages	c-def	54	114	agreed	5			54	54	54	54	54
+src/starmap/AIDIPLO.C	NPC_Declarations_Of_War	c-def	128	193	agreed	5			128	128	128	128	128
+src/starmap/AIDIPLO.C	Break_Treaty_Or_Declare_War	c-def	200	221	agreed	5			200	200	200	200	200
+src/starmap/AIDIPLO.C	Required_Alliances	c-def	226	249	agreed	5			226	226	226	226	226
+src/starmap/AIMOVE.C	Move_All_AI	c-def	88	190	agreed	5			88	88	88	88	88
 src/starmap/AIMOVE.C	AI_Add_Colony_Ship	c-def	199	231	majority	3	rx_brace,rx_line				199	199	199
-src/starmap/AIMOVE.C	AI_Send_Scouts	c-def	240	354	agreed	5			240	240	240	240	240
+src/starmap/AIMOVE.C	Move_To_Unexplored_Stars	c-def	240	354	agreed	5			240	240	240	240	240
 src/starmap/AIMOVE.C	AI_Send_Colony_Ships	c-def	361	444	agreed	5			361	361	361	361	361
-src/starmap/AIMOVE.C	AI_Fronts	c-def	453	549	agreed	5			453	453	453	453	453
-src/starmap/AIMOVE.C	AI_Front_Star	c-def	554	592	agreed	5			554	554	554	554	554
+src/starmap/AIMOVE.C	AI_Find_Fronts	c-def	453	549	agreed	5			453	453	453	453	453
+src/starmap/AIMOVE.C	AI_Get_Front_Star	c-def	554	592	agreed	5			554	554	554	554	554
 src/starmap/AIMOVE.C	AI_Send_Fleet	c-def	600	646	agreed	5			600	600	600	600	600
-src/starmap/AIMOVE.C	Empire_Random_Colony	c-def	650	670	agreed	5			650	650	650	650	650
-src/starmap/AIMOVE.C	AI_Targets	c-def	679	740	agreed	5			679	679	679	679	679
-src/starmap/AIMOVE.C	AI_Attacks	c-def	752	875	majority	3	rx_brace,rx_line				752	752	752
+src/starmap/AIMOVE.C	Pick_Random_Colony	c-def	650	670	agreed	5			650	650	650	650	650
+src/starmap/AIMOVE.C	AI_Find_Targets	c-def	679	740	agreed	5			679	679	679	679	679
+src/starmap/AIMOVE.C	Launch_Attacks	c-def	752	875	majority	3	rx_brace,rx_line				752	752	752
 src/starmap/AIMOVE.C	AI_Defend	c-def	882	940	agreed	5			882	882	882	882	882
 src/starmap/AIMOVE.C	AI_Reinforce_Fronts	c-def	947	988	agreed	5			947	947	947	947	947
-src/starmap/AIMOVE.C	AI_Invasions	c-def	995	1049	agreed	5			995	995	995	995	995
-src/starmap/AIMOVE.C	AI_Colonists	c-def	1055	1097	agreed	5			1055	1055	1055	1055	1055
-src/starmap/AIMOVE.C	AI_Colonies_Attacked	c-def	1102	1125	agreed	5			1102	1102	1102	1102	1102
-src/starmap/AIMOVE.C	AI_Small_Colonies	c-def	1130	1144	agreed	5			1130	1130	1130	1130	1130
-src/starmap/AIMOVE.C	AI_Roll_Tax	c-def	1148	1154	agreed	5			1148	1148	1148	1148	1148
-src/starmap/AIMOVE.C	Starmap_Loop_Pre	c-def	1158	1171	agreed	5			1158	1158	1158	1158	1158
+src/starmap/AIMOVE.C	Invade	c-def	995	1049	agreed	5			995	995	995	995	995
+src/starmap/AIMOVE.C	AI_Move_Colonists	c-def	1055	1097	agreed	5			1055	1055	1055	1055	1055
+src/starmap/AIMOVE.C	AI_Arm_Threatened_Colonies	c-def	1102	1125	agreed	5			1102	1102	1102	1102	1102
+src/starmap/AIMOVE.C	AI_Fund_Small_Colonies	c-def	1130	1144	agreed	5			1130	1130	1130	1130	1130
+src/starmap/AIMOVE.C	AI_Set_Tax_Rate	c-def	1148	1154	agreed	5			1148	1148	1148	1148	1148
+src/starmap/AIMOVE.C	Set_Design_Reserve_Fuel_Flags	c-def	1158	1171	agreed	5			1158	1158	1158	1158	1158
 src/starmap/AIMOVE.C	AI_Move_Range	c-def	1177	1180	agreed	5			1177	1177	1177	1177	1177
-src/starmap/AIPLAN.C	AI_Planet_Sliders	c-def	36	222	agreed	5			36	36	36	36	36
-src/starmap/AIPLAN.C	AI_Spy_Plan	c-def	231	257	agreed	5			231	231	231	231	231
-src/starmap/BATTLES.C	Combat_All	c-def	143	277	agreed	5			143	143	143	143	143
-src/starmap/BATTLES.C	Combat_Setup	c-def	285	509	agreed	5			285	285	285	285	285
-src/starmap/BATTLES.C	Combat_Auto	c-def	514	534	agreed	5			514	514	514	514	514
-src/starmap/BATTLES.C	Combat_Apply	c-def	541	575	agreed	5			541	541	541	541	541
-src/starmap/BATTLES.C	Combat_Player	c-def	580	677	agreed	5			580	580	580	580	580
-src/starmap/BATTLES.C	Combat_Destroyed_Draw	c-def	681	686	agreed	5			681	681	681	681	681
-src/starmap/BATTLES.C	Combat_Intro_Draw	c-def	690	732	agreed	5			690	690	690	690	690
-src/starmap/BATTLES.C	Combat_Retreat	c-def	739	793	agreed	5			739	739	739	739	739
-src/starmap/BATTLES.C	Combat_Resolve	c-def	804	944	agreed	5			804	804	804	804	804
-src/starmap/BATTLES.C	Empire_Armor_Level	c-def	948	977	agreed	5			948	948	948	948	948
-src/starmap/BATTLES.C	Empire_Best_Missile	c-def	981	995	agreed	5			981	981	981	981	981
-src/starmap/BOMB.C	Bomb_Check	c-def	92	178	agreed	5			92	92	92	92	92
-src/starmap/BOMB.C	Bomb_Dialog	c-def	182	219	agreed	5			182	182	182	182	182
-src/starmap/BOMB.C	Bomb_Dialog_Draw	c-def	224	268	agreed	5			224	224	224	224	224
-src/starmap/BOMB.C	Bomb_Report	c-def	273	301	agreed	5			273	273	273	273	273
-src/starmap/BOMB.C	Bomb_Report_Draw	c-def	305	370	agreed	5			305	305	305	305	305
-src/starmap/BOMB.C	Bomb_Load_Pics	c-def	374	392	agreed	5			374	374	374	374	374
-src/starmap/BOMB.C	Bomb_Damage	c-def	405	528	agreed	5			405	405	405	405	405
-src/starmap/CMBTAI.C	Combat_Launch_Shot	c-def	149	169	agreed	5			149	149	149	149	149
-src/starmap/CMBTAI.C	Combat_Attack	c-def	183	390	agreed	5			183	183	183	183	183
-src/starmap/CMBTAI.C	Combat_Record_Destroyed	c-def	397	443	agreed	5			397	397	397	397	397
-src/starmap/CMBTAI.C	Combat_Firepower	c-def	450	504	agreed	5			450	450	450	450	450
-src/starmap/CMBTAI.C	Combat_AI_Damage_Estimate	c-def	514	651	majority	3	rx_brace,rx_line				514	514	514
-src/starmap/CMBTAI.C	Combat_Shot_Expected_Damage	c-def	658	704	agreed	5			658	658	658	658	658
-src/starmap/CMBTAI.C	Combat_Shots_Expected_Kills	c-def	709	721	agreed	5			709	709	709	709	709
-src/starmap/CMBTAI.C	Combat_AI_Best_Target	c-def	731	828	agreed	5			731	731	731	731	731
-src/starmap/CMBTAI.C	Combat_Battle_State	c-def	839	941	agreed	5			839	839	839	839	839
-src/starmap/CMBTAI.C	Combat_Can_Escape_Shots	c-def	949	994	agreed	5			949	949	949	949	949
-src/starmap/CMBTAI.C	Combat_AI_Flee	c-def	1002	1081	agreed	5			1002	1002	1002	1002	1002
-src/starmap/CMBTAI.C	Combat_AI_Dodge	c-def	1089	1166	agreed	5			1089	1089	1089	1089	1089
-src/starmap/CMBTAI.C	Combat_AI_Approach	c-def	1173	1219	agreed	5			1173	1173	1173	1173	1173
-src/starmap/CMBTAI.C	Combat_No_Shots_Of	c-def	1223	1233	agreed	5			1223	1223	1223	1223	1223
-src/starmap/CMBTAI.C	Combat_AI_Turn	c-def	1244	1341	agreed	5			1244	1244	1244	1244	1244
-src/starmap/CMBTAI.C	Combat_AI_Attack_Distance	c-def	1350	1445	agreed	5			1350	1350	1350	1350	1350
-src/starmap/CMBTAI.C	Combat_Square_Special_Value	c-def	1451	1477	agreed	5			1451	1451	1451	1451	1451
-src/starmap/CMBTAI.C	Combat_Square_Value	c-def	1483	1509	agreed	5			1483	1483	1483	1483	1483
-src/starmap/CMBTAI.C	Combat_Colony_Window	c-def	1516	1577	agreed	5			1516	1516	1516	1516	1516
-src/starmap/CMBTAI.C	Combat_Sound	c-def	1581	1590	agreed	5			1581	1581	1581	1581	1581
-src/starmap/CMBTFIRE.C	Combat_Absorb_Divisor	c-def	166	175	agreed	5			166	166	166	166	166
-src/starmap/CMBTFIRE.C	Combat_Shots_Arrive	c-def	180	212	agreed	5			180	180	180	180	180
-src/starmap/CMBTFIRE.C	Combat_Scan_Draw	c-def	218	296	agreed	5			218	218	218	218	218
-src/starmap/CMBTFIRE.C	Combat_Scan	c-def	301	315	agreed	5			301	301	301	301	301
-src/starmap/CMBTFIRE.C	Combat_Path_Clear	c-def	320	333	agreed	5			320	320	320	320	320
-src/starmap/CMBTFIRE.C	Combat_Path_Set	c-def	337	350	agreed	5			337	337	337	337	337
-src/starmap/CMBTFIRE.C	Combat_Path_Append	c-def	354	365	agreed	5			354	354	354	354	354
+src/starmap/AIPLAN.C	AI_Set_Colony_Spending	c-def	36	222	agreed	5			36	36	36	36	36
+src/starmap/AIPLAN.C	Allocate_AI_Spies	c-def	231	257	agreed	5			231	231	231	231	231
+src/starmap/BATTLES.C	Search_For_Battles	c-def	143	277	agreed	5			143	143	143	143	143
+src/starmap/BATTLES.C	Init_Battle	c-def	285	509	agreed	5			285	285	285	285	285
+src/starmap/BATTLES.C	Do_AI_Combat	c-def	514	534	agreed	5			514	514	514	514	514
+src/starmap/BATTLES.C	Apply_Battle_Results	c-def	541	575	agreed	5			541	541	541	541	541
+src/starmap/BATTLES.C	Do_Player_Combat	c-def	580	677	agreed	5			580	580	580	580	580
+src/starmap/BATTLES.C	Draw_Colony_Destroyed_Popup	c-def	681	686	agreed	5			681	681	681	681	681
+src/starmap/BATTLES.C	Draw_Tactical_Combat_Popup	c-def	690	732	agreed	5			690	690	690	690	690
+src/starmap/BATTLES.C	Retreat_Losing_Ships	c-def	739	793	agreed	5			739	739	739	739	739
+src/starmap/BATTLES.C	Strategic_Combat	c-def	804	944	agreed	5			804	804	804	804	804
+src/starmap/BATTLES.C	Player_Best_Armor	c-def	948	977	agreed	5			948	948	948	948	948
+src/starmap/BATTLES.C	Best_Missile_Weapon	c-def	981	995	agreed	5			981	981	981	981	981
+src/starmap/BOMB.C	Check_All_Bombings	c-def	92	178	agreed	5			92	92	92	92	92
+src/starmap/BOMB.C	Bomb_Planet_Popup	c-def	182	219	agreed	5			182	182	182	182	182
+src/starmap/BOMB.C	Draw_Bomb_Planet_Popup	c-def	224	268	agreed	5			224	224	224	224	224
+src/starmap/BOMB.C	Bombing_Report_Popup	c-def	273	301	agreed	5			273	273	273	273	273
+src/starmap/BOMB.C	Draw_Bombing_Report_Popup	c-def	305	370	agreed	5			305	305	305	305	305
+src/starmap/BOMB.C	Load_Bombing_Popups	c-def	374	392	agreed	5			374	374	374	374	374
+src/starmap/BOMB.C	Compute_Bomb_Damage	c-def	405	528	agreed	5			405	405	405	405	405
+src/starmap/CMBTAI.C	Fire_Missile	c-def	149	169	agreed	5			149	149	149	149	149
+src/starmap/CMBTAI.C	Fire_Ship	c-def	183	390	agreed	5			183	183	183	183	183
+src/starmap/CMBTAI.C	Destroy_Ship	c-def	397	443	agreed	5			397	397	397	397	397
+src/starmap/CMBTAI.C	Get_Stack_Firepower	c-def	450	504	agreed	5			450	450	450	450	450
+src/starmap/CMBTAI.C	Expected_Weapon_Damage	c-def	514	651	majority	3	rx_brace,rx_line				514	514	514
+src/starmap/CMBTAI.C	Expected_Missile_Damage	c-def	658	704	agreed	5			658	658	658	658	658
+src/starmap/CMBTAI.C	Average_Missile_Kills	c-def	709	721	agreed	5			709	709	709	709	709
+src/starmap/CMBTAI.C	Select_Ship_To_Target	c-def	731	828	agreed	5			731	731	731	731	731
+src/starmap/CMBTAI.C	Check_Combat_State	c-def	839	941	agreed	5			839	839	839	839	839
+src/starmap/CMBTAI.C	Stack_Can_Escape_Missiles	c-def	949	994	agreed	5			949	949	949	949	949
+src/starmap/CMBTAI.C	Ai_Run_From_Enemy	c-def	1002	1081	agreed	5			1002	1002	1002	1002	1002
+src/starmap/CMBTAI.C	Ai_Dodge_Missiles	c-def	1089	1166	agreed	5			1089	1089	1089	1089	1089
+src/starmap/CMBTAI.C	Auto_Move_Ship	c-def	1173	1219	agreed	5			1173	1173	1173	1173	1173
+src/starmap/CMBTAI.C	Stack_Has_No_Missiles_Out	c-def	1223	1233	agreed	5			1223	1223	1223	1223	1223
+src/starmap/CMBTAI.C	Do_Auto_Ship_Turn	c-def	1244	1341	agreed	5			1244	1244	1244	1244	1244
+src/starmap/CMBTAI.C	Get_Best_Attack_Range	c-def	1350	1445	agreed	5			1350	1350	1350	1350	1350
+src/starmap/CMBTAI.C	Pulsar_Square_Value	c-def	1451	1477	agreed	5			1451	1451	1451	1451	1451
+src/starmap/CMBTAI.C	Evaluate_Possible_Move	c-def	1483	1509	agreed	5			1483	1483	1483	1483	1483
+src/starmap/CMBTAI.C	Combat_Planet_Popup	c-def	1516	1577	agreed	5			1516	1516	1516	1516	1516
+src/starmap/CMBTAI.C	Play_Combat_Sound	c-def	1581	1590	agreed	5			1581	1581	1581	1581	1581
+src/starmap/CMBTFIRE.C	Get_Shield_Divisor	c-def	166	175	agreed	5			166	166	166	166	166
+src/starmap/CMBTFIRE.C	Move_Incoming_Missiles	c-def	180	212	agreed	5			180	180	180	180	180
+src/starmap/CMBTFIRE.C	Draw_Combat_Scan_Screen	c-def	218	296	agreed	5			218	218	218	218	218
+src/starmap/CMBTFIRE.C	Combat_Scan_Screen	c-def	301	315	agreed	5			301	301	301	301	301
+src/starmap/CMBTFIRE.C	Combat_Path_Is_Clear	c-def	320	333	agreed	5			320	320	320	320	320
+src/starmap/CMBTFIRE.C	Set_Combat_Path	c-def	337	350	agreed	5			337	337	337	337	337
+src/starmap/CMBTFIRE.C	Add_To_Combat_Path	c-def	354	365	agreed	5			354	354	354	354	354
 src/starmap/CMBTFIRE.C	Combat_Path_Cost	c-def	369	389	agreed	5			369	369	369	369	369
-src/starmap/CMBTFIRE.C	Combat_Step_Cost	c-def	393	403	agreed	5			393	393	393	393	393
-src/starmap/CMBTFIRE.C	Combat_Find_Path	c-def	411	499	agreed	5			411	411	411	411	411
-src/starmap/CMBTFIRE.C	Combat_Asteroid_Stops	c-def	504	515	agreed	5			504	504	504	504	504
-src/starmap/CMBTFIRE.C	Combat_Shot_Fly	c-def	522	597	majority	3	rx_brace,rx_line				522	522	522
-src/starmap/CMBTFIRE.C	Combat_Opportunity_Fire	c-def	604	635	agreed	5			604	604	604	604	604
-src/starmap/CMBTFIRE.C	Reverse_7	c-def	639	645	agreed	5			639	639	639	639	639
-src/starmap/CMBTFIRE.C	Combat_Beam_Segment	c-def	650	689	majority	3	rx_brace,rx_line				650	650	650
-src/starmap/CMBTFIRE.C	Combat_Beam_Anim	c-def	696	772	agreed	5			696	696	696	696	696
-src/starmap/CMBTFIRE.C	Combat_Fire_Beam	c-def	778	833	agreed	5			778	778	778	778	778
-src/starmap/CMBTFIRE.C	Combat_Ray_Anim	c-def	840	1011	agreed	5			840	840	840	840	840
-src/starmap/CMBTFIRE.C	Combat_Damage_Report	c-def	1017	1078	agreed	5			1017	1017	1017	1017	1017
-src/starmap/CMBTFIRE.C	Combat_Ray_Side_Step	c-def	1083	1102	agreed	5			1083	1083	1083	1083	1083
-src/starmap/CMBTFIRE.C	Combat_Missile_Anim	c-def	1106	1125	agreed	5			1106	1106	1106	1106	1106
-src/starmap/CMBTFIRE.C	Combat_Specials_Attack	c-def	1141	1378	agreed	5			1141	1141	1141	1141	1141
-src/starmap/CMBTFIRE.C	Combat_Colony_Damage	c-def	1384	1398	agreed	5			1384	1384	1384	1384	1384
-src/starmap/CMBTFIRE.C	Combat_Shot_Hits	c-def	1409	1499	agreed	5			1409	1409	1409	1409	1409
-src/starmap/CMBTLOOP.C	Combat_Run	c-def	247	338	agreed	5			247	247	247	247	247
-src/starmap/CMBTLOOP.C	Combat_Turn_Screen	c-def	343	351	agreed	5			343	343	343	343	343
-src/starmap/CMBTLOOP.C	Combat_Shots_Turn	c-def	356	369	agreed	5			356	356	356	356	356
-src/starmap/CMBTLOOP.C	Combat_Shots_Remove_Spent	c-def	373	385	agreed	5			373	373	373	373	373
-src/starmap/CMBTLOOP.C	Combat_End_Turn	c-def	390	396	agreed	5			390	390	390	390	390
-src/starmap/CMBTLOOP.C	Combat_Round	c-def	406	626	agreed	5			406	406	406	406	406
-src/starmap/CMBTLOOP.C	Combat_Start_Turn	c-def	634	689	agreed	5			634	634	634	634	634
-src/starmap/CMBTLOOP.C	Combat_Info_Line	c-def	696	747	agreed	5			696	696	696	696	696
-src/starmap/CMBTLOOP.C	Combat_Draw_Field	c-def	753	780	agreed	5			753	753	753	753	753
-src/starmap/CMBTLOOP.C	Combat_Draw_Record	c-def	787	874	agreed	5			787	787	787	787	787
-src/starmap/CMBTLOOP.C	Combat_Grid_Fill	c-def	886	1053	agreed	5			886	886	886	886	886
-src/starmap/CMBTLOOP.C	Combat_Move_Record	c-def	1061	1143	agreed	5			1061	1061	1061	1061	1061
-src/starmap/CMBTLOOP.C	Combat_Attack_Range	c-def	1150	1199	agreed	5			1150	1150	1150	1150	1150
-src/starmap/CMBTLOOP.C	Combat_Retreat_Range	c-def	1204	1218	agreed	5			1204	1204	1204	1204	1204
-src/starmap/CMBTLOOP.C	Combat_Distance	c-def	1222	1233	agreed	5			1222	1222	1222	1222	1222
-src/starmap/CMBTLOOP.C	Combat_Order_Sort	c-def	1239	1293	agreed	5			1239	1239	1239	1239	1239
-src/starmap/CMBTLOOP.C	Combat_Player_Controls	c-def	1301	1385	agreed	5			1301	1301	1301	1301	1301
-src/starmap/CMBTLOOP.C	Combat_Auto_Bar	c-def	1391	1463	agreed	5			1391	1391	1391	1391	1391
-src/starmap/CMBTLOOP.C	Combat_Draw_Shot	c-def	1470	1572	agreed	5			1470	1470	1470	1470	1470
-src/starmap/CMBTLOOP.C	Firing_Aim_X	c-def	1576	1579	agreed	5			1576	1576	1576	1576	1576
-src/starmap/CMBTLOOP.C	Firing_Aim_Y	c-def	1583	1586	agreed	5			1583	1583	1583	1583	1583
-src/starmap/CMBTLOOP.C	Firing_Beam_X	c-def	1590	1610	agreed	5			1590	1590	1590	1590	1590
-src/starmap/CMBTLOOP.C	Firing_Beam_Y	c-def	1614	1634	agreed	5			1614	1614	1614	1614	1614
-src/starmap/COLONIZE.C	Colonize_Check	c-def	68	161	agreed	5			68	68	68	68	68
-src/starmap/COLONIZE.C	Colonize_Dialog	c-def	166	210	agreed	5			166	166	166	166	166
-src/starmap/COLONIZE.C	Colonize_Draw	c-def	215	246	agreed	5			215	215	215	215	215
-src/starmap/COLONIZE.C	Colonize_Load_Pics	c-def	250	259	agreed	5			250	250	250	250	250
-src/starmap/COLONIZE.C	Planet_Info_Draw	c-def	264	344	agreed	5			264	264	264	264	264
-src/starmap/COMBAT.C	Combat_Redraw	c-def	250	254	agreed	5			250	250	250	250	250
-src/starmap/COMBAT.C	Combat_Load_Pics	c-def	259	319	agreed	5			259	259	259	259	259
-src/starmap/COMBAT.C	Combat_Set_Back	c-def	323	327	agreed	5			323	323	323	323	323
-src/starmap/COMBAT.C	Combat_Alloc	c-def	331	342	agreed	5			331	331	331	331	331
-src/starmap/COMBAT.C	Combat_Clear	c-def	347	402	agreed	5			347	347	347	347	347
-src/starmap/COMBAT.C	Combat_Rec_From_Stack	c-def	406	442	agreed	5			406	406	406	406	406
-src/starmap/COMBAT.C	Combat_Add	c-def	447	479	agreed	5			447	447	447	447	447
-src/starmap/COMBAT.C	Heap_Alloc_Sub	c-def	484	500	agreed	5			484	484	484	484	484
-src/starmap/COMBAT.C	Combat_Place	c-def	506	560	agreed	5			506	506	506	506	506
-src/starmap/COMBAT.C	Combat_Anim_Stream	c-def	565	606	agreed	5			565	565	565	565	565
-src/starmap/COMBAT.C	Combat_Anim_Nullifier	c-def	610	649	majority	3	rx_brace,rx_line				610	610	610
-src/starmap/COMBAT.C	Combat_Draw_Ship_Lit	c-def	654	697	agreed	5			654	654	654	654	654
-src/starmap/COMBAT.C	Combat_Anim_Line	c-def	701	726	majority	3	rx_brace,rx_line				701	701	701
-src/starmap/COMBAT.C	Combat_Hit	c-def	733	760	majority	3	rx_brace,rx_line				733	733	733
-src/starmap/COMBAT.C	Combat_Push_Away	c-def	766	801	agreed	5			766	766	766	766	766
-src/starmap/COMBAT.C	Combat_Blast	c-def	807	868	agreed	5			807	807	807	807	807
-src/starmap/COMBAT.C	Combat_AI_Target	c-def	875	917	agreed	5			875	875	875	875	875
-src/starmap/COMBAT.C	Combat_Start	c-def	925	1004	agreed	5			925	925	925	925	925
-src/starmap/COMBAT.C	Combat_Fire	c-def	1010	1109	agreed	5			1010	1010	1010	1010	1010
-src/starmap/COMBAT.C	Combat_Retreat_Anim	c-def	1114	1175	agreed	5			1114	1114	1114	1114	1114
-src/starmap/COMBAT.C	Combat_Dissolve	c-def	1180	1211	agreed	5			1180	1180	1180	1180	1180
-src/starmap/COMBAT.C	Combat_Move_To	c-def	1216	1313	agreed	5			1216	1216	1216	1216	1216
-src/starmap/COUNCIL.C	Council_Screen	c-def	116	542	agreed	5			116	116	116	116	116
-src/starmap/COUNCIL.C	Council_Draw	c-def	548	632	agreed	5			548	548	548	548	548
-src/starmap/COUNCIL.C	Council_Setup	c-def	637	679	agreed	5			637	637	637	637	637
-src/starmap/COUNCIL.C	Council_Load_Pics	c-def	684	721	agreed	5			684	684	684	684	684
-src/starmap/COUNCIL.C	Council_Speaker_Pic	c-def	725	736	agreed	5			725	725	725	725	725
-src/starmap/COUNCIL.C	Council_Share_Techs	c-def	743	834	agreed	5			743	743	743	743	743
+src/starmap/CMBTFIRE.C	Move_Cost	c-def	393	403	agreed	5			393	393	393	393	393
+src/starmap/CMBTFIRE.C	Find_Combat_Path	c-def	411	499	agreed	5			411	411	411	411	411
+src/starmap/CMBTFIRE.C	N_Missiles_Stopped	c-def	504	515	agreed	5			504	504	504	504	504
+src/starmap/CMBTFIRE.C	Move_Missile	c-def	522	597	majority	3	rx_brace,rx_line				522	522	522
+src/starmap/CMBTFIRE.C	Defensive_Fire_Check	c-def	604	635	agreed	5			604	604	604	604	604
+src/starmap/CMBTFIRE.C	Reverse_Beam_Colors	c-def	639	645	agreed	5			639	639	639	639	639
+src/starmap/CMBTFIRE.C	Draw_Beam_Segment	c-def	650	689	majority	3	rx_brace,rx_line				650	650	650
+src/starmap/CMBTFIRE.C	Draw_Beam	c-def	696	772	agreed	5			696	696	696	696	696
+src/starmap/CMBTFIRE.C	Fire_Beam_Weapon	c-def	778	833	agreed	5			778	778	778	778	778
+src/starmap/CMBTFIRE.C	Draw_Combat_Ray	c-def	840	1011	agreed	5			840	840	840	840	840
+src/starmap/CMBTFIRE.C	Draw_Damage_Indicator	c-def	1017	1078	agreed	5			1017	1017	1017	1017	1017
+src/starmap/CMBTFIRE.C	Get_Ray_Side_Step	c-def	1083	1102	agreed	5			1083	1083	1083	1083	1083
+src/starmap/CMBTFIRE.C	Draw_Missile_Flight	c-def	1106	1125	agreed	5			1106	1106	1106	1106	1106
+src/starmap/CMBTFIRE.C	Fire_Special_Weapon	c-def	1141	1378	agreed	5			1141	1141	1141	1141	1141
+src/starmap/CMBTFIRE.C	Apply_Damage_To_Planet	c-def	1384	1398	agreed	5			1384	1384	1384	1384	1384
+src/starmap/CMBTFIRE.C	Resolve_Missile	c-def	1409	1499	agreed	5			1409	1409	1409	1409	1409
+src/starmap/CMBTLOOP.C	Tactical_Combat	c-def	247	338	agreed	5			247	247	247	247	247
+src/starmap/CMBTLOOP.C	Draw_Combat_Screen	c-def	343	351	agreed	5			343	343	343	343	343
+src/starmap/CMBTLOOP.C	Update_Missile_Turns	c-def	356	369	agreed	5			356	356	356	356	356
+src/starmap/CMBTLOOP.C	Remove_Spent_Missiles	c-def	373	385	agreed	5			373	373	373	373	373
+src/starmap/CMBTLOOP.C	Next_Ship	c-def	390	396	agreed	5			390	390	390	390	390
+src/starmap/CMBTLOOP.C	Do_Combat_Turn	c-def	406	626	agreed	5			406	406	406	406	406
+src/starmap/CMBTLOOP.C	Init_Ship_For_Start_Of_Turn	c-def	634	689	agreed	5			634	634	634	634	634
+src/starmap/CMBTLOOP.C	Draw_Combat_Info_Line	c-def	696	747	agreed	5			696	696	696	696	696
+src/starmap/CMBTLOOP.C	Draw_Main_Combat_Screen	c-def	753	780	agreed	5			753	753	753	753	753
+src/starmap/CMBTLOOP.C	Draw_Ship	c-def	787	874	agreed	5			787	787	787	787	787
+src/starmap/CMBTLOOP.C	Set_Legal_Moves	c-def	886	1053	agreed	5			886	886	886	886	886
+src/starmap/CMBTLOOP.C	Move_Ship	c-def	1061	1143	agreed	5			1061	1061	1061	1061	1061
+src/starmap/CMBTLOOP.C	Get_Attack_Range	c-def	1150	1199	agreed	5			1150	1150	1150	1150	1150
+src/starmap/CMBTLOOP.C	Adjust_Range_For_Retreat	c-def	1204	1218	agreed	5			1204	1204	1204	1204	1204
+src/starmap/CMBTLOOP.C	Range_Between_Squares	c-def	1222	1233	agreed	5			1222	1222	1222	1222	1222
+src/starmap/CMBTLOOP.C	Sort_Ship_Initiative	c-def	1239	1293	agreed	5			1239	1239	1239	1239	1239
+src/starmap/CMBTLOOP.C	Add_Tactical_Combat_Fields	c-def	1301	1385	agreed	5			1301	1301	1301	1301	1301
+src/starmap/CMBTLOOP.C	Draw_Fake_Combat_Buttons	c-def	1391	1463	agreed	5			1391	1391	1391	1391	1391
+src/starmap/CMBTLOOP.C	Draw_Missile	c-def	1470	1572	agreed	5			1470	1470	1470	1470	1470
+src/starmap/CMBTLOOP.C	Get_Aim_Point_X	c-def	1576	1579	agreed	5			1576	1576	1576	1576	1576
+src/starmap/CMBTLOOP.C	Get_Aim_Point_Y	c-def	1583	1586	agreed	5			1583	1583	1583	1583	1583
+src/starmap/CMBTLOOP.C	Get_Fire_Point_X	c-def	1590	1610	agreed	5			1590	1590	1590	1590	1590
+src/starmap/CMBTLOOP.C	Get_Fire_Point_Y	c-def	1614	1634	agreed	5			1614	1614	1614	1614	1614
+src/starmap/COLONIZE.C	Explore_And_Colonize_Stars	c-def	68	161	agreed	5			68	68	68	68	68
+src/starmap/COLONIZE.C	Colonize_Popup	c-def	166	210	agreed	5			166	166	166	166	166
+src/starmap/COLONIZE.C	Draw_Colonize_Popup	c-def	215	246	agreed	5			215	215	215	215	215
+src/starmap/COLONIZE.C	Load_Colonize_Popup	c-def	250	259	agreed	5			250	250	250	250	250
+src/starmap/COLONIZE.C	Print_Planet_Info	c-def	264	344	agreed	5			264	264	264	264	264
+src/starmap/COMBAT.C	Refresh_Combat_Screen	c-def	250	254	agreed	5			250	250	250	250	250
+src/starmap/COMBAT.C	Load_Combat_Pictures	c-def	259	319	agreed	5			259	259	259	259	259
+src/starmap/COMBAT.C	Set_Combat_Background	c-def	323	327	agreed	5			323	323	323	323	323
+src/starmap/COMBAT.C	Allocate_Combat_Buffers	c-def	331	342	agreed	5			331	331	331	331	331
+src/starmap/COMBAT.C	Clear_Combat_Data	c-def	347	402	agreed	5			347	347	347	347	347
+src/starmap/COMBAT.C	Load_Combat_Ship	c-def	406	442	agreed	5			406	406	406	406	406
+src/starmap/COMBAT.C	Add_Combat_Stack	c-def	447	479	agreed	5			447	447	447	447	447
+src/starmap/COMBAT.C	Allocate_Next_Block2	c-def	484	500	agreed	5			484	484	484	484	484
+src/starmap/COMBAT.C	Deploy_Ships	c-def	506	560	agreed	5			506	506	506	506	506
+src/starmap/COMBAT.C	Draw_Stream_Projector	c-def	565	606	agreed	5			565	565	565	565	565
+src/starmap/COMBAT.C	Draw_Tech_Nullifier	c-def	610	649	majority	3	rx_brace,rx_line				610	610	610
+src/starmap/COMBAT.C	Draw_Glowing_Ship	c-def	654	697	agreed	5			654	654	654	654	654
+src/starmap/COMBAT.C	Draw_Stasis_Beam	c-def	701	726	majority	3	rx_brace,rx_line				701	701	701
+src/starmap/COMBAT.C	Apply_Damage_To_Stack	c-def	733	760	majority	3	rx_brace,rx_line				733	733	733
+src/starmap/COMBAT.C	Repulsor_Beam	c-def	766	801	agreed	5			766	766	766	766	766
+src/starmap/COMBAT.C	Pulsar	c-def	807	868	agreed	5			807	807	807	807	807
+src/starmap/COMBAT.C	Choose_Stasis_Target	c-def	875	917	agreed	5			875	875	875	875	875
+src/starmap/COMBAT.C	Start_Combat	c-def	925	1004	agreed	5			925	925	925	925	925
+src/starmap/COMBAT.C	Draw_Anti_Missile_Fire	c-def	1010	1109	agreed	5			1010	1010	1010	1010	1010
+src/starmap/COMBAT.C	Retreat_Ship	c-def	1114	1175	agreed	5			1114	1114	1114	1114	1114
+src/starmap/COMBAT.C	Dissolve_Stack	c-def	1180	1211	agreed	5			1180	1180	1180	1180	1180
+src/starmap/COMBAT.C	Draw_Repulsor_Beam	c-def	1216	1313	agreed	5			1216	1216	1216	1216	1216
+src/starmap/COUNCIL.C	Main_Council_Screen	c-def	116	542	agreed	5			116	116	116	116	116
+src/starmap/COUNCIL.C	Draw_Main_Council_Screen	c-def	548	632	agreed	5			548	548	548	548	548
+src/starmap/COUNCIL.C	Reload_Main_Council_Screen	c-def	637	679	agreed	5			637	637	637	637	637
+src/starmap/COUNCIL.C	Load_Council_Screen	c-def	684	721	agreed	5			684	684	684	684	684
+src/starmap/COUNCIL.C	Get_Council_Speaker	c-def	725	736	agreed	5			725	725	725	725	725
+src/starmap/COUNCIL.C	Share_NPC_Techs	c-def	743	834	agreed	5			743	743	743	743	743
 src/starmap/DESIGN.C	Design_Screen	c-def	474	736	agreed	5			474	474	474	474	474
-src/starmap/DESIGN.C	Design_Get	c-def	740	743	agreed	5			740	740	740	740	740
-src/starmap/DESIGN.C	Design_Weapon	c-def	747	753	agreed	5			747	747	747	747	747
-src/starmap/DESIGN.C	Design_Setup	c-def	757	769	agreed	5			757	757	757	757	757
-src/starmap/DESIGN.C	Design_New	c-def	773	781	agreed	5			773	773	773	773	773
-src/starmap/DESIGN.C	Design_Clear	c-def	785	802	agreed	5			785	785	785	785	785
-src/starmap/DESIGN.C	Design_Load_Pics	c-def	806	822	agreed	5			806	806	806	806	806
-src/starmap/DESIGN.C	Design_Add_Controls	c-def	826	864	agreed	5			826	826	826	826	826
-src/starmap/DESIGN.C	Design_Best_Techs	c-def	869	893	agreed	5			869	869	869	869	869
-src/starmap/DESIGN.C	Design_Update_Flags	c-def	899	1060	agreed	5			899	899	899	899	899
-src/starmap/DESIGN.C	Design_Draw	c-def	1065	1267	agreed	5			1065	1065	1065	1065	1065
-src/starmap/DESIGN.C	Design_Slot_Empty	c-def	1271	1280	agreed	5			1271	1271	1271	1271	1271
-src/starmap/DESIGN.C	Design_Hits	c-def	1284	1287	agreed	5			1284	1284	1284	1284	1284
-src/starmap/DESIGN.C	Design_Weapon_Count	c-def	1291	1294	agreed	5			1291	1291	1291	1291	1291
-src/starmap/DESIGN.C	Design_Drop_Weapon	c-def	1298	1301	agreed	5			1298	1298	1298	1298	1298
-src/starmap/DESIGN.C	Design_Weapon_Kind	c-def	1305	1324	agreed	5			1305	1305	1305	1305	1305
-src/starmap/DESIGN.C	Design_Special	c-def	1328	1334	agreed	5			1328	1328	1328	1328	1328
-src/starmap/DESIGN.C	Design_Total_Space	c-def	1338	1347	agreed	5			1338	1338	1338	1338	1338
-src/starmap/DESIGN.C	Design_Print_Number	c-def	1352	1358	agreed	5			1352	1352	1352	1352	1352
-src/starmap/DESIGN.C	Design_Print_Tenths	c-def	1362	1375	agreed	5			1362	1362	1362	1362	1362
-src/starmap/DESIGN.C	Design_Print_Damage	c-def	1379	1391	agreed	5			1379	1379	1379	1379	1379
-src/starmap/DESIGN.C	Design_Engines	c-def	1396	1419	agreed	5			1396	1396	1396	1396	1396
-src/starmap/DESIGN.C	Design_Cost	c-def	1424	1554	agreed	5			1424	1424	1424	1424	1424
-src/starmap/DESIGN.C	Design_Space	c-def	1559	1690	agreed	5			1559	1559	1559	1559	1559
+src/starmap/DESIGN.C	Get_Current_Design	c-def	740	743	agreed	5			740	740	740	740	740
+src/starmap/DESIGN.C	Current_Design_Weapon	c-def	747	753	agreed	5			747	747	747	747	747
+src/starmap/DESIGN.C	Set_Up_Design	c-def	757	769	agreed	5			757	757	757	757	757
+src/starmap/DESIGN.C	Make_New_Design	c-def	773	781	agreed	5			773	773	773	773	773
+src/starmap/DESIGN.C	Clear_Design	c-def	785	802	agreed	5			785	785	785	785	785
+src/starmap/DESIGN.C	Load_Ship_Design_Screen	c-def	806	822	agreed	5			806	806	806	806	806
+src/starmap/DESIGN.C	Add_Design_Buttons	c-def	826	864	agreed	5			826	826	826	826	826
+src/starmap/DESIGN.C	Find_Best_Weapon_And_Special	c-def	869	893	agreed	5			869	869	869	869	869
+src/starmap/DESIGN.C	Update_Replacement_Flags	c-def	899	1060	agreed	5			899	899	899	899	899
+src/starmap/DESIGN.C	Draw_Design_Screen	c-def	1065	1267	agreed	5			1065	1065	1065	1065	1065
+src/starmap/DESIGN.C	Weapon_Slot_Is_Empty	c-def	1271	1280	agreed	5			1271	1271	1271	1271	1271
+src/starmap/DESIGN.C	Update_Current_Design_Hits	c-def	1284	1287	agreed	5			1284	1284	1284	1284	1284
+src/starmap/DESIGN.C	Current_Design_Weapon_Count	c-def	1291	1294	agreed	5			1291	1291	1291	1291	1291
+src/starmap/DESIGN.C	Clear_First_Weapon_Slot	c-def	1298	1301	agreed	5			1298	1298	1298	1298	1298
+src/starmap/DESIGN.C	Current_Design_Weapon_Type	c-def	1305	1324	agreed	5			1305	1305	1305	1305	1305
+src/starmap/DESIGN.C	Current_Design_Special	c-def	1328	1334	agreed	5			1328	1328	1328	1328	1328
+src/starmap/DESIGN.C	Total_Design_Space	c-def	1338	1347	agreed	5			1338	1338	1338	1338	1338
+src/starmap/DESIGN.C	Print_Integer_Right2	c-def	1352	1358	agreed	5			1352	1352	1352	1352	1352
+src/starmap/DESIGN.C	Print_Tenths_Right	c-def	1362	1375	agreed	5			1362	1362	1362	1362	1362
+src/starmap/DESIGN.C	Print_Weapon_Damage	c-def	1379	1391	agreed	5			1379	1379	1379	1379	1379
+src/starmap/DESIGN.C	Calc_Design_Engines	c-def	1396	1419	agreed	5			1396	1396	1396	1396	1396
+src/starmap/DESIGN.C	Total_Design_Cost	c-def	1424	1554	agreed	5			1424	1424	1424	1424	1424
+src/starmap/DESIGN.C	Total_Space_Used	c-def	1559	1690	agreed	5			1559	1559	1559	1559	1559
 src/starmap/DESIGNUI.C	Stack_From_Design	c-def	129	195	majority	3	rx_brace,rx_line				129	129	129
-src/starmap/DESIGNUI.C	Max_Of	c-def	199	205	agreed	5			199	199	199	199	199
-src/starmap/DESIGNUI.C	Specials_Maneuver	c-def	209	219	agreed	5			209	209	209	209	209
+src/starmap/DESIGNUI.C	Max	c-def	199	205	agreed	5			199	199	199	199	199
+src/starmap/DESIGNUI.C	Max_Of_Three	c-def	209	219	agreed	5			209	209	209	209	209
 src/starmap/DESIGNUI.C	Best_Computer	c-def	223	233	agreed	5			223	223	223	223	223
 src/starmap/DESIGNUI.C	Best_ECM	c-def	237	247	agreed	5			237	237	237	237	237
 src/starmap/DESIGNUI.C	Base_ECM_Cost	c-def	252	268	agreed	5			252	252	252	252	252
 src/starmap/DESIGNUI.C	Base_Computer_Cost	c-def	273	286	majority	3	rx_brace,rx_line				273	273	273
 src/starmap/DESIGNUI.C	Best_Base_Missile	c-def	291	303	agreed	5			291	291	291	291	291
 src/starmap/DESIGNUI.C	Base_Weapon_Cost	c-def	307	320	majority	3	rx_brace,rx_line				307	307	307
-src/starmap/DESIGNUI.C	Best_Shield	c-def	325	334	agreed	5			325	325	325	325	325
+src/starmap/DESIGNUI.C	Best_Ship_Shield	c-def	325	334	agreed	5			325	325	325	325	325
 src/starmap/DESIGNUI.C	Base_Shield_Cost	c-def	338	351	majority	3	rx_brace,rx_line				338	338	338
-src/starmap/DESIGNUI.C	Base_Hull_Armour_Cost	c-def	356	375	agreed	5			356	356	356	356	356
-src/starmap/DESIGNUI.C	Shield_Absorb	c-def	379	385	agreed	5			379	379	379	379	379
-src/starmap/DESIGNUI.C	Weapon_Row_Texts	c-def	390	403	majority	3	rx_brace,rx_line				390	390	390
-src/starmap/DESIGNUI.C	Design_Pick_Part	c-def	409	461	agreed	5			409	409	409	409	409
-src/starmap/DESIGNUI.C	Design_List_Redraw	c-def	465	469	agreed	5			465	465	465	465	465
-src/starmap/DESIGNUI.C	Design_Armour_List	c-def	474	499	agreed	5			474	474	474	474	474
-src/starmap/DESIGNUI.C	Design_Computer_List	c-def	504	529	agreed	5			504	504	504	504	504
-src/starmap/DESIGNUI.C	Design_Shield_List	c-def	534	559	agreed	5			534	534	534	534	534
-src/starmap/DESIGNUI.C	Design_Engine_List	c-def	564	589	agreed	5			564	564	564	564	564
-src/starmap/DESIGNUI.C	Design_Maneuver_List	c-def	593	612	agreed	5			593	593	593	593	593
-src/starmap/DESIGNUI.C	Design_ECM_List	c-def	617	642	agreed	5			617	617	617	617	617
-src/starmap/DESIGNUI.C	Design_Weapon_List	c-def	647	689	majority	3	rx_brace,rx_line				647	647	647
-src/starmap/DESIGNUI.C	Design_Special_List	c-def	694	738	agreed	5			694	694	694	694	694
-src/starmap/DESIGNUI.C	Design_Pick_Armour	c-def	743	835	agreed	5			743	743	743	743	743
-src/starmap/DESIGNUI.C	Design_Pick_Shield	c-def	840	965	agreed	5			840	840	840	840	840
-src/starmap/DESIGNUI.C	Design_Pick_Computer	c-def	970	1095	agreed	5			970	970	970	970	970
-src/starmap/DESIGNUI.C	Design_Pick_ECM	c-def	1100	1224	agreed	5			1100	1100	1100	1100	1100
-src/starmap/DESIGNUI.C	Design_Pick_Engine	c-def	1230	1365	agreed	5			1230	1230	1230	1230	1230
-src/starmap/DESIGNUI.C	Design_Pick_Maneuver	c-def	1371	1496	agreed	5			1371	1371	1371	1371	1371
-src/starmap/DESIGNUI.C	Design_Pick_Weapon	c-def	1505	1713	agreed	5			1505	1505	1505	1505	1505
-src/starmap/DESIGNUI.C	Design_Pick_Special	c-def	1719	1876	agreed	5			1719	1719	1719	1719	1719
-src/starmap/DESIGNUI.C	Design_Part_Cost	c-def	1882	1992	agreed	5			1882	1882	1882	1882	1882
-src/starmap/DESIGNUI.C	Design_Part_Space	c-def	1998	2104	agreed	5			1998	1998	1998	1998	1998
-src/starmap/DESIGNUI.C	Design_Set_Weapon	c-def	2109	2112	agreed	5			2109	2109	2109	2109	2109
-src/starmap/DESIGNUI.C	Design_Set_Weapon_Count	c-def	2116	2119	agreed	5			2116	2116	2116	2116	2116
-src/starmap/DESIGNUI.C	Design_Set_Special	c-def	2123	2129	agreed	5			2123	2123	2123	2123	2123
-src/starmap/DESIGNUI.C	Design_Set_Computer	c-def	2133	2136	agreed	5			2133	2133	2133	2133	2133
-src/starmap/DESIGNUI.C	Design_Set_ECM	c-def	2140	2143	agreed	5			2140	2140	2140	2140	2140
-src/starmap/DESIGNUI.C	Design_Set_Shield	c-def	2147	2150	agreed	5			2147	2147	2147	2147	2147
-src/starmap/DESIGNUI.C	Design_Set_Engine	c-def	2154	2157	agreed	5			2154	2154	2154	2154	2154
-src/starmap/DESIGNUI.C	Design_Set_Armour	c-def	2161	2164	agreed	5			2161	2161	2161	2161	2161
-src/starmap/DESIGNUI.C	Design_Set_Maneuver	c-def	2168	2171	agreed	5			2168	2168	2168	2168	2168
-src/starmap/DESIGNUI.C	Design_Update_Space	c-def	2175	2180	agreed	5			2175	2175	2175	2175	2175
-src/starmap/DIPLOAI.C	Diplo_Propose	c-def	51	224	agreed	5			51	51	51	51	51
-src/starmap/DIPLOAI.C	Diplo_React	c-def	234	292	agreed	5			234	234	234	234	234
-src/starmap/DIPLOAI.C	Diplo_Turn_Decay	c-def	297	353	agreed	5			297	297	297	297	297
-src/starmap/DIPLOAI.C	Fleet_Toward_Player	c-def	357	366	agreed	5			357	357	357	357	357
-src/starmap/DIPLOAI.C	Diplo_Military_Ratio	c-def	371	408	agreed	5			371	371	371	371	371
-src/starmap/DIPLOAI.C	Diplo_Production_Ratio	c-def	412	435	agreed	5			412	412	412	412	412
-src/starmap/DIPLOMAC.C	Audience_Screen	c-def	220	364	agreed	5			220	220	220	220	220
-src/starmap/DIPLOMAC.C	Diplo_Audience_Redraw	c-def	369	387	agreed	5			369	369	369	369	369
-src/starmap/DIPLOMAC.C	Diplo_Greeting	c-def	393	414	agreed	5			393	393	393	393	393
-src/starmap/DIPLOMAC.C	Diplo_Message_Text	c-def	421	615	agreed	5			421	421	421	421	421
-src/starmap/DIPLOMAC.C	Diplo_Append_Tech	c-def	620	628	agreed	5			620	620	620	620	620
-src/starmap/DIPLOMAC.C	Diplo_Append_Tech_Name	c-def	632	639	agreed	5			632	632	632	632	632
-src/starmap/DIPLOMAC.C	Near_Heap_Strlen	c-def	643	650	agreed	5			643	643	643	643	643
-src/starmap/DIPLOMAC.C	Diplo_Relation_Change	c-def	660	758	agreed	5			660	660	660	660	660
-src/starmap/DIPLOMAC.C	Diplo_Declare_War	c-def	764	792	majority	3	rx_brace,rx_line				764	764	764
-src/starmap/DIPLOMAC.C	Diplo_Break_Treaty	c-def	803	848	majority	3	rx_brace,rx_line				803	803	803
-src/starmap/DIPLOMAC.C	Diplo_End_Trade	c-def	855	882	majority	3	rx_brace,rx_line				855	855	855
-src/starmap/DIPLOMAC.C	Diplo_Relations_Turn	c-def	890	965	agreed	5			890	890	890	890	890
-src/starmap/DIPLOMAC.C	Diplo_Proposal_Answer	c-def	973	1076	agreed	5			973	973	973	973	973
-src/starmap/DIPLOMAC.C	Diplo_Proposal_Redraw	c-def	1081	1096	agreed	5			1081	1081	1081	1081	1081
-src/starmap/DIPLOMAC.C	Diplo_Append_Gift	c-def	1101	1121	majority	3	rx_brace,rx_line				1101	1101	1101
-src/starmap/DIPLOMAC.C	Diplo_Append_Sweetener	c-def	1126	1151	majority	3	rx_brace,rx_line				1126	1126	1126
-src/starmap/DIPLOMAC.C	Diplo_Message_Redraw	c-def	1156	1172	agreed	5			1156	1156	1156	1156	1156
-src/starmap/DIPLOMAC.C	Diplo_Set_Trade	c-def	1177	1199	majority	3	rx_brace,rx_line				1177	1177	1177
-src/starmap/DIPLOMAC.C	Diplo_Set_Treaty	c-def	1203	1207	agreed	5			1203	1203	1203	1203	1203
-src/starmap/DIPLOMAC.C	Diplo_Make_Peace	c-def	1212	1225	majority	3	rx_brace,rx_line				1212	1212	1212
-src/starmap/DIPLOMAC.C	Diplo_Ally_Enemy_Check	c-def	1231	1259	agreed	5			1231	1231	1231	1231	1231
-src/starmap/DIPLOMAC.C	Diplo_Interests_Minus10	c-def	1263	1269	agreed	5			1263	1263	1263	1263	1263
-src/starmap/DIPLOMAC.C	Diplo_Tech_Worth	c-def	1277	1393	agreed	5			1277	1277	1277	1277	1277
-src/starmap/DIPLOMAC.C	Diplo_Tradeable_Techs	c-def	1398	1421	agreed	5			1398	1398	1398	1398	1398
-src/starmap/DIPLOMAC.C	Diplo_Techs_Lacked	c-def	1427	1459	agreed	5			1427	1427	1427	1427	1427
-src/starmap/DIPLOMAC.C	Tech_List_Kind_Value	c-def	1479	1489	agreed	5			1479	1479	1479	1479	1479
-src/starmap/DIPLOMAC.C	Diplo_Random_Tech	c-def	1494	1508	agreed	5			1494	1494	1494	1494	1494
-src/starmap/DIPLOMAC.C	Diplo_Offer_Techs	c-def	1514	1547	agreed	5			1514	1514	1514	1514	1514
-src/starmap/DIPLOMAC.C	Tech_Receive	c-def	1556	1663	majority	3	rx_brace,rx_line				1556	1556	1556
-src/starmap/DIPLOMAC.C	Diplo_Battle_Relations	c-def	1672	1748	agreed	5			1672	1672	1672	1672	1672
-src/starmap/DIPLOMAC.C	Diplo_AI_Pairs_Turn	c-def	1762	1828	agreed	5			1762	1762	1762	1762	1762
-src/starmap/DIPLOMAC.C	Diplo_Break_Conflicting_Allies	c-def	1834	1847	agreed	5			1834	1834	1834	1834	1834
-src/starmap/DIPLOMAC.C	Diplo_Player_Menu	c-def	1855	1940	agreed	5			1855	1855	1855	1855	1855
-src/starmap/DIPLOMAC.C	Diplo_Propose_Treaty	c-def	1950	2068	agreed	5			1950	1950	1950	1950	1950
-src/starmap/DIPLOMAC.C	Diplo_Pick_Empire	c-def	2073	2104	agreed	5			2073	2073	2073	2073	2073
-src/starmap/DIPLOMAC.C	Diplo_AI_Answer	c-def	2112	2160	agreed	5			2112	2112	2112	2112	2112
-src/starmap/DIPLOMAC.C	Diplo_Show_Reply	c-def	2166	2226	majority	3	rx_brace,rx_line				2166	2166	2166
-src/starmap/DIPLOMAC.C	Diplo_Ask_Sweetener	c-def	2234	2293	agreed	5			2234	2234	2234	2234	2234
-src/starmap/DIPLOMAC.C	Diplo_Reply_Redraw	c-def	2298	2308	agreed	5			2298	2298	2298	2298	2298
-src/starmap/DIPLOMAC.C	Diplo_Min_Interest	c-def	2313	2329	agreed	5			2313	2313	2313	2313	2313
-src/starmap/DIPLOMAC.C	Diplo_Player_Threats	c-def	2340	2426	agreed	5			2340	2340	2340	2340	2340
-src/starmap/DIPLOMAC.C	Diplo_Offer_Trade	c-def	2432	2461	agreed	5			2432	2432	2432	2432	2432
-src/starmap/DIPLOMAC.C	Diplo_Tech_Exchange	c-def	2470	2601	agreed	5			2470	2470	2470	2470	2470
-src/starmap/DIPLOMAC.C	Diplo_Gift	c-def	2612	2721	agreed	5			2612	2612	2612	2612	2612
-src/starmap/DIPLOMAC.C	Diplo_Play_Mood_Music	c-def	2726	2741	majority	3	rx_brace,rx_line				2726	2726	2726
-src/starmap/DIPLOMAC.C	Diplo_Portrait_Anim	c-def	2747	2832	agreed	5			2747	2747	2747	2747	2747
-src/starmap/DIPLOMAC.C	Diplo_Load_Pics	c-def	2837	2854	agreed	5			2837	2837	2837	2837	2837
+src/starmap/DESIGNUI.C	Base_Hull_Armor_Cost	c-def	356	375	agreed	5			356	356	356	356	356
+src/starmap/DESIGNUI.C	Shield_Absorption	c-def	379	385	agreed	5			379	379	379	379	379
+src/starmap/DESIGNUI.C	Weapon_Name_And_Ammo_Strings	c-def	390	403	majority	3	rx_brace,rx_line				390	390	390
+src/starmap/DESIGNUI.C	Do_Replacement_Box	c-def	409	461	agreed	5			409	409	409	409	409
+src/starmap/DESIGNUI.C	Redraw_Main_Design_Screen_To_Background	c-def	465	469	agreed	5			465	465	465	465	465
+src/starmap/DESIGNUI.C	Armor_Choices	c-def	474	499	agreed	5			474	474	474	474	474
+src/starmap/DESIGNUI.C	Computer_Choices	c-def	504	529	agreed	5			504	504	504	504	504
+src/starmap/DESIGNUI.C	Shield_Choices	c-def	534	559	agreed	5			534	534	534	534	534
+src/starmap/DESIGNUI.C	Engine_Choices	c-def	564	589	agreed	5			564	564	564	564	564
+src/starmap/DESIGNUI.C	Maneuver_Choices	c-def	593	612	agreed	5			593	593	593	593	593
+src/starmap/DESIGNUI.C	ECM_Choices	c-def	617	642	agreed	5			617	617	617	617	617
+src/starmap/DESIGNUI.C	Weapon_Slot_Choices	c-def	647	689	majority	3	rx_brace,rx_line				647	647	647
+src/starmap/DESIGNUI.C	Special_Slot_Choices	c-def	694	738	agreed	5			694	694	694	694	694
+src/starmap/DESIGNUI.C	Armor_Replacement_Box	c-def	743	835	agreed	5			743	743	743	743	743
+src/starmap/DESIGNUI.C	Shield_Replacement_Box	c-def	840	965	agreed	5			840	840	840	840	840
+src/starmap/DESIGNUI.C	Computer_Replacement_Box	c-def	970	1095	agreed	5			970	970	970	970	970
+src/starmap/DESIGNUI.C	ECM_Replacement_Box	c-def	1100	1224	agreed	5			1100	1100	1100	1100	1100
+src/starmap/DESIGNUI.C	Engine_Replacement_Box	c-def	1230	1365	agreed	5			1230	1230	1230	1230	1230
+src/starmap/DESIGNUI.C	Maneuver_Replacement_Box	c-def	1371	1496	agreed	5			1371	1371	1371	1371	1371
+src/starmap/DESIGNUI.C	Weapons_Replacement_Box	c-def	1505	1713	agreed	5			1505	1505	1505	1505	1505
+src/starmap/DESIGNUI.C	Special_Systems_Box	c-def	1719	1876	agreed	5			1719	1719	1719	1719	1719
+src/starmap/DESIGNUI.C	Part_Cost	c-def	1882	1992	agreed	5			1882	1882	1882	1882	1882
+src/starmap/DESIGNUI.C	Part_Space	c-def	1998	2104	agreed	5			1998	1998	1998	1998	1998
+src/starmap/DESIGNUI.C	Set_Current_Design_Weapon	c-def	2109	2112	agreed	5			2109	2109	2109	2109	2109
+src/starmap/DESIGNUI.C	Set_Current_Design_Weapon_Count	c-def	2116	2119	agreed	5			2116	2116	2116	2116	2116
+src/starmap/DESIGNUI.C	Set_Current_Design_Special	c-def	2123	2129	agreed	5			2123	2123	2123	2123	2123
+src/starmap/DESIGNUI.C	Set_Current_Design_Computer	c-def	2133	2136	agreed	5			2133	2133	2133	2133	2133
+src/starmap/DESIGNUI.C	Set_Current_Design_ECM	c-def	2140	2143	agreed	5			2140	2140	2140	2140	2140
+src/starmap/DESIGNUI.C	Set_Current_Design_Shield	c-def	2147	2150	agreed	5			2147	2147	2147	2147	2147
+src/starmap/DESIGNUI.C	Set_Current_Design_Engine	c-def	2154	2157	agreed	5			2154	2154	2154	2154	2154
+src/starmap/DESIGNUI.C	Set_Current_Design_Armor	c-def	2161	2164	agreed	5			2161	2161	2161	2161	2161
+src/starmap/DESIGNUI.C	Set_Current_Design_Maneuver	c-def	2168	2171	agreed	5			2168	2168	2168	2168	2168
+src/starmap/DESIGNUI.C	Update_Current_Design_Space	c-def	2175	2180	agreed	5			2175	2175	2175	2175	2175
+src/starmap/DIPLOAI.C	Determine_Good_Message	c-def	51	224	agreed	5			51	51	51	51	51
+src/starmap/DIPLOAI.C	Determine_Bad_Message	c-def	234	292	agreed	5			234	234	234	234	234
+src/starmap/DIPLOAI.C	Modifier_Diplomacy_Adjustments	c-def	297	353	agreed	5			297	297	297	297	297
+src/starmap/DIPLOAI.C	Fleet_Is_Heading_For_Player	c-def	357	366	agreed	5			357	357	357	357	357
+src/starmap/DIPLOAI.C	Fleet_Comparison	c-def	371	408	agreed	5			371	371	371	371	371
+src/starmap/DIPLOAI.C	Production_Comparison	c-def	412	435	agreed	5			412	412	412	412	412
+src/starmap/DIPLOMAC.C	Diplomacy_Screen	c-def	220	364	agreed	5			220	220	220	220	220
+src/starmap/DIPLOMAC.C	Draw_Ambassador_Screen	c-def	369	387	agreed	5			369	369	369	369	369
+src/starmap/DIPLOMAC.C	Get_Diplomacy_Greeting	c-def	393	414	agreed	5			393	393	393	393	393
+src/starmap/DIPLOMAC.C	Get_Diplomacy_Statement	c-def	421	615	agreed	5			421	421	421	421	421
+src/starmap/DIPLOMAC.C	Add_Statement_Tech	c-def	620	628	agreed	5			620	620	620	620	620
+src/starmap/DIPLOMAC.C	Add_Statement_Tech_Name	c-def	632	639	agreed	5			632	632	632	632	632
+src/starmap/DIPLOMAC.C	Get_Statement_Length	c-def	643	650	agreed	5			643	643	643	643	643
+src/starmap/DIPLOMAC.C	Change_Relations	c-def	660	758	agreed	5			660	660	660	660	660
+src/starmap/DIPLOMAC.C	Declare_War	c-def	764	792	majority	3	rx_brace,rx_line				764	764	764
+src/starmap/DIPLOMAC.C	Break_Treaties	c-def	803	848	majority	3	rx_brace,rx_line				803	803	803
+src/starmap/DIPLOMAC.C	Break_Trade	c-def	855	882	majority	3	rx_brace,rx_line				855	855	855
+src/starmap/DIPLOMAC.C	Diplomacy_Growth	c-def	890	965	agreed	5			890	890	890	890	890
+src/starmap/DIPLOMAC.C	Get_Human_Treaty_Choice	c-def	973	1076	agreed	5			973	973	973	973	973
+src/starmap/DIPLOMAC.C	Draw_Human_Proposal_Choice	c-def	1081	1096	agreed	5			1081	1081	1081	1081	1081
+src/starmap/DIPLOMAC.C	Add_Statement_Gift	c-def	1101	1121	majority	3	rx_brace,rx_line				1101	1101	1101
+src/starmap/DIPLOMAC.C	Add_Statement_Incentive	c-def	1126	1151	majority	3	rx_brace,rx_line				1126	1126	1126
+src/starmap/DIPLOMAC.C	Draw_Diplomacy_Statement	c-def	1156	1172	agreed	5			1156	1156	1156	1156	1156
+src/starmap/DIPLOMAC.C	Start_Trade_Agreement	c-def	1177	1199	majority	3	rx_brace,rx_line				1177	1177	1177
+src/starmap/DIPLOMAC.C	Start_Treaty	c-def	1203	1207	agreed	5			1203	1203	1203	1203	1203
+src/starmap/DIPLOMAC.C	Declare_Peace	c-def	1212	1225	majority	3	rx_brace,rx_line				1212	1212	1212
+src/starmap/DIPLOMAC.C	Check_Alliance_Conflict	c-def	1231	1259	agreed	5			1231	1231	1231	1231	1231
+src/starmap/DIPLOMAC.C	Adjust_Diplomat_Modifiers	c-def	1263	1269	agreed	5			1263	1263	1263	1263	1263
+src/starmap/DIPLOMAC.C	Get_Tech_Exchange_Expectation	c-def	1277	1393	agreed	5			1277	1277	1277	1277	1277
+src/starmap/DIPLOMAC.C	Get_Exchange_Tech_List	c-def	1398	1421	agreed	5			1398	1398	1398	1398	1398
+src/starmap/DIPLOMAC.C	Get_Differential_Tech_List	c-def	1427	1459	agreed	5			1427	1427	1427	1427	1427
+src/starmap/DIPLOMAC.C	Get_Tech_List_Kind_Value	c-def	1479	1489	agreed	5			1479	1479	1479	1479	1479
+src/starmap/DIPLOMAC.C	Pick_Random_Exchange_Tech	c-def	1494	1508	agreed	5			1494	1494	1494	1494	1494
+src/starmap/DIPLOMAC.C	Build_Offer_Tech_List	c-def	1514	1547	agreed	5			1514	1514	1514	1514	1514
+src/starmap/DIPLOMAC.C	Player_Gets_Tech	c-def	1556	1663	majority	3	rx_brace,rx_line				1556	1556	1556
+src/starmap/DIPLOMAC.C	Change_Combat_Relations	c-def	1672	1748	agreed	5			1672	1672	1672	1672	1672
+src/starmap/DIPLOMAC.C	NPC_To_NPC_Treaty_Negotiations	c-def	1762	1828	agreed	5			1762	1762	1762	1762	1762
+src/starmap/DIPLOMAC.C	Eliminate_NPC_Treaty_Conflicts	c-def	1834	1847	agreed	5			1834	1834	1834	1834	1834
+src/starmap/DIPLOMAC.C	Get_Main_Diplomacy_Choices	c-def	1855	1940	agreed	5			1855	1855	1855	1855	1855
+src/starmap/DIPLOMAC.C	Diplomacy_Propose_Treaty	c-def	1950	2068	agreed	5			1950	1950	1950	1950	1950
+src/starmap/DIPLOMAC.C	Diplomacy_Choose_Other_Race	c-def	2073	2104	agreed	5			2073	2073	2073	2073	2073
+src/starmap/DIPLOMAC.C	Diplomacy_Test	c-def	2112	2160	agreed	5			2112	2112	2112	2112	2112
+src/starmap/DIPLOMAC.C	Diplomacy_Display_Response	c-def	2166	2226	majority	3	rx_brace,rx_line				2166	2166	2166
+src/starmap/DIPLOMAC.C	Diplomacy_Need_Better_Offer	c-def	2234	2293	agreed	5			2234	2234	2234	2234	2234
+src/starmap/DIPLOMAC.C	Draw_Diplomacy_Response	c-def	2298	2308	agreed	5			2298	2298	2298	2298	2298
+src/starmap/DIPLOMAC.C	Find_Worst_Modifier	c-def	2313	2329	agreed	5			2313	2313	2313	2313	2313
+src/starmap/DIPLOMAC.C	Diplomacy_Break_Treaty	c-def	2340	2426	agreed	5			2340	2340	2340	2340	2340
+src/starmap/DIPLOMAC.C	Diplomacy_Propose_Trade	c-def	2432	2461	agreed	5			2432	2432	2432	2432	2432
+src/starmap/DIPLOMAC.C	Diplomacy_Exchange_Technology	c-def	2470	2601	agreed	5			2470	2470	2470	2470	2470
+src/starmap/DIPLOMAC.C	Diplomacy_Offer_Gift	c-def	2612	2721	agreed	5			2612	2612	2612	2612	2612
+src/starmap/DIPLOMAC.C	Start_Diplomacy_Music	c-def	2726	2741	majority	3	rx_brace,rx_line				2726	2726	2726
+src/starmap/DIPLOMAC.C	Draw_Ambassador_Animation	c-def	2747	2832	agreed	5			2747	2747	2747	2747	2747
+src/starmap/DIPLOMAC.C	Diplomacy_Load_New_Ambassador	c-def	2837	2854	agreed	5			2837	2837	2837	2837	2837
 src/starmap/DIPLOMAC.C	Limit_Treaty_Modifiers	c-def	2858	2871	agreed	5			2858	2858	2858	2858	2858
-src/starmap/EVENTS.C	Event_Neighbor_Star	c-def	95	123	agreed	5			95	95	95	95	95
-src/starmap/EVENTS.C	Event_Sliders_To_Tech	c-def	127	135	agreed	5			127	127	127	127	127
-src/starmap/EVENTS.C	Event_Sliders_To_Ship	c-def	139	147	agreed	5			139	139	139	139	139
-src/starmap/EVENTS.C	Event_Reserve_To_Star	c-def	151	162	agreed	5			151	151	151	151	151
-src/starmap/EVENTS.C	News_Show	c-def	168	259	agreed	5			168	168	168	168	168
-src/starmap/EVENTS.C	News_Draw	c-def	264	300	agreed	5			264	264	264	264	264
-src/starmap/EVENTS.C	News_Build_Text	c-def	306	453	agreed	5			306	306	306	306	306
-src/starmap/EVENTS.C	Event_Edge_Point	c-def	459	489	agreed	5			459	459	459	459	459
-src/starmap/EVENTS.C	Last_Contact	c-def	493	504	agreed	5			493	493	493	493	493
-src/starmap/EVENTS.C	Last_Trade_Partner	c-def	508	519	agreed	5			508	508	508	508	508
-src/starmap/EVENTS.C	Event_Tech_Gift	c-def	524	563	agreed	5			524	524	524	524	524
-src/starmap/EVENTS.C	Event_Tech_Grant	c-def	569	609	agreed	5			569	569	569	569	569
-src/starmap/EVENTS.C	Event_Pick_Empire	c-def	614	657	agreed	5			614	614	614	614	614
-src/starmap/EVENTS2.C	Events_Roll	c-def	61	304	agreed	5			61	61	61	61	61
-src/starmap/EVENTS2.C	Events_Turn	c-def	325	1065	agreed	5			325	325	325	325	325
-src/starmap/EVENTS2.C	Event_Star_Blocked	c-def	1069	1072	agreed	5			1069	1069	1069	1069	1069
+src/starmap/EVENTS.C	Pick_Neighbor_Star	c-def	95	123	agreed	5			95	95	95	95	95
+src/starmap/EVENTS.C	Shift_Sliders_To_Tech	c-def	127	135	agreed	5			127	127	127	127	127
+src/starmap/EVENTS.C	Shift_Sliders_To_Ships	c-def	139	147	agreed	5			139	139	139	139	139
+src/starmap/EVENTS.C	Shift_Reserve_To_Colony	c-def	151	162	agreed	5			151	151	151	151	151
+src/starmap/EVENTS.C	GNN_Screen	c-def	168	259	agreed	5			168	168	168	168	168
+src/starmap/EVENTS.C	Draw_GNN_Screen	c-def	264	300	agreed	5			264	264	264	264	264
+src/starmap/EVENTS.C	Get_Event_Message	c-def	306	453	agreed	5			306	306	306	306	306
+src/starmap/EVENTS.C	Pick_Edge_Entry_Point	c-def	459	489	agreed	5			459	459	459	459	459
+src/starmap/EVENTS.C	Get_Last_Contact	c-def	493	504	agreed	5			493	493	493	493	493
+src/starmap/EVENTS.C	Get_Last_Trade_Partner	c-def	508	519	agreed	5			508	508	508	508	508
+src/starmap/EVENTS.C	Give_Event_Techs	c-def	524	563	agreed	5			524	524	524	524	524
+src/starmap/EVENTS.C	Grant_Artifact_Tech	c-def	569	609	agreed	5			569	569	569	569	569
+src/starmap/EVENTS.C	Get_Event_Victim	c-def	614	657	agreed	5			614	614	614	614	614
+src/starmap/EVENTS2.C	Determine_Event	c-def	61	304	agreed	5			61	61	61	61	61
+src/starmap/EVENTS2.C	Do_Events	c-def	325	1065	agreed	5			325	325	325	325	325
+src/starmap/EVENTS2.C	Rebellion_Is_Blocked	c-def	1069	1072	agreed	5			1069	1069	1069	1069	1069
 src/starmap/FLEET.C	Transport_Redirect_Screen	c-def	242	445	agreed	5			242	242	242	242	242
-src/starmap/FLEET.C	Transport_Redirect_Draw	c-def	449	556	agreed	5			449	449	449	449	449
+src/starmap/FLEET.C	Draw_Transport_Redirect_Screen	c-def	449	556	agreed	5			449	449	449	449	449
 src/starmap/FLEET.C	Fleet_Screen	c-def	561	705	agreed	5			561	561	561	561	561
-src/starmap/FLEET.C	Fleet_List_Build	c-def	709	739	agreed	5			709	709	709	709	709
-src/starmap/FLEET.C	Fleet_Draw	c-def	743	848	agreed	5			743	743	743	743	743
+src/starmap/FLEET.C	Build_Fleet_List	c-def	709	739	agreed	5			709	709	709	709	709
+src/starmap/FLEET.C	Draw_Fleet_List_Screen	c-def	743	848	agreed	5			743	743	743	743	743
 src/starmap/FLEET.C	Designs_Screen	c-def	853	909	agreed	5			853	853	853	853	853
-src/starmap/FLEET.C	Designs_Draw	c-def	913	977	agreed	5			913	913	913	913	913
-src/starmap/FLEET.C	Design_Scrap_Screen	c-def	981	1022	agreed	5			981	981	981	981	981
-src/starmap/FLEET.C	Design_Scrap_Draw	c-def	1026	1039	agreed	5			1026	1026	1026	1026	1026
-src/starmap/FLEET.C	Design_Scrap	c-def	1044	1091	agreed	5			1044	1044	1044	1044	1044
-src/starmap/FLEET.C	Fleets_Drop_Empty	c-def	1095	1120	agreed	5			1095	1095	1095	1095	1095
+src/starmap/FLEET.C	Draw_Designs_Screen	c-def	913	977	agreed	5			913	913	913	913	913
+src/starmap/FLEET.C	Scrap_Design_Screen	c-def	981	1022	agreed	5			981	981	981	981	981
+src/starmap/FLEET.C	Draw_Scrap_Design_Screen	c-def	1026	1039	agreed	5			1026	1026	1026	1026	1026
+src/starmap/FLEET.C	Scrap_Design	c-def	1044	1091	agreed	5			1044	1044	1044	1044	1044
+src/starmap/FLEET.C	Remove_Empty_Fleets	c-def	1095	1120	agreed	5			1095	1095	1095	1095	1095
 src/starmap/FLEET.C	Orbit_Screen	c-def	1127	1324	agreed	5			1127	1127	1127	1127	1127
-src/starmap/FLEET.C	Orbit_Draw	c-def	1328	1374	agreed	5			1328	1328	1328	1328	1328
-src/starmap/FLEET.C	Design_Limit	c-def	1378	1404	agreed	5			1378	1378	1378	1378	1378
-src/starmap/FLEET.C	Design_Limit_Draw	c-def	1408	1415	agreed	5			1408	1408	1408	1408	1408
+src/starmap/FLEET.C	Draw_Orbit_Screen	c-def	1328	1374	agreed	5			1328	1328	1328	1328	1328
+src/starmap/FLEET.C	Design_Limit_Popup	c-def	1378	1404	agreed	5			1378	1378	1378	1378	1378
+src/starmap/FLEET.C	Draw_Design_Limit_Popup	c-def	1408	1415	agreed	5			1408	1408	1408	1408	1408
 src/starmap/FLEET.C	Copy_Protection_Quiz	c-def	1422	1517	agreed	5			1422	1422	1422	1422	1422
-src/starmap/FLEET.C	Quiz_Draw	c-def	1521	1539	agreed	5			1521	1521	1521	1521	1521
-src/starmap/FLEETDEP.C	Fleet_Deploy_Screen	c-def	189	668	agreed	5			189	189	189	189	189
-src/starmap/FLEETDEP.C	Fleet_Deploy_Draw	c-def	674	776	agreed	5			674	674	674	674	674
-src/starmap/FLEETDEP.C	Fleet_Launch	c-def	785	831	majority	3	rx_brace,rx_line				785	785	785
-src/starmap/FLEETDEP.C	Fleets_Update_Visible	c-def	837	897	agreed	5			837	837	837	837	837
-src/starmap/FLEETDEP.C	Empire_Sees_Point	c-def	902	948	agreed	5			902	902	902	902	902
-src/starmap/FLEETDEP.C	Starfield_Step	c-def	953	967	agreed	5			953	953	953	953	953
-src/starmap/FLEETDEP.C	Starfield_Draw	c-def	973	1014	agreed	5			973	973	973	973	973
-src/starmap/FLEETDEP.C	Stars_Update_Range	c-def	1021	1130	agreed	5			1021	1021	1021	1021	1021
-src/starmap/FLEETDEP.C	Star_Nearest_Colony_Dist	c-def	1135	1155	majority	3	rx_brace,rx_line				1135	1135	1135
-src/starmap/FLEETDEP.C	Steps_Between	c-def	1160	1175	agreed	5			1160	1160	1160	1160	1160
-src/starmap/FLEETDEP.C	Travel_Turns	c-def	1181	1205	agreed	5			1181	1181	1181	1181	1181
+src/starmap/FLEET.C	Draw_Copy_Protection_Quiz	c-def	1521	1539	agreed	5			1521	1521	1521	1521	1521
+src/starmap/FLEETDEP.C	Fleet_Deployment_Screen	c-def	189	668	agreed	5			189	189	189	189	189
+src/starmap/FLEETDEP.C	Draw_Fleet_Deployment_Screen	c-def	674	776	agreed	5			674	674	674	674	674
+src/starmap/FLEETDEP.C	Launch_Fleet	c-def	785	831	majority	3	rx_brace,rx_line				785	785	785
+src/starmap/FLEETDEP.C	Update_Fleet_Visibility	c-def	837	897	agreed	5			837	837	837	837	837
+src/starmap/FLEETDEP.C	Player_Can_See_Point	c-def	902	948	agreed	5			902	902	902	902	902
+src/starmap/FLEETDEP.C	Scroll_Star_Field	c-def	953	967	agreed	5			953	953	953	953	953
+src/starmap/FLEETDEP.C	Draw_Star_Field	c-def	973	1014	agreed	5			973	973	973	973	973
+src/starmap/FLEETDEP.C	Update_Star_Ranges	c-def	1021	1130	agreed	5			1021	1021	1021	1021	1021
+src/starmap/FLEETDEP.C	Dist_To_Nearest_Colony	c-def	1135	1155	majority	3	rx_brace,rx_line				1135	1135	1135
+src/starmap/FLEETDEP.C	Parsecs_Between_Points	c-def	1160	1175	agreed	5			1160	1160	1160	1160	1160
+src/starmap/FLEETDEP.C	N_Turns_Between_Points	c-def	1181	1205	agreed	5			1181	1181	1181	1181	1181
 src/starmap/FLEETDEP.C	Fleet_Info_Screen	c-def	1211	1441	agreed	5			1211	1211	1211	1211	1211
-src/starmap/FLEETDEP.C	Fleet_Info_Draw	c-def	1447	1546	agreed	5			1447	1447	1447	1447	1447
-src/starmap/FLEETDEP.C	Orbit_Check_Reserve	c-def	1551	1559	agreed	5			1551	1551	1551	1551	1551
-src/starmap/GAMEMENU.C	Game_Menu	c-def	84	169	agreed	5			84	84	84	84	84
-src/starmap/GAMEMENU.C	Game_Menu_Draw	c-def	173	178	agreed	5			173	173	173	173	173
-src/starmap/GAMEMENU.C	Load_Menu	c-def	186	260	agreed	5			186	186	186	186	186
-src/starmap/GAMEMENU.C	Load_Menu_Draw	c-def	264	285	agreed	5			264	264	264	264	264
-src/starmap/GAMEMENU.C	Save_Menu	c-def	291	367	agreed	5			291	291	291	291	291
-src/starmap/GAMEMENU.C	Save_Menu_Draw	c-def	371	388	agreed	5			371	371	371	371	371
-src/starmap/GROUND.C	Ground_Landing	c-def	96	223	agreed	5			96	96	96	96	96
-src/starmap/GROUND.C	Ground_Combat	c-def	235	310	agreed	5			235	235	235	235	235
-src/starmap/INVASION.C	Ground_Bonuses	c-def	148	272	agreed	5			148	148	148	148	148
-src/starmap/INVASION.C	Colony_Name_Screen	c-def	276	323	agreed	5			276	276	276	276	276
-src/starmap/INVASION.C	Colony_Name_Draw	c-def	328	364	agreed	5			328	328	328	328	328
-src/starmap/INVASION.C	Landing_Load_Pics	c-def	369	392	agreed	5			369	369	369	369	369
-src/starmap/INVASION.C	Ground_Combat_Screen	c-def	397	496	agreed	5			397	397	397	397	397
-src/starmap/INVASION.C	Ground_Combat_Result	c-def	503	543	agreed	5			503	503	503	503	503
+src/starmap/FLEETDEP.C	Draw_Fleet_Info_Screen	c-def	1447	1546	agreed	5			1447	1447	1447	1447	1447
+src/starmap/FLEETDEP.C	Check_Fleet_Reserve_Fuel	c-def	1551	1559	agreed	5			1551	1551	1551	1551	1551
+src/starmap/GAMEMENU.C	Do_Main_Game_Popup	c-def	84	169	agreed	5			84	84	84	84	84
+src/starmap/GAMEMENU.C	Draw_Menu_Background	c-def	173	178	agreed	5			173	173	173	173	173
+src/starmap/GAMEMENU.C	Load_Game_Menu	c-def	186	260	agreed	5			186	186	186	186	186
+src/starmap/GAMEMENU.C	Draw_Load_Game_Menu	c-def	264	285	agreed	5			264	264	264	264	264
+src/starmap/GAMEMENU.C	Do_Save_Game_Popup	c-def	291	367	agreed	5			291	291	291	291	291
+src/starmap/GAMEMENU.C	Draw_Save_Game_Menu	c-def	371	388	agreed	5			371	371	371	371	371
+src/starmap/GROUND.C	Unload_Transports	c-def	96	223	agreed	5			96	96	96	96	96
+src/starmap/GROUND.C	Resolve_All_Ground_Combats	c-def	235	310	agreed	5			235	235	235	235	235
+src/starmap/INVASION.C	Compute_Ground_Combat_Bonuses	c-def	148	272	agreed	5			148	148	148	148	148
+src/starmap/INVASION.C	Colony_Landing_Screen	c-def	276	323	agreed	5			276	276	276	276	276
+src/starmap/INVASION.C	Draw_Landing_Screen	c-def	328	364	agreed	5			328	328	328	328	328
+src/starmap/INVASION.C	Load_Landing_Screen	c-def	369	392	agreed	5			369	369	369	369	369
+src/starmap/INVASION.C	Colony_Combat_Screen	c-def	397	496	agreed	5			397	397	397	397	397
+src/starmap/INVASION.C	Apply_Ground_Combat_Result	c-def	503	543	agreed	5			503	503	503	503	503
 src/starmap/INVASION.C	Ground_Combat_Round	c-def	547	556	agreed	5			547	547	547	547	547
-src/starmap/INVASION.C	Ground_Combat_Draw	c-def	562	692	agreed	5			562	562	562	562	562
+src/starmap/INVASION.C	Draw_Ground_Combat_Screen	c-def	562	692	agreed	5			562	562	562	562	562
 src/starmap/INVASION.C	Draw_Soldier	c-def	697	722	agreed	5			697	697	697	697	697
-src/starmap/INVASION.C	Ground_Combat_Setup	c-def	726	744	agreed	5			726	726	726	726	726
-src/starmap/INVASION.C	Ground_Defense_Shots	c-def	757	849	agreed	5			757	757	757	757	757
-src/starmap/LOADPICS.C	Starmap_Init_A	c-def	165	196	agreed	5			165	165	165	165	165
-src/starmap/LOADPICS.C	Starmap_Init_B	c-def	202	339	agreed	5			202	202	202	202	202
-src/starmap/LOADPICS.C	Init_Empire_Name	c-def	344	368	agreed	5			344	344	344	344	344
-src/starmap/LOADPICS.C	Star_Distance	c-def	372	385	agreed	5			372	372	372	372	372
+src/starmap/INVASION.C	Load_Ground_Combat_Screen	c-def	726	744	agreed	5			726	726	726	726	726
+src/starmap/INVASION.C	N_Troops_Shot_Down	c-def	757	849	agreed	5			757	757	757	757	757
+src/starmap/LOADPICS.C	Allocate_Data_Space	c-def	165	196	agreed	5			165	165	165	165	165
+src/starmap/LOADPICS.C	Load_Pictures	c-def	202	339	agreed	5			202	202	202	202	202
+src/starmap/LOADPICS.C	Assign_Emperor_Name	c-def	344	368	agreed	5			344	344	344	344	344
+src/starmap/LOADPICS.C	Dist_Between_Points	c-def	372	385	agreed	5			372	372	372	372	372
 src/starmap/MAINMAP.C	Main_Screen	c-def	219	878	agreed	5			219	219	219	219	219
-src/starmap/MAINMAP.C	Main_Screen_Draw	c-def	884	979	agreed	5			884	884	884	884	884
-src/starmap/MAINMAP.C	Main_Star_Box	c-def	985	1049	agreed	5			985	985	985	985	985
-src/starmap/MAINMAP.C	Main_Colony_Panel	c-def	1055	1327	agreed	5			1055	1055	1055	1055	1055
-src/starmap/MAINMAP.C	Main_Add_Star_Regions	c-def	1331	1339	agreed	5			1331	1331	1331	1331	1331
-src/starmap/MAINMAP.C	Main_Add_Fleet_Regions	c-def	1344	1396	agreed	5			1344	1344	1344	1344	1344
-src/starmap/MAINMAP.C	Main_Print_Range	c-def	1401	1422	agreed	5			1401	1401	1401	1401	1401
-src/starmap/MAINSCR.C	Map_Screen	c-def	141	200	agreed	5			141	141	141	141	141
-src/starmap/MAINSCR.C	Map_Screen_Draw	c-def	207	410	agreed	5			207	207	207	207	207
-src/starmap/MAINSCR.C	In_Nebula	c-def	414	426	agreed	5			414	414	414	414	414
+src/starmap/MAINMAP.C	Draw_Main_Screen	c-def	884	979	agreed	5			884	884	884	884	884
+src/starmap/MAINMAP.C	Draw_Star_Box	c-def	985	1049	agreed	5			985	985	985	985	985
+src/starmap/MAINMAP.C	Draw_Colony_Panel	c-def	1055	1327	agreed	5			1055	1055	1055	1055	1055
+src/starmap/MAINMAP.C	Add_Star_Fields	c-def	1331	1339	agreed	5			1331	1331	1331	1331	1331
+src/starmap/MAINMAP.C	Add_Fleet_Map_Fields	c-def	1344	1396	agreed	5			1344	1344	1344	1344	1344
+src/starmap/MAINMAP.C	Print_Star_Range	c-def	1401	1422	agreed	5			1401	1401	1401	1401	1401
+src/starmap/MAINSCR.C	Galaxy_Map_Screen	c-def	141	200	agreed	5			141	141	141	141	141
+src/starmap/MAINSCR.C	Draw_Galaxy_Map_Screen	c-def	207	410	agreed	5			207	207	207	207	207
+src/starmap/MAINSCR.C	Point_Is_In_Some_Nebula	c-def	414	426	agreed	5			414	414	414	414	414
 src/starmap/MAINSCR.C	Planet_View_Screen	c-def	430	477	agreed	5			430	430	430	430	430
-src/starmap/MAINSCR.C	Planet_View_Draw	c-def	485	731	agreed	5			485	485	485	485	485
-src/starmap/MAINSCR2.C	Main_Add_Bar_Regions	c-def	136	146	agreed	5			136	136	136	136	136
-src/starmap/MAINSCR2.C	Main_Draw_Bar	c-def	150	198	agreed	5			150	150	150	150	150
-src/starmap/MAINSCR2.C	Main_Draw_Map	c-def	208	391	agreed	5			208	208	208	208	208
-src/starmap/MAINSCR2.C	Draw_Line_3	c-def	395	400	agreed	5			395	395	395	395	395
-src/starmap/MAINSCR2.C	Format_Tenths	c-def	404	414	agreed	5			404	404	404	404	404
-src/starmap/MAINSCR2.C	Empire_Flag_Color	c-def	418	427	agreed	5			418	418	418	418	418
-src/starmap/MAINSCR2.C	Slider_Lock_Color	c-def	431	440	agreed	5			431	431	431	431	431
-src/starmap/MAINSCR2.C	Main_Add_Colony_Controls	c-def	446	501	agreed	5			446	446	446	446	446
-src/starmap/MAINSCR2.C	Main_Add_Scroll_Keys	c-def	505	515	agreed	5			505	505	505	505	505
-src/starmap/MAINSCR2.C	Main_Clear_Scroll_Keys	c-def	519	529	agreed	5			519	519	519	519	519
-src/starmap/MAINSCR2.C	Main_Scroll_Keys	c-def	534	570	agreed	5			534	534	534	534	534
-src/starmap/MAINSCR2.C	Empty_Fn_8465	c-def	574	576	agreed	5			574	574	574	574	574
-src/starmap/NEXTTURN.C	Star_Minerals_Scale	c-def	92	111	agreed	5			92	92	92	92	92
-src/starmap/NEXTTURN.C	Production_Turn	c-def	123	219	agreed	5			123	123	123	123	123
-src/starmap/NEXTTURN.C	Turn_Reserves	c-def	224	236	agreed	5			224	224	224	224	224
-src/starmap/NEXTTURN.C	Fleet_Upkeep_Update	c-def	242	281	agreed	5			242	242	242	242	242
+src/starmap/MAINSCR.C	Draw_Planet_View_Screen	c-def	485	731	agreed	5			485	485	485	485	485
+src/starmap/MAINSCR2.C	Add_Main_Bar_Fields	c-def	136	146	agreed	5			136	136	136	136	136
+src/starmap/MAINSCR2.C	Draw_Main_Bar	c-def	150	198	agreed	5			150	150	150	150	150
+src/starmap/MAINSCR2.C	Draw_Main_Map	c-def	208	391	agreed	5			208	208	208	208	208
+src/starmap/MAINSCR2.C	Draw_Thick_Line	c-def	395	400	agreed	5			395	395	395	395	395
+src/starmap/MAINSCR2.C	Get_Tenths_String	c-def	404	414	agreed	5			404	404	404	404	404
+src/starmap/MAINSCR2.C	Get_Research_Slider_Color	c-def	418	427	agreed	5			418	418	418	418	418
+src/starmap/MAINSCR2.C	Get_Colony_Slider_Color	c-def	431	440	agreed	5			431	431	431	431	431
+src/starmap/MAINSCR2.C	Add_Colony_Panel_Fields	c-def	446	501	agreed	5			446	446	446	446	446
+src/starmap/MAINSCR2.C	Add_Scroll_Hot_Keys	c-def	505	515	agreed	5			505	505	505	505	505
+src/starmap/MAINSCR2.C	Clear_Scroll_Hot_Keys	c-def	519	529	agreed	5			519	519	519	519	519
+src/starmap/MAINSCR2.C	Scroll_Map	c-def	534	570	agreed	5			534	534	534	534	534
+src/starmap/MAINSCR2.C	o076p12_empty_function	c-def	574	576	agreed	5			574	574	574	574	574
+src/starmap/NEXTTURN.C	Apply_Mineral_Modifier	c-def	92	111	agreed	5			92	92	92	92	92
+src/starmap/NEXTTURN.C	Compute_Colony_Production	c-def	123	219	agreed	5			123	123	123	123	123
+src/starmap/NEXTTURN.C	Update_Reserves	c-def	224	236	agreed	5			224	224	224	224	224
+src/starmap/NEXTTURN.C	Compute_Ship_Maintenance	c-def	242	281	agreed	5			242	242	242	242	242
 src/starmap/NEXTTURN.C	Colony_Pop_Growth	c-def	289	322	agreed	5			289	289	289	289	289
-src/starmap/NEXTTURN.C	Colony_Eco_Pop	c-def	327	343	majority	3	rx_brace,rx_line				327	327	327
+src/starmap/NEXTTURN.C	Colony_Eco_Pop_Growth	c-def	327	343	majority	3	rx_brace,rx_line				327	327	327
 src/starmap/NEXTTURN.C	Colony_Research	c-def	348	364	agreed	5			348	348	348	348	348
-src/starmap/NEXTTURN.C	Sliders_Rebalance	c-def	369	416	majority	3	rx_brace,rx_line				369	369	369
-src/starmap/NEXTTURN.C	Sliders_Rebalance_Far	c-def	420	462	agreed	5			420	420	420	420	420
-src/starmap/NEXTTURN.C	Tech_Effects_Turn	c-def	476	658	agreed	5			476	476	476	476	476
-src/starmap/NEXTTURN.C	Tech_Tables_Fill	c-def	663	690	majority	3	rx_brace,rx_line				663	663	663
-src/starmap/NEXTTURN.C	Tech_Table_Get	c-def	694	697	agreed	5			694	694	694	694	694
-src/starmap/NEXTTURN.C	Tech_Series_Highest	c-def	702	717	agreed	5			702	702	702	702	702
-src/starmap/NEXTTURN.C	Tech_Series_Last	c-def	721	736	agreed	5			721	721	721	721	721
-src/starmap/NEXTTURN.C	Tech_Has_Checked	c-def	740	752	majority	3	rx_brace,rx_line				740	740	740
-src/starmap/NEXTTURN.C	Tech_Has	c-def	756	784	majority	3	rx_brace,rx_line				756	756	756
-src/starmap/NEXTTURN.C	Tech_In_List	c-def	788	798	agreed	5			788	788	788	788	788
-src/starmap/NEXTTURN.C	Eco_Set_Clean_Level	c-def	808	863	agreed	5			808	808	808	808	808
-src/starmap/NEXTTURN.C	Turn_Init_C	c-def	868	888	agreed	5			868	868	868	868	868
+src/starmap/NEXTTURN.C	Adjust_Sliders	c-def	369	416	majority	3	rx_brace,rx_line				369	369	369
+src/starmap/NEXTTURN.C	Far_Adjust_Sliders	c-def	420	462	agreed	5			420	420	420	420	420
+src/starmap/NEXTTURN.C	Update_Tech_Effects	c-def	476	658	agreed	5			476	476	476	476	476
+src/starmap/NEXTTURN.C	Build_Tech_Tables	c-def	663	690	majority	3	rx_brace,rx_line				663	663	663
+src/starmap/NEXTTURN.C	Tech_Table_Has_Tech	c-def	694	697	agreed	5			694	694	694	694	694
+src/starmap/NEXTTURN.C	Best_Series_Tech	c-def	702	717	agreed	5			702	702	702	702	702
+src/starmap/NEXTTURN.C	Best_Series_Tech2	c-def	721	736	agreed	5			721	721	721	721	721
+src/starmap/NEXTTURN.C	Player_Has_Tech2	c-def	740	752	majority	3	rx_brace,rx_line				740	740	740
+src/starmap/NEXTTURN.C	Player_Has_Tech	c-def	756	784	majority	3	rx_brace,rx_line				756	756	756
+src/starmap/NEXTTURN.C	Tech_Is_In_List	c-def	788	798	agreed	5			788	788	788	788	788
+src/starmap/NEXTTURN.C	Set_Eco_Clean_Level	c-def	808	863	agreed	5			808	808	808	808	808
+src/starmap/NEXTTURN.C	Update_Own_Star_Reports	c-def	868	888	agreed	5			868	868	868	868	868
 src/starmap/NEXTTURN.C	Missile_Base_Cost	c-def	894	921	agreed	5			894	894	894	894	894
-src/starmap/NEXTTURN.C	Trade_Turn	c-def	930	961	agreed	5			930	930	930	930	930
-src/starmap/NEXTTURN.C	Stars_Turn_Update	c-def	980	1116	agreed	5			980	980	980	980	980
+src/starmap/NEXTTURN.C	Process_Trade_Agreements	c-def	930	961	agreed	5			930	930	930	930	930
+src/starmap/NEXTTURN.C	Do_Colony_Ecology	c-def	980	1116	agreed	5			980	980	980	980	980
 src/starmap/NEXTTURN.C	Colony_Extra_Waste	c-def	1121	1135	majority	3	rx_brace,rx_line				1121	1121	1121
-src/starmap/NEXTTURN.C	Colony_Industry	c-def	1144	1206	agreed	5			1144	1144	1144	1144	1144
-src/starmap/NEXTTURN.C	Terraform_Queue	c-def	1210	1216	agreed	5			1210	1210	1210	1210	1210
-src/starmap/NEXTTURN.C	Research_BC_Turn	c-def	1221	1236	agreed	5			1221	1221	1221	1221	1221
-src/starmap/NEXTTURN.C	Research_Turn	c-def	1243	1277	agreed	5			1243	1243	1243	1243	1243
-src/starmap/NEXTTURN.C	Random_Star_Of	c-def	1281	1297	agreed	5			1281	1281	1281	1281	1281
-src/starmap/NEXTTURN.C	Defence_Turn	c-def	1305	1369	agreed	5			1305	1305	1305	1305	1305
-src/starmap/NEXTTURN.C	Shipyards_Turn	c-def	1380	1465	agreed	5			1380	1380	1380	1380	1380
-src/starmap/NEXTTURN.C	Spies_Buy	c-def	1472	1494	agreed	5			1472	1472	1472	1472	1472
-src/starmap/NEXTTURN.C	Spy_Missions	c-def	1505	1616	agreed	5			1505	1505	1505	1505	1505
-src/starmap/NEXTTURN.C	Random_Contact_Of	c-def	1620	1635	agreed	5			1620	1620	1620	1620	1620
-src/starmap/NEXTTURN.C	Star_Colony_Lost	c-def	1645	1705	agreed	5			1645	1645	1645	1645	1645
-src/starmap/NEXTTURN.C	Spy_Lists_Drop_Above	c-def	1709	1724	agreed	5			1709	1709	1709	1709	1709
-src/starmap/RACES.C	Races_Screen	c-def	144	368	agreed	5			144	144	144	144	144
-src/starmap/RACES.C	Races_Draw	c-def	375	575	agreed	5			375	375	375	375	375
-src/starmap/RACES.C	Races_Contacts_Save	c-def	579	589	agreed	5			579	579	579	579	579
-src/starmap/RACES.C	Contacts_Update	c-def	593	639	agreed	5			593	593	593	593	593
+src/starmap/NEXTTURN.C	Do_Colony_Industry	c-def	1144	1206	agreed	5			1144	1144	1144	1144	1144
+src/starmap/NEXTTURN.C	Add_Terraform_Report	c-def	1210	1216	agreed	5			1210	1210	1210	1210	1210
+src/starmap/NEXTTURN.C	Compute_Research_BC	c-def	1221	1236	agreed	5			1221	1221	1221	1221	1221
+src/starmap/NEXTTURN.C	Do_Research	c-def	1243	1277	agreed	5			1243	1243	1243	1243	1243
+src/starmap/NEXTTURN.C	Pick_Random_Star	c-def	1281	1297	agreed	5			1281	1281	1281	1281	1281
+src/starmap/NEXTTURN.C	Do_Colony_Defense	c-def	1305	1369	agreed	5			1305	1305	1305	1305	1305
+src/starmap/NEXTTURN.C	Do_Colony_Shipyards	c-def	1380	1465	agreed	5			1380	1380	1380	1380	1380
+src/starmap/NEXTTURN.C	Buy_Spies	c-def	1472	1494	agreed	5			1472	1472	1472	1472	1472
+src/starmap/NEXTTURN.C	Resolve_Spies	c-def	1505	1616	agreed	5			1505	1505	1505	1505	1505
+src/starmap/NEXTTURN.C	Pick_Random_Player_In_Contact	c-def	1620	1635	agreed	5			1620	1620	1620	1620	1620
+src/starmap/NEXTTURN.C	Kill_Colony	c-def	1645	1705	agreed	5			1645	1645	1645	1645	1645
+src/starmap/NEXTTURN.C	Trim_Spy_Tech_List	c-def	1709	1724	agreed	5			1709	1709	1709	1709	1709
+src/starmap/RACES.C	Race_Screen	c-def	144	368	agreed	5			144	144	144	144	144
+src/starmap/RACES.C	Draw_Races_Screen	c-def	375	575	agreed	5			375	375	375	375	375
+src/starmap/RACES.C	Save_Player_Contacts2	c-def	579	589	agreed	5			579	579	579	579	579
+src/starmap/RACES.C	Update_Contacts	c-def	593	639	agreed	5			593	593	593	593	593
 src/starmap/RACES.C	Races_Status_Screen	c-def	644	682	agreed	5			644	644	644	644	644
-src/starmap/RACES.C	Races_Status_Draw	c-def	686	759	agreed	5			686	686	686	686	686
-src/starmap/RACES.C	Race_Stat_Fleet	c-def	763	795	agreed	5			763	763	763	763	763
-src/starmap/RACES.C	Race_Stat_Tech	c-def	799	806	agreed	5			799	799	799	799	799
-src/starmap/RACES.C	Race_Stat_Industry	c-def	810	830	agreed	5			810	810	810	810	810
-src/starmap/RACES.C	Race_Stat_Population	c-def	834	845	agreed	5			834	834	834	834	834
-src/starmap/RACES.C	Race_Stat_Planets	c-def	849	860	agreed	5			849	849	849	849	849
+src/starmap/RACES.C	Draw_Races_Status_Screen	c-def	686	759	agreed	5			686	686	686	686	686
+src/starmap/RACES.C	Get_Race_Fleet_Stat	c-def	763	795	agreed	5			763	763	763	763	763
+src/starmap/RACES.C	Get_Race_Tech_Stat	c-def	799	806	agreed	5			799	799	799	799	799
+src/starmap/RACES.C	Get_Race_Industry_Stat	c-def	810	830	agreed	5			810	810	810	810	810
+src/starmap/RACES.C	Get_Race_Population_Stat	c-def	834	845	agreed	5			834	834	834	834	834
+src/starmap/RACES.C	Get_Race_Planets_Stat	c-def	849	860	agreed	5			849	849	849	849	849
 src/starmap/RACES.C	Race_Report_Screen	c-def	864	893	agreed	5			864	864	864	864	864
-src/starmap/RACES.C	Race_Report_Draw	c-def	898	1063	agreed	5			898	898	898	898	898
-src/starmap/RACES.C	Scrap_Bases_Screen	c-def	1068	1130	agreed	5			1068	1068	1068	1068	1068
-src/starmap/RACES.C	Scrap_Bases_Draw	c-def	1134	1152	agreed	5			1134	1134	1134	1134	1134
-src/starmap/RACES.C	Spies_Caught_Screen	c-def	1156	1188	agreed	5			1156	1156	1156	1156	1156
-src/starmap/RACES.C	Spies_Caught_Draw	c-def	1192	1219	agreed	5			1192	1192	1192	1192	1192
+src/starmap/RACES.C	Draw_Races_Report_Screen	c-def	898	1063	agreed	5			898	898	898	898	898
+src/starmap/RACES.C	Scrap_Bases_Popup	c-def	1068	1130	agreed	5			1068	1068	1068	1068	1068
+src/starmap/RACES.C	Draw_Scrap_Bases_Popup	c-def	1134	1152	agreed	5			1134	1134	1134	1134	1134
+src/starmap/RACES.C	Spies_Caught_Popup	c-def	1156	1188	agreed	5			1156	1156	1156	1156	1156
+src/starmap/RACES.C	Draw_Spies_Caught_Popup	c-def	1192	1219	agreed	5			1192	1192	1192	1192	1192
 src/starmap/SCIENCE.C	Planets_Screen	c-def	175	314	agreed	5			175	175	175	175	175
-src/starmap/SCIENCE.C	Planets_Draw	c-def	320	471	agreed	5			320	320	320	320	320
-src/starmap/SCIENCE.C	Planets_Transfer	c-def	475	560	agreed	5			475	475	475	475	475
-src/starmap/SCIENCE.C	Planets_Transfer_Draw	c-def	564	587	agreed	5			564	564	564	564	564
-src/starmap/SCIENCE.C	Share_Of_Production_Text	c-def	591	612	agreed	5			591	591	591	591	591
+src/starmap/SCIENCE.C	Draw_Planets_Screen	c-def	320	471	agreed	5			320	320	320	320	320
+src/starmap/SCIENCE.C	Reserve_Transfer_Popup	c-def	475	560	agreed	5			475	475	475	475	475
+src/starmap/SCIENCE.C	Draw_Reserve_Transfer_Popup	c-def	564	587	agreed	5			564	564	564	564	564
+src/starmap/SCIENCE.C	Format_Production_Share	c-def	591	612	agreed	5			591	591	591	591	591
 src/starmap/SCIENCE.C	Research_Screen	c-def	618	912	agreed	5			618	618	618	618	618
-src/starmap/SCIENCE.C	Research_List	c-def	917	967	agreed	5			917	917	917	917	917
-src/starmap/SCIENCE.C	Research_Draw	c-def	975	1205	agreed	5			975	975	975	975	975
-src/starmap/SCIENCE.C	Tech_Name	c-def	1209	1232	agreed	5			1209	1209	1209	1209	1209
-src/starmap/SCIENCE.C	Tech_Description	c-def	1237	1264	agreed	5			1237	1237	1237	1237	1237
-src/starmap/SCIENCE.C	Tech_Pic	c-def	1268	1277	agreed	5			1268	1268	1268	1268	1268
-src/starmap/SCIENCE.C	Tech_Kind	c-def	1281	1287	agreed	5			1281	1281	1281	1281	1281
-src/starmap/SCIENCE.C	Tech_Value	c-def	1291	1300	agreed	5			1291	1291	1291	1291	1291
-src/starmap/SCIENCE.C	Research_Chance	c-def	1307	1340	agreed	5			1307	1307	1307	1307	1307
-src/starmap/SCIENCE.C	Research_Progress	c-def	1344	1374	agreed	5			1344	1344	1344	1344	1344
-src/starmap/SCIENCE.C	Level_List_Bracket	c-def	1380	1411	majority	3	rx_brace,rx_line				1380	1380	1380
-src/starmap/SPY.C	Spy_Steal	c-def	29	87	agreed	5			29	29	29	29	29
-src/starmap/SPY.C	Spy_Sabotage	c-def	97	185	agreed	5			97	97	97	97	97
-src/starmap/SPYSCR.C	Spy_Sabotage_Screen	c-def	149	285	agreed	5			149	149	149	149	149
-src/starmap/SPYSCR.C	Spy_Sabotage_Draw	c-def	290	349	agreed	5			290	290	290	290	290
+src/starmap/SCIENCE.C	Build_Research_List	c-def	917	967	agreed	5			917	917	917	917	917
+src/starmap/SCIENCE.C	Draw_Research_Screen	c-def	975	1205	agreed	5			975	975	975	975	975
+src/starmap/SCIENCE.C	Get_Tech_Name	c-def	1209	1232	agreed	5			1209	1209	1209	1209	1209
+src/starmap/SCIENCE.C	Get_Tech_Description	c-def	1237	1264	agreed	5			1237	1237	1237	1237	1237
+src/starmap/SCIENCE.C	Get_Tech_Pic	c-def	1268	1277	agreed	5			1268	1268	1268	1268	1268
+src/starmap/SCIENCE.C	Get_Tech_Kind	c-def	1281	1287	agreed	5			1281	1281	1281	1281	1281
+src/starmap/SCIENCE.C	Get_Tech_Value	c-def	1291	1300	agreed	5			1291	1291	1291	1291	1291
+src/starmap/SCIENCE.C	Get_Research_Chance	c-def	1307	1340	agreed	5			1307	1307	1307	1307	1307
+src/starmap/SCIENCE.C	Get_Research_Progress	c-def	1344	1374	agreed	5			1344	1344	1344	1344	1344
+src/starmap/SCIENCE.C	Find_Level_Bracket	c-def	1380	1411	majority	3	rx_brace,rx_line				1380	1380	1380
+src/starmap/SPY.C	Steal_Tech	c-def	29	87	agreed	5			29	29	29	29	29
+src/starmap/SPY.C	Sabotage_Player	c-def	97	185	agreed	5			97	97	97	97	97
+src/starmap/SPYSCR.C	Sabotage_Screen	c-def	149	285	agreed	5			149	149	149	149	149
+src/starmap/SPYSCR.C	Draw_Sabotage_Screen	c-def	290	349	agreed	5			290	290	290	290	290
 src/starmap/SPYSCR.C	Draw_Star_Marker	c-def	353	361	agreed	5			353	353	353	353	353
-src/starmap/SPYSCR.C	Spy_Sabotage_Report	c-def	367	422	agreed	5			367	367	367	367	367
-src/starmap/SPYSCR.C	Spy_Sabotage_Report_Draw	c-def	427	543	agreed	5			427	427	427	427	427
-src/starmap/SPYSCR.C	Spy_Sabotage_Load_Pics	c-def	547	565	agreed	5			547	547	547	547	547
-src/starmap/SPYSCR.C	Spy_Steal_Screen	c-def	571	623	agreed	5			571	571	571	571	571
-src/starmap/SPYSCR.C	Spy_Steal_Draw	c-def	627	657	agreed	5			627	627	627	627	627
-src/starmap/SPYSCR.C	Spy_Steal_Load_Pics	c-def	661	668	agreed	5			661	661	661	661	661
-src/starmap/SPYSCR.C	Spy_Stolen_Screen	c-def	672	690	agreed	5			672	672	672	672	672
-src/starmap/SPYSCR.C	Spy_Stolen_Draw	c-def	694	713	agreed	5			694	694	694	694	694
+src/starmap/SPYSCR.C	Sabotage_Report_Screen	c-def	367	422	agreed	5			367	367	367	367	367
+src/starmap/SPYSCR.C	Draw_Sabotage_Report_Screen	c-def	427	543	agreed	5			427	427	427	427	427
+src/starmap/SPYSCR.C	Load_Sabotage_Screen	c-def	547	565	agreed	5			547	547	547	547	547
+src/starmap/SPYSCR.C	Steal_Tech_Screen	c-def	571	623	agreed	5			571	571	571	571	571
+src/starmap/SPYSCR.C	Draw_Steal_Tech_Screen	c-def	627	657	agreed	5			627	627	627	627	627
+src/starmap/SPYSCR.C	Load_Steal_Tech_Screen	c-def	661	668	agreed	5			661	661	661	661	661
+src/starmap/SPYSCR.C	Stolen_Tech_Screen	c-def	672	690	agreed	5			672	672	672	672	672
+src/starmap/SPYSCR.C	Draw_Stolen_Tech_Screen	c-def	694	713	agreed	5			694	694	694	694	694
 src/starmap/SPYSCR.C	Draw_Planet_Box	c-def	719	770	agreed	5			719	719	719	719	719
 src/starmap/STARMAP.C	main	c-def	331	672	agreed	5			331	331	331	331	331
-src/starmap/STARMAP.C	Map_Center_On_Selected	c-def	676	679	agreed	5			676	676	676	676	676
-src/starmap/STARMAP.C	Map_Center	c-def	683	697	agreed	5			683	683	683	683	683
-src/starmap/STARMAP.C	Screen_Present	c-def	701	717	agreed	5			701	701	701	701	701
+src/starmap/STARMAP.C	Center_Map_On_Selected_Star	c-def	676	679	agreed	5			676	676	676	676	676
+src/starmap/STARMAP.C	Center_Map	c-def	683	697	agreed	5			683	683	683	683	683
+src/starmap/STARMAP.C	Toggle_Pages_With_Fade	c-def	701	717	agreed	5			701	701	701	701	701
 src/starmap/STARMAP.C	Save_Game	c-def	721	779	agreed	5			721	721	721	721	721
 src/starmap/STARMAP.C	Load_Game	c-def	783	834	agreed	5			783	783	783	783	783
 src/starmap/STARMAP.C	Fade_Out	c-def	838	848	agreed	5			838	838	838	838	838
 src/starmap/STARMAP.C	Fade_In	c-def	852	862	agreed	5			852	852	852	852	852
-src/starmap/STARMAP.C	Fade_Out_Slow	c-def	866	876	agreed	5			866	866	866	866	866
-src/starmap/STARMAP.C	Ship_Names_Suggest	c-def	881	908	agreed	5			881	881	881	881	881
-src/starmap/STARMAP.C	Ship_Names_Pick	c-def	913	951	agreed	5			913	913	913	913	913
-src/starmap/STARMAP.C	Sound_Play_Click	c-def	955	958	agreed	5			955	955	955	955	955
-src/starmap/STARMAP.C	Sound_Play_Cancel	c-def	962	965	agreed	5			962	962	962	962	962
-src/starmap/STARMAP.C	Star_Distances_Init	c-def	969	983	agreed	5			969	969	969	969	969
+src/starmap/STARMAP.C	Slow_Fade_Out	c-def	866	876	agreed	5			866	866	866	866	866
+src/starmap/STARMAP.C	Suggest_Ship_Names	c-def	881	908	agreed	5			881	881	881	881	881
+src/starmap/STARMAP.C	Pick_Ship_Names	c-def	913	951	agreed	5			913	913	913	913	913
+src/starmap/STARMAP.C	Play_Click_Sound	c-def	955	958	agreed	5			955	955	955	955	955
+src/starmap/STARMAP.C	Play_Cancel_Sound	c-def	962	965	agreed	5			962	962	962	962	962
+src/starmap/STARMAP.C	Build_Star_Distances	c-def	969	983	agreed	5			969	969	969	969	969
 src/starmap/STARMAP.C	Wait_One_Tick	c-def	987	991	agreed	5			987	987	987	987	987
-src/starmap/TECH.C	Tech_Discoveries	c-def	175	320	agreed	5			175	175	175	175	175
-src/starmap/TECH.C	Tech_Announce	c-def	327	443	agreed	5			327	327	327	327	327
-src/starmap/TECH.C	Tech_Choices	c-def	449	497	agreed	5			449	449	449	449	449
-src/starmap/TECH.C	Tech_Choose_Research	c-def	502	559	agreed	5			502	502	502	502	502
-src/starmap/TECH.C	Tech_Announce_Draw	c-def	564	635	agreed	5			564	564	564	564	564
-src/starmap/TECH.C	Tech_Frame_Draw	c-def	640	663	agreed	5			640	640	640	640	640
-src/starmap/TECH.C	Tech_Choose_Draw	c-def	668	703	agreed	5			668	668	668	668	668
-src/starmap/TECH.C	Tech_Known_List	c-def	707	735	agreed	5			707	707	707	707	707
-src/starmap/TECH.C	Tech_AI_Choose	c-def	740	747	agreed	5			740	740	740	740	740
+src/starmap/TECH.C	Announce_Tech_Discoveries	c-def	175	320	agreed	5			175	175	175	175	175
+src/starmap/TECH.C	Tech_Announce_Screen	c-def	327	443	agreed	5			327	327	327	327	327
+src/starmap/TECH.C	Build_Tech_Choice_List	c-def	449	497	agreed	5			449	449	449	449	449
+src/starmap/TECH.C	Tech_Select	c-def	502	559	agreed	5			502	502	502	502	502
+src/starmap/TECH.C	Draw_Tech_Announce_Screen	c-def	564	635	agreed	5			564	564	564	564	564
+src/starmap/TECH.C	Draw_Framed_Races	c-def	640	663	agreed	5			640	640	640	640	640
+src/starmap/TECH.C	Draw_Choose_Research_Screen	c-def	668	703	agreed	5			668	668	668	668	668
+src/starmap/TECH.C	Build_Known_Tech_List	c-def	707	735	agreed	5			707	707	707	707	707
+src/starmap/TECH.C	AI_Tech_Select	c-def	740	747	agreed	5			740	740	740	740	740
 src/starmap/TECH.C	Tech_Field_Level	c-def	751	773	agreed	5			751	751	751	751	751
-src/starmap/TECH.C	Tech_Set_Project	c-def	779	795	agreed	5			779	779	779	779	779
-src/starmap/TECH.C	Tech_Ratio_Dialog	c-def	803	926	agreed	5			803	803	803	803	803
-src/starmap/TECH.C	Tech_Ratio_Draw	c-def	930	1004	agreed	5			930	930	930	930	930
-src/starmap/TECH.C	Tech_Shift_Ratios	c-def	1010	1042	agreed	5			1010	1010	1010	1010	1010
-src/starmap/TRANSPRT.C	Relocate_Screen	c-def	130	297	agreed	5			130	130	130	130	130
-src/starmap/TRANSPRT.C	Relocate_Draw	c-def	302	342	agreed	5			302	302	302	302	302
+src/starmap/TECH.C	Set_Research_Project	c-def	779	795	agreed	5			779	779	779	779	779
+src/starmap/TECH.C	Tech_Ratio_Popup	c-def	803	926	agreed	5			803	803	803	803	803
+src/starmap/TECH.C	Draw_Tech_Ratio_Popup	c-def	930	1004	agreed	5			930	930	930	930	930
+src/starmap/TECH.C	Shift_Spending_Ratios	c-def	1010	1042	agreed	5			1010	1010	1010	1010	1010
+src/starmap/TRANSPRT.C	Ship_Relocation_Screen	c-def	130	297	agreed	5			130	130	130	130	130
+src/starmap/TRANSPRT.C	Draw_Ship_Relocation_Screen	c-def	302	342	agreed	5			302	302	302	302	302
 src/starmap/TRANSPRT.C	Transport_Screen	c-def	348	545	agreed	5			348	348	348	348	348
-src/starmap/TRANSPRT.C	Transport_Draw	c-def	554	697	agreed	5			554	554	554	554	554
-src/starmap/TRANSPRT.C	Help_Hints	c-def	705	813	agreed	5			705	705	705	705	705
-src/starmap/TRANSPRT.C	Colony_Message_Pop	c-def	818	829	agreed	5			818	818	818	818	818
-src/starmap/TRANSPRT.C	Colony_Message	c-def	835	891	agreed	5			835	835	835	835	835
+src/starmap/TRANSPRT.C	Draw_Transport_Screen	c-def	554	697	agreed	5			554	554	554	554	554
+src/starmap/TRANSPRT.C	Check_Help_Hints	c-def	705	813	agreed	5			705	705	705	705	705
+src/starmap/TRANSPRT.C	Remove_Colony_Message	c-def	818	829	agreed	5			818	818	818	818	818
+src/starmap/TRANSPRT.C	Colony_Message_Popup	c-def	835	891	agreed	5			835	835	835	835	835
 src/starmap/TRANSPRT.C	Notice_Box_Ratios	c-def	896	947	agreed	5			896	896	896	896	896
 src/starmap/TRANSPRT.C	Notice_Box_Top	c-def	951	1000	agreed	5			951	951	951	951	951
 src/starmap/TRANSPRT.C	Notice_Box	c-def	1004	1053	agreed	5			1004	1004	1004	1004	1004
-src/starmap/TRANSPRT.C	Revolt_Box_Draw	c-def	1057	1065	agreed	5			1057	1057	1057	1057	1057
-src/starmap/TURN.C	Next_Turn_Process	c-def	241	372	agreed	5			241	241	241	241	241
-src/starmap/TURN.C	Fleets_Out_Of_Supply	c-def	377	426	agreed	5			377	377	377	377	377
-src/starmap/TURN.C	Turn_Message	c-def	430	450	agreed	5			430	430	430	430	430
-src/starmap/TURN.C	Turn_Message_Draw	c-def	454	458	agreed	5			454	454	454	454	454
-src/starmap/TURN.C	Reports_Update	c-def	463	478	agreed	5			463	463	463	463	463
-src/starmap/TURN.C	Reports_From_Spies	c-def	482	497	agreed	5			482	482	482	482	482
-src/starmap/TURN.C	Turn_Counters_Clear	c-def	501	518	agreed	5			501	501	501	501	501
-src/starmap/TURN.C	AI_Audiences	c-def	522	533	agreed	5			522	522	522	522	522
-src/starmap/TURN.C	Stars_Presence_Update	c-def	537	558	agreed	5			537	537	537	537	537
-src/starmap/TURN.C	Move_Fleets	c-def	567	674	agreed	5			567	567	567	567	567
-src/starmap/TURN.C	Move_Fleets_Draw	c-def	680	760	agreed	5			680	680	680	680	680
-src/starmap/TURN.C	Map_Blink_Off	c-def	764	767	agreed	5			764	764	764	764	764
-src/starmap/TURN.C	New_Ships_Screen	c-def	771	810	agreed	5			771	771	771	771	771
-src/starmap/TURN.C	New_Ships_Draw	c-def	814	856	agreed	5			814	814	814	814	814
-src/starmap/TURN.C	Transports_Launch	c-def	861	889	agreed	5			861	861	861	861	861
-src/starmap/TURN.C	Autosave	c-def	893	897	agreed	5			893	893	893	893	893
-src/starmap/TURN.C	Game_Over_Check	c-def	904	970	agreed	5			904	904	904	904	904
-src/starmap/TURN.C	Revolutions	c-def	978	1022	agreed	5			978	978	978	978	978
-src/starmap/TURN.C	Colony_Sliders_Adjust	c-def	1028	1129	agreed	5			1028	1028	1028	1028	1028
-src/starmap/TURN.C	Spy_Pause_Countdown	c-def	1133	1142	agreed	5			1133	1133	1133	1133	1133
-src/starmap/TURN.C	Diplo_Bonus_Grow	c-def	1146	1165	agreed	5			1146	1146	1146	1146	1146
-src/starmap/TURN.C	Sabotage_Reports	c-def	1169	1193	agreed	5			1169	1169	1169	1169	1169
-src/starmap/TURN.C	Espionage_Reports	c-def	1198	1234	agreed	5			1198	1198	1198	1198	1198
-src/starmap/TURN.C	Player_Name_Arg	c-def	1238	1246	agreed	5			1238	1238	1238	1238	1238
-src/starmap/TURN.C	Revolts_Roll	c-def	1253	1275	agreed	5			1253	1253	1253	1253	1253
-src/starmap/TURN.C	Final_War	c-def	1281	1303	agreed	5			1281	1281	1281	1281	1281
-src/starmap/TURN.C	Contacts_Remember	c-def	1307	1313	agreed	5			1307	1307	1307	1307	1307
-src/starmap/TURN.C	Contacts_Lost	c-def	1317	1351	agreed	5			1317	1317	1317	1317	1317
-src/starmap/TURN.C	Copy_Quiz_Failed	c-def	1357	1390	agreed	5			1357	1357	1357	1357	1357
-src/starmap/TURN.C	AI_Design_Timers	c-def	1394	1403	agreed	5			1394	1394	1394	1394	1394
+src/starmap/TRANSPRT.C	Draw_Revolt_Box	c-def	1057	1065	agreed	5			1057	1057	1057	1057	1057
+src/starmap/TURN.C	Next_Turn	c-def	241	372	agreed	5			241	241	241	241	241
+src/starmap/TURN.C	Lose_Out_Of_Range_Ships	c-def	377	426	agreed	5			377	377	377	377	377
+src/starmap/TURN.C	Turn_Message_Popup	c-def	430	450	agreed	5			430	430	430	430	430
+src/starmap/TURN.C	Draw_Turn_Message_Popup	c-def	454	458	agreed	5			454	454	454	454	454
+src/starmap/TURN.C	Update_Seen_Star_Reports	c-def	463	478	agreed	5			463	463	463	463	463
+src/starmap/TURN.C	Update_Spy_Reports	c-def	482	497	agreed	5			482	482	482	482	482
+src/starmap/TURN.C	Clear_Turn_Counters	c-def	501	518	agreed	5			501	501	501	501	501
+src/starmap/TURN.C	Do_AI_Audiences	c-def	522	533	agreed	5			522	522	522	522	522
+src/starmap/TURN.C	Update_Star_Presence	c-def	537	558	agreed	5			537	537	537	537	537
+src/starmap/TURN.C	Move_All_Ships_Toward_Stars	c-def	567	674	agreed	5			567	567	567	567	567
+src/starmap/TURN.C	Draw_Move_Fleets	c-def	680	760	agreed	5			680	680	680	680	680
+src/starmap/TURN.C	Clear_Map_Blink	c-def	764	767	agreed	5			764	764	764	764	764
+src/starmap/TURN.C	New_Ships_Popup	c-def	771	810	agreed	5			771	771	771	771	771
+src/starmap/TURN.C	Draw_New_Ships_Popup	c-def	814	856	agreed	5			814	814	814	814	814
+src/starmap/TURN.C	Launch_Transports	c-def	861	889	agreed	5			861	861	861	861	861
+src/starmap/TURN.C	Do_Autosave	c-def	893	897	agreed	5			893	893	893	893	893
+src/starmap/TURN.C	Check_For_Game_Over	c-def	904	970	agreed	5			904	904	904	904	904
+src/starmap/TURN.C	Check_For_New_Leaders	c-def	978	1022	agreed	5			978	978	978	978	978
+src/starmap/TURN.C	Adjust_Colony_Sliders	c-def	1028	1129	agreed	5			1028	1028	1028	1028	1028
+src/starmap/TURN.C	Decrement_Spy_Truce	c-def	1133	1142	agreed	5			1133	1133	1133	1133	1133
+src/starmap/TURN.C	Grow_Diplomacy_Interests	c-def	1146	1165	agreed	5			1146	1146	1146	1146	1146
+src/starmap/TURN.C	Show_Sabotage_Reports	c-def	1169	1193	agreed	5			1169	1169	1169	1169	1169
+src/starmap/TURN.C	Show_Espionage_Reports	c-def	1198	1234	agreed	5			1198	1198	1198	1198	1198
+src/starmap/TURN.C	Build_Player_Name_Arg	c-def	1238	1246	agreed	5			1238	1238	1238	1238	1238
+src/starmap/TURN.C	Check_For_Revolts	c-def	1253	1275	agreed	5			1253	1253	1253	1253	1253
+src/starmap/TURN.C	Declare_Final_War	c-def	1281	1303	agreed	5			1281	1281	1281	1281	1281
+src/starmap/TURN.C	Save_Player_Contacts	c-def	1307	1313	agreed	5			1307	1307	1307	1307	1307
+src/starmap/TURN.C	Check_Lost_Contacts	c-def	1317	1351	agreed	5			1317	1317	1317	1317	1317
+src/starmap/TURN.C	Copy_Protection_Failed	c-def	1357	1390	agreed	5			1357	1357	1357	1357	1357
+src/starmap/TURN.C	Update_AI_Design_Timers	c-def	1394	1403	agreed	5			1394	1394	1394	1394	1394
 src/starmap/TURN.C	Colony_Eco_Needed	c-def	1407	1431	agreed	5			1407	1407	1407	1407	1407
-src/starmap/TURN.C	Ships_Cap	c-def	1435	1451	agreed	5			1435	1435	1435	1435	1435
-src/starmap/TURN.C	Empires_Revive	c-def	1456	1463	agreed	5			1456	1456	1456	1456	1456
+src/starmap/TURN.C	Limit_Ship_Counts	c-def	1435	1451	agreed	5			1435	1435	1435	1435	1435
+src/starmap/TURN.C	Revive_Dead_Players	c-def	1456	1463	agreed	5			1456	1456	1456	1456	1456

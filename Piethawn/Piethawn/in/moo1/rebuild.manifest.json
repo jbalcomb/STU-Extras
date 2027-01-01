@@ -1,19 +1,19 @@
 {
   "source": "C:/STU/devel/moo1_130",
-  "commit": "ba1e4d86e4f5fef57f983779049734179da0e87d",
-  "taken": "2026-12-16T12:09:05-05:00",
-  "built_by": "tools/verify_links.sh (both programs link in work/bcc/L, so moo1_130 keeps work/link_ORION.MAP and work/link_STARMAP.MAP; copied here). Built with -i40 since step 136. taken = the commit date of the commit above.",
+  "commit": "24614bc1df0c20fac32479aaf81893b9eb1a3b75",
+  "taken": "2026-12-30T07:47:46-05:00",
+  "built_by": "tools/verify_links.sh (both programs link in work/bcc/L, so moo1_130 keeps work/link_ORION.MAP and work/link_STARMAP.MAP; copied here). Built with -i40 since step 136. taken = the commit date of the commit above. 2027-01-01: maps recopied from moo1_130 work/ at this commit; their publics agree with this commit's source (mesh ORI 549 / STM 1018 MATCH, rebuilds byte-identical).",
   "programs": {
     "ORION": {
       "map": "in/moo1/ORION.MAP",
-      "map_sha256": "f59761f1e55a00603770373b9d7ebe165de525aaab279a84a8a048d11c3e21a2",
+      "map_sha256": "559a4fc9f29d85c51fc790a6581049dc9c61d304b996912caac6e691611a6c3d",
       "rebuilt_exe_sha256": "5f7dcc46a1d9a50efbbd4eb6780768b2789872cd3254cff1b8f0bea551064e18",
       "link_errors": [],
       "note": "link errors not recorded for this link; moo1_130 docs/LEDGER_SYNC.txt: match_all 120 modules 0 FAIL, both EXEs whole-file identical"
     },
     "STARMAP": {
       "map": "in/moo1/STARMAP.MAP",
-      "map_sha256": "96d6134b572704d59c31061e823409ba7aa63edfdef854e4779397ab196f2482",
+      "map_sha256": "daafaa9a444a058c45567d0c24f2915be03500f0aeefecb99c31fa58942ec0d2",
       "rebuilt_exe_sha256": "449d33a6812a731382d6b85bed144a2763eedb641cc856b576115b886cb7dbb2",
       "link_errors": []
     }

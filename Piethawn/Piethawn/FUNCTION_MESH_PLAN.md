@@ -624,9 +624,8 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
 - ReMoM's "¿ ?" counterparts rows are kept as "review: ReMoM guess" (LINEAGE candidates), no longer skipped.
 - MoO1 rows' current_name is now the IDB's name (the name-sync session applied 149 renames, 2026-12-02): ORION /
   STARMAP same 151, rename 9.
-- Caveat: built while ReMoM's working tree held ~477 uncommitted files of another session; run_function_mesh.py takes
-  ReMoM as it is (WZD s31p02 became "no code yet"; 7 MATCH rows came from the newer counterparts table). Rebuild the
-  mesh with every registry binary, then moo2_names.py, once ReMoM commits.
+- run_function_mesh.py takes ReMoM's working tree as it is (WZD s31p02 became "no code yet"; 7 MATCH rows came from
+  the newer counterparts table).
 - Mesh run with every registry binary (the runner's default is WZD MGC only).
 
 ## Every MoO1 and MoO2 release in the mesh (2026-12-07)
@@ -673,3 +672,38 @@ Every snapshot carries a manifest (source path, commit or tree sha256, input sha
   Remap_Draw through Draw_File_Animation_Frame_ASM, which is unpaired.
 - MoO1 still proposes nothing on its own: the MoO1 callers of Pic_Load_Palette (Draw_Pic_Frame, Draw_Pic_Clipped,
   Anim_EMS_Next_Frame) are unpaired. Pairing MoO1's frame drawers is the next step for MoO1 proposals.
+
+## Ledger names applied (2026-12-16 to 2026-12-18)
+
+- moo1_130 builds with -i40 and ledger names (its commit ba1e4d8): the mesh compares map publics with source names to
+  the registry's `identifier_significance` (40 for ORI and STM, 32 for MoM). The moo1 maps and snapshot are refreshed.
+- Map publics: TLINK prints "idle" in place of "Abs" for an absolute nothing references, so `p0_check.read_map_publics`
+  also drops the Borland startup absolutes by name (`__AHSHIFT`, `__AHINCR`, `__setargv__`, `__setenvp__`; Abs in
+  MAGIC.MAP, idle in WIZARDS.MAP and the moo1_130 maps). WZD 3,856 -> 3,854 starts, ORI 958 -> 956, STM 1,804 -> 1,802.
+- ReMoM scan (`remom_name_sync/remom_index.py`): reads `platform/` too (`platform/ems/PFL_EMS.c` holds WZD
+  s012p01-p12, the LIM EMS manager); a signature binds with a `/* ... */` note after it and over up to 40 lines
+  (Generate_Combat_Map). The C extract reads `platform/` for ReMoM as well (`c_extract.py`).
+- moo1_130's IDA tags above each function (`/* ORION s006p01 ... */`) are not read: for ORI / STM the rebuild's map
+  already ties each definition to its address, and the WZD / MGC parts repeat moo1_130's gold / orion_mom_match pairs,
+  which moo2_names reads. moo1 name agreement counts as no evidence across games: moo1_130's names come from the ledger.
+- Function ends: a routine's end is what the compiler emitted, its dead epilogue included. MoO2_Debug extended the
+  copies IDA ended at their last jmp (Remap_Draw in WIZARDS, ORION, STARMAP and 7 more; ledger_build.py REF_END_FIX
+  and the IDBs). MAGIC Remap_Draw now pairs with WIZARDS Remap_Draw (WZD s029p02).
+- After MoO2_Debug's apply (2026-12-18) the mesh was rebuilt over every registry binary on the renamed IDB dumps and
+  ReMoM's working tree: counts unchanged (WZD 3,854 starts, 2,009 MATCH); 2,192 ReMoM ids. `run_project_name_maps.py`
+  then showed MoO1 drift (ORION 152 -> 267 differ, STARMAP 151 -> 697): the MoO1 IDBs carry the ledger names,
+  moo1_130's source does not yet.
+- `in/moo2-names` is not rebuilt on the renamed inputs (see its README): those tables stay the pre-rename evidence
+  ledger_build reads. Still open there: MAGIC Remap_Draw (01E8AC) is a name-only MATCH to MoO2 Remap_Draw_; the
+  ledger already drops that pair.
+- 2026-12-23: mom131-bridge builds with -i40 too (build/build.py), so WZD and MGC compare map publics at 40
+  characters as well (registry `identifier_significance`). mom131 and ReMoM C snapshots refreshed after the
+  OVERLAY.LIB names; with the older mom131 snapshot 4 WZD and 4 MGC routines (Toggle_Pages_Effect,
+  s001p11/p12_empty_function, Remap_Clipped_Draw_Animated_Sprite) had dropped from MATCH to AGREED. Mesh rebuilt:
+  WZD 2,009 / MGC 725 MATCH, as before. Tests take the ledger names (Disk_Free, Next_Noise_Seed,
+  Update_Move_Map_City_Perimeter_Restrictions for the truncated public).
+- 2027-01-01: moo1_130 renamed its source after the ledger (to its 24614bc); the mesh's moo1 snapshot (ba1e4d8) and
+  maps were older, and a snapshot refresh alone dropped ORI to 288 and STM to 327 MATCH. With the maps recopied from
+  moo1_130 `work/link_*.MAP` (in/moo1/rebuild.manifest.json) the mesh is back at ORI 549 / STM 1,018 MATCH, rebuilds
+  byte-identical; ORI 962 and STM 1,808 starts (6 more non-game starts each, not traced). `run_project_name_maps.py`:
+  MoO1 now differs only at AIL_start_all_timers (no IDA function there), ORION2 22.

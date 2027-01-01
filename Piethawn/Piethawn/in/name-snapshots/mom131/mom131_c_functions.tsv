@@ -182,9 +182,9 @@ src/magic/NEWGAME.C	Set_Wizard_Select_Screen_Help_List	c-def	2527	2533	agreed	5	
 src/magic/NEWGAME.C	Set_Wizard_Creation_Screen_Help_List	c-def	2536	2540	agreed	5			2536	2536	2536	2536	2536
 src/magic/NEWGAME.C	Set_Race_Select_Screen_Help_List	c-def	2543	2547	agreed	5			2543	2543	2543	2543	2543
 src/magic/NEWGAME.C	Add_Comma_Or_And	c-def	2550	2558	agreed	5			2550	2550	2550	2550	2550
-src/magic/NEWGAME.C	s01p12_empty_function	c-def	2561	2563	agreed	5			2561	2561	2561	2561	2561
-src/magic/NEWGAME.C	s01p11_empty_function	c-def	2566	2568	agreed	5			2566	2566	2566	2566	2566
-src/magic/NEWGAME.C	PageFlip_FX	c-def	2571	2574	agreed	5			2571	2571	2571	2571	2571
+src/magic/NEWGAME.C	s001p12_empty_function	c-def	2561	2563	agreed	5			2561	2561	2561	2561	2561
+src/magic/NEWGAME.C	s001p11_empty_function	c-def	2566	2568	agreed	5			2566	2566	2566	2566	2566
+src/magic/NEWGAME.C	Toggle_Pages_Effect	c-def	2571	2574	agreed	5			2571	2571	2571	2571	2571
 src/magic/REGIONS.C	Build_Connectivity_Graph	c-def	16	168	agreed	5			16	16	16	16	16
 src/magic/WORLDGEN.C	Init_New_Game	c-def	131	209	agreed	5			131	131	131	131	131
 src/magic/WORLDGEN.C	Set_Upper_Lair_Guardian_Count	c-def	235	243	agreed	5			235	235	235	235	235
@@ -1645,7 +1645,7 @@ src/wizards/PIC.C	Bitmap_Aura_Pixels	c-def	1972	2010	agreed	5			1972	1972	1972	1
 src/wizards/PIC.C	Draw_Bitmap_Box	c-def	2015	2044	agreed	5			2015	2015	2015	2015	2015
 src/wizards/PIC.C	Get_Bitmap_Actual_Size	c-def	2048	2085	agreed	5			2048	2048	2048	2048	2048
 src/wizards/PICCLIP.ASM	Clipped_Draw_Animated_Sprite	asm-proc	32		agreed	2			32	-	32	-	-
-src/wizards/PICCLIP.ASM	Clipped_Remap_Draw_Frame__NOP	asm-proc	326		agreed	2			326	-	326	-	-
+src/wizards/PICCLIP.ASM	Remap_Clipped_Draw_Animated_Sprite	asm-proc	326		agreed	2			326	-	326	-	-
 src/wizards/PICDEC.ASM	Create_Multi_Frame_Blank_Bitmap	asm-proc	35		agreed	2			35	-	35	-	-
 src/wizards/PICDEC.ASM	Add_Picture_To_Bitmap	asm-proc	72		agreed	2			72	-	72	-	-
 src/wizards/PICDEC.ASM	Add_EMM_Picture_To_Bitmap	asm-proc	158		agreed	2			158	-	158	-	-
@@ -2218,7 +2218,7 @@ src/wizards/VGAPAGE.ASM	Copy_Back2_To_Off	asm-proc	324		agreed	2			324	-	324	-	-
 src/wizards/VGAPAGE.ASM	Copy_Planar_Screen_To_Off	asm-proc	360		agreed	2			360	-	360	-	-
 src/wizards/WIZARDS.C	main	c-def	844	1061	agreed	5			844	844	844	844	844
 src/wizards/WIZARDS.C	Screen_Control	c-def	1067	1130	agreed	5			1067	1067	1067	1067	1067
-src/wizards/WIZARDS.C	PageFlip_FX	c-def	1134	1160	agreed	5			1134	1134	1134	1134	1134
+src/wizards/WIZARDS.C	Toggle_Pages_Effect	c-def	1134	1160	agreed	5			1134	1134	1134	1134	1134
 src/wizards/WIZARDS.C	Fade_Out	c-def	1163	1173	agreed	5			1163	1163	1163	1163	1163
 src/wizards/WIZARDS.C	Fade_In	c-def	1176	1186	agreed	5			1176	1176	1176	1176	1176
 src/wizards/WIZARDS.C	Update_Loaded_Game2	c-def	1192	1227	agreed	5			1192	1192	1192	1192	1192
@@ -2226,8 +2226,8 @@ src/wizards/WIZARDS.C	Get_Weighted_Choice	c-def	1231	1258	agreed	5			1231	1231	1
 src/wizards/WIZARDS.C	Get_Weighted_Choice_Long	c-def	1261	1288	agreed	5			1261	1261	1261	1261	1261
 src/wizards/WIZARDS.C	Get_Weighted_Best_Choice	c-def	1292	1310	agreed	5			1292	1292	1292	1292	1292
 src/wizards/WIZARDS.C	Get_Weighted_Choice_Best_Long	c-def	1313	1331	agreed	5			1313	1313	1313	1313	1313
-src/wizards/WIZARDS.C	s01p11_empty_function	c-def	1334	1336	agreed	5			1334	1334	1334	1334	1334
-src/wizards/WIZARDS.C	s01p12_empty_function	c-def	1339	1341	agreed	5			1339	1339	1339	1339	1339
+src/wizards/WIZARDS.C	s001p11_empty_function	c-def	1334	1336	agreed	5			1334	1334	1334	1334	1334
+src/wizards/WIZARDS.C	s001p12_empty_function	c-def	1339	1341	agreed	5			1339	1339	1339	1339	1339
 src/wizards/WIZARDS.C	Play_Left_Click	c-def	1344	1348	agreed	5			1344	1344	1344	1344	1344
 src/wizards/WIZARDS.C	Play_Standard_Click	c-def	1351	1355	agreed	5			1351	1351	1351	1351	1351
 src/wizards/WIZARDS.C	Play_Left_Click2	c-def	1358	1362	agreed	5			1358	1358	1358	1358	1358

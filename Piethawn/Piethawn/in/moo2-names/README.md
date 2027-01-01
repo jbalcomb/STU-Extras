@@ -33,14 +33,27 @@ The goal is one name for a routine through the games that carry it, MoO1 to MoM 
 | EXE | MATCH rows (same + rename) | LINEAGE rows (accepted) | review rows |
 |---|---|---|---|
 | ORION2 | 5421 (5035 + 386) | - | 34 |
-| WIZARDS | 236 (217 + 19) | 11 (4) | 198 |
-| MAGIC | 237 (222 + 15) | 6 (0) | 38 |
-| ORION | 160 (151 + 9) | 2 (2) | 11 |
-| STARMAP | 160 (151 + 9) | 2 (2) | 11 |
+| WIZARDS | 232 (217 + 15) | 21 (20) | 200 |
+| MAGIC | 237 (222 + 15) | 16 (15) | 38 |
+| ORION | 198 (150 + 48) | 28 (28) | 63 |
+| STARMAP | 198 (150 + 48) | 28 (28) | 62 |
 
-The MATCH counts include the accepted LINEAGE rows (WIZARDS 4, ORION 2, STARMAP 2). Built 2026-12-08 while ReMoM's
-working tree held another session's uncommitted edits (the mesh reads ReMoM's tree as it is); rebuild once they are
-committed.
+The MATCH counts include the accepted LINEAGE rows. Last built 2026-12-16 (commit 4ce20d1), before the ledger names
+were applied.
+
+## Not rebuilt since the ledger names were applied (2026-12-18)
+
+These tables are the evidence from before the rename: `function_mesh/ledger_build.py` reads them. MoO2_Debug applied
+the ledger names (`SimTex_Styles/ledger/names.tsv`) to the IDBs, mom131-bridge, mom131-source-map and ReMoM on
+2026-12-18. A rebuild on those inputs is not evidence:
+- every source then carries the ledger name, so "same name as a WLIBS routine" only echoes the ledger;
+- the call graphs and shapes come from the IDA assembly exports (`in/WIZARDS.asm`, `in/MAGIC.asm`,
+  `in/moo1/<EXE>.asm`, `in/moo2/ORION2.asm`), which still have the old names, while the function dumps have the new
+  ones.
+
+A trial rebuild on 2026-12-18 left WIZARDS with 20 MATCH rows and 422 review rows; it was discarded. A rebuild would
+have to read the pre-rename inputs (`in/{WIZARDS,MAGIC}.idb.pre-ledger-names.ida55-functions.json` and the old
+exports).
 
 ## Columns
 
