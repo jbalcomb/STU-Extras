@@ -19,6 +19,7 @@
       ],
       "link_project": "mom131",
       "rebuild_exe": "C:/STU/devel/mom131-bridge/work/W/WIZARDS.EXE",
+      "identifier_significance": 40,
       "marker_project": "remom",
       "rename_authority": null,
       "rebuild_sha256": "83e273105b49ebb758b041c965298e45d491513e448e84ede2c6152232ad4e3d"
@@ -41,6 +42,7 @@
       ],
       "link_project": "mom131",
       "rebuild_exe": "C:/STU/devel/mom131-bridge/work/L/MAGIC.EXE",
+      "identifier_significance": 40,
       "marker_project": "remom",
       "rename_authority": null,
       "rebuild_sha256": "e9b96da031097fee92d8f00213f7406d5d22003c63e486b7f6394eaa078c3ebb"

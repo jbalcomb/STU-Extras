@@ -165,11 +165,11 @@ class RealStarmapTest(unittest.TestCase):
         self.assertTrue(any(n.cls == "fragment" for n in self.result["nodes"]))
 
     def test_map_only_function(self):
-        """DOS_Disk_Free: in the MAP and the source, missed by Ghidra; IDA missed it too until P6 made it from the MAP
-        (the swapped-in starmap.idb). moo1_130 renamed it Disk_Free (ledger tier 2, 2026-12-16); the IDB keeps P6's name."""
+        """Disk_Free: in the MAP and the source, missed by Ghidra; IDA missed it too until P6 made it from the MAP
+        (the swapped-in starmap.idb). The ledger apply (2026-12-18) gave the IDB the ledger name too."""
         n = [n for n in self.result["nodes"] if n.names.get("map") == "_Disk_Free"][0]
         self.assertEqual(set(n.names), {"map", "ida"})
-        self.assertEqual(n.names["ida"], "DOS_Disk_Free")
+        self.assertEqual(n.names["ida"], "Disk_Free")
         self.assertEqual(n.cls, "game")
 
 
@@ -187,10 +187,11 @@ class RealWizardsTest(unittest.TestCase):
         cls.by_ida = {n.names.get("ida"): n for n in cls.result["nodes"] if "ida" in n.names}
 
     def test_truncated_public_matches(self):
-        """The MAP's 32-character "_City_Screen_Add_Fields_Productio" reaches its definition."""
-        n = self.by_ida["City_Screen_Add_Fields_Production_Window"]
+        """The MAP's 40-character "_Update_Move_Map_City_Perimeter_Restricti" reaches its definition (mom131-bridge
+        builds with -i40 since the ledger names)."""
+        n = self.by_ida["Update_Move_Map_City_Perimeter_Restrictions"]
         self.assertEqual(n.level, "MATCH")
-        self.assertIn("City_Screen_Add_Fields_Production_Window", {e["name"] for e in n.edges})
+        self.assertIn("Update_Move_Map_City_Perimeter_Restrictions", {e["name"] for e in n.edges})
 
     def test_no_game_holes(self):
         """Every game function has a source edge; __BootHandler is overlay-manager code."""
@@ -246,10 +247,10 @@ class RealDemoTest(unittest.TestCase):
         self.assertGreater(self.result["facts"]["bytes_checked"], 1900)
 
     def test_both_programs(self):
-        """Fade_Out comes from 1.31 WIZARDS, Dither_Scramble_Seed from 1.31 MAGIC."""
+        """Fade_Out comes from 1.31 WIZARDS, Next_Noise_Seed from 1.31 MAGIC."""
         self.assertIn("vs WZD@", self.by_ida["Fade_Out"].note)
-        self.assertEqual(self.by_ida["Dither_Scramble_Seed"].level, "CARRIED")
-        self.assertIn("vs MGC@", self.by_ida["Dither_Scramble_Seed"].note)
+        self.assertEqual(self.by_ida["Next_Noise_Seed"].level, "CARRIED")
+        self.assertIn("vs MGC@", self.by_ida["Next_Noise_Seed"].note)
         self.assertEqual(self.result["facts"]["base_claimed_twice"], 0)
 
 
