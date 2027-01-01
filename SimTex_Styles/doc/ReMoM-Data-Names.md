@@ -113,7 +113,7 @@ Counted against ReMoM 13a710d6.
 | messages, addendum (against ReMoM e769d2b4) | [ReMoM-Data-Names-2026-12-31-messages-addendum.tsv](../review/ReMoM-Data-Names-2026-12-31-messages-addendum.tsv) | 15, and `spells_msg` -> `spells_msg__ovr085` | 0 |
 | name-table entries | [ReMoM-Data-Names-2026-12-31-name-tables.tsv](../review/ReMoM-Data-Names-2026-12-31-name-tables.tsv) | 264 (133 more already the form) | 0 |
 | the other globals (`MOX_Data.h`, `MOM_Data.h`) | [ReMoM-Data-Names-2026-12-31-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-globals.tsv) | 435 (603 more already the form) | 2 held, 16 kept (the game-data group) |
-| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 323 | 1 held, 1 kept (`_ITEM_POWERS`), 50 to delete (local initializers) |
+| the globals in no header (against ReMoM fa3ad06c) | [ReMoM-Data-Names-2026-12-31-noheader-globals.tsv](../review/ReMoM-Data-Names-2026-12-31-noheader-globals.tsv) | 335 | 1 held, 1 kept (`_ITEM_POWERS`), 50 to delete (local initializers) |
 
 How the forms were applied:
 
@@ -285,10 +285,14 @@ fa3ad06c, after the globals list was applied):
   `spell_list_first`; CITYBLDG.C's production-screen values are `product_box_width`/`_height`, `product_offset_x`/`_y`.
 - Kept as they are: `AIL_mdi_driver`, `AIL_dig_driver` (MoO2's sound.c names, Miles AIL's), `GTL`, `GTL_filename` (AIL's
   timbre library).
-- Held (1): `UU_selectbox`, never used. Lead: MoO2's DESBOX.C holds the same box's statics
-  (`replacement_box_base_x`/`_y`, `replacement_box_width`/`_height`, `replacement_box_middle_height`,
-  `field_item_chosen`, `field_item_scanned`, `replacement_scroll_up_button`/`_dn_button`/`_field`); a code match could
-  name it and the whole `selectbox_` block.
+- **The select box (12), from MoO2's DESBOX.C** (the code match is
+  [selectbox-desbox-match.tsv](../review/selectbox-desbox-match.tsv)). The routines were already
+  `Generic_Replacement_Box` and its draw and dimensions routines; the data now follows them. Three values are MoO2's:
+  `repl_fields[10]`, `replacement_box_base_x`, `replacement_box_base_y`. The other nine have no MoO2 counterpart, or
+  only a related one, and take DESBOX.C's `replacement_box_` prefix on their ReMoM word: `_x2`, `_y2`,
+  `_highlight_item`, `_first_item`, `_items`, `_list_count`, `_list`, `_title`, `_multi`.
+- Held (1): `UU_selectbox`. No instruction in 1.31 WIZARDS or MAGIC reads or writes it, so there is nothing to name it
+  from.
 - **Local initializers, to delete (50)**: Borland keeps the starting values of an initialised local array (or a 2-4
   byte one) in the data segment and copies them into the local when the function starts (`SCOPY@` or word moves).
   ReMoM declares those stored values as globals as well as the locals. 50 of them, almost all MAGIC's new-game

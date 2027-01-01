@@ -357,7 +357,19 @@ MoX/src/NOTIFY.c	129	yes	m_item_view_grow_stage	int16_t m_item_view_grow_stage =
 MoX/src/NOTIFY.c	152	yes	m_warning_type	int16_t m_warning_type;	warning_type	ReMoM's m_ dropped
 MoX/src/NOTIFY.c	240	yes	m_warning2_box_top_seg	SAMB_ptr m_warning2_box_top_seg;	warning2_box_top_seg	ReMoM's m_ dropped
 MoX/src/NOTIFY.c	243	yes	m_warning2_box_bottom_seg	SAMB_ptr m_warning2_box_bottom_seg;	warning2_box_bottom_seg	ReMoM's m_ dropped
-MoX/src/NOTIFY.c	327	yes	UU_selectbox	int16_t UU_selectbox;		held: between selectbox_y2 and selectbox_highlight_item, never used; nothing says which select-box value it was; lead: MoO2 DESBOX.C (Generic_Replacement_Box) has this box's statics: replacement_box_base_x/_y, replacement_box_width/_height, replacement_box_middle_height, field_item_chosen, field_item_scanned, replacement_scroll_up_button/_dn_button/_field; a code match could name it and the whole selectbox_ block
+MoX/src/NOTIFY.c	309	yes	selectbox_list_count	int16_t selectbox_list_count;	replacement_box_list_count	MoO2 has a related value, not the same (scroll_bar count word); replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	312	yes	selectbox_multi	int16_t selectbox_multi;	replacement_box_multi	no MoO2 counterpart; replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	315	yes	selectbox_x1	int16_t selectbox_x1;	replacement_box_base_x	MoO2 DESBOX.C/MOX.C name for the same value (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	318	yes	selectbox_y1	int16_t selectbox_y1;	replacement_box_base_y	MoO2 DESBOX.C/MOX.C name for the same value (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	321	yes	selectbox_x2	int16_t selectbox_x2;	replacement_box_x2	no MoO2 counterpart; replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	324	yes	selectbox_y2	int16_t selectbox_y2;	replacement_box_y2	no MoO2 counterpart; replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	327	yes	UU_selectbox	int16_t UU_selectbox;		held: between replacement_box_y2 and replacement_box_highlight_item; no instruction in 1.31 WIZARDS or MAGIC reads or writes it (dseg:CABE / 907E), so nothing to match or name it from (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	330	yes	selectbox_highlight_item	int16_t selectbox_highlight_item;	replacement_box_highlight_item	MoO2 has a related value, not the same (field_item_scanned, a field handle); replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	333	yes	selectbox_first_item	int16_t selectbox_first_item;	replacement_box_first_item	no MoO2 counterpart; replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	336	yes	selectbox_items	int16_t selectbox_items;	replacement_box_items	no MoO2 counterpart; replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	340	yes	selectbox_list	char ** selectbox_list;	replacement_box_list	MoO2 has a related value, not the same (design_choice_items, item numbers); replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	343	yes	selectbox_title	char * selectbox_title;	replacement_box_title	no MoO2 counterpart; replacement_box_ prefix as MoO2 DESBOX.C (selectbox-desbox-match.tsv)
+MoX/src/NOTIFY.c	346	yes	selectbox_fields	int16_t selectbox_fields[10];	repl_fields	MoO2 DESBOX.C/MOX.C name for the same value (selectbox-desbox-match.tsv)
 MoX/src/SHEAR.c	46	no	CS_height	int16_t CS_height;	cs_height	the same words in the SimTex form
 MoX/src/SHEAR.c	49	no	CS_width	int16_t CS_width;	cs_width	the same words in the SimTex form
 MoX/src/SHEAR.c	54	no	CS_Horz_Remainder	int16_t CS_Horz_Remainder;	cs_horz_remainder	the same words in the SimTex form
