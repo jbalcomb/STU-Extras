@@ -17,7 +17,8 @@ Runtime is not matched. A pair is kept when it is mutual best with a margin and 
 MoO2 functions the ledger already pairs with MoM or MoO1 (pairs.tsv, any kind and status) are left out of the
 pairing and listed with how "ledger"; --eval scores them instead and reports where their accepted partner ranks.
 A pair whose target's same-code group already has an accepted pair with another MoO2 routine is listed with how
-"taken", not "paired". A MoM routine shows its same-code group's name, a MoO2 name only when the group has no other.
+"taken", not "paired"; one a SimTex_Styles/review moo2-*-match sheet already has a verdict on, "reviewed".
+A MoM routine shows its same-code group's name, a MoO2 name only when the group has no other.
 """
 import collections
 import math
@@ -36,6 +37,7 @@ PIETHAWN = os.path.normpath(os.path.join(HERE, '..'))
 LEDGER = os.path.normpath(os.path.join(PIETHAWN, '..', '..', 'SimTex_Styles', 'ledger'))
 DESC = os.path.join(PIETHAWN, 'in', 'descriptions')
 WORK = os.path.join(PIETHAWN, 'out', 'xmatch')
+REVIEW = os.path.join(os.path.dirname(LEDGER), 'review')
 MOO2_SRC = 'C:/STU/devel/moo2_131/moo2-source'
 
 W_TEXT, W_STR, W_NUM, W_NB = 1.0, 0.6, 0.2, 0.2
@@ -156,6 +158,16 @@ def same_group_names(names):
     return out
 
 
+def reviewed_pairs():
+    """(side, MoO2 name) -> target keys and names with a verdict on a SimTex_Styles/review/moo2-*-match-*.tsv sheet."""
+    out = collections.defaultdict(set)
+    for path in sorted(glob.glob(os.path.join(REVIEW, 'moo2-*-match-*.tsv'))):
+        for r in tsv(path):
+            if r.get('verdict', '').strip() and r.get('side') and r.get('moo2_name'):
+                out[r['side'], r['moo2_name']].update(x for x in (r.get('target_key', ''), r.get('target_name', '')) if x)
+    return out
+
+
 def taken_routines():
     """Routines whose same-code group already has an accepted pair (any kind) with a MoO2 routine."""
     same, to_moo2 = collections.defaultdict(set), set()
@@ -205,6 +217,7 @@ def main():
     lp = ledger_pairs(names)
     m1fwd, m1back = moo1_index()
     taken = taken_routines()
+    reviewed = reviewed_pairs()
     mcall = mom_calls(names)
     mnb = collections.defaultdict(set)
     for a, cs in mcall.items():
@@ -284,6 +297,9 @@ def main():
             tkeys = [t[1]] if game == 'MOM' else m1back.get(t, [])
             if how == 'paired' and any(x in taken for x in tkeys):
                 how = 'taken'                               # already paired with another MoO2 routine
+            seen = reviewed[game, mo2[s]['name']]
+            if how == 'paired' and seen & {t[1], side[t]['name'], '/'.join(tkeys), t[1] if game == 'MOM' else ''} - {''}:
+                how = 'reviewed'                            # a review sheet already has a verdict on it
             results[s, game] = (how, round(top, 3), round(top - second, 3), t,
                                 [f'{side[x]["name"] or x[1]} {y:.3f}' for y, x in sc[1:3]])
         if eval_mode:
