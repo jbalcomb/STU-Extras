@@ -39,6 +39,34 @@ ReMoO1's ported tree.
 - **Moves only.** Besides the renames, a move may change only `#include` lines and the build lists.
 - **moo1_130 is not changed.** This table is its map from its own names to the ledger's.
 
+## Lineage: MoO1 to MoM to MoO2
+
+Checked 2027-01-02 over the ledger's accepted same and descendant pairs (the function groups). For each MoO1 file, I
+looked at the MoM file and the MoO2 module that its carried routines land in:
+
+- **The engine files keep the MoM name exactly.** In 35 of the 36, most of the carried routines are in the MoM file
+  of the same name (`FIELDS.C` 256, `FONTS.C` 232, `MOUSE.ASM` 156, and so on). The 36th, `HELP.C`, has no carried
+  routine, but it takes the same name as MoM's `HELP.C`, from the same `HELP.LBX`. `ANIMATE.ASM` ties between MoM's
+  `ANIMATE.ASM` and `FILE_ANI.ASM` (8 each) and keeps the name it shares.
+- **Where the MoO2 name differs, MoO2 merged or rewrote the file.** The MoO1 and MoM name is the older one, and the
+  segment's evidence gives the MoO2 module. Examples: `DOS2.ASM` went into `dos\dos.c`, `GRAPHIC2.ASM` into
+  `graphics\graphics.c` and `line.c`, and `FONTDRAW.ASM` mostly into `fonts\fonts.c`. `STRUCT.C` spreads over
+  `memory\struct.asm`, `strings.c` and `random.c`.
+- **Game files with carried code match MoM.** `DIPLOMA2.C` and `DIPLOMA3.C` are MoM's names for the same code, and
+  MoO2 folded both into `DIPLOMAC.C`. `DIPLOMAC.C` is `DIPLOMAC.C` in all three games. `COUNCIL.C` and
+  `INVASION.C` match MoO2's modules.
+- **Game files with no carried code** take the MoO2 module of their analogues where one fits (`RACESEL.C`,
+  `NEWGAME.C`, `HOMEGEN.C`, `LOADSAVE.C`), or else SimTex's own LBX word (`INTRO.C`, `WINLOSE.C`).
+- **Single routines that later moved files** don't rename a MoO1 file, because one segment is one file:
+  - `Save_Game` and `Load_Game` are in MoO1's `STARMAP.C` and ORION's `NEWGAME.C`, and in `FILEDEF.C` in MoM and
+    MoO2.
+  - `Fade_In` and `Fade_Out` are in `STARMAP.C` and ORION's `NEWGAME.C`, which carry on in MoM as `WIZARDS.C` and
+    MAGIC's `NEWGAME.C`.
+  - ORION.C and WINLOSE.C each have one routine that went to MoM MAGIC's `NEWGAME.C` and `INTRO.C`.
+
+In the ported tree the engine files take the same names as ReMoM's (`ALLOCATE.c`, `FIELDS.c`), so both projects
+share one engine vocabulary.
+
 ## Order in the frozen copy
 
 Three renames take a name that another file in the same folder holds now. Move the holder first:
