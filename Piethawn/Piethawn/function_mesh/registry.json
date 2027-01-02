@@ -112,15 +112,15 @@
       "debug_names": "in/moo2/ORION2.debug-names.tsv",
       "debug_names_note": "work/flat/names.tsv from moo2-source tools/names_export.py on the official EXE; sha256 matches tools/flat.sha256",
       "recovered_modules": "in/moo2/RECOVERED.txt",
-      "draft_routines": {"counts": "in/moo2/routines.tsv", "names": "in/moo2/routines.names.tsv", "commit": "08439ff", "note": "routines.tsv = moo2-source work/routines.tsv, built by tools/routines.py at 08439ff on imustai (2026-12-02, clean clone; copied as is, no header); names = function_mesh/moo2_drafts.py"},
+      "draft_routines": {"counts": "in/moo2/routines.tsv", "names": "in/moo2/routines.names.tsv", "commit": "87871109", "note": "routines.tsv = moo2-source work/routines.tsv, built by tools/routines.py at 87871109 in the scratch clone C:/claudeprojects/masteroforion2/moo2-check (copied as is, no header); names = function_mesh/moo2_drafts.py"},
       "symbols_complete": true,
       "flat_image": "J:/claudeprojects/masteroforion2/moo2/work/flat/ORION2_FLAT.bin",
       "identity_check": {
-        "date": "2026-12-02",
-        "commit": "8c13d5d",
+        "date": "2027-01-01",
+        "commit": "87871109",
         "where": "C:/claudeprojects/masteroforion2/moo2-check (a scratch clone of moo2-source, beside it; the clone itself untouched)",
-        "how": "the commit's tools/check.sh as tools/check_local.sh with two gates changed: c:\\watcom checked by the content hashes of tools/toolchain_watcom100a.sha256 (it is the 10.0a ISO folder, not a junction to toolchain/watcom100a); work/flat/returns.tsv (Ghidra-only, needs re/current/decompiled.c) left out of the work/flat gate. work/flat rebuilt by the commit's own tools; every other file matches tools/flat.sha256 (two JSON files after CRLF -> LF). Previous run: 2026-11-20 on the J:/claudeprojects/masteroforion2/moo2 package, same src/",
-        "result": "FULL EXE: IDENTICAL (sha256 4e11be14217b4aaf), 76 declared modules linked (src/RECOVERED.txt + src/LIBRARY.txt)"
+        "how": "the commit's tools/check.sh as tools/check_local.sh with two gates changed: c:\\watcom checked by the content hashes of tools/toolchain_watcom100a.sha256 (it is the 10.0a ISO folder, not a junction to toolchain/watcom100a); work/flat/returns.tsv (Ghidra-only, needs re/current/decompiled.c) left out of the work/flat gate. work/flat rebuilt by the commit's own tools; every other file matches tools/flat.sha256 (two JSON files after CRLF -> LF). Previous run: 2026-12-02 at 8c13d5d (76 modules)",
+        "result": "FULL EXE: IDENTICAL (sha256 4e11be14217b4aaf), 134 declared modules linked (src/RECOVERED.txt + src/LIBRARY.txt)"
       },
       "identity_verified": true
     },
@@ -823,7 +823,7 @@
     },
     "moo2": {
       "root": "C:/claudeprojects/masteroforion2/moo2-source",
-      "kind": "byte-matched recreation, Watcom 10.0a/10.6; read-only git clone of imustai:~/devel/moo2_131/moo2-source (8c13d5d, 2026-12-02)"
+      "kind": "byte-matched recreation, Watcom 10.0a/10.6; read-only git clone of imustai:~/devel/moo2_131/moo2-source (87871109)"
     }
   }
 }
