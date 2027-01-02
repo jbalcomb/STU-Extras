@@ -1,0 +1,95 @@
+moo1_130_file	segments	functions	ledger_file	frozen_path	remoo1_path	action
+src/orion/ORION.C	ORION seg001	5	ORION.C	frozen/moo1_130/orion/ORION.C	MoO1/src/ORION.c	keep
+src/engine/TIMER.ASM	ORION seg002, STARMAP seg012	5	TIMER.ASM	frozen/moo1_130/engine/TIMER.ASM	MoX/src/TIMER.c	keep
+src/engine/DOSUTIL.ASM	ORION seg003, STARMAP seg013	8	DOS.ASM	frozen/moo1_130/engine/DOS.ASM	MoX/src/DOS.c	rename
+src/engine/DOSFIND.ASM	ORION seg004, STARMAP seg014	2	DOS2.ASM	frozen/moo1_130/engine/DOS2.ASM	MoX/src/DOS2.c	rename
+src/engine/ERROR.C	ORION seg005, STARMAP seg015	4	EXIT.C	frozen/moo1_130/engine/EXIT.C	MoX/src/EXIT.c	rename
+src/engine/DOSEXIT.ASM	ORION seg006, STARMAP seg016	6	DOS3.ASM	frozen/moo1_130/engine/DOS3.ASM	MoX/src/DOS3.c	rename
+src/engine/FARMEM.ASM	ORION seg007, STARMAP seg017	10	FARMEM.ASM	frozen/moo1_130/engine/FARMEM.ASM	MoX/src/FARMEM.c	keep
+src/engine/HEAP.C	ORION seg008, STARMAP seg018	17	ALLOCATE.C	frozen/moo1_130/engine/ALLOCATE.C	MoX/src/ALLOCATE.c	rename
+src/engine/DOSIO.ASM	ORION seg009, STARMAP seg019	7	LBX.ASM	frozen/moo1_130/engine/LBX.ASM	MoX/src/LBX.c	rename
+src/engine/LBX.C	ORION seg010, STARMAP seg020	15	FARLOAD.C	frozen/moo1_130/engine/FARLOAD.C	MoX/src/FARLOAD.c	rename
+src/engine/DOSFILE.C	ORION seg011, STARMAP seg021	5	GLOBFILE.C	frozen/moo1_130/engine/GLOBFILE.C	MoX/src/GLOBFILE.c	rename
+src/engine/EMS.ASM	ORION seg012, STARMAP seg022	11	EMM.ASM	frozen/moo1_130/engine/EMM.ASM	MoX/src/EMM.c	rename
+src/engine/EMSLBX.C	ORION seg013, STARMAP seg023	24	EMMLOAD.C	frozen/moo1_130/engine/EMMLOAD.C	MoX/src/EMMLOAD.c	rename
+src/engine/GRAPHICS.C	ORION seg014, STARMAP seg024	15	GRAPHICS.C	frozen/moo1_130/engine/GRAPHICS.C	MoX/src/GRAPHICS.c	keep
+src/engine/MODEY.ASM	ORION seg015, STARMAP seg025	1	VGA.ASM	frozen/moo1_130/engine/VGA.ASM	MoX/src/VGA.c	rename
+src/engine/DRAW.ASM	ORION seg016, STARMAP seg026	9	GRAPHIC2.ASM	frozen/moo1_130/engine/GRAPHIC2.ASM	MoX/src/GRAPHIC2.c	rename
+src/engine/TEXT.C	ORION seg017, STARMAP seg027	59	FONTS.C	frozen/moo1_130/engine/FONTS.C	MoX/src/FONTS.c	rename
+src/engine/FONT.ASM	ORION seg018, STARMAP seg028	7	FONTDRAW.ASM	frozen/moo1_130/engine/FONTDRAW.ASM	MoX/src/FONTDRAW.c	rename
+src/engine/PARAGRPH.C	ORION seg019, STARMAP seg029	13	PARAGRPH.C	frozen/moo1_130/engine/PARAGRPH.C	MoX/src/PARAGRPH.c	keep
+src/engine/PALETTE.C	ORION seg020, STARMAP seg030	8	PALETTE.C	frozen/moo1_130/engine/PALETTE.C	MoX/src/PALETTE.c	keep
+src/engine/PALUPLD.ASM	ORION seg021, STARMAP seg031	7	PALSTORE.ASM	frozen/moo1_130/engine/PALSTORE.ASM	MoX/src/PALSTORE.c	rename
+src/engine/UTIL.C	ORION seg022, STARMAP seg032	29	STRUCT.C	frozen/moo1_130/engine/STRUCT.C	MoX/src/STRUCT.c	rename
+src/engine/LINEPATH.C	ORION seg023, STARMAP seg033	5	SPECIAL.C	frozen/moo1_130/engine/SPECIAL.C	MoX/src/SPECIAL.c	rename
+src/engine/SCRDUMP.C	ORION seg024, STARMAP seg034	5	CAPTURE.C	frozen/moo1_130/engine/CAPTURE.C	MoX/src/CAPTURE.c	rename
+src/engine/GFX.ASM	ORION seg025, STARMAP seg035	13	FADE2.ASM	frozen/moo1_130/engine/FADE2.ASM	MoX/src/FADE2.c	rename
+src/engine/TRANSIT.C	ORION seg026, STARMAP seg036	8	FADE.C	frozen/moo1_130/engine/FADE.C	MoX/src/FADE.c	rename
+src/engine/VGAPAGE.ASM	ORION seg027, STARMAP seg037	11	VIDEO.ASM	frozen/moo1_130/engine/VIDEO.ASM	MoX/src/VIDEO.c	rename
+src/engine/PICRLE.ASM	ORION seg028, STARMAP seg038	5	ANIMATE.ASM	frozen/moo1_130/engine/ANIMATE.ASM	MoX/src/ANIMATE.c	rename
+src/engine/PIC.C	ORION seg029, STARMAP seg039	36	BITMAP.C	frozen/moo1_130/engine/BITMAP.C	MoX/src/BITMAP.c	rename
+src/engine/PICCLIP.ASM	ORION seg030, STARMAP seg040	2	CLIPPED.ASM	frozen/moo1_130/engine/CLIPPED.ASM	MoX/src/CLIPPED.c	rename
+src/engine/PICEMS.ASM	ORION seg031, STARMAP seg041	3	CLIPPED2.ASM	frozen/moo1_130/engine/CLIPPED2.ASM	MoX/src/CLIPPED2.c	rename
+src/engine/PICDEC.ASM	ORION seg032, STARMAP seg042	15	SHEAR.ASM	frozen/moo1_130/engine/SHEAR.ASM	MoX/src/SHEAR.c	rename
+src/engine/TRIG.ASM	ORION seg033, STARMAP seg043	6	ANGLE.ASM	frozen/moo1_130/engine/ANGLE.ASM	MoX/src/ANGLE.c	rename
+src/engine/INPUT.ASM	ORION seg034, STARMAP seg044	39	MOUSE.ASM	frozen/moo1_130/engine/MOUSE.ASM	MoX/src/MOUSE.c	rename
+src/engine/UI.C	ORION seg035, STARMAP seg045	67	FIELDS.C	frozen/moo1_130/engine/FIELDS.C	MoX/src/FIELDS.c	rename
+src/engine/HELPBOX.C	ORION seg036, STARMAP seg046	3	HELP.C	frozen/moo1_130/engine/HELP.C	MoX/src/HELP.c	rename
+src/engine/SOUND.C	ORION seg038, STARMAP seg048	12	SOUND.C	frozen/moo1_130/engine/SOUND.C	MoX/src/SOUND.c	keep
+src/orion/INTRO.C	ORION ovr050	5	INTRO.C	frozen/moo1_130/orion/INTRO.C	MoO1/src/INTRO.c	keep
+src/orion/WINLOSE.C	ORION ovr051	21	WINLOSE.C	frozen/moo1_130/orion/WINLOSE.C	MoO1/src/WINLOSE.c	keep
+src/orion/NEWGAME.C	ORION ovr052	9	RACESEL.C	frozen/moo1_130/orion/RACESEL.C	MoO1/src/RACESEL.c	rename
+src/orion/LOADSAVE.C	ORION ovr053	10	NEWGAME.C	frozen/moo1_130/orion/NEWGAME.C	MoO1/src/NEWGAME.c	rename
+src/orion/INITSHIP.C	ORION ovr054	7	HOMEGEN.C	frozen/moo1_130/orion/HOMEGEN.C	MoO1/src/HOMEGEN.c	rename
+src/starmap/STARMAP.C	STARMAP seg001	15	STARMAP.C	frozen/moo1_130/starmap/STARMAP.C	MoO1/src/STARMAP.c	keep
+src/starmap/NEXTTURN.C	STARMAP seg002	35	COLCALC.C	frozen/moo1_130/starmap/COLCALC.C	MoO1/src/COLCALC.c	rename
+src/starmap/TURN.C	STARMAP seg003	33	NEXTTURN.C	frozen/moo1_130/starmap/NEXTTURN.C	MoO1/src/NEXTTURN.c	rename
+src/starmap/COLONIZE.C	STARMAP seg004	5	COLONIZE.C	frozen/moo1_130/starmap/COLONIZE.C	MoO1/src/COLONIZE.c	keep
+src/starmap/BOMB.C	STARMAP seg005	7	COLBOMB.C	frozen/moo1_130/starmap/COLBOMB.C	MoO1/src/COLBOMB.c	rename
+src/starmap/GROUND.C	STARMAP seg006	2	INVASIO2.C	frozen/moo1_130/starmap/INVASIO2.C	MoO1/src/INVASIO2.c	rename
+src/starmap/EVENTS2.C	STARMAP seg007	3	EVENTS2.C	frozen/moo1_130/starmap/EVENTS2.C	MoO1/src/EVENTS2.c	keep
+src/starmap/BATTLES.C	STARMAP seg008	11	COMBFIND.C	frozen/moo1_130/starmap/COMBFIND.C	MoO1/src/COMBFIND.c	rename
+src/starmap/AIPLAN.C	STARMAP seg009	2	AIPLAN.C	frozen/moo1_130/starmap/AIPLAN.C	MoO1/src/AIPLAN.c	keep
+src/starmap/TECH.C	STARMAP seg010	14	TECH.C	frozen/moo1_130/starmap/TECH.C	MoO1/src/TECH.c	keep
+src/starmap/AIDIPLO.C	STARMAP seg011	5	DIPLOMA2.C	frozen/moo1_130/starmap/DIPLOMA2.C	MoO1/src/DIPLOMA2.c	rename
+src/starmap/DIPLOAI.C	STARMAP ovr060	6	DIPLOMA3.C	frozen/moo1_130/starmap/DIPLOMA3.C	MoO1/src/DIPLOMA3.c	rename
+src/starmap/GAMEMENU.C	STARMAP ovr061	6	LOADSAVE.C	frozen/moo1_130/starmap/LOADSAVE.C	MoO1/src/LOADSAVE.c	rename
+src/starmap/DESIGN.C	STARMAP ovr062	24	DESIGN.C	frozen/moo1_130/starmap/DESIGN.C	MoO1/src/DESIGN.c	keep
+src/starmap/DESIGNUI.C	STARMAP ovr063	44	DESBOX.C	frozen/moo1_130/starmap/DESBOX.C	MoO1/src/DESBOX.c	rename
+src/starmap/COMBAT.C	STARMAP ovr064	22	COMBINIT.C	frozen/moo1_130/starmap/COMBINIT.C	MoO1/src/COMBINIT.c	rename
+src/starmap/CMBTLOOP.C	STARMAP ovr065	23	COMBAT1.C	frozen/moo1_130/starmap/COMBAT1.C	MoO1/src/COMBAT1.c	rename
+src/starmap/CMBTFIRE.C	STARMAP ovr066	24	CMBTFIRE.C	frozen/moo1_130/starmap/CMBTFIRE.C	MoO1/src/CMBTFIRE.c	keep
+src/starmap/CMBTAI.C	STARMAP ovr067	20	CMBTAI.C	frozen/moo1_130/starmap/CMBTAI.C	MoO1/src/CMBTAI.c	keep
+src/starmap/MAINSCR.C	STARMAP ovr068	5	GALAXY.C	frozen/moo1_130/starmap/GALAXY.C	MoO1/src/GALAXY.c	rename
+src/starmap/SCIENCE.C	STARMAP ovr069	16	PLANETS.C	frozen/moo1_130/starmap/PLANETS.C	MoO1/src/PLANETS.c	rename
+src/starmap/DIPLOMAC.C	STARMAP ovr070	48	DIPLOMAC.C	frozen/moo1_130/starmap/DIPLOMAC.C	MoO1/src/DIPLOMAC.c	keep
+src/starmap/FLEETDEP.C	STARMAP ovr071	14	SHIPMOVE.C	frozen/moo1_130/starmap/SHIPMOVE.C	MoO1/src/SHIPMOVE.c	rename
+src/starmap/FLEET.C	STARMAP ovr072	17	FLT1.C	frozen/moo1_130/starmap/FLT1.C	MoO1/src/FLT1.c	rename
+src/starmap/SPYSCR.C	STARMAP ovr073	12	SPIES.C	frozen/moo1_130/starmap/SPIES.C	MoO1/src/SPIES.c	rename
+src/starmap/MAINMAP.C	STARMAP ovr074	7	MAINSCR.C	frozen/moo1_130/starmap/MAINSCR.C	MoO1/src/MAINSCR.c	rename
+src/starmap/TRANSPRT.C	STARMAP ovr075	11	TRANSPRT.C	frozen/moo1_130/starmap/TRANSPRT.C	MoO1/src/TRANSPRT.c	keep
+src/starmap/MAINSCR2.C	STARMAP ovr076	12	MAINSCR2.C	frozen/moo1_130/starmap/MAINSCR2.C	MoO1/src/MAINSCR2.c	keep
+src/starmap/RACES.C	STARMAP ovr077	17	RACESCRN.C	frozen/moo1_130/starmap/RACESCRN.C	MoO1/src/RACESCRN.c	rename
+src/starmap/COUNCIL.C	STARMAP ovr078	6	COUNCIL.C	frozen/moo1_130/starmap/COUNCIL.C	MoO1/src/COUNCIL.c	keep
+src/starmap/INVASION.C	STARMAP ovr079	11	INVASION.C	frozen/moo1_130/starmap/INVASION.C	MoO1/src/INVASION.c	keep
+src/starmap/AIDESIGN.C	STARMAP ovr080	11	AIDESIGN.C	frozen/moo1_130/starmap/AIDESIGN.C	MoO1/src/AIDESIGN.c	keep
+src/starmap/EVENTS.C	STARMAP ovr081	13	EVENTS.C	frozen/moo1_130/starmap/EVENTS.C	MoO1/src/EVENTS.c	keep
+src/starmap/AIMOVE.C	STARMAP ovr082	19	AIMOVE.C	frozen/moo1_130/starmap/AIMOVE.C	MoO1/src/AIMOVE.c	keep
+src/starmap/SPY.C	STARMAP ovr083	2	SPY.C	frozen/moo1_130/starmap/SPY.C	MoO1/src/SPY.c	keep
+src/starmap/LOADPICS.C	STARMAP ovr084	4	LOADER.C	frozen/moo1_130/starmap/LOADER.C	MoO1/src/LOADER.c	rename
+src/engine/EMSLBX.H	header of EMSLBX.C		EMMLOAD.H	frozen/moo1_130/engine/EMMLOAD.H	MoX/src/EMMLOAD.h	rename
+src/engine/GRAPHICS.H	header of GRAPHICS.C		GRAPHICS.H	frozen/moo1_130/engine/GRAPHICS.H	MoX/src/GRAPHICS.h	keep
+src/engine/HEAP.H	header of HEAP.C		ALLOCATE.H	frozen/moo1_130/engine/ALLOCATE.H	MoX/src/ALLOCATE.h	rename
+src/engine/HELPBOX.H	header of HELPBOX.C		HELP.H	frozen/moo1_130/engine/HELP.H	MoX/src/HELP.h	rename
+src/engine/LBX.H	header of LBX.C		FARLOAD.H	frozen/moo1_130/engine/FARLOAD.H	MoX/src/FARLOAD.h	rename
+src/engine/PARAGRPH.H	header of PARAGRPH.C		PARAGRPH.H	frozen/moo1_130/engine/PARAGRPH.H	MoX/src/PARAGRPH.h	keep
+src/engine/PIC.H	header of PIC.C		BITMAP.H	frozen/moo1_130/engine/BITMAP.H	MoX/src/BITMAP.h	rename
+src/engine/SOUND.H	header of SOUND.C		SOUND.H	frozen/moo1_130/engine/SOUND.H	MoX/src/SOUND.h	keep
+src/engine/TEXT.H	header of TEXT.C		FONTS.H	frozen/moo1_130/engine/FONTS.H	MoX/src/FONTS.h	rename
+src/engine/UI.H	header of UI.C		FIELDS.H	frozen/moo1_130/engine/FIELDS.H	MoX/src/FIELDS.h	rename
+src/engine/UTIL.H	header of UTIL.C		STRUCT.H	frozen/moo1_130/engine/STRUCT.H	MoX/src/STRUCT.h	rename
+src/include/CONSTS.H	shared header		CONSTS.H	frozen/moo1_130/include/CONSTS.H		open
+src/include/MOO1.H	shared header		MOO1.H	frozen/moo1_130/include/MOO1.H		open
+src/include/ORIONDCL.H	shared header		ORIONDCL.H	frozen/moo1_130/include/ORIONDCL.H		open
+src/include/STARDECL.H	shared header		STARDECL.H	frozen/moo1_130/include/STARDECL.H		open
+src/include/STRUCTS.H	shared header		STRUCTS.H	frozen/moo1_130/include/STRUCTS.H		open
